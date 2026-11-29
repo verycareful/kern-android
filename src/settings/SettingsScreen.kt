@@ -43,6 +43,8 @@ import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SectionLabel
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 // Settings screen (design handoff section 7). This file holds the screen scaffold,
 // header, privacy hero, and the shared row/group primitives. The grouped sections
@@ -57,10 +59,9 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.0.0.0"
+internal const val APP_VERSION = "0.2.0.0.1"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
-internal const val PERMISSION_GRANTED = "GRANTED"
 
 private val BrandLockupHeight = 34.dp
 private val HeroIconWell = 42.dp
@@ -117,9 +118,9 @@ private fun SettingsHeader(onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            KernIconButton(KernIcons.Back, "Back", onBack, tint = colors.text)
+            KernIconButton(KernIcons.Back, stringResource(R.string.common_back), onBack, tint = colors.text)
             Text(
-                "Settings",
+                stringResource(R.string.settings_title),
                 style = KernType.screenTitle.copy(fontSize = 22.sp),
                 color = colors.text,
                 modifier = Modifier.padding(start = 2.dp),
@@ -162,12 +163,12 @@ private fun PrivacyHero() {
         }
         Column {
             Text(
-                "Nothing leaves this device",
+                stringResource(R.string.settings_hero_title),
                 style = KernType.body.copy(fontSize = HeroTitleSize, fontWeight = FontWeight.Bold),
                 color = titleColor,
             )
             Text(
-                "Kern has zero network permissions. No accounts, no sync, no analytics, ever.",
+                stringResource(R.string.settings_hero_body),
                 style = KernType.body.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal),
                 color = colors.textMid,
                 modifier = Modifier.padding(top = 3.dp),

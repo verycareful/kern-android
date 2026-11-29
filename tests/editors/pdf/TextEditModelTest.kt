@@ -8,6 +8,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 class TextEditModelTest {
 
@@ -148,16 +151,16 @@ class TextEditModelTest {
 
     @Test
     fun sizes_are_shown_whole_or_to_a_tenth() {
-        assertEquals("11 pt", TextEditModel.sizeLabel(11.0))
-        assertEquals("10.5 pt", TextEditModel.sizeLabel(10.5))
-        assertEquals("12 pt", TextEditModel.sizeLabel(11.998))
+        assertEquals(uiText(R.string.fmt_font_size_pt, 11), TextEditModel.sizeLabel(11.0))
+        assertEquals(uiText(R.string.fmt_font_size_pt_decimal, 10.5), TextEditModel.sizeLabel(10.5))
+        assertEquals(uiText(R.string.fmt_font_size_pt, 12), TextEditModel.sizeLabel(11.998))
     }
 
     @Test
     fun the_font_chip_names_the_followed_font_or_the_default_on_an_empty_page() {
         val font = PdfPageFont("ABCDEF+Arial", true, 11.0, PdfColour(0.0, 0.0, 0.0), listOf(0), 10, true)
-        assertEquals("Arial", TextEditModel.fontLabel(font))
-        assertEquals(TextEditModel.EMPTY_PAGE_FACE, TextEditModel.fontLabel(null))
+        assertEquals(uiVerbatim("Arial"), TextEditModel.fontLabel(font))
+        assertEquals(uiText(R.string.pdf_default_font), TextEditModel.fontLabel(null))
     }
 
     @Test

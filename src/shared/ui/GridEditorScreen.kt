@@ -95,6 +95,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.uiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.asString
 
 private val CellWidth = 108.dp
 private val CellHeight = 40.dp
@@ -130,7 +135,7 @@ fun GridEditorScreen(
     title: String,
     dirty: Boolean,
     loading: Boolean,
-    error: String?,
+    error: UiText?,
     hue: Color,
     rows: List<List<String>>,
     selectedRow: Int,
@@ -138,10 +143,10 @@ fun GridEditorScreen(
     selectedValue: String,
     onSelect: (row: Int, col: Int) -> Unit,
     onEditSelected: (String) -> Unit,
-    onSave: (onResult: (Boolean, String?) -> Unit) -> Unit,
+    onSave: (onResult: (Boolean, UiText?) -> Unit) -> Unit,
     exportMimeType: String,
     exportFileName: String,
-    onExportToUri: (Uri, onResult: (Boolean, String?) -> Unit) -> Unit,
+    onExportToUri: (Uri, onResult: (Boolean, UiText?) -> Unit) -> Unit,
     onAddRow: () -> Unit,
     onAddColumn: () -> Unit,
     sheetNames: List<String> = emptyList(),
@@ -158,18 +163,20 @@ fun GridEditorScreen(
 ) {
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
-    var errorDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var errorDialog by remember { mutableStateOf<Pair<UiText, UiText>?>(null) }
     val scope = rememberCoroutineScope()
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val zoom = rememberZoomState()
+    val exportedText = stringResource(R.string.editor_exported)
+    val savedText = stringResource(R.string.editor_saved)
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(exportMimeType),
     ) { uri ->
         if (uri != null) {
             onExportToUri(uri) { ok, msg ->
-                if (ok) scope.launch { snackbar.showSnackbar("Exported") }
-                else errorDialog = "Export failed" to (msg ?: "Unknown error")
+                if (ok) scope.launch { snackbar.showSnackbar(exportedText) }
+                else errorDialog = uiText(R.string.editor_export_failed) to (msg ?: uiText(R.string.editor_unknown_error))
             }
         }
     }
@@ -183,24 +190,24 @@ fun GridEditorScreen(
                 title = title,
                 monoTitle = true,
                 formatColor = hue,
-                subtitle = if (dirty) "● Unsaved changes" else "Saved · on-device",
+                subtitle = stringResource(if (dirty) R.string.editor_unsaved_changes else R.string.editor_saved_on_device),
                 subtitleColor = if (dirty) KernTheme.colors.accent else null,
                 onBack = { backDispatcher?.onBackPressed() },
                 actions = {
                     find?.let { FindButton(it) }
                     KernIconButton(
                         KernIcons.Save,
-                        "Save",
+                        stringResource(R.string.editor_save),
                         onClick = {
                             onSave { ok, msg ->
-                                if (ok) scope.launch { snackbar.showSnackbar("Saved") }
-                                else errorDialog = "Save failed" to (msg ?: "This file is read-only. Use Export to save a copy.")
+                                if (ok) scope.launch { snackbar.showSnackbar(savedText) }
+                                else errorDialog = uiText(R.string.editor_save_failed) to (msg ?: uiText(R.string.editor_read_only))
                             }
                         },
                         enabled = dirty,
                         tint = if (dirty) KernTheme.colors.accent else null,
                     )
-                    KernIconButton(KernIcons.Download, "Export a copy", onClick = { exportLauncher.launch(exportFileName) })
+                    KernIconButton(KernIcons.Download, stringResource(R.string.editor_export_copy), onClick = { exportLauncher.launch(exportFileName) })
                 },
             )
             find?.let { FindBar(it) }
@@ -211,7 +218,7 @@ fun GridEditorScreen(
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
                 error != null -> Text(
-                    text = error,
+                    text = error.asString(),
                     modifier = Modifier.align(Alignment.Center).padding(24.dp),
                     color = KernTheme.colors.danger,
                 )
@@ -236,19 +243,19 @@ fun GridEditorScreen(
                                     .background(KernTheme.colors.sunken, RoundedCornerShape(KernRadius.innerSmall))
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                             ) {
-                                Text("${(zoom.scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+                                Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
                             }
                         }
                     }
                     EditorToolbar {
-                        ToolbarButton(KernIcons.Undo, "Undo", onClick = {}, enabled = false)
-                        ToolbarButton(KernIcons.Redo, "Redo", onClick = {}, enabled = false)
+                        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = {}, enabled = false)
+                        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = {}, enabled = false)
                         ToolbarSeparator()
-                        ToolbarButton(KernIcons.Plus, "Insert row", onClick = onAddRow, label = "Row")
-                        ToolbarButton(KernIcons.Plus, "Insert column", onClick = onAddColumn, label = "Col")
+                        ToolbarButton(KernIcons.Plus, stringResource(R.string.grid_insert_row), onClick = onAddRow, label = stringResource(R.string.grid_row_label))
+                        ToolbarButton(KernIcons.Plus, stringResource(R.string.grid_insert_column), onClick = onAddColumn, label = stringResource(R.string.grid_col_label))
                         ToolbarSeparator()
-                        ToolbarButton(KernIcons.Sort, "Sort", onClick = {}, enabled = false)
-                        ToolbarButton(KernIcons.Filter, "Filter", onClick = {}, enabled = false)
+                        ToolbarButton(KernIcons.Sort, stringResource(R.string.grid_sort), onClick = {}, enabled = false)
+                        ToolbarButton(KernIcons.Filter, stringResource(R.string.grid_filter), onClick = {}, enabled = false)
                     }
                 }
             }
@@ -258,9 +265,9 @@ fun GridEditorScreen(
     errorDialog?.let { (title, body) ->
         AlertDialog(
             onDismissRequest = { errorDialog = null },
-            title = { Text(title) },
-            text = { Text(body) },
-            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text("OK") } },
+            title = { Text(title.asString()) },
+            text = { Text(body.asString()) },
+            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text(stringResource(R.string.common_ok)) } },
         )
     }
 }
@@ -325,7 +332,7 @@ private fun CellReferenceBar(
         Text("=", style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
-                Text("Empty cell", style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
+                Text(stringResource(R.string.grid_empty_cell), style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
             }
             BasicTextField(
                 value = value,

@@ -17,6 +17,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Find and replace through the Word ViewModel: paragraphs keep their formatting, tables are searched too. */
 @RunWith(RobolectricTestRunner::class)
@@ -99,7 +102,7 @@ class WordEditorViewModelTest {
         assertTrue(isBold(vm, 0, 4, 9))
         assertEquals(listOf(listOf("tiger", "dog")), vm.tableStates.getValue(1))
         assertEquals("tiger tiger", vm.fields.getValue(2).text)
-        assertEquals("Replaced 4 matches", vm.find.message!!.text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 4), vm.find.message!!.text)
         vm.undo()
         assertEquals("The cat sat", vm.fields.getValue(0).text)
         assertEquals(listOf(listOf("cat", "dog")), vm.tableStates.getValue(1))

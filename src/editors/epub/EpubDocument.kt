@@ -56,7 +56,7 @@ object EpubDocument {
 
         val chapters = paths.mapIndexed { i, path ->
             val blocks = runCatching { parseBlocks(entries[path] ?: ByteArray(0)) }.getOrDefault(emptyList())
-            Chapter(path, titles[path] ?: "Chapter ${i + 1}", blocks)
+            Chapter(path, titles[path].orEmpty(), blocks)
         }
         return Parsed(title, chapters)
     }

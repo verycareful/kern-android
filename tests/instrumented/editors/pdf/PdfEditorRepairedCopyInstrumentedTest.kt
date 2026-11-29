@@ -15,6 +15,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.R
+import dev.kern.i18n.UiText
 
 /** A PDF whose cross-reference had to be rebuilt: Kern offers a repaired copy, writes it as a new file, and the copy can be edited. */
 @RunWith(AndroidJUnit4::class)
@@ -56,7 +58,7 @@ class PdfEditorRepairedCopyInstrumentedTest {
         await("the PDF to open") { !vm.loading }
         assertNull(vm.error)
         await("the engine to open the file or refuse it") {
-            vm.canSelectText || vm.unavailableReason?.startsWith("Search, selection and links are unavailable") == true
+            vm.canSelectText || vm.unavailableReason.let { it is UiText.Res && (it.id == R.string.pdf_text_unavailable_reason || it.id == R.string.pdf_text_unavailable_bundle) }
         }
         return vm
     }

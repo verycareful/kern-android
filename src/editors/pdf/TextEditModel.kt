@@ -2,12 +2,16 @@ package dev.kern.editors.pdf
 
 import dev.kern.pdfbridge.PdfPageFont
 import dev.kern.pdfbridge.PdfTextBlock
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiVerbatim
 
 /** The rules of editing the text of a page: which block a tap means, why a block is refused, and the size of the field laid over it. */
 internal object TextEditModel {
 
     /** What the bar says while no field is open. */
-    const val TAP_HINT = "Tap text to change it, or an empty place to add text"
+    val TAP_HINT = R.string.pdf_text_tap_hint
 
     /** How far, as a fraction of the page, a tap may miss a block and still mean it. */
     const val TAP_SLOP = 0.004f
@@ -112,19 +116,16 @@ internal object TextEditModel {
     fun fontName(font: String): String = SUBSET_TAG.replaceFirst(font, "")
 
     /** A size in points as the user is shown it: `11 pt`, or `10.5 pt` for a size that is not whole. */
-    fun sizeLabel(size: Double): String {
+    fun sizeLabel(size: Double): UiText {
         val tenths = kotlin.math.round(size * 10).toLong()
-        return if (tenths % 10 == 0L) "${tenths / 10} pt" else "${tenths / 10}.${kotlin.math.abs(tenths % 10)} pt"
+        return if (tenths % 10 == 0L) uiText(R.string.fmt_font_size_pt, (tenths / 10).toInt()) else uiText(R.string.fmt_font_size_pt_decimal, tenths / 10.0)
     }
 
     /** The label of the font chip: the font new text follows and its size, or the face of a page with no text. */
-    fun fontLabel(font: PdfPageFont?): String = font?.let { fontName(it.font) } ?: EMPTY_PAGE_FACE
+    fun fontLabel(font: PdfPageFont?): UiText = font?.let { uiVerbatim(fontName(it.font)) } ?: uiText(R.string.pdf_default_font)
 
-    /**
-     * What the chip calls the face of new text on a page with no text. The engine takes the face of the device's
-     * fonts closest to Helvetica, which differs between devices, so the chip does not name one.
-     */
-    const val EMPTY_PAGE_FACE = "Default font"
+    // A page with no text has no face to name: the engine takes the face of the device's fonts closest to
+    // Helvetica, which differs between devices, so the chip says Default font.
 
     private val SUBSET_TAG = Regex("^[A-Z]{6}\\+")
 

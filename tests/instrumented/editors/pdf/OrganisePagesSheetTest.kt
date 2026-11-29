@@ -28,6 +28,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.i18n.UiText
 
 /** The Organise pages sheet driven by touch, on a file whose pages are told apart by their width. */
 @RunWith(AndroidJUnit4::class)
@@ -83,7 +84,7 @@ class OrganisePagesSheetTest {
         await("the first-edit warning") { vm.editWarning != null }
         InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.editWithoutCopy() }
         await("the edit") { vm.dirty && !vm.editBusy }
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.save { ok, message -> result = ok to message } }
         await("the save") { result != null }
         assertEquals(true to null, result)
@@ -102,15 +103,15 @@ class OrganisePagesSheetTest {
 
     @Test
     fun the_actions_wait_for_a_selection() {
-        compose.onNodeWithTag(ROTATE_LEFT_LABEL).assertIsNotEnabled()
-        compose.onNodeWithTag(ROTATE_RIGHT_LABEL).assertIsNotEnabled()
-        compose.onNodeWithTag(DELETE_LABEL).assertIsNotEnabled()
+        compose.onNodeWithTag(ROTATE_LEFT_TAG).assertIsNotEnabled()
+        compose.onNodeWithTag(ROTATE_RIGHT_TAG).assertIsNotEnabled()
+        compose.onNodeWithTag(DELETE_TAG).assertIsNotEnabled()
         tile(1).performClick()
         tile(1).assertIsSelected()
         compose.onNodeWithText("1 selected").assertExists()
-        compose.onNodeWithTag(ROTATE_LEFT_LABEL).assertIsEnabled()
-        compose.onNodeWithTag(ROTATE_RIGHT_LABEL).assertIsEnabled()
-        compose.onNodeWithTag(DELETE_LABEL).assertIsEnabled()
+        compose.onNodeWithTag(ROTATE_LEFT_TAG).assertIsEnabled()
+        compose.onNodeWithTag(ROTATE_RIGHT_TAG).assertIsEnabled()
+        compose.onNodeWithTag(DELETE_TAG).assertIsEnabled()
     }
 
     @Test
@@ -124,9 +125,9 @@ class OrganisePagesSheetTest {
     fun every_page_cannot_be_deleted_and_the_sheet_says_why() {
         compose.onNodeWithText("Select all").performClick()
         compose.onNodeWithText("4 selected").assertExists()
-        compose.onNodeWithTag(DELETE_LABEL).assertIsNotEnabled()
+        compose.onNodeWithTag(DELETE_TAG).assertIsNotEnabled()
         compose.onNodeWithText("A PDF keeps at least one page", substring = true).assertExists()
-        compose.onNodeWithTag(ROTATE_RIGHT_LABEL).assertIsEnabled()
+        compose.onNodeWithTag(ROTATE_RIGHT_TAG).assertIsEnabled()
         compose.onNodeWithText("Clear").performClick()
         compose.onNodeWithText("Select all").assertExists()
     }
@@ -135,7 +136,7 @@ class OrganisePagesSheetTest {
     fun rotating_the_selected_pages_turns_them_in_the_saved_file() {
         tile(1).performClick()
         tile(3).performClick()
-        compose.onNodeWithTag(ROTATE_RIGHT_LABEL).performClick()
+        compose.onNodeWithTag(ROTATE_RIGHT_TAG).performClick()
         settleAndSave()
         assertEquals(listOf(200 to 400, 400 to 210, 220 to 400, 400 to 230), (0 until 4).map { TestPdfs.pageSize(pdf, it) })
         tile(1).assertIsSelected()
@@ -145,12 +146,12 @@ class OrganisePagesSheetTest {
     fun deleting_asks_first_and_then_removes_the_selected_pages() {
         tile(0).performClick()
         tile(2).performClick()
-        compose.onNodeWithTag(DELETE_LABEL).performClick()
+        compose.onNodeWithTag(DELETE_TAG).performClick()
         compose.onNodeWithText("Delete 2 pages?").assertExists()
         compose.onNode(hasText("Cancel")).performClick()
         compose.onNodeWithText("Delete 2 pages?").assertDoesNotExist()
         assertEquals(widths, TestPdfs.pageWidths(pdf))
-        compose.onNodeWithTag(DELETE_LABEL).performClick()
+        compose.onNodeWithTag(DELETE_TAG).performClick()
         compose.onNodeWithTag(CONFIRM_DELETE_TAG).performClick()
         settleAndSave()
         assertEquals(listOf(210, 230), TestPdfs.pageWidths(pdf))

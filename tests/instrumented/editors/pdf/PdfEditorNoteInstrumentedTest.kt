@@ -18,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.i18n.UiText
 
 /** Notes and the selection of annotations through the ViewModel: add, choose, recolour, move, change the text, delete, save, reopen. */
 @RunWith(AndroidJUnit4::class)
@@ -212,7 +213,7 @@ class PdfEditorNoteInstrumentedTest {
         onMain { vm.recolourSelected(MarkColour.Red) }
         waitForEdit()
         await("the colour") { AnnotationSelectionModel.offeredColour(vm.selectedAnnotation?.annotation?.colour) == MarkColour.Red }
-        var saved: Pair<Boolean, String?>? = null
+        var saved: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> saved = ok to message } }
         await("the save") { saved != null }
         assertEquals(true to null, saved)

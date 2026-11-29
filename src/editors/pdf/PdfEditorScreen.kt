@@ -85,6 +85,7 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.GoToPageDialog
+import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.KernIconButton
@@ -94,6 +95,11 @@ import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberZoomState
 import kotlin.math.roundToInt
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.asString
+import dev.kern.i18n.UiText
+import androidx.compose.ui.platform.LocalContext
 
 private const val PDF_MIME = "application/pdf"
 
@@ -148,7 +154,7 @@ fun PdfEditorScreen(
     }
 
     EditorChrome(
-        title = vm.fileName.ifBlank { "PDF" },
+        title = vm.fileName.ifBlank { stringResource(R.string.format_pdf) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -161,8 +167,8 @@ fun PdfEditorScreen(
         showFindButton = false,
         extraActions = {
             if (vm.canUndo || vm.canRedo) {
-                KernIconButton(KernIcons.Undo, "Undo", onClick = vm::undo, enabled = vm.canUndo && !vm.editBusy)
-                KernIconButton(KernIcons.Redo, "Redo", onClick = vm::redo, enabled = vm.canRedo && !vm.editBusy)
+                KernIconButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo && !vm.editBusy)
+                KernIconButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo && !vm.editBusy)
             }
             PdfActionsMenu(
                 vm = vm,
@@ -201,7 +207,7 @@ private fun PdfActionsMenu(
     Box {
         KernIconButton(
             KernIcons.More,
-            if (expanded) "Close actions" else "Actions",
+            stringResource(if (expanded) R.string.pdf_actions_close else R.string.pdf_actions),
             onClick = {
                 // A tap on the button while the menu is open is first a tap outside it, which closes
                 // the menu; that tap must not open it again.
@@ -215,21 +221,21 @@ private fun PdfActionsMenu(
             onDismissRequest = { expanded = false; closedAt = System.currentTimeMillis() },
             containerColor = colors.surface,
         ) {
-            ActionRow("Find", KernIcons.Search) { expanded = false; vm.find.open() }
-            ActionRow("Mark up text", KernIcons.Highlight, enabled = vm.canSelectText && !vm.editBusy) {
+            ActionRow(stringResource(R.string.pdf_action_find), KernIcons.Search) { expanded = false; vm.find.open() }
+            ActionRow(stringResource(R.string.pdf_action_markup), KernIcons.Highlight, enabled = vm.canSelectText && !vm.editBusy) {
                 expanded = false
                 vm.startMarkup()
             }
-            ActionRow("Draw", KernIcons.Pen, enabled = !vm.editBusy) { expanded = false; vm.startInk() }
-            ActionRow("Notes", KernIcons.Note, enabled = !vm.editBusy) { expanded = false; vm.startNote() }
-            ActionRow("Edit page text", KernIcons.Text, enabled = vm.canSelectText && !vm.editBusy) { expanded = false; vm.startTextEdit() }
-            ActionRow("Tools", KernIcons.Merge) { expanded = false; onTools() }
-            ActionRow("Save compacted copy", KernIcons.Save, enabled = !vm.editBusy) {
+            ActionRow(stringResource(R.string.pdf_action_draw), KernIcons.Pen, enabled = !vm.editBusy) { expanded = false; vm.startInk() }
+            ActionRow(stringResource(R.string.pdf_action_notes), KernIcons.Note, enabled = !vm.editBusy) { expanded = false; vm.startNote() }
+            ActionRow(stringResource(R.string.pdf_action_edit_text), KernIcons.Text, enabled = vm.canSelectText && !vm.editBusy) { expanded = false; vm.startTextEdit() }
+            ActionRow(stringResource(R.string.pdf_action_tools), KernIcons.Merge) { expanded = false; onTools() }
+            ActionRow(stringResource(R.string.pdf_action_save_compacted), KernIcons.Save, enabled = !vm.editBusy) {
                 expanded = false
                 onSaveCompactedCopy()
             }
             if (vm.needsRepairedCopy) {
-                ActionRow("Edit a repaired copy", KernIcons.Text, enabled = !vm.editBusy) {
+                ActionRow(stringResource(R.string.pdf_action_edit_repaired), KernIcons.Text, enabled = !vm.editBusy) {
                     expanded = false
                     onEditRepairedCopy()
                 }
@@ -264,17 +270,12 @@ private fun RepairedCopyDialog(onSave: () -> Unit, onCancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCancel,
         containerColor = colors.surface,
-        title = { Text("Edit a repaired copy?") },
-        text = { Text(REPAIR_EXPLANATION) },
-        confirmButton = { TextButton(onClick = onSave) { Text("Save repaired copy", color = colors.accent) } },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel", color = colors.textMid) } },
+        title = { Text(stringResource(R.string.pdf_repair_title)) },
+        text = { Text(stringResource(R.string.pdf_repair_body)) },
+        confirmButton = { TextButton(onClick = onSave) { Text(stringResource(R.string.pdf_repair_save), color = colors.accent) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
     )
 }
-
-internal const val REPAIR_EXPLANATION =
-    "This PDF is damaged: Kern had to rebuild its index of contents to read it, so changes cannot be added to it " +
-        "without risking the file. Kern can save a repaired copy as a new file and open the copy for editing. " +
-        "This file is not changed."
 
 /** The name the save picker suggests for a repaired copy of [fileName]. */
 private fun repairedCopyName(fileName: String): String = "${OriginalCopy.stem(fileName.ifBlank { "document" })} (repaired).pdf"
@@ -289,25 +290,21 @@ private fun FirstEditDialog(warning: EditWarning, onCopyFirst: () -> Unit, onWit
     AlertDialog(
         onDismissRequest = onCancel,
         containerColor = colors.surface,
-        title = { Text("Editing changes this file") },
+        title = { Text(stringResource(R.string.pdf_first_edit_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    "Kern writes your edits into this PDF. Some apps may show it differently afterwards, " +
-                        "and a damaged or unusual PDF could be changed in ways you do not expect. " +
-                        "Save an untouched copy next to it first?",
-                )
+                Text(stringResource(R.string.pdf_first_edit_body))
                 if (warning.destination is CopyDestination.Picker) {
-                    Text("Kern cannot save next to this file, so you choose where the copy goes.", color = colors.textDim)
+                    Text(stringResource(R.string.pdf_first_edit_picker), color = colors.textDim)
                 }
-                warning.problem?.let { Text(it, color = colors.danger) }
+                warning.problem?.let { Text(it.asString(), color = colors.danger) }
             }
         },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
-                TextButton(onClick = onCopyFirst) { Text("Save a copy first", color = colors.accent) }
-                TextButton(onClick = onWithoutCopy) { Text("Edit without a copy", color = colors.accent) }
-                TextButton(onClick = onCancel) { Text("Cancel", color = colors.textDim) }
+                TextButton(onClick = onCopyFirst) { Text(stringResource(R.string.pdf_first_edit_copy_first), color = colors.accent) }
+                TextButton(onClick = onWithoutCopy) { Text(stringResource(R.string.pdf_first_edit_without_copy), color = colors.accent) }
+                TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.textDim) }
             }
         },
     )
@@ -378,11 +375,11 @@ private fun PdfPager(
                     .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (annotating || selecting) ANNOTATE_BAR_CLEARANCE else 12.dp)
                     .clip(RoundedCornerShape(KernRadius.field))
                     .background(colors.surface)
-                    .clickable(onClickLabel = "Go to page") { goToOpen = true }
+                    .clickable(onClickLabel = stringResource(R.string.go_to_page_title)) { goToOpen = true }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 Text(
-                    text = "Page ${listState.firstVisibleItemIndex + 1} / ${vm.pageCount}",
+                    text = stringResource(R.string.pdf_page_indicator, listState.firstVisibleItemIndex + 1, vm.pageCount),
                     style = KernType.meta.copy(fontSize = 13.sp),
                     color = hue,
                 )
@@ -398,7 +395,7 @@ private fun PdfPager(
                     .background(colors.sunken)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
-                Text("${(zoom.scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+                Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
             }
         }
 
@@ -414,7 +411,7 @@ private fun PdfPager(
 
     if (goToOpen) {
         GoToPageDialog(
-            unit = "page",
+            unit = PageUnit.Page,
             current = listState.firstVisibleItemIndex,
             total = vm.pageCount,
             onDismiss = { goToOpen = false },
@@ -459,8 +456,9 @@ private fun BoxScope.PdfToolsLayer(
         ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris -> if (uris.isNotEmpty()) vm.merge(uris) }
 
+    val toolContext = LocalContext.current
     LaunchedEffect(vm.toolMessage) {
-        vm.toolMessage?.let { snackbar.showSnackbar(it); vm.consumeToolMessage() }
+        vm.toolMessage?.let { snackbar.showSnackbar(it.asString(toolContext)); vm.consumeToolMessage() }
     }
 
     if (vm.toolBusy) CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.accent)
@@ -471,17 +469,17 @@ private fun BoxScope.PdfToolsLayer(
         AlertDialog(
             onDismissRequest = { vm.consumeToolError() },
             containerColor = colors.surface,
-            title = { Text("PDF tools") },
-            text = { Text(message) },
-            confirmButton = { TextButton(onClick = { vm.consumeToolError() }) { Text("OK", color = colors.accent) } },
+            title = { Text(stringResource(R.string.pdf_tools_title)) },
+            text = { Text(message.asString()) },
+            confirmButton = { TextButton(onClick = { vm.consumeToolError() }) { Text(stringResource(R.string.common_ok), color = colors.accent) } },
         )
     }
 
     if (sheetOpen) {
-        KernBottomSheet(onDismiss = { onSheetOpenChange(false) }, title = "PDF tools") {
+        KernBottomSheet(onDismiss = { onSheetOpenChange(false) }, title = stringResource(R.string.pdf_tools_title)) {
             if (!vm.engineAvailable) {
                 Text(
-                    "Native engine (libkernkraft_jni.so) is not bundled in this build.",
+                    stringResource(R.string.pdf_native_engine_missing),
                     style = KernType.caption,
                     color = colors.danger,
                     modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp),
@@ -489,8 +487,8 @@ private fun BoxScope.PdfToolsLayer(
             }
             SheetActionRow(
                 icon = KernIcons.Merge,
-                label = "Merge with another PDF",
-                sublabel = "Append other PDFs to this one",
+                label = stringResource(R.string.pdf_tool_merge),
+                sublabel = stringResource(R.string.pdf_tool_merge_sub),
                 onClick = {
                     onSheetOpenChange(false)
                     pickLauncher.launch(arrayOf(PDF_MIME))
@@ -498,8 +496,8 @@ private fun BoxScope.PdfToolsLayer(
             )
             SheetActionRow(
                 icon = KernIcons.Grid,
-                label = "Organise pages",
-                sublabel = "Reorder, rotate or delete pages",
+                label = stringResource(R.string.pdf_tool_organise),
+                sublabel = stringResource(R.string.pdf_tool_organise_sub),
                 onClick = {
                     onSheetOpenChange(false)
                     organiseOpen = true
@@ -507,8 +505,8 @@ private fun BoxScope.PdfToolsLayer(
             )
             SheetActionRow(
                 icon = KernIcons.Split,
-                label = "Extract pages",
-                sublabel = "Save a page range as a new PDF",
+                label = stringResource(R.string.pdf_tool_extract),
+                sublabel = stringResource(R.string.pdf_tool_extract_sub),
                 onClick = {
                     onSheetOpenChange(false)
                     extractOpen = true
@@ -538,14 +536,14 @@ private fun BoxScope.PdfToolsLayer(
 private fun ExtractPagesDialog(onDismiss: () -> Unit, onExtract: (String) -> Unit) {
     val colors = KernTheme.colors
     var range by remember { mutableStateOf("") }
-    var rangeError by remember { mutableStateOf<String?>(null) }
+    var rangeError by remember { mutableStateOf<UiText?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.surface,
-        title = { Text("Extract pages") },
+        title = { Text(stringResource(R.string.pdf_tool_extract)) },
         text = {
             Column {
-                Text("One page range (1-based), e.g. 1-3", style = KernType.body, color = colors.textMid)
+                Text(stringResource(R.string.pdf_extract_hint), style = KernType.body, color = colors.textMid)
                 Box(
                     modifier = Modifier
                         .padding(top = 8.dp)
@@ -572,7 +570,7 @@ private fun ExtractPagesDialog(onDismiss: () -> Unit, onExtract: (String) -> Uni
                 }
                 rangeError?.let { message ->
                     Text(
-                        message,
+                        message.asString(),
                         style = KernType.caption,
                         color = colors.danger,
                         modifier = Modifier.padding(top = 8.dp),
@@ -586,10 +584,10 @@ private fun ExtractPagesDialog(onDismiss: () -> Unit, onExtract: (String) -> Uni
                     val problem = PdfEditorViewModel.rangeSpecError(range)
                     if (problem != null) rangeError = problem else onExtract(range)
                 },
-            ) { Text("Extract", color = colors.accent) }
+            ) { Text(stringResource(R.string.pdf_extract_button), color = colors.accent) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel", color = colors.textMid) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textMid) }
         },
     )
 }
@@ -717,7 +715,7 @@ private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zo
             ) {
             Image(
                 bitmap = bmp,
-                contentDescription = "Page ${index + 1}",
+                contentDescription = stringResource(R.string.pdf_page_description, index + 1),
                 contentScale = ContentScale.FillWidth,
                 modifier = Modifier
                     .fillMaxWidth()

@@ -18,6 +18,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Find and replace through the EPUB ViewModel: every chapter is searched and edited. */
 @RunWith(RobolectricTestRunner::class)
@@ -116,7 +119,7 @@ class EpubEditorViewModelTest {
     fun replaceAll_coversEveryChapter() {
         val vm = open()
         vm.replaceAll()
-        assertEquals("Replaced 3 matches", vm.find.message!!.text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 3), vm.find.message!!.text)
         assertEquals("A owl.", texts(vm, 0).first())
         assertEquals("owl and owl", texts(vm, 1).single())
     }

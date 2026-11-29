@@ -28,6 +28,8 @@ import dev.kern.shared.ui.FastScrollMath
 import dev.kern.shared.ui.FastScrollTarget
 import dev.kern.shared.ui.OpenLinkDialog
 import java.io.ByteArrayInputStream
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * Shows a rendered Markdown page in a WebView.
@@ -60,7 +62,8 @@ fun MarkdownPreview(
     pendingLink?.let { OpenLinkDialog(it, onDismiss = { pendingLink = null }) }
     val currentOnScroll by rememberUpdatedState(onScroll)
     val theme = remember(colors) { colors.toPreviewTheme() }
-    val page = remember(rendered, theme) { MarkdownPage.build(rendered, theme) }
+    val imageMissingLabel = stringResource(R.string.md_image_offline)
+    val page = remember(rendered, theme, imageMissingLabel) { MarkdownPage.build(rendered, theme, imageMissingLabel) }
     val background = colors.bg.toArgb()
     val scrollTarget = remember { WebViewScrollTarget() }
     FastScrollBox(scrollTarget, hue, modifier) {

@@ -25,6 +25,10 @@ import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /**
  * Excel editor state with multi-sheet support. Each sheet keeps its own editable
@@ -39,7 +43,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         private set
     var dirty by mutableStateOf(false)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
     var selectedRow by mutableIntStateOf(0)
         private set
@@ -151,7 +155,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
@@ -180,7 +184,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
                 selectedCol = 0
                 loading = false
             }.onFailure {
-                error = it.message ?: "Could not open the spreadsheet."
+                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_spreadsheet)
                 loading = false
             }
         }
@@ -296,19 +300,19 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         }
     }
 
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         write(target) { ok, msg ->
             if (ok) dirty = false
             onResult(ok, msg)
         }
     }
 
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) = write(target, onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
-        val bytes = originalBytes ?: run { onResult(false, "Nothing to save."); return }
+        val bytes = originalBytes ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         val snapshot = edits.toMap()
         val ops = structuralOps.toList()
         val cwSnapshot = colWidthEdits.toMap()
@@ -317,7 +321,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, ExcelDocument.applyEditsAndSerialize(bytes, snapshot, ops, cwSnapshot, rhSnapshot)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
         }
     }
 }

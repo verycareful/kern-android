@@ -97,7 +97,7 @@ class PdfEditorScreenTextEditInstrumentedTest {
     @Test
     fun the_menu_row_starts_the_mode_and_the_bar_says_what_to_do() {
         chooseEditPageText()
-        compose.onNodeWithText(TextEditModel.TAP_HINT).assertIsDisplayed()
+        compose.onNodeWithText(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getString(TextEditModel.TAP_HINT)).assertIsDisplayed()
         compose.onNodeWithText("Done").assertIsDisplayed()
         assertEquals(PdfEditorViewModel.AnnotateMode.Text, vm.annotateMode)
     }
@@ -111,7 +111,7 @@ class PdfEditorScreenTextEditInstrumentedTest {
         compose.onNodeWithText("page 1").assertIsDisplayed()
         compose.onNodeWithText("Apply").assertIsDisplayed()
         compose.onNodeWithText("Cancel").assertIsDisplayed()
-        compose.onNodeWithText(TextEditModel.TAP_HINT).assertDoesNotExist()
+        compose.onNodeWithText(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getString(TextEditModel.TAP_HINT)).assertDoesNotExist()
         compose.onNodeWithText("Done").assertDoesNotExist()
     }
 
@@ -151,7 +151,7 @@ class PdfEditorScreenTextEditInstrumentedTest {
         assertFalse(compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty())
         assertFalse(vm.dirty)
         assertEquals(listOf("page 1"), texts())
-        compose.onNodeWithText(TextEditModel.TAP_HINT).assertIsDisplayed()
+        compose.onNodeWithText(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getString(TextEditModel.TAP_HINT)).assertIsDisplayed()
     }
 
     @Test

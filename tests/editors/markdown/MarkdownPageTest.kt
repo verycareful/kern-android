@@ -15,7 +15,7 @@ class MarkdownPageTest {
     )
 
     private fun page(math: Boolean = false, code: Boolean = false, mermaid: Boolean = false, dark: Boolean = false) =
-        MarkdownPage.build(MarkdownRenderer.Rendered("<p>x</p>", math, code, mermaid), theme.copy(dark = dark))
+        MarkdownPage.build(MarkdownRenderer.Rendered("<p>x</p>", math, code, mermaid), theme.copy(dark = dark), "Image missing")
 
     @Test
     fun policy_allowsOnlyBundledScripts_andDataImages() {

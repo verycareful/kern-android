@@ -11,6 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * Guards against losing unsaved edits on back navigation. While [dirty], a back
@@ -41,16 +43,16 @@ fun UnsavedChangesGuard(dirty: Boolean) {
     if (showDiscard) {
         AlertDialog(
             onDismissRequest = { showDiscard = false },
-            title = { Text("Discard unsaved changes?") },
-            text = { Text("You have unsaved changes. Leaving will discard them.") },
+            title = { Text(stringResource(R.string.unsaved_title)) },
+            text = { Text(stringResource(R.string.unsaved_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDiscard = false
                     pendingBack = true
-                }) { Text("Discard") }
+                }) { Text(stringResource(R.string.unsaved_discard)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDiscard = false }) { Text("Stay") }
+                TextButton(onClick = { showDiscard = false }) { Text(stringResource(R.string.unsaved_stay)) }
             },
         )
     }

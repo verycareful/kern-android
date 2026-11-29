@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 38
-        versionName = "0.2.0.0.0"
+        versionName = "0.2.0.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -48,7 +48,7 @@ android {
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
-    sourceSets["test"].java.srcDirs("tests/editors", "tests/pdf-bridge", "tests/settings", "tests/shared")
+    sourceSets["test"].java.srcDirs("tests/editors", "tests/i18n", "tests/pdf-bridge", "tests/settings", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
     sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets")
 
@@ -64,6 +64,12 @@ android {
     }
     lint {
         lintConfig = file("config/lint.xml")
+    }
+    testOptions {
+        unitTests {
+            // The resource tests resolve every string and plural of the app.
+            isIncludeAndroidResources = true
+        }
     }
     packaging {
         resources {

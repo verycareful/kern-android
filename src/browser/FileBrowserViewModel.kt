@@ -11,10 +11,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import androidx.annotation.StringRes
+import dev.kern.R
 
 enum class BrowserView { RECENT, ALL }
 enum class BrowserLayout { LIST, GRID }
-enum class SortKey(val label: String) { RECENT("Date modified"), NAME("Name"), SIZE("Size"), TYPE("Type") }
+enum class SortKey(@StringRes val labelRes: Int) {
+    RECENT(R.string.sort_key_recent),
+    NAME(R.string.sort_key_name),
+    SIZE(R.string.sort_key_size),
+    TYPE(R.string.sort_key_type),
+}
 
 /**
  * File browser state: storage access, the scan results, persisted pins/recents,

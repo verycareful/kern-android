@@ -3,6 +3,10 @@ package dev.kern.shared.find
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /** The two toggles on the find bar. Match case is on and regex off unless the user changes them. */
 data class FindOptions(val matchCase: Boolean = true, val regex: Boolean = false)
@@ -16,7 +20,7 @@ data class Replaced<T>(val value: T, val count: Int)
 /** What the find field currently holds: nothing, a pattern that does not compile, or a usable finder. */
 sealed interface FindQuery {
     data object Empty : FindQuery
-    data class Invalid(val message: String) : FindQuery
+    data class Invalid(val message: UiText) : FindQuery
     class Ready internal constructor(val finder: TextFinder) : FindQuery
 
     companion object {
@@ -31,11 +35,9 @@ sealed interface FindQuery {
             return try {
                 Ready(TextFinder(Pattern.compile(query, flags), literal = !options.regex))
             } catch (e: PatternSyntaxException) {
-                Invalid(e.description ?: INVALID_PATTERN)
+                Invalid(e.description?.let(::uiVerbatim) ?: uiText(R.string.find_invalid_pattern))
             }
         }
-
-        private const val INVALID_PATTERN = "Invalid pattern"
     }
 }
 

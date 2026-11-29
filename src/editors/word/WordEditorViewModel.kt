@@ -26,6 +26,11 @@ import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiQuantity
 
 /**
  * Word editor state with full rich-text character formatting, paragraph/list styles,
@@ -39,7 +44,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var dirty by mutableStateOf(false)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
 
     /** Body blocks in order. */
@@ -166,7 +171,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
@@ -201,7 +206,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 }
                 loading = false
             }.onFailure {
-                error = it.message ?: "Could not open the document."
+                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_document)
                 loading = false
             }
         }
@@ -569,7 +574,14 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
         val (count, readOnly) = counts
         val replaced = FindMessages.replaced(count, replacement.isEmpty())
-        find.message = if (readOnly == 0) replaced else FindMessage("${replaced.text}, skipped $readOnly read-only paragraphs", isError = false)
+        find.message = if (readOnly == 0) {
+            replaced
+        } else {
+            FindMessage(
+                uiText(R.string.find_replaced_and_skipped, replaced.text, uiQuantity(R.plurals.word_find_skipped_read_only, readOnly)),
+                isError = false,
+            )
+        }
     }
 
     private fun setParagraph(index: Int, field: TextFieldValue, text: AnnotatedString) {
@@ -662,19 +674,19 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     // ---- Save & Export ------------------------------------------------------
 
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         write(target) { ok, msg ->
             if (ok) dirty = false
             onResult(ok, msg)
         }
     }
 
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) = write(target, onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
-        val bytes = originalBytes ?: run { onResult(false, "Nothing to save."); return }
+        val bytes = originalBytes ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         val editsSnap = edits.toMap()
         val propsSnap = paraPropOps.toMap()
         val tablesSnap = tableEdits.toMap()
@@ -690,11 +702,11 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     DocumentIo.writeBytes(ctx, target, serialized)
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
         }
     }
 
     private companion object {
-        val READ_ONLY_PARAGRAPH = FindMessage("This paragraph is read-only, so it is found but not replaced", isError = true)
+        val READ_ONLY_PARAGRAPH = FindMessage(uiText(R.string.word_find_read_only_paragraph), isError = true)
     }
 }

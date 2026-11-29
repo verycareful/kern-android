@@ -30,6 +30,9 @@ import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.openxmlformats.schemas.presentationml.x2006.main.CTShape
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.UiText
 
 /**
  * Apache POI bridge for .pptx presentations (XSLF).
@@ -182,7 +185,7 @@ object PptDocument {
      * know something is there. Silently dropping it is what makes a deck look corrupted.
      */
     data class UnsupportedDecoration(
-        val label: String,
+        val label: UiText,
         override val bounds: ShapeBounds?,
     ) : SlideDecoration
 
@@ -644,8 +647,8 @@ object PptDocument {
             bounds = boundsOf(shape),
         )
 
-        is XSLFGraphicFrame -> UnsupportedDecoration("Chart or diagram", boundsOf(shape))
-        is XSLFGroupShape -> UnsupportedDecoration("Grouped shapes", boundsOf(shape))
+        is XSLFGraphicFrame -> UnsupportedDecoration(uiText(R.string.ppt_unsupported_chart), boundsOf(shape))
+        is XSLFGroupShape -> UnsupportedDecoration(uiText(R.string.ppt_unsupported_group), boundsOf(shape))
         // An autoshape: either its surface is an image, which is how a full-slide
         // backdrop is normally authored, or it is preset geometry with a fill or
         // outline of its own.

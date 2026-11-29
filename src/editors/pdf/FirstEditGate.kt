@@ -8,6 +8,9 @@ import java.io.IOException
 import java.nio.file.FileAlreadyExistsException
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
 
 /** Where the untouched copy of a PDF is written before its first edit. */
 sealed interface CopyDestination {
@@ -19,7 +22,7 @@ sealed interface CopyDestination {
 }
 
 /** What the first-edit dialog shows: where the copy goes, and what went wrong with the last try. */
-data class EditWarning(val destination: CopyDestination, val problem: String? = null)
+data class EditWarning(val destination: CopyDestination, val problem: UiText? = null)
 
 /**
  * The warning before the first edit of an open PDF: editing may change the file, so the user
@@ -74,16 +77,16 @@ class FirstEditGate<T : Any>(private val plan: () -> CopyDestination) {
     fun copyDone(): Action<T> = clear()
 
     /** Writing next to the file failed: ask again, this time through the picker. */
-    fun copyFailed(reason: String) {
+    fun copyFailed(reason: UiText) {
         val current = warning ?: return
         val name = (current.destination as? CopyDestination.NextToFile)?.name ?: (current.destination as CopyDestination.Picker).suggestedName
-        warning = EditWarning(CopyDestination.Picker(name), "Could not save a copy next to the file: $reason")
+        warning = EditWarning(CopyDestination.Picker(name), uiText(R.string.pdf_copy_failed_next_to_file, reason))
     }
 
     /** The picker was closed without a copy: the dialog stays, the edit still waits. */
     fun pickerCancelled() {
         val current = warning ?: return
-        warning = current.copy(problem = "No copy was saved.")
+        warning = current.copy(problem = uiText(R.string.pdf_copy_not_saved))
     }
 
     /** The user chose Edit without a copy. */

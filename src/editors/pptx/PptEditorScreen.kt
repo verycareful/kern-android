@@ -69,6 +69,7 @@ import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.GoToPageDialog
+import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
@@ -98,6 +99,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 private const val PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
@@ -146,7 +149,7 @@ fun PptEditorScreen(
     var showSlides by rememberSaveable { mutableStateOf(false) }
 
     EditorChrome(
-        title = vm.fileName.ifBlank { "Presentation" },
+        title = vm.fileName.ifBlank { stringResource(R.string.ppt_default_title) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -243,64 +246,64 @@ private fun PptToolButtons(vm: PptEditorViewModel, onShowSlides: () -> Unit) {
 
     ToolbarButton(
         icon = KernIcons.Undo,
-        contentDescription = "Undo",
+        contentDescription = stringResource(R.string.common_undo),
         onClick = vm::undo,
         enabled = vm.canUndo,
     )
     ToolbarButton(
         icon = KernIcons.Redo,
-        contentDescription = "Redo",
+        contentDescription = stringResource(R.string.common_redo),
         onClick = vm::redo,
         enabled = vm.canRedo,
     )
     ToolbarSeparator()
     ToolbarButton(
         icon = KernIcons.Plus,
-        contentDescription = "Add slide",
+        contentDescription = stringResource(R.string.ppt_add_slide),
         onClick = { vm.showLayoutPicker = true },
     )
     ToolbarButton(
         icon = KernIcons.Text,
-        contentDescription = "Add text",
+        contentDescription = stringResource(R.string.ppt_add_text),
         onClick = vm::addTextBox,
     )
     ToolbarButton(
         icon = KernIcons.Slides,
-        contentDescription = "All slides",
+        contentDescription = stringResource(R.string.ppt_all_slides),
         onClick = onShowSlides,
     )
     ToolbarSeparator()
     ToolbarButton(
         icon = KernIcons.Bold,
-        contentDescription = "Bold",
+        contentDescription = stringResource(R.string.fmt_bold),
         onClick = vm::toggleBold,
         active = caret.bold,
         enabled = hasSelection,
     )
     ToolbarButton(
         icon = KernIcons.Italic,
-        contentDescription = "Italic",
+        contentDescription = stringResource(R.string.fmt_italic),
         onClick = vm::toggleItalic,
         active = caret.italic,
         enabled = hasSelection,
     )
     ToolbarButton(
         icon = KernIcons.Underline,
-        contentDescription = "Underline",
+        contentDescription = stringResource(R.string.fmt_underline),
         onClick = vm::toggleUnderline,
         active = caret.underline,
         enabled = hasSelection,
     )
     ToolbarButton(
         icon = KernIcons.FontSize,
-        contentDescription = "Font size",
+        contentDescription = stringResource(R.string.ppt_font_size_desc),
         onClick = { vm.showFontSizeSheet = true },
         label = sizeLabel,
         enabled = hasSelection,
     )
     ToolbarButton(
         icon = KernIcons.FontColor,
-        contentDescription = "Font color",
+        contentDescription = stringResource(R.string.ppt_font_color_desc),
         onClick = { vm.showColorSheet = true },
         active = caret.colorHex != null,
         enabled = hasSelection,
@@ -312,7 +315,7 @@ private fun PptToolButtons(vm: PptEditorViewModel, onShowSlides: () -> Unit) {
             TextAlign.Justify -> KernIcons.AlignJustify
             else -> KernIcons.AlignLeft
         },
-        contentDescription = "Paragraph alignment",
+        contentDescription = stringResource(R.string.ppt_para_align),
         onClick = { vm.showAlignSheet = true },
         enabled = hasSelection,
     )
@@ -332,15 +335,15 @@ private fun PptAlignPicker(
 ) {
     val colors = KernTheme.colors
     val horizontal = listOf(
-        Triple(TextAlign.Left, KernIcons.AlignLeft, "Left"),
-        Triple(TextAlign.Center, KernIcons.AlignCenter, "Center"),
-        Triple(TextAlign.Right, KernIcons.AlignRight, "Right"),
-        Triple(TextAlign.Justify, KernIcons.AlignJustify, "Justify"),
+        Triple(TextAlign.Left, KernIcons.AlignLeft, stringResource(R.string.ppt_align_left)),
+        Triple(TextAlign.Center, KernIcons.AlignCenter, stringResource(R.string.ppt_align_center)),
+        Triple(TextAlign.Right, KernIcons.AlignRight, stringResource(R.string.ppt_align_right)),
+        Triple(TextAlign.Justify, KernIcons.AlignJustify, stringResource(R.string.ppt_align_justify)),
     )
     val vertical = listOf(
-        Triple("t", KernIcons.AlignTop, "Top"),
-        Triple("ctr", KernIcons.AlignMiddle, "Middle"),
-        Triple("b", KernIcons.AlignBottom, "Bottom"),
+        Triple("t", KernIcons.AlignTop, stringResource(R.string.ppt_align_top)),
+        Triple("ctr", KernIcons.AlignMiddle, stringResource(R.string.ppt_align_middle)),
+        Triple("b", KernIcons.AlignBottom, stringResource(R.string.ppt_align_bottom)),
     )
 
     @Composable
@@ -370,13 +373,13 @@ private fun PptAlignPicker(
         )
     }
 
-    KernBottomSheet(onDismiss = onDismiss, title = "Alignment") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_align_title)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            heading("Paragraph")
+            heading(stringResource(R.string.ppt_align_paragraph))
             horizontal.forEach { (align, icon, label) ->
                 option(current == align || (current == null && align == TextAlign.Left), icon, label) { onPick(align) }
             }
-            heading("Text in box")
+            heading(stringResource(R.string.ppt_align_text_in_box))
             vertical.forEach { (anchor, icon, label) ->
                 option(currentAnchor == anchor || (currentAnchor == null && anchor == "t"), icon, label) { onPickAnchor(anchor) }
             }
@@ -485,7 +488,7 @@ private fun RailColumn(
 /** The slide picker, behind the Slides button rather than permanently on screen. */
 @Composable
 private fun SlidesSheet(vm: PptEditorViewModel, onDismiss: () -> Unit) {
-    KernBottomSheet(onDismiss = onDismiss, title = "Slides") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_slides_title)) {
         ThumbnailRail(vm, onPick = { index ->
             vm.goToSlide(index)
             onDismiss()
@@ -617,7 +620,7 @@ private fun SlideCanvas(vm: PptEditorViewModel, viewport: SlideViewport, modifie
                         val shapes = vm.currentShapes
                         if (shapes.isEmpty() && decorations.isEmpty()) {
                             Text(
-                                text = "Blank slide. Add a text box from the toolbar.",
+                                text = stringResource(R.string.ppt_blank_slide),
                                 style = KernType.body.copy(fontSize = SlideTextSize),
                                 color = (slideState?.textColorHex?.let { parseHex(it) } ?: Color.Black).copy(alpha = 0.5f),
                                 modifier = Modifier.align(Alignment.Center),
@@ -790,7 +793,7 @@ private fun BoxScope.SelectionHandles(
     ) {
         Icon(
             imageVector = KernIcons.Move,
-            contentDescription = "Move",
+            contentDescription = stringResource(R.string.ppt_move_handle),
             tint = colors.bg,
             modifier = Modifier.size(handle * 0.8f),
         )
@@ -852,27 +855,27 @@ private fun PageIndicator(vm: PptEditorViewModel, vertical: Boolean = false) {
     val previous = @Composable {
         KernIconButton(
             KernIcons.ChevronLeft,
-            "Previous slide",
+            stringResource(R.string.ppt_prev_slide),
             onClick = { vm.previousSlide() },
             enabled = vm.currentSlide > 0,
         )
     }
     val counter = @Composable {
         Text(
-            text = "${if (vm.slideCount == 0) 0 else vm.currentSlide + 1} / ${vm.slideCount}",
+            text = stringResource(R.string.ppt_slide_counter, if (vm.slideCount == 0) 0 else vm.currentSlide + 1, vm.slideCount),
             style = KernType.meta.copy(fontSize = 13.sp),
             color = colors.textMid,
             textAlign = TextAlign.Center,
             modifier = (if (vertical) Modifier else Modifier.width(PageIndicatorMinWidth))
                 .clip(RoundedCornerShape(KernRadius.innerSmall))
-                .clickable(enabled = vm.slideCount > 0, onClickLabel = "Go to slide") { goToOpen = true }
+                .clickable(enabled = vm.slideCount > 0, onClickLabel = stringResource(R.string.go_to_slide_title)) { goToOpen = true }
                 .padding(vertical = CounterTapPadding),
         )
     }
     val next = @Composable {
         KernIconButton(
             KernIcons.Chevron,
-            "Next slide",
+            stringResource(R.string.ppt_next_slide),
             onClick = { vm.nextSlide() },
             enabled = vm.currentSlide < vm.slideCount - 1,
         )
@@ -892,7 +895,7 @@ private fun PageIndicator(vm: PptEditorViewModel, vertical: Boolean = false) {
     }
     if (goToOpen) {
         GoToPageDialog(
-            unit = "slide",
+            unit = PageUnit.Slide,
             current = vm.currentSlide,
             total = vm.slideCount,
             onDismiss = { goToOpen = false },
@@ -960,7 +963,7 @@ private fun LayoutPickerSheet(
     val colors = KernTheme.colors
     KernBottomSheet(
         onDismiss = onDismiss,
-        title = "Choose Slide Layout",
+        title = stringResource(R.string.ppt_layout_title),
     ) {
         Column(
             modifier = Modifier
@@ -969,10 +972,10 @@ private fun LayoutPickerSheet(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val layouts = listOf(
-                PptDocument.PresetLayout.TITLE to "Title Slide",
-                PptDocument.PresetLayout.TITLE_AND_CONTENT to "Title & Content",
-                PptDocument.PresetLayout.SECTION_HEADER to "Section Header",
-                PptDocument.PresetLayout.BLANK to "Blank",
+                PptDocument.PresetLayout.TITLE to stringResource(R.string.ppt_layout_title_slide),
+                PptDocument.PresetLayout.TITLE_AND_CONTENT to stringResource(R.string.ppt_layout_title_content),
+                PptDocument.PresetLayout.SECTION_HEADER to stringResource(R.string.ppt_layout_section),
+                PptDocument.PresetLayout.BLANK to stringResource(R.string.ppt_layout_blank),
             )
             for ((layout, title) in layouts) {
                 Row(
@@ -1008,7 +1011,7 @@ private fun SlideActionSheet(
     val colors = KernTheme.colors
     KernBottomSheet(
         onDismiss = onDismiss,
-        title = "Slide ${slideIndex + 1} Actions",
+        title = stringResource(R.string.ppt_slide_actions_title, slideIndex + 1),
     ) {
         Column(
             modifier = Modifier
@@ -1016,15 +1019,15 @@ private fun SlideActionSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            ActionRow("Duplicate Slide", onClick = onDuplicate)
+            ActionRow(stringResource(R.string.ppt_action_duplicate), onClick = onDuplicate)
             if (slideIndex > 0) {
-                ActionRow("Move Left", onClick = onMoveLeft)
+                ActionRow(stringResource(R.string.ppt_action_move_left), onClick = onMoveLeft)
             }
             if (slideIndex < totalSlides - 1) {
-                ActionRow("Move Right", onClick = onMoveRight)
+                ActionRow(stringResource(R.string.ppt_action_move_right), onClick = onMoveRight)
             }
             if (totalSlides > 1) {
-                ActionRow("Delete Slide", isDestructive = true, onClick = onDelete)
+                ActionRow(stringResource(R.string.ppt_action_delete), isDestructive = true, onClick = onDelete)
             }
         }
     }
@@ -1063,7 +1066,7 @@ private fun PptSizePicker(
     onDismiss: () -> Unit,
 ) {
     val colors = KernTheme.colors
-    KernBottomSheet(onDismiss = onDismiss, title = "Font Size") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_font_size_title)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
             PptFontSizes.forEach { pt ->
                 val selected = current == pt
@@ -1076,7 +1079,7 @@ private fun PptSizePicker(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("${pt.roundToInt()} pt", style = KernType.body, color = if (selected) colors.accent else colors.text)
+                    Text(stringResource(R.string.fmt_font_size_pt, pt.roundToInt()), style = KernType.body, color = if (selected) colors.accent else colors.text)
                     if (selected) Text("✓", style = KernType.body, color = colors.accent)
                 }
             }
@@ -1091,7 +1094,7 @@ private fun PptColorPicker(
     onDismiss: () -> Unit,
 ) {
     val colors = KernTheme.colors
-    KernBottomSheet(onDismiss = onDismiss, title = "Font Color") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_font_color_title)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -1135,6 +1138,6 @@ private fun ZoomBadge(scale: Float, hue: Color, modifier: Modifier) {
             .background(colors.sunken)
             .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
-        Text("${(scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+        Text(stringResource(R.string.common_zoom_percent, (scale * 100).roundToInt()), style = KernType.meta, color = hue)
     }
 }

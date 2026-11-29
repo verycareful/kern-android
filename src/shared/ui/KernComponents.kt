@@ -48,6 +48,8 @@ import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.monogram
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 // ============================================================================
 // Shared Kern UI primitives. Built on the design tokens in shared.theme and
@@ -187,7 +189,7 @@ fun OnDevicePill(modifier: Modifier = Modifier) {
     ) {
         Icon(KernIcons.Shield, contentDescription = null, tint = colors.accent, modifier = Modifier.size(11.dp))
         Text(
-            "ON-DEVICE",
+            stringResource(R.string.on_device_pill),
             style = KernType.caption.copy(fontWeight = FontWeight.SemiBold, fontSize = 10.sp),
             color = colors.accent,
         )
@@ -290,7 +292,7 @@ fun KernTopBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) {
-                KernIconButton(KernIcons.Back, "Back", onBack, tint = colors.text)
+                KernIconButton(KernIcons.Back, stringResource(R.string.common_back), onBack, tint = colors.text)
                 Spacer(Modifier.width(2.dp))
             }
             Column(

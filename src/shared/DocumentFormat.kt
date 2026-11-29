@@ -1,22 +1,25 @@
 package dev.kern.shared
 
+import androidx.annotation.StringRes
+import dev.kern.R
+
 /**
  * Every file format Kern knows how to route. The browser and the "Open with"
  * intent handler both map an incoming file to one of these, which then selects
  * the editor destination in the NavHost.
  */
 enum class DocumentFormat(
-    val label: String,
+    @StringRes val labelRes: Int,
     val extensions: List<String>,
     val mimeTypes: List<String>,
 ) {
     CSV(
-        label = "CSV",
+        labelRes = R.string.format_csv,
         extensions = listOf("csv"),
         mimeTypes = listOf("text/csv", "text/comma-separated-values"),
     ),
     EXCEL(
-        label = "Excel",
+        labelRes = R.string.format_excel,
         extensions = listOf("xlsx", "xls"),
         mimeTypes = listOf(
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -24,7 +27,7 @@ enum class DocumentFormat(
         ),
     ),
     WORD(
-        label = "Word",
+        labelRes = R.string.format_word,
         extensions = listOf("docx", "doc"),
         mimeTypes = listOf(
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -32,7 +35,7 @@ enum class DocumentFormat(
         ),
     ),
     POWERPOINT(
-        label = "PowerPoint",
+        labelRes = R.string.format_powerpoint,
         extensions = listOf("pptx", "ppt"),
         mimeTypes = listOf(
             "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -40,22 +43,22 @@ enum class DocumentFormat(
         ),
     ),
     PDF(
-        label = "PDF",
+        labelRes = R.string.format_pdf,
         extensions = listOf("pdf"),
         mimeTypes = listOf("application/pdf"),
     ),
     EPUB(
-        label = "EPUB",
+        labelRes = R.string.format_epub,
         extensions = listOf("epub"),
         mimeTypes = listOf("application/epub+zip"),
     ),
     MARKDOWN(
-        label = "Markdown",
+        labelRes = R.string.format_markdown,
         extensions = listOf("md", "markdown", "mdown", "mkd", "mkdn", "mdwn", "mdx"),
         mimeTypes = listOf("text/markdown", "text/x-markdown"),
     ),
     TEXT(
-        label = "Text",
+        labelRes = R.string.format_text,
         extensions = listOf("txt", "text", "rst", "org"),
         mimeTypes = listOf("text/plain", "text/x-rst", "text/prs.fallenstein.rst", "text/org", "text/x-org"),
     );

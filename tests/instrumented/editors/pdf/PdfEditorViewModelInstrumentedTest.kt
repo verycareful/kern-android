@@ -15,6 +15,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.i18n.UiText
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 /** The first-edit warning, edit, undo, redo and save through the ViewModel, on a file opened by address. */
 @RunWith(AndroidJUnit4::class)
@@ -132,7 +135,7 @@ class PdfEditorViewModelInstrumentedTest {
         rotateFirstPage()
         onMain { vm.editWithoutCopy() }
         await("the edit") { vm.dirty }
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> result = ok to message } }
         await("the save") { result != null }
         assertEquals(true to null, result)
@@ -146,7 +149,7 @@ class PdfEditorViewModelInstrumentedTest {
 
     @Test
     fun saving_with_nothing_edited_changes_nothing() {
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> result = ok to message } }
         await("the save") { result != null }
         assertEquals(true to null, result)
@@ -160,11 +163,11 @@ class PdfEditorViewModelInstrumentedTest {
         await("the edit") { vm.dirty }
         pdf.appendBytes("\n% someone else\n".toByteArray())
         val theirs = pdf.readBytes()
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> result = ok to message } }
         await("the save") { result != null }
         assertFalse(result!!.first)
-        assertTrue(result!!.second!!.contains("changed outside Kern"))
+        assertEquals(uiText(R.string.pdf_save_changed_outside), result!!.second)
         assertArrayEquals(theirs, pdf.readBytes())
         assertTrue(vm.dirty)
     }

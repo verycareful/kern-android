@@ -51,6 +51,7 @@ import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.GoToPageDialog
+import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
@@ -58,6 +59,8 @@ import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.rememberZoomState
 import kotlin.math.roundToInt
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 private const val EPUB_MIME = "application/epub+zip"
 
@@ -70,7 +73,7 @@ fun EpubEditorScreen(
     val hue = KernTheme.formatColor(DocumentFormat.EPUB)
 
     EditorChrome(
-        title = vm.bookTitle.ifBlank { vm.fileName.ifBlank { "Book" } },
+        title = vm.bookTitle.ifBlank { vm.fileName.ifBlank { stringResource(R.string.epub_default_title) } },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -92,7 +95,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
     var tocOpen by remember { mutableStateOf(false) }
     var goToOpen by remember { mutableStateOf(false) }
     val chapterLabel = vm.chapterTitles().getOrNull(vm.currentChapter)?.takeIf { it.isNotBlank() }
-        ?: "Chapter ${vm.currentChapter + 1}"
+        ?: stringResource(R.string.epub_chapter_n, vm.currentChapter + 1)
 
     val scroll = rememberScrollState()
     // Every chapter opens at its beginning, however it was reached.
@@ -138,7 +141,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                     )
                     val blocks = vm.currentBlocks
                     if (blocks.isEmpty()) {
-                        Text("No readable text in this chapter.", style = KernType.body, color = colors.textMid)
+                        Text(stringResource(R.string.epub_no_text), style = KernType.body, color = colors.textMid)
                     } else {
                         blocks.forEachIndexed { position, block ->
                             val ranges = vm.matches.filter { it.key.chapter == vm.currentChapter && it.key.position == position }
@@ -163,7 +166,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                         .background(colors.sunken)
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
-                    Text("${(zoom.scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+                    Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
                 }
             }
         }
@@ -179,7 +182,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
     }
 
     if (tocOpen) {
-        KernBottomSheet(onDismiss = { tocOpen = false }, title = "Contents") {
+        KernBottomSheet(onDismiss = { tocOpen = false }, title = stringResource(R.string.epub_contents)) {
             vm.chapterTitles().forEachIndexed { i, title ->
                 val selected = i == vm.currentChapter
                 Row(
@@ -192,7 +195,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                 ) {
                     Text("${i + 1}".padStart(2, '0'), style = KernType.meta, color = if (selected) hue else colors.textDim)
                     Text(
-                        title,
+                        title.ifBlank { stringResource(R.string.epub_chapter_n, i + 1) },
                         style = KernType.body.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
                         color = if (selected) colors.text else colors.textMid,
                     )
@@ -204,7 +207,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
 
     if (goToOpen) {
         GoToPageDialog(
-            unit = "chapter",
+            unit = PageUnit.Chapter,
             current = vm.currentChapter,
             total = vm.chapterCount,
             onDismiss = { goToOpen = false },
@@ -235,18 +238,18 @@ private fun ChapterFooter(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        KernIconButton(KernIcons.ChevronLeft, "Previous chapter", onPrev, enabled = current > 0)
-        KernIconButton(KernIcons.List, "Table of contents", onToc, tint = hue)
+        KernIconButton(KernIcons.ChevronLeft, stringResource(R.string.epub_prev_chapter), onPrev, enabled = current > 0)
+        KernIconButton(KernIcons.List, stringResource(R.string.epub_toc), onToc, tint = hue)
         Text(
-            text = "${if (total == 0) 0 else current + 1} / $total",
+            text = stringResource(R.string.epub_counter, if (total == 0) 0 else current + 1, total),
             style = KernType.meta.copy(fontSize = 13.sp),
             color = colors.textMid,
             modifier = Modifier
                 .clip(RoundedCornerShape(KernRadius.innerSmall))
-                .clickable(enabled = total > 0, onClickLabel = "Go to chapter", onClick = onGoTo)
+                .clickable(enabled = total > 0, onClickLabel = stringResource(R.string.go_to_chapter_title), onClick = onGoTo)
                 .padding(horizontal = 10.dp, vertical = 6.dp),
         )
-        KernIconButton(KernIcons.Chevron, "Next chapter", onNext, enabled = current < total - 1)
+        KernIconButton(KernIcons.Chevron, stringResource(R.string.epub_next_chapter), onNext, enabled = current < total - 1)
     }
 }
 

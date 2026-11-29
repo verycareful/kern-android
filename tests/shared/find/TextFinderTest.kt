@@ -3,6 +3,7 @@ package dev.kern.shared.find
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.i18n.UiText
 
 /** Compiling the find field and finding and replacing in plain text. */
 class TextFinderTest {
@@ -28,7 +29,7 @@ class TextFinderTest {
     fun invalidRegex_isInvalidWithAMessage() {
         val result = FindQuery.compile("(abc", FindOptions(regex = true))
         assertTrue(result is FindQuery.Invalid)
-        assertTrue((result as FindQuery.Invalid).message.isNotBlank())
+        assertTrue(((result as FindQuery.Invalid).message as UiText.Verbatim).text.isNotBlank())
     }
 
     @Test

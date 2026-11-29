@@ -32,6 +32,8 @@ import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSegmented
 import dev.kern.shared.ui.KernToggle
 import dev.kern.shared.ui.SegmentItem
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 // The grouped Settings sections (Appearance, Accent, Files, Privacy, About). They
 // use the row/group primitives and shared constants from SettingsScreen.kt, the
@@ -44,12 +46,12 @@ internal fun AppearanceGroup(
     density: Density,
     onDensity: (Density) -> Unit,
 ) {
-    SettingsGroup("Appearance") {
+    SettingsGroup(stringResource(R.string.settings_group_appearance)) {
         val themeIcon = if (KernTheme.colors.dark) KernIcons.Moon else KernIcons.Sun
         SettingsRow(
             icon = themeIcon,
-            label = "Theme",
-            sublabel = "Applies to this device",
+            label = stringResource(R.string.settings_theme),
+            sublabel = stringResource(R.string.settings_theme_sub),
             trailing = {
                 KernSegmented(
                     items = ThemeMode.entries.map { SegmentItem(it.segmentLabel()) },
@@ -61,8 +63,8 @@ internal fun AppearanceGroup(
         KernDivider()
         SettingsRow(
             icon = KernIcons.List,
-            label = "Density",
-            sublabel = "Row height & spacing",
+            label = stringResource(R.string.settings_density),
+            sublabel = stringResource(R.string.settings_density_sub),
             trailing = {
                 KernSegmented(
                     items = Density.entries.map { SegmentItem(it.segmentLabel()) },
@@ -78,14 +80,14 @@ internal fun AppearanceGroup(
 @Composable
 internal fun AccentGroup(accent: AccentColor, onAccent: (AccentColor) -> Unit) {
     val colors = KernTheme.colors
-    SettingsGroup("Accent") {
+    SettingsGroup(stringResource(R.string.settings_group_accent)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = CardPadding, vertical = CardPadding)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = RowGap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Accent color", style = KernType.body, color = colors.text, modifier = Modifier.weight(1f))
-                TrailingMeta(accent.displayName)
+                Text(stringResource(R.string.settings_accent_color), style = KernType.body, color = colors.text, modifier = Modifier.weight(1f))
+                TrailingMeta(stringResource(accent.nameRes))
             }
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -112,7 +114,7 @@ private fun AccentSwatchButton(entry: AccentColor, selected: Boolean, onClick: (
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            Icon(KernIcons.Check, contentDescription = entry.displayName, tint = Color.White, modifier = Modifier.size(AccentCheckSize))
+            Icon(KernIcons.Check, contentDescription = stringResource(entry.nameRes), tint = Color.White, modifier = Modifier.size(AccentCheckSize))
         }
     }
 }
@@ -125,25 +127,25 @@ internal fun FilesGroup(
     onScanDownloads: (Boolean) -> Unit,
 ) {
     val colors = KernTheme.colors
-    SettingsGroup("Files & storage") {
+    SettingsGroup(stringResource(R.string.settings_group_files)) {
         SettingsRow(
             icon = KernIcons.Folder,
-            label = "Scan Documents",
+            label = stringResource(R.string.settings_scan_documents),
             sublabel = SCAN_DOCUMENTS_PATH,
             trailing = { KernToggle(checked = scanDocuments, onCheckedChange = onScanDocuments) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.Download,
-            label = "Scan Downloads",
+            label = stringResource(R.string.settings_scan_downloads),
             sublabel = SCAN_DOWNLOADS_PATH,
             trailing = { KernToggle(checked = scanDownloads, onCheckedChange = onScanDownloads) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.Doc,
-            label = "Open files in place",
-            sublabel = "No app folder, files never copied",
+            label = stringResource(R.string.settings_in_place),
+            sublabel = stringResource(R.string.settings_in_place_sub),
             trailing = { Icon(KernIcons.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(TrailingIconSize)) },
         )
     }
@@ -154,23 +156,23 @@ internal fun PrivacyGroup() {
     val colors = KernTheme.colors
     val grantedColor = KernTheme.formatColor(DocumentFormat.EXCEL)
     val (storageGranted, requestStorage) = rememberStorageAccess()
-    SettingsGroup("Privacy & permissions") {
+    SettingsGroup(stringResource(R.string.settings_group_privacy)) {
         // Locked off: Kern declares zero network permissions, so this is a guarantee, not a toggle.
         SettingsRow(
             icon = KernIcons.WifiOff,
-            label = "Network access",
-            sublabel = "Not requested, guaranteed offline",
+            label = stringResource(R.string.settings_network),
+            sublabel = stringResource(R.string.settings_network_sub),
             trailing = { KernToggle(checked = false, onCheckedChange = {}, locked = true) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.Lock,
-            label = "Storage access",
-            sublabel = if (storageGranted) "Documents & Downloads (scoped)" else "Tap to grant all-files access",
+            label = stringResource(R.string.settings_storage),
+            sublabel = stringResource(if (storageGranted) R.string.settings_storage_scoped else R.string.settings_storage_grant),
             onClick = if (storageGranted) null else requestStorage,
             trailing = {
                 TrailingMeta(
-                    if (storageGranted) PERMISSION_GRANTED else "NOT GRANTED",
+                    stringResource(if (storageGranted) R.string.settings_granted else R.string.settings_not_granted),
                     color = if (storageGranted) grantedColor else colors.danger,
                     bold = true,
                 )
@@ -179,8 +181,8 @@ internal fun PrivacyGroup() {
         KernDivider()
         SettingsRow(
             icon = KernIcons.Info,
-            label = "Analytics & telemetry",
-            sublabel = "None collected",
+            label = stringResource(R.string.settings_analytics),
+            sublabel = stringResource(R.string.settings_analytics_sub),
             trailing = { KernToggle(checked = false, onCheckedChange = {}, locked = true) },
         )
     }
@@ -189,33 +191,33 @@ internal fun PrivacyGroup() {
 @Composable
 internal fun AboutGroup(onShowLicense: () -> Unit, onShowNotices: () -> Unit) {
     val context = LocalContext.current
-    SettingsGroup("About") {
+    SettingsGroup(stringResource(R.string.settings_group_about)) {
         SettingsRow(
             icon = KernIcons.Info,
-            label = "Version",
-            sublabel = "Alpha",
+            label = stringResource(R.string.settings_version),
+            sublabel = stringResource(R.string.settings_version_alpha),
             trailing = { TrailingMeta(APP_VERSION, color = KernTheme.colors.textDim) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.Doc,
-            label = "License",
-            sublabel = "Tap to read the full text",
+            label = stringResource(R.string.settings_license),
+            sublabel = stringResource(R.string.settings_license_sub),
             onClick = onShowLicense,
             trailing = { TrailingMeta(LICENSE_LABEL) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.List,
-            label = "Notices",
-            sublabel = "Licences of the open source software in Kern",
+            label = stringResource(R.string.settings_notices),
+            sublabel = stringResource(R.string.settings_notices_sub),
             onClick = onShowNotices,
             trailing = { TrailingIcon(KernIcons.Chevron) },
         )
         KernDivider()
         SettingsRow(
             icon = KernIcons.Github,
-            label = "Source code",
+            label = stringResource(R.string.settings_source),
             sublabel = SOURCE_URL,
             onClick = { openUrl(context, SOURCE_URL) },
             trailing = { TrailingIcon(KernIcons.Link) },
@@ -223,7 +225,7 @@ internal fun AboutGroup(onShowLicense: () -> Unit, onShowNotices: () -> Unit) {
         KernDivider()
         SettingsRow(
             icon = KernIcons.Page,
-            label = "PDF engine",
+            label = stringResource(R.string.settings_pdf_engine),
             sublabel = "kernkraft, AGPL-3.0",
             onClick = { openUrl(context, KERNKRAFT_URL) },
             trailing = { TrailingIcon(KernIcons.Chevron) },
@@ -231,13 +233,19 @@ internal fun AboutGroup(onShowLicense: () -> Unit, onShowNotices: () -> Unit) {
     }
 }
 
-private fun ThemeMode.segmentLabel(): String = when (this) {
-    ThemeMode.LIGHT -> "Light"
-    ThemeMode.DARK -> "Dark"
-    ThemeMode.AUTO -> "Auto"
-}
+@Composable
+private fun ThemeMode.segmentLabel(): String = stringResource(
+    when (this) {
+        ThemeMode.LIGHT -> R.string.theme_light
+        ThemeMode.DARK -> R.string.theme_dark
+        ThemeMode.AUTO -> R.string.theme_auto
+    },
+)
 
-private fun Density.segmentLabel(): String = when (this) {
-    Density.COMPACT -> "Compact"
-    Density.COZY -> "Cozy"
-}
+@Composable
+private fun Density.segmentLabel(): String = stringResource(
+    when (this) {
+        Density.COMPACT -> R.string.density_compact
+        Density.COZY -> R.string.density_cozy
+    },
+)

@@ -2,6 +2,8 @@ package dev.kern.editors.pdf
 
 import kotlin.math.max
 import kotlin.math.min
+import androidx.annotation.StringRes
+import dev.kern.R
 
 /**
  * The glyphs of one page in reading order, for choosing text to mark. A glyph is addressed by
@@ -188,18 +190,18 @@ object InkStroke {
 }
 
 /** The pen's width, in PDF points (1/72 inch). */
-enum class InkWidth(val label: String, val points: Double) {
-    Thin("Thin", 1.5),
-    Medium("Medium", 3.0),
-    Thick("Thick", 6.0),
+enum class InkWidth(@StringRes val labelRes: Int, val points: Double) {
+    Thin(R.string.pdf_ink_thin, 1.5),
+    Medium(R.string.pdf_ink_medium, 3.0),
+    Thick(R.string.pdf_ink_thick, 6.0),
 }
 
 /** The colours offered for markup and ink, as red, green, blue from 0 to 1. */
-enum class MarkColour(val label: String, val red: Double, val green: Double, val blue: Double) {
-    Yellow("Yellow", 1.0, 0.92, 0.0),
-    Green("Green", 0.35, 0.85, 0.35),
-    Blue("Blue", 0.3, 0.6, 1.0),
-    Pink("Pink", 1.0, 0.45, 0.7),
-    Red("Red", 0.9, 0.15, 0.15),
-    Black("Black", 0.0, 0.0, 0.0),
+enum class MarkColour(@StringRes val labelRes: Int, val red: Double, val green: Double, val blue: Double) {
+    Yellow(R.string.pdf_colour_yellow, 1.0, 0.92, 0.0),
+    Green(R.string.pdf_colour_green, 0.35, 0.85, 0.35),
+    Blue(R.string.pdf_colour_blue, 0.3, 0.6, 1.0),
+    Pink(R.string.pdf_colour_pink, 1.0, 0.45, 0.7),
+    Red(R.string.pdf_colour_red, 0.9, 0.15, 0.15),
+    Black(R.string.pdf_colour_black, 0.0, 0.0, 0.0),
 }

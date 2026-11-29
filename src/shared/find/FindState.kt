@@ -6,6 +6,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /**
  * What the find bar holds: whether it is open, the find and replace fields, the two
@@ -110,7 +115,7 @@ class FindState {
 }
 
 /** A note under the find field. */
-data class FindMessage(val text: String, val isError: Boolean)
+data class FindMessage(val text: UiText, val isError: Boolean)
 
 /**
  * An editor's side of the find bar. The bar reads [find] and [matchCount] and calls the
@@ -132,7 +137,7 @@ interface FindTarget {
     val supportsOptions: Boolean get() = true
 
     /** Set when this document cannot be searched on this device; the bar shows it and disables the field. */
-    val unavailableReason: String? get() = null
+    val unavailableReason: UiText? get() = null
 
     fun replaceCurrent() {}
 
@@ -142,10 +147,9 @@ interface FindTarget {
 /** Shared wording for the replace results the bar shows. */
 object FindMessages {
     /** How many matches a replace changed; [deleted] when the replacement was empty. */
-    fun replaced(count: Int, deleted: Boolean = false): FindMessage {
-        val verb = if (deleted) "Deleted" else "Replaced"
-        return FindMessage(if (count == 1) "$verb 1 match" else "$verb $count matches", isError = false)
-    }
+    fun replaced(count: Int, deleted: Boolean = false): FindMessage =
+        FindMessage(uiQuantity(if (deleted) R.plurals.find_deleted else R.plurals.find_replaced, count), isError = false)
 
-    fun failed(error: Throwable) = FindMessage(error.message ?: "Could not replace", isError = true)
+    fun failed(error: Throwable) =
+        FindMessage(error.message?.let(::uiVerbatim) ?: uiText(R.string.find_replace_failed), isError = true)
 }

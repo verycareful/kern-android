@@ -25,6 +25,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.UiTextException
 
 /**
  * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
@@ -47,7 +52,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var loading by mutableStateOf(true)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
     var markdown by mutableStateOf(false)
         private set
@@ -132,7 +137,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
@@ -142,7 +147,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     DocumentIo.tryPersist(ctx, decoded)
                     val name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    require(bytes.size <= MAX_FILE_BYTES) { "This file is too large to edit here (over 8 MB)." }
+                    if (bytes.size > MAX_FILE_BYTES) throw UiTextException(uiText(R.string.text_file_too_large), "The file is over 8 MB")
                     Loaded(name, TextDocument.decode(bytes), isMarkdown(format, name))
                 }
             }
@@ -159,7 +164,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 loading = false
                 if (markdown) showPreview()
             }.onFailure {
-                error = it.message ?: "Could not open the file."
+                error = (it as? UiTextException)?.text ?: it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_file)
                 loading = false
             }
         }
@@ -205,8 +210,8 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun redo() = state.undoState.redo()
 
     /** Writes back to the original URI. */
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         val text = state.text.toString()
         write(target, text) { ok, msg ->
             if (ok) savedText = text
@@ -215,17 +220,17 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     /** Writes a copy to a user-chosen URI (Save as). */
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) =
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) =
         write(target, state.text.toString(), onResult)
 
-    private fun write(target: Uri, text: String, onResult: (ok: Boolean, message: String?) -> Unit) {
-        val doc = document ?: run { onResult(false, "Nothing to save."); return }
+    private fun write(target: Uri, text: String, onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val doc = document ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         val ctx = getApplication<Application>()
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, doc.encode(text)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
         }
     }
 

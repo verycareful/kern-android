@@ -67,6 +67,9 @@ import dev.kern.shared.ui.KernIcons
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 
 private val TileMinWidth = 104.dp
 private val TileRenderWidth = 128.dp
@@ -79,9 +82,9 @@ private const val FRAME_MS = 16L
 private const val DRAGGED_ALPHA = 0.4f
 
 internal const val TILE_TAG_PREFIX = "organise-page-"
-internal const val ROTATE_LEFT_LABEL = "Rotate left"
-internal const val ROTATE_RIGHT_LABEL = "Rotate right"
-internal const val DELETE_LABEL = "Delete"
+internal const val ROTATE_LEFT_TAG = "organise-rotate-left"
+internal const val ROTATE_RIGHT_TAG = "organise-rotate-right"
+internal const val DELETE_TAG = "organise-delete"
 internal const val CONFIRM_DELETE_TAG = "organise-confirm-delete"
 
 /**
@@ -134,21 +137,21 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
     val allSelected = count > 0 && selected.size == count
     val gridHeight = (LocalConfiguration.current.screenHeightDp * SHEET_GRID_SCREEN_FRACTION).dp
 
-    KernBottomSheet(onDismiss = onDismiss, title = "Organise pages") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.pdf_tool_organise)) {
         Row(
             Modifier.fillMaxWidth().padding(start = 22.dp, end = 12.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                if (selected.isEmpty()) "Tap pages to select. Press and hold a page, then drag it to move it."
-                else "${selected.size} selected",
+                if (selected.isEmpty()) stringResource(R.string.organise_hint)
+                else pluralStringResource(R.plurals.organise_selected, selected.size, selected.size),
                 style = KernType.caption,
                 color = colors.textMid,
                 modifier = Modifier.weight(1f),
             )
             if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = colors.accent, strokeWidth = 2.dp)
             TextButton(onClick = { selected = if (selected.isEmpty()) (0 until count).toSet() else emptySet() }) {
-                Text(if (selected.isEmpty()) "Select all" else "Clear", color = colors.accent)
+                Text(stringResource(if (selected.isEmpty()) R.string.organise_select_all else R.string.organise_clear), color = colors.accent)
             }
         }
 
@@ -185,7 +188,7 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
 
         if (allSelected) {
             Text(
-                "A PDF keeps at least one page, so not every page can be deleted.",
+                stringResource(R.string.organise_keep_one),
                 style = KernType.caption,
                 color = colors.textDim,
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp),
@@ -196,13 +199,13 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceEvenly,
         ) {
             val any = selected.isNotEmpty() && !busy
-            ActionButton(KernIcons.RotateLeft, ROTATE_LEFT_LABEL, enabled = any) {
+            ActionButton(KernIcons.RotateLeft, stringResource(R.string.organise_rotate_left), ROTATE_LEFT_TAG, enabled = any) {
                 vm.requestEdit(PageOrder.rotate(selected, PageOrder.ROTATE_LEFT))
             }
-            ActionButton(KernIcons.RotateRight, ROTATE_RIGHT_LABEL, enabled = any) {
+            ActionButton(KernIcons.RotateRight, stringResource(R.string.organise_rotate_right), ROTATE_RIGHT_TAG, enabled = any) {
                 vm.requestEdit(PageOrder.rotate(selected, PageOrder.ROTATE_RIGHT))
             }
-            ActionButton(KernIcons.Trash, DELETE_LABEL, enabled = !busy && PageOrder.canRemove(count, selected), danger = true) {
+            ActionButton(KernIcons.Trash, stringResource(R.string.organise_delete), DELETE_TAG, enabled = !busy && PageOrder.canRemove(count, selected), danger = true) {
                 confirmDelete = true
             }
         }
@@ -213,8 +216,8 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             containerColor = colors.surface,
-            title = { Text(if (pages.size == 1) "Delete 1 page?" else "Delete ${pages.size} pages?") },
-            text = { Text("They are removed from this PDF. Undo brings them back.") },
+            title = { Text(pluralStringResource(R.plurals.organise_delete_title, pages.size, pages.size)) },
+            text = { Text(stringResource(R.string.organise_delete_body)) },
             confirmButton = {
                 TextButton(modifier = Modifier.testTag(CONFIRM_DELETE_TAG), onClick = {
                     confirmDelete = false
@@ -222,9 +225,9 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
                         selected = emptySet()
                         vm.requestEdit(PageOrder.remove(pages))
                     }
-                }) { Text("Delete", color = colors.danger) }
+                }) { Text(stringResource(R.string.organise_delete), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel", color = colors.accent) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_cancel), color = colors.accent) } },
         )
     }
 }
@@ -252,6 +255,7 @@ private fun PageTile(
         selected -> BorderStroke(2.dp, colors.accent)
         else -> BorderStroke(1.dp, colors.borderSoft)
     }
+    val pageDescription = stringResource(R.string.pdf_page_description, index + 1)
     Box(
         Modifier
             .testTag("$TILE_TAG_PREFIX$index")
@@ -261,8 +265,8 @@ private fun PageTile(
             .clip(RoundedCornerShape(KernRadius.pdfPage))
             .background(colors.sunken)
             .border(border, RoundedCornerShape(KernRadius.pdfPage))
-            .semantics { this.selected = selected; contentDescription = "Page ${index + 1}" }
-            .clickable(onClickLabel = if (selected) "Deselect" else "Select", onClick = onToggle),
+            .semantics { this.selected = selected; contentDescription = pageDescription }
+            .clickable(onClickLabel = stringResource(if (selected) R.string.organise_deselect else R.string.organise_select), onClick = onToggle),
     ) {
         picture?.let {
             Image(
@@ -301,7 +305,7 @@ private fun PageTile(
 }
 
 @Composable
-private fun ActionButton(icon: ImageVector, label: String, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
+private fun ActionButton(icon: ImageVector, label: String, tag: String, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
     val colors = KernTheme.colors
     val tint: Color = when {
         !enabled -> colors.textDim.copy(alpha = 0.45f)
@@ -313,7 +317,7 @@ private fun ActionButton(icon: ImageVector, label: String, enabled: Boolean, dan
             .clip(RoundedCornerShape(KernRadius.iconButton))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 8.dp)
-            .testTag(label),
+            .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(22.dp))

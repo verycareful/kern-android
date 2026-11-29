@@ -3,6 +3,9 @@ package dev.kern.shared.find
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Finding and replacing across spreadsheet cells and sheets. */
 class GridSearchTest {
@@ -42,7 +45,7 @@ class GridSearchTest {
         )
         assertEquals(4, result.replaced)
         assertEquals(0, result.skippedCells)
-        assertEquals("Replaced 4 matches", GridSearch.replacedMessage(result).text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 4), GridSearch.replacedMessage(result).text)
     }
 
     @Test
@@ -51,7 +54,10 @@ class GridSearchTest {
         assertEquals(mapOf(CellRef(0, 0, 0) to "owl"), result.values)
         assertEquals(1, result.replaced)
         assertEquals(1, result.skippedCells)
-        assertEquals("Replaced 1 match, skipped 1 formula cell", GridSearch.replacedMessage(result).text)
+        assertEquals(
+            uiText(R.string.find_replaced_and_skipped, uiQuantity(R.plurals.find_replaced, 1), uiQuantity(R.plurals.find_skipped_formula_cells, 1)),
+            GridSearch.replacedMessage(result).text,
+        )
     }
 
     @Test

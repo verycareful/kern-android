@@ -72,6 +72,9 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import kotlin.math.roundToInt
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 
 private const val DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -90,7 +93,7 @@ fun WordEditorScreen(
     var showAlign by remember { mutableStateOf(false) }
 
     EditorChrome(
-        title = vm.fileName.ifBlank { "Document" },
+        title = vm.fileName.ifBlank { stringResource(R.string.word_default_title) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -167,32 +170,34 @@ private fun WordToolbar(
     val style = vm.activeStyle()
     val props = vm.activeParaProps()
     val enabled = vm.canFormat()
-    val sizeLabel = style?.sizePt?.let { "${it.roundToInt()}" } ?: "Size"
-    val kindLabel = when (props?.kind) {
-        WordDocument.Kind.TITLE -> "Title"
-        WordDocument.Kind.HEADING1 -> "H1"
-        WordDocument.Kind.HEADING2 -> "H2"
-        WordDocument.Kind.BODY, null -> "Body"
-    }
+    val sizeLabel = style?.sizePt?.let { "${it.roundToInt()}" } ?: stringResource(R.string.word_size_label)
+    val kindLabel = stringResource(
+        when (props?.kind) {
+            WordDocument.Kind.TITLE -> R.string.word_kind_title
+            WordDocument.Kind.HEADING1 -> R.string.word_kind_h1
+            WordDocument.Kind.HEADING2 -> R.string.word_kind_h2
+            WordDocument.Kind.BODY, null -> R.string.word_kind_body
+        },
+    )
 
     EditorToolbar {
-        ToolbarButton(KernIcons.Undo, "Undo", onClick = vm::undo, enabled = vm.canUndo)
-        ToolbarButton(KernIcons.Redo, "Redo", onClick = vm::redo, enabled = vm.canRedo)
+        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo)
+        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Bold, "Bold", onClick = vm::toggleBold, active = style?.bold == true, enabled = enabled)
-        ToolbarButton(KernIcons.Italic, "Italic", onClick = vm::toggleItalic, active = style?.italic == true, enabled = enabled)
-        ToolbarButton(KernIcons.Underline, "Underline", onClick = vm::toggleUnderline, active = style?.underline == true, enabled = enabled)
-        ToolbarButton(KernIcons.Strikethrough, "Strikethrough", onClick = vm::toggleStrike, active = style?.strike == true, enabled = enabled)
+        ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), onClick = vm::toggleBold, active = style?.bold == true, enabled = enabled)
+        ToolbarButton(KernIcons.Italic, stringResource(R.string.fmt_italic), onClick = vm::toggleItalic, active = style?.italic == true, enabled = enabled)
+        ToolbarButton(KernIcons.Underline, stringResource(R.string.fmt_underline), onClick = vm::toggleUnderline, active = style?.underline == true, enabled = enabled)
+        ToolbarButton(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), onClick = vm::toggleStrike, active = style?.strike == true, enabled = enabled)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.FontSize, "Font size", onClick = onSize, label = sizeLabel, enabled = enabled)
-        ToolbarButton(KernIcons.FontColor, "Text colour", onClick = onColor, active = style?.colorHex != null, enabled = enabled)
+        ToolbarButton(KernIcons.FontSize, stringResource(R.string.word_font_size), onClick = onSize, label = sizeLabel, enabled = enabled)
+        ToolbarButton(KernIcons.FontColor, stringResource(R.string.word_text_colour), onClick = onColor, active = style?.colorHex != null, enabled = enabled)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Text, "Paragraph style", onClick = onStyles, label = kindLabel, enabled = enabled)
-        ToolbarButton(KernIcons.AlignLeft, "Alignment", onClick = onAlign, enabled = enabled)
-        ToolbarButton(KernIcons.Bullet, "Bullet list", onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
-        ToolbarButton(KernIcons.NumberedList, "Numbered list", onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
-        ToolbarButton(KernIcons.IndentIncrease, "Increase indent", onClick = vm::increaseIndent, enabled = enabled)
-        ToolbarButton(KernIcons.IndentDecrease, "Decrease indent", onClick = vm::decreaseIndent, enabled = enabled)
+        ToolbarButton(KernIcons.Text, stringResource(R.string.word_paragraph_style), onClick = onStyles, label = kindLabel, enabled = enabled)
+        ToolbarButton(KernIcons.AlignLeft, stringResource(R.string.word_alignment), onClick = onAlign, enabled = enabled)
+        ToolbarButton(KernIcons.Bullet, stringResource(R.string.word_bullet_list), onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
+        ToolbarButton(KernIcons.NumberedList, stringResource(R.string.word_numbered_list), onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
+        ToolbarButton(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), onClick = vm::increaseIndent, enabled = enabled)
+        ToolbarButton(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), onClick = vm::decreaseIndent, enabled = enabled)
     }
 }
 
@@ -282,7 +287,12 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     Spacer(Modifier.height(16.dp))
                 }
                 Text(
-                    "Page 1 of 1 · ${vm.blocks.size} blocks · ${vm.totalWordCount} words · ${vm.totalCharCount} chars",
+                    listOf(
+                        stringResource(R.string.word_status_page),
+                        pluralStringResource(R.plurals.word_status_blocks, vm.blocks.size, vm.blocks.size),
+                        pluralStringResource(R.plurals.word_status_words, vm.totalWordCount, vm.totalWordCount),
+                        pluralStringResource(R.plurals.word_status_chars, vm.totalCharCount, vm.totalCharCount),
+                    ).joinToString(" \u00b7 "),
                     style = KernType.caption,
                     color = colors.textMid,
                     textAlign = TextAlign.Center,
@@ -299,7 +309,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     .background(colors.sunken)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
-                Text("${(zoom.scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+                Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
             }
         }
     }
@@ -428,15 +438,19 @@ private fun TablePreviewCard(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                "Table · ${rows.size} rows × ${rows.firstOrNull()?.size ?: 0} cols",
+                stringResource(
+                    R.string.word_table_summary,
+                    pluralStringResource(R.plurals.word_table_rows, rows.size, rows.size),
+                    (rows.firstOrNull()?.size ?: 0).let { pluralStringResource(R.plurals.word_table_cols, it, it) },
+                ),
                 style = KernType.meta,
                 color = colors.textMid,
             )
             ToolbarButton(
                 icon = KernIcons.Table,
-                contentDescription = "Edit Table",
+                contentDescription = stringResource(R.string.word_table_edit),
                 onClick = onEditTable,
-                label = "Edit Table",
+                label = stringResource(R.string.word_table_edit),
             )
         }
         Box(
@@ -473,7 +487,7 @@ private fun TablePreviewCard(
                 }
                 if (rows.size > 6) {
                     Box(Modifier.padding(6.dp)) {
-                        Text("+ ${rows.size - 6} more rows", style = KernType.caption, color = colors.textDim)
+                        Text(pluralStringResource(R.plurals.word_table_more_rows, rows.size - 6, rows.size - 6), style = KernType.caption, color = colors.textDim)
                     }
                 }
             }
@@ -494,7 +508,7 @@ private fun TableEditorSheet(
 
     KernBottomSheet(
         onDismiss = onDismiss,
-        title = "Edit Table (${grid.size} × ${grid.firstOrNull()?.size ?: 0})",
+        title = stringResource(R.string.word_table_editor_title, grid.size, grid.firstOrNull()?.size ?: 0),
     ) {
         Column(
             modifier = Modifier
@@ -520,7 +534,7 @@ private fun TableEditorSheet(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
-                        "R${selectedRow + 1}:C${selectedCol + 1}",
+                        stringResource(R.string.word_cell_ref, selectedRow + 1, selectedCol + 1),
                         style = KernType.meta,
                         color = colors.accent,
                         fontWeight = FontWeight.SemiBold,
@@ -538,7 +552,7 @@ private fun TableEditorSheet(
                     modifier = Modifier.weight(1f),
                     decorationBox = { inner ->
                         if (activeCellText.isEmpty()) {
-                            Text("Cell text...", color = colors.textDim, fontSize = 14.sp)
+                            Text(stringResource(R.string.word_cell_hint), color = colors.textDim, fontSize = 14.sp)
                         }
                         inner()
                     },
@@ -553,16 +567,16 @@ private fun TableEditorSheet(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ToolbarButton(KernIcons.Plus, "Add Row Above", onClick = { vm.insertTableRow(selectedRow) }, label = "+Row Above")
-                    ToolbarButton(KernIcons.Plus, "Add Row Below", onClick = { vm.insertTableRow(selectedRow + 1) }, label = "+Row Below")
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label))
                     if (grid.size > 1) {
-                        ToolbarButton(KernIcons.Trash, "Delete Row", onClick = { vm.deleteTableRow(selectedRow) }, label = "-Row")
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label))
                     }
                     ToolbarSeparator()
-                    ToolbarButton(KernIcons.Plus, "Add Col Left", onClick = { vm.insertTableColumn(selectedCol) }, label = "+Col Left")
-                    ToolbarButton(KernIcons.Plus, "Add Col Right", onClick = { vm.insertTableColumn(selectedCol + 1) }, label = "+Col Right")
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(selectedCol) }, label = stringResource(R.string.word_col_left_label))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(selectedCol + 1) }, label = stringResource(R.string.word_col_right_label))
                     if ((grid.firstOrNull()?.size ?: 0) > 1) {
-                        ToolbarButton(KernIcons.Trash, "Delete Col", onClick = { vm.deleteTableColumn(selectedCol) }, label = "-Col")
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label))
                     }
                 }
             }
@@ -626,9 +640,9 @@ private fun TableEditorSheet(
             ) {
                 ToolbarButton(
                     icon = KernIcons.Check,
-                    contentDescription = "Save and Close",
+                    contentDescription = stringResource(R.string.word_table_done_desc),
                     onClick = vm::saveTableEditor,
-                    label = "Done",
+                    label = stringResource(R.string.word_table_done_label),
                     active = true,
                 )
             }
@@ -654,7 +668,7 @@ private fun ImageView(block: WordDocument.ImageBlock, scale: Float) {
         ) {
             Image(
                 bitmap = bitmap,
-                contentDescription = block.fileName ?: "Embedded Image",
+                contentDescription = block.fileName ?: stringResource(R.string.word_image_fallback),
                 modifier = Modifier
                     .clip(RoundedCornerShape(KernRadius.innerSmall))
                     .heightIn(max = (260 * scale).dp),
@@ -666,11 +680,11 @@ private fun ImageView(block: WordDocument.ImageBlock, scale: Float) {
 @Composable
 private fun WordSizePicker(current: Float?, onPick: (Float?) -> Unit, onDismiss: () -> Unit) {
     val colors = KernTheme.colors
-    KernBottomSheet(onDismiss = onDismiss, title = "Font size") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_font_size)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Default", selected = current == null, onClick = { onPick(null) })
+            OptionRow(stringResource(R.string.word_size_default), selected = current == null, onClick = { onPick(null) })
             FontSizes.forEach { pt ->
-                OptionRow("${pt.roundToInt()} pt", selected = current == pt, onClick = { onPick(pt) })
+                OptionRow(stringResource(R.string.fmt_font_size_pt, pt.roundToInt()), selected = current == pt, onClick = { onPick(pt) })
             }
         }
     }
@@ -678,24 +692,24 @@ private fun WordSizePicker(current: Float?, onPick: (Float?) -> Unit, onDismiss:
 
 @Composable
 private fun WordStylePicker(current: WordDocument.Kind, onPick: (WordDocument.Kind) -> Unit, onDismiss: () -> Unit) {
-    KernBottomSheet(onDismiss = onDismiss, title = "Paragraph style") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_paragraph_style)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Title", selected = current == WordDocument.Kind.TITLE, onClick = { onPick(WordDocument.Kind.TITLE) })
-            OptionRow("Heading 1", selected = current == WordDocument.Kind.HEADING1, onClick = { onPick(WordDocument.Kind.HEADING1) })
-            OptionRow("Heading 2", selected = current == WordDocument.Kind.HEADING2, onClick = { onPick(WordDocument.Kind.HEADING2) })
-            OptionRow("Body Text", selected = current == WordDocument.Kind.BODY, onClick = { onPick(WordDocument.Kind.BODY) })
+            OptionRow(stringResource(R.string.word_kind_title), selected = current == WordDocument.Kind.TITLE, onClick = { onPick(WordDocument.Kind.TITLE) })
+            OptionRow(stringResource(R.string.word_style_h1), selected = current == WordDocument.Kind.HEADING1, onClick = { onPick(WordDocument.Kind.HEADING1) })
+            OptionRow(stringResource(R.string.word_style_h2), selected = current == WordDocument.Kind.HEADING2, onClick = { onPick(WordDocument.Kind.HEADING2) })
+            OptionRow(stringResource(R.string.word_style_body), selected = current == WordDocument.Kind.BODY, onClick = { onPick(WordDocument.Kind.BODY) })
         }
     }
 }
 
 @Composable
 private fun WordAlignPicker(current: WordDocument.Align, onPick: (WordDocument.Align) -> Unit, onDismiss: () -> Unit) {
-    KernBottomSheet(onDismiss = onDismiss, title = "Text alignment") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_align_title)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Left Align", selected = current == WordDocument.Align.START, onClick = { onPick(WordDocument.Align.START) })
-            OptionRow("Center Align", selected = current == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
-            OptionRow("Right Align", selected = current == WordDocument.Align.END, onClick = { onPick(WordDocument.Align.END) })
-            OptionRow("Justify", selected = current == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
+            OptionRow(stringResource(R.string.word_align_left), selected = current == WordDocument.Align.START, onClick = { onPick(WordDocument.Align.START) })
+            OptionRow(stringResource(R.string.word_align_center), selected = current == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
+            OptionRow(stringResource(R.string.word_align_right), selected = current == WordDocument.Align.END, onClick = { onPick(WordDocument.Align.END) })
+            OptionRow(stringResource(R.string.word_align_justify), selected = current == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
         }
     }
 }

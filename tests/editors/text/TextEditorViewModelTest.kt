@@ -18,6 +18,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -205,7 +208,7 @@ class TextEditorViewModelTest {
         vm.find.replacement = "\$2\$1"
         vm.replaceAll()
         assertEquals("1a 22b 333c", vm.state.text.toString())
-        assertEquals("Replaced 3 matches", vm.find.message?.text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 3), vm.find.message?.text)
         vm.undo()
         assertEquals("a1 b22 c333", vm.state.text.toString())
     }
@@ -216,7 +219,7 @@ class TextEditorViewModelTest {
         vm.find.query = " cat"
         vm.replaceAll()
         assertEquals("a, a", vm.state.text.toString())
-        assertEquals("Deleted 2 matches", vm.find.message?.text)
+        assertEquals(uiQuantity(R.plurals.find_deleted, 2), vm.find.message?.text)
     }
 
     @Test

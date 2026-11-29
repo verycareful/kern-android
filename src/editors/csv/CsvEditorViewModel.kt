@@ -24,6 +24,10 @@ import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /**
  * Holds the editable CSV grid and drives load/save/export. File I/O runs off the
@@ -84,7 +88,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
         private set
     var dirty by mutableStateOf(false)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
     var selectedRow by mutableIntStateOf(0)
         private set
@@ -109,7 +113,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
@@ -128,7 +132,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
                 selectedCol = 0
                 loading = false
             }.onFailure {
-                error = it.message ?: "Could not open the file."
+                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_file)
                 loading = false
             }
         }
@@ -198,8 +202,8 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
     }
 
     /** Writes back to the original URI. */
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         write(target) { ok, msg ->
             if (ok) dirty = false
             onResult(ok, msg)
@@ -207,16 +211,16 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
     }
 
     /** Writes a copy to a user-chosen URI (Save as). */
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) = write(target, onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
         val snapshot = rows.map { it.toList() }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeText(ctx, target, CsvDocument.toCsv(snapshot)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
         }
     }
 }

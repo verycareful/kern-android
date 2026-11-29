@@ -28,6 +28,8 @@ import org.openxmlformats.schemas.drawingml.x2006.main.STTextAlignType
 import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.openxmlformats.schemas.presentationml.x2006.main.CTShape
 import org.openxmlformats.schemas.presentationml.x2006.main.STPlaceholderType
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 class PptDocumentTest {
 
@@ -299,7 +301,7 @@ class PptDocumentTest {
         assertFalse(picture.fillsShape)
         assertTrue(picture.bytes.contentEquals(image))
         assertEquals(listOf(listOf("a", "b"), listOf("c", "d")), (decorations[1] as PptDocument.TableDecoration).rows)
-        assertEquals("Grouped shapes", (decorations[2] as PptDocument.UnsupportedDecoration).label)
+        assertEquals(uiText(R.string.ppt_unsupported_group), (decorations[2] as PptDocument.UnsupportedDecoration).label)
     }
 
     // applyRunsToShape, through applyEditsAndSerialize

@@ -85,6 +85,8 @@ import dev.kern.shared.ui.SheetActionRow
 import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.math.roundToInt
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * Home screen: a browser over the documents in Documents + Downloads (ADR 003).
@@ -153,13 +155,14 @@ fun FileBrowserScreen(
         }
     }
 
+    val unsupportedText = stringResource(R.string.browser_unsupported_type)
     val pickLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         val mime = context.contentResolver.getType(uri)
         val format = DocumentFormat.resolve(mime, DocumentIo.displayName(context, uri))
-        if (format == null) scope.launch { snackbar.showSnackbar("Unsupported file type") }
+        if (format == null) scope.launch { snackbar.showSnackbar(unsupportedText) }
         else {
             DocumentIo.tryPersist(context, uri)
             onOpenDocument(format, Uri.encode(uri.toString()))
@@ -179,7 +182,7 @@ fun FileBrowserScreen(
             ExtendedFloatingActionButton(
                 onClick = { pickLauncher.launch(arrayOf("*/*")) },
                 icon = { Icon(KernIcons.Plus, contentDescription = null) },
-                text = { Text("Open file") },
+                text = { Text(stringResource(R.string.browser_open_file)) },
                 containerColor = KernTheme.colors.accent,
                 contentColor = KernTheme.colors.accentOn,
                 shape = RoundedCornerShape(KernRadius.fab),
@@ -231,19 +234,21 @@ fun FileBrowserScreen(
     infoDoc?.let { doc -> FileInfoDialog(doc) { infoDoc = null } }
 
     deleteDoc?.let { doc ->
+        val deletedText = stringResource(R.string.browser_deleted)
+        val deleteFailedText = stringResource(R.string.browser_delete_failed)
         AlertDialog(
             onDismissRequest = { deleteDoc = null },
             containerColor = KernTheme.colors.surface,
-            title = { Text("Delete file?") },
-            text = { Text("\"${doc.name}\" will be permanently deleted from this device. This cannot be undone.") },
+            title = { Text(stringResource(R.string.browser_delete_title)) },
+            text = { Text(stringResource(R.string.browser_delete_body, doc.name)) },
             confirmButton = {
                 TextButton(onClick = {
                     val ok = vm.delete(doc)
                     deleteDoc = null
-                    scope.launch { snackbar.showSnackbar(if (ok) "Deleted" else "Could not delete the file") }
-                }) { Text("Delete", color = KernTheme.colors.danger) }
+                    scope.launch { snackbar.showSnackbar(if (ok) deletedText else deleteFailedText) }
+                }) { Text(stringResource(R.string.browser_delete), color = KernTheme.colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { deleteDoc = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { deleteDoc = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
@@ -272,10 +277,10 @@ private fun BrowserHeader(
         )
         OnDevicePill(Modifier.padding(start = 10.dp))
         Spacer(Modifier.weight(1f))
-        KernIconButton(KernIcons.Settings, "Settings", onOpenSettings)
+        KernIconButton(KernIcons.Settings, stringResource(R.string.browser_settings), onOpenSettings)
         KernIconButton(
             if (layoutIsList) KernIcons.Grid else KernIcons.List,
-            "Toggle layout",
+            stringResource(R.string.browser_toggle_layout),
             onToggleLayout,
         )
     }
@@ -284,7 +289,7 @@ private fun BrowserHeader(
 @Composable
 private fun BrowserTabs(view: BrowserView, onSelect: (BrowserView) -> Unit) {
     KernSegmented(
-        items = listOf(SegmentItem("Recent"), SegmentItem("All files")),
+        items = listOf(SegmentItem(stringResource(R.string.browser_recent)), SegmentItem(stringResource(R.string.browser_all_files))),
         selectedIndex = if (view == BrowserView.RECENT) 0 else 1,
         onSelect = { onSelect(if (it == 0) BrowserView.RECENT else BrowserView.ALL) },
         fillWidth = true,
@@ -308,7 +313,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
         Icon(KernIcons.Search, contentDescription = null, tint = colors.textMid, modifier = Modifier.size(19.dp))
         Box(Modifier.weight(1f).padding(horizontal = 10.dp)) {
             if (query.isEmpty()) {
-                Text("Search Documents & Downloads", color = colors.textMid, style = KernType.body.copy(fontWeight = FontWeight.Normal))
+                Text(stringResource(R.string.browser_search_hint), color = colors.textMid, style = KernType.body.copy(fontWeight = FontWeight.Normal))
             }
             BasicTextField(
                 value = query,
@@ -320,7 +325,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
             )
         }
         if (query.isNotEmpty()) {
-            KernIconButton(KernIcons.Close, "Clear", { onChange("") }, iconSize = 18.dp)
+            KernIconButton(KernIcons.Close, stringResource(R.string.browser_clear_search), { onChange("") }, iconSize = 18.dp)
         }
     }
 }
@@ -333,10 +338,10 @@ private fun FilterChipsRow(filter: DocumentFormat?, onSelect: (DocumentFormat?) 
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            BrowserFilterChip(label = "All", color = null, active = filter == null) { onSelect(null) }
+            BrowserFilterChip(label = stringResource(R.string.browser_filter_all), color = null, active = filter == null) { onSelect(null) }
         }
         items(DocumentFormat.entries) { fmt ->
-            BrowserFilterChip(label = fmt.label, color = KernTheme.formatColor(fmt), active = filter == fmt) { onSelect(fmt) }
+            BrowserFilterChip(label = stringResource(fmt.labelRes), color = KernTheme.formatColor(fmt), active = filter == fmt) { onSelect(fmt) }
         }
     }
 }
@@ -375,7 +380,7 @@ private fun RecentView(vm: FileBrowserViewModel, onOpen: (ScannedDoc) -> Unit, o
     val pad = KernTheme.density.screenPadding
     Column(Modifier.fillMaxSize()) {
         if (pinned.isNotEmpty() && vm.query.isBlank()) {
-            SectionLabel("Pinned", Modifier.padding(start = pad, end = pad, top = 16.dp, bottom = 8.dp))
+            SectionLabel(stringResource(R.string.browser_pinned), Modifier.padding(start = pad, end = pad, top = 16.dp, bottom = 8.dp))
             LazyRow(
                 contentPadding = PaddingValues(horizontal = pad),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -386,7 +391,7 @@ private fun RecentView(vm: FileBrowserViewModel, onOpen: (ScannedDoc) -> Unit, o
             }
         }
         SectionLabel(
-            "Recent",
+            stringResource(R.string.browser_recent),
             Modifier.padding(start = pad, end = pad, top = 16.dp, bottom = 8.dp),
             trailing = { Text("${recent.size}", style = KernType.meta, color = KernTheme.colors.textDim) },
         )
@@ -414,7 +419,11 @@ private fun AllView(
     val pad = KernTheme.density.screenPadding
     Column(Modifier.fillMaxSize()) {
         SectionLabel(
-            "${vm.filter?.label ?: "All files"}  ·  ${docs.size}",
+            stringResource(
+                R.string.browser_section_count,
+                vm.filter?.let { stringResource(it.labelRes) } ?: stringResource(R.string.browser_all_files),
+                docs.size,
+            ),
             Modifier.padding(start = pad, end = pad, top = 14.dp, bottom = 8.dp),
             trailing = {
                 Row(
@@ -428,7 +437,7 @@ private fun AllView(
                         tint = colors.accent,
                         modifier = Modifier.size(14.dp),
                     )
-                    Text(vm.sort.label, style = KernType.meta, color = colors.textMid)
+                    Text(stringResource(vm.sort.labelRes), style = KernType.meta, color = colors.textMid)
                 }
             },
         )
@@ -488,7 +497,11 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(doc.format.monogram, style = KernType.meta.copy(fontWeight = FontWeight.SemiBold), color = hue)
                 Text(
-                    "  ·  ${prettySize(doc.size)}  ·  ${prettyDate(doc.modified)}${if (doc.viewOnly) "  ·  view" else ""}",
+                    stringResource(
+                        if (doc.viewOnly) R.string.browser_row_meta_view_only else R.string.browser_row_meta,
+                        prettySize(doc.size),
+                        prettyDate(doc.modified),
+                    ),
                     style = KernType.meta,
                     color = colors.textMid,
                     maxLines = 1,
@@ -497,9 +510,9 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
             }
         }
         if (pinned) {
-            Icon(KernIcons.StarFilled, contentDescription = "Pinned", tint = colors.accent, modifier = Modifier.size(15.dp).padding(end = 2.dp))
+            Icon(KernIcons.StarFilled, contentDescription = stringResource(R.string.browser_pinned), tint = colors.accent, modifier = Modifier.size(15.dp).padding(end = 2.dp))
         }
-        KernIconButton(KernIcons.More, "More", { onMore(doc) })
+        KernIconButton(KernIcons.More, stringResource(R.string.browser_more), { onMore(doc) })
     }
 }
 
@@ -530,7 +543,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
             if (pinned) {
                 Icon(
                     KernIcons.StarFilled,
-                    contentDescription = "Pinned",
+                    contentDescription = stringResource(R.string.browser_pinned),
                     tint = colors.accent,
                     modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(15.dp),
                 )
@@ -538,7 +551,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
             if (doc.viewOnly) {
                 Icon(
                     KernIcons.Lock,
-                    contentDescription = "View only",
+                    contentDescription = stringResource(R.string.browser_view_only),
                     tint = colors.textMid,
                     modifier = Modifier.align(Alignment.TopStart).padding(8.dp).size(14.dp),
                 )
@@ -548,7 +561,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
             Column(Modifier.weight(1f).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)) {
                 Text(doc.name, style = KernType.body.copy(fontSize = 13.sp), color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    "${prettySize(doc.size)}  ·  ${prettyDate(doc.modified)}",
+                    stringResource(R.string.browser_card_meta, prettySize(doc.size), prettyDate(doc.modified)),
                     style = KernType.caption,
                     color = colors.textMid,
                     maxLines = 1,
@@ -556,7 +569,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
-            KernIconButton(KernIcons.More, "More", { onMore(doc) }, iconSize = 18.dp)
+            KernIconButton(KernIcons.More, stringResource(R.string.browser_more), { onMore(doc) }, iconSize = 18.dp)
         }
     }
 }
@@ -581,14 +594,13 @@ private fun EmptyState(searching: Boolean, query: String, modifier: Modifier = M
             )
         }
         Text(
-            if (searching) "No matches" else "No documents yet",
+            stringResource(if (searching) R.string.browser_empty_no_matches else R.string.browser_empty_none),
             style = KernType.sectionTitle,
             color = colors.text,
             modifier = Modifier.padding(top = 14.dp),
         )
         Text(
-            if (searching) "Nothing in Documents or Downloads matches \"$query\"."
-            else "Files you open from your file manager will appear here. Kern reads them in place: nothing is copied or uploaded.",
+            if (searching) stringResource(R.string.browser_empty_no_matches_body, query) else stringResource(R.string.browser_empty_none_body),
             style = KernType.body.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Normal),
             color = colors.textMid,
             textAlign = TextAlign.Center,
@@ -611,27 +623,27 @@ private fun PermissionGate(onGrant: () -> Unit, onPickFile: () -> Unit) {
         ) {
             Icon(KernIcons.Shield, contentDescription = null, tint = colors.accent, modifier = Modifier.size(30.dp))
         }
-        Text("Storage access needed", style = KernType.sectionTitle, color = colors.text, modifier = Modifier.padding(top = 14.dp))
+        Text(stringResource(R.string.browser_storage_title), style = KernType.sectionTitle, color = colors.text, modifier = Modifier.padding(top = 14.dp))
         Text(
-            "Kern lists documents from your Documents and Downloads folders and edits them in place. It never copies your files and has no network access.",
+            stringResource(R.string.browser_storage_body),
             style = KernType.body.copy(fontWeight = FontWeight.Normal),
             color = colors.textMid,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp),
         )
-        TextButton(onClick = onGrant, modifier = Modifier.padding(top = 16.dp)) { Text("Grant access", color = colors.accent) }
-        TextButton(onClick = onPickFile) { Text("Or open a single file", color = colors.textMid) }
+        TextButton(onClick = onGrant, modifier = Modifier.padding(top = 16.dp)) { Text(stringResource(R.string.browser_grant_access), color = colors.accent) }
+        TextButton(onClick = onPickFile) { Text(stringResource(R.string.browser_open_single_file), color = colors.textMid) }
     }
 }
 
 @Composable
 private fun SortSheet(vm: FileBrowserViewModel, onClose: () -> Unit) {
-    KernBottomSheet(onDismiss = onClose, title = "Sort by") {
+    KernBottomSheet(onDismiss = onClose, title = stringResource(R.string.browser_sort_title)) {
         for (key in SortKey.entries) {
             val selected = vm.sort == key
             SheetActionRow(
                 icon = if (selected && !vm.sortAscending) KernIcons.ArrowDown else KernIcons.ArrowUp,
-                label = key.label,
+                label = stringResource(key.labelRes),
                 sublabel = if (selected) sortDirectionLabel(key, vm.sortAscending) else null,
                 onClick = { vm.pickSort(key) },
                 trailing = {
@@ -642,7 +654,7 @@ private fun SortSheet(vm: FileBrowserViewModel, onClose: () -> Unit) {
             )
         }
         Text(
-            "Tap the active field again to reverse direction.",
+            stringResource(R.string.browser_sort_hint),
             style = KernType.caption,
             color = KernTheme.colors.textDim,
             modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp),
@@ -651,12 +663,14 @@ private fun SortSheet(vm: FileBrowserViewModel, onClose: () -> Unit) {
     }
 }
 
-private fun sortDirectionLabel(key: SortKey, ascending: Boolean): String = when (key) {
-    SortKey.RECENT -> if (ascending) "Oldest first" else "Newest first"
-    SortKey.NAME -> if (ascending) "A to Z" else "Z to A"
-    SortKey.SIZE -> if (ascending) "Smallest first" else "Largest first"
-    SortKey.TYPE -> if (ascending) "A to Z" else "Z to A"
-}
+@Composable
+private fun sortDirectionLabel(key: SortKey, ascending: Boolean): String = stringResource(
+    when (key) {
+        SortKey.RECENT -> if (ascending) R.string.sort_oldest_first else R.string.sort_newest_first
+        SortKey.NAME, SortKey.TYPE -> if (ascending) R.string.sort_a_to_z else R.string.sort_z_to_a
+        SortKey.SIZE -> if (ascending) R.string.sort_smallest_first else R.string.sort_largest_first
+    },
+)
 
 @Composable
 private fun ActionsSheet(
@@ -670,15 +684,15 @@ private fun ActionsSheet(
     onClose: () -> Unit,
 ) {
     KernBottomSheet(onDismiss = onClose, title = doc.name) {
-        SheetActionRow(KernIcons.Doc, "Open", onOpen)
+        SheetActionRow(KernIcons.Doc, stringResource(R.string.browser_action_open), onOpen)
         SheetActionRow(
             if (pinned) KernIcons.StarFilled else KernIcons.Star,
-            if (pinned) "Unpin" else "Pin to top",
+            stringResource(if (pinned) R.string.browser_action_unpin else R.string.browser_action_pin),
             onTogglePin,
         )
-        SheetActionRow(KernIcons.Share, "Share a copy", onShare)
-        SheetActionRow(KernIcons.Info, "File info", onInfo)
-        SheetActionRow(KernIcons.Trash, "Delete", onDelete, danger = true)
+        SheetActionRow(KernIcons.Share, stringResource(R.string.browser_action_share), onShare)
+        SheetActionRow(KernIcons.Info, stringResource(R.string.browser_action_info), onInfo)
+        SheetActionRow(KernIcons.Trash, stringResource(R.string.browser_delete), onDelete, danger = true)
         Spacer(Modifier.height(12.dp))
     }
 }
@@ -688,14 +702,14 @@ private fun FileInfoDialog(doc: ScannedDoc, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = KernTheme.colors.surface,
-        confirmButton = { TextButton(onClick = onClose) { Text("Close", color = KernTheme.colors.accent) } },
+        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.common_close), color = KernTheme.colors.accent) } },
         title = { Text(doc.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column {
-                InfoLine("Type", doc.format.label)
-                InfoLine("Size", prettySize(doc.size))
-                InfoLine("Modified", prettyDate(doc.modified))
-                InfoLine("Location", File(doc.path).parent ?: doc.path)
+                InfoLine(stringResource(R.string.info_type), stringResource(doc.format.labelRes))
+                InfoLine(stringResource(R.string.info_size), prettySize(doc.size))
+                InfoLine(stringResource(R.string.info_modified), prettyDate(doc.modified))
+                InfoLine(stringResource(R.string.info_location), File(doc.path).parent ?: doc.path)
             }
         },
     )
@@ -719,16 +733,18 @@ private fun shareDoc(context: android.content.Context, doc: ScannedDoc) {
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    context.startActivity(Intent.createChooser(send, "Share a copy"))
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.browser_action_share)))
 }
 
+@Composable
 private fun prettySize(bytes: Long): String {
-    if (bytes < 1024) return "$bytes B"
+    if (bytes < 1024) return stringResource(R.string.size_bytes, bytes)
     val kb = bytes / 1024.0
-    if (kb < 1024) return "${kb.roundToInt()} KB"
+    if (kb < 1024) return stringResource(R.string.size_kb, kb.roundToInt())
     val mb = kb / 1024.0
-    return if (mb < 1024) String.format("%.1f MB", mb) else String.format("%.1f GB", mb / 1024.0)
+    return if (mb < 1024) stringResource(R.string.size_mb, mb) else stringResource(R.string.size_gb, mb / 1024.0)
 }
 
+@Composable
 private fun prettyDate(ms: Long): String =
     DateUtils.getRelativeTimeSpanString(ms, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()

@@ -38,6 +38,11 @@ import androidx.compose.material3.Text
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.asString
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
 
 /** An sRGB hex string, with or without a hash, as a colour; six digits are opaque. */
 internal fun parseHex(hex: String): Color {
@@ -104,12 +109,12 @@ private fun PictureDecorationView(
     if (bitmap == null) {
         // A format Android cannot decode, EMF and WMF being the common ones in a deck
         // authored on Windows. Saying so beats an empty rectangle.
-        UnsupportedDecorationView("Unsupported image", modifier)
+        UnsupportedDecorationView(uiText(R.string.ppt_unsupported_image), modifier)
         return
     }
     Image(
         bitmap = bitmap,
-        contentDescription = picture.fileName ?: "Slide image",
+        contentDescription = picture.fileName ?: stringResource(R.string.ppt_slide_image),
         // A fill covers its shape and is cropped; a placed picture is framed to its own
         // proportions and must not be.
         contentScale = if (picture.fillsShape) ContentScale.Crop else ContentScale.Fit,
@@ -129,7 +134,7 @@ private fun GeometryDecorationView(
     modifier: Modifier,
 ) {
     if (shape.preset !in PptShapeGeometry.supported) {
-        UnsupportedDecorationView("Shape: ${shape.preset}", modifier)
+        UnsupportedDecorationView(uiText(R.string.ppt_unsupported_shape, shape.preset), modifier)
         return
     }
     val outline = shape.outline?.let { parseHex(it.colorHex) to it.width }
@@ -228,7 +233,7 @@ private fun TableDecorationView(
  * appearing to have lost content.
  */
 @Composable
-private fun UnsupportedDecorationView(label: String, modifier: Modifier) {
+private fun UnsupportedDecorationView(label: UiText, modifier: Modifier) {
     val colors = KernTheme.colors
     Box(
         modifier = modifier
@@ -246,7 +251,7 @@ private fun UnsupportedDecorationView(label: String, modifier: Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label,
+            text = label.asString(),
             style = KernType.meta.copy(fontSize = DecorationLabelSize),
             color = colors.textDim,
             textAlign = TextAlign.Center,

@@ -48,7 +48,7 @@
     var label = document.createElement("span");
     label.className = "image-missing";
     var alt = img.getAttribute("alt");
-    label.textContent = "Image not available offline" + (alt ? ": " + alt : "");
+    label.textContent = (document.documentElement.dataset.imageMissing || "") + (alt ? ": " + alt : "");
     img.replaceWith(label);
   }
 

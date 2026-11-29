@@ -13,6 +13,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 class AnnotationSelectionModelTest {
 
@@ -115,16 +118,16 @@ class AnnotationSelectionModelTest {
     fun a_mark_whose_text_is_locked_or_that_has_no_name_takes_no_note() {
         val locked = annotation(PdfAnnotationKind.Highlight, flags = 4L or (1L shl 9))
         assertFalse(AnnotationSelectionModel.actionsOf(locked).editText)
-        assertEquals("The text of this highlight is locked in the file.", AnnotationSelectionModel.actionsOf(locked).limit)
+        assertEquals(uiText(R.string.pdf_annot_text_locked_highlight), AnnotationSelectionModel.actionsOf(locked).limit)
         assertFalse(AnnotationSelectionModel.actionsOf(annotation(PdfAnnotationKind.Underline, id = null)).editText)
     }
 
     @Test
     fun the_chip_says_add_note_for_a_mark_with_none_and_edit_for_one_that_has_text() {
-        assertEquals("Edit text", AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Note)))
-        assertEquals("Add note", AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Highlight)))
-        assertEquals("Add note", AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Highlight, contents = "  ")))
-        assertEquals("Edit note", AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.StrikeOut, contents = "why")))
+        assertEquals(uiText(R.string.pdf_chip_edit_text), AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Note)))
+        assertEquals(uiText(R.string.pdf_chip_add_note), AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Highlight)))
+        assertEquals(uiText(R.string.pdf_chip_add_note), AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.Highlight, contents = "  ")))
+        assertEquals(uiText(R.string.pdf_chip_edit_note), AnnotationSelectionModel.noteChipLabel(annotation(PdfAnnotationKind.StrikeOut, contents = "why")))
     }
 
     @Test
@@ -140,7 +143,7 @@ class AnnotationSelectionModelTest {
         val actions = AnnotationSelectionModel.actionsOf(stamp)
         assertTrue(actions.delete)
         assertFalse(actions.recolour || actions.move || actions.editText)
-        assertTrue(actions.limit!!.contains("Stamp"))
+        assertEquals(uiText(R.string.pdf_annot_foreign, uiVerbatim("Stamp")), actions.limit)
     }
 
     @Test
@@ -174,7 +177,7 @@ class AnnotationSelectionModelTest {
     fun a_locked_annotation_can_be_read_but_not_recoloured_moved_deleted_or_have_its_text_changed() {
         val actions = AnnotationSelectionModel.actionsOf(annotation(PdfAnnotationKind.Note, flags = 4 or 128))
         assertFalse(actions.recolour || actions.move || actions.delete || actions.editText)
-        assertTrue(actions.limit!!.contains("locked"))
+        assertEquals(uiText(R.string.pdf_annot_locked), actions.limit)
     }
 
     @Test
@@ -182,7 +185,7 @@ class AnnotationSelectionModelTest {
         val actions = AnnotationSelectionModel.actionsOf(annotation(PdfAnnotationKind.Note, flags = 4 or 512))
         assertTrue(actions.recolour && actions.move && actions.delete)
         assertFalse(actions.editText)
-        assertTrue(actions.limit!!.contains("text of this note is locked"))
+        assertEquals(uiText(R.string.pdf_annot_text_locked_note), actions.limit)
     }
 
     @Test
@@ -219,9 +222,9 @@ class AnnotationSelectionModelTest {
 
     @Test
     fun an_annotation_is_named_for_what_it_is() {
-        assertEquals("Note", AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Note)))
-        assertEquals("Drawing", AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Ink)))
-        assertEquals("Strikeout", AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.StrikeOut)))
-        assertEquals("Stamp", AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Other("Stamp"))))
+        assertEquals(uiText(R.string.pdf_kind_note), AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Note)))
+        assertEquals(uiText(R.string.pdf_kind_drawing), AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Ink)))
+        assertEquals(uiText(R.string.pdf_kind_strikeout), AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.StrikeOut)))
+        assertEquals(uiVerbatim("Stamp"), AnnotationSelectionModel.nameOf(annotation(PdfAnnotationKind.Other("Stamp"))))
     }
 }

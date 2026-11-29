@@ -66,6 +66,8 @@ import dev.kern.shared.ui.rememberAutoHide
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.editors.text.MarkdownFormatting.Inline
 import dev.kern.editors.text.MarkdownFormatting.LineMark
+import androidx.compose.ui.res.stringResource
+import dev.kern.R
 
 private const val MARKDOWN_MIME = "text/markdown"
 private const val TEXT_MIME = "text/plain"
@@ -88,7 +90,7 @@ fun TextEditorScreen(
     val editing = vm.mode == TextEditorViewModel.Mode.EDIT
 
     EditorChrome(
-        title = vm.fileName.ifBlank { format.label },
+        title = vm.fileName.ifBlank { stringResource(format.labelRes) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -125,7 +127,7 @@ fun TextEditorScreen(
 @Composable
 private fun ModeSwitch(vm: TextEditorViewModel, onSwitch: () -> Unit) {
     KernSegmented(
-        items = listOf(SegmentItem("Edit", KernIcons.Pen), SegmentItem("Preview", KernIcons.Preview)),
+        items = listOf(SegmentItem(stringResource(R.string.text_mode_edit), KernIcons.Pen), SegmentItem(stringResource(R.string.text_mode_preview), KernIcons.Preview)),
         selectedIndex = if (vm.mode == TextEditorViewModel.Mode.EDIT) 0 else 1,
         onSelect = {
             if (it == 0) vm.showEditor() else vm.showPreview()
@@ -210,30 +212,30 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
 private fun SourceToolbar(vm: TextEditorViewModel) {
     val undo = vm.state.undoState
     EditorToolbar(Modifier.imePadding()) {
-        ToolbarButton(KernIcons.Undo, "Undo", vm::undo, enabled = undo.canUndo)
-        ToolbarButton(KernIcons.Redo, "Redo", vm::redo, enabled = undo.canRedo)
+        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = undo.canUndo)
+        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = undo.canRedo)
         if (!vm.markdown) return@EditorToolbar
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Bold, "Bold", { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.BOLD) } })
-        ToolbarButton(KernIcons.Italic, "Italic", { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.ITALIC) } })
-        ToolbarButton(KernIcons.Strikethrough, "Strikethrough", {
+        ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.BOLD) } })
+        ToolbarButton(KernIcons.Italic, stringResource(R.string.fmt_italic), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.ITALIC) } })
+        ToolbarButton(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), {
             vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.STRIKETHROUGH) }
         })
-        ToolbarButton(KernIcons.Code, "Inline code", { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.CODE) } })
+        ToolbarButton(KernIcons.Code, stringResource(R.string.md_inline_code), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.CODE) } })
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Heading, "Heading", { vm.apply(MarkdownFormatting::heading) })
-        ToolbarButton(KernIcons.Bullet, "Bulleted list", { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.BULLET) } })
-        ToolbarButton(KernIcons.NumberedList, "Numbered list", {
+        ToolbarButton(KernIcons.Heading, stringResource(R.string.md_heading), { vm.apply(MarkdownFormatting::heading) })
+        ToolbarButton(KernIcons.Bullet, stringResource(R.string.md_bulleted_list), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.BULLET) } })
+        ToolbarButton(KernIcons.NumberedList, stringResource(R.string.md_numbered_list), {
             vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.NUMBERED) }
         })
-        ToolbarButton(KernIcons.Checklist, "Task list", { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.TASK) } })
-        ToolbarButton(KernIcons.Quote, "Quote", { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.QUOTE) } })
+        ToolbarButton(KernIcons.Checklist, stringResource(R.string.md_task_list), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.TASK) } })
+        ToolbarButton(KernIcons.Quote, stringResource(R.string.md_quote), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.QUOTE) } })
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Link, "Link", { vm.apply(MarkdownFormatting::link) })
-        ToolbarButton(KernIcons.Image, "Image", { vm.apply(MarkdownFormatting::image) })
-        ToolbarButton(KernIcons.CodeBlock, "Code block", { vm.apply(MarkdownFormatting::codeBlock) })
-        ToolbarButton(KernIcons.Table, "Table", { vm.apply(MarkdownFormatting::table) })
-        ToolbarButton(KernIcons.Rule, "Horizontal rule", { vm.apply(MarkdownFormatting::horizontalRule) })
+        ToolbarButton(KernIcons.Link, stringResource(R.string.md_link), { vm.apply(MarkdownFormatting::link) })
+        ToolbarButton(KernIcons.Image, stringResource(R.string.md_image), { vm.apply(MarkdownFormatting::image) })
+        ToolbarButton(KernIcons.CodeBlock, stringResource(R.string.md_code_block), { vm.apply(MarkdownFormatting::codeBlock) })
+        ToolbarButton(KernIcons.Table, stringResource(R.string.md_table), { vm.apply(MarkdownFormatting::table) })
+        ToolbarButton(KernIcons.Rule, stringResource(R.string.md_rule), { vm.apply(MarkdownFormatting::horizontalRule) })
     }
 }
 

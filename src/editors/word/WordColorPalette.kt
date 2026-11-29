@@ -36,6 +36,8 @@ import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.SectionLabel
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 private fun hexOf(c: Color): String = "%06X".format(c.toArgb() and 0xFFFFFF)
 
@@ -71,7 +73,7 @@ fun WordColorPicker(
         onDismiss()
     }
 
-    KernBottomSheet(onDismiss = onDismiss, title = "Text colour") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_text_colour)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -98,21 +100,21 @@ fun WordColorPicker(
                         .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
                     contentAlignment = Alignment.Center,
                 ) { Text("A", style = KernType.chip, color = colors.textMid) }
-                Text("Automatic (default)", style = KernType.body, color = colors.text)
+                Text(stringResource(R.string.word_color_automatic), style = KernType.body, color = colors.text)
             }
 
-            SectionLabel("Brand")
+            SectionLabel(stringResource(R.string.word_color_brand))
             SwatchGrid(BrandPalette, current, ::pick)
 
-            SectionLabel("Palette")
+            SectionLabel(stringResource(R.string.word_color_palette))
             SwatchGrid(GeneralPalette, current, ::pick)
 
             if (recent.isNotEmpty()) {
-                SectionLabel("Recent")
+                SectionLabel(stringResource(R.string.word_color_recent))
                 SwatchGrid(recent, current, ::pick)
             }
 
-            SectionLabel("Custom")
+            SectionLabel(stringResource(R.string.word_color_custom))
             customSlots.forEachIndexed { index, slot ->
                 CustomSlotRow(
                     existing = slot,
@@ -200,11 +202,11 @@ private fun CustomSlotRow(
                 .clickable { if (!onApply(text)) invalid = true }
                 .padding(horizontal = 14.dp, vertical = 9.dp),
         ) {
-            Text("Set", style = KernType.chip, color = if (preview != null) colors.accent else colors.textDim)
+            Text(stringResource(R.string.word_color_set), style = KernType.chip, color = if (preview != null) colors.accent else colors.textDim)
         }
     }
     if (invalid) {
         Spacer(Modifier.size(2.dp))
-        Text("Enter a hex like 2E68C4", style = KernType.caption, color = colors.danger)
+        Text(stringResource(R.string.word_color_invalid), style = KernType.caption, color = colors.danger)
     }
 }

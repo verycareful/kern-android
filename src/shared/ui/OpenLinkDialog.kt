@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.LocalContext
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * Links a document can hand to another app. Kern itself never touches the network: a
@@ -29,7 +31,7 @@ object ExternalLinks {
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, "No app can open this link", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.open_link_none), Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -45,7 +47,7 @@ fun OpenLinkDialog(link: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.surface,
-        title = { Text("Open link?") },
+        title = { Text(stringResource(R.string.open_link_title)) },
         text = { Text(link, style = KernType.meta.copy(fontFamily = PlexMonoFamily), color = colors.text) },
         confirmButton = {
             TextButton(
@@ -53,8 +55,8 @@ fun OpenLinkDialog(link: String, onDismiss: () -> Unit) {
                     onDismiss()
                     ExternalLinks.open(context, link)
                 },
-            ) { Text("Open", color = colors.accent) }
+            ) { Text(stringResource(R.string.open_link_open), color = colors.accent) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = colors.textMid) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
     )
 }
