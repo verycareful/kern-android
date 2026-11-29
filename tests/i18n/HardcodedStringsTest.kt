@@ -233,6 +233,14 @@ class HardcodedStringsTest {
             "*|EPUB" to "file type badge",
             // Text for the developer, not for the person using the app.
             "src/shared/settings/KernSettings.kt|LocalKernSettings not provided. Set it in MainActivity." to "programmer error",
+            "src/i18n/Language.kt|Arab" to "ISO 15924 script code",
+            "src/i18n/Language.kt|Hebr" to "ISO 15924 script code",
+            "src/i18n/LanguageTags.kt|Not a language tag: {}" to "programmer error",
+            "src/i18n/LanguageTags.kt|{}-r{}" to "resource folder qualifier",
+            "src/i18n/LanguageSearch.kt|\\\\p{M}+" to "regular expression",
+            "src/i18n/AppLocale.kt|Not a language the app offers: {}" to "programmer error",
+            "src/i18n/AppLocale.kt|No LocaleManager" to "programmer error",
+            "src/i18n/RelativeTime.kt|MMMd" to "ICU date skeleton",
             "src/shared/theme/KernColors.kt|LocalKernColors not provided. Wrap content in KernTheme { }." to "programmer error",
             "src/shared/theme/Color.kt|Use KernTheme.accent (user-selectable)." to "deprecation message",
             "src/shared/theme/Color.kt|KernTheme.accent" to "deprecation replacement",
@@ -254,6 +262,7 @@ class HardcodedStringsTest {
          * read literal by literal; a file that gains a label or a sentence for the screen must leave this list.
          */
         val FILE_ALLOWED: Map<String, String> = mapOf(
+            "src/i18n/Languages.kt" to "the language registry: names of languages in their own languages and script codes, which are never translated",
             "src/editors/pdf/TextEditModel.kt" to "explanations of why a text cannot be edited (English until the engine returns codes), refusal ids, message patterns",
             "src/editors/pdf/PdfEditSession.kt" to "deferred diagnostic: save failure explanations",
             "src/editors/pdf/DocumentTarget.kt" to "deferred diagnostic: file access errors",
