@@ -28,6 +28,9 @@ internal object LanguageTags {
         return current + parsed.removePrefix(language)
     }
 
+    /** The pre 1989 code of [language], which some Android versions still report, or null. */
+    fun oldCodeOf(language: String): String? = FOLDER_LANGUAGE_CODES[language]
+
     /** The language subtag of [tag], lower case. */
     fun languageOf(tag: String): String = canonical(tag).substringBefore('-')
 

@@ -177,6 +177,7 @@ class HardcodedStringsTest {
          * Keep every entry justified; an entry that no longer matches fails the test above.
          */
         val ALLOWED: Map<String, String> = mapOf(
+            "src/settings/LanguagePickerModel.kt|[^\\\\p{L}\\\\p{N}]+" to "regular expression",
             // File names the app writes next to the user's file. Existing copies are found by this exact shape.
             "src/editors/pdf/FirstEditGate.kt|.pdf" to "file extension",
             "src/editors/pdf/FirstEditGate.kt|.PDF" to "file extension",

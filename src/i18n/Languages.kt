@@ -3,6 +3,7 @@ package dev.kern.i18n
 import dev.kern.i18n.ReviewTier.MACHINE
 import dev.kern.i18n.ReviewTier.MACHINE_LOW
 import dev.kern.i18n.ReviewTier.REVIEWED
+import java.util.Locale
 
 /**
  * Every language the app can be shown in, in the order the picker lists them before it sorts.
@@ -239,6 +240,49 @@ object Languages {
         language("xh", "Latn", MACHINE, "Xhosa", "IsiXhosa"),
         language("zu", "Latn", MACHINE, "Zulu", "isiZulu"),
     )
+
+    /**
+     * The listed language or variant tag that stands for [tag]: the tag itself where it is listed,
+     * otherwise the language with the same language code that is written in the same script, or its
+     * variant for the same country. Android's own language screen offers countries the registry
+     * does not list, and may add a number or calendar choice, which plays no part here.
+     *
+     * @param likelyScript the script the platform assumes for a language and country, asked when
+     *   [tag] does not name one.
+     * @return null where the app has no entry in that language and script.
+     */
+    fun closest(tag: String, likelyScript: (String) -> String, languages: List<Language> = all): String? {
+        val wanted = LanguageTags.canonical(tag)
+        if (wanted.isEmpty()) return null
+        languages.asSequence()
+            .flatMap { language -> sequenceOf(language.tag) + language.variants.map { it.tag } }
+            .firstOrNull { LanguageTags.canonical(it) == wanted }
+            ?.let { return it }
+        val parsed = Locale.forLanguageTag(wanted)
+        val code = LanguageTags.languageOf(wanted)
+        val country = parsed.country
+        val script = parsed.script.ifEmpty { likelyScript(listOf(code, country).filter { it.isNotEmpty() }.joinToString("-")) }
+        val language = languages.firstOrNull { LanguageTags.languageOf(it.tag) == code && it.script == script }
+            ?: return null
+        val sameCountry = language.variants.firstOrNull {
+            country.isNotEmpty() && LanguageTags.languageOf(it.tag) == code && Locale.forLanguageTag(it.tag).country == country
+        }
+        return sameCountry?.tag ?: language.tag
+    }
+
+    /**
+     * [tag] under the base's language code where its own is that of a variant filed under another
+     * code (Tosk `als` under `sq`), keeping everything after the code. Android picks resource
+     * folders by language code, so `als-AL` is applied as `sq-AL`. Any other tag is returned as is.
+     */
+    fun underBaseCode(tag: String): String {
+        val code = LanguageTags.languageOf(tag)
+        val base = all.firstOrNull { language ->
+            LanguageTags.languageOf(language.tag) != code &&
+                language.variants.any { LanguageTags.languageOf(it.tag) == code }
+        } ?: return tag
+        return LanguageTags.languageOf(base.tag) + LanguageTags.canonical(tag).removePrefix(code)
+    }
 
     /** The language that [tag] belongs to, as itself or as one of its variants. */
     fun find(tag: String): Language? = all.firstOrNull { it.covers(tag) }

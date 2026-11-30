@@ -45,6 +45,8 @@ internal fun AppearanceGroup(
     onThemeMode: (ThemeMode) -> Unit,
     density: Density,
     onDensity: (Density) -> Unit,
+    language: String,
+    onOpenLanguage: () -> Unit,
 ) {
     SettingsGroup(stringResource(R.string.settings_group_appearance)) {
         val themeIcon = if (KernTheme.colors.dark) KernIcons.Moon else KernIcons.Sun
@@ -72,6 +74,14 @@ internal fun AppearanceGroup(
                     onSelect = { onDensity(Density.entries[it]) },
                 )
             },
+        )
+        KernDivider()
+        SettingsRow(
+            icon = KernIcons.Globe,
+            label = stringResource(R.string.settings_language),
+            sublabel = language,
+            onClick = onOpenLanguage,
+            trailing = { TrailingIcon(KernIcons.Chevron) },
         )
     }
 }

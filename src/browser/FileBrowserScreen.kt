@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,7 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -78,6 +76,7 @@ import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
+import dev.kern.shared.ui.KernSearchField
 import dev.kern.shared.ui.KernSegmented
 import dev.kern.shared.ui.OnDevicePill
 import dev.kern.shared.ui.SectionLabel
@@ -200,7 +199,7 @@ fun FileBrowserScreen(
                 PermissionGate(onGrant = ::requestAccess, onPickFile = { pickLauncher.launch(arrayOf("*/*")) })
             } else {
                 BrowserTabs(vm.view, vm::selectView)
-                SearchField(vm.query, vm::updateQuery)
+                KernSearchField(vm.query, vm::updateQuery, stringResource(R.string.browser_search_hint))
                 if (vm.view == BrowserView.ALL) FilterChipsRow(vm.filter, vm::selectFilter)
 
                 Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -296,39 +295,6 @@ private fun BrowserTabs(view: BrowserView, onSelect: (BrowserView) -> Unit) {
         fillWidth = true,
         modifier = Modifier.fillMaxWidth().padding(horizontal = KernTheme.density.screenPadding, vertical = 8.dp),
     )
-}
-
-@Composable
-private fun SearchField(query: String, onChange: (String) -> Unit) {
-    val colors = KernTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = KernTheme.density.screenPadding)
-            .height(46.dp)
-            .border(1.dp, colors.border, RoundedCornerShape(KernRadius.field))
-            .background(colors.surface, RoundedCornerShape(KernRadius.field))
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(KernIcons.Search, contentDescription = null, tint = colors.textMid, modifier = Modifier.size(19.dp))
-        Box(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-            if (query.isEmpty()) {
-                Text(stringResource(R.string.browser_search_hint), color = colors.textMid, style = KernType.body.copy(fontWeight = FontWeight.Normal))
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onChange,
-                singleLine = true,
-                textStyle = KernType.body.copy(color = colors.text, fontWeight = FontWeight.Normal),
-                cursorBrush = SolidColor(colors.accent),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        if (query.isNotEmpty()) {
-            KernIconButton(KernIcons.Close, stringResource(R.string.browser_clear_search), { onChange("") }, iconSize = 18.dp)
-        }
-    }
 }
 
 @Composable

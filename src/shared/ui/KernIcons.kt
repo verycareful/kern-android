@@ -73,6 +73,7 @@ import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.VerticalAlignBottom
 import androidx.compose.material.icons.outlined.VerticalAlignCenter
 import androidx.compose.material.icons.outlined.VerticalAlignTop
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.outlined.ZoomIn
@@ -95,6 +96,7 @@ object KernIcons {
     val Grid = Icons.Outlined.GridView
     val List = Icons.AutoMirrored.Outlined.ViewList
     val Settings = Icons.Outlined.Settings
+    val Globe = Icons.Outlined.Language
     val Back = Icons.AutoMirrored.Outlined.ArrowBack
     val Plus = Icons.Outlined.Add
     val Shield = Icons.Outlined.Shield

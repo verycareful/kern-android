@@ -16,19 +16,26 @@ object LanguageSearch {
      * The languages in [languages] with a name, an endonym or a tag (the language's or a variant's)
      * that contains [query]. An empty query returns every language. Names that start with the query
      * come before names that only contain it, and the order of [languages] decides the rest.
+     *
+     * @param extraNames further names a language and its variants are known by, such as the ones
+     *   shown in the interface language.
      */
-    fun search(query: String, languages: List<Language> = Languages.all): List<Language> {
+    fun search(
+        query: String,
+        languages: List<Language> = Languages.all,
+        extraNames: (Language) -> List<String> = { emptyList() },
+    ): List<Language> {
         val wanted = fold(query)
         if (wanted.isEmpty()) return languages
         return languages
-            .mapNotNull { language -> rank(language, wanted)?.let { language to it } }
+            .mapNotNull { language -> rank(language, wanted, extraNames(language))?.let { language to it } }
             .sortedBy { it.second }
             .map { it.first }
     }
 
     /** 0 when a name starts with [wanted], 1 when any searchable text contains it, null when none does. */
-    private fun rank(language: Language, wanted: String): Int? {
-        val names = listOfNotNull(language.englishName, language.endonym) +
+    private fun rank(language: Language, wanted: String, extraNames: List<String>): Int? {
+        val names = listOfNotNull(language.englishName, language.endonym) + extraNames +
             language.variants.flatMap { listOfNotNull(it.englishName, it.endonym) }
         val tags = listOf(language.tag) + language.variants.map { it.tag }
         val folded = names.map(::fold)

@@ -18,8 +18,14 @@ import androidx.annotation.RequiresApi
  * that the choice is kept in private preferences. On every version [wrap] applies the stored
  * choice when an Activity starts: the system puts a language it has no framework data for after
  * the phone's own, so the app would keep reading its default text and its left to right layout.
- * The stored tag is the one [Language.appliedTag] returned, and an empty tag means the language
- * of the phone.
+ * An empty tag means the language of the phone.
+ *
+ * The system's screen stores whichever listed tag was picked there, including a variant the app
+ * has to apply as its base (see [Language.appliedTag]), so the mapping is made every time the
+ * choice is read. The stored value itself is left as picked. A tag the app does not list keeps its
+ * country when applied, under the base's language code where that differs (see
+ * [Languages.underBaseCode]). One can come from the system's screen, which offers countries of its
+ * own under a listed language (`sq-AL`), as well as from a tool or an older list.
  */
 object AppLocale {
 
@@ -33,8 +39,10 @@ object AppLocale {
     private fun hasSystemPerAppLocale(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
     /** The applied tag of the language in use, or [SYSTEM_DEFAULT]. */
-    fun current(context: Context): String =
-        if (hasSystemPerAppLocale()) systemTag(context) else storedTag(context)
+    fun current(context: Context): String {
+        val stored = if (hasSystemPerAppLocale()) systemTag(context) else storedTag(context)
+        return Languages.find(stored)?.appliedTag(stored) ?: Languages.underBaseCode(stored)
+    }
 
     /**
      * Switches the app to [chosen], a tag from [Languages] or [SYSTEM_DEFAULT], and restarts

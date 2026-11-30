@@ -135,6 +135,44 @@ class AppLocaleSystemTest {
     }
 
     @Test
+    fun a_variant_picked_on_the_system_screen_reads_as_its_base() {
+        for ((picked, base) in listOf("als" to "sq", "hyw" to "hy", "pbu" to "ps", "qwh" to "quz")) {
+            manager.applicationLocales = LocaleList.forLanguageTags(picked)
+            assertEquals(picked, base, AppLocale.current(context))
+            assertEquals(picked, Locale.forLanguageTag(base), AppLocale.wrap(context).resources.configuration.locales[0])
+        }
+    }
+
+    @Test
+    fun reading_a_variant_leaves_the_system_choice_as_picked() {
+        manager.applicationLocales = LocaleList.forLanguageTags("als")
+        AppLocale.wrap(context)
+        assertEquals("als", manager.applicationLocales.toLanguageTags())
+    }
+
+    @Test
+    fun a_country_of_a_variant_with_another_language_code_reads_under_the_base_code() {
+        for ((picked, read) in listOf("als-AL" to "sq-AL", "tl-PH" to "fil-PH")) {
+            manager.applicationLocales = LocaleList.forLanguageTags(picked)
+            assertEquals(picked, read, AppLocale.current(context))
+            assertEquals(picked, Locale.forLanguageTag(read), AppLocale.wrap(context).resources.configuration.locales[0])
+        }
+    }
+
+    @Test
+    fun a_country_picked_on_the_system_screen_is_kept() {
+        manager.applicationLocales = LocaleList.forLanguageTags("sq-AL")
+        assertEquals("sq-AL", AppLocale.current(context))
+    }
+
+    @Test
+    fun a_system_choice_the_app_does_not_list_is_applied_unchanged() {
+        manager.applicationLocales = LocaleList.forLanguageTags("de-LU")
+        assertEquals("de-LU", AppLocale.current(context))
+        assertEquals(Locale.forLanguageTag("de-LU"), AppLocale.wrap(context).resources.configuration.locales[0])
+    }
+
+    @Test
     fun a_choice_made_before_the_upgrade_is_handed_to_the_system() {
         prefs.edit().putString(KEY, "ta").commit()
         AppLocale.migrateToSystem(context)

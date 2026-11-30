@@ -20,11 +20,19 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 38
-        versionName = "0.2.0.0.2"
+        versionName = "0.2.0.0.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
             abiFilters += setOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+    }
+
+    // Any language can be picked in the app whatever the phone is set to, and with no network
+    // nothing can be fetched later, so an app bundle must not split resources by language.
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 

@@ -427,6 +427,24 @@
     <string name="settings_analytics_sub">None collected</string>
     <!-- Settings group title. Short, shown in capitals. -->
     <string name="settings_group_about">About</string>
+    <!-- Settings row that opens the language picker, and the title of that screen. -->
+    <string name="settings_language">Language</string>
+    <!-- Language picker: the choice that follows the language of the phone. Also shown under Language in settings. -->
+    <string name="language_system_default">System default</string>
+    <!-- Line under System default. -->
+    <string name="language_system_default_sub">Use the phone\’s language</string>
+    <!-- Hint in the empty search field of the language picker. -->
+    <string name="language_search_hint">Search languages</string>
+    <!-- Note above the list of languages. %1$s is a list of language names, for example English, German, Tamil, and Hindi. -->
+    <string name="language_translation_note">Translations are machine-generated. Only these languages have been reviewed by a person: %1$s.</string>
+    <!-- Line under a language tag that was set from outside the app and is not one of the listed languages. -->
+    <string name="language_unlisted_sub">Set outside Kern, not in this list</string>
+    <!-- Shown when no language matches the search. -->
+    <string name="language_no_match">No language matches</string>
+    <!-- Screen reader label of the arrow that opens the regional variants of a language. %1$s is the language name. -->
+    <string name="language_show_variants">Show regional variants of %1$s</string>
+    <!-- Screen reader label of the arrow that closes the regional variants. %1$s is the language name. -->
+    <string name="language_hide_variants">Hide regional variants of %1$s</string>
     <!-- Settings row: the app version number. -->
     <string name="settings_version">Version</string>
     <!-- Line under Version: the app is an early alpha release. -->

@@ -16,6 +16,7 @@ import dev.kern.editors.pdf.PdfEditorScreen
 import dev.kern.editors.pptx.PptEditorScreen
 import dev.kern.editors.text.TextEditorScreen
 import dev.kern.editors.word.WordEditorScreen
+import dev.kern.settings.LanguageScreen
 import dev.kern.settings.SettingsScreen
 import dev.kern.shared.DocumentFormat
 
@@ -28,6 +29,7 @@ import dev.kern.shared.DocumentFormat
 object Destinations {
     const val BROWSER = "browser"
     const val SETTINGS = "settings"
+    const val LANGUAGE = "language"
     const val ARG_FILE_PATH = "filePath"
 
     const val CSV = "csv"
@@ -68,7 +70,14 @@ fun KernNavHost(
         }
 
         composable(Destinations.SETTINGS) {
-            SettingsScreen(onBack = { navController.popBackStack() })
+            SettingsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenLanguage = { navController.navigate(Destinations.LANGUAGE) },
+            )
+        }
+
+        composable(Destinations.LANGUAGE) {
+            LanguageScreen(onBack = { navController.popBackStack() })
         }
 
         editorDestination(Destinations.CSV) { CsvEditorScreen(filePath = it) }

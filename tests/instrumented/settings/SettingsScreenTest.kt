@@ -27,7 +27,7 @@ class SettingsScreenTest {
         val settings = KernSettings.create(InstrumentationRegistry.getInstrumentation().targetContext)
         compose.setContent {
             CompositionLocalProvider(LocalKernSettings provides settings) {
-                KernTheme { SettingsScreen(onBack = {}) }
+                KernTheme { SettingsScreen(onBack = {}, onOpenLanguage = {}) }
             }
         }
     }

@@ -30,10 +30,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.kern.i18n.AppLocale
+import dev.kern.i18n.likelyScript
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
@@ -49,7 +53,7 @@ import androidx.compose.ui.res.stringResource
 // Settings screen (design handoff section 7). This file holds the screen scaffold,
 // header, privacy hero, and the shared row/group primitives. The grouped sections
 // live in SettingsGroups.kt; the license dialog + links in SettingsLinks.kt; the
-// storage-access state in SettingsStorage.kt.
+// storage-access state in SettingsStorage.kt; the language picker in LanguageScreen.kt.
 
 // Shared with SettingsGroups.kt (internal).
 internal val CardPadding = 16.dp
@@ -59,7 +63,7 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.0.0.2"
+internal const val APP_VERSION = "0.2.0.0.3"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
 
@@ -75,14 +79,16 @@ private val HeroTitleSize = 15.5.sp
 
 /** The Settings screen. Reads and persists preferences via [LocalKernSettings]. */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Modifier = Modifier) {
     val colors = KernTheme.colors
+    val language = AppLocale.current(LocalContext.current)
+    val uiLocale = LocalConfiguration.current.locales[0]
     val settings = LocalKernSettings.current
     var showLicense by remember { mutableStateOf(false) }
     var showNotices by remember { mutableStateOf(false) }
 
     Column(modifier.fillMaxSize().background(colors.bg).statusBarsPadding().navigationBarsPadding()) {
-        SettingsHeader(onBack = onBack)
+        SettingsHeader(title = stringResource(R.string.settings_title), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             BrandLockupRow()
             PrivacyHero()
@@ -92,6 +98,12 @@ fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 onThemeMode = settings::updateThemeMode,
                 density = settings.density,
                 onDensity = settings::updateDensity,
+                language = if (language == AppLocale.SYSTEM_DEFAULT) {
+                    stringResource(R.string.language_system_default)
+                } else {
+                    chosenLanguageName(language, ::likelyScript) { region, tag -> platformCountryNames(region, tag, uiLocale) }
+                },
+                onOpenLanguage = onOpenLanguage,
             )
             AccentGroup(accent = settings.accent, onAccent = settings::updateAccent)
             FilesGroup(
@@ -110,8 +122,9 @@ fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     if (showNotices) NoticesDialog(onDismiss = { showNotices = false })
 }
 
+/** The back button and title over the Settings screens. */
 @Composable
-private fun SettingsHeader(onBack: () -> Unit) {
+internal fun SettingsHeader(title: String, onBack: () -> Unit) {
     val colors = KernTheme.colors
     Column(Modifier.fillMaxWidth().background(colors.bg)) {
         Row(
@@ -120,7 +133,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
         ) {
             KernIconButton(KernIcons.Back, stringResource(R.string.common_back), onBack, tint = colors.text)
             Text(
-                stringResource(R.string.settings_title),
+                title,
                 style = KernType.screenTitle.copy(fontSize = 22.sp),
                 color = colors.text,
                 modifier = Modifier.padding(start = 2.dp),
