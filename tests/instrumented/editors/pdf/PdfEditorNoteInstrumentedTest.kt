@@ -19,6 +19,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import dev.kern.i18n.UiText
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 /** Notes and the selection of annotations through the ViewModel: add, choose, recolour, move, change the text, delete, save, reopen. */
 @RunWith(AndroidJUnit4::class)
@@ -269,14 +271,14 @@ class PdfEditorNoteInstrumentedTest {
         onMain { vm.tapPage(0, PagePoint(0.3f, 0.125f), aspect, reach) }
         await("the highlight to be chosen") { vm.selectedAnnotation != null }
         assertEquals(PdfAnnotationKind.Highlight, vm.selectedAnnotation!!.annotation.kind)
-        assertEquals("Add note", AnnotationSelectionModel.noteChipLabel(vm.selectedAnnotation!!.annotation))
+        assertEquals(uiText(R.string.pdf_chip_add_note), AnnotationSelectionModel.noteChipLabel(vm.selectedAnnotation!!.annotation))
 
         onMain { vm.editSelectedNoteText() }
         assertEquals("", (vm.noteRequest as PdfEditorViewModel.NoteRequest.Change).initial)
         onMain { vm.commitNoteText("because it matters") }
         await("the note") { !vm.editBusy && vm.selectedAnnotation?.annotation?.contents == "because it matters" }
         assertEquals(PdfAnnotationKind.Highlight, vm.selectedAnnotation!!.annotation.kind)
-        assertEquals("Edit note", AnnotationSelectionModel.noteChipLabel(vm.selectedAnnotation!!.annotation))
+        assertEquals(uiText(R.string.pdf_chip_edit_note), AnnotationSelectionModel.noteChipLabel(vm.selectedAnnotation!!.annotation))
         onMain { vm.undo() }
         await("the undo") { !vm.editBusy }
         assertNull("one undo takes the note off", runBlocking { vm.annotationsOf(0) }.single().contents)

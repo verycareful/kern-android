@@ -40,7 +40,7 @@ import androidx.compose.ui.res.stringResource
  * an empty answer here, before reaching the network. Tapping a web, mail or phone
  * link asks first, showing the whole address, then opens it in the app the system
  * picks; links inside the page are handled by the page itself. [onScroll] is called as the page scrolls, and the
- * right edge carries a fast scroll bar in [hue].
+ * end edge carries a fast scroll bar in [hue].
  *
  * Find uses the WebView's own search, which is literal and ignores case: [findQuery]
  * is searched (empty clears it), [findCurrent] is the match to show, and

@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import dev.kern.i18n.asString
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
+import dev.kern.shared.ui.AppDirection
 
 /** An sRGB hex string, with or without a hash, as a colour; six digits are opaque. */
 internal fun parseHex(hex: String): Color {
@@ -250,14 +251,16 @@ private fun UnsupportedDecorationView(label: UiText, modifier: Modifier) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = label.asString(),
-            style = KernType.meta.copy(fontSize = DecorationLabelSize),
-            color = colors.textDim,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(6.dp).fillMaxSize(),
-        )
+        AppDirection {
+            Text(
+                text = label.asString(),
+                style = KernType.meta.copy(fontSize = DecorationLabelSize),
+                color = colors.textDim,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(6.dp).fillMaxSize(),
+            )
+        }
     }
 }

@@ -100,6 +100,7 @@ import androidx.compose.ui.res.stringResource
 import dev.kern.i18n.asString
 import dev.kern.i18n.UiText
 import androidx.compose.ui.platform.LocalContext
+import dev.kern.shared.ui.DocumentGeometry
 
 private const val PDF_MIME = "application/pdf"
 
@@ -362,7 +363,7 @@ private fun PdfPager(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     items(vm.pageCount) { index ->
-                        PdfPageView(vm, index, baseWidthPx = containerWidthPx, zoom = zoom.scale)
+                        DocumentGeometry { PdfPageView(vm, index, baseWidthPx = containerWidthPx, zoom = zoom.scale) }
                     }
                 }
             }

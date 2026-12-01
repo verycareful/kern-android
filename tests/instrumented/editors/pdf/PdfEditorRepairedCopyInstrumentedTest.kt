@@ -17,6 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import dev.kern.R
 import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
 
 /** A PDF whose cross-reference had to be rebuilt: Kern offers a repaired copy, writes it as a new file, and the copy can be edited. */
 @RunWith(AndroidJUnit4::class)
@@ -100,7 +101,7 @@ class PdfEditorRepairedCopyInstrumentedTest {
         onMain { vm.saveCompactedTo(Uri.fromFile(target)) }
         await("the copy") { (vm.toolMessage != null || vm.toolError != null) && !vm.editBusy }
         assertNull(vm.toolError)
-        assertEquals("Saved a compacted copy", vm.toolMessage)
+        assertEquals(uiText(R.string.pdf_compacted_saved), vm.toolMessage)
         assertTrue(target.length() > 0)
     }
 }

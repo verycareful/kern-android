@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
 import dev.kern.i18n.asString
+import dev.kern.shared.ui.AppDirection
 
 /**
  * The layer over a page while its text is being changed: every block of text outlined, the ones that can
@@ -158,12 +159,14 @@ private fun NewTextField(
                 vm.resizeNewText(dragged)
             }
         }
-        Row(
-            Modifier.background(colors.surface, RoundedCornerShape(KernRadius.innerSmall)).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            FontChip(vm, edit)
-            SizeChip(vm, edit)
+        AppDirection {
+            Row(
+                Modifier.background(colors.surface, RoundedCornerShape(KernRadius.innerSmall)).padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FontChip(vm, edit)
+                SizeChip(vm, edit)
+            }
         }
     }
     // The bar over the foot of the page is not part of the field; scrolling the field into view leaves room for it.

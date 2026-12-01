@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 38
-        versionName = "0.2.0.0.4"
+        versionName = "0.2.0.0.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -58,7 +58,7 @@ android {
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
     sourceSets["test"].java.srcDirs("tests/editors", "tests/i18n", "tests/pdf-bridge", "tests/settings", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
-    sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets")
+    sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets", "sample-files")
     sourceSets["androidTest"].res.srcDirs("tests/instrumented/res")
 
     compileOptions {

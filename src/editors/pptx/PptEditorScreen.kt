@@ -101,6 +101,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
+import dev.kern.shared.ui.AppDirection
+import dev.kern.shared.ui.DocumentGeometry
 
 private const val PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
@@ -509,12 +511,12 @@ private fun SlideEditor(
     Box(modifier.background(colors.sunken)) {
         if (landscape) {
             Row(modifier = Modifier.fillMaxSize()) {
-                SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxHeight())
+                DocumentGeometry { SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxHeight()) }
                 PptSideRail(vm, onShowSlides)
             }
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
-                SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxWidth())
+                DocumentGeometry { SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxWidth()) }
                 PageIndicator(vm)
             }
         }
@@ -619,12 +621,14 @@ private fun SlideCanvas(vm: PptEditorViewModel, viewport: SlideViewport, modifie
 
                         val shapes = vm.currentShapes
                         if (shapes.isEmpty() && decorations.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.ppt_blank_slide),
-                                style = KernType.body.copy(fontSize = SlideTextSize),
-                                color = (slideState?.textColorHex?.let { parseHex(it) } ?: Color.Black).copy(alpha = 0.5f),
-                                modifier = Modifier.align(Alignment.Center),
-                            )
+                            AppDirection {
+                                Text(
+                                    text = stringResource(R.string.ppt_blank_slide),
+                                    style = KernType.body.copy(fontSize = SlideTextSize),
+                                    color = (slideState?.textColorHex?.let { parseHex(it) } ?: Color.Black).copy(alpha = 0.5f),
+                                    modifier = Modifier.align(Alignment.Center),
+                                )
+                            }
                         } else {
                             shapes.forEachIndexed { i, shapeState ->
                                 SlideTextShape(vm, i, shapeState, scale)
