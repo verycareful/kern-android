@@ -134,7 +134,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                         .padding(horizontal = 26.dp, vertical = 28.dp),
                 ) {
                     Text(
-                        chapterLabel.uppercase(),
+                        chapterLabel,
                         style = KernType.sectionLabel,
                         color = hue,
                         modifier = Modifier.padding(bottom = 14.dp),

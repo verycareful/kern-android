@@ -6,15 +6,22 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import android.view.View
+import androidx.activity.compose.setContent
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kern.MainActivity
+import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.ui.SectionLabel
 import dev.kern.test.R as TestR
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -27,6 +34,9 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class AppLocaleInstrumentedTest {
+
+    @get:Rule
+    val compose = createEmptyComposeRule()
 
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
     private val target: Context get() = instrumentation.targetContext
@@ -166,6 +176,18 @@ class AppLocaleInstrumentedTest {
             scenario.onActivity { assertEquals("ta-LK", it.resources.configuration.locales[0].toLanguageTag()) }
             scenario.recreate()
             scenario.onActivity { assertEquals("ta-LK", it.resources.configuration.locales[0].toLanguageTag()) }
+        }
+    }
+
+    @Test
+    fun a_section_label_is_capitalised_by_the_language_chosen_in_kern() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { AppLocale.set(it, "tr") }
+            awaitLanguage(scenario, "tr")
+        }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity -> activity.setContent { KernTheme { SectionLabel("izinler") } } }
+            compose.onNodeWithText("İZİNLER").assertIsDisplayed()
         }
     }
 

@@ -50,6 +50,8 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.monogram
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import dev.kern.i18n.Capitals
 
 // ============================================================================
 // Shared Kern UI primitives. Built on the design tokens in shared.theme and
@@ -207,7 +209,8 @@ fun SectionLabel(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text.uppercase(), style = KernType.sectionLabel, color = KernTheme.colors.textDim)
+        val locale = LocalConfiguration.current.locales[0]
+        Text(Capitals.of(text, locale), style = KernType.sectionLabel, color = KernTheme.colors.textDim)
         if (trailing != null) {
             Spacer(Modifier.weight(1f))
             trailing()
