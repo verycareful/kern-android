@@ -73,6 +73,8 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import kotlin.math.roundToInt
 import dev.kern.R
+import dev.kern.shared.ui.AppDirection
+import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 
@@ -453,41 +455,45 @@ private fun TablePreviewCard(
                 label = stringResource(R.string.word_table_edit),
             )
         }
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-        ) {
-            Column(
+        DocumentGeometry {
+            Box(
                 Modifier
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .border(0.5.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
             ) {
-                rows.take(6).forEach { row ->
-                    Row {
-                        row.forEach { cell ->
-                            Box(
-                                Modifier
-                                    .width(100.dp)
-                                    .border(0.5.dp, colors.borderSoft)
-                                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                            ) {
-                                Text(
-                                    text = cell.ifBlank { "-" },
-                                    style = TextStyle(
-                                        fontFamily = OutfitFamily,
-                                        fontSize = 13.sp * scale,
-                                        color = if (cell.isBlank()) colors.textDim else colors.text,
-                                    ),
-                                    maxLines = 1,
-                                )
+                Column(
+                    Modifier
+                        .clip(RoundedCornerShape(KernRadius.innerSmall))
+                        .border(0.5.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
+                ) {
+                    rows.take(6).forEach { row ->
+                        Row {
+                            row.forEach { cell ->
+                                Box(
+                                    Modifier
+                                        .width(100.dp)
+                                        .border(0.5.dp, colors.borderSoft)
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                ) {
+                                    Text(
+                                        text = cell.ifBlank { "-" },
+                                        style = TextStyle(
+                                            fontFamily = OutfitFamily,
+                                            fontSize = 13.sp * scale,
+                                            color = if (cell.isBlank()) colors.textDim else colors.text,
+                                        ),
+                                        maxLines = 1,
+                                    )
+                                }
                             }
                         }
                     }
-                }
-                if (rows.size > 6) {
-                    Box(Modifier.padding(6.dp)) {
-                        Text(pluralStringResource(R.plurals.word_table_more_rows, rows.size - 6, rows.size - 6), style = KernType.caption, color = colors.textDim)
+                    if (rows.size > 6) {
+                        AppDirection {
+                            Box(Modifier.padding(6.dp)) {
+                                Text(pluralStringResource(R.plurals.word_table_more_rows, rows.size - 6, rows.size - 6), style = KernType.caption, color = colors.textDim)
+                            }
+                        }
                     }
                 }
             }
@@ -582,48 +588,50 @@ private fun TableEditorSheet(
             }
 
             // 2D Scrollable Matrix of Selectable Tiles
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 300.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .background(colors.sunken)
-                    .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState()),
-            ) {
-                Column {
-                    grid.forEachIndexed { r, row ->
-                        Row {
-                            row.forEachIndexed { c, cell ->
-                                val isSelected = r == selectedRow && c == selectedCol
-                                Box(
-                                    modifier = Modifier
-                                        .width(110.dp)
-                                        .heightIn(min = 44.dp)
-                                        .border(
-                                            width = if (isSelected) 2.dp else 0.5.dp,
-                                            color = if (isSelected) colors.accent else colors.borderSoft,
+            DocumentGeometry {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 300.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .clip(RoundedCornerShape(KernRadius.innerSmall))
+                        .background(colors.sunken)
+                        .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
+                        .verticalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState()),
+                ) {
+                    Column {
+                        grid.forEachIndexed { r, row ->
+                            Row {
+                                row.forEachIndexed { c, cell ->
+                                    val isSelected = r == selectedRow && c == selectedCol
+                                    Box(
+                                        modifier = Modifier
+                                            .width(110.dp)
+                                            .heightIn(min = 44.dp)
+                                            .border(
+                                                width = if (isSelected) 2.dp else 0.5.dp,
+                                                color = if (isSelected) colors.accent else colors.borderSoft,
+                                            )
+                                            .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
+                                            .clickable {
+                                                vm.activeSelectedRow = r
+                                                vm.activeSelectedCol = c
+                                            }
+                                            .padding(8.dp),
+                                        contentAlignment = Alignment.CenterStart,
+                                    ) {
+                                        Text(
+                                            text = cell.ifBlank { "-" },
+                                            style = TextStyle(
+                                                fontFamily = OutfitFamily,
+                                                fontSize = 13.sp,
+                                                color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
+                                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                            ),
+                                            maxLines = 2,
                                         )
-                                        .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
-                                        .clickable {
-                                            vm.activeSelectedRow = r
-                                            vm.activeSelectedCol = c
-                                        }
-                                        .padding(8.dp),
-                                    contentAlignment = Alignment.CenterStart,
-                                ) {
-                                    Text(
-                                        text = cell.ifBlank { "-" },
-                                        style = TextStyle(
-                                            fontFamily = OutfitFamily,
-                                            fontSize = 13.sp,
-                                            color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
-                                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
-                                        ),
-                                        maxLines = 2,
-                                    )
+                                    }
                                 }
                             }
                         }

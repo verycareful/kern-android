@@ -440,67 +440,72 @@ private fun Grid(
     }
 
     Column(modifier) {
-        // Frozen column-header row
-        Row {
-            Tile("", gutterW, headerH, headerFont, hue, selected = false)
-            BoxWithConstraints(Modifier.weight(1f).height(headerH).clipToBounds()) {
-                val vpW = constraints.maxWidth
-                val fc = findFirstVisible(hScrollPx, columns, getColOffset)
-                val lc = (findFirstVisible(hScrollPx + vpW, columns, getColOffset) + 1).coerceAtMost(columns - 1)
-                for (c in fc..lc) {
-                    key(c) {
-                        val cWPx = customColWidthsPx[c] ?: defaultColWPx
-                        val cW = if (c in customColWidthsPx) with(density) { cWPx.toDp() } else cellW
-                        val xOff = getColOffset(c) - hScrollPx
-                        Box(Modifier.offset { IntOffset(xOff, 0) }.clickable {
-                            activeCol = c
-                            activeRow = null
-                        }) {
-                            Tile(spreadsheetColumnLabel(c), cW, headerH, headerFont, hue, c == activeCol || (activeCol == null && c == selectedCol))
-                        }
-                        if (c == activeCol) {
-                            val dividerWidthPx = with(density) { 48.dp.roundToPx() }
-                            var currentWidthPx = cWPx.toFloat()
-                            var lastClickTime by remember { mutableStateOf(0L) }
-                            Box(
-                                Modifier
-                                    .zIndex(1f)
-                                    .offset { IntOffset(xOff + cWPx - dividerWidthPx / 2, 0) }
-                                    .size(48.dp, headerH)
-                                    .pointerInput(c, "tap") {
-                                        awaitPointerEventScope {
-                                            while (true) {
-                                                val down = awaitFirstDown(requireUnconsumed = false)
-                                                val up = waitForUpOrCancellation()
-                                                if (up != null && (up.uptimeMillis - down.uptimeMillis) < 200) {
-                                                    if (up.uptimeMillis - lastClickTime < 300) {
-                                                        onAutoResizeColumn(c)
+        DocumentGeometry {
+            // Frozen column-header row
+            Row {
+                Tile("", gutterW, headerH, headerFont, hue, selected = false)
+                BoxWithConstraints(Modifier.weight(1f).height(headerH).clipToBounds()) {
+                    val vpW = constraints.maxWidth
+                    val fc = findFirstVisible(hScrollPx, columns, getColOffset)
+                    val lc = (findFirstVisible(hScrollPx + vpW, columns, getColOffset) + 1).coerceAtMost(columns - 1)
+                    for (c in fc..lc) {
+                        key(c) {
+                            val cWPx = customColWidthsPx[c] ?: defaultColWPx
+                            val cW = if (c in customColWidthsPx) with(density) { cWPx.toDp() } else cellW
+                            val xOff = getColOffset(c) - hScrollPx
+                            Box(Modifier.offset { IntOffset(xOff, 0) }.clickable {
+                                activeCol = c
+                                activeRow = null
+                            }) {
+                                Tile(spreadsheetColumnLabel(c), cW, headerH, headerFont, hue, c == activeCol || (activeCol == null && c == selectedCol))
+                            }
+                            if (c == activeCol) {
+                                val dividerWidthPx = with(density) { 48.dp.roundToPx() }
+                                // The drag gesture outlives the composition that started it, so it reads the size through
+                                // state: a drag starts from the size the cell has now.
+                                val latestWidthPx by rememberUpdatedState(cWPx)
+                                var lastClickTime by remember { mutableStateOf(0L) }
+                                Box(
+                                    Modifier
+                                        .zIndex(1f)
+                                        .offset { IntOffset(xOff + cWPx - dividerWidthPx / 2, 0) }
+                                        .size(48.dp, headerH)
+                                        .pointerInput(c, "tap") {
+                                            awaitPointerEventScope {
+                                                while (true) {
+                                                    val down = awaitFirstDown(requireUnconsumed = false)
+                                                    val up = waitForUpOrCancellation()
+                                                    if (up != null && (up.uptimeMillis - down.uptimeMillis) < 200) {
+                                                        if (up.uptimeMillis - lastClickTime < 300) {
+                                                            onAutoResizeColumn(c)
+                                                        }
+                                                        lastClickTime = up.uptimeMillis
                                                     }
-                                                    lastClickTime = up.uptimeMillis
                                                 }
                                             }
                                         }
-                                    }
-                                    .pointerInput(c, "drag") {
-                                        detectDragGestures(
-                                            onDragStart = { currentWidthPx = cWPx.toFloat() },
-                                            onDrag = { change, dragAmount ->
-                                                change.consume()
-                                                currentWidthPx += dragAmount.x
-                                                val newWidthDp = with(density) { currentWidthPx.toDp() }.value / scale
-                                                onResizeColumn(c, newWidthDp.coerceAtLeast(24f))
-                                            }
-                                        )
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Box(
-                                    Modifier
-                                        .size(20.dp, 20.dp)
-                                        .background(hue, RoundedCornerShape(10.dp)),
+                                        .pointerInput(c, "drag") {
+                                            var currentWidthPx = 0f
+                                            detectDragGestures(
+                                                onDragStart = { currentWidthPx = latestWidthPx.toFloat() },
+                                                onDrag = { change, dragAmount ->
+                                                    change.consume()
+                                                    currentWidthPx += dragAmount.x
+                                                    val newWidthDp = with(density) { currentWidthPx.toDp() }.value / scale
+                                                    onResizeColumn(c, newWidthDp.coerceAtLeast(24f))
+                                                }
+                                            )
+                                        },
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text("<|>", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                    Box(
+                                        Modifier
+                                            .size(20.dp, 20.dp)
+                                            .background(hue, RoundedCornerShape(10.dp)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text("<|>", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                    }
                                 }
                             }
                         }
@@ -543,7 +548,7 @@ private fun Grid(
                     }
                 }
             }
-            FastScrollBox(verticalTarget, hue, Modifier.fillMaxSize()) {
+            DocumentGeometry {
                 Row(Modifier.fillMaxSize()) {
                     // Frozen row-number gutter
                     Box(Modifier.width(gutterW).fillMaxHeight().clipToBounds()) {
@@ -562,7 +567,9 @@ private fun Grid(
                                 }
                                 if (r == activeRow) {
                                     val dividerHeightPx = with(density) { 48.dp.roundToPx() }
-                                    var currentHeightPx = rHPx.toFloat()
+                                    // The drag gesture outlives the composition that started it, so it reads the size through
+                                    // state: a drag starts from the size the cell has now.
+                                    val latestHeightPx by rememberUpdatedState(rHPx)
                                     var lastClickTime by remember { mutableStateOf(0L) }
                                     Box(
                                         Modifier
@@ -584,8 +591,9 @@ private fun Grid(
                                                 }
                                             }
                                             .pointerInput(r, "drag") {
+                                                var currentHeightPx = 0f
                                                 detectDragGestures(
-                                                    onDragStart = { currentHeightPx = rHPx.toFloat() },
+                                                    onDragStart = { currentHeightPx = latestHeightPx.toFloat() },
                                                     onDrag = { change, dragAmount ->
                                                         change.consume()
                                                         currentHeightPx += dragAmount.y
@@ -609,129 +617,139 @@ private fun Grid(
                             }
                         }
                     }
-                    // 2D virtual cell body: SubcomposeLayout places only visible cells (and
-                    // merged-region origins that overlap the viewport) at pixel coordinates.
-                    // Both scroll axes are driven by detectDragGestures so a single finger
-                    // drag moves H and V simultaneously, and fling runs per-axis via Animatable.
-                    SubcomposeLayout(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clipToBounds()
-                            .pointerInput(maxHScroll, maxVScroll) {
-                                val velocityTracker = VelocityTracker()
-                                detectDragGestures(
-                                    onDragStart = { velocityTracker.resetTracking() },
-                                    onDragEnd = {
-                                        val v = velocityTracker.calculateVelocity()
-                                        coroutineScope.launch {
-                                            Animatable(hScrollPx.toFloat()).animateDecay(-v.x, flingSpec) {
-                                                hScrollPx = value.roundToInt().coerceIn(0, maxHScroll)
+                    // The fast scroll strip lies along one edge of its box, on the side the app's language
+                    // reads to. The box holds the cells only, so the strip never covers the row numbers
+                    // and their dividers.
+                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                        AppDirection {
+                            FastScrollBox(verticalTarget, hue, Modifier.fillMaxSize()) {
+                                DocumentGeometry {
+                                    // 2D virtual cell body: SubcomposeLayout places only visible cells (and
+                                    // merged-region origins that overlap the viewport) at pixel coordinates.
+                                    // Both scroll axes are driven by detectDragGestures so a single finger
+                                    // drag moves H and V simultaneously, and fling runs per-axis via Animatable.
+                                    SubcomposeLayout(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clipToBounds()
+                                            .pointerInput(maxHScroll, maxVScroll) {
+                                                val velocityTracker = VelocityTracker()
+                                                detectDragGestures(
+                                                    onDragStart = { velocityTracker.resetTracking() },
+                                                    onDragEnd = {
+                                                        val v = velocityTracker.calculateVelocity()
+                                                        coroutineScope.launch {
+                                                            Animatable(hScrollPx.toFloat()).animateDecay(-v.x, flingSpec) {
+                                                                hScrollPx = value.roundToInt().coerceIn(0, maxHScroll)
+                                                            }
+                                                        }
+                                                        verticalFling = coroutineScope.launch {
+                                                            Animatable(vScrollPx.toFloat()).animateDecay(-v.y, flingSpec) {
+                                                                vScrollPx = value.roundToInt().coerceIn(0, maxVScroll)
+                                                            }
+                                                        }
+                                                    },
+                                                    onDrag = { change, delta ->
+                                                        hScrollPx = (hScrollPx - delta.x.roundToInt()).coerceIn(0, maxHScroll)
+                                                        vScrollPx = (vScrollPx - delta.y.roundToInt()).coerceIn(0, maxVScroll)
+                                                        velocityTracker.addPosition(change.uptimeMillis, change.position)
+                                                        change.consume()
+                                                    },
+                                                )
+                                            },
+                                    ) { constraints ->
+                                        val vpWPx = constraints.maxWidth
+                                        val vpHPx = constraints.maxHeight
+
+                                        val fr = findFirstVisible(vScrollPx, numRows, getRowOffset)
+                                        val lr = (findFirstVisible(vScrollPx + vpHPx, numRows, getRowOffset) + 1).coerceAtMost(numRows - 1)
+                                        val fc = findFirstVisible(hScrollPx, columns, getColOffset)
+                                        val lc = (findFirstVisible(hScrollPx + vpWPx, columns, getColOffset) + 1).coerceAtMost(columns - 1)
+
+                                        val placements = mutableListOf<Pair<Placeable, IntOffset>>()
+                                        val renderedMerges = mutableSetOf<Int>()
+
+                                        // Subcompose every visible cell. Merge origins consume their full
+                                        // (colSpan * cellW) x (rowSpan * cellH) size; non-origin cells within
+                                        // a merge are skipped entirely - the origin already covers that area.
+                                        for (r in fr..lr) {
+                                            for (c in fc..lc) {
+                                                val mi = mergedRegions.indexOfFirst { it.contains(r, c) }
+                                                val merge = mergedRegions.getOrNull(mi)
+                                                if (merge != null && !merge.isOrigin(r, c)) continue
+                                                if (merge != null && mi in renderedMerges) continue
+                                                if (merge != null) renderedMerges.add(mi)
+
+                                                val oR = merge?.firstRow ?: r
+                                                val oC = merge?.firstCol ?: c
+                                                val spanW = (merge?.let { getColOffset(it.lastCol + 1) - getColOffset(it.firstCol) } ?: (getColOffset(oC + 1) - getColOffset(oC)))
+                                                val spanH = (merge?.let { getRowOffset(it.lastRow + 1) - getRowOffset(it.firstRow) } ?: (getRowOffset(oR + 1) - getRowOffset(oR)))
+                                                val xOff = getColOffset(oC) - hScrollPx
+                                                val yOff = getRowOffset(oR) - vScrollPx
+                                                val isSelected = if (merge != null) {
+                                                    selectedRow in merge.firstRow..merge.lastRow &&
+                                                        selectedCol in merge.firstCol..merge.lastCol
+                                                } else {
+                                                    r == selectedRow && c == selectedCol
+                                                }
+                                                val m = subcompose("c_${oR}_${oC}") {
+                                                    GridCell(
+                                                        value = rows.getOrNull(oR)?.getOrElse(oC) { "" } ?: "",
+                                                        width = with(density) { spanW.toDp() },
+                                                        height = with(density) { spanH.toDp() },
+                                                        fontSize = cellFont,
+                                                        selected = isSelected,
+                                                        mark = markOf(oR, oC),
+                                                        hue = hue,
+                                                        isHeader = oR == 0,
+                                                        onClick = { handleSelect(oR, oC) },
+                                                    )
+                                                }
+                                                placements.add(
+                                                    m.first().measure(Constraints.fixed(spanW, spanH)) to IntOffset(xOff, yOff),
+                                                )
                                             }
                                         }
-                                        verticalFling = coroutineScope.launch {
-                                            Animatable(vScrollPx.toFloat()).animateDecay(-v.y, flingSpec) {
-                                                vScrollPx = value.roundToInt().coerceIn(0, maxVScroll)
+
+                                        // A merged origin whose top-left is outside the visible row/col range
+                                        // can still overlap the viewport. Subcompose it here so the visible
+                                        // portion of the spanning cell is not blank.
+                                        mergedRegions.forEachIndexed { mi, merge ->
+                                            if (mi in renderedMerges) return@forEachIndexed
+                                            val xM = getColOffset(merge.firstCol)
+                                            val yM = getRowOffset(merge.firstRow)
+                                            val wM = getColOffset(merge.lastCol + 1) - xM
+                                            val hM = getRowOffset(merge.lastRow + 1) - yM
+                                            if (xM >= hScrollPx + vpWPx || xM + wM <= hScrollPx) return@forEachIndexed
+                                            if (yM >= vScrollPx + vpHPx || yM + hM <= vScrollPx) return@forEachIndexed
+                                            val xOff = xM - hScrollPx
+                                            val yOff = yM - vScrollPx
+                                            val isSelected = selectedRow in merge.firstRow..merge.lastRow &&
+                                                selectedCol in merge.firstCol..merge.lastCol
+                                            val m = subcompose("c_${merge.firstRow}_${merge.firstCol}") {
+                                                GridCell(
+                                                    value = rows.getOrNull(merge.firstRow)?.getOrElse(merge.firstCol) { "" } ?: "",
+                                                    width = with(density) { wM.toDp() },
+                                                    height = with(density) { hM.toDp() },
+                                                    fontSize = cellFont,
+                                                    selected = isSelected,
+                                                    mark = markOf(merge.firstRow, merge.firstCol),
+                                                    hue = hue,
+                                                    isHeader = merge.firstRow == 0,
+                                                    onClick = { handleSelect(merge.firstRow, merge.firstCol) },
+                                                )
                                             }
+                                            placements.add(
+                                                m.first().measure(Constraints.fixed(wM, hM)) to IntOffset(xOff, yOff),
+                                            )
                                         }
-                                    },
-                                    onDrag = { change, delta ->
-                                        hScrollPx = (hScrollPx - delta.x.roundToInt()).coerceIn(0, maxHScroll)
-                                        vScrollPx = (vScrollPx - delta.y.roundToInt()).coerceIn(0, maxVScroll)
-                                        velocityTracker.addPosition(change.uptimeMillis, change.position)
-                                        change.consume()
-                                    },
-                                )
-                            },
-                    ) { constraints ->
-                        val vpWPx = constraints.maxWidth
-                        val vpHPx = constraints.maxHeight
 
-                        val fr = findFirstVisible(vScrollPx, numRows, getRowOffset)
-                        val lr = (findFirstVisible(vScrollPx + vpHPx, numRows, getRowOffset) + 1).coerceAtMost(numRows - 1)
-                        val fc = findFirstVisible(hScrollPx, columns, getColOffset)
-                        val lc = (findFirstVisible(hScrollPx + vpWPx, columns, getColOffset) + 1).coerceAtMost(columns - 1)
-
-                        val placements = mutableListOf<Pair<Placeable, IntOffset>>()
-                        val renderedMerges = mutableSetOf<Int>()
-
-                        // Subcompose every visible cell. Merge origins consume their full
-                        // (colSpan * cellW) x (rowSpan * cellH) size; non-origin cells within
-                        // a merge are skipped entirely - the origin already covers that area.
-                        for (r in fr..lr) {
-                            for (c in fc..lc) {
-                                val mi = mergedRegions.indexOfFirst { it.contains(r, c) }
-                                val merge = mergedRegions.getOrNull(mi)
-                                if (merge != null && !merge.isOrigin(r, c)) continue
-                                if (merge != null && mi in renderedMerges) continue
-                                if (merge != null) renderedMerges.add(mi)
-
-                                val oR = merge?.firstRow ?: r
-                                val oC = merge?.firstCol ?: c
-                                val spanW = (merge?.let { getColOffset(it.lastCol + 1) - getColOffset(it.firstCol) } ?: (getColOffset(oC + 1) - getColOffset(oC)))
-                                val spanH = (merge?.let { getRowOffset(it.lastRow + 1) - getRowOffset(it.firstRow) } ?: (getRowOffset(oR + 1) - getRowOffset(oR)))
-                                val xOff = getColOffset(oC) - hScrollPx
-                                val yOff = getRowOffset(oR) - vScrollPx
-                                val isSelected = if (merge != null) {
-                                    selectedRow in merge.firstRow..merge.lastRow &&
-                                        selectedCol in merge.firstCol..merge.lastCol
-                                } else {
-                                    r == selectedRow && c == selectedCol
+                                        layout(vpWPx, vpHPx) {
+                                            placements.forEach { (placeable, offset) -> placeable.placeRelative(offset) }
+                                        }
+                                    }
                                 }
-                                val m = subcompose("c_${oR}_${oC}") {
-                                    GridCell(
-                                        value = rows.getOrNull(oR)?.getOrElse(oC) { "" } ?: "",
-                                        width = with(density) { spanW.toDp() },
-                                        height = with(density) { spanH.toDp() },
-                                        fontSize = cellFont,
-                                        selected = isSelected,
-                                        mark = markOf(oR, oC),
-                                        hue = hue,
-                                        isHeader = oR == 0,
-                                        onClick = { handleSelect(oR, oC) },
-                                    )
-                                }
-                                placements.add(
-                                    m.first().measure(Constraints.fixed(spanW, spanH)) to IntOffset(xOff, yOff),
-                                )
                             }
-                        }
-
-                        // A merged origin whose top-left is outside the visible row/col range
-                        // can still overlap the viewport. Subcompose it here so the visible
-                        // portion of the spanning cell is not blank.
-                        mergedRegions.forEachIndexed { mi, merge ->
-                            if (mi in renderedMerges) return@forEachIndexed
-                            val xM = getColOffset(merge.firstCol)
-                            val yM = getRowOffset(merge.firstRow)
-                            val wM = getColOffset(merge.lastCol + 1) - xM
-                            val hM = getRowOffset(merge.lastRow + 1) - yM
-                            if (xM >= hScrollPx + vpWPx || xM + wM <= hScrollPx) return@forEachIndexed
-                            if (yM >= vScrollPx + vpHPx || yM + hM <= vScrollPx) return@forEachIndexed
-                            val xOff = xM - hScrollPx
-                            val yOff = yM - vScrollPx
-                            val isSelected = selectedRow in merge.firstRow..merge.lastRow &&
-                                selectedCol in merge.firstCol..merge.lastCol
-                            val m = subcompose("c_${merge.firstRow}_${merge.firstCol}") {
-                                GridCell(
-                                    value = rows.getOrNull(merge.firstRow)?.getOrElse(merge.firstCol) { "" } ?: "",
-                                    width = with(density) { wM.toDp() },
-                                    height = with(density) { hM.toDp() },
-                                    fontSize = cellFont,
-                                    selected = isSelected,
-                                    mark = markOf(merge.firstRow, merge.firstCol),
-                                    hue = hue,
-                                    isHeader = merge.firstRow == 0,
-                                    onClick = { handleSelect(merge.firstRow, merge.firstCol) },
-                                )
-                            }
-                            placements.add(
-                                m.first().measure(Constraints.fixed(wM, hM)) to IntOffset(xOff, yOff),
-                            )
-                        }
-
-                        layout(vpWPx, vpHPx) {
-                            placements.forEach { (placeable, offset) -> placeable.placeRelative(offset) }
                         }
                     }
                 }
