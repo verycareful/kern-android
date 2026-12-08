@@ -302,7 +302,7 @@ class PptDocumentTest {
         assertEquals("Grouped shapes", (decorations[2] as PptDocument.UnsupportedDecoration).label)
     }
 
-    // applyRunsToShape, through applyEditsAndSerialize
+    // PptText.write, through applyEditsAndSerialize
 
     private val editedRuns = listOf(
         ShapeRun("One edited", RunStyle(bold = true, colorHex = "#FF0000")),
@@ -350,17 +350,17 @@ class PptDocumentTest {
         val out = PptDocument.applyEditsAndSerialize(richDeck(), richEdits = mapOf((0 to 0) to editedRuns))
         val pList = ctShapeAt(out, 0, 0).txBody.pList
         val first = pList[0].rList.single().rPr
-        assertEquals("language tag copied from the shape's first run", "fr-FR", first.lang)
+        assertEquals("fr-FR", first.lang)
         assertTrue(first.b)
-        // The colour is pinned as sRGB, and the theme colour it replaced is gone.
+        // The new colour is written as sRGB, and the theme colour it replaced is gone.
         assertTrue(first.solidFill.isSetSrgbClr)
         assertFalse(first.solidFill.isSetSchemeClr)
         assertEquals("FF0000", first.solidFill.srgbClr.`val`.joinToString("") { "%02X".format(it) })
-        // No size in the model means inherited: the template's 24pt must not leak.
+        // No size in the model means inherited: the 24pt the run had is gone.
         assertFalse(first.isSetSz)
 
         val second = pList[1].rList.single().rPr
-        assertEquals("fr-FR", second.lang)
+        assertEquals("each run keeps its own language tag", "en-US", second.lang)
         assertFalse(second.b)
         assertFalse("a run with no colour stays inherited", second.isSetSolidFill)
     }
@@ -589,10 +589,11 @@ class PptDocumentTest {
     }
 
     @Test
-    fun addTextBox_withRuns_keepsFormatting() {
+    fun addTextBox_thenStyleIt_keepsFormatting() {
         val out = PptDocument.applyEditsAndSerialize(
             PptFixtures.textDeck("A"),
-            slideOps = listOf(PptDocument.AddTextBox(0, "ignored", listOf(ShapeRun("Bold box", RunStyle(bold = true))))),
+            slideOps = listOf(PptDocument.AddTextBox(0, "Text box")),
+            richEdits = mapOf((0 to 1) to listOf(ShapeRun("Bold box", RunStyle(bold = true)))),
         )
         val shapes = model(out).shapes
         assertEquals(listOf("A", "Bold box"), shapes.map { it.text })

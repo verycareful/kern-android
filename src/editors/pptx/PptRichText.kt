@@ -19,6 +19,15 @@ import androidx.compose.ui.unit.sp
  */
 object PptRichText {
 
+    /** Marks a newline that breaks a line inside a paragraph, see [PptDocument.ShapeRun.lineBreak]. */
+    private const val LineBreakTag = "lineBreak"
+
+    /** How text typed into an empty shape looks: nothing in the shape's text can say. */
+    data class Opening(
+        val style: PptDocument.RunStyle = PptDocument.RunStyle(),
+        val align: TextAlign? = null,
+    )
+
     /**
      * Styled text from runs, with one paragraph style per paragraph from [alignments]
      * (one entry per paragraph, in order; null for a paragraph with no alignment). A
@@ -33,6 +42,7 @@ object PptRichText {
                 val span = spanOf(run.style)
                 if (span != SpanStyle()) addStyle(span, start, length)
                 run.style.fontFamily?.let { addStringAnnotation("fontFamily", it, start, length) }
+                if (run.lineBreak) addStringAnnotation(LineBreakTag, "", start, length)
             }
         }
         return withAlignments(text, alignments)
@@ -50,30 +60,34 @@ object PptRichText {
             for (note in text.getStringAnnotations(0, text.length)) {
                 addStringAnnotation(note.tag, note.item, note.start, note.end)
             }
-            paragraphRanges(text.text).forEachIndexed { i, range ->
+            paragraphRanges(text).forEachIndexed { i, range ->
                 val align = alignments.getOrNull(i) ?: return@forEachIndexed
                 if (range.last >= range.first) addStyle(ParagraphStyle(textAlign = align), range.first, range.last + 1)
             }
         }
 
     /** Each paragraph's character range, the trailing newline included; may be empty. */
-    private fun paragraphRanges(text: String): List<IntRange> {
+    private fun paragraphRanges(text: AnnotatedString): List<IntRange> {
+        val breaks = text.getStringAnnotations(LineBreakTag, 0, text.length)
         val out = ArrayList<IntRange>()
         var start = 0
-        while (true) {
-            val newline = text.indexOf('\n', start)
-            if (newline < 0) {
-                out += start until text.length
-                return out
+        text.text.forEachIndexed { i, char ->
+            if (char == '\n' && breaks.none { i >= it.start && i < it.end }) {
+                out += start..i
+                start = i + 1
             }
-            out += start..newline
-            start = newline + 1
         }
+        out += start until text.length
+        return out
     }
 
     /** The alignment of each paragraph of [text], null where none is set. */
     fun paragraphAlignments(text: AnnotatedString): List<TextAlign?> =
-        paragraphRanges(text.text).map { range -> alignmentAt(text, range.first) }
+        paragraphRanges(text).map { range -> alignmentAt(text, range.first) }
+
+    /** The alignment of the paragraph the caret or the start of the selection is in. */
+    fun alignmentAtCaret(value: TextFieldValue): TextAlign? =
+        alignmentAt(value.annotatedString, paragraphRanges(value.annotatedString).last { it.first <= value.selection.min }.first)
 
     private fun alignmentAt(text: AnnotatedString, offset: Int): TextAlign? =
         text.paragraphStyles.firstOrNull { offset >= it.start && (offset < it.end || (it.start == it.end && offset == it.start)) }
@@ -83,12 +97,16 @@ object PptRichText {
     fun alignParagraphs(value: TextFieldValue, align: TextAlign): TextFieldValue {
         val text = value.annotatedString
         val selection = value.selection
-        val ranges = paragraphRanges(text.text)
+        val ranges = paragraphRanges(text)
         val current = paragraphAlignments(text)
         val updated = ranges.mapIndexed { i, range ->
-            // A paragraph is touched when the selection overlaps it, and a collapsed
+            // A paragraph is touched when the selection covers some of it, and a collapsed
             // caret touches the paragraph it sits in, including an empty last one.
-            val touched = selection.min <= range.last + 1 && selection.max >= range.first
+            val touched = if (selection.collapsed) {
+                selection.start >= range.first && (selection.start <= range.last || i == ranges.lastIndex)
+            } else {
+                selection.min <= range.last && selection.max > range.first
+            }
             if (touched) align else current[i]
         }
         return value.copy(annotatedString = withAlignments(text, updated))
@@ -114,6 +132,8 @@ object PptRichText {
         if (text.text.isEmpty()) return listOf(PptDocument.ShapeRun(""))
         val bounds = sortedSetOf(0, text.text.length)
         text.spanStyles.forEach { bounds.add(it.start); bounds.add(it.end) }
+        val breaks = text.getStringAnnotations(LineBreakTag, 0, text.length)
+        breaks.forEach { bounds.add(it.start); bounds.add(it.end) }
         val points = bounds.filter { it in 0..text.text.length }.toList()
         val out = ArrayList<PptDocument.ShapeRun>()
         for (i in 0 until points.size - 1) {
@@ -122,7 +142,10 @@ object PptRichText {
             if (e <= s) continue
             val spans = text.spanStyles.filter { it.start <= s && it.end >= e }.map { it.item }
             val fontFamily = text.getStringAnnotations("fontFamily", s, e).firstOrNull()?.item
-            out.add(PptDocument.ShapeRun(text.text.substring(s, e), styleOf(spans, fontFamily)))
+            val part = text.text.substring(s, e)
+            // Replacing a line break with other text leaves the mark on that text.
+            val lineBreak = part.all { it == '\n' } && breaks.any { it.start <= s && it.end >= e }
+            out.add(PptDocument.ShapeRun(part, styleOf(spans, fontFamily), lineBreak))
         }
         return collapse(out)
     }
@@ -137,11 +160,13 @@ object PptRichText {
      * region between the longest common prefix and suffix of [before] and [after],
      * the untouched text keeps its runs, and the inserted text takes the style of
      * the character before it, as a word processor does, transformed by [pending] if
-     * a formatting command is waiting for the next keystroke.
+     * a formatting command is waiting for the next keystroke. Text typed into an empty
+     * shape takes the style and alignment of [opening].
      */
     fun mergeEdit(
         before: AnnotatedString,
         after: String,
+        opening: Opening = Opening(),
         pending: ((PptDocument.RunStyle) -> PptDocument.RunStyle)? = null,
     ): AnnotatedString {
         val old = before.text
@@ -158,7 +183,7 @@ object PptRichText {
         val kept = ArrayList<PptDocument.ShapeRun>()
         kept += sliceRuns(runs, 0, prefix)
         if (inserted.isNotEmpty()) {
-            val base = styleAtOffset(runs, if (prefix > 0) prefix - 1 else 0)
+            val base = if (old.isEmpty()) opening.style else styleAtOffset(runs, if (prefix > 0) prefix - 1 else 0)
             kept += PptDocument.ShapeRun(inserted, pending?.invoke(base) ?: base)
         }
         kept += sliceRuns(runs, old.length - suffix, old.length)
@@ -166,7 +191,9 @@ object PptRichText {
         // character came from; a paragraph born inside the insertion takes the one
         // before the edit, which is what pressing Enter does in any editor.
         val shift = after.length - old.length
-        val alignments = paragraphRanges(after).map { range ->
+        val merged = toAnnotated(collapse(kept))
+        val alignments = paragraphRanges(merged).map { range ->
+            if (old.isEmpty()) return@map opening.align
             val start = range.first
             val oldIndex = when {
                 start < prefix -> start
@@ -175,7 +202,7 @@ object PptRichText {
             }
             alignmentAt(before, oldIndex.coerceIn(0, old.length))
         }
-        return toAnnotated(collapse(kept), alignments)
+        return withAlignments(merged, alignments)
     }
 
     /** The runs covering [from, to) of the text the runs spell out, cut at the ends. */
@@ -322,7 +349,7 @@ object PptRichText {
                 out.add(run.copy(text = run.text.substring(0, oStart)))
             }
             out.add(
-                PptDocument.ShapeRun(
+                run.copy(
                     text = run.text.substring(oStart, oEnd),
                     style = transform(run.style),
                 ),
@@ -339,7 +366,7 @@ object PptRichText {
         for (run in runs) {
             if (run.text.isEmpty()) continue
             val last = out.lastOrNull()
-            if (last != null && last.style == run.style) {
+            if (last != null && last.style == run.style && last.lineBreak == run.lineBreak) {
                 out[out.lastIndex] = last.copy(text = last.text + run.text)
             } else {
                 out.add(run)
@@ -360,6 +387,8 @@ object PptRichText {
         val r = (argb shr 16) and 0xFF
         val g = (argb shr 8) and 0xFF
         val b = argb and 0xFF
-        return String.format("#%02X%02X%02X", r, g, b)
+        val a = (argb ushr 24) and 0xFF
+        // Alpha comes first, and only when there is some: see PptDocument.SolidFill.
+        return if (a == 0xFF) String.format("#%02X%02X%02X", r, g, b) else String.format("#%02X%02X%02X%02X", a, r, g, b)
     }
 }

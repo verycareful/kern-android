@@ -144,6 +144,7 @@ class PptRichTextTest {
             ShapeRun("U", RunStyle(underline = true)),
             ShapeRun("S", RunStyle(sizePt = 18f)),
             ShapeRun("C", RunStyle(colorHex = "#1F4E79")),
+            ShapeRun("A", RunStyle(colorHex = "#801F4E79")),
             ShapeRun("F", RunStyle(fontFamily = "Calibri")),
             ShapeRun("all", RunStyle(true, true, true, 40f, "#FFC000", "Courier New")),
         )
@@ -188,6 +189,29 @@ class PptRichTextTest {
         )
         val aligned = PptRichText.alignParagraphs(value, TextAlign.Center)
         assertEquals(listOf(null, TextAlign.Center, null), PptRichText.paragraphAlignments(aligned.annotatedString))
+    }
+
+    @Test
+    fun alignParagraphs_atTheStartOfAParagraph_leavesTheOneBefore() {
+        val text = PptRichText.toAnnotated(listOf(ShapeRun("One\nTwo\nThree")))
+        val caret = PptRichText.alignParagraphs(TextFieldValue(text, TextRange(4)), TextAlign.Center)
+        assertEquals(listOf(null, TextAlign.Center, null), PptRichText.paragraphAlignments(caret.annotatedString))
+        val wholeFirst = PptRichText.alignParagraphs(TextFieldValue(text, TextRange(0, 4)), TextAlign.Center)
+        assertEquals(listOf(TextAlign.Center, null, null), PptRichText.paragraphAlignments(wholeFirst.annotatedString))
+    }
+
+    @Test
+    fun aLineBreak_survivesTypingAndRestyling_andDoesNotEndTheParagraph() {
+        val runs = listOf(ShapeRun("a"), ShapeRun("\n", lineBreak = true), ShapeRun("b\nc"))
+        val before = PptRichText.toAnnotated(runs, listOf(TextAlign.Center, TextAlign.Right))
+        assertEquals(runs, PptRichText.toRuns(before))
+        val typed = PptRichText.mergeEdit(before, "a\nb\ncd")
+        assertEquals(listOf(TextAlign.Center, TextAlign.Right), PptRichText.paragraphAlignments(typed))
+        val bolded = PptRichText.restyleRange(TextFieldValue(typed), 0, 3) { it.copy(bold = true) }
+        assertEquals(
+            listOf(ShapeRun("a", bold), ShapeRun("\n", bold, lineBreak = true), ShapeRun("b", bold), ShapeRun("\ncd")),
+            PptRichText.toRuns(bolded.annotatedString),
+        )
     }
 
     @Test

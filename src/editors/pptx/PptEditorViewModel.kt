@@ -84,10 +84,22 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         /** Where the text sits in the box: t, ctr or b. Null means the file's default, top. */
         anchor: String? = null,
         val savedAnchor: String? = anchor,
+        /** How text typed into the shape looks while the shape is empty. */
+        opening: PptRichText.Opening = PptRichText.Opening(),
     ) {
         var textValue by mutableStateOf(textValue)
         var bounds by mutableStateOf(bounds)
         var anchor by mutableStateOf(anchor)
+        var opening by mutableStateOf(opening)
+
+        /** Replaces the text. What empties the shape leaves its first character's look to the next text. */
+        fun replaceText(value: TextFieldValue) {
+            val before = textValue.annotatedString
+            if (value.text.isEmpty() && before.isNotEmpty()) {
+                opening = PptRichText.Opening(PptRichText.toRuns(before).first().style, PptRichText.paragraphAlignments(before).first())
+            }
+            textValue = value
+        }
 
         val textChanged: Boolean get() = textValue.annotatedString != savedText
         val boundsChanged: Boolean get() = bounds != savedBounds
@@ -96,7 +108,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         fun copy(
             textValue: TextFieldValue = this.textValue,
             bounds: PptDocument.ShapeBounds = this.bounds,
-        ) = ShapeState(textValue, bounds, savedText, savedBounds, defaultColorHex, anchor, savedAnchor)
+        ) = ShapeState(textValue, bounds, savedText, savedBounds, defaultColorHex, anchor, savedAnchor, opening)
     }
 
     /**
@@ -150,6 +162,8 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val slides: List<SlideState>,
         val currentSlide: Int,
         val selectedShape: Int?,
+        /** The slide changes made so far; a save replays them on the file, so undo takes them back too. */
+        val slideOps: List<PptDocument.SlideOp>,
     )
 
     var fileName by mutableStateOf("")
@@ -220,7 +234,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         get() {
             val shapeIdx = selectedShapeIndex ?: return PptDocument.RunStyle()
             val shapeState = slideStates.getOrNull(currentSlide)?.shapes?.getOrNull(shapeIdx) ?: return PptDocument.RunStyle()
-            val atCaret = PptRichText.styleAt(shapeState.textValue)
+            val atCaret = if (shapeState.textValue.text.isEmpty()) shapeState.opening.style else PptRichText.styleAt(shapeState.textValue)
             val pending = pendingStyle?.takeIf {
                 it.slide == currentSlide && it.shape == shapeIdx && it.offset == shapeState.textValue.selection.start
             }
@@ -260,20 +274,16 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                             savedBounds = shape.bounds,
                             defaultColorHex = shape.defaultColorHex,
                             anchor = shape.anchor,
+                            opening = PptRichText.Opening(
+                                shape.runs.first().style,
+                                PptRichText.fromOoxmlAlign(shape.alignments.firstOrNull()),
+                            ),
                         )
-                    }.toMutableList()
-                    if (shapes.isEmpty() && parsed.slides.isNotEmpty()) {
-                        val fallback = parsed.slides.getOrNull(slide.slideIndex)?.mapIndexed { index, text ->
-                            ShapeState(textValue = TextFieldValue(text), bounds = fallbackBounds(index))
-                        }?.toMutableList() ?: mutableListOf(ShapeState(textValue = TextFieldValue(""), bounds = fallbackBounds(0)))
-                        slideStates.add(SlideState(shapes = fallback, width = slide.width, height = slide.height, background = slide.background, decorations = decorationStates(slide), textColorHex = slide.textColorHex))
-                    } else {
-                        slideStates.add(SlideState(shapes = if (shapes.isEmpty()) mutableListOf(ShapeState(textValue = TextFieldValue(""), bounds = fallbackBounds(0))) else shapes, width = slide.width, height = slide.height, background = slide.background, decorations = decorationStates(slide), textColorHex = slide.textColorHex))
                     }
+                    slideStates.add(SlideState(shapes = shapes, width = slide.width, height = slide.height, background = slide.background, decorations = decorationStates(slide), textColorHex = slide.textColorHex))
                 }
-                if (slideStates.isEmpty()) {
-                    slideStates.add(SlideState(mutableListOf(ShapeState(textValue = TextFieldValue("Title"), bounds = fallbackBounds(0)))))
-                }
+                // A deck with no slides is shown as one blank slide, which a save has to create.
+                if (parsed.slides.isEmpty()) slideOps.add(PptDocument.InsertSlide(0, PptDocument.PresetLayout.BLANK))
                 currentSlide = 0
                 selectedShapeIndex = null
                 loading = false
@@ -345,7 +355,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     private fun setShapeText(shape: ShapeState, text: AnnotatedString) {
         val caret = shape.textValue.selection.start.coerceAtMost(text.length)
-        shape.textValue = shape.textValue.copy(annotatedString = text, selection = TextRange(caret))
+        shape.replaceText(shape.textValue.copy(annotatedString = text, selection = TextRange(caret)))
         dirty = true
     }
 
@@ -392,9 +402,9 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val pending = pendingStyle?.takeIf {
                 it.slide == currentSlide && it.shape == shapeIndex && it.offset == shape.textValue.selection.start
             }
-            val merged = PptRichText.mergeEdit(before, value.text, pending?.transform)
+            val merged = PptRichText.mergeEdit(before, value.text, shape.opening, pending?.transform)
             pendingStyle = null
-            shape.textValue = value.copy(annotatedString = merged)
+            shape.replaceText(value.copy(annotatedString = merged))
             dirty = true
         } else {
             // A caret move or selection change. Moving away from where a command was
@@ -545,9 +555,8 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     val caretAlignment: TextAlign?
         get() {
             val shapeIdx = selectedShapeIndex ?: return null
-            val value = slideStates.getOrNull(currentSlide)?.shapes?.getOrNull(shapeIdx)?.textValue ?: return null
-            val paragraph = value.text.substring(0, value.selection.min).count { it == '\n' }
-            return PptRichText.paragraphAlignments(value.annotatedString).getOrNull(paragraph)
+            val shape = slideStates.getOrNull(currentSlide)?.shapes?.getOrNull(shapeIdx) ?: return null
+            return if (shape.textValue.text.isEmpty()) shape.opening.align else PptRichText.alignmentAtCaret(shape.textValue)
         }
 
     /** The selected shape's vertical anchor (t, ctr, b), for the toolbar. */
@@ -571,6 +580,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val shape = slide.shapes.getOrNull(shapeIdx) ?: return
         pushHistory()
         shape.textValue = PptRichText.alignParagraphs(shape.textValue, align)
+        if (shape.textValue.text.isEmpty()) shape.opening = shape.opening.copy(align = align)
         dirty = true
     }
 
@@ -614,11 +624,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      */
     private fun pushHistory() {
         typingBurst = null
-        val snapshot = HistorySnapshot(
-            slides = slideStates.map { s -> s.copy(shapes = s.shapes.map { it.copy(textValue = it.textValue.copy()) }.toMutableList()) },
-            currentSlide = currentSlide,
-            selectedShape = selectedShapeIndex,
-        )
+        val snapshot = currentSnapshot()
         if (undoStack.size >= maxHistory) undoStack.removeFirst()
         undoStack.addLast(snapshot)
         redoStack.clear()
@@ -627,12 +633,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     fun undo() {
         if (undoStack.isEmpty()) return
-        val current = HistorySnapshot(
-            slides = slideStates.map { s -> s.copy(shapes = s.shapes.map { it.copy(textValue = it.textValue.copy()) }.toMutableList()) },
-            currentSlide = currentSlide,
-            selectedShape = selectedShapeIndex,
-        )
-        redoStack.addLast(current)
+        redoStack.addLast(currentSnapshot())
         val snap = undoStack.removeLast()
         restoreSnapshot(snap)
         updateHistoryFlags()
@@ -640,19 +641,23 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     fun redo() {
         if (redoStack.isEmpty()) return
-        val current = HistorySnapshot(
-            slides = slideStates.map { s -> s.copy(shapes = s.shapes.map { it.copy(textValue = it.textValue.copy()) }.toMutableList()) },
-            currentSlide = currentSlide,
-            selectedShape = selectedShapeIndex,
-        )
-        undoStack.addLast(current)
+        undoStack.addLast(currentSnapshot())
         val snap = redoStack.removeLast()
         restoreSnapshot(snap)
         updateHistoryFlags()
     }
 
+    private fun currentSnapshot() = HistorySnapshot(
+        slides = slideStates.map { s -> s.copy(shapes = s.shapes.map { it.copy(textValue = it.textValue.copy()) }.toMutableList()) },
+        currentSlide = currentSlide,
+        selectedShape = selectedShapeIndex,
+        slideOps = slideOps.toList(),
+    )
+
     private fun restoreSnapshot(snap: HistorySnapshot) {
         typingBurst = null
+        slideOps.clear()
+        slideOps.addAll(snap.slideOps)
         slideStates.clear()
         for (slideSnap in snap.slides) {
             slideStates.add(slideSnap.copy(shapes = slideSnap.shapes.map { it.copy(textValue = it.textValue.copy()) }.toMutableList()))
@@ -689,6 +694,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val boundsEdits = mutableMapOf<Pair<Int, Int>, PptDocument.ShapeBounds>()
         val decorationBoundsEdits = mutableMapOf<Pair<Int, Int>, PptDocument.ShapeBounds>()
         val anchorEdits = mutableMapOf<Pair<Int, Int>, String>()
+        val ops = slideOps.toList()
         for ((sIdx, slide) in slideStates.withIndex()) {
             for ((shapeIdx, shapeState) in slide.shapes.withIndex()) {
                 if (shapeState.textChanged) {
@@ -709,7 +715,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 runCatching {
                     val serialized = PptDocument.applyEditsAndSerialize(
                         originalBytes = bytes,
-                        slideOps = slideOps.toList(),
+                        slideOps = ops,
                         richEdits = richEdits,
                         boundsEdits = boundsEdits,
                         alignEdits = alignEdits,
