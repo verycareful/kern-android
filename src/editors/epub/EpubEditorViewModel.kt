@@ -27,7 +27,8 @@ import dev.kern.i18n.uiVerbatim
 /**
  * EPUB editor state. Chapters are loaded once; the user pages through them (TOC +
  * prev/next) and edits block text. Edits are tracked by (chapter index, block
- * index) so saving applies only them onto the original EPUB (see [EpubDocument]).
+ * index) so saving applies only them onto the EPUB as it was opened (see [EpubDocument]).
+ * They are kept after a save: every save writes all edits since the book was opened.
  */
 class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
@@ -45,12 +46,15 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private var chapters by mutableStateOf<List<EpubDocument.Chapter>>(emptyList())
     private val edits = mutableStateMapOf<Pair<Int, Int>, String>()
 
+    /** The [edits] the file has. */
+    private var savedEdits by mutableStateOf<Map<Pair<Int, Int>, String>>(emptyMap())
+
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
     private var started = false
 
     val chapterCount: Int get() = chapters.size
-    val dirty: Boolean get() = edits.isNotEmpty()
+    val dirty: Boolean get() = edits.toMap() != savedEdits
     val currentBlocks: List<EpubDocument.Block> get() = chapters.getOrNull(currentChapter)?.blocks ?: emptyList()
 
     fun chapterTitles(): List<String> = chapters.map { it.title }
@@ -158,18 +162,23 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
-        write(target) { ok, msg ->
-            if (ok) edits.clear()
+        val snapshot = edits.toMap()
+        write(target, snapshot) { ok, msg ->
+            if (ok) savedEdits = snapshot
             onResult(ok, msg)
         }
     }
 
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) =
+        write(target, edits.toMap(), onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
+    private fun write(
+        target: Uri,
+        snapshot: Map<Pair<Int, Int>, String>,
+        onResult: (ok: Boolean, message: UiText?) -> Unit,
+    ) {
         val ctx = getApplication<Application>()
         val bytes = originalBytes ?: run { onResult(false, uiText(R.string.save_nothing)); return }
-        val snapshot = edits.toMap()
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, EpubDocument.applyEditsAndSerialize(bytes, snapshot)) }

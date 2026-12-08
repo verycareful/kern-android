@@ -274,6 +274,7 @@ class HardcodedStringsTest {
             "src/editors/pdf/OrganisePagesModel.kt" to "deferred diagnostic: out of range messages",
             "src/editors/pdf/PdfDocument.kt" to "deferred diagnostic: open error",
             "src/editors/epub/EpubDocument.kt" to "parse errors for a file that is not a valid EPUB, selectors, archive paths and encodings",
+            "src/editors/epub/EpubText.kt" to "XHTML syntax, element names and regular expressions",
             "src/pdf-bridge/KernkraftPdf.kt" to "deferred diagnostic: engine bridge errors",
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one engine error",
             "src/shared/io/DocumentIo.kt" to "deferred diagnostic: file access errors",

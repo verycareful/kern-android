@@ -15,12 +15,10 @@ import java.util.zip.ZipOutputStream
  * EPUB reader/editor. An EPUB is a ZIP whose `META-INF/container.xml` points at an
  * OPF package file; the OPF `<spine>` lists the XHTML chapters in reading order.
  *
- * Editing mirrors the Word editor: each chapter's block-level elements (h1-h6, p,
- * li) are read as plain text tagged with a coarse style. Saving re-opens the
- * ORIGINAL zip, copies every entry byte-for-byte except edited chapter files, and
- * for those sets only the edited blocks' text via Jsoup (preserving every other
- * block's inline markup). An edited block's intra-block formatting collapses to
- * plain text.
+ * Each chapter's block-level elements (h1-h6, p, li) are read as plain text tagged
+ * with a coarse style. Saving re-opens the ORIGINAL zip, copies the content of every
+ * entry except edited chapter files, and changes in those only the characters that
+ * were edited (see [EpubText]).
  *
  * No Android/Compose dependencies, so it stays testable.
  */
@@ -38,8 +36,6 @@ object EpubDocument {
     data class Chapter(val path: String, val title: String, val blocks: List<Block>)
 
     data class Parsed(val title: String, val chapters: List<Chapter>)
-
-    private val BLOCK_SELECTOR = "h1, h2, h3, h4, h5, h6, p, li"
 
     fun read(bytes: ByteArray): Parsed {
         val entries = readZip(bytes)
@@ -74,7 +70,7 @@ object EpubDocument {
             for ((chapterIndex, blockEdits) in byChapter) {
                 val path = paths.getOrNull(chapterIndex) ?: continue
                 val original = entries[path] ?: continue
-                entries[path] = applyChapterEdits(original, blockEdits.toMap())
+                entries[path] = applyChapterEdits(path, original, blockEdits.toMap())
             }
         }
         return writeZip(entries)
@@ -82,34 +78,20 @@ object EpubDocument {
 
     // --- parsing ---------------------------------------------------------------
 
-    private fun parseBlocks(xhtml: ByteArray): List<Block> {
-        val doc = Jsoup.parse(String(xhtml, Charsets.UTF_8))
-        val elements = doc.body().select(BLOCK_SELECTOR)
-        val out = ArrayList<Block>()
-        elements.forEachIndexed { i, el ->
-            val text = el.text().trim()
-            if (text.isNotEmpty()) out.add(Block(text, styleFor(el.tagName()), i))
+    private fun parseBlocks(xhtml: ByteArray): List<Block> =
+        EpubText.of(xhtml).read().mapIndexedNotNull { i, (tag, text) ->
+            if (text.isEmpty()) null else Block(text, styleFor(tag), i)
         }
-        return out
+
+    private fun applyChapterEdits(path: String, xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
+        if (!EpubText.isLossless(xhtml)) {
+            throw EpubException("Not saved: $path has characters that are not valid in its encoding.")
+        }
+        return EpubText.of(xhtml).write(blockEdits)
+            ?: throw EpubException("Not saved: the edit to $path could not be placed in its markup.")
     }
 
-    private fun applyChapterEdits(xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
-        val doc = Jsoup.parse(String(xhtml, Charsets.UTF_8))
-        val elements = doc.body().select(BLOCK_SELECTOR)
-        for ((idx, text) in blockEdits) {
-            if (idx in 0 until elements.size) elements[idx].text(text)
-        }
-        doc.outputSettings()
-            .syntax(Document.OutputSettings.Syntax.xml)
-            .charset("UTF-8")
-            .prettyPrint(false)
-        val html = doc.outerHtml()
-        val withProlog = if (html.trimStart().startsWith("<?xml")) html
-        else "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n$html"
-        return withProlog.toByteArray(Charsets.UTF_8)
-    }
-
-    private fun styleFor(tag: String): Style = when (tag.lowercase()) {
+    private fun styleFor(tag: String): Style = when (tag) {
         "h1" -> Style.TITLE
         "h2" -> Style.HEADING1
         "h3" -> Style.HEADING2
