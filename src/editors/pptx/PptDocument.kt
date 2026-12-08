@@ -1,8 +1,10 @@
 package dev.kern.editors.pptx
 
+import org.apache.poi.openxml4j.opc.PackagePart
+import org.apache.poi.openxml4j.opc.PackagingURIHelper
+import org.apache.poi.openxml4j.opc.TargetMode
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.sl.usermodel.Placeholder
-import org.apache.poi.sl.usermodel.TextParagraph
 import org.apache.poi.sl.usermodel.VerticalAlignment
 import org.apache.poi.xslf.usermodel.XSLFSheet
 import org.openxmlformats.schemas.presentationml.x2006.main.CTCommonSlideData
@@ -13,21 +15,21 @@ import org.apache.poi.xslf.usermodel.XSLFGraphicFrame
 import org.apache.poi.xslf.usermodel.XSLFGroupShape
 import org.apache.poi.xslf.usermodel.XSLFPictureData
 import org.apache.poi.xslf.usermodel.XSLFPictureShape
+import org.apache.poi.xslf.usermodel.XSLFRelation
 import org.apache.poi.xslf.usermodel.XSLFShape
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.poi.xslf.usermodel.XSLFTable
-import org.apache.poi.xslf.usermodel.XSLFTextParagraph
-import org.apache.poi.xslf.usermodel.XSLFTextRun
 import org.apache.poi.xslf.usermodel.XSLFTextShape
 import org.apache.xmlbeans.XmlObject
-import org.openxmlformats.schemas.drawingml.x2006.main.CTRegularTextRun
-import org.openxmlformats.schemas.drawingml.x2006.main.CTTextParagraph
+import org.openxmlformats.schemas.drawingml.x2006.main.STShapeType
 import org.openxmlformats.schemas.drawingml.x2006.main.STTextAlignType
 import org.openxmlformats.schemas.drawingml.x2006.main.STTextAnchoringType
 import org.openxmlformats.schemas.presentationml.x2006.main.CTConnector
 import org.openxmlformats.schemas.presentationml.x2006.main.CTGraphicalObjectFrame
 import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.openxmlformats.schemas.presentationml.x2006.main.CTShape
+import org.w3c.dom.Element
+import org.w3c.dom.Node
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import dev.kern.R
@@ -45,6 +47,8 @@ import dev.kern.i18n.UiText
  */
 private const val EmuPerPoint = 12700f
 
+private const val RelationshipNamespace = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
 object PptDocument {
 
     data class RunStyle(
@@ -56,9 +60,14 @@ object PptDocument {
         val fontFamily: String? = null,
     )
 
+    /**
+     * A stretch of text in one style. A newline in it ends a paragraph, unless
+     * [lineBreak] says it only breaks the line and the paragraph goes on.
+     */
     data class ShapeRun(
         val text: String,
         val style: RunStyle = RunStyle(),
+        val lineBreak: Boolean = false,
     )
 
     data class ShapeBounds(val x: Float, val y: Float, val width: Float, val height: Float)
@@ -88,6 +97,7 @@ object PptDocument {
     data class TextShapeModel(
         val shapeIndex: Int,
         val text: String,
+        /** Never empty: a shape with no text has one empty run, in the style text typed there takes. */
         val runs: List<ShapeRun>,
         val bounds: ShapeBounds?,
         /**
@@ -201,7 +211,10 @@ object PptDocument {
         val textColorHex: String? = null,
     )
 
-    /** slides[s] = the text of each text shape on slide s, in shape order. */
+    /**
+     * slides[s] = the text of each text shape on slide s, in shape order. A deck with no
+     * slides has none here and one blank slide, of the deck's size, in [slideModels].
+     */
     data class Parsed(
         val slides: List<List<String>>,
         val slideModels: List<SlideModel> = emptyList(),
@@ -212,7 +225,7 @@ object PptDocument {
     data class DeleteSlide(val slideIndex: Int) : SlideOp
     data class DuplicateSlide(val fromIndex: Int, val atIndex: Int) : SlideOp
     data class MoveSlide(val fromIndex: Int, val toIndex: Int) : SlideOp
-    data class AddTextBox(val slideIndex: Int, val text: String, val runs: List<ShapeRun> = emptyList()) : SlideOp
+    data class AddTextBox(val slideIndex: Int, val text: String) : SlideOp
 
     fun read(bytes: ByteArray): Parsed {
         XMLSlideShow(ByteArrayInputStream(bytes)).use { ppt ->
@@ -240,52 +253,16 @@ object PptDocument {
 
                     val bounds = boundsOf(shape)
 
-                    val runs = ArrayList<ShapeRun>()
-                    val alignments = shape.textParagraphs.map { alignTokenOf(it) }
-                    for ((paraIndex, para) in shape.textParagraphs.withIndex()) {
-                        // Paragraphs are separate elements in the file; in the editor
-                        // they are one text with a newline between them, and that
-                        // newline is what the writer splits on to rebuild them.
-                        if (paraIndex > 0) runs.add(ShapeRun("\n", runs.lastOrNull()?.style ?: RunStyle()))
-                        for (r in para.textRuns) {
-                            val rText = r.rawText ?: ""
-                            if (rText.isNotEmpty()) {
-                                val bold = r.isBold
-                                val italic = r.isItalic
-                                val underline = r.isUnderlined
-                                val size = r.fontSize?.toFloat()
-                                // A theme colour on the run is resolved to sRGB here, so
-                                // a run in an edited shape is written back pinned to that
-                                // value. Runs with no colour at all stay inherited.
-                                val colorHex = (r.xmlObject as? CTRegularTextRun)?.rPr?.solidFill
-                                    ?.let { fill -> theme?.colorOf(fill) ?: fill.srgbClr?.let { PptTheme.srgbColor(it) } }
-                                    ?.let { "#$it" }
-                                val fontFamily = r.fontFamily
-                                runs.add(
-                                    ShapeRun(
-                                        text = rText,
-                                        style = RunStyle(
-                                            bold = bold,
-                                            italic = italic,
-                                            underline = underline,
-                                            sizePt = size,
-                                            colorHex = colorHex,
-                                            fontFamily = fontFamily,
-                                        ),
-                                    ),
-                                )
-                            }
-                        }
-                    }
-                    val collapsed = collapse(runs).ifEmpty { listOf(ShapeRun(rawText)) }
+                    val content = PptText.read(shape, theme)
+                    val runs = collapse(content.runs).ifEmpty { listOf(ShapeRun("", content.opening)) }
                     shapeModels.add(
                         TextShapeModel(
                             shapeIndex = shapeIdx,
                             text = rawText,
-                            runs = collapsed,
+                            runs = runs,
                             bounds = bounds,
                             defaultColorHex = defaultTextColorOf(shape, theme),
-                            alignments = alignments,
+                            alignments = content.alignments,
                             anchor = anchorTokenOf(shape),
                         ),
                     )
@@ -306,8 +283,8 @@ object PptDocument {
             }
 
             return Parsed(
-                slides = slidesText.ifEmpty { listOf(emptyList()) },
-                slideModels = slideModels.ifEmpty { listOf(SlideModel(0, emptyList(), 960f, 540f, background = null)) },
+                slides = slidesText,
+                slideModels = slideModels.ifEmpty { listOf(SlideModel(0, emptyList(), slideWidth, slideHeight, background = null)) },
             )
         }
     }
@@ -338,7 +315,7 @@ object PptDocument {
                         // createSlide appends; the editor inserted after the current slide,
                         // and later edits are addressed by that position.
                         if (op.atIndex in ppt.slides.indices) ppt.setSlideOrder(newSlide, op.atIndex)
-                        for (text in op.layout.placeholderTexts) newSlide.createTextBox().setText(text)
+                        for (text in op.layout.placeholderTexts) addTextBox(ppt, op.atIndex, newSlide, text)
                     }
                     is DeleteSlide -> {
                         if (ppt.slides.size > 1 && op.slideIndex in ppt.slides.indices) {
@@ -363,23 +340,17 @@ object PptDocument {
                     }
                     is AddTextBox -> {
                         if (op.slideIndex in ppt.slides.indices) {
-                            val slide = ppt.slides[op.slideIndex]
-                            val tb = slide.createTextBox()
-                            if (op.runs.isNotEmpty()) {
-                                applyRunsToShape(tb, op.runs)
-                            } else {
-                                tb.setText(op.text)
-                            }
+                            addTextBox(ppt, op.slideIndex, ppt.slides[op.slideIndex], op.text)
                         }
                     }
                 }
             }
 
-            // A duplicated slide's XML is right but POI's cached shape list for it is
-            // stale (see copySlideContent), and the only rebuild path crashes on
-            // Android. Serialising and reopening rebuilds every cache the honest way,
-            // so edits made on the duplicate before this save reach the file.
-            if (slideOps.any { it is DuplicateSlide }) {
+            // The XML of a duplicated slide or an added text box is right but POI's cached
+            // shape list is stale (see copySlideContent and addTextBox), and POI's own
+            // ways to keep it current crash on Android. Serialising and reopening rebuilds
+            // every cache, so edits made on the new shapes before this save reach the file.
+            if (slideOps.any { it is DuplicateSlide || it is InsertSlide || it is AddTextBox }) {
                 val snapshot = ByteArrayOutputStream().use { out -> ppt.write(out); out.toByteArray() }
                 ppt.close()
                 ppt = XMLSlideShow(ByteArrayInputStream(snapshot))
@@ -387,25 +358,24 @@ object PptDocument {
 
             // 2. Apply rich-text or plain-text edits to existing shapes
             val slides = ppt.slides
+            // Found once, before any edit: whether a filled shape counts as text depends on
+            // its having some, so clearing one would shift the shapes after it.
+            val shapesOf = (richEdits.keys + boundsEdits.keys + anchorEdits.keys + edits.keys).map { it.first }.toSet()
+                .filter { it in slides.indices }
+                .associateWith { editableTextShapes(slides[it]) }
+            fun textShape(key: Pair<Int, Int>): XSLFTextShape? = shapesOf[key.first]?.getOrNull(key.second)
+
             for ((key, runs) in richEdits) {
-                val (slideIndex, shapeIndex) = key
-                if (slideIndex < 0 || slideIndex >= slides.size) continue
-                val textShapes = editableTextShapes(slides[slideIndex])
-                val shape = textShapes.getOrNull(shapeIndex) ?: continue
-                applyRunsToShape(shape, runs, alignEdits[key].orEmpty())
+                val shape = textShape(key) ?: continue
+                PptText.write(shape, runs, alignEdits[key].orEmpty(), PptTheme.of(slides[key.first]))
             }
 
             for ((key, bounds) in boundsEdits) {
-                val (slideIndex, shapeIndex) = key
-                if (slideIndex < 0 || slideIndex >= slides.size) continue
-                val shape = editableTextShapes(slides[slideIndex]).getOrNull(shapeIndex) ?: continue
-                setBounds(shape, bounds)
+                setBounds(textShape(key) ?: continue, bounds)
             }
 
             for ((key, anchor) in anchorEdits) {
-                val (slideIndex, shapeIndex) = key
-                if (slideIndex < 0 || slideIndex >= slides.size) continue
-                val shape = editableTextShapes(slides[slideIndex]).getOrNull(shapeIndex) ?: continue
+                val shape = textShape(key) ?: continue
                 val body = (shape.xmlObject as? CTShape)?.txBody ?: continue
                 (body.bodyPr ?: body.addNewBodyPr()).anchor = STTextAnchoringType.Enum.forString(anchor)
             }
@@ -420,10 +390,7 @@ object PptDocument {
 
             for ((key, text) in edits) {
                 if (richEdits.containsKey(key)) continue
-                val (slideIndex, shapeIndex) = key
-                if (slideIndex < 0 || slideIndex >= slides.size) continue
-                val textShapes = editableTextShapes(slides[slideIndex])
-                textShapes.getOrNull(shapeIndex)?.setText(text)
+                textShape(key)?.setText(text)
             }
 
             ByteArrayOutputStream().use { out ->
@@ -596,28 +563,130 @@ object PptDocument {
      * POI's importContent does exactly this and then walks the copied shapes through
      * XSLFShape.copy, which reads getAnchor and constructs java.awt.geom.Rectangle2D.
      * Android ships no java.awt.geom, so that path throws NoClassDefFoundError the moment
-     * the slide holds a picture. Copying the XML and re-declaring the source's package
-     * relationships reaches the same result without constructing a shape object at all.
+     * the slide holds a picture. Copying the XML and declaring the package relationships
+     * it uses reaches the same result without constructing a shape object at all.
      *
      * POI's cached shape list for the target is not rebuilt here, because the only
      * method that rebuilds it is the one that crashes; applyEditsAndSerialize reopens
      * the document after the structural operations instead, which rebuilds it.
      */
     private fun copySlideContent(source: XSLFSlide, target: XSLFSlide) {
-        // The copied shape XML refers to its images by relationship id (r:embed="rId2"),
-        // so the target part has to declare the same ids against the same targets. The
-        // image parts themselves are shared, not duplicated.
-        val taken = target.packagePart.relationships.map { it.id }.toSet()
-        for (rel in source.packagePart.relationships) {
-            if (rel.id in taken) continue
-            target.packagePart.addRelationship(rel.targetURI, rel.targetMode, rel.relationshipType, rel.id)
-        }
         target.xmlObject.cSld.spTree.set(source.xmlObject.cSld.spTree)
         // The background and colour map live beside the shape tree, not in it. Without
         // these a duplicate of a slide with its own gradient comes back in the master's.
         val sourceData = source.xmlObject.cSld
         if (sourceData.isSetBg) target.xmlObject.cSld.bg = sourceData.bg
         if (source.xmlObject.isSetClrMapOvr) target.xmlObject.clrMapOvr = source.xmlObject.clrMapOvr
+        copyRelationships(target.xmlObject.cSld.domNode, source.packagePart, target.packagePart)
+        copyNotes(source.packagePart, target.packagePart)
+    }
+
+    /**
+     * Declares on [target] each relationship the copied XML under [root] refers to, such as
+     * a picture's or a link's. The parts themselves are shared, not duplicated. An id that
+     * [target] already uses for something else (its layout) is given a new one in the XML.
+     */
+    private fun copyRelationships(root: Node, source: PackagePart, target: PackagePart) {
+        val newIds = HashMap<String, String>()
+        fun newIdOf(id: String): String? = newIds[id] ?: source.getRelationship(id)?.let { rel ->
+            val free = id.takeIf { target.getRelationship(it) == null }
+            target.addRelationship(rel.targetURI, rel.targetMode, rel.relationshipType, free).id.also { newIds[id] = it }
+        }
+        fun walk(node: Node) {
+            val attributes = node.attributes
+            for (i in 0 until (attributes?.length ?: 0)) {
+                val attribute = attributes.item(i)
+                if (attribute.namespaceURI != RelationshipNamespace || attribute.nodeValue.isNullOrEmpty()) continue
+                val id = newIdOf(attribute.nodeValue) ?: continue
+                if (id != attribute.nodeValue) attribute.nodeValue = id
+            }
+            var child = node.firstChild
+            while (child != null) {
+                walk(child)
+                child = child.nextSibling
+            }
+        }
+        walk(root)
+    }
+
+    /**
+     * Gives [target] its own copy of the speaker notes of [source]. A notes page names the
+     * one slide it belongs to, so two slides cannot share it.
+     */
+    private fun copyNotes(source: PackagePart, target: PackagePart) {
+        val notesType = XSLFRelation.NOTES.relation
+        val notes = source.getRelationshipsByType(notesType).firstOrNull()?.let { source.getRelatedPart(it) } ?: return
+        val pkg = target.`package`
+        val name = generateSequence(1) { it + 1 }
+            .map { PackagingURIHelper.createPartName(XSLFRelation.NOTES.getFileName(it)) }
+            .first { !pkg.containPart(it) }
+        val copy = pkg.createPart(name, notes.contentType)
+        notes.inputStream.use { from -> copy.outputStream.use { to -> from.copyTo(to) } }
+        for (rel in notes.relationships) {
+            val uri = if (rel.relationshipType == XSLFRelation.SLIDE.relation) target.partName.uri else rel.targetURI
+            copy.addRelationship(uri, rel.targetMode, rel.relationshipType, rel.id)
+        }
+        target.addRelationship(name, TargetMode.INTERNAL, notesType)
+    }
+
+    /**
+     * Adds a text box holding [text] to [slide], which is at [slideIndex].
+     *
+     * POI's createTextBox gives the box a java.awt.geom.Rectangle2D anchor, and Android
+     * ships no java.awt.geom, so the XML is written here. The editor places every box it
+     * adds, which gives this one its geometry.
+     */
+    private fun addTextBox(ppt: XMLSlideShow, slideIndex: Int, slide: XSLFSlide, text: String) {
+        val tree = slide.xmlObject.cSld.spTree
+        val id = highestShapeId(tree.domNode) + 1
+        val box = tree.addNewSp()
+        box.addNewNvSpPr().apply {
+            addNewCNvPr().apply { this.id = id; name = "TextBox $id" }
+            addNewCNvSpPr().txBox = true
+            addNewNvPr()
+        }
+        box.addNewSpPr().apply {
+            addNewPrstGeom().apply { prst = STShapeType.RECT; addNewAvLst() }
+            addNewNoFill()
+        }
+        box.addNewTxBody().apply {
+            addNewBodyPr()
+            addNewLstStyle()
+            addNewP().addNewR().t = text
+        }
+        followDirection(box, ppt, slideIndex)
+    }
+
+    /** The highest shape id under [node], shapes inside groups included. */
+    private fun highestShapeId(node: Node): Long {
+        var highest = if (node.localName == "cNvPr") (node as Element).getAttribute("id").toLongOrNull() ?: 0L else 0L
+        var child = node.firstChild
+        while (child != null) {
+            highest = maxOf(highest, highestShapeId(child))
+            child = child.nextSibling
+        }
+        return highest
+    }
+
+    /**
+     * Gives a new text box the direction of the deck's text: that of the last text on the
+     * slide at [slideIndex], or on the nearest slide that has some. The side it is aligned
+     * to comes with it, as the file has it.
+     */
+    private fun followDirection(box: CTShape, ppt: XMLSlideShow, slideIndex: Int) {
+        val slides = ppt.slides
+        val nearest = slides.indices.sortedBy { kotlin.math.abs(it - slideIndex) }
+        val model = nearest.firstNotNullOfOrNull { index ->
+            slides[index].xmlObject.cSld.spTree.spList.filter { index != slideIndex || it.nvSpPr?.cNvPr?.id != box.nvSpPr.cNvPr.id }
+                .flatMap { it.txBody?.pList.orEmpty() }
+                .lastOrNull { p -> p.rList.any { !it.t.isNullOrBlank() } }
+        }?.pPr ?: return
+        if (!model.isSetRtl || !model.rtl) return
+        for (paragraph in box.txBody.pList) {
+            val properties = paragraph.pPr ?: paragraph.addNewPPr()
+            properties.rtl = true
+            if (model.isSetAlgn && (model.algn == STTextAlignType.L || model.algn == STTextAlignType.R)) properties.algn = model.algn
+        }
     }
 
     /**
@@ -723,62 +792,6 @@ object PptDocument {
     }
 
     /**
-     * Replaces a shape's text with [runs], keeping what the runs do not describe.
-     *
-     * The editor models bold, italic, underline, size, colour and font. A shape carries
-     * more than that: paragraph alignment, bullets, spacing, and per-run language,
-     * kerning and effects. Clearing the text and adding fresh paragraphs would reset
-     * all of it, so each new paragraph takes the paragraph properties of the one that
-     * stood at its index (or the last one, for paragraphs the edit added), and every
-     * run starts from a copy of the shape's first run properties before the modelled
-     * fields are applied on top. A newline in a run is a paragraph boundary.
-     */
-    private fun applyRunsToShape(shape: XSLFTextShape, runs: List<ShapeRun>, alignments: List<String?> = emptyList()) {
-        val body = (shape.xmlObject as? CTShape)?.txBody
-        // Detached copies: clearText removes the originals from the document.
-        val oldParagraphs = body?.pList.orEmpty().map { it.copy() as CTTextParagraph }
-        val templateRPr = oldParagraphs.firstNotNullOfOrNull { it.rList.firstOrNull()?.rPr }
-        shape.clearText()
-        splitParagraphs(runs).forEachIndexed { index, paragraphRuns ->
-            val para = shape.addNewTextParagraph()
-            val source = oldParagraphs.getOrNull(index) ?: oldParagraphs.lastOrNull()
-            source?.pPr?.let { para.xmlObject.pPr = it }
-            source?.endParaRPr?.let { para.xmlObject.endParaRPr = it }
-            alignments.getOrNull(index)?.let { token ->
-                val pPr = para.xmlObject.pPr ?: para.xmlObject.addNewPPr()
-                pPr.algn = STTextAlignType.Enum.forString(token)
-            }
-            for (run in paragraphRuns) {
-                val r = para.addNewTextRun()
-                val rPr = (r.xmlObject as? CTRegularTextRun)?.let { ct ->
-                    templateRPr?.let { ct.rPr = it }
-                    ct.rPr ?: ct.addNewRPr()
-                }
-                r.setText(run.text)
-                r.isBold = run.style.bold
-                r.isItalic = run.style.italic
-                r.isUnderlined = run.style.underline
-                run.style.fontFamily?.let { r.setFontFamily(it) }
-                if (rPr != null) {
-                    // A null in the model means "inherited": the template must not
-                    // leak its own explicit value into a run that never had one.
-                    val size = run.style.sizePt
-                    if (size != null) r.fontSize = size.toDouble() else if (rPr.isSetSz) rPr.unsetSz()
-                    val rgb = run.style.colorHex?.let { rgbBytes(it) }
-                    if (rgb != null) {
-                        val fill = if (rPr.isSetSolidFill) rPr.solidFill else rPr.addNewSolidFill()
-                        if (fill.isSetSchemeClr) fill.unsetSchemeClr()
-                        if (fill.isSetSysClr) fill.unsetSysClr()
-                        (if (fill.isSetSrgbClr) fill.srgbClr else fill.addNewSrgbClr()).`val` = rgb
-                    } else if (rPr.isSetSolidFill) {
-                        rPr.unsetSolidFill()
-                    }
-                }
-            }
-        }
-    }
-
-    /**
      * Writes a shape's position and size as its own transform. A placeholder that
      * inherited its geometry from the layout gets an explicit one, which is exactly
      * what PowerPoint does the moment such a shape is moved.
@@ -811,41 +824,12 @@ object PptDocument {
         null -> null
     }
 
-    /** A paragraph's effective alignment as its OOXML token, inherited values included. */
-    private fun alignTokenOf(paragraph: XSLFTextParagraph): String? = when (paragraph.textAlign) {
-        TextParagraph.TextAlign.LEFT -> "l"
-        TextParagraph.TextAlign.CENTER -> "ctr"
-        TextParagraph.TextAlign.RIGHT -> "r"
-        TextParagraph.TextAlign.JUSTIFY, TextParagraph.TextAlign.JUSTIFY_LOW,
-        TextParagraph.TextAlign.DIST, TextParagraph.TextAlign.THAI_DIST -> "just"
-        null -> null
-    }
-
-    /** Runs cut into paragraphs at every newline; the newlines themselves are dropped. */
-    private fun splitParagraphs(runs: List<ShapeRun>): List<List<ShapeRun>> {
-        val paragraphs = ArrayList<MutableList<ShapeRun>>()
-        var current = ArrayList<ShapeRun>().also { paragraphs.add(it) }
-        for (run in runs) {
-            val pieces = run.text.split('\n')
-            pieces.forEachIndexed { i, piece ->
-                if (i > 0) current = ArrayList<ShapeRun>().also { paragraphs.add(it) }
-                if (piece.isNotEmpty()) current.add(run.copy(text = piece))
-            }
-        }
-        return paragraphs
-    }
-
-    private fun rgbBytes(hex: String): ByteArray? {
-        val parsed = hex.removePrefix("#").takeIf { it.length == 6 }?.toLongOrNull(16) ?: return null
-        return byteArrayOf((parsed shr 16 and 0xFF).toByte(), (parsed shr 8 and 0xFF).toByte(), (parsed and 0xFF).toByte())
-    }
-
     private fun collapse(runs: List<ShapeRun>): List<ShapeRun> {
         val out = ArrayList<ShapeRun>()
         for (run in runs) {
             if (run.text.isEmpty()) continue
             val last = out.lastOrNull()
-            if (last != null && last.style == run.style) {
+            if (last != null && last.style == run.style && last.lineBreak == run.lineBreak) {
                 out[out.lastIndex] = last.copy(text = last.text + run.text)
             } else {
                 out.add(run)
