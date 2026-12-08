@@ -1,12 +1,11 @@
 package dev.kern.editors.word
 
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment
-import org.apache.poi.xwpf.usermodel.UnderlinePatterns
+import org.apache.poi.xwpf.usermodel.IBodyElement
 import org.apache.poi.xwpf.usermodel.XWPFDocument
-import org.apache.poi.xwpf.usermodel.XWPFHyperlinkRun
 import org.apache.poi.xwpf.usermodel.XWPFParagraph
-import org.apache.poi.xwpf.usermodel.XWPFRun
 import org.apache.poi.xwpf.usermodel.XWPFTable
+import org.w3c.dom.Element
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.math.BigInteger
@@ -18,10 +17,9 @@ import java.math.BigInteger
  * Reads the body in element order (paragraphs interleaved with tables and media)
  * so block indices remain stable across all editing operations.
  *
- * Non-destructive round-trip guarantee:
- * - Only edited paragraphs' runs and modified paragraph properties are rewritten.
- * - Only edited tables are modified (updating cells or structural rows/cols).
- * - Untouched paragraphs, tables, images, headers, footers, and styles survive byte-for-byte.
+ * Saving changes only what was edited: the characters and character styles that differ (see
+ * [WordText]), the paragraph properties that were set, and the rows, columns and cells of a
+ * table that changed (see [WordTables]). Everything else stays as the file has it.
  */
 object WordDocument {
 
@@ -80,8 +78,51 @@ object WordDocument {
         val text: String get() = runs.joinToString("") { it.text }
     }
 
-    /** An editable table represented as a 2D grid of cell strings. */
-    data class TableBlock(val rows: List<List<String>>) : Block
+    /**
+     * An editable table represented as a 2D grid of cell strings; the paragraphs of a cell are
+     * separated by newlines. A vertical merge ties rows together and any merge ties columns, so
+     * the structure marked locked cannot change.
+     */
+    data class TableBlock(
+        val rows: List<List<String>>,
+        val rowsLocked: Boolean = false,
+        val columnsLocked: Boolean = false,
+    ) : Block
+
+    /**
+     * A table as edited. [rowSources] and [cellSources] say which row of the file, and which cell
+     * of that row, each entry came from; null marks one the user added.
+     */
+    data class TableEdit(
+        val rows: List<List<String>>,
+        val rowSources: List<Int?>,
+        val cellSources: List<List<Int?>>,
+    ) {
+        fun setCell(row: Int, col: Int, text: String): TableEdit =
+            copy(rows = rows.mapIndexed { r, cells -> if (r == row) cells.mapIndexed { c, old -> if (c == col) text else old } else cells })
+
+        fun insertRow(at: Int): TableEdit {
+            val width = rows.getOrNull((at - 1).coerceAtLeast(0))?.size ?: 1
+            return TableEdit(rows.inserted(at, List(width) { "" }), rowSources.inserted(at, null), cellSources.inserted(at, List(width) { null }))
+        }
+
+        fun deleteRow(at: Int): TableEdit = TableEdit(rows.without(at), rowSources.without(at), cellSources.without(at))
+
+        fun insertColumn(at: Int): TableEdit =
+            copy(rows = rows.map { it.inserted(at, "") }, cellSources = cellSources.map { it.inserted(at, null) })
+
+        fun deleteColumn(at: Int): TableEdit =
+            copy(rows = rows.map { it.without(at) }, cellSources = cellSources.map { it.without(at) })
+
+        private fun <T> List<T>.inserted(at: Int, value: T): List<T> = toMutableList().also { it.add(at.coerceIn(0, size), value) }
+
+        private fun <T> List<T>.without(at: Int): List<T> = filterIndexed { i, _ -> i != at }
+
+        companion object {
+            /** A grid exactly as the file holds it. */
+            fun of(rows: List<List<String>>) = TableEdit(rows, rows.indices.toList(), rows.map { it.indices.toList() })
+        }
+    }
 
     /** An embedded raster image from the document. */
     data class ImageBlock(val bytes: ByteArray, val fileName: String? = null) : Block {
@@ -102,28 +143,36 @@ object WordDocument {
 
     fun read(bytes: ByteArray): Parsed {
         XWPFDocument(ByteArrayInputStream(bytes)).use { doc ->
-            val blocks = ArrayList<Block>()
-            for (element in doc.bodyElements) {
-                when (element) {
-                    is XWPFParagraph -> {
-                        val images = extractPictures(element)
-                        if (images.isNotEmpty()) {
-                            images.forEach { blocks.add(it) }
-                        }
-                        val para = readParagraph(element)
-                        if (para.text.isNotEmpty() || images.isEmpty()) {
-                            blocks.add(para)
-                        }
-                    }
-                    is XWPFTable -> blocks.add(readTable(element))
-                    else -> blocks.add(OpaqueBlock)
-                }
-            }
+            val blocks = ArrayList<Block>(blocksOf(doc).map { it.second })
             if (blocks.isEmpty()) {
                 blocks.add(ParagraphBlock(ParaProps(), listOf(Run("")), editable = true))
             }
             return Parsed(blocks)
         }
+    }
+
+    /**
+     * Each block with the body element it shows. A paragraph with pictures gives a block for each
+     * picture as well as its own, so a block's position is not its element's. Read and write both
+     * go through this: an edit is addressed by block position.
+     */
+    private fun blocksOf(doc: XWPFDocument): List<Pair<IBodyElement, Block>> {
+        val blocks = ArrayList<Pair<IBodyElement, Block>>()
+        for (element in doc.bodyElements) {
+            when (element) {
+                is XWPFParagraph -> {
+                    val images = extractPictures(element)
+                    images.forEach { blocks.add(element to it) }
+                    val para = readParagraph(element)
+                    if (para.text.isNotEmpty() || images.isEmpty()) {
+                        blocks.add(element to para)
+                    }
+                }
+                is XWPFTable -> blocks.add(element to WordTables.read(element.ctTbl.domNode as Element))
+                else -> blocks.add(element to OpaqueBlock)
+            }
+        }
+        return blocks
     }
 
     /**
@@ -133,17 +182,24 @@ object WordDocument {
         originalBytes: ByteArray,
         edits: Map<Int, List<Run>> = emptyMap(),
         paraProps: Map<Int, ParaPropsUpdate> = emptyMap(),
-        tableEdits: Map<Int, List<List<String>>> = emptyMap(),
+        tableEdits: Map<Int, TableEdit> = emptyMap(),
     ): ByteArray {
         XWPFDocument(ByteArrayInputStream(originalBytes)).use { doc ->
-            val elements = doc.bodyElements
+            var entries = blocksOf(doc)
+            val allParaIndices = (edits.keys + paraProps.keys).distinct()
+            // A document with no body shows one empty paragraph; editing it creates it.
+            if (entries.isEmpty() && 0 in allParaIndices) {
+                doc.createParagraph()
+                entries = blocksOf(doc)
+            }
 
             // Apply paragraph run edits and property changes
-            val allParaIndices = (edits.keys + paraProps.keys).distinct()
             for (index in allParaIndices) {
-                val paragraph = elements.getOrNull(index) as? XWPFParagraph ?: continue
-                
-                // Update runs if modified
+                val (element, block) = entries[index]
+                check(block is ParagraphBlock) { "Block $index is not a paragraph" }
+                val paragraph = element as XWPFParagraph
+
+                // Update the text and character styles
                 edits[index]?.let { writeRuns(paragraph, it) }
 
                 // Update paragraph-level properties if modified
@@ -178,9 +234,9 @@ object WordDocument {
             }
 
             // Apply table cell and structural edits
-            for ((index, newGrid) in tableEdits) {
-                val table = elements.getOrNull(index) as? XWPFTable ?: continue
-                writeTable(table, newGrid)
+            for ((index, edit) in tableEdits) {
+                val table = entries[index].first as XWPFTable
+                WordTables.write(table.ctTbl.domNode as Element, edit)
             }
 
             ByteArrayOutputStream().use { out ->
@@ -193,11 +249,7 @@ object WordDocument {
     // ---- Read Helpers -------------------------------------------------------
 
     private fun readParagraph(p: XWPFParagraph): ParagraphBlock {
-        val runs = ArrayList<Run>()
-        for (r in p.runs) {
-            val linkUrl = (r as? XWPFHyperlinkRun)?.hyperlinkId
-            runs.add(Run(r.text() ?: "", styleOfRun(r, linkUrl)))
-        }
+        val runs = WordText.runsOf(p.ctp.domNode as Element).map { Run(WordText.read(it), WordText.styleOf(it)) }
         val merged = collapse(runs).ifEmpty { listOf(Run("")) }
         val align = when (p.alignment) {
             ParagraphAlignment.CENTER -> Align.CENTER
@@ -221,13 +273,6 @@ object WordDocument {
         return ParagraphBlock(props, merged, editable = true)
     }
 
-    private fun readTable(t: XWPFTable): TableBlock {
-        val rows = t.rows.map { row ->
-            row.tableCells.map { cell -> cell.text ?: "" }
-        }
-        return TableBlock(rows)
-    }
-
     private fun extractPictures(p: XWPFParagraph): List<ImageBlock> {
         val list = ArrayList<ImageBlock>()
         for (r in p.runs) {
@@ -240,22 +285,6 @@ object WordDocument {
             }
         }
         return list
-    }
-
-    private fun styleOfRun(r: XWPFRun, linkUrl: String? = null): RunStyle {
-        val size = r.fontSizeAsDouble?.takeIf { it > 0.0 }?.toFloat()
-        val color = r.color?.takeIf { it.isNotBlank() && !it.equals("auto", ignoreCase = true) }?.uppercase()
-        val underlined = (r.underline ?: UnderlinePatterns.NONE) != UnderlinePatterns.NONE
-        return RunStyle(
-            bold = r.isBold,
-            italic = r.isItalic,
-            underline = underlined,
-            strike = r.isStrikeThrough,
-            sizePt = size,
-            colorHex = color,
-            fontFamily = r.fontFamily,
-            linkUrl = linkUrl,
-        )
     }
 
     private fun kindOf(styleId: String?): Kind {
@@ -285,57 +314,8 @@ object WordDocument {
     // ---- Write Helpers ------------------------------------------------------
 
     private fun writeRuns(p: XWPFParagraph, runs: List<Run>) {
-        for (i in p.runs.indices.reversed()) p.removeRun(i)
-        val effective = if (runs.isEmpty()) listOf(Run("")) else runs
-        for (run in effective) {
-            val r = p.createRun()
-            applyStyle(r, run.style)
-            val lines = run.text.split("\n")
-            r.setText(lines.first(), 0)
-            for (k in 1 until lines.size) {
-                r.addBreak()
-                r.setText(lines[k])
-            }
-        }
-    }
-
-    private fun writeTable(table: XWPFTable, newGrid: List<List<String>>) {
-        val targetRowCount = newGrid.size
-        while (table.rows.size < targetRowCount) {
-            table.createRow()
-        }
-        while (table.rows.size > targetRowCount && table.rows.size > 1) {
-            table.removeRow(table.rows.size - 1)
-        }
-
-        for (r in newGrid.indices) {
-            val row = table.getRow(r) ?: continue
-            val targetColCount = newGrid[r].size
-            while (row.tableCells.size < targetColCount) {
-                row.addNewTableCell()
-            }
-            for (c in newGrid[r].indices) {
-                val cell = row.getCell(c) ?: continue
-                val text = newGrid[r][c]
-                if (cell.paragraphs.isEmpty()) {
-                    cell.addParagraph().createRun().setText(text)
-                } else {
-                    val p = cell.paragraphs[0]
-                    for (i in p.runs.indices.reversed()) p.removeRun(i)
-                    p.createRun().setText(text)
-                }
-            }
-        }
-    }
-
-    private fun applyStyle(r: XWPFRun, s: RunStyle) {
-        if (s.bold) r.isBold = true
-        if (s.italic) r.isItalic = true
-        if (s.underline) r.underline = UnderlinePatterns.SINGLE
-        if (s.strike) r.isStrikeThrough = true
-        s.sizePt?.let { r.setFontSize(it.toDouble()) }
-        s.colorHex?.let { r.setColor(it) }
-        s.fontFamily?.let { r.setFontFamily(it) }
+        val styles = runs.flatMap { run -> List(run.text.length) { run.style } }
+        WordText.write(listOf(p.ctp.domNode as Element), runs.joinToString("") { it.text }, styles)
     }
 
     private fun mapAlignment(align: Align): ParagraphAlignment = when (align) {

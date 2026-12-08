@@ -257,7 +257,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                             )
                         }
                         is WordDocument.TableBlock -> {
-                            val currentRows = vm.tableStates[index] ?: block.rows
+                            val currentRows = vm.tableStates[index]?.rows ?: block.rows
                             TablePreviewCard(
                                 blockIndex = index,
                                 rows = currentRows,
@@ -573,18 +573,27 @@ private fun TableEditorSheet(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label))
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label), enabled = !vm.activeRowsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label), enabled = !vm.activeRowsLocked)
                     if (grid.size > 1) {
-                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label))
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label), enabled = !vm.activeRowsLocked)
                     }
                     ToolbarSeparator()
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(selectedCol) }, label = stringResource(R.string.word_col_left_label))
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(selectedCol + 1) }, label = stringResource(R.string.word_col_right_label))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = !vm.activeColumnsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = !vm.activeColumnsLocked)
                     if ((grid.firstOrNull()?.size ?: 0) > 1) {
-                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label))
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label), enabled = !vm.activeColumnsLocked)
                     }
                 }
+            }
+
+            if (vm.activeColumnsLocked) {
+                Text(
+                    stringResource(if (vm.activeRowsLocked) R.string.word_table_locked else R.string.word_table_columns_locked),
+                    style = KernType.caption,
+                    color = colors.textMid,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
             }
 
             // 2D Scrollable Matrix of Selectable Tiles

@@ -833,6 +833,10 @@
     <string name="word_col_delete_desc">Delete Col</string>
     <!-- DESTRUCTIVE. Toolbar label of the delete column button. Six characters at most. -->
     <string name="word_col_delete_label">-Col</string>
+    <!-- Shown in the table editor, under its toolbar, when merged cells stop columns being added or removed. -->
+    <string name="word_table_columns_locked">This table has merged cells, so columns cannot be added or removed.</string>
+    <!-- Shown in the table editor, under its toolbar, when merged cells stop rows and columns being added or removed. -->
+    <string name="word_table_locked">This table has merged cells, so rows and columns cannot be added or removed.</string>
     <!-- Accessibility label of the button that applies the table edits and closes the editor. -->
     <string name="word_table_done_desc">Save and Close</string>
     <!-- Toolbar label of the same button. Short. -->

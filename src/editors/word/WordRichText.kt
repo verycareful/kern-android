@@ -60,6 +60,34 @@ object WordRichText {
         return collapse(out)
     }
 
+    /**
+     * The styled text after an edit the text field reported as plain text.
+     *
+     * The legacy `BasicTextField` hands back `AnnotatedString(toString())` on every change, a
+     * moved cursor included, so the styles have to be carried across here. The edit is the region
+     * between the longest common prefix and suffix; the rest keeps its runs and the inserted text
+     * takes the style of the character before it.
+     */
+    fun mergeEdit(before: AnnotatedString, after: String): AnnotatedString {
+        val old = before.text
+        if (old == after) return before
+        val shorter = minOf(old.length, after.length)
+        var prefix = 0
+        while (prefix < shorter && old[prefix] == after[prefix]) prefix++
+        var suffix = 0
+        while (suffix < shorter - prefix && old[old.length - 1 - suffix] == after[after.length - 1 - suffix]) suffix++
+
+        val runs = toRuns(before)
+        val inserted = after.substring(prefix, after.length - suffix)
+        val styles = runs.flatMap { run -> List(run.text.length) { run.style } }
+        val base = styles.getOrNull((prefix - 1).coerceAtLeast(0)) ?: runs.first().style
+        val merged = ArrayList<WordDocument.Run>()
+        for (i in 0 until prefix) merged.add(WordDocument.Run(old[i].toString(), styles[i]))
+        if (inserted.isNotEmpty()) merged.add(WordDocument.Run(inserted, base))
+        for (i in old.length - suffix until old.length) merged.add(WordDocument.Run(old[i].toString(), styles[i]))
+        return toAnnotated(collapse(merged))
+    }
+
     /** The style at the caret (collapsed selection) or the start of the selection. */
     fun styleAt(value: TextFieldValue): WordDocument.RunStyle {
         val runs = toRuns(value.annotatedString)

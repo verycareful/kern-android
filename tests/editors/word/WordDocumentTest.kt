@@ -1,12 +1,19 @@
 package dev.kern.editors.word
 
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import org.apache.poi.common.usermodel.PictureType
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 class WordDocumentTest {
 
@@ -169,10 +176,10 @@ class WordDocumentTest {
         val edited = WordDocument.applyEditsAndSerialize(
             bytes,
             tableEdits = mapOf(
-                1 to listOf(
-                    listOf("Updated Cell"),
-                    listOf("New Row Cell"),
-                ),
+                1 to WordDocument.TableEdit.of(listOf(listOf("Cell")))
+                    .insertRow(1)
+                    .setCell(0, 0, "Updated Cell")
+                    .setCell(1, 0, "New Row Cell"),
             ),
         )
         val blocks = WordDocument.read(edited).blocks
@@ -180,5 +187,376 @@ class WordDocumentTest {
         assertEquals(2, table.rows.size)
         assertEquals("Updated Cell", table.rows[0][0])
         assertEquals("New Row Cell", table.rows[1][0])
+    }
+
+    // ---- Saving keeps what the editor does not model ------------------------
+
+    private fun entries(bytes: ByteArray): LinkedHashMap<String, ByteArray> {
+        val map = LinkedHashMap<String, ByteArray>()
+        ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
+            while (true) {
+                val entry = zip.nextEntry ?: break
+                map[entry.name] = zip.readBytes()
+            }
+        }
+        return map
+    }
+
+    /** A .docx whose body is exactly [body]. */
+    private fun docx(body: String): ByteArray {
+        val parts = entries(ByteArrayOutputStream().also { o -> XWPFDocument().use { it.write(o) } }.toByteArray())
+        parts["word/document.xml"] = ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+            "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" " +
+            "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">" +
+            "<w:body>$body</w:body></w:document>").toByteArray()
+        return ByteArrayOutputStream().also { out ->
+            ZipOutputStream(out).use { zip ->
+                for ((name, data) in parts) {
+                    zip.putNextEntry(ZipEntry(name))
+                    zip.write(data)
+                }
+            }
+        }.toByteArray()
+    }
+
+    private fun body(bytes: ByteArray): String =
+        String(entries(bytes).getValue("word/document.xml")).substringAfter("<w:body>").substringBefore("</w:body>")
+
+    private fun para(text: String) = "<w:p><w:r><w:t>$text</w:t></w:r></w:p>"
+
+    private fun runs(bytes: ByteArray, block: Int = 0) = (WordDocument.read(bytes).blocks[block] as WordDocument.ParagraphBlock).runs
+
+    private fun text(bytes: ByteArray, block: Int = 0) = (WordDocument.read(bytes).blocks[block] as WordDocument.ParagraphBlock).text
+
+    /** [bytes] saved after the text of paragraph [block] becomes [newText], each character keeping its style. */
+    private fun retype(bytes: ByteArray, newText: String, block: Int = 0): ByteArray {
+        val styled = WordRichText.mergeEdit(WordRichText.toAnnotated(runs(bytes, block)), newText)
+        return WordDocument.applyEditsAndSerialize(bytes, edits = mapOf(block to WordRichText.toRuns(styled)))
+    }
+
+    private val png = java.util.Base64.getDecoder().decode(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    )
+
+    /** A paragraph holding [pictures] pictures and then "caption", then "second", "third" and a table. */
+    private fun pictureDocx(pictures: Int): ByteArray = ByteArrayOutputStream().also { out ->
+        XWPFDocument().use { doc ->
+            val first = doc.createParagraph()
+            repeat(pictures) {
+                first.createRun().addPicture(ByteArrayInputStream(png), PictureType.PNG, "i$it.png", 9525, 9525)
+            }
+            first.createRun().setText("caption")
+            doc.createParagraph().createRun().setText("second")
+            doc.createParagraph().createRun().setText("third")
+            doc.createTable().getRow(0).getCell(0).setText("Cell")
+            doc.write(out)
+        }
+    }.toByteArray()
+
+    private fun blockTexts(bytes: ByteArray) = WordDocument.read(bytes).blocks.mapNotNull {
+        when (it) {
+            is WordDocument.ParagraphBlock -> it.text
+            is WordDocument.TableBlock -> it.rows.toString()
+            else -> null
+        }
+    }
+
+    private fun blockOf(bytes: ByteArray, text: String) =
+        WordDocument.read(bytes).blocks.indexOfFirst { (it as? WordDocument.ParagraphBlock)?.text == text }
+
+    private fun pictureCount(bytes: ByteArray) = WordDocument.read(bytes).blocks.count { it is WordDocument.ImageBlock }
+
+    @Test
+    fun edit_afterAParagraphWithAPictureAndText_savesToItsOwnParagraph() {
+        for (pictures in 1..2) {
+            val original = pictureDocx(pictures)
+            val saved = retype(original, "SECOND EDITED", blockOf(original, "second"))
+            assertEquals(listOf("caption", "SECOND EDITED", "third", "[[Cell]]"), blockTexts(saved))
+            assertEquals(pictures, pictureCount(saved))
+        }
+    }
+
+    @Test
+    fun edit_ofATextBesideAPicture_keepsThePicture() {
+        val original = pictureDocx(1)
+        val saved = retype(original, "caption!", blockOf(original, "caption"))
+        assertEquals(listOf("caption!", "second", "third", "[[Cell]]"), blockTexts(saved))
+        assertEquals(1, pictureCount(saved))
+    }
+
+    @Test
+    fun tableEdit_afterAParagraphWithAPicture_isSaved() {
+        val original = pictureDocx(1)
+        val table = WordDocument.read(original).blocks.indexOfFirst { it is WordDocument.TableBlock }
+        val saved = WordDocument.applyEditsAndSerialize(
+            original,
+            tableEdits = mapOf(table to WordDocument.TableEdit.of(listOf(listOf("Cell"))).setCell(0, 0, "New")),
+        )
+        assertEquals("[[New]]", blockTexts(saved).last())
+    }
+
+    @Test
+    fun edit_ofAnEmptyDocument_isSaved() {
+        val original = docx("")
+        val saved = WordDocument.applyEditsAndSerialize(original, edits = mapOf(0 to listOf(WordDocument.Run("typed"))))
+        assertEquals("typed", text(saved))
+    }
+
+    private val rich = "<w:p><w:r><w:rPr><w:rStyle w:val=\"Em\"/><w:highlight w:val=\"yellow\"/>" +
+        "<w:vertAlign w:val=\"superscript\"/></w:rPr><w:t>mark </w:t></w:r>" +
+        "<w:hyperlink w:anchor=\"top\"><w:r><w:t>link</w:t></w:r></w:hyperlink>" +
+        "<w:r><w:t xml:space=\"preserve\"> page </w:t></w:r>" +
+        "<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:instrText> PAGE </w:instrText></w:r>" +
+        "<w:r><w:fldChar w:fldCharType=\"separate\"/></w:r><w:r><w:t>7</w:t></w:r>" +
+        "<w:r><w:fldChar w:fldCharType=\"end\"/></w:r>" +
+        "<w:r><w:footnoteReference w:id=\"1\"/></w:r><w:r><w:t xml:space=\"preserve\"> end</w:t></w:r></w:p>"
+
+    private val richText = "mark link page 7\uFFFC end"
+
+    private fun assertRichKept(saved: ByteArray) {
+        val xml = body(saved)
+        for (kept in listOf("rStyle", "highlight", "superscript", "w:anchor=\"top\"", "PAGE", "fldCharType=\"end\"", "footnoteReference")) {
+            assertTrue("$kept in $xml", xml.contains(kept))
+        }
+        assertFalse(xml, xml.contains("footnoteRef:"))
+    }
+
+    @Test
+    fun read_aFootnoteReferenceIsOneMarker() {
+        assertEquals(richText, text(docx(rich)))
+    }
+
+    @Test
+    fun edit_keepsWhatTheEditorDoesNotModel() {
+        val saved = retype(docx(rich), "marked link page 7\uFFFC end.")
+        assertEquals("marked link page 7\uFFFC end.", text(saved))
+        assertRichKept(saved)
+    }
+
+    @Test
+    fun save_ofUnchangedText_leavesTheParagraphAsItWas() {
+        val original = docx(rich)
+        val untouched = WordDocument.applyEditsAndSerialize(original)
+        val saved = WordDocument.applyEditsAndSerialize(original, edits = mapOf(0 to runs(original)))
+        assertEquals(body(untouched), body(saved))
+    }
+
+    @Test
+    fun deletingTheFootnoteMarker_removesTheReference() {
+        val saved = retype(docx(rich), "mark link page 7 end")
+        assertEquals("mark link page 7 end", text(saved))
+        assertFalse(body(saved).contains("footnoteReference"))
+    }
+
+    @Test
+    fun typingAfterALink_staysOutsideIt_andReplacingInsideStaysInside() {
+        val original = docx("<w:p><w:hyperlink w:anchor=\"top\"><w:r><w:t>link</w:t></w:r></w:hyperlink></w:p>")
+        val after = body(retype(original, "link more"))
+        assertTrue(after, after.substringAfter("</w:hyperlink>").contains(" more"))
+        val inside = body(retype(original, "lint"))
+        assertTrue(inside, inside.substringBefore("</w:hyperlink>").contains(">lint<"))
+    }
+
+    @Test
+    fun formattingChange_touchesOnlyItsRangeAndKeepsTheRest() {
+        val original = docx("<w:p><w:r><w:rPr><w:b/><w:bCs/><w:highlight w:val=\"yellow\"/></w:rPr><w:t>boldtext</w:t></w:r></w:p>")
+        val value = TextFieldValue(WordRichText.toAnnotated(runs(original)), TextRange(0, 4))
+        val unbolded = WordRichText.restyleSelection(value) { it.copy(bold = false) }
+        val saved = WordDocument.applyEditsAndSerialize(original, edits = mapOf(0 to WordRichText.toRuns(unbolded.annotatedString)))
+        val read = runs(saved)
+        assertEquals(listOf("bold", "text"), read.map { it.text })
+        assertEquals(listOf(false, true), read.map { it.style.bold })
+        assertEquals(2, Regex("highlight").findAll(body(saved)).count())
+    }
+
+    @Test
+    fun edit_keepsTrackedChangesCommentsAndContentControls() {
+        val original = docx(
+            "<w:p><w:commentRangeStart w:id=\"0\"/><w:r><w:t>one </w:t></w:r><w:commentRangeEnd w:id=\"0\"/>" +
+                "<w:del w:id=\"1\" w:author=\"a\"><w:r><w:delText>gone</w:delText></w:r></w:del>" +
+                "<w:sdt><w:sdtContent><w:r><w:t>boxed</w:t></w:r></w:sdtContent></w:sdt>" +
+                "<w:r><w:t xml:space=\"preserve\"> two</w:t></w:r></w:p>",
+        )
+        val before = text(original)
+        val saved = retype(original, "$before!")
+        assertEquals("$before!", text(saved))
+        val xml = body(saved)
+        for (kept in listOf("commentRangeStart", "commentRangeEnd", "delText", "sdtContent")) assertTrue(xml, xml.contains(kept))
+    }
+
+    @Test
+    fun typedNewlinesAndTabs_becomeBreaksAndTabs() {
+        val saved = retype(docx(para("ab")), "a\n\tb")
+        assertTrue(body(saved), body(saved).contains("<w:br/>") && body(saved).contains("<w:tab/>"))
+        assertEquals("a\n\tb", text(saved))
+    }
+
+    @Test
+    fun edit_besideAnEmoji_neverSplitsIt() {
+        val saved = retype(docx(para("a\uD83D\uDE00b")), "a\uD83D\uDE01b")
+        assertEquals("a\uD83D\uDE01b", text(saved))
+    }
+
+    private fun cell(inner: String, properties: String = "") = "<w:tc>$properties$inner</w:tc>"
+
+    private fun shade(fill: String) = "<w:tcPr><w:shd w:val=\"clear\" w:fill=\"$fill\"/></w:tcPr>"
+
+    /** Three rows of two cells; the first cell of each row is shaded with its own colour. */
+    private fun shadedTable(): ByteArray {
+        val rows = listOf("a" to "FF0000", "b" to "00FF00", "c" to "0000FF").joinToString("") { (name, fill) ->
+            "<w:tr>" + cell("<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t>${name}1</w:t></w:r></w:p>", shade(fill)) +
+                cell(para("${name}2")) + "</w:tr>"
+        }
+        return docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w=\"100\"/><w:gridCol w:w=\"200\"/></w:tblGrid>$rows</w:tbl>")
+    }
+
+    private fun table(bytes: ByteArray) = WordDocument.read(bytes).blocks[0] as WordDocument.TableBlock
+
+    private fun saveTable(bytes: ByteArray, change: (WordDocument.TableEdit) -> WordDocument.TableEdit): ByteArray =
+        WordDocument.applyEditsAndSerialize(bytes, tableEdits = mapOf(0 to change(WordDocument.TableEdit.of(table(bytes).rows))))
+
+    /** The shading of the first cell and the texts of each saved row. */
+    private fun rowsWithShading(bytes: ByteArray): List<String> =
+        body(bytes).split("<w:tr>").drop(1).map { row ->
+            (Regex("w:fill=\"([0-9A-F]+)\"").find(row)?.groupValues?.get(1) ?: "-") + " " +
+                Regex("<w:t(?: [^>]*)?>([^<]*)</w:t>").findAll(row).joinToString(",") { it.groupValues[1] }
+        }
+
+    @Test
+    fun tableEdit_leavesOtherCellsAsTheyWere() {
+        val original = shadedTable()
+        val untouched = body(WordDocument.applyEditsAndSerialize(original))
+        val saved = body(saveTable(original) { it.setCell(1, 1, "changed") })
+        assertEquals(untouched.replace(">b2<", ">changed<"), saved.replace(" xml:space=\"preserve\"", ""))
+    }
+
+    @Test
+    fun cellWithTwoParagraphs_readsOnTwoLinesAndKeepsBoth() {
+        val original = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid><w:tr>${cell(para("one") + para("two"))}${cell(para("x"))}</w:tr></w:tbl>")
+        assertEquals(listOf(listOf("one\ntwo", "x")), table(original).rows)
+        val other = saveTable(original) { it.setCell(0, 1, "y") }
+        assertEquals(listOf(listOf("one\ntwo", "y")), table(other).rows)
+        val edited = saveTable(original) { it.setCell(0, 0, "one!\ntwo") }
+        assertEquals(listOf(listOf("one!\ntwo", "x")), table(edited).rows)
+        assertEquals(3, Regex("<w:p>").findAll(body(edited)).count())
+    }
+
+    @Test
+    fun deletingAColumn_removesItsCellsAndItsGridColumn() {
+        val saved = saveTable(shadedTable()) { it.deleteColumn(0) }
+        assertEquals(listOf(listOf("a2"), listOf("b2"), listOf("c2")), table(saved).rows)
+        assertTrue(body(saved), body(saved).contains("<w:tblGrid><w:gridCol w:w=\"200\"/></w:tblGrid>"))
+    }
+
+    @Test
+    fun deletingAMiddleRow_takesItsFormattingWithIt() {
+        val saved = saveTable(shadedTable()) { it.deleteRow(1) }
+        assertEquals(listOf("FF0000 a1,a2", "0000FF c1,c2"), rowsWithShading(saved))
+    }
+
+    @Test
+    fun insertingARow_keepsOthersAndCopiesItsNeighboursFormatting() {
+        val saved = saveTable(shadedTable()) { it.insertRow(1).setCell(1, 0, "new") }
+        assertEquals(listOf("FF0000 a1,a2", "FF0000 new", "00FF00 b1,b2", "0000FF c1,c2"), rowsWithShading(saved))
+        val added = body(saved).split("<w:tr>")[2]
+        assertTrue("direction copied: $added", added.contains("<w:bidi/>") && added.contains("<w:rtl/>"))
+    }
+
+    @Test
+    fun insertingAColumn_addsItsGridColumnAndCopiesItsNeighbour() {
+        val saved = saveTable(shadedTable()) { it.insertColumn(1) }
+        assertEquals(listOf("a1", "", "a2"), table(saved).rows[0])
+        assertEquals(3, Regex("<w:gridCol").findAll(body(saved)).count())
+        assertEquals(6, Regex("w:fill=").findAll(body(saved)).count())
+    }
+
+    @Test
+    fun mergedCells_lockTheStructureTheyTie() {
+        val spanned = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid><w:tr>${cell(para("wide"), "<w:tcPr><w:gridSpan w:val=\"2\"/></w:tcPr>")}</w:tr></w:tbl>")
+        assertEquals(false to true, table(spanned).let { it.rowsLocked to it.columnsLocked })
+        val merged = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>${cell(para("top"), "<w:tcPr><w:vMerge w:val=\"restart\"/></w:tcPr>")}</w:tr><w:tr>${cell("<w:p/>", "<w:tcPr><w:vMerge/></w:tcPr>")}</w:tr></w:tbl>")
+        assertEquals(true to true, table(merged).let { it.rowsLocked to it.columnsLocked })
+        assertEquals(false to false, table(shadedTable()).let { it.rowsLocked to it.columnsLocked })
+    }
+
+    @Test
+    fun rightToLeftRun_readsAndWritesItsComplexScriptForms() {
+        val original = docx("<w:p><w:r><w:rPr><w:bCs/><w:sz w:val=\"28\"/><w:szCs w:val=\"36\"/><w:rtl/></w:rPr><w:t>abc</w:t></w:r></w:p>")
+        val style = runs(original).single().style
+        assertEquals(true to 18f, style.bold to style.sizePt)
+        val resized = WordDocument.applyEditsAndSerialize(
+            original,
+            edits = mapOf(0 to listOf(WordDocument.Run("abc", style.copy(bold = false, sizePt = 20f)))),
+        )
+        val xml = body(resized)
+        for (written in listOf("<w:b w:val=\"0\"/>", "<w:bCs w:val=\"0\"/>", "<w:sz w:val=\"40\"/>", "<w:szCs w:val=\"40\"/>", "<w:rtl/>")) {
+            assertTrue("$written in $xml", xml.contains(written))
+        }
+    }
+
+    @Test
+    fun typingIntoACellWithNoParagraphOfItsOwn_addsOne() {
+        val boxed = "<w:sdt><w:sdtContent>${para("boxed")}</w:sdtContent></w:sdt>"
+        val original = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>${cell(boxed)}</w:tr></w:tbl>")
+        val saved = saveTable(original) { it.setCell(0, 0, "typed") }
+        assertEquals(listOf(listOf("typed")), table(saved).rows)
+        assertTrue(body(saved), body(saved).contains("boxed"))
+    }
+
+    // ---- The saved file stays a valid Word document -------------------------
+
+    private val change = "w:id=\"9\" w:author=\"a\""
+
+    @Test
+    fun aNewRunProperty_goesBeforeTheElementsThatMustStayLast() {
+        for (last in listOf("<w:rPrChange $change><w:rPr/></w:rPrChange>", "<w14:glow xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\"/>")) {
+            val original = docx("<w:p><w:r><w:rPr><w:b/>$last</w:rPr><w:t>abc</w:t></w:r></w:p>")
+            val style = runs(original).single().style
+            val saved = body(
+                WordDocument.applyEditsAndSerialize(original, edits = mapOf(0 to listOf(WordDocument.Run("abc", style.copy(sizePt = 20f))))),
+            )
+            val name = last.substringAfter('<').substringBefore(' ').substringAfter(':')
+            assertTrue(saved, saved.indexOf("<w:sz ") in 0 until saved.indexOf(name))
+        }
+    }
+
+    /** The direct children of the saved table, by name, with the text of each row. */
+    private fun tableChildren(bytes: ByteArray): List<String> = XWPFDocument(ByteArrayInputStream(bytes)).use { doc ->
+        val table = doc.tables.single().ctTbl.domNode
+        WordXml.elements(table).filterNot { it.localName == "tblGrid" || it.localName == "tblPr" }.map { child ->
+            val text = child.getElementsByTagNameNS("*", "t")
+            child.localName + (0 until text.length).joinToString("") { text.item(it).firstChild?.nodeValue.orEmpty() }
+        }
+    }
+
+    @Test
+    fun rowChanges_leaveWhatSitsBetweenTheRowsInPlace() {
+        fun row(text: String) = "<w:tr>${cell(para(text))}</w:tr>"
+        val original = docx(
+            "<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/></w:tblGrid>${row("a")}<w:bookmarkEnd w:id=\"0\"/>" +
+                "<w:sdt><w:sdtContent>${row("boxed")}</w:sdtContent></w:sdt>${row("c")}</w:tbl>",
+        )
+        val inserted = saveTable(original) { it.insertRow(1).setCell(1, 0, "new") }
+        assertEquals(listOf("tra", "trnew", "bookmarkEnd", "sdtboxed", "trc"), tableChildren(inserted))
+        val deleted = saveTable(original) { it.deleteRow(0) }
+        assertEquals(listOf("bookmarkEnd", "sdtboxed", "trc"), tableChildren(deleted))
+        val first = saveTable(original) { it.insertRow(0).setCell(0, 0, "top") }
+        assertEquals(listOf("trtop", "tra", "bookmarkEnd", "sdtboxed", "trc"), tableChildren(first))
+    }
+
+    @Test
+    fun addedRowsAndCells_carryNoTrackedChangeOfTheirNeighbour() {
+        val row = "<w:tr><w:trPr><w:del $change/></w:trPr><w:tc><w:tcPr><w:cellDel $change/></w:tcPr>" +
+            "<w:p><w:pPr><w:rPr><w:del $change/></w:rPr><w:pPrChange $change><w:pPr/></w:pPrChange></w:pPr>" +
+            "<w:r><w:rPr><w:b/><w:rPrChange $change><w:rPr/></w:rPrChange></w:rPr><w:t>old</w:t></w:r></w:p></w:tc></w:tr>"
+        val original = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/></w:tblGrid>$row</w:tbl>")
+        val marks = Regex("<w:(del|cellDel|pPrChange|rPrChange)[ />]")
+        fun count(xml: String) = marks.findAll(xml).count()
+        val before = count(body(original))
+        for (edit in listOf<(WordDocument.TableEdit) -> WordDocument.TableEdit>({ it.insertRow(1) }, { it.insertColumn(1) })) {
+            val saved = body(saveTable(original, edit))
+            assertEquals(saved, before, count(saved))
+            assertTrue("formatting still copied", Regex("<w:b/>").findAll(saved).count() == 2)
+        }
     }
 }

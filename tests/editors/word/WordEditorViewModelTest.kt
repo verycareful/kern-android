@@ -3,6 +3,8 @@ package dev.kern.editors.word
 import android.net.Uri
 import android.os.Looper
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import java.util.zip.ZipInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import org.apache.poi.xwpf.usermodel.XWPFDocument
@@ -100,12 +102,12 @@ class WordEditorViewModelTest {
         vm.replaceAll()
         assertEquals("The tiger sat", vm.fields.getValue(0).text)
         assertTrue(isBold(vm, 0, 4, 9))
-        assertEquals(listOf(listOf("tiger", "dog")), vm.tableStates.getValue(1))
+        assertEquals(listOf(listOf("tiger", "dog")), vm.tableStates.getValue(1).rows)
         assertEquals("tiger tiger", vm.fields.getValue(2).text)
         assertEquals(uiQuantity(R.plurals.find_replaced, 4), vm.find.message!!.text)
         vm.undo()
         assertEquals("The cat sat", vm.fields.getValue(0).text)
-        assertEquals(listOf(listOf("cat", "dog")), vm.tableStates.getValue(1))
+        assertEquals(listOf(listOf("cat", "dog")), vm.tableStates.getValue(1).rows)
         assertEquals("cat cat", vm.fields.getValue(2).text)
     }
 
@@ -114,7 +116,7 @@ class WordEditorViewModelTest {
         val vm = open()
         vm.find.next(vm.matchCount)
         vm.replaceCurrent()
-        assertEquals(listOf(listOf("tiger", "dog")), vm.tableStates.getValue(1))
+        assertEquals(listOf(listOf("tiger", "dog")), vm.tableStates.getValue(1).rows)
     }
 
     @Test
@@ -124,6 +126,61 @@ class WordEditorViewModelTest {
         assertEquals(0, vm.matchCount)
         vm.find.matchCase = false
         assertEquals(4, vm.matchCount)
+    }
+
+    /** Block 0 as [open] makes it, saved to a new file and read back. */
+    private fun saved(vm: WordEditorViewModel): ByteArray {
+        val target = File(dir, "saved.docx").absoluteFile
+        var ok: Boolean? = null
+        vm.exportTo(Uri.fromFile(target)) { done, _ -> ok = done }
+        waitFor { ok != null }
+        assertEquals(true, ok)
+        return target.readBytes()
+    }
+
+    private fun documentXml(bytes: ByteArray): String =
+        ZipInputStream(bytes.inputStream()).use { zip ->
+            generateSequence { zip.nextEntry }.first { it.name == "word/document.xml" }
+            String(zip.readBytes())
+        }
+
+    @Test
+    fun typing_keepsTheParagraphsFormatting() {
+        val vm = open()
+        // The text field hands back plain text after every keystroke.
+        vm.onValueChange(0, TextFieldValue("The cats sat"))
+        assertTrue(isBold(vm, 0, 4, 8))
+        assertFalse(isBold(vm, 0, 0, 4))
+        val runs = (WordDocument.read(saved(vm)).blocks[0] as WordDocument.ParagraphBlock).runs
+        assertEquals(listOf("The " to false, "cats" to true, " sat" to false), runs.map { it.text to it.style.bold })
+    }
+
+    @Test
+    fun undoneChanges_leaveTheFileAsItWas() {
+        val vm = open()
+        val original = documentXml(saved(vm))
+        vm.setFocus(0)
+        vm.setAlignment(WordDocument.Align.CENTER)
+        vm.increaseIndent()
+        vm.toggleItalic()
+        vm.openTableEditor(1)
+        vm.insertTableRow(1)
+        vm.saveTableEditor()
+        repeat(4) { vm.undo() }
+        assertEquals(original, documentXml(saved(vm)))
+    }
+
+    @Test
+    fun tableEditor_savesInsertedColumnsAndDropsThemOnCancel() {
+        val vm = open()
+        vm.openTableEditor(1)
+        vm.insertTableColumn(0)
+        vm.closeTableEditor()
+        vm.openTableEditor(1)
+        vm.deleteTableColumn(0)
+        vm.saveTableEditor()
+        val table = WordDocument.read(saved(vm)).blocks[1] as WordDocument.TableBlock
+        assertEquals(listOf(listOf("dog")), table.rows)
     }
 
     private companion object {

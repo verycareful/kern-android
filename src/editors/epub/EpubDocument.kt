@@ -20,7 +20,7 @@ import java.util.zip.ZipOutputStream
  * ORIGINAL zip, copies every entry byte-for-byte except edited chapter files, and
  * for those sets only the edited blocks' text via Jsoup (preserving every other
  * block's inline markup). An edited block's intra-block formatting collapses to
- * plain text (the same tradeoff as Word paragraphs).
+ * plain text.
  *
  * No Android/Compose dependencies, so it stays testable.
  */
