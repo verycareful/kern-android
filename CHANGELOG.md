@@ -2,6 +2,35 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.0.2] - 2026-12-08 22:23 IST
+
+Saving a presentation changes only what was edited.
+
+### Changed
+- **Links and Fields in Slides**: text typed at either end of a link is not part of the link. Changing part of a field's text, such as a slide number, makes it plain text
+- **New Text in Right to Left Decks**: a new text box or slide takes the direction set on the deck's existing text
+
+### Fixed
+- **Saving New Text Boxes and Slides**: a presentation could not be saved once a text box, or a slide with any layout but Blank, had been added
+- **Undo of Slide Changes**: undoing an added, deleted, moved or duplicated slide, or an added text box, was not carried into the saved file. A slide whose deletion was undone was still deleted, and edits after an undone insert were saved to the wrong slide
+- **Editing a Text Box**: an edit dropped links, fields and formulas, turned line breaks into paragraphs, gave all the text the first part's formatting, replaced theme colours and inherited alignment with fixed ones, and saved text shrunk to fit its box at the smaller size. Only the text and formatting that were changed are written now
+- **Deleting a Paragraph**: the paragraph after it took its indent level and bullet
+- **Clearing a Filled Shape**: later edits on the same slide were saved to another shape or lost
+- **Paragraph Alignment**: a line break shifted the alignment of the paragraphs after it, and aligning with the cursor at the start of a paragraph also aligned the one before
+- **Placeholders**: text typed into an empty or cleared placeholder did not take the placeholder's formatting
+- **Duplicated Slides**: a duplicate could lose a picture or a link, and shared its speaker notes with the original. It now has its own copy
+- **Presentations With No Slides**: what was typed on the slide shown was not saved
+
+### Tests
+- `PptEditorSaveTest.kt`: presentations opened, edited, saved and read back: links, fields, formulas, line breaks, formatting, paragraphs, placeholders, undo and redo, duplicates, new slides and text boxes
+- `TextDifferenceTest.kt`: finding the text an edit left alone
+- `PptRichTextTest.kt`: alignment at the start of a paragraph, line breaks
+- `PptSaveInstrumentedTest.kt`: new text boxes, every slide layout, duplicates and typing, saved on a device
+
+### Results
+- 564 tests across 49 suites, all passed (13s, local Gradle `testDebugUnitTest`); lint: no errors
+- 158 instrumented tests across 24 classes, all passed (84s, Android 16 (API 36) arm64 phone)
+
 ## [0.2.0.1] - 2026-12-08 18:53 IST
 
 PDF text that was left out on screen is drawn again.
