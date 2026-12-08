@@ -33,9 +33,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * A grid has fixed coordinates: column A is at the left, the cells follow a sideways drag, and a
- * divider follows the finger, in a right to left app as in a left to right one. The widths and
- * heights a divider sets are saved into the file.
+ * A grid has fixed coordinates: column A is at the left, or at the right in a sheet the file says runs
+ * from there, the cells follow a sideways drag, and a divider follows the finger, in a right to left
+ * app as in a left to right one. The widths and heights a divider sets are saved into the file.
  */
 @RunWith(AndroidJUnit4::class)
 class GridEditorDirectionTest {
@@ -46,7 +46,7 @@ class GridEditorDirectionTest {
     private var colWidths by mutableStateOf<Map<Int, Float>>(emptyMap())
     private var rowHeights by mutableStateOf<Map<Int, Float>>(emptyMap())
 
-    private fun show(direction: LayoutDirection) {
+    private fun show(direction: LayoutDirection, sheetRightToLeft: Boolean = false) {
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application
         val settings = KernSettings.create(app)
         val rows = List(ROWS) { r -> List(COLUMNS) { c -> "r${r}c$c" } }
@@ -75,6 +75,7 @@ class GridEditorDirectionTest {
                         rowHeights = rowHeights,
                         onResizeColumn = { c, width -> colWidths = colWidths + (c to width) },
                         onResizeRow = { r, height -> rowHeights = rowHeights + (r to height) },
+                        rightToLeft = sheetRightToLeft,
                     )
                 }
             }
@@ -196,6 +197,64 @@ class GridEditorDirectionTest {
     @Test
     fun right_to_left_the_row_divider_works_at_the_screen_edge() =
         rowDividerFollowsTheFingerAtTheScreenEdge(LayoutDirection.Rtl)
+
+    private fun right(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().boundsInRoot.right
+
+    private fun rightToLeftSheetRunsFromTheRight(direction: LayoutDirection) {
+        show(direction, sheetRightToLeft = true)
+        assertTrue("A at ${x("A")}, B at ${x("B")}", x("A") > x("B"))
+        assertTrue("number at ${x("2")}, first cell at ${x("r1c0")}", x("2") > x("r1c0"))
+        assertEquals("the header is over its column", right("r1c0"), right("A"), ALIGNMENT_PX)
+    }
+
+    private fun rightToLeftSheetFollowsADrag(direction: LayoutDirection) {
+        show(direction, sheetRightToLeft = true)
+        val cell = x("r2c1")
+        val header = x("B")
+        drag("r2c1", Offset(PAN_PX, 0f))
+        assertTrue("cell went from $cell to ${x("r2c1")}", x("r2c1") > cell)
+        assertTrue("header went from $header to ${x("B")}", x("B") > header)
+    }
+
+    /** The divider is on the left of its column there, so moving it left makes the column wider. */
+    private fun rightToLeftSheetDividerFollowsTheFinger(direction: LayoutDirection) {
+        show(direction, sheetRightToLeft = true)
+        compose.onNodeWithText("B").performClick()
+        val handle = x("<|>")
+        drag("<|>", Offset(-DRAG_PX, 0f))
+        assertTrue("width is ${colWidths[1]}", colWidths.getValue(1) > DEFAULT_WIDTH_DP)
+        assertTrue("handle went from $handle to ${x("<|>")}", x("<|>") < handle)
+    }
+
+    @Test
+    fun a_right_to_left_sheet_runs_from_the_right_in_a_left_to_right_app() = rightToLeftSheetRunsFromTheRight(LayoutDirection.Ltr)
+
+    @Test
+    fun a_right_to_left_sheet_runs_from_the_right_in_a_right_to_left_app() = rightToLeftSheetRunsFromTheRight(LayoutDirection.Rtl)
+
+    @Test
+    fun a_right_to_left_sheet_follows_a_drag_in_a_left_to_right_app() = rightToLeftSheetFollowsADrag(LayoutDirection.Ltr)
+
+    @Test
+    fun a_right_to_left_sheet_follows_a_drag_in_a_right_to_left_app() = rightToLeftSheetFollowsADrag(LayoutDirection.Rtl)
+
+    @Test
+    fun a_right_to_left_sheets_divider_follows_the_finger_in_a_left_to_right_app() =
+        rightToLeftSheetDividerFollowsTheFinger(LayoutDirection.Ltr)
+
+    @Test
+    fun a_right_to_left_sheets_divider_follows_the_finger_in_a_right_to_left_app() =
+        rightToLeftSheetDividerFollowsTheFinger(LayoutDirection.Rtl)
+
+    @Test
+    fun a_right_to_left_sheets_fast_scroll_strip_is_at_the_left_edge() {
+        show(LayoutDirection.Ltr, sheetRightToLeft = true)
+        compose.onRoot().performTouchInput {
+            swipe(Offset(EDGE_INSET.toPx(), height * 0.4f), Offset(EDGE_INSET.toPx(), height * 0.7f), durationMillis = DRAG_MS)
+        }
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithText("r0c0").fetchSemanticsNodes().isEmpty())
+    }
 
     @Test
     fun a_second_drag_of_a_column_divider_starts_from_the_width_the_first_left() {

@@ -47,6 +47,11 @@ internal class EpubText private constructor(
     fun read(): List<Pair<String, String>> =
         blocks.map { block -> block.normalName() to tokensOf(block).joinToString("") { it.key } }
 
+    /** Whether each block reads from right to left by the nearest `dir` on or around it, or null when its text decides. */
+    fun directions(): List<Boolean?> = blocks.map { block ->
+        generateSequence(block) { it.parent() }.map { it.attr("dir").lowercase() }.firstOrNull { it in DIRECTIONS }?.let(::directionOf)
+    }
+
     /**
      * The chapter with the text of the blocks in [edits] replaced, or null when the result would
      * not read as it should: the edit then has no safe place in this source.
@@ -269,6 +274,15 @@ internal class EpubText private constructor(
     }
 
     companion object {
+        private val DIRECTIONS = setOf("ltr", "rtl", "auto")
+
+        /** True for `rtl`, false for `ltr`, null for anything else. */
+        fun directionOf(value: String): Boolean? = when (value.lowercase()) {
+            "rtl" -> true
+            "ltr" -> false
+            else -> null
+        }
+
         private const val BLOCK_SELECTOR = "h1, h2, h3, h4, h5, h6, p, li"
 
         private const val SPACE = " "

@@ -29,13 +29,17 @@ object EpubDocument {
 
     enum class Style { TITLE, HEADING1, HEADING2, BODY }
 
-    /** One editable block. [index] is its ordinal in the chapter's full block selection. */
-    data class Block(val text: String, val style: Style, val index: Int)
+    /**
+     * One editable block. [index] is its ordinal in the chapter's full block selection.
+     * [rightToLeft] is the direction the book states for it, or null when its text decides.
+     */
+    data class Block(val text: String, val style: Style, val index: Int, val rightToLeft: Boolean? = null)
 
     /** [path] is the chapter's zip entry name (used when saving). */
     data class Chapter(val path: String, val title: String, val blocks: List<Block>)
 
-    data class Parsed(val title: String, val chapters: List<Chapter>)
+    /** [pagesRightToLeft] is whether the next page is to the left, or null when the book does not say. */
+    data class Parsed(val title: String, val chapters: List<Chapter>, val pagesRightToLeft: Boolean? = null)
 
     fun read(bytes: ByteArray): Parsed {
         val entries = readZip(bytes)
@@ -54,7 +58,8 @@ object EpubDocument {
             val blocks = runCatching { parseBlocks(entries[path] ?: ByteArray(0)) }.getOrDefault(emptyList())
             Chapter(path, titles[path].orEmpty(), blocks)
         }
-        return Parsed(title, chapters)
+        val pages = opf.selectFirst("spine")?.attr("page-progression-direction")
+        return Parsed(title, chapters, EpubText.directionOf(pages.orEmpty()))
     }
 
     /**
@@ -78,10 +83,13 @@ object EpubDocument {
 
     // --- parsing ---------------------------------------------------------------
 
-    private fun parseBlocks(xhtml: ByteArray): List<Block> =
-        EpubText.of(xhtml).read().mapIndexedNotNull { i, (tag, text) ->
-            if (text.isEmpty()) null else Block(text, styleFor(tag), i)
+    private fun parseBlocks(xhtml: ByteArray): List<Block> {
+        val chapter = EpubText.of(xhtml)
+        val directions = chapter.directions()
+        return chapter.read().mapIndexedNotNull { i, (tag, text) ->
+            if (text.isEmpty()) null else Block(text, styleFor(tag), i, directions[i])
         }
+    }
 
     private fun applyChapterEdits(path: String, xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
         if (!EpubText.isLossless(xhtml)) {

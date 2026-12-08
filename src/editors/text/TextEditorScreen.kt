@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -177,6 +178,8 @@ private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Un
                 fontSize = 14.sp,
                 lineHeight = 21.sp,
                 color = colors.text,
+                // A text file states no direction: each line goes by its first letter.
+                textDirection = TextDirection.ContentOrLtr,
             ),
             cursorBrush = SolidColor(colors.accent),
             lineLimits = TextFieldLineLimits.MultiLine(),

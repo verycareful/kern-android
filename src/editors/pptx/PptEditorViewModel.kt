@@ -100,7 +100,11 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         fun replaceText(value: TextFieldValue) {
             val before = textValue.annotatedString
             if (value.text.isEmpty() && before.isNotEmpty()) {
-                opening = PptRichText.Opening(PptRichText.toRuns(before).first().style, PptRichText.paragraphAlignments(before).first())
+                opening = PptRichText.Opening(
+                    PptRichText.toRuns(before).first().style,
+                    PptRichText.paragraphAlignments(before).first(),
+                    PptRichText.paragraphDirections(before).first() ?: false,
+                )
             }
             textValue = value
         }
@@ -270,7 +274,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 slideStates.clear()
                 for (slide in parsed.slideModels) {
                     val shapes = slide.shapes.mapIndexed { index, shape ->
-                        val text = PptRichText.toAnnotated(shape.runs, shape.alignments.map { PptRichText.fromOoxmlAlign(it) })
+                        val text = PptRichText.toAnnotated(shape.runs, shape.alignments.map { PptRichText.fromOoxmlAlign(it) }, shape.rightToLeft)
                         ShapeState(
                             textValue = TextFieldValue(annotatedString = text),
                             bounds = shape.bounds ?: fallbackBounds(index),
@@ -281,6 +285,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                             opening = PptRichText.Opening(
                                 shape.runs.first().style,
                                 PptRichText.fromOoxmlAlign(shape.alignments.firstOrNull()),
+                                shape.rightToLeft.firstOrNull() ?: false,
                             ),
                         )
                     }
@@ -424,8 +429,8 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         // a new slide the same shape as the rest, rather than the 16:9 default in a 4:3
         // presentation, and gives its text the deck's colour rather than the app's.
         val existing = currentSlideState
-        fun shape(index: Int, text: String) =
-            ShapeState(TextFieldValue(text), bounds = fallbackBounds(index), defaultColorHex = existing?.textColorHex)
+        val look = newTextLook()
+        fun shape(index: Int, text: String) = newShape(text, look, index, existing?.textColorHex)
         val newShapes = layout.placeholderTexts.mapIndexed(::shape).toMutableList()
         val insertAt = currentSlide + 1
         slideStates.add(
@@ -433,7 +438,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             if (existing == null) SlideState(newShapes)
             else SlideState(newShapes, existing.width, existing.height, textColorHex = existing.textColorHex),
         )
-        slideOps.add(PptDocument.InsertSlide(insertAt, layout))
+        slideOps.add(PptDocument.InsertSlide(insertAt, layout, look))
         currentSlide = insertAt
         selectedShapeIndex = if (newShapes.isNotEmpty()) 0 else null
         dirty = true
@@ -477,15 +482,40 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         showSlideActions = false
     }
 
+    /**
+     * How text in a new box sits: in a right to left deck it reads and is aligned like the last text
+     * on this slide, or on the nearest slide that has some. The same look is shown and saved.
+     */
+    private fun newTextLook(): PptDocument.ParagraphLook {
+        val nearest = slideStates.indices.sortedBy { kotlin.math.abs(it - currentSlide) }
+        val text = nearest.firstNotNullOfOrNull { index ->
+            slideStates[index].shapes.lastOrNull { it.textValue.text.isNotBlank() }?.textValue?.annotatedString
+        } ?: return PptDocument.ParagraphLook()
+        // Only an empty last paragraph states no direction.
+        val last = PptRichText.paragraphDirections(text).indexOfLast { it != null }
+        if (PptRichText.paragraphDirections(text).getOrNull(last) != true) return PptDocument.ParagraphLook()
+        val side = PptRichText.toOoxmlAlign(PptRichText.paragraphAlignments(text)[last])?.takeIf { it == "l" || it == "r" }
+        return PptDocument.ParagraphLook(side ?: "r", rightToLeft = true)
+    }
+
+    private fun newShape(text: String, look: PptDocument.ParagraphLook, index: Int, colorHex: String?): ShapeState {
+        val align = PptRichText.fromOoxmlAlign(look.alignment)
+        return ShapeState(
+            TextFieldValue(PptRichText.toAnnotated(listOf(PptDocument.ShapeRun(text)), listOf(align), listOf(look.rightToLeft))),
+            bounds = fallbackBounds(index),
+            defaultColorHex = colorHex,
+            opening = PptRichText.Opening(align = align, rightToLeft = look.rightToLeft),
+        )
+    }
+
     fun addTextBox() {
         val slide = slideStates.getOrNull(currentSlide) ?: return
         pushHistory()
-        slide.shapes.add(
-            ShapeState(TextFieldValue("Text box"), bounds = fallbackBounds(slide.shapes.size), defaultColorHex = slide.textColorHex),
-        )
+        val look = newTextLook()
+        slide.shapes.add(newShape("Text box", look, slide.shapes.size, slide.textColorHex))
         val newIdx = slide.shapes.lastIndex
         selectedShapeIndex = newIdx
-        slideOps.add(PptDocument.AddTextBox(currentSlide, "Text box"))
+        slideOps.add(PptDocument.AddTextBox(currentSlide, "Text box", look))
         dirty = true
     }
 
@@ -695,6 +725,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         // editor does not model with its own defaults, on shapes the user never touched.
         val richEdits = mutableMapOf<Pair<Int, Int>, List<PptDocument.ShapeRun>>()
         val alignEdits = mutableMapOf<Pair<Int, Int>, List<String?>>()
+        val directionEdits = mutableMapOf<Pair<Int, Int>, List<Boolean?>>()
         val boundsEdits = mutableMapOf<Pair<Int, Int>, PptDocument.ShapeBounds>()
         val decorationBoundsEdits = mutableMapOf<Pair<Int, Int>, PptDocument.ShapeBounds>()
         val anchorEdits = mutableMapOf<Pair<Int, Int>, String>()
@@ -705,6 +736,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     val text = shapeState.textValue.annotatedString
                     richEdits[sIdx to shapeIdx] = PptRichText.toRuns(text)
                     alignEdits[sIdx to shapeIdx] = PptRichText.paragraphAlignments(text).map { PptRichText.toOoxmlAlign(it) }
+                    directionEdits[sIdx to shapeIdx] = PptRichText.paragraphDirections(text)
                 }
                 if (shapeState.boundsChanged) boundsEdits[sIdx to shapeIdx] = shapeState.bounds
                 if (shapeState.anchorChanged) shapeState.anchor?.let { anchorEdits[sIdx to shapeIdx] = it }
@@ -723,6 +755,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                         richEdits = richEdits,
                         boundsEdits = boundsEdits,
                         alignEdits = alignEdits,
+                        directionEdits = directionEdits,
                         decorationBoundsEdits = decorationBoundsEdits,
                         anchorEdits = anchorEdits,
                     )

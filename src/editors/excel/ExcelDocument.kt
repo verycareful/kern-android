@@ -3,6 +3,9 @@ package dev.kern.editors.excel
 import dev.kern.shared.CellMerge
 import org.apache.poi.ss.usermodel.CellType
 import org.apache.poi.ss.usermodel.DataFormatter
+import org.apache.poi.ss.usermodel.ReadingOrder
+import org.apache.poi.xssf.usermodel.XSSFCell
+import org.apache.poi.xssf.usermodel.XSSFCellStyle
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -22,6 +25,10 @@ object ExcelDocument {
      * A parsed workbook: sheet names, one display grid per sheet, merged regions per
      * sheet, and per sheet the (row, column) of every formula cell. Writing a formula
      * cell's grid text back would turn the formula into plain text.
+     *
+     * [rightToLeft] says of each sheet whether its first column is the rightmost one.
+     * [readingOrders] has the cells whose style states an order, true for right to left;
+     * Excel goes by the text of any other cell.
      */
     data class Parsed(
         val sheetNames: List<String>,
@@ -30,6 +37,8 @@ object ExcelDocument {
         val colWidths: List<Map<Int, Float>> = emptyList(),
         val rowHeights: List<Map<Int, Float>> = emptyList(),
         val formulaCells: List<Set<Pair<Int, Int>>> = emptyList(),
+        val rightToLeft: List<Boolean> = emptyList(),
+        val readingOrders: List<Map<Pair<Int, Int>, Boolean>> = emptyList(),
     )
 
     /**
@@ -50,9 +59,16 @@ object ExcelDocument {
             val allColWidths = ArrayList<Map<Int, Float>>(wb.numberOfSheets)
             val allRowHeights = ArrayList<Map<Int, Float>>(wb.numberOfSheets)
             val allFormulas = ArrayList<Set<Pair<Int, Int>>>(wb.numberOfSheets)
+            val rightToLeft = ArrayList<Boolean>(wb.numberOfSheets)
+            val allOrders = ArrayList<Map<Pair<Int, Int>, Boolean>>(wb.numberOfSheets)
             for (s in 0 until wb.numberOfSheets) {
                 val sheet = wb.getSheetAt(s)
                 names.add(sheet.sheetName)
+                rightToLeft.add(sheet.isRightToLeft)
+                allOrders.add(
+                    sheet.flatMap { row -> row.mapNotNull { cell -> statedOrder(cell as XSSFCell)?.let { (cell.rowIndex to cell.columnIndex) to it } } }
+                        .toMap(),
+                )
                 val lastRow = sheet.lastRowNum
                 if (lastRow < 0) {
                     grids.add(listOf(listOf("")))
@@ -97,14 +113,22 @@ object ExcelDocument {
                 )
             }
             if (names.isEmpty()) return Parsed(listOf("Sheet1"), listOf(listOf(listOf(""))), listOf(emptyList()), listOf(emptyMap()), listOf(emptyMap()))
-            return Parsed(names, grids, allMerges, allColWidths, allRowHeights, allFormulas)
+            return Parsed(names, grids, allMerges, allColWidths, allRowHeights, allFormulas, rightToLeft, allOrders)
         }
+    }
+
+    private fun statedOrder(cell: XSSFCell): Boolean? = when (cell.cellStyle?.readingOrder) {
+        ReadingOrder.RIGHT_TO_LEFT -> true
+        ReadingOrder.LEFT_TO_RIGHT -> false
+        else -> null
     }
 
     /**
      * Re-opens the original document and writes [edits] (keyed by sheet index, row,
      * col) back into the matching sheets, then returns the serialized bytes. Numeric
      * where the text parses as a number, else string. Cells/rows created on demand.
+     * [readingOrders] gives the order of the edited cells that state one, so that a cell
+     * in an inserted row or column is saved with its neighbour's.
      */
     fun applyEditsAndSerialize(
         originalBytes: ByteArray,
@@ -112,6 +136,7 @@ object ExcelDocument {
         structuralOps: List<StructuralOp> = emptyList(),
         colWidths: Map<Pair<Int, Int>, Float> = emptyMap(),
         rowHeights: Map<Pair<Int, Int>, Float> = emptyMap(),
+        readingOrders: Map<Triple<Int, Int, Int>, Boolean> = emptyMap(),
     ): ByteArray {
         XSSFWorkbook(ByteArrayInputStream(originalBytes)).use { wb ->
             // Replay inserts first so existing rows/columns shift down/right (POI moves
@@ -134,6 +159,8 @@ object ExcelDocument {
                     }
                 }
             }
+            // One style for each style and order it is needed with: a workbook has a limited number.
+            val ordered = HashMap<Pair<Short, Boolean>, XSSFCellStyle>()
             for ((key, value) in edits) {
                 val (s, r, c) = key
                 if (s < 0 || s >= wb.numberOfSheets) continue
@@ -142,6 +169,16 @@ object ExcelDocument {
                 val cell = row.getCell(c) ?: row.createCell(c)
                 val number = value.toDoubleOrNull()
                 if (number != null) cell.setCellValue(number) else cell.setCellValue(value)
+                val order = readingOrders[key]
+                if (order != null && order != statedOrder(cell)) {
+                    val style = cell.cellStyle
+                    cell.cellStyle = ordered.getOrPut(style.index to order) {
+                        wb.createCellStyle().apply {
+                            cloneStyleFrom(style)
+                            readingOrder = if (order) ReadingOrder.RIGHT_TO_LEFT else ReadingOrder.LEFT_TO_RIGHT
+                        }
+                    }
+                }
             }
             for ((key, dp) in colWidths) {
                 val (s, c) = key

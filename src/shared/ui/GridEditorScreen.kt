@@ -68,6 +68,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -87,6 +88,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -128,6 +131,8 @@ fun spreadsheetColumnLabel(index: Int): String {
  *
  * @param onSave invoked with a result callback (success via snackbar, error via dialog).
  * @param onExportToUri invoked with the chosen Save-as URI and a result callback.
+ * @param rightToLeft the first column is the rightmost one.
+ * @param cellRightToLeft the reading order a cell states, or null for one that goes by its text.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -160,7 +165,10 @@ fun GridEditorScreen(
     onAutoResizeColumn: (Int) -> Unit = {},
     onAutoResizeRow: (Int) -> Unit = {},
     find: GridFindTarget? = null,
+    rightToLeft: Boolean = false,
+    cellRightToLeft: (row: Int, col: Int) -> Boolean? = { _, _ -> null },
 ) {
+    val directionOf: (Int, Int) -> TextDirection = { r, c -> cellDirection(cellRightToLeft(r, c), rightToLeft) }
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
     var errorDialog by remember { mutableStateOf<Pair<UiText, UiText>?>(null) }
@@ -232,9 +240,9 @@ fun GridEditorScreen(
                     val revealCell = find?.currentCell?.takeIf { it.sheet == currentSheet }?.let { it.row to it.col }
                     val markOf: (Int, Int) -> FindMark = { r, c -> find?.cellMark(currentSheet, r, c) ?: FindMark.NONE }
                     if (sheetNames.size > 1) SheetBar(sheetNames, currentSheet, onSelectSheet, hue)
-                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected)
+                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol))
                     Box(Modifier.weight(1f).pinchZoom(zoom)) {
-                        Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell)
+                        Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell, rightToLeft, directionOf)
                         if (zoom.scale != 1f) {
                             Box(
                                 modifier = Modifier
@@ -270,6 +278,13 @@ fun GridEditorScreen(
             confirmButton = { TextButton(onClick = { errorDialog = null }) { Text(stringResource(R.string.common_ok)) } },
         )
     }
+}
+
+/** A cell whose text has no letters to go by, such as a number, reads the way its sheet runs. */
+private fun cellDirection(stated: Boolean?, sheetRightToLeft: Boolean): TextDirection = when (stated) {
+    true -> TextDirection.Rtl
+    false -> TextDirection.Ltr
+    null -> if (sheetRightToLeft) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr
 }
 
 @Composable
@@ -310,6 +325,7 @@ private fun CellReferenceBar(
     value: String,
     hue: Color,
     onEditSelected: (String) -> Unit,
+    direction: TextDirection,
 ) {
     val colors = KernTheme.colors
     val ref = if (hasCells) "${spreadsheetColumnLabel(selectedCol)}${selectedRow + 1}" else "-"
@@ -339,7 +355,7 @@ private fun CellReferenceBar(
                 onValueChange = onEditSelected,
                 enabled = hasCells,
                 singleLine = true,
-                textStyle = KernType.meta.copy(fontSize = 13.sp, color = colors.text),
+                textStyle = KernType.meta.copy(fontSize = 13.sp, color = colors.text, textDirection = direction),
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -367,7 +383,12 @@ private fun Grid(
     markOf: (Int, Int) -> FindMark = { _, _ -> FindMark.NONE },
     revealKey: Int = 0,
     revealCell: Pair<Int, Int>? = null,
+    rightToLeft: Boolean = false,
+    directionOf: (Int, Int) -> TextDirection = { _, _ -> TextDirection.ContentOrLtr },
 ) {
+    // Column offsets and the sideways scroll count from the first column's side. A finger moves in
+    // screen pixels, so its sideways travel is turned to count the same way.
+    val towardsLaterColumns = if (rightToLeft) -1f else 1f
     val density = LocalDensity.current
     val coroutineScope = rememberCoroutineScope()
     val flingSpec = remember { exponentialDecay<Float>() }
@@ -440,7 +461,7 @@ private fun Grid(
     }
 
     Column(modifier) {
-        DocumentGeometry {
+        DocumentGeometry(rightToLeft) {
             // Frozen column-header row
             Row {
                 Tile("", gutterW, headerH, headerFont, hue, selected = false)
@@ -484,13 +505,13 @@ private fun Grid(
                                                 }
                                             }
                                         }
-                                        .pointerInput(c, "drag") {
+                                        .pointerInput(c, "drag", rightToLeft) {
                                             var currentWidthPx = 0f
                                             detectDragGestures(
                                                 onDragStart = { currentWidthPx = latestWidthPx.toFloat() },
                                                 onDrag = { change, dragAmount ->
                                                     change.consume()
-                                                    currentWidthPx += dragAmount.x
+                                                    currentWidthPx += dragAmount.x * towardsLaterColumns
                                                     val newWidthDp = with(density) { currentWidthPx.toDp() }.value / scale
                                                     onResizeColumn(c, newWidthDp.coerceAtLeast(24f))
                                                 }
@@ -548,7 +569,7 @@ private fun Grid(
                     }
                 }
             }
-            DocumentGeometry {
+            DocumentGeometry(rightToLeft) {
                 Row(Modifier.fillMaxSize()) {
                     // Frozen row-number gutter
                     Box(Modifier.width(gutterW).fillMaxHeight().clipToBounds()) {
@@ -617,13 +638,15 @@ private fun Grid(
                             }
                         }
                     }
-                    // The fast scroll strip lies along one edge of its box, on the side the app's language
-                    // reads to. The box holds the cells only, so the strip never covers the row numbers
-                    // and their dividers.
+                    // The fast scroll strip lies along one edge of its box: the left one in a right to left
+                    // sheet, else the side the app's language reads to. The box holds the cells only, so the
+                    // strip never covers the row numbers and their dividers.
                     Box(Modifier.weight(1f).fillMaxHeight()) {
-                        AppDirection {
+                        val stripSide: @Composable (@Composable () -> Unit) -> Unit =
+                            if (rightToLeft) { content -> DocumentGeometry(true, content) } else { content -> AppDirection(content) }
+                        stripSide {
                             FastScrollBox(verticalTarget, hue, Modifier.fillMaxSize()) {
-                                DocumentGeometry {
+                                DocumentGeometry(rightToLeft) {
                                     // 2D virtual cell body: SubcomposeLayout places only visible cells (and
                                     // merged-region origins that overlap the viewport) at pixel coordinates.
                                     // Both scroll axes are driven by detectDragGestures so a single finger
@@ -632,14 +655,14 @@ private fun Grid(
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .clipToBounds()
-                                            .pointerInput(maxHScroll, maxVScroll) {
+                                            .pointerInput(maxHScroll, maxVScroll, rightToLeft) {
                                                 val velocityTracker = VelocityTracker()
                                                 detectDragGestures(
                                                     onDragStart = { velocityTracker.resetTracking() },
                                                     onDragEnd = {
                                                         val v = velocityTracker.calculateVelocity()
                                                         coroutineScope.launch {
-                                                            Animatable(hScrollPx.toFloat()).animateDecay(-v.x, flingSpec) {
+                                                            Animatable(hScrollPx.toFloat()).animateDecay(-v.x * towardsLaterColumns, flingSpec) {
                                                                 hScrollPx = value.roundToInt().coerceIn(0, maxHScroll)
                                                             }
                                                         }
@@ -650,7 +673,7 @@ private fun Grid(
                                                         }
                                                     },
                                                     onDrag = { change, delta ->
-                                                        hScrollPx = (hScrollPx - delta.x.roundToInt()).coerceIn(0, maxHScroll)
+                                                        hScrollPx = (hScrollPx - (delta.x * towardsLaterColumns).roundToInt()).coerceIn(0, maxHScroll)
                                                         vScrollPx = (vScrollPx - delta.y.roundToInt()).coerceIn(0, maxVScroll)
                                                         velocityTracker.addPosition(change.uptimeMillis, change.position)
                                                         change.consume()
@@ -702,6 +725,7 @@ private fun Grid(
                                                         mark = markOf(oR, oC),
                                                         hue = hue,
                                                         isHeader = oR == 0,
+                                                        direction = directionOf(oR, oC),
                                                         onClick = { handleSelect(oR, oC) },
                                                     )
                                                 }
@@ -736,6 +760,7 @@ private fun Grid(
                                                     mark = markOf(merge.firstRow, merge.firstCol),
                                                     hue = hue,
                                                     isHeader = merge.firstRow == 0,
+                                                    direction = directionOf(merge.firstRow, merge.firstCol),
                                                     onClick = { handleSelect(merge.firstRow, merge.firstCol) },
                                                 )
                                             }
@@ -787,6 +812,7 @@ private fun GridCell(
     selected: Boolean,
     hue: Color,
     isHeader: Boolean,
+    direction: TextDirection,
     onClick: () -> Unit,
     mark: FindMark = FindMark.NONE,
 ) {
@@ -819,6 +845,8 @@ private fun GridCell(
             fontFamily = if (isHeader) PlexMonoFamily else OutfitFamily,
             fontWeight = if (isHeader) FontWeight.SemiBold else FontWeight.Normal,
             color = if (isHeader) hue else colors.text,
+            style = LocalTextStyle.current.copy(textDirection = direction, textAlign = TextAlign.Start),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

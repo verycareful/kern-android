@@ -734,6 +734,10 @@ private fun SlideTextShape(
                     // The deck's inherited colour, not the app's: a slide is white unless the
                     // file says otherwise, whatever theme the app is in.
                     color = shapeState.defaultColorHex?.let { parseHex(it) } ?: colors.text,
+                    // For an empty shape, and for a paragraph with no alignment: that one is on
+                    // the left in either direction.
+                    textAlign = shapeState.opening.align?.takeIf { shapeState.textValue.text.isEmpty() } ?: TextAlign.Left,
+                    textDirection = PptRichText.directionOf(shapeState.opening.rightToLeft),
                 ),
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),

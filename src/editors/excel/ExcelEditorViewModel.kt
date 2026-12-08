@@ -59,6 +59,17 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     /** Merged regions for the currently active sheet. */
     val currentMergedRegions: List<CellMerge> get() = mergedRegions.getOrNull(currentSheet) ?: emptyList()
 
+    private var sheetsRightToLeft: List<Boolean> = emptyList()
+
+    /** The first column of the current sheet is the rightmost one. */
+    val rightToLeft: Boolean get() = sheetsRightToLeft.getOrNull(currentSheet) ?: false
+
+    /** Per sheet, the cells with a stated reading order: true for right to left. */
+    private var readingOrders: List<MutableMap<Pair<Int, Int>, Boolean>> = emptyList()
+
+    /** Whether a cell of the current sheet reads from right to left, or null when its text decides. */
+    fun cellRightToLeft(row: Int, col: Int): Boolean? = readingOrders.getOrNull(currentSheet)?.get(row to col)
+
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
     private var sheetGrids: List<SnapshotStateList<SnapshotStateList<String>>> = emptyList()
@@ -172,6 +183,8 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
                 originalBytes = bytes
                 sheetGrids = parsed.sheets.map { grid -> grid.map { it.toMutableStateList() }.toMutableStateList() }
                 formulaCells = parsed.sheets.indices.map { parsed.formulaCells.getOrNull(it).orEmpty().toMutableSet() }
+                sheetsRightToLeft = parsed.rightToLeft
+                readingOrders = parsed.sheets.indices.map { parsed.readingOrders.getOrNull(it).orEmpty().toMutableMap() }
                 gridsVersion++
                 sheetNames = parsed.sheetNames
                 mergedRegions = parsed.mergedRegions
@@ -256,7 +269,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         dirty = true
     }
 
-    /** Inserts a blank column to the right of the selection (see [addRow]). */
+    /** Inserts a blank column after the selection (see [addRow]). */
     fun addColumn() {
         val grid = sheetGrids.getOrNull(currentSheet) ?: return
         if (grid.isEmpty()) {
@@ -272,7 +285,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         dirty = true
     }
 
-    /** Shifts edits at or below [at] in [sheet] down one row to match a row insert. */
+    /** Shifts edits at or below [at] in [sheet] down one row to match a row insert. The new row reads like the one above. */
     private fun rekeyRowInsert(sheet: Int, at: Int) {
         val remapped = edits.mapKeys { (k, _) ->
             if (k.first == sheet && k.second >= at) Triple(k.first, k.second + 1, k.third) else k
@@ -284,9 +297,15 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             cells.clear()
             cells.addAll(shifted)
         }
+        readingOrders.getOrNull(sheet)?.let { orders ->
+            val shifted = orders.mapKeys { (cell, _) -> if (cell.first >= at) cell.first + 1 to cell.second else cell }
+            val added = shifted.filterKeys { it.first == at - 1 }.mapKeys { at to it.key.second }
+            orders.clear()
+            orders.putAll(shifted + added)
+        }
     }
 
-    /** Shifts edits at or right of [at] in [sheet] one column over to match a column insert. */
+    /** Shifts edits at or after [at] in [sheet] one column on to match a column insert. The new column reads like the one before. */
     private fun rekeyColInsert(sheet: Int, at: Int) {
         val remapped = edits.mapKeys { (k, _) ->
             if (k.first == sheet && k.third >= at) Triple(k.first, k.second, k.third + 1) else k
@@ -297,6 +316,12 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             val shifted = cells.map { (r, c) -> if (c >= at) r to c + 1 else r to c }
             cells.clear()
             cells.addAll(shifted)
+        }
+        readingOrders.getOrNull(sheet)?.let { orders ->
+            val shifted = orders.mapKeys { (cell, _) -> if (cell.second >= at) cell.first to cell.second + 1 else cell }
+            val added = shifted.filterKeys { it.second == at - 1 }.mapKeys { it.key.first to at }
+            orders.clear()
+            orders.putAll(shifted + added)
         }
     }
 
@@ -317,9 +342,12 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         val ops = structuralOps.toList()
         val cwSnapshot = colWidthEdits.toMap()
         val rhSnapshot = rowHeightEdits.toMap()
+        val orders = snapshot.keys.mapNotNull { key ->
+            readingOrders.getOrNull(key.first)?.get(key.second to key.third)?.let { key to it }
+        }.toMap()
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
-                runCatching { DocumentIo.writeBytes(ctx, target, ExcelDocument.applyEditsAndSerialize(bytes, snapshot, ops, cwSnapshot, rhSnapshot)) }
+                runCatching { DocumentIo.writeBytes(ctx, target, ExcelDocument.applyEditsAndSerialize(bytes, snapshot, ops, cwSnapshot, rhSnapshot, orders)) }
             }
             onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
         }

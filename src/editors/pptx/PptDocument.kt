@@ -70,6 +70,12 @@ object PptDocument {
         val lineBreak: Boolean = false,
     )
 
+    /**
+     * How a paragraph sits in its box. [alignment] is the OOXML token (l, ctr, r, just), or null
+     * when nothing sets one; `l` and `r` are sides of the box, whichever way the text reads.
+     */
+    data class ParagraphLook(val alignment: String? = null, val rightToLeft: Boolean = false)
+
     data class ShapeBounds(val x: Float, val y: Float, val width: Float, val height: Float)
 
     /** How a surface is painted: a slide background or an autoshape's interior. */
@@ -109,6 +115,8 @@ object PptDocument {
         val defaultColorHex: String? = null,
         /** The effective alignment of each paragraph as an OOXML token (l, ctr, r, just), or null. */
         val alignments: List<String?> = emptyList(),
+        /** Whether each paragraph reads from right to left, inherited values included. */
+        val rightToLeft: List<Boolean> = emptyList(),
         /** Where the text sits in the box, as the OOXML anchor token (t, ctr, b), or null. */
         val anchor: String? = null,
     )
@@ -165,11 +173,18 @@ object PptDocument {
         }
     }
 
-    /** A table, as plain cell text in row order. */
+    data class CellParagraph(val text: String, val look: ParagraphLook)
+
+    /** A table: the paragraphs of each cell, in row order. */
     data class TableDecoration(
-        val rows: List<List<String>>,
+        val cells: List<List<List<CellParagraph>>>,
         override val bounds: ShapeBounds?,
-    ) : SlideDecoration
+        /** The first column is the rightmost one. */
+        val rightToLeft: Boolean = false,
+    ) : SlideDecoration {
+        /** The plain text of each cell. */
+        val rows: List<List<String>> get() = cells.map { row -> row.map { cell -> cell.joinToString("\n") { it.text } } }
+    }
 
     /**
      * A preset autoshape, drawn as vector geometry: the boxes and arrows of a diagram.
@@ -221,11 +236,16 @@ object PptDocument {
     )
 
     sealed interface SlideOp
-    data class InsertSlide(val atIndex: Int, val layout: PresetLayout = PresetLayout.TITLE_AND_CONTENT) : SlideOp
+    /** [look] is that of the text the slide starts with. */
+    data class InsertSlide(
+        val atIndex: Int,
+        val layout: PresetLayout = PresetLayout.TITLE_AND_CONTENT,
+        val look: ParagraphLook = ParagraphLook(),
+    ) : SlideOp
     data class DeleteSlide(val slideIndex: Int) : SlideOp
     data class DuplicateSlide(val fromIndex: Int, val atIndex: Int) : SlideOp
     data class MoveSlide(val fromIndex: Int, val toIndex: Int) : SlideOp
-    data class AddTextBox(val slideIndex: Int, val text: String) : SlideOp
+    data class AddTextBox(val slideIndex: Int, val text: String, val look: ParagraphLook = ParagraphLook()) : SlideOp
 
     fun read(bytes: ByteArray): Parsed {
         XMLSlideShow(ByteArrayInputStream(bytes)).use { ppt ->
@@ -263,6 +283,7 @@ object PptDocument {
                             bounds = bounds,
                             defaultColorHex = defaultTextColorOf(shape, theme),
                             alignments = content.alignments,
+                            rightToLeft = content.rightToLeft,
                             anchor = anchorTokenOf(shape),
                         ),
                     )
@@ -300,6 +321,8 @@ object PptDocument {
         boundsEdits: Map<Pair<Int, Int>, ShapeBounds> = emptyMap(),
         /** Per paragraph alignment tokens for the shapes in [richEdits]. */
         alignEdits: Map<Pair<Int, Int>, List<String?>> = emptyMap(),
+        /** Whether each paragraph of the shapes in [richEdits] reads from right to left; null leaves it. */
+        directionEdits: Map<Pair<Int, Int>, List<Boolean?>> = emptyMap(),
         /** New positions for decorations, keyed by (slide, index in decorationsOf). */
         decorationBoundsEdits: Map<Pair<Int, Int>, ShapeBounds> = emptyMap(),
         /** New vertical anchors (t, ctr, b) for text shapes. */
@@ -315,7 +338,7 @@ object PptDocument {
                         // createSlide appends; the editor inserted after the current slide,
                         // and later edits are addressed by that position.
                         if (op.atIndex in ppt.slides.indices) ppt.setSlideOrder(newSlide, op.atIndex)
-                        for (text in op.layout.placeholderTexts) addTextBox(ppt, op.atIndex, newSlide, text)
+                        for (text in op.layout.placeholderTexts) addTextBox(ppt, newSlide, text, op.look)
                     }
                     is DeleteSlide -> {
                         if (ppt.slides.size > 1 && op.slideIndex in ppt.slides.indices) {
@@ -340,7 +363,7 @@ object PptDocument {
                     }
                     is AddTextBox -> {
                         if (op.slideIndex in ppt.slides.indices) {
-                            addTextBox(ppt, op.slideIndex, ppt.slides[op.slideIndex], op.text)
+                            addTextBox(ppt, ppt.slides[op.slideIndex], op.text, op.look)
                         }
                     }
                 }
@@ -367,7 +390,7 @@ object PptDocument {
 
             for ((key, runs) in richEdits) {
                 val shape = textShape(key) ?: continue
-                PptText.write(shape, runs, alignEdits[key].orEmpty(), PptTheme.of(slides[key.first]))
+                PptText.write(shape, runs, alignEdits[key].orEmpty(), directionEdits[key].orEmpty(), PptTheme.of(slides[key.first]))
             }
 
             for ((key, bounds) in boundsEdits) {
@@ -630,13 +653,13 @@ object PptDocument {
     }
 
     /**
-     * Adds a text box holding [text] to [slide], which is at [slideIndex].
+     * Adds a text box holding [text] to [slide].
      *
      * POI's createTextBox gives the box a java.awt.geom.Rectangle2D anchor, and Android
      * ships no java.awt.geom, so the XML is written here. The editor places every box it
      * adds, which gives this one its geometry.
      */
-    private fun addTextBox(ppt: XMLSlideShow, slideIndex: Int, slide: XSLFSlide, text: String) {
+    private fun addTextBox(ppt: XMLSlideShow, slide: XSLFSlide, text: String, look: ParagraphLook) {
         val tree = slide.xmlObject.cSld.spTree
         val id = highestShapeId(tree.domNode) + 1
         val box = tree.addNewSp()
@@ -652,9 +675,18 @@ object PptDocument {
         box.addNewTxBody().apply {
             addNewBodyPr()
             addNewLstStyle()
-            addNewP().addNewR().t = text
+            addNewP().apply {
+                // Left out where the deck's defaults already say it.
+                val alignment = look.alignment?.let { STTextAlignType.Enum.forString(it) }
+                if (alignment != null || look.rightToLeft || newTextIsRightToLeft(ppt, slide)) {
+                    addNewPPr().apply {
+                        if (alignment != null) algn = alignment
+                        rtl = look.rightToLeft
+                    }
+                }
+                addNewR().t = text
+            }
         }
-        followDirection(box, ppt, slideIndex)
     }
 
     /** The highest shape id under [node], shapes inside groups included. */
@@ -668,26 +700,10 @@ object PptDocument {
         return highest
     }
 
-    /**
-     * Gives a new text box the direction of the deck's text: that of the last text on the
-     * slide at [slideIndex], or on the nearest slide that has some. The side it is aligned
-     * to comes with it, as the file has it.
-     */
-    private fun followDirection(box: CTShape, ppt: XMLSlideShow, slideIndex: Int) {
-        val slides = ppt.slides
-        val nearest = slides.indices.sortedBy { kotlin.math.abs(it - slideIndex) }
-        val model = nearest.firstNotNullOfOrNull { index ->
-            slides[index].xmlObject.cSld.spTree.spList.filter { index != slideIndex || it.nvSpPr?.cNvPr?.id != box.nvSpPr.cNvPr.id }
-                .flatMap { it.txBody?.pList.orEmpty() }
-                .lastOrNull { p -> p.rList.any { !it.t.isNullOrBlank() } }
-        }?.pPr ?: return
-        if (!model.isSetRtl || !model.rtl) return
-        for (paragraph in box.txBody.pList) {
-            val properties = paragraph.pPr ?: paragraph.addNewPPr()
-            properties.rtl = true
-            if (model.isSetAlgn && (model.algn == STTextAlignType.L || model.algn == STTextAlignType.R)) properties.algn = model.algn
-        }
-    }
+    /** Whether a text box that states no direction reads from right to left in this deck. */
+    private fun newTextIsRightToLeft(ppt: XMLSlideShow, slide: XSLFSlide): Boolean =
+        listOfNotNull(ppt.ctPresentation?.defaultTextStyle, slide.slideMaster?.xmlObject?.txStyles?.otherStyle)
+            .any { style -> style.lvl1PPr?.let { it.isSetRtl && it.rtl } ?: false }
 
     /**
      * Everything on a slide that is not editable text, in document order.
@@ -712,8 +728,11 @@ object PptDocument {
             ?.let { PictureDecoration(it, shape.pictureData?.fileName, boundsOf(shape)) }
 
         is XSLFTable -> TableDecoration(
-            rows = shape.rows.map { row -> row.cells.map { it.text ?: "" } },
+            cells = shape.rows.map { row ->
+                row.cells.map { cell -> cell.textParagraphs.map { CellParagraph(it.text.orEmpty(), PptText.lookOf(it)) } }
+            },
             bounds = boundsOf(shape),
+            rightToLeft = shape.ctTable.tblPr?.let { it.isSetRtl && it.rtl } ?: false,
         )
 
         is XSLFGraphicFrame -> UnsupportedDecoration(uiText(R.string.ppt_unsupported_chart), boundsOf(shape))

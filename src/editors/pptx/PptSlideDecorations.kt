@@ -206,12 +206,13 @@ private fun TableDecorationView(
                 drawRect(color = colors.borderSoft, style = Stroke(width = Hairline))
             },
     ) {
-        table.rows.forEach { cells ->
+        table.cells.forEach { row ->
             Row(modifier = Modifier.fillMaxWidth().weight(1f)) {
-                cells.forEach { cell ->
+                // The slide is laid out from the left, so the last column of a right to left table comes first.
+                (if (table.rightToLeft) row.asReversed() else row).forEach { cell ->
                     Text(
-                        text = cell,
-                        style = KernType.body.copy(fontSize = TableCellTextSize),
+                        text = PptRichText.cellText(cell),
+                        style = KernType.body.copy(fontSize = TableCellTextSize, textAlign = TextAlign.Left),
                         color = colors.text,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

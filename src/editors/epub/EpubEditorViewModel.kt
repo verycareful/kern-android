@@ -44,6 +44,10 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
 
     private var chapters by mutableStateOf<List<EpubDocument.Chapter>>(emptyList())
+
+    /** Whether the next chapter is to the left, or null when the book does not say. */
+    var pagesRightToLeft by mutableStateOf<Boolean?>(null)
+        private set
     private val edits = mutableStateMapOf<Pair<Int, Int>, String>()
 
     /** The [edits] the file has. */
@@ -152,6 +156,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 bookTitle = parsed.title
                 originalBytes = bytes
                 chapters = parsed.chapters
+                pagesRightToLeft = parsed.pagesRightToLeft
                 loading = false
             }.onFailure {
                 error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_epub)

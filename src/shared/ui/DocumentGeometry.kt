@@ -15,15 +15,18 @@ private val LocalAppLayoutDirection = compositionLocalOf<LayoutDirection?> { nul
  * layout would mirror `Modifier.offset` and start alignment, which shows the document back to front
  * and makes a handle move against the finger.
  *
+ * [rightToLeft] is for a part of a document that the file itself says runs from the right, such as a
+ * paragraph or a table: start is then the right side.
+ *
  * Text inside still runs by its own letters. Kern's own words and controls placed inside go in
  * [AppDirection].
  */
 @Composable
-fun DocumentGeometry(content: @Composable () -> Unit) {
+fun DocumentGeometry(rightToLeft: Boolean = false, content: @Composable () -> Unit) {
     val app = LocalAppLayoutDirection.current ?: LocalLayoutDirection.current
     CompositionLocalProvider(
         LocalAppLayoutDirection provides app,
-        LocalLayoutDirection provides LayoutDirection.Ltr,
+        LocalLayoutDirection provides if (rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr,
         content = content,
     )
 }

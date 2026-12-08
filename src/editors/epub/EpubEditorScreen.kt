@@ -58,6 +58,8 @@ import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.rememberZoomState
+import dev.kern.shared.ui.DocumentGeometry
+import androidx.compose.ui.text.style.TextDirection
 import kotlin.math.roundToInt
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
@@ -148,6 +150,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                             BlockField(
                                 text = vm.blockText(block),
                                 style = block.style,
+                                rightToLeft = block.rightToLeft,
                                 scale = zoom.scale,
                                 onChange = { vm.editBlock(block, it) },
                                 highlights = findHighlights(ranges.map { it.match to (it == current) }, colors),
@@ -170,15 +173,20 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                 }
             }
         }
-        ChapterFooter(
-            current = vm.currentChapter,
-            total = vm.chapterCount,
-            hue = hue,
-            onPrev = { vm.previousChapter() },
-            onNext = { vm.nextChapter() },
-            onToc = { tocOpen = true },
-            onGoTo = { goToOpen = true },
-        )
+        val footer = @Composable {
+            ChapterFooter(
+                current = vm.currentChapter,
+                total = vm.chapterCount,
+                hue = hue,
+                onPrev = { vm.previousChapter() },
+                onNext = { vm.nextChapter() },
+                onToc = { tocOpen = true },
+                onGoTo = { goToOpen = true },
+            )
+        }
+        // The next chapter is on the side the book's pages turn to, else the side the app reads to.
+        val pages = vm.pagesRightToLeft
+        if (pages == null) footer() else DocumentGeometry(pages, footer)
     }
 
     if (tocOpen) {
@@ -257,6 +265,7 @@ private fun ChapterFooter(
 private fun BlockField(
     text: String,
     style: EpubDocument.Style,
+    rightToLeft: Boolean?,
     scale: Float,
     onChange: (String) -> Unit,
     highlights: VisualTransformation,
@@ -279,6 +288,11 @@ private fun BlockField(
             fontWeight = weight,
             color = colors.text,
             lineHeight = lineHeight * scale,
+            textDirection = when (rightToLeft) {
+                true -> TextDirection.Rtl
+                false -> TextDirection.Ltr
+                null -> TextDirection.ContentOrLtr
+            },
         ),
         cursorBrush = SolidColor(colors.accent),
         visualTransformation = highlights,

@@ -47,5 +47,7 @@ fun ExcelEditorScreen(
         onAutoResizeColumn = vm::autoResizeColumn,
         onAutoResizeRow = vm::autoResizeRow,
         find = vm,
+        rightToLeft = vm.rightToLeft,
+        cellRightToLeft = vm::cellRightToLeft,
     )
 }

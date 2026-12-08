@@ -11,6 +11,7 @@ import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.ext.gfm.tables.TablesExtension
 import org.commonmark.ext.heading.anchor.HeadingAnchorExtension
 import org.commonmark.ext.task.list.items.TaskListItemsExtension
+import org.commonmark.node.Code
 import org.commonmark.node.CustomNode
 import org.commonmark.node.FencedCodeBlock
 import org.commonmark.node.Node
@@ -21,6 +22,7 @@ import org.commonmark.parser.beta.InlineContentParserFactory
 import org.commonmark.parser.beta.InlineParserState
 import org.commonmark.parser.beta.ParsedInline
 import org.commonmark.renderer.NodeRenderer
+import org.commonmark.renderer.html.AttributeProvider
 import org.commonmark.renderer.html.HtmlNodeRendererContext
 import org.commonmark.renderer.html.HtmlRenderer
 import org.commonmark.text.AsciiMatcher
@@ -35,6 +37,10 @@ import org.jsoup.Jsoup
  * `$...$` and `$$...$$` maths, ```` ```math ```` and ```` ```mermaid ```` fences,
  * and `:shortcode:` emoji. Maths, diagrams and code colouring are finished in the
  * page by the bundled scripts; [Rendered] says which of them the page needs.
+ *
+ * Markdown states no direction. The stylesheet lets each paragraph, item and cell go by its first
+ * letter; a list, quote or alert gets a `dir` found the same way, for the side its indent is on.
+ * HTML's own `dir="auto"` would not do: it skips what is inside children that have a `dir`.
  *
  * Raw HTML in the source passes through unchanged. The page's content security
  * policy, not this renderer, is what stops scripts inside it from running.
@@ -76,6 +82,7 @@ class MarkdownRenderer(private val emoji: Map<String, String> = emptyMap()) {
         .nodeRendererFactory { MathRenderer(it) }
         .nodeRendererFactory { FenceRenderer(it) }
         .nodeRendererFactory { FrontMatterRenderer(it) }
+        .attributeProviderFactory { DirectionProvider }
         .build()
 
     fun render(source: String, images: ImageResolver? = null): Rendered {
@@ -101,6 +108,29 @@ class MarkdownRenderer(private val emoji: Map<String, String> = emptyMap()) {
             changed = true
         }
         return if (changed) doc.body().html() else body
+    }
+
+    private object DirectionProvider : AttributeProvider {
+        override fun setAttributes(node: Node, tagName: String, attributes: MutableMap<String, String>) {
+            if (tagName !in INDENTED_TAGS) return
+            firstLetterIsRightToLeft(node)?.let { attributes["dir"] = if (it) "rtl" else "ltr" }
+        }
+
+        /** Null when there is no letter under [node]. */
+        private fun firstLetterIsRightToLeft(node: Node): Boolean? {
+            val text = when (node) {
+                is Text -> node.literal
+                is Code -> node.literal
+                else -> return generateSequence(node.firstChild) { it.next }.firstNotNullOfOrNull(::firstLetterIsRightToLeft)
+            }
+            return text.codePoints().toArray().asSequence().firstNotNullOfOrNull { letter ->
+                when (Character.getDirectionality(letter)) {
+                    Character.DIRECTIONALITY_LEFT_TO_RIGHT -> false
+                    Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> true
+                    else -> null
+                }
+            }
+        }
     }
 
     /** Maths written as `$tex$` (inline) or `$$tex$$` (display). */
@@ -244,6 +274,9 @@ class MarkdownRenderer(private val emoji: Map<String, String> = emptyMap()) {
         const val MATH_DISPLAY = "math-display"
         const val MERMAID_CLASS = "mermaid"
         const val CODE_CLASS_PREFIX = "language-"
+
+        /** The elements with an indent or a bar on their leading side; `div` is an alert. */
+        private val INDENTED_TAGS = setOf("ul", "ol", "blockquote", "div")
 
         private val EMOJI_NAME = AsciiMatcher.builder()
             .range('a', 'z').range('A', 'Z').range('0', '9').anyOf("_+-")

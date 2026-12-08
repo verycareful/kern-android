@@ -56,7 +56,13 @@ object WordDocument {
         val align: Align = Align.START,
         val listType: ListType = ListType.NONE,
         val indentTwips: Int = 0,
-    )
+        /** The paragraph reads from right to left; its leading side, where [Align.START] is, is the right one. */
+        val rightToLeft: Boolean = false,
+    ) {
+        /** The alignment that puts the text on the left of the page, and the one that puts it on the right. */
+        val leftAlign: Align get() = if (rightToLeft) Align.END else Align.START
+        val rightAlign: Align get() = if (rightToLeft) Align.START else Align.END
+    }
 
     /** Patch updates for paragraph properties. */
     data class ParaPropsUpdate(
@@ -87,7 +93,18 @@ object WordDocument {
         val rows: List<List<String>>,
         val rowsLocked: Boolean = false,
         val columnsLocked: Boolean = false,
-    ) : Block
+        /** The first column is the rightmost one. */
+        val rightToLeft: Boolean = false,
+        /** Whether the text of each cell in the file reads from right to left. */
+        val cellsRightToLeft: List<List<Boolean>> = emptyList(),
+    ) : Block {
+        /** The direction of a cell of [edit], this table as edited. */
+        fun isCellRightToLeft(edit: TableEdit, row: Int, col: Int): Boolean {
+            val (sourceRow, sourceCell) = WordTables.formatSourceOf(edit, row, col) ?: return rightToLeft
+            val cells = cellsRightToLeft.getOrNull(sourceRow) ?: return rightToLeft
+            return cells.getOrNull(sourceCell.coerceAtMost(cells.lastIndex)) ?: rightToLeft
+        }
+    }
 
     /**
      * A table as edited. [rowSources] and [cellSources] say which row of the file, and which cell
@@ -158,22 +175,25 @@ object WordDocument {
      */
     private fun blocksOf(doc: XWPFDocument): List<Pair<IBodyElement, Block>> {
         val blocks = ArrayList<Pair<IBodyElement, Block>>()
+        val direction = directionOf(doc)
         for (element in doc.bodyElements) {
             when (element) {
                 is XWPFParagraph -> {
                     val images = extractPictures(element)
                     images.forEach { blocks.add(element to it) }
-                    val para = readParagraph(element)
+                    val para = readParagraph(element, direction)
                     if (para.text.isNotEmpty() || images.isEmpty()) {
                         blocks.add(element to para)
                     }
                 }
-                is XWPFTable -> blocks.add(element to WordTables.read(element.ctTbl.domNode as Element))
+                is XWPFTable -> blocks.add(element to WordTables.read(element.ctTbl.domNode as Element, direction))
                 else -> blocks.add(element to OpaqueBlock)
             }
         }
         return blocks
     }
+
+    private fun directionOf(doc: XWPFDocument) = WordDirection(doc.styles?.ctStyles?.domNode as? Element)
 
     /**
      * Applies paragraph edits, property changes, and table modifications to the document.
@@ -186,6 +206,7 @@ object WordDocument {
     ): ByteArray {
         XWPFDocument(ByteArrayInputStream(originalBytes)).use { doc ->
             var entries = blocksOf(doc)
+            val direction = directionOf(doc)
             val allParaIndices = (edits.keys + paraProps.keys).distinct()
             // A document with no body shows one empty paragraph; editing it creates it.
             if (entries.isEmpty() && 0 in allParaIndices) {
@@ -214,6 +235,11 @@ object WordDocument {
                             Kind.BODY -> "Normal"
                         }
                         paragraph.style = styleName
+                        // The direction belongs to the text, so it stays when the style that gave it goes.
+                        if (direction.isParagraphRightToLeft(paragraph.ctp.domNode as Element) != block.props.rightToLeft) {
+                            val properties = paragraph.ctp.pPr
+                            (if (properties.isSetBidi) properties.bidi else properties.addNewBidi()).`val` = block.props.rightToLeft
+                        }
                     }
                     update.listType?.let { listType ->
                         when (listType) {
@@ -236,7 +262,7 @@ object WordDocument {
             // Apply table cell and structural edits
             for ((index, edit) in tableEdits) {
                 val table = entries[index].first as XWPFTable
-                WordTables.write(table.ctTbl.domNode as Element, edit)
+                WordTables.write(table.ctTbl.domNode as Element, edit, direction)
             }
 
             ByteArrayOutputStream().use { out ->
@@ -248,7 +274,7 @@ object WordDocument {
 
     // ---- Read Helpers -------------------------------------------------------
 
-    private fun readParagraph(p: XWPFParagraph): ParagraphBlock {
+    private fun readParagraph(p: XWPFParagraph, direction: WordDirection): ParagraphBlock {
         val runs = WordText.runsOf(p.ctp.domNode as Element).map { Run(WordText.read(it), WordText.styleOf(it)) }
         val merged = collapse(runs).ifEmpty { listOf(Run("")) }
         val align = when (p.alignment) {
@@ -269,6 +295,7 @@ object WordDocument {
             align = align,
             listType = listType,
             indentTwips = indent,
+            rightToLeft = direction.isParagraphRightToLeft(p.ctp.domNode as Element),
         )
         return ParagraphBlock(props, merged, editable = true)
     }

@@ -30,8 +30,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * A table's first column is at the left, in its preview and in its editor, in a right to left app as
- * in a left to right one, so that Column left and Column right insert on the side they name.
+ * A table's first column is at the left, or at the right in a table the file says runs from there, in
+ * its preview and in its editor, in a right to left app as in a left to right one. Column left and
+ * Column right insert on the side they name.
  */
 @RunWith(AndroidJUnit4::class)
 class WordTableDirectionTest {
@@ -44,12 +45,16 @@ class WordTableDirectionTest {
     private lateinit var vm: WordEditorViewModel
 
     @Before
-    fun writeDocument() {
+    fun writeDocument() = writeDocument(tableRightToLeft = false)
+
+    private fun writeDocument(tableRightToLeft: Boolean) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         app = instrumentation.targetContext.applicationContext as Application
         document = File(app.cacheDir, "table-direction-test.docx")
         XWPFDocument().use { doc ->
-            val row = doc.createTable(1, CELLS.size).getRow(0)
+            val table = doc.createTable(1, CELLS.size)
+            if (tableRightToLeft) table.ctTbl.tblPr.addNewBidiVisual()
+            val row = table.getRow(0)
             CELLS.forEachIndexed { index, text -> row.getCell(index).setText(text) }
             document.outputStream().use { doc.write(it) }
         }
@@ -144,6 +149,38 @@ class WordTableDirectionTest {
 
     @Test
     fun right_to_left_column_right_inserts_on_the_right() = columnRightInsertsOnTheRight(LayoutDirection.Rtl)
+
+    private fun rightToLeftTableRunsFromTheRight(direction: LayoutDirection) {
+        writeDocument(tableRightToLeft = true)
+        show(direction)
+        val preview = CELLS.map(::previewLeft)
+        assertTrue("preview columns at $preview", preview == preview.sortedDescending())
+        openTableEditor()
+        val editor = CELLS.map(::editorLeft)
+        assertTrue("editor columns at $editor", editor == editor.sortedDescending())
+    }
+
+    private fun rightToLeftTableInsertsOnTheNamedSide(direction: LayoutDirection) {
+        writeDocument(tableRightToLeft = true)
+        val new = insertColumnBesideTheMiddle(direction, R.string.word_col_left_desc)
+        val middle = editorLeft(CELLS[1])
+        val last = editorLeft(CELLS[2])
+        assertTrue("new cell at $new, between $last and $middle", new > last && new < middle)
+    }
+
+    @Test
+    fun a_right_to_left_table_runs_from_the_right_in_a_left_to_right_app() = rightToLeftTableRunsFromTheRight(LayoutDirection.Ltr)
+
+    @Test
+    fun a_right_to_left_table_runs_from_the_right_in_a_right_to_left_app() = rightToLeftTableRunsFromTheRight(LayoutDirection.Rtl)
+
+    @Test
+    fun a_right_to_left_table_inserts_on_the_named_side_in_a_left_to_right_app() =
+        rightToLeftTableInsertsOnTheNamedSide(LayoutDirection.Ltr)
+
+    @Test
+    fun a_right_to_left_table_inserts_on_the_named_side_in_a_right_to_left_app() =
+        rightToLeftTableInsertsOnTheNamedSide(LayoutDirection.Rtl)
 
     private companion object {
         val CELLS = listOf("one", "two", "three")

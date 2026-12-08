@@ -17,7 +17,7 @@ internal object WordTables {
         "trPrChange", "tcPrChange", "pPrChange", "rPrChange",
     )
 
-    fun read(table: Element): WordDocument.TableBlock {
+    fun read(table: Element, direction: WordDirection): WordDocument.TableBlock {
         val rows = rowsOf(table).map { cellsOf(it) }
         val columns = gridOf(table).size
         fun any(name: String) = rows.any { row -> row.any { has(it, "tcPr", name) } }
@@ -28,11 +28,15 @@ internal object WordTables {
             rowsLocked = verticalMerge,
             columnsLocked = verticalMerge || offset || any("gridSpan") || any("hMerge") ||
                 rows.any { it.size != rows.first().size || (columns > 0 && it.size != columns) },
+            rightToLeft = direction.isTableRightToLeft(table),
+            cellsRightToLeft = rows.map { row ->
+                row.map { cell -> paragraphsOf(cell).firstOrNull()?.let { direction.isParagraphRightToLeft(it, table) } ?: false }
+            },
         )
     }
 
-    fun write(table: Element, edit: WordDocument.TableEdit) {
-        val current = read(table)
+    fun write(table: Element, edit: WordDocument.TableEdit, direction: WordDirection) {
+        val current = read(table, direction)
         val rows = rowsOf(table)
         val rowsChanged = edit.rowSources != rows.indices.toList()
         val columnsChanged = edit.rowSources.indices.any { r ->
@@ -88,6 +92,14 @@ internal object WordTables {
 
     private fun has(element: Element, properties: String, name: String) =
         WordXml.child(element, properties)?.let { WordXml.child(it, name) } != null
+
+    /** The row and cell of the file whose formatting the cell at [row], [col] of [edit] has or is given by [write]. */
+    fun formatSourceOf(edit: WordDocument.TableEdit, row: Int, col: Int): Pair<Int, Int>? {
+        val own = edit.rowSources[row]
+        if (own == null) return neighbourOf(edit.rowSources, row)?.let { it to col }
+        val cells = edit.cellSources[row]
+        return (cells[col] ?: neighbourOf(cells, col))?.let { own to it }
+    }
 
     /** The source of the nearest entry before [at] that has one, else of the nearest after it. */
     private fun neighbourOf(sources: List<Int?>, at: Int): Int? =

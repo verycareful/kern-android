@@ -356,6 +356,15 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     val activeRowsLocked: Boolean get() = activeBlock?.rowsLocked == true
     val activeColumnsLocked: Boolean get() = activeBlock?.columnsLocked == true
 
+    /** The first column of the table being edited is the rightmost one. */
+    val activeTableRightToLeft: Boolean get() = activeBlock?.rightToLeft == true
+
+    fun isActiveCellRightToLeft(row: Int, col: Int): Boolean {
+        val table = activeTable ?: return false
+        if (row !in table.rows.indices || col !in table.rows[row].indices) return false
+        return activeBlock?.isCellRightToLeft(table, row, col) == true
+    }
+
     fun openTableEditor(blockIndex: Int) {
         val table = tableStates[blockIndex] ?: return
         activeTableBlockIndex = blockIndex

@@ -44,6 +44,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -144,7 +145,7 @@ fun WordEditorScreen(
     }
     if (showAlign) {
         WordAlignPicker(
-            current = vm.activeParaProps()?.align ?: WordDocument.Align.START,
+            props = vm.activeParaProps() ?: WordDocument.ParaProps(),
             onPick = { vm.setAlignment(it); showAlign = false },
             onDismiss = { showAlign = false },
         )
@@ -198,8 +199,12 @@ private fun WordToolbar(
         ToolbarButton(KernIcons.AlignLeft, stringResource(R.string.word_alignment), onClick = onAlign, enabled = enabled)
         ToolbarButton(KernIcons.Bullet, stringResource(R.string.word_bullet_list), onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
         ToolbarButton(KernIcons.NumberedList, stringResource(R.string.word_numbered_list), onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
-        ToolbarButton(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), onClick = vm::increaseIndent, enabled = enabled)
-        ToolbarButton(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), onClick = vm::decreaseIndent, enabled = enabled)
+        // The arrows point the way the paragraph moves; with none active, the way the app reads.
+        val indentButtons = @Composable {
+            ToolbarButton(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), onClick = vm::increaseIndent, enabled = enabled)
+            ToolbarButton(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), onClick = vm::decreaseIndent, enabled = enabled)
+        }
+        if (props == null) indentButtons() else DocumentGeometry(props.rightToLeft, indentButtons)
     }
 }
 
@@ -247,20 +252,21 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     when (block) {
                         is WordDocument.ParagraphBlock -> {
                             val props = vm.paraProps[index] ?: block.props
-                            EditableParagraph(
-                                value = vm.fields[index] ?: TextFieldValue(WordRichText.toAnnotated(block.runs)),
-                                props = props,
-                                highlights = findHighlights(vm, index, colors),
-                                scale = zoom.scale,
-                                onChange = { vm.onValueChange(index, it) },
-                                onFocus = { vm.setFocus(index) },
-                            )
+                            DocumentGeometry(props.rightToLeft) {
+                                EditableParagraph(
+                                    value = vm.fields[index] ?: TextFieldValue(WordRichText.toAnnotated(block.runs)),
+                                    props = props,
+                                    highlights = findHighlights(vm, index, colors),
+                                    scale = zoom.scale,
+                                    onChange = { vm.onValueChange(index, it) },
+                                    onFocus = { vm.setFocus(index) },
+                                )
+                            }
                         }
                         is WordDocument.TableBlock -> {
-                            val currentRows = vm.tableStates[index]?.rows ?: block.rows
                             TablePreviewCard(
-                                blockIndex = index,
-                                rows = currentRows,
+                                block = block,
+                                table = vm.tableStates[index] ?: WordDocument.TableEdit.of(block.rows),
                                 findMark = tableMark(vm, index),
                                 scale = zoom.scale,
                                 onEditTable = { vm.openTableEditor(index) },
@@ -364,6 +370,9 @@ private fun mapTextAlign(align: WordDocument.Align): TextAlign = when (align) {
     WordDocument.Align.JUSTIFY -> TextAlign.Justify
 }
 
+private fun directionOf(rightToLeft: Boolean): TextDirection = if (rightToLeft) TextDirection.Rtl else TextDirection.Ltr
+
+/** One paragraph, laid out inside [DocumentGeometry] in its own direction: start is its leading side. */
 @Composable
 private fun EditableParagraph(
     value: TextFieldValue,
@@ -400,6 +409,7 @@ private fun EditableParagraph(
                 color = colors.text,
                 lineHeight = m.lineHeight * scale,
                 textAlign = mapTextAlign(props.align),
+                textDirection = directionOf(props.rightToLeft),
             ),
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier
@@ -411,13 +421,14 @@ private fun EditableParagraph(
 
 @Composable
 private fun TablePreviewCard(
-    blockIndex: Int,
-    rows: List<List<String>>,
+    block: WordDocument.TableBlock,
+    table: WordDocument.TableEdit,
     scale: Float,
     onEditTable: () -> Unit,
     findMark: FindMark = FindMark.NONE,
 ) {
     val colors = KernTheme.colors
+    val rows = table.rows
     Column(
         Modifier
             .fillMaxWidth()
@@ -455,7 +466,7 @@ private fun TablePreviewCard(
                 label = stringResource(R.string.word_table_edit),
             )
         }
-        DocumentGeometry {
+        DocumentGeometry(block.rightToLeft) {
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -466,9 +477,9 @@ private fun TablePreviewCard(
                         .clip(RoundedCornerShape(KernRadius.innerSmall))
                         .border(0.5.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
                 ) {
-                    rows.take(6).forEach { row ->
+                    rows.take(6).forEachIndexed { r, row ->
                         Row {
-                            row.forEach { cell ->
+                            row.forEachIndexed { c, cell ->
                                 Box(
                                     Modifier
                                         .width(100.dp)
@@ -481,8 +492,10 @@ private fun TablePreviewCard(
                                             fontFamily = OutfitFamily,
                                             fontSize = 13.sp * scale,
                                             color = if (cell.isBlank()) colors.textDim else colors.text,
+                                            textDirection = directionOf(block.isCellRightToLeft(table, r, c)),
                                         ),
                                         maxLines = 1,
+                                        modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
                             }
@@ -553,6 +566,7 @@ private fun TableEditorSheet(
                         fontFamily = OutfitFamily,
                         fontSize = 14.sp,
                         color = colors.text,
+                        textDirection = directionOf(vm.isActiveCellRightToLeft(selectedRow, selectedCol)),
                     ),
                     cursorBrush = SolidColor(colors.accent),
                     modifier = Modifier.weight(1f),
@@ -579,8 +593,8 @@ private fun TableEditorSheet(
                         ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label), enabled = !vm.activeRowsLocked)
                     }
                     ToolbarSeparator()
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = !vm.activeColumnsLocked)
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = !vm.activeColumnsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = !vm.activeColumnsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = !vm.activeColumnsLocked)
                     if ((grid.firstOrNull()?.size ?: 0) > 1) {
                         ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label), enabled = !vm.activeColumnsLocked)
                     }
@@ -597,7 +611,7 @@ private fun TableEditorSheet(
             }
 
             // 2D Scrollable Matrix of Selectable Tiles
-            DocumentGeometry {
+            DocumentGeometry(vm.activeTableRightToLeft) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -637,8 +651,10 @@ private fun TableEditorSheet(
                                                 fontSize = 13.sp,
                                                 color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
                                                 fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                                textDirection = directionOf(vm.isActiveCellRightToLeft(r, c)),
                                             ),
                                             maxLines = 2,
+                                            modifier = Modifier.fillMaxWidth(),
                                         )
                                     }
                                 }
@@ -720,13 +736,13 @@ private fun WordStylePicker(current: WordDocument.Kind, onPick: (WordDocument.Ki
 }
 
 @Composable
-private fun WordAlignPicker(current: WordDocument.Align, onPick: (WordDocument.Align) -> Unit, onDismiss: () -> Unit) {
+private fun WordAlignPicker(props: WordDocument.ParaProps, onPick: (WordDocument.Align) -> Unit, onDismiss: () -> Unit) {
     KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_align_title)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow(stringResource(R.string.word_align_left), selected = current == WordDocument.Align.START, onClick = { onPick(WordDocument.Align.START) })
-            OptionRow(stringResource(R.string.word_align_center), selected = current == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
-            OptionRow(stringResource(R.string.word_align_right), selected = current == WordDocument.Align.END, onClick = { onPick(WordDocument.Align.END) })
-            OptionRow(stringResource(R.string.word_align_justify), selected = current == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
+            OptionRow(stringResource(R.string.word_align_left), selected = props.align == props.leftAlign, onClick = { onPick(props.leftAlign) })
+            OptionRow(stringResource(R.string.word_align_center), selected = props.align == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
+            OptionRow(stringResource(R.string.word_align_right), selected = props.align == props.rightAlign, onClick = { onPick(props.rightAlign) })
+            OptionRow(stringResource(R.string.word_align_justify), selected = props.align == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
         }
     }
 }
