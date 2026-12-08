@@ -63,15 +63,15 @@ object TestPdfs {
     }
 
     /**
-     * A PDF of [pages] pages, 300 x 400 points, each showing `page N` in Helvetica, which the file does not
+     * A PDF of [pages] pages, 300 x 400 points, each showing `page N` in [baseFont], which the file does not
      * embed, 24 points tall with its baseline 40 points from the top. Unlike [make], whose text the framework
      * draws with fonts made of shapes, this text is real text that the engine can change.
      */
-    fun withEditableText(file: File, pages: Int): File {
+    fun withEditableText(file: File, pages: Int, baseFont: String = "Helvetica"): File {
         val bodies = mutableListOf(
             "<< /Type /Catalog /Pages 2 0 R >>",
             "<< /Type /Pages /Kids [${(0 until pages).joinToString(" ") { "${4 + it * 2} 0 R" }}] /Count $pages >>",
-            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /$baseFont /Encoding /WinAnsiEncoding >>",
         )
         repeat(pages) { index ->
             val content = "BT /F1 24 Tf 20 ${HEIGHT - 40} Td (page ${index + 1}) Tj ET"
