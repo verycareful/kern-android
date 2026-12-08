@@ -13,6 +13,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
 /**
@@ -22,6 +23,9 @@ object PptRichText {
 
     /** Marks a newline that breaks a line inside a paragraph, see [PptDocument.ShapeRun.lineBreak]. */
     private const val LineBreakTag = "lineBreak"
+
+    /** A zero width space: gives a line with no text its height. Only ever shown, never saved. */
+    private const val FILLER = "\u200B"
 
     /** How text typed into an empty shape looks: nothing in the shape's text can say. */
     data class Opening(
@@ -57,14 +61,43 @@ object PptRichText {
         return withLooks(text, List(paragraphRanges(text).size) { Look(alignments.getOrNull(it), rightToLeft.getOrNull(it)) })
     }
 
-    /** A table cell's text, each paragraph on its own side and in its own direction. */
+    /**
+     * [text] as the slide draws it, in a field whose own font size is close to nothing.
+     *
+     * Compose lays out each paragraph by itself, and Android ends one that closes with a newline with
+     * an empty line in the field's size. So that size is tiny, and [defaultSize] is given here to the
+     * text that names none. Where the caret stands on such an empty line, after the last newline or in
+     * an empty shape, [FILLER] follows the text and makes the line as high as what is typed there.
+     */
+    fun forDisplay(text: AnnotatedString, opening: Opening, defaultSize: TextUnit): AnnotatedString = buildAnnotatedString {
+        val filled = text.isEmpty() || text.text.last() == '\n'
+        append(text.text)
+        if (filled) append(FILLER)
+        // First, so that the sizes of the runs win over it.
+        addStyle(SpanStyle(fontSize = defaultSize), 0, length)
+        for (span in text.spanStyles) addStyle(span.item, span.start, span.end)
+        val last = text.paragraphStyles.maxByOrNull { it.end }
+        // A line break leaves the caret in the same paragraph, a paragraph end in a new one like it.
+        val sameParagraph = filled && last != null && text.getStringAnnotations(LineBreakTag, text.length - 1, text.length).isNotEmpty()
+        for (paragraph in text.paragraphStyles) {
+            addStyle(paragraph.item, paragraph.start, if (sameParagraph && paragraph === last) length else paragraph.end)
+        }
+        if (filled) {
+            val style = if (text.isEmpty()) opening.style else toRuns(text).last().style
+            addStyle(spanOf(style), text.length, length)
+            if (!sameParagraph) addStyle(last?.item ?: paragraphStyleOf(Look(opening.align, opening.rightToLeft)), text.length, length)
+        }
+    }
+
+    /**
+     * A table cell's text, each paragraph on its own side and in its own direction. The paragraph
+     * styles alone separate the lines: a newline as well would draw an empty one.
+     */
     fun cellText(cell: List<PptDocument.CellParagraph>): AnnotatedString = buildAnnotatedString {
-        cell.forEachIndexed { i, paragraph ->
+        for (paragraph in cell) {
             val start = length
-            append(paragraph.text)
-            if (i < cell.lastIndex) append('\n')
-            val look = Look(fromOoxmlAlign(paragraph.look.alignment), paragraph.look.rightToLeft)
-            if (length > start) addStyle(paragraphStyleOf(look), start, length)
+            append(paragraph.text.ifEmpty { FILLER })
+            addStyle(paragraphStyleOf(Look(fromOoxmlAlign(paragraph.look.alignment), paragraph.look.rightToLeft)), start, length)
         }
     }
 

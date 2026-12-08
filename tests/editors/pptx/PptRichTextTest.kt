@@ -6,6 +6,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import dev.kern.editors.pptx.PptDocument.RunStyle
 import dev.kern.editors.pptx.PptDocument.ShapeRun
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -249,5 +250,27 @@ class PptRichTextTest {
         assertNull(PptRichText.wordAt("hello world", 5))
         assertNull(PptRichText.wordAt("hello world", 0))
         assertNull(PptRichText.wordAt("hello world", 11))
+    }
+
+    private fun shown(text: AnnotatedString) = PptRichText.forDisplay(text, PptRichText.Opening(), 16.sp)
+
+    @Test
+    fun forDisplay_textThatDoesNotEndALine_addsNoCharacters() {
+        val text = PptRichText.toAnnotated(listOf(ShapeRun("One\nTwo")), listOf(TextAlign.Center, TextAlign.Right))
+        assertEquals("One\nTwo", shown(text).text)
+        assertEquals(text.paragraphStyles, shown(text).paragraphStyles)
+    }
+
+    @Test
+    fun forDisplay_afterAParagraphEnd_theLastLineIsAParagraphOfItsOwn() {
+        val text = PptRichText.toAnnotated(listOf(ShapeRun("One\n")), listOf(TextAlign.Right))
+        assertEquals(listOf(0 to 4, 4 to 5), shown(text).paragraphStyles.map { it.start to it.end })
+        assertEquals(listOf(TextAlign.Right, TextAlign.Right), shown(text).paragraphStyles.map { it.item.textAlign })
+    }
+
+    @Test
+    fun forDisplay_afterALineBreak_theLastLineStaysInTheParagraph() {
+        val text = PptRichText.toAnnotated(listOf(ShapeRun("One"), ShapeRun("\n", lineBreak = true)), listOf(TextAlign.Right))
+        assertEquals(listOf(0 to 5), shown(text).paragraphStyles.map { it.start to it.end })
     }
 }

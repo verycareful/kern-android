@@ -112,6 +112,9 @@ private const val DefaultSlideHeight = 540f
 // Dark-slide background (white in light theme).
 private val SlideDarkBackground = Color(0xFF1A1C22)
 private val SlideTextSize = 16.sp
+
+/** The size of the empty line Android draws after each paragraph, see [PptRichText.forDisplay]. */
+private val EmptyLineSize = 0.1.sp
 private val SlideElevation = 8.dp
 private val SlideCanvasPadding = 16.dp
 // Selection outline weight in slide units; divided by the canvas scale when drawn.
@@ -654,21 +657,28 @@ private fun SlideCanvas(vm: PptEditorViewModel, viewport: SlideViewport, modifie
  * dividing by the canvas scale, so they stay thumb-sized however far out the slide is
  * zoomed.
  */
-/** Paints the find matches in shape [index] of the current slide without touching its text. */
-private fun findHighlights(vm: PptEditorViewModel, index: Int, colors: KernColorScheme): VisualTransformation {
+/** Draws shape [index] of the current slide (see [PptRichText.forDisplay]) with its find matches painted, without touching its text. */
+private fun slideText(
+    vm: PptEditorViewModel,
+    index: Int,
+    opening: PptRichText.Opening,
+    colors: KernColorScheme,
+): VisualTransformation {
     val current = vm.currentMatch
     val ranges = vm.matches.filter { it.key.slide == vm.currentSlide && it.key.shape == index }
-    if (ranges.isEmpty()) return VisualTransformation.None
     val matchStyle = FindHighlight.matchStyle(colors)
     val currentStyle = FindHighlight.currentStyle(colors)
     return VisualTransformation { text ->
         val painted = buildAnnotatedString {
-            append(text)
+            append(PptRichText.forDisplay(text, opening, SlideTextSize))
             for (m in ranges) {
                 if (m.match.end <= text.length) addStyle(if (m == current) currentStyle else matchStyle, m.match.start, m.match.end)
             }
         }
-        TransformedText(painted, OffsetMapping.Identity)
+        TransformedText(painted, object : OffsetMapping {
+            override fun originalToTransformed(offset: Int) = offset
+            override fun transformedToOriginal(offset: Int) = offset.coerceAtMost(text.length)
+        })
     }
 }
 
@@ -724,13 +734,13 @@ private fun SlideTextShape(
                     vm.selectShape(index)
                     vm.updateShapeValue(index, it)
                 },
-                visualTransformation = findHighlights(vm, index, colors),
+                visualTransformation = slideText(vm, index, shapeState.opening, colors),
                 // The base for a run that names no font. A neutral system sans, not the
                 // app's own display face: this is document content, and it has to sit
                 // consistently beside runs whose named font maps to the same generic.
                 textStyle = TextStyle(
                     fontFamily = FontFamily.SansSerif,
-                    fontSize = SlideTextSize,
+                    fontSize = EmptyLineSize,
                     // The deck's inherited colour, not the app's: a slide is white unless the
                     // file says otherwise, whatever theme the app is in.
                     color = shapeState.defaultColorHex?.let { parseHex(it) } ?: colors.text,
