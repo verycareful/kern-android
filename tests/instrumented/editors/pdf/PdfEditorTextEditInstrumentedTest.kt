@@ -298,12 +298,13 @@ class PdfEditorTextEditInstrumentedTest {
     @Test
     fun a_letter_no_font_has_is_named_to_the_user() {
         openBlock()
-        onMain { vm.changeTextDraft("page \uE000"); vm.commitTextEdit() }
+        // U+10FFFD, the last private use code: some system fonts fill the ones at the start of that range.
+        onMain { vm.changeTextDraft("page \uDBFF\uDFFD"); vm.commitTextEdit() }
         await("the warning") { vm.editWarning != null }
         onMain { vm.editWithoutCopy() }
         await("the failure") { vm.toolError != null && !vm.editBusy }
         val shown = (vm.toolError as UiText.Verbatim).text
-        assertTrue(shown, shown.startsWith("No font on this device has the letter U+E000"))
+        assertTrue(shown, shown.startsWith("No font on this device has the letter U+10FFFD"))
         assertFalse(vm.dirty)
         assertEquals("the page keeps its text", listOf("page 1"), texts())
     }

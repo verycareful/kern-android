@@ -2,6 +2,28 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.0.1] - 2026-12-08 18:53 IST
+
+PDF text that was left out on screen is drawn again.
+
+### Changed
+- **PDF Engine**: kernkraft 0.2.6.1 (from 0.2.4.0)
+
+### Fixed
+- **PDFs from pdfLaTeX**: documents using the `T1` font encoding with `cm-super` fonts showed almost no text
+- **Fonts a PDF Does Not Embed**: sans and monospaced text (Helvetica and Courier, for example) was not drawn on devices without the font families the engine looked for. It now uses the device's fonts. Symbol and ZapfDingbats still need to be embedded
+- **Font for Changed or New Text**: when the page's own font cannot show it, a text font is chosen before any other, where a decorative one could be picked
+- **Missing Letter Message**: when no font could show the text, the message could name a letter the device can show
+
+### Tests
+- `PdfNonEmbeddedFontInstrumentedTest.kt`: sans, serif and monospaced text in fonts the file does not embed is drawn
+- `PdfEditorTextEditInstrumentedTest.kt`: the missing letter case uses a code that no system font fills
+
+### Results
+- 520 tests across 47 suites, all passed (10s, local Gradle `testDebugUnitTest`); lint: no errors
+- 154 instrumented tests across 23 classes, all passed (75s, Android 16 (API 36) arm64 phone)
+- The 148 PDF and bridge instrumented tests, all passed on an Android 8.0 (API 26) x86_64 emulator
+
 ## [0.2.0.0] - 2026-11-27 10:42 IST
 
 ### Added
