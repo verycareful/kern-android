@@ -24,6 +24,7 @@ import dev.kern.pdfbridge.PdfOp
 import dev.kern.pdfbridge.PdfPageBlocks
 import dev.kern.pdfbridge.PdfPageFont
 import dev.kern.pdfbridge.PdfPageFonts
+import dev.kern.pdfbridge.PdfLeftOut
 import dev.kern.pdfbridge.PdfPoint
 import dev.kern.pdfbridge.PdfStep
 import dev.kern.pdfbridge.PdfTextBlock
@@ -602,6 +603,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     private val pageVersions = mutableStateMapOf<Int, Int>()
 
+    /** What the latest picture of each page left out; a page drawn again replaces its own list. */
+    private val leftOutByPage = mutableStateMapOf<Int, List<PdfLeftOut>>()
+
+    /** The text the engine did not draw in the pages drawn so far, or null when it drew all of it. */
+    val leftOutNotice: UiText? get() = LeftOutNotice.of(leftOutByPage)
+
     /** Changes whenever the picture of [index] does, for the page view to draw again. */
     fun pageVersion(index: Int): Int = pageVersions[index] ?: 0
 
@@ -1023,6 +1030,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             lineCache.clear()
             linkCache.clear()
             pageVersions.clear()
+            leftOutByPage.clear()
             documentEpoch++
         } else {
             for (page in step.changedPages) {
@@ -1258,7 +1266,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         snapshotFlow { textLayer != null || textFailure != null }.first { it }
         val open = session
         if (open != null) {
-            return@withContext runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
+            val render = runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
+                ?: return@withContext null
+            leftOutByPage[index] = render.leftOut
+            return@withContext render.bitmap
         }
         renderWithFramework(index, widthPx)
     }

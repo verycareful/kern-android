@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
@@ -179,15 +181,37 @@ fun PdfEditorScreen(
             )
         },
     ) { modifier ->
-        PdfPager(
-            vm = vm,
-            hue = hue,
-            toolsSheetOpen = toolsSheetOpen,
-            onToolsSheetOpenChange = { toolsSheetOpen = it },
-            modifier = modifier,
-        )
+        Column(modifier) {
+            vm.leftOutNotice?.let { PdfLeftOutNotice(it) }
+            PdfPager(
+                vm = vm,
+                hue = hue,
+                toolsSheetOpen = toolsSheetOpen,
+                onToolsSheetOpenChange = { toolsSheetOpen = it },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            )
+        }
     }
 }
+
+/** The text the engine did not draw in the pages shown so far. It stays above the pages while the file is open; a long list scrolls. */
+@Composable
+private fun PdfLeftOutNotice(notice: UiText) {
+    val colors = KernTheme.colors
+    Text(
+        text = notice.asString(),
+        style = KernType.meta,
+        color = colors.textMid,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.surface)
+            .heightIn(max = LEFT_OUT_NOTICE_MAX_HEIGHT)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+private val LEFT_OUT_NOTICE_MAX_HEIGHT = 96.dp
 
 /**
  * The actions button of the top bar and the drop-down it opens, anchored to the top-right

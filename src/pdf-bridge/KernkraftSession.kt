@@ -127,6 +127,23 @@ data class PdfPageFonts(val revision: Long, val fonts: List<PdfPageFont>, val ne
 /** One match of a search: the boxes covering it, one per line it spans. */
 data class PdfFoundText(val boxes: List<PdfBox>)
 
+/** One page picture and the text the engine did not draw in it. */
+class PdfRender(val bitmap: Bitmap, val leftOut: List<PdfLeftOut>)
+
+/** Text a render did not draw: the font as the page's resources name it, and why none of its text, or only some, is there. */
+data class PdfLeftOut(val kind: PdfLeftOutKind, val font: String)
+
+sealed interface PdfLeftOutKind {
+    /** The font has no program of its own and no face of the device's font list stands in: none of its text is drawn. */
+    data object FontUnavailable : PdfLeftOutKind
+
+    /** The font program lacks a letter the page uses, or holds it without an outline: that letter is not drawn. */
+    data object GlyphMissing : PdfLeftOutKind
+
+    /** A reason the engine gave that this version of Kern does not know, as the engine names it. */
+    data class Other(val name: String) : PdfLeftOutKind
+}
+
 /** A link on a page: the boxes that take a tap, and where it goes. */
 sealed interface PdfEngineLink {
     val boxes: List<PdfBox>
@@ -414,19 +431,20 @@ class KernkraftSession private constructor(
 
     /**
      * Draws [page] (0-based) [widthPx] wide the way the engine draws it, annotations included. The
-     * height follows the page.
+     * height follows the page. The picture comes with the text this render left out.
      */
-    fun render(page: Int, widthPx: Int): Bitmap {
+    fun render(page: Int, widthPx: Int): PdfRender {
         val request = pageRequest(page).put("width_px", widthPx)
         val size = KernkraftPdf.callNative(Native.RenderSize, request)
         val width = size.getInt("width")
         val height = size.getInt("height")
         val bytes = size.getLong("bytes").toInt()
         val buffer = pixels?.takeIf { it.capacity() >= bytes } ?: ByteBuffer.allocateDirect(bytes).also { pixels = it }
-        KernkraftPdf.callRender(request, buffer)
+        val answer = KernkraftPdf.callRender(request, buffer)
         buffer.limit(bytes).position(0)
         // Straight RGBA8 with every alpha 255 is what ARGB_8888 holds in memory, so the rows go in as they are.
-        return Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { it.copyPixelsFromBuffer(buffer) }
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { it.copyPixelsFromBuffer(buffer) }
+        return PdfRender(bitmap, parseLeftOut(answer))
     }
 
     override fun close() {
@@ -569,6 +587,19 @@ class KernkraftSession private constructor(
                     colour = colour?.let { PdfColour(it.getDouble(0), it.getDouble(1), it.getDouble(2)) },
                     flags = a.optLong("flags"),
                 )
+            }
+        }
+
+        internal fun parseLeftOut(answer: JSONObject): List<PdfLeftOut> {
+            val list = answer.getJSONArray("left_out")
+            return List(list.length()) { i ->
+                val entry = list.getJSONObject(i)
+                val kind = when (val name = entry.getString("kind")) {
+                    "font_unavailable" -> PdfLeftOutKind.FontUnavailable
+                    "glyph_missing" -> PdfLeftOutKind.GlyphMissing
+                    else -> PdfLeftOutKind.Other(name)
+                }
+                PdfLeftOut(kind, entry.getString("font"))
             }
         }
 

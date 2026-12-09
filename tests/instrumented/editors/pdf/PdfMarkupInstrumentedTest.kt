@@ -75,11 +75,11 @@ class PdfMarkupInstrumentedTest {
     )
 
     /** The page as the engine draws it for the screen: the open session's document, edits and annotations included. */
-    private fun rendered(): Bitmap = session.render(0, PAGE_WIDTH)
+    private fun rendered(): Bitmap = session.render(0, PAGE_WIDTH).bitmap
 
     /** The page of the file at [file] as the engine draws it, as when the saved file is opened again. */
     private fun renderedFromDisk(file: File): Bitmap =
-        KernkraftSession.open(file).use { it.render(0, PAGE_WIDTH) }
+        KernkraftSession.open(file).use { it.render(0, PAGE_WIDTH).bitmap }
 
     /** How many pixels inside [box] (fractions of the page) are yellow: red and green high, blue low. */
     private fun yellowPixels(bitmap: Bitmap, box: PdfBox): Int {
@@ -107,10 +107,10 @@ class PdfMarkupInstrumentedTest {
 
     @Test
     fun a_page_is_drawn_as_wide_as_asked_with_its_own_height() {
-        val picture = session.render(0, 600)
+        val picture = session.render(0, 600).bitmap
         assertEquals(600, picture.width)
         assertEquals(800, picture.height)
-        val second = session.render(0, PAGE_WIDTH)
+        val second = session.render(0, PAGE_WIDTH).bitmap
         assertEquals(PAGE_WIDTH, second.width)
         assertEquals(400, second.height)
     }

@@ -279,6 +279,14 @@
     <string name="pdf_missing_letter">No font on this device has the letter %1$s, so Kern cannot put it in this text.</string>
     <!-- Note after a PDF text change: the text's own font lacked letters, so another font was used. %1$s is the original font's name, %2$s the name of the font family used instead. -->
     <string name="pdf_note_substitute_font">Substitute font used for: %1$s (%2$s)</string>
+    <!-- Title of the notice above the pages of a PDF. A list follows it, one line to a font, saying which text of the page is missing. -->
+    <string name="pdf_left_out_title">Kern could not draw all of the text in this PDF:</string>
+    <!-- A line of the notice above the pages. %1$s is the font's name as the PDF gives it, kept as it is. None of the text in that font is drawn. -->
+    <string name="pdf_left_out_font_unavailable">%1$s: its text is missing, the PDF does not include this font and the device has none like it.</string>
+    <!-- A line of the notice above the pages. %1$s is the font's name as the PDF gives it, kept as it is. Only some letters of that font are missing. -->
+    <string name="pdf_left_out_glyph_missing">%1$s: some of its letters are missing, the font does not have them.</string>
+    <!-- A line of the notice above the pages. %1$s is the font's name as the PDF gives it, kept as it is. %2$s is a reason from the PDF engine, in English, that Kern has no wording for. -->
+    <string name="pdf_left_out_other">%1$s: some of its text is missing (%2$s).</string>
     <!-- Error when Export is used but no PDF is open. -->
     <string name="pdf_export_nothing">Nothing to export.</string>
 

@@ -1,6 +1,5 @@
 package dev.kern.editors.pdf
 
-import android.graphics.Bitmap
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.UiTextIOException
@@ -11,6 +10,7 @@ import dev.kern.pdfbridge.PdfAnnotation
 import dev.kern.pdfbridge.PdfPageBlocks
 import dev.kern.pdfbridge.PdfPageFonts
 import dev.kern.pdfbridge.PdfPoint
+import dev.kern.pdfbridge.PdfRender
 import dev.kern.pdfbridge.PdfOp
 import dev.kern.pdfbridge.PdfStep
 import kotlinx.coroutines.CoroutineDispatcher
@@ -102,8 +102,8 @@ class PdfEditSession private constructor(
     /** The annotations of [page] (0-based) of the document as it stands. */
     fun annotations(page: Int): List<PdfAnnotation> = engine.annotations(page)
 
-    /** [page] (0-based) of the document as it stands, [widthPx] wide, drawn by the engine with its annotations. */
-    fun render(page: Int, widthPx: Int): Bitmap = engine.render(page, widthPx)
+    /** [page] (0-based) of the document as it stands, [widthPx] wide, drawn by the engine with its annotations, and what it left out. */
+    fun render(page: Int, widthPx: Int): PdfRender = engine.render(page, widthPx)
 
     /** Writes the document as it stands as a new compacted file in the session folder and gives that file back. */
     fun compact(): File {
