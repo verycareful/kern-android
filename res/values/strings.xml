@@ -146,6 +146,10 @@
     </plurals>
     <!-- Note under the find bar when a replace failed and the reason is unknown. -->
     <string name="find_replace_failed">Could not replace</string>
+    <!-- Error in the find bar when Replace is pressed but the text changed since the search, so the match is gone. -->
+    <string name="find_stale_match">The text changed since the search ran</string>
+    <!-- Error in the find bar when a regular expression replacement cannot be used and no reason was given. -->
+    <string name="find_invalid_replacement">Invalid replacement</string>
     <!-- Note under the find bar when the regular expression cannot be read. -->
     <string name="find_invalid_pattern">Invalid pattern</string>
     <!-- Note under the find bar in a spreadsheet: matches inside formulas are listed but never changed. -->
@@ -200,6 +204,81 @@
     <string name="pdf_save_failed_export">%1$s Use Export to keep your version as a separate file.</string>
     <!-- DESTRUCTIVE. Shown when a save left the file in doubt. %1$s is the reason, a sentence that ends with a full stop. Export refers to the Export a copy button. -->
     <string name="pdf_save_damaged_export">%1$s Export your version now, then check the original file.</string>
+    <!-- Stands in for the reason when the phone reported a file error without one. Ends a sentence that begins with what failed. -->
+    <string name="io_no_reason">the phone gave no reason.</string>
+    <!-- Reason a PDF save failed. %1$s is the phone's own error message, often in English. -->
+    <string name="pdf_save_check_read_failed">Could not read the file to check it before saving: %1$s</string>
+    <!-- Reason a PDF save failed. The working copy is the private copy of the PDF Kern edits. %1$s is the phone's own error message, often in English. -->
+    <string name="pdf_save_check_copy_failed">Could not check the working copy before saving: %1$s</string>
+    <!-- Reason a PDF save failed. The working copy is the private copy of the PDF Kern edits. -->
+    <string name="pdf_save_copy_mismatch">The working copy no longer matches the file, so nothing was written.</string>
+    <!-- Reason a PDF save failed, when the PDF engine gave no message of its own. The update is the part added to the end of the file. -->
+    <string name="pdf_save_update_failed">The PDF engine could not prepare the update.</string>
+    <!-- Reason a PDF save failed. The update is the part added to the end of the file. -->
+    <string name="pdf_save_update_length">The PDF engine gave an update of an unexpected length.</string>
+    <!-- Reason a PDF save failed, when the phone gave no message of its own. The update is the part added to the end of the file. -->
+    <string name="pdf_save_update_unreadable">Could not read the update.</string>
+    <!-- Why a PDF save failed: the file read back after saving held something else. -->
+    <string name="pdf_save_read_back_mismatch">The file did not hold the saved content when read back.</string>
+    <!-- A PDF save failed and the file is unchanged. %1$s is the reason: a sentence of Kern's, or the phone's own error message, often in English. -->
+    <string name="pdf_save_failed_reason">Could not save: %1$s</string>
+    <!-- A PDF save failed and the file's earlier content was written back. %1$s is the reason, as in pdf_save_failed_reason. -->
+    <string name="pdf_save_failed_put_back">Could not save: %1$s The file was put back as it was.</string>
+    <!-- DESTRUCTIVE. A PDF save failed and writing the earlier content back failed too. %1$s is the reason the save failed, %2$s the phone's own error message for the second failure; either may be in English. -->
+    <string name="pdf_save_damaged_put_back_failed">Could not save (%1$s), and putting the file back failed: %2$s</string>
+    <!-- DESTRUCTIVE. A PDF save failed and the file read back afterwards differs from what it held before. %1$s is the reason the save failed. -->
+    <string name="pdf_save_damaged_differs">Could not save (%1$s), and the file does not match what it held before.</string>
+    <!-- Error while saving or editing a PDF. The working copy is the private copy of the PDF Kern edits. -->
+    <string name="pdf_copy_shorter">The working copy is shorter than the document.</string>
+    <!-- Error while saving or editing a PDF. The working copy is the private copy of the PDF Kern edits. -->
+    <string name="pdf_copy_differs">The working copy no longer matches the file.</string>
+    <!-- Error when a PDF is opened for editing. The working folder holds Kern's private copy of the PDF. -->
+    <string name="pdf_folder_failed">Could not make the working folder.</string>
+    <!-- Error while putting a PDF back after a failed save: the copy of its earlier content ended early. -->
+    <string name="pdf_saved_copy_shorter">The saved copy is shorter than expected.</string>
+    <!-- Error when a file cannot be read. %1$s is the file's address on the phone (a URI). -->
+    <string name="file_open_read_failed">Could not open %1$s for reading.</string>
+    <!-- Error when a file cannot be opened to add to its end. %1$s is the file's address on the phone (a URI). -->
+    <string name="file_open_append_failed">Could not open %1$s for appending.</string>
+    <!-- Error when a file cannot be written. %1$s is the file's address on the phone (a URI). -->
+    <string name="file_open_write_failed">Could not open %1$s for writing.</string>
+    <!-- Error when the app was given a file address (URI) that names no file. %1$s is the address. -->
+    <string name="file_invalid_uri">Invalid file URI %1$s.</string>
+    <!-- Error when a PDF cannot be opened. %1$s is the file's address on the phone (a URI). -->
+    <string name="pdf_open_failed_uri">Could not open %1$s.</string>
+    <!-- Note when a PDF opens. A working copy is a private copy of a PDF that Kern edits; %1$d is how many could not be deleted. -->
+    <plurals name="pdf_session_leftovers">
+        <item quantity="one">Kern could not delete %1$d working copy left by an earlier session. Clearing Kern\'s cache in the system settings removes it.</item>
+        <item quantity="other">Kern could not delete %1$d working copies left by an earlier session. Clearing Kern\'s cache in the system settings removes them.</item>
+    </plurals>
+    <!-- Note at the start of changing PDF text when the phone's fonts could not be read. %1$s is the reason, a phrase without a capital letter or full stop, possibly in English. -->
+    <string name="pdf_fonts_problem">Kern could not read the fonts of this device (%1$s). Text can be changed only with letters its own font has.</string>
+    <!-- Reason the phone's fonts could not be used, when the PDF engine gave none. Read inside pdf_fonts_problem, so no capital letter or full stop. -->
+    <string name="pdf_fonts_not_indexed">the engine could not index them</string>
+    <!-- Shown when a text in a PDF is tapped to change it but it holds only spaces. -->
+    <string name="pdf_refusal_no_glyphs">This text holds only spaces, so there is nothing to change.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but its letters have a size of zero. -->
+    <string name="pdf_refusal_no_size">This text has no size, so none of it is drawn and there is nothing to change.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but an earlier change removed it. -->
+    <string name="pdf_refusal_not_on_page">This text is no longer on the page as it stands. Tap it again.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but its font draws letters as pictures. Type 3 is the name of that kind of PDF font. -->
+    <string name="pdf_refusal_type3">This text is drawn as small pictures of letters (a Type 3 font), not as letters Kern can change.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but it is written top to bottom. -->
+    <string name="pdf_refusal_vertical">This text runs top to bottom, which Kern cannot change.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but it belongs to a tagged (accessible) form. -->
+    <string name="pdf_refusal_tagged_form">This text is part of a tagged form, so Kern cannot change it.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but it is used as a stencil that cuts what is drawn after it. -->
+    <string name="pdf_refusal_clipping">This text cuts the shape of what is drawn after it, so Kern cannot change it.</string>
+    <!-- Shown when a text in a PDF is tapped to change it but the way the page stores it would break if changed. -->
+    <string name="pdf_refusal_structure">This text is built in a way that Kern cannot change without spoiling the page.</string>
+    <!-- Shown when a text in a PDF is tapped to change it and the PDF engine gave a reason Kern does not know. %1$s is the engine's name for the reason, in English. -->
+    <string name="pdf_refusal_other">Kern cannot change this text (%1$s).</string>
+    <!-- Shown when a text in a PDF is tapped to change it and the PDF engine gave no reason. -->
+    <string name="pdf_refusal_unknown">Kern cannot change this text.</string>
+    <!-- Error when new text has a letter that no font on the phone can draw. %1$s is the letter's Unicode code, such as U+E000. -->
+    <string name="pdf_missing_letter">No font on this device has the letter %1$s, so Kern cannot put it in this text.</string>
+    <!-- Note after a PDF text change: the text's own font lacked letters, so another font was used. %1$s is the original font's name, %2$s the name of the font family used instead. -->
+    <string name="pdf_note_substitute_font">Substitute font used for: %1$s (%2$s)</string>
     <!-- Error when Export is used but no PDF is open. -->
     <string name="pdf_export_nothing">Nothing to export.</string>
 
@@ -477,6 +556,24 @@
     <string name="open_failed_pdf">Could not open the PDF.</string>
     <!-- Shown in place of the editor when an EPUB cannot be opened and no reason is known. -->
     <string name="open_failed_epub">Could not open the EPUB.</string>
+    <!-- Error when an EPUB is locked by DRM (copy protection). -->
+    <string name="epub_drm">This EPUB is DRM-protected and cannot be edited.</string>
+    <!-- Error when an EPUB lacks its package file. OPF is the name of that file's format; keep it. %1$s is the file's path inside the EPUB. -->
+    <string name="epub_opf_missing">Invalid EPUB: OPF not found (%1$s)</string>
+    <!-- Error when an EPUB has no chapter Kern can read. -->
+    <string name="epub_no_chapters">This EPUB has no readable chapters.</string>
+    <!-- Error when an EPUB edit is not saved because a chapter file holds bytes its encoding does not allow. %1$s is the chapter file's path inside the EPUB. -->
+    <string name="epub_not_saved_encoding">Not saved: %1$s has characters that are not valid in its encoding.</string>
+    <!-- Error when an EPUB edit is not saved because Kern could not put the changed text back into the chapter's markup (XHTML). %1$s is the chapter file's path inside the EPUB. -->
+    <string name="epub_not_saved_markup">Not saved: the edit to %1$s could not be placed in its markup.</string>
+    <!-- Error when an EPUB lacks a required file. Keep META-INF/container.xml as it is: it is a file name. -->
+    <string name="epub_container_missing">Invalid EPUB: missing META-INF/container.xml</string>
+    <!-- Error when an EPUB's container file names no package file. Keep rootfile and container.xml as they are: they are names from the EPUB format. -->
+    <string name="epub_no_rootfile">Invalid EPUB: no rootfile in container.xml</string>
+    <!-- Error when an EPUB's container file names its package file without a path. Keep rootfile and full-path as they are: they are names from the EPUB format. -->
+    <string name="epub_rootfile_no_path">Invalid EPUB: rootfile has no full-path</string>
+    <!-- Error when a file opened as an EPUB is not a readable archive. -->
+    <string name="epub_not_valid">Not a valid EPUB (empty or unreadable archive).</string>
     <!-- Shown in place of the editor when a spreadsheet cannot be opened and no reason is known. -->
     <string name="open_failed_spreadsheet">Could not open the spreadsheet.</string>
     <!-- Shown in place of the editor when a text or CSV file cannot be opened and no reason is known. -->
@@ -515,6 +612,20 @@
     <string name="pdf_tool_save_failed">Save failed: %1$s</string>
     <!-- Error dialog when a PDF tool produced no file. -->
     <string name="pdf_tool_no_output">The operation produced no output.</string>
+    <!-- Error when a PDF tool (merge, extract, compact) failed and gave no reason. -->
+    <string name="pdf_tool_failed">Operation failed.</string>
+    <!-- Error when this build of the app has no PDF engine. %1$s is the engine's file name. -->
+    <string name="pdf_engine_not_bundled">PDF engine (%1$s) is not bundled in this build.</string>
+    <!-- Error when a call into the PDF engine failed and gave no reason. -->
+    <string name="pdf_engine_call_failed">Native call failed.</string>
+    <!-- Error when the PDF engine reported a failure with no message and no error name. -->
+    <string name="pdf_engine_unknown_error">Unknown error.</string>
+    <!-- Error when the PDF engine's answer could not be read and no reason was given. -->
+    <string name="pdf_engine_unreadable">The PDF engine gave an unreadable answer.</string>
+    <!-- Error when a PDF tool's result is saved but the file it made is gone from the app's temporary folder (the tool cache). -->
+    <string name="pdf_tool_output_missing">Output is not in the tool cache.</string>
+    <!-- Error when the PDF editor was opened without a file. -->
+    <string name="pdf_no_file">No file was provided.</string>
     <!-- Error dialog when a PDF tool produced more than one file. %1$d is how many. -->
     <plurals name="pdf_tool_many_files">
         <item quantity="one">That request produced %1$d file, but only one can be saved at a time.</item>

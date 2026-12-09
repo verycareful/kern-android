@@ -1,5 +1,7 @@
 package dev.kern.editors.pdf
 
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
 import java.io.File
 import java.nio.file.Files
 import org.junit.After
@@ -84,11 +86,7 @@ class SessionFoldersTest {
 
     @Test
     fun the_message_counts_the_copies_left() {
-        assertEquals(
-            "Kern could not delete 1 working copy left by an earlier session. " +
-                "Clearing Kern's cache in the system settings removes them.",
-            SessionFolders.leftoverMessage(listOf("a")),
-        )
-        assertTrue(SessionFolders.leftoverMessage(listOf("a", "b")).startsWith("Kern could not delete 2 working copies"))
+        assertEquals(uiQuantity(R.plurals.pdf_session_leftovers, 1), SessionFolders.leftoverMessage(listOf("a")))
+        assertEquals(uiQuantity(R.plurals.pdf_session_leftovers, 2), SessionFolders.leftoverMessage(listOf("a", "b")))
     }
 }

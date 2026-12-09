@@ -1,5 +1,8 @@
 package dev.kern.pdfbridge
 
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,20 +37,20 @@ class KernkraftPdfTest {
         val result = KernkraftPdf.parseResult(
             """{"ok":false,"kind":"WrongPassword","message":"the password is wrong","path":"/cache/x.pdf"}""",
         )
-        assertEquals(KernkraftPdf.Result.Failure("the password is wrong", "WrongPassword"), result)
+        assertEquals(KernkraftPdf.Result.Failure(uiVerbatim("the password is wrong"), "WrongPassword"), result)
     }
 
     @Test
     fun failure_without_a_message_falls_back_to_the_kind() {
         val result = KernkraftPdf.parseResult("""{"ok":false,"kind":"Exists"}""")
-        assertEquals(KernkraftPdf.Result.Failure("Exists", "Exists"), result)
+        assertEquals(KernkraftPdf.Result.Failure(uiVerbatim("Exists"), "Exists"), result)
     }
 
     @Test
     fun an_answer_with_neither_ok_nor_error_fields_is_a_failure() {
         val result = KernkraftPdf.parseResult("{}")
         assertTrue(result is KernkraftPdf.Result.Failure)
-        assertEquals("Unknown error", (result as KernkraftPdf.Result.Failure).message)
+        assertEquals(uiText(R.string.pdf_engine_unknown_error), (result as KernkraftPdf.Result.Failure).message)
     }
 
     @Test(expected = org.json.JSONException::class)

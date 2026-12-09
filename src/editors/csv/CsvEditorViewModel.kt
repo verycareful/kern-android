@@ -27,7 +27,8 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * Holds the editable CSV grid and drives load/save/export. File I/O runs off the
@@ -132,7 +133,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
                 selectedCol = 0
                 loading = false
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_file)
+                error = it.uiReason(uiText(R.string.open_failed_file))
                 loading = false
             }
         }
@@ -220,7 +221,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeText(ctx, target, CsvDocument.toCsv(snapshot)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 }

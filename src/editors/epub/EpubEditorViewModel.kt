@@ -22,7 +22,8 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * EPUB editor state. Chapters are loaded once; the user pages through them (TOC +
@@ -159,7 +160,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 pagesRightToLeft = parsed.pagesRightToLeft
                 loading = false
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_epub)
+                error = it.uiReason(uiText(R.string.open_failed_epub))
                 loading = false
             }
         }
@@ -188,7 +189,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, EpubDocument.applyEditsAndSerialize(bytes, snapshot)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 }

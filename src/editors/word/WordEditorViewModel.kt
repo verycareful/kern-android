@@ -29,8 +29,9 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
 import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * Word editor state with full rich-text character formatting, paragraph/list styles,
@@ -203,7 +204,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 }
                 loading = false
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_document)
+                error = it.uiReason(uiText(R.string.open_failed_document))
                 loading = false
             }
         }
@@ -634,7 +635,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     DocumentIo.writeBytes(ctx, target, serialized)
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 

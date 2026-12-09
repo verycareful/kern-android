@@ -217,6 +217,7 @@ class HardcodedStringsTest {
             "src/browser/FileBrowserScreen.kt|{}.fileprovider" to "authority of the file provider",
             "src/settings/SettingsScreen.kt|/Documents" to "folder name on shared storage",
             "src/settings/SettingsScreen.kt|/Downloads" to "folder name on shared storage",
+            "src/shared/io/DocumentIo.kt|/storage/{}" to "path of a storage volume",
             "src/settings/SettingsGroups.kt|kernkraft, AGPL-3.0" to "library name and licence identifier",
             "src/settings/SettingsLinks.kt|AGPL-3.0" to "licence identifier",
             "src/pdf-bridge/PdfDate.kt|D:%04d%02d%02d%02d%02d%02d%c%02d'%02d'" to "PDF date format",
@@ -249,16 +250,9 @@ class HardcodedStringsTest {
             "src/shared/theme/Color.kt|Use KernTheme.accent (user-selectable)." to "deprecation message",
             "src/shared/theme/Color.kt|KernTheme.accent" to "deprecation replacement",
             "src/shared/find/AnnotatedReplace.kt|Range {}..{} is outside 0..{}" to "programmer error",
+            "src/editors/pdf/OrganisePagesModel.kt|Page {} is not one of {} pages." to "programmer error",
+            "src/editors/pdf/OrganisePagesModel.kt|Position {} is not one of {} pages." to "programmer error",
             "src/editors/text/TextEditorViewModel.kt|The file is over 8 MB" to "log text of an exception whose explanation is a UiText",
-            // Messages from the document handling layers: English until the engine and the file layers return error codes.
-            "src/editors/pdf/PdfEditorViewModel.kt|No file was provided." to "deferred diagnostic",
-            "src/editors/pdf/PdfEditorViewModel.kt|Could not open {} for writing" to "deferred diagnostic",
-            "src/editors/pdf/PdfEditorViewModel.kt|Output is not in the tool cache" to "deferred diagnostic",
-            "src/editors/pdf/PdfEditorViewModel.kt|Operation failed" to "deferred diagnostic",
-            "src/editors/pdf/PdfEditorViewModel.kt|Could not read {}" to "deferred diagnostic",
-            "src/editors/pdf/SystemFonts.kt|the engine could not index them" to "deferred diagnostic",
-            "src/shared/find/TextFinder.kt|The text changed since the search ran" to "deferred diagnostic",
-            "src/shared/find/TextFinder.kt|Invalid replacement" to "deferred diagnostic",
         )
 
         /**
@@ -267,17 +261,10 @@ class HardcodedStringsTest {
          */
         val FILE_ALLOWED: Map<String, String> = mapOf(
             "src/i18n/Languages.kt" to "the language registry: names of languages in their own languages and script codes, which are never translated",
-            "src/editors/pdf/TextEditModel.kt" to "explanations of why a text cannot be edited (English until the engine returns codes), refusal ids, message patterns",
-            "src/editors/pdf/PdfEditSession.kt" to "deferred diagnostic: save failure explanations",
-            "src/editors/pdf/DocumentTarget.kt" to "deferred diagnostic: file access errors",
-            "src/editors/pdf/SessionFolders.kt" to "deferred diagnostic: leftover folder note",
-            "src/editors/pdf/OrganisePagesModel.kt" to "deferred diagnostic: out of range messages",
-            "src/editors/pdf/PdfDocument.kt" to "deferred diagnostic: open error",
-            "src/editors/epub/EpubDocument.kt" to "parse errors for a file that is not a valid EPUB, selectors, archive paths and encodings",
+            "src/editors/pdf/TextEditModel.kt" to "the engine's refusal ids and the patterns of its messages",
+            "src/editors/epub/EpubDocument.kt" to "selectors, archive paths and encodings",
             "src/editors/epub/EpubText.kt" to "XHTML syntax, element names and regular expressions",
-            "src/pdf-bridge/KernkraftPdf.kt" to "deferred diagnostic: engine bridge errors",
-            "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one engine error",
-            "src/shared/io/DocumentIo.kt" to "deferred diagnostic: file access errors",
+            "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",
             "src/editors/markdown/MarkdownPage.kt" to "HTML and CSS of the preview page",
             "src/editors/markdown/MarkdownRenderer.kt" to "HTML produced for the preview",
             "src/editors/markdown/MarkdownAssets.kt" to "asset names and encodings",

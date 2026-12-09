@@ -3,6 +3,11 @@
 
 package dev.kern.pdfbridge
 
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -28,7 +33,7 @@ object KernkraftPdf {
         data class Success(val outputPaths: List<String>) : Result
 
         /** [kind] is the engine's error name (for example `WrongPassword`), when it gave one. */
-        data class Failure(val message: String, val kind: String? = null) : Result
+        data class Failure(val message: UiText, val kind: String? = null) : Result
     }
 
     val available: Boolean by lazy {
@@ -70,9 +75,9 @@ object KernkraftPdf {
         callNative(Native.SetSystemFonts, JSONObject().put("paths", JSONArray(paths))).getInt("faces")
 
     private inline fun call(block: () -> String): Result {
-        if (!available) return Result.Failure("PDF engine ($LIBRARY_FILE) is not bundled in this build.")
+        if (!available) return Result.Failure(notBundled())
         return runCatching { parseResult(block()) }
-            .getOrElse { Result.Failure(it.message ?: "Native call failed") }
+            .getOrElse { Result.Failure(it.uiReason(uiText(R.string.pdf_engine_call_failed))) }
     }
 
     /** Reads the engine's answer to a call that makes files: `paths` for several, `path` for one. */
@@ -81,7 +86,7 @@ object KernkraftPdf {
         if (!answer.optBoolean("ok", false)) {
             val kind = answer.optString("kind").takeIf { it.isNotEmpty() }
             val message = answer.optString("message").takeIf { it.isNotEmpty() }
-            return Result.Failure(message ?: kind ?: "Unknown error", kind)
+            return Result.Failure(engineText(message, kind), kind)
         }
         if (answer.has("path")) return Result.Success(listOf(answer.getString("path")))
         val paths = answer.optJSONArray("paths")
@@ -97,11 +102,11 @@ object KernkraftPdf {
      * answer is not JSON.
      */
     internal fun callNative(native: Native, request: JSONObject): JSONObject {
-        if (!available) throw PdfEngineException(null, "PDF engine ($LIBRARY_FILE) is not bundled in this build.")
+        if (!available) throw PdfEngineException(null, notBundled())
         val answer = try {
             JSONObject(dispatch(native, request.toString()))
         } catch (e: org.json.JSONException) {
-            throw PdfEngineException(null, e.message ?: "The PDF engine gave an unreadable answer.")
+            throw PdfEngineException(null, e.uiReason(uiText(R.string.pdf_engine_unreadable)))
         }
         return answerOrThrow(answer)
     }
@@ -111,11 +116,11 @@ object KernkraftPdf {
      * as straight RGBA8 rows from the top. Throws like [callNative].
      */
     internal fun callRender(request: JSONObject, pixels: java.nio.ByteBuffer): JSONObject {
-        if (!available) throw PdfEngineException(null, "PDF engine ($LIBRARY_FILE) is not bundled in this build.")
+        if (!available) throw PdfEngineException(null, notBundled())
         val answer = try {
             JSONObject(nativeRender(request.toString(), pixels))
         } catch (e: org.json.JSONException) {
-            throw PdfEngineException(null, e.message ?: "The PDF engine gave an unreadable answer.")
+            throw PdfEngineException(null, e.uiReason(uiText(R.string.pdf_engine_unreadable)))
         }
         return answerOrThrow(answer)
     }
@@ -124,8 +129,14 @@ object KernkraftPdf {
         if (answer.optBoolean("ok", false)) return answer
         val kind = answer.optString("kind").takeIf { it.isNotEmpty() }
         val message = answer.optString("message").takeIf { it.isNotEmpty() }
-        throw PdfEngineException(kind, message ?: kind ?: "Unknown error")
+        throw PdfEngineException(kind, engineText(message, kind))
     }
+
+    /** The engine's own message as it wrote it, else its error name, else a sentence of Kern's. */
+    private fun engineText(message: String?, kind: String?): UiText =
+        (message ?: kind)?.let(::uiVerbatim) ?: uiText(R.string.pdf_engine_unknown_error)
+
+    private fun notBundled(): UiText = uiText(R.string.pdf_engine_not_bundled, uiVerbatim(LIBRARY_FILE))
 
     private fun dispatch(native: Native, request: String): String = when (native) {
         Native.Open -> nativeOpen(request)

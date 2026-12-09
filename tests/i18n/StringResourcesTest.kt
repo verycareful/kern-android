@@ -83,4 +83,10 @@ class StringResourcesTest {
         assertEquals("Replaced 1 match", uiQuantity(R.plurals.find_replaced, 1).asString(context))
         assertEquals("a.pdf", uiVerbatim("a.pdf").asString(context))
     }
+
+    @Test
+    fun lines_resolve_one_to_a_line() {
+        val text = UiText.Lines(listOf(uiQuantity(R.plurals.find_replaced, 1), uiVerbatim("a.pdf")))
+        assertEquals("Replaced 1 match\na.pdf", text.asString(context))
+    }
 }

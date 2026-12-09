@@ -3,7 +3,9 @@ package dev.kern.shared.find
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
 import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
 
 /** Compiling the find field and finding and replacing in plain text. */
 class TextFinderTest {
@@ -163,7 +165,8 @@ class TextFinderTest {
     @Test
     fun expand_staleMatchFails() {
         val f = finder("cat", regex = true)
-        assertTrue(f.expand("dog", TextMatch(0, 3), "x").exceptionOrNull() is IllegalStateException)
-        assertTrue(f.expand("ca", TextMatch(0, 3), "x").exceptionOrNull() is IllegalStateException)
+        assertTrue(f.expand("dog", TextMatch(0, 3), "x").exceptionOrNull() is StaleMatchException)
+        assertTrue(f.expand("ca", TextMatch(0, 3), "x").exceptionOrNull() is StaleMatchException)
+        assertEquals(uiText(R.string.find_stale_match), (f.expand("dog", TextMatch(0, 3), "x").exceptionOrNull() as StaleMatchException).text)
     }
 }

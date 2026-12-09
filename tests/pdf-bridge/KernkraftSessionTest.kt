@@ -1,5 +1,6 @@
 package dev.kern.pdfbridge
 
+import dev.kern.i18n.uiVerbatim
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -69,6 +70,7 @@ class KernkraftSessionTest {
         }.exceptionOrNull() as PdfEngineException
         assertEquals("RebuiltNotEditable", failure.kind)
         assertEquals("rebuilt", failure.message)
+        assertEquals("the engine's own words are shown as it wrote them", uiVerbatim("rebuilt"), failure.text)
         assertTrue(failure.needsCompactedCopy)
     }
 

@@ -23,6 +23,9 @@ sealed interface UiText {
 
     /** Text that is not ours to translate: a file name, or a message a library produced. */
     data class Verbatim(val text: String) : UiText
+
+    /** Several texts, one to a line. */
+    data class Lines(val lines: List<UiText>) : UiText
 }
 
 fun uiText(@StringRes id: Int, vararg args: Any): UiText = UiText.Res(id, args.toList())
@@ -36,6 +39,7 @@ fun UiText.asString(context: Context): String = when (this) {
     is UiText.Res -> context.getString(id, *args.resolved(context))
     is UiText.Quantity -> context.resources.getQuantityString(id, count, count, *args.resolved(context))
     is UiText.Verbatim -> text
+    is UiText.Lines -> lines.joinToString("\n") { it.asString(context) }
 }
 
 /** The text in the language the screen is showing. */

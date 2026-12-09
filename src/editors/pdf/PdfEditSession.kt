@@ -1,6 +1,11 @@
 package dev.kern.editors.pdf
 
 import android.graphics.Bitmap
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiText
 import dev.kern.pdfbridge.KernkraftSession
 import dev.kern.pdfbridge.PdfAnnotation
 import dev.kern.pdfbridge.PdfPageBlocks
@@ -45,7 +50,7 @@ class PdfEditSession private constructor(
     private var base: FileStamp,
     private val now: () -> String,
     /** Why the engine has no system fonts to set text in, or null when it has them; text can still be changed in the fonts a page holds. */
-    val fontsProblem: String?,
+    val fontsProblem: UiText?,
     /** The names of working copies left by earlier sessions that could not be deleted; empty when none were. */
     val leftovers: List<String>,
 ) : Closeable {
@@ -119,10 +124,10 @@ class PdfEditSession private constructor(
         data object ChangedOutside : SaveOutcome
 
         /** The save failed and the document holds what it held before. */
-        data class Failed(val message: String) : SaveOutcome
+        data class Failed(val message: UiText) : SaveOutcome
 
         /** The save damaged the document and the content from before could not be put back. */
-        data class Damaged(val message: String) : SaveOutcome
+        data class Damaged(val message: UiText) : SaveOutcome
     }
 
     /**
@@ -137,22 +142,22 @@ class PdfEditSession private constructor(
         val current = try {
             FileStamp.of(target.openRead())
         } catch (e: IOException) {
-            return SaveOutcome.Failed("Could not read the file to check it before saving: ${e.message}")
+            return SaveOutcome.Failed(uiText(R.string.pdf_save_check_read_failed, e.uiReason(uiText(R.string.io_no_reason))))
         }
         if (current != base) return SaveOutcome.ChangedOutside
         // The restore after a failed write copies these bytes back, so they must be what the file holds.
         val kept = try {
             FileStamp.of(LimitedInput(viewFile.inputStream(), base.length))
         } catch (e: IOException) {
-            return SaveOutcome.Failed("Could not check the working copy before saving: ${e.message}")
+            return SaveOutcome.Failed(uiText(R.string.pdf_save_check_copy_failed, e.uiReason(uiText(R.string.io_no_reason))))
         }
-        if (kept != base) return SaveOutcome.Failed("The working copy no longer matches the file, so nothing was written.")
+        if (kept != base) return SaveOutcome.Failed(uiText(R.string.pdf_save_copy_mismatch))
 
         val appended = try {
             engine.appendSince(base.length, updateFile, now())
         } catch (e: IOException) {
             updateFile.delete()
-            return SaveOutcome.Failed(e.message ?: "The PDF engine could not prepare the update.")
+            return SaveOutcome.Failed(e.uiReason(uiText(R.string.pdf_save_update_failed)))
         }
         if (appended.appended == 0L) {
             updateFile.delete()
@@ -160,14 +165,14 @@ class PdfEditSession private constructor(
         }
         if (appended.length != base.length + appended.appended) {
             updateFile.delete()
-            return SaveOutcome.Failed("The PDF engine gave an update of an unexpected length.")
+            return SaveOutcome.Failed(uiText(R.string.pdf_save_update_length))
         }
 
         val expected = try {
             FileStamp.of(concatenated(viewFile, base.length, updateFile))
         } catch (e: IOException) {
             updateFile.delete()
-            return SaveOutcome.Failed(e.message ?: "Could not read the update.")
+            return SaveOutcome.Failed(e.uiReason(uiText(R.string.pdf_save_update_unreadable)))
         }
         val writeError = try {
             target.openAppend().use { out -> updateFile.inputStream().use { it.copyTo(out) } }
@@ -198,25 +203,27 @@ class PdfEditSession private constructor(
             }
         }
         updateFile.delete()
-        val reason = writeError?.message ?: "The file did not hold the saved content when read back."
-        if (written == base) return SaveOutcome.Failed("Could not save: $reason")
+        val reason = writeError?.uiReason(uiText(R.string.io_no_reason)) ?: uiText(R.string.pdf_save_read_back_mismatch)
+        if (written == base) return SaveOutcome.Failed(uiText(R.string.pdf_save_failed_reason, reason))
         return restore(reason)
     }
 
     /** Puts the content the target had before the save back, and checks that it is back. */
-    private fun restore(reason: String): SaveOutcome {
+    private fun restore(reason: UiText): SaveOutcome {
         val restored = try {
             target.openTruncate().use { out ->
                 viewFile.inputStream().use { it.copyExactly(out, base.length) }
             }
             FileStamp.of(target.openRead())
         } catch (e: IOException) {
-            return SaveOutcome.Damaged("Could not save ($reason), and putting the file back failed: ${e.message}")
+            return SaveOutcome.Damaged(
+                uiText(R.string.pdf_save_damaged_put_back_failed, reason, e.uiReason(uiText(R.string.io_no_reason))),
+            )
         }
         return if (restored == base) {
-            SaveOutcome.Failed("Could not save: $reason The file was put back as it was.")
+            SaveOutcome.Failed(uiText(R.string.pdf_save_failed_put_back, reason))
         } else {
-            SaveOutcome.Damaged("Could not save ($reason), and the file does not match what it held before.")
+            SaveOutcome.Damaged(uiText(R.string.pdf_save_damaged_differs, reason))
         }
     }
 
@@ -229,7 +236,7 @@ class PdfEditSession private constructor(
     /** Cuts `view.pdf` back to [length] bytes; a file already shorter is an error, never padded. */
     private fun truncateView(length: Long) {
         RandomAccessFile(viewFile, "rw").use {
-            if (it.length() < length) throw IOException("The working copy is shorter than the document.")
+            if (it.length() < length) throw UiTextIOException(uiText(R.string.pdf_copy_shorter))
             it.setLength(length)
         }
     }
@@ -238,7 +245,7 @@ class PdfEditSession private constructor(
     private fun repairView() {
         target.openRead().use { input -> viewFile.outputStream().use { input.copyTo(it) } }
         val kept = FileStamp.of(viewFile.inputStream())
-        if (kept != base) throw IOException("The working copy no longer matches the file.")
+        if (kept != base) throw UiTextIOException(uiText(R.string.pdf_copy_differs))
         viewStale = false
     }
 
@@ -251,7 +258,7 @@ class PdfEditSession private constructor(
             val leftovers = SessionFolders.open(dir)
             val sessionFile = File(dir, SESSION_NAME)
             try {
-                if (!dir.mkdirs() && !dir.isDirectory) throw IOException("Could not make the working folder.")
+                if (!dir.mkdirs() && !dir.isDirectory) throw UiTextIOException(uiText(R.string.pdf_folder_failed))
                 val stamp = copyStamped(target.openRead(), sessionFile)
                 sessionFile.copyTo(File(dir, VIEW_NAME), overwrite = true)
                 val fontsProblem = SystemFonts.register()
@@ -297,7 +304,7 @@ class PdfEditSession private constructor(
             var left = count
             while (left > 0) {
                 val n = read(buffer, 0, minOf(buffer.size.toLong(), left).toInt())
-                if (n < 0) throw IOException("The saved copy is shorter than expected.")
+                if (n < 0) throw UiTextIOException(uiText(R.string.pdf_saved_copy_shorter))
                 out.write(buffer, 0, n)
                 left -= n
             }

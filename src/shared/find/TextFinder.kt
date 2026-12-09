@@ -4,7 +4,9 @@ import java.util.regex.Matcher
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
 import dev.kern.R
+import dev.kern.i18n.HasUiText
 import dev.kern.i18n.UiText
+import dev.kern.i18n.logText
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
 
@@ -69,12 +71,9 @@ class TextFinder internal constructor(private val pattern: Pattern, private val 
     fun expand(text: CharSequence, match: TextMatch, replacement: String): Result<String> = runCatching {
         if (literal) return@runCatching replacement
         val matcher = pattern.matcher(text)
-        check(
-            match.end <= text.length && matcher.find(match.start) &&
-                matcher.start() == match.start && matcher.end() == match.end,
-        ) {
-            STALE_MATCH
-        }
+        val stands = match.end <= text.length && matcher.find(match.start) &&
+            matcher.start() == match.start && matcher.end() == match.end
+        if (!stands) throw StaleMatchException()
         val out = StringBuffer()
         matcher.appendReplacement(out, replacement)
         out.substring(match.start)
@@ -102,16 +101,25 @@ class TextFinder internal constructor(private val pattern: Pattern, private val 
     private fun <T> Result<T>.recoverReplacementError(): Result<T> = recoverCatching { e ->
         throw when (e) {
             is IndexOutOfBoundsException, is IllegalArgumentException ->
-                InvalidReplacementException(e.message ?: INVALID_REPLACEMENT)
+                InvalidReplacementException(e.message?.let(::uiVerbatim) ?: uiText(R.string.find_invalid_replacement))
             else -> e
         }
     }
-
-    private companion object {
-        const val STALE_MATCH = "The text changed since the search ran"
-        const val INVALID_REPLACEMENT = "Invalid replacement"
-    }
 }
 
-/** A regex replacement that cannot be expanded, such as `$3` when the pattern has two groups. */
-class InvalidReplacementException(message: String) : IllegalArgumentException(message)
+/**
+ * A regex replacement that cannot be expanded, such as `$3` when the pattern has two groups. [text] is the regex
+ * library's own message when it gave one.
+ */
+class InvalidReplacementException(override val text: UiText) : IllegalArgumentException(text.logText()), HasUiText {
+    constructor(message: String) : this(uiVerbatim(message))
+}
+
+/** A match that no longer stands where it was found: the text changed since the search ran. */
+class StaleMatchException : IllegalStateException(STALE_TEXT.logText()), HasUiText {
+    override val text: UiText get() = STALE_TEXT
+
+    private companion object {
+        val STALE_TEXT = uiText(R.string.find_stale_match)
+    }
+}

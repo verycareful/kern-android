@@ -1,5 +1,11 @@
 package dev.kern.editors.epub
 
+import dev.kern.R
+import dev.kern.i18n.HasUiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.logText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.parser.Parser
@@ -25,7 +31,7 @@ import java.util.zip.ZipOutputStream
 object EpubDocument {
 
     /** Thrown for malformed or unsupported (DRM) EPUBs. */
-    class EpubException(message: String) : Exception(message)
+    class EpubException(override val text: UiText) : Exception(text.logText()), HasUiText
 
     enum class Style { TITLE, HEADING1, HEADING2, BODY }
 
@@ -44,14 +50,14 @@ object EpubDocument {
     fun read(bytes: ByteArray): Parsed {
         val entries = readZip(bytes)
         if (isDrmProtected(entries)) {
-            throw EpubException("This EPUB is DRM-protected and cannot be edited.")
+            throw EpubException(uiText(R.string.epub_drm))
         }
         val opfPath = opfPath(entries)
-        val opf = xml(entries[opfPath] ?: throw EpubException("Invalid EPUB: OPF not found ($opfPath)"))
+        val opf = xml(entries[opfPath] ?: throw EpubException(uiText(R.string.epub_opf_missing, uiVerbatim(opfPath))))
         val title = opf.getElementsByTag("dc:title").firstOrNull()?.text()?.takeIf { it.isNotBlank() } ?: ""
 
         val paths = resolveSpinePaths(entries)
-        if (paths.isEmpty()) throw EpubException("This EPUB has no readable chapters.")
+        if (paths.isEmpty()) throw EpubException(uiText(R.string.epub_no_chapters))
         val titles = runCatching { tocTitles(entries, opfPath, opf) }.getOrDefault(emptyMap())
 
         val chapters = paths.mapIndexed { i, path ->
@@ -93,10 +99,10 @@ object EpubDocument {
 
     private fun applyChapterEdits(path: String, xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
         if (!EpubText.isLossless(xhtml)) {
-            throw EpubException("Not saved: $path has characters that are not valid in its encoding.")
+            throw EpubException(uiText(R.string.epub_not_saved_encoding, uiVerbatim(path)))
         }
         return EpubText.of(xhtml).write(blockEdits)
-            ?: throw EpubException("Not saved: the edit to $path could not be placed in its markup.")
+            ?: throw EpubException(uiText(R.string.epub_not_saved_markup, uiVerbatim(path)))
     }
 
     private fun styleFor(tag: String): Style = when (tag) {
@@ -110,7 +116,7 @@ object EpubDocument {
     private fun resolveSpinePaths(entries: Map<String, ByteArray>): List<String> {
         val opfPath = opfPath(entries)
         val opfDir = opfPath.substringBeforeLast('/', "")
-        val opf = xml(entries[opfPath] ?: throw EpubException("Invalid EPUB: OPF not found ($opfPath)"))
+        val opf = xml(entries[opfPath] ?: throw EpubException(uiText(R.string.epub_opf_missing, uiVerbatim(opfPath))))
 
         val idToHref = HashMap<String, String>()
         for (item in opf.select("manifest > item")) {
@@ -170,11 +176,11 @@ object EpubDocument {
 
     private fun opfPath(entries: Map<String, ByteArray>): String {
         val container = entries["META-INF/container.xml"]
-            ?: throw EpubException("Invalid EPUB: missing META-INF/container.xml")
+            ?: throw EpubException(uiText(R.string.epub_container_missing))
         val rootfile = xml(container).select("rootfile").firstOrNull()
-            ?: throw EpubException("Invalid EPUB: no rootfile in container.xml")
+            ?: throw EpubException(uiText(R.string.epub_no_rootfile))
         return rootfile.attr("full-path").takeIf { it.isNotBlank() }
-            ?: throw EpubException("Invalid EPUB: rootfile has no full-path")
+            ?: throw EpubException(uiText(R.string.epub_rootfile_no_path))
     }
 
     /** Adobe-style DRM; a lone encryption.xml that only obfuscates fonts is allowed. */
@@ -219,7 +225,7 @@ object EpubDocument {
                 entry = zis.nextEntry
             }
         }
-        if (map.isEmpty()) throw EpubException("Not a valid EPUB (empty or unreadable archive).")
+        if (map.isEmpty()) throw EpubException(uiText(R.string.epub_not_valid))
         return map
     }
 

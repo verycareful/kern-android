@@ -28,8 +28,9 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
 import dev.kern.i18n.UiTextException
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
@@ -164,7 +165,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 loading = false
                 if (markdown) showPreview()
             }.onFailure {
-                error = (it as? UiTextException)?.text ?: it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_file)
+                error = it.uiReason(uiText(R.string.open_failed_file))
                 loading = false
             }
         }
@@ -230,7 +231,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, doc.encode(text)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 

@@ -10,7 +10,7 @@ import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiReason
 
 /**
  * What the find bar holds: whether it is open, the find and replace fields, the two
@@ -151,5 +151,5 @@ object FindMessages {
         FindMessage(uiQuantity(if (deleted) R.plurals.find_deleted else R.plurals.find_replaced, count), isError = false)
 
     fun failed(error: Throwable) =
-        FindMessage(error.message?.let(::uiVerbatim) ?: uiText(R.string.find_replace_failed), isError = true)
+        FindMessage(error.uiReason(uiText(R.string.find_replace_failed)), isError = true)
 }

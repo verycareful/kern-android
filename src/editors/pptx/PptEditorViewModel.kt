@@ -29,7 +29,8 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * PowerPoint editor state.
@@ -297,7 +298,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 selectedShapeIndex = null
                 loading = false
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_presentation)
+                error = it.uiReason(uiText(R.string.open_failed_presentation))
                 loading = false
             }
         }
@@ -762,7 +763,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     DocumentIo.writeBytes(ctx, target, serialized)
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 }

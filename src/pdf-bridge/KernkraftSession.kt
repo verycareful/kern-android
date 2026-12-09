@@ -4,6 +4,10 @@
 package dev.kern.pdfbridge
 
 import android.graphics.Bitmap
+import dev.kern.i18n.HasUiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.logText
+import dev.kern.i18n.uiVerbatim
 import dev.kern.pdfbridge.KernkraftPdf.Native
 import java.io.Closeable
 import java.io.File
@@ -13,7 +17,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** A failure the engine reported. [kind] is its error name (for example `RebuiltNotEditable`), when it gave one. */
-class PdfEngineException(val kind: String?, message: String) : IOException(message) {
+class PdfEngineException(val kind: String?, override val text: UiText) : IOException(text.logText()), HasUiText {
+
+    /** A failure the engine explained in its own words, shown as it wrote them. */
+    constructor(kind: String?, message: String) : this(kind, uiVerbatim(message))
 
     /** The file cannot be edited in place; the only way out is a compacted copy (7.5.6, 7.5.8). */
     val needsCompactedCopy: Boolean get() = kind == "RebuiltNotEditable" || kind == "RevisionNotEditable"

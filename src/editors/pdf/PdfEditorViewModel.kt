@@ -52,6 +52,9 @@ import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
 import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * PDF editor state: opens a PDF in a [PdfEditSession] on the kernkraft engine, which
@@ -390,7 +393,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val block = TextEditModel.blockAt(read.blocks, point)
             when {
                 block == null -> openNewText(page, point, read)
-                !block.editable -> toolMessage = uiVerbatim(TextEditModel.refusal(block.reason))
+                !block.editable -> toolMessage = TextEditModel.refusal(block.reason)
                 else -> {
                     textDraft = block.text
                     textEdit = TextEdit(page, block, read.revision, blocks = read.blocks)
@@ -406,7 +409,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            toolError = uiText(R.string.pdf_fonts_unreadable, e.message?.let(::uiVerbatim) ?: uiText(R.string.pdf_engine_failed))
+            toolError = uiText(R.string.pdf_fonts_unreadable, e.uiReason(uiText(R.string.pdf_engine_failed)))
             return
         }
         if (editBusy || textFieldOpen) return
@@ -625,11 +628,11 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     /** The edit session, opened if it is not yet. Runs on [sessionDispatcher]. */
     private fun sessionOrOpen(): PdfEditSession = session ?: PdfEditSession.create(
         sessionDir,
-        ContentDocumentTarget.forUri(getApplication(), uri ?: throw IOException("No file was provided.")),
+        ContentDocumentTarget.forUri(getApplication(), uri ?: throw UiTextIOException(uiText(R.string.pdf_no_file))),
         PdfDate::now,
     ).also {
         session = it
-        if (it.leftovers.isNotEmpty()) toolMessage = uiVerbatim(SessionFolders.leftoverMessage(it.leftovers))
+        if (it.leftovers.isNotEmpty()) toolMessage = SessionFolders.leftoverMessage(it.leftovers)
     }
 
     /**
@@ -648,7 +651,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     if (it is PdfEngineException && it.needsCompactedCopy) needsRepairedCopy = true
                     textFailure = uiText(
                         R.string.pdf_text_unavailable_reason,
-                        it.message?.let(::uiVerbatim) ?: uiText(R.string.pdf_engine_could_not_open),
+                        it.uiReason(uiText(R.string.pdf_engine_could_not_open)),
                     )
                 }
         }
@@ -723,7 +726,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     fun startTextEdit() {
         enter(AnnotateMode.Text)
-        session?.fontsProblem?.let { toolMessage = uiVerbatim(TextEditModel.fontsProblemMessage(it)) }
+        session?.fontsProblem?.let { toolMessage = TextEditModel.fontsProblemMessage(it) }
     }
 
     fun finishAnnotating() = enter(AnnotateMode.None)
@@ -921,7 +924,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         runCopy(
             write = {
                 ContentDocumentTarget.forUri(ctx, source).openRead().use { input ->
-                    (ctx.contentResolver.openOutputStream(target, "wt") ?: throw IOException("Could not open $target for writing"))
+                    (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
                         .use { input.copyTo(it) }
                 }
             },
@@ -966,7 +969,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val result = withContext(Dispatchers.IO) { runCatching(write) }
             editBusy = false
             result.onSuccess { handle(gate.copyDone()) }
-                .onFailure { onFailure(it.message?.let(::uiVerbatim) ?: uiText(R.string.pdf_copy_could_not_write)) }
+                .onFailure { onFailure(it.uiReason(uiText(R.string.pdf_copy_could_not_write))) }
         }
     }
 
@@ -1009,7 +1012,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         blockCache.clear()
         textEdit = null
         newText = null
-        TextEditModel.noteFor(step.notes)?.let { toolMessage = uiVerbatim(it) }
+        TextEditModel.noteFor(step.notes)?.let { toolMessage = it }
         if (countChanged) annotationCache.clear()
         publishText()
         dirty = step.modified
@@ -1044,8 +1047,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         } else {
             val missingLetter = if (failure is PdfEngineException) TextEditModel.missingLetter(failure.message) else null
             toolError = when {
-                missingLetter != null -> uiVerbatim(missingLetter)
-                else -> failure.message?.let(::uiVerbatim) ?: uiText(R.string.pdf_edit_failed)
+                missingLetter != null -> missingLetter
+                else -> failure.uiReason(uiText(R.string.pdf_edit_failed))
             }
         }
         val open = session
@@ -1076,7 +1079,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }.onFailure {
                 runCatching { withContext(sessionDispatcher) { PdfDocument.open(open.viewFile) } }
                     .onSuccess { document = it }
-                onResult(false, it.message?.let(::uiVerbatim) ?: uiText(R.string.pdf_save_failed_generic))
+                onResult(false, it.uiReason(uiText(R.string.pdf_save_failed_generic)))
             }
             editBusy = false
         }
@@ -1093,11 +1096,11 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             PdfEditSession.SaveOutcome.ChangedOutside -> onResult(false, uiText(R.string.pdf_save_changed_outside))
             is PdfEditSession.SaveOutcome.Failed -> onResult(
                 false,
-                uiText(R.string.pdf_save_failed_export, uiVerbatim(result.message)),
+                uiText(R.string.pdf_save_failed_export, result.message),
             )
             is PdfEditSession.SaveOutcome.Damaged -> onResult(
                 false,
-                uiText(R.string.pdf_save_damaged_export, uiVerbatim(result.message)),
+                uiText(R.string.pdf_save_damaged_export, result.message),
             )
         }
     }
@@ -1149,7 +1152,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 runCatching {
                     val compacted = compactedCopy()
                     try {
-                        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw IOException("Could not open $target for writing"))
+                        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
                             .use { out -> compacted.inputStream().use { it.copyTo(out) } }
                     } finally {
                         compacted.delete()
@@ -1158,7 +1161,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }
             publishText()
             result.onSuccess { onSaved() }
-                .onFailure { toolError = it.message?.let(::uiVerbatim) ?: failed }
+                .onFailure { toolError = it.uiReason(failed) }
             editBusy = false
         }
     }
@@ -1177,14 +1180,14 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }
         }
         val dir = toolsCacheDir()
-        val source = copyToCache(uri ?: throw IOException("No file was provided."), dir, uniqueName("repair-source"))
+        val source = copyToCache(uri ?: throw UiTextIOException(uiText(R.string.pdf_no_file)), dir, uniqueName("repair-source"))
         try {
             val out = File(dir, uniqueName("repaired"))
             return when (val result = KernkraftPdf.compactFile(source.path, out.path)) {
                 is KernkraftPdf.Result.Success -> out
                 is KernkraftPdf.Result.Failure -> {
                     out.delete()
-                    throw IOException(result.message)
+                    throw UiTextIOException(result.message)
                 }
             }
         } finally {
@@ -1239,7 +1242,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 loading = false
                 prepareText()
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_pdf)
+                error = it.uiReason(uiText(R.string.open_failed_pdf))
                 loading = false
             }
         }
@@ -1287,7 +1290,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     DocumentIo.writeBytes(ctx, target, edited ?: DocumentIo.readBytes(ctx, source))
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 
@@ -1399,7 +1402,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val result = withContext(Dispatchers.IO) {
                 val written = runCatching {
                     val source = resolveToolFile(output.cachePath)
-                        ?: throw java.io.IOException("Output is not in the tool cache")
+                        ?: throw UiTextIOException(uiText(R.string.pdf_tool_output_missing))
                     DocumentIo.writeBytes(ctx, target, source.readBytes())
                 }
                 // Drop the staged copy only once it is safely written. If the save
@@ -1412,7 +1415,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 pendingOutput = null
                 toolMessage = uiText(R.string.pdf_tool_saved)
             } else {
-                toolError = uiText(R.string.pdf_tool_save_failed, uiVerbatim(result.exceptionOrNull()?.message.toString()))
+                val reason = result.exceptionOrNull()?.uiReasonOrNull() ?: uiText(R.string.io_no_reason)
+                toolError = uiText(R.string.pdf_tool_save_failed, reason)
             }
         }
     }
@@ -1435,7 +1439,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 // Anything left over from an earlier operation is dead weight.
                 pruneToolsCache(staged)
                 val outcome = runCatching { block() }
-                    .getOrElse { KernkraftPdf.Result.Failure(it.message ?: "Operation failed") to "" }
+                    .getOrElse { KernkraftPdf.Result.Failure(it.uiReason(uiText(R.string.pdf_tool_failed))) to "" }
                 // The copied inputs are only needed for the duration of the native
                 // call, and a failed call leaves nothing worth keeping at all.
                 pruneToolsCache(staged + (outcome.first as? KernkraftPdf.Result.Success)?.outputPaths.orEmpty())
@@ -1452,7 +1456,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                         else -> pendingOutput = PendingOutput(paths[0], suggestedName)
                     }
                 }
-                is KernkraftPdf.Result.Failure -> toolError = uiVerbatim(result.message)
+                is KernkraftPdf.Result.Failure -> toolError = result.message
             }
             toolBusy = false
         }
@@ -1507,7 +1511,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val dest = File(dir, name)
         ctx.contentResolver.openInputStream(src)?.use { input ->
             dest.outputStream().use { input.copyTo(it) }
-        } ?: throw java.io.IOException("Could not read $src")
+        } ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(src.toString())))
         return dest
     }
 

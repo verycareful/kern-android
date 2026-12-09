@@ -28,7 +28,8 @@ import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
-import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * Excel editor state with multi-sheet support. Each sheet keeps its own editable
@@ -197,7 +198,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
                 selectedCol = 0
                 loading = false
             }.onFailure {
-                error = it.message?.let(::uiVerbatim) ?: uiText(R.string.open_failed_spreadsheet)
+                error = it.uiReason(uiText(R.string.open_failed_spreadsheet))
                 loading = false
             }
         }
@@ -349,7 +350,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, ExcelDocument.applyEditsAndSerialize(bytes, snapshot, ops, cwSnapshot, rhSnapshot, orders)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message?.let(::uiVerbatim))
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 }
