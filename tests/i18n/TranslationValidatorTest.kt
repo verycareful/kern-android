@@ -31,6 +31,7 @@ class TranslationValidatorTest {
         <string name="moved">Moved %1${'$'}s to %2${'$'}s</string>
         <string name="zoom">%1${'$'}d%%</string>
         <string name="ratio">%1${'$'}.1f times</string>
+        <string name="meta">"  ·  %1${'$'}s"</string>
         <plurals name="files">
             <item quantity="one">%1${'$'}d file</item>
             <item quantity="other">%1${'$'}d files</item>
@@ -43,6 +44,7 @@ class TranslationValidatorTest {
         <string name="moved">Nach %2${'$'}s verschoben: %1${'$'}s</string>
         <string name="zoom">%1${'$'}d %%</string>
         <string name="ratio">%1${'$'}.1f-mal</string>
+        <string name="meta">"  ·  %1${'$'}s"</string>
         <plurals name="files">
             <item quantity="one">%1${'$'}d Datei</item>
             <item quantity="other">%1${'$'}d Dateien</item>
@@ -55,6 +57,7 @@ class TranslationValidatorTest {
         <string name="moved">نُقل %1${'$'}s إلى %2${'$'}s</string>
         <string name="zoom">%1${'$'}d٪</string>
         <string name="ratio">%1${'$'}.1f مرة</string>
+        <string name="meta">"  ·  %1${'$'}s"</string>
         <plurals name="files">
             <item quantity="zero">لا ملفات</item>
             <item quantity="one">ملف واحد</item>
@@ -198,6 +201,11 @@ class TranslationValidatorTest {
     @Test
     fun `an unescaped double quote is found`() {
         assertOnly(Kind.ESCAPING, germanWith(">Hallo<", ">\"Hallo\"<"))
+    }
+
+    @Test
+    fun `a double quote inside a text the English writes between quotes is found`() {
+        assertOnly(Kind.ESCAPING, germanWith("\"  ·  %1${'$'}s\"", "\"  ·  \"%1${'$'}s\"\""))
     }
 
     @Test

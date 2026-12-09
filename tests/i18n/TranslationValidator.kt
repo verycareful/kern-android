@@ -214,7 +214,8 @@ internal class TranslationValidator(
         if (text.markup != source.markup) {
             report(key, TranslationProblem.Kind.MARKUP, "English has ${source.markup}, this has ${text.markup}")
         }
-        escapingFaults(text.raw).forEach { report(key, TranslationProblem.Kind.ESCAPING, it) }
+        val escaped = if (isQuoted(source.raw) && isQuoted(text.raw)) text.raw.substring(1, text.raw.length - 1) else text.raw
+        escapingFaults(escaped).forEach { report(key, TranslationProblem.Kind.ESCAPING, it) }
         val tokens = percentTokens(text.raw)
         val unnumbered = tokens.filter { UNNUMBERED.matches(it) }
         unnumbered.forEach { report(key, TranslationProblem.Kind.UNNUMBERED_PLACEHOLDER, "$it cannot be reordered; number it") }
@@ -235,6 +236,17 @@ internal class TranslationValidator(
                 report(key, TranslationProblem.Kind.NAME_CHANGED, "$name must stay as written")
             }
         }
+    }
+
+    /**
+     * True when [raw] is written whole between double quotes, which Android strips while keeping
+     * the spaces inside. A translation may do so only where the English does, since elsewhere the
+     * quotes were more likely meant to be seen.
+     */
+    private fun isQuoted(raw: String): Boolean {
+        if (raw.length < 2 || raw.first() != '"' || raw.last() != '"') return false
+        val backslashes = raw.dropLast(1).takeLastWhile { it == '\\' }.length
+        return backslashes % 2 == 0
     }
 
     private fun escapingFaults(raw: String): List<String> {
