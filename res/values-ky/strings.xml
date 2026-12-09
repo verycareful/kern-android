@@ -251,7 +251,7 @@
     <string name="language_system_default_sub">Телефондун тилин колдонуу</string>
     <string name="language_search_hint">Тилдерди издөө</string>
     <string name="language_translation_note">Котормолор машина аркылуу түзүлгөн. Адам тарабынан текшерилген тилдер гана: %1$s.</string>
-    <string name="language_unlisted_sub">Колдонмодон тышкары коюлган, бул тизмеде жок</string>
+    <string name="language_unlisted_sub">Kern-ден тышкары коюлган, бул тизмеде жок</string>
     <string name="language_no_match">Эч бир тил дал келбейт</string>
     <string name="language_show_variants">%1$s тилинин аймактык варианттарын көрсөтүү</string>
     <string name="language_hide_variants">%1$s тилинин аймактык варианттарын жашыруу</string>
@@ -260,7 +260,7 @@
     <string name="settings_license">Лицензия</string>
     <string name="settings_license_sub">Толук текстти окуу үчүн басыңыз</string>
     <string name="settings_notices">Укуктук маалымат</string>
-    <string name="settings_notices_sub">Колдонмодогу ачык булактуу программалардын лицензиялары</string>
+    <string name="settings_notices_sub">Kern ичиндеги ачык булактуу программалардын лицензиялары</string>
     <string name="settings_source">Булак коду</string>
     <string name="settings_pdf_engine">PDF кыймылдаткычы</string>
     <string name="license_unavailable">Лицензиянын тексти жеткиликсиз. Долбоордун тамырындагы LICENSE файлын караңыз.</string>
