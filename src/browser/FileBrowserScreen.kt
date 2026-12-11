@@ -56,7 +56,6 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -80,6 +79,7 @@ import dev.kern.shared.ui.KernSearchField
 import dev.kern.shared.ui.KernSegmented
 import dev.kern.shared.ui.OnDevicePill
 import dev.kern.shared.ui.SectionLabel
+import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.SheetActionRow
 import kotlinx.coroutines.launch
@@ -460,10 +460,10 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
     ) {
         FileBadge(doc.format, viewOnly = doc.viewOnly)
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-            Text(doc.name, style = KernType.fileName, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            ScrollingText(doc.name, style = KernType.fileName, color = colors.text)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(doc.format.monogram, style = KernType.meta.copy(fontWeight = FontWeight.SemiBold), color = hue)
-                Text(
+                ScrollingText(
                     stringResource(
                         if (doc.viewOnly) R.string.browser_row_meta_view_only else R.string.browser_row_meta,
                         prettySize(doc.size),
@@ -471,8 +471,6 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
                     ),
                     style = KernType.meta,
                     color = colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -526,13 +524,11 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)) {
-                Text(doc.name, style = KernType.body.copy(fontSize = 13.sp), color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
+                ScrollingText(doc.name, style = KernType.body.copy(fontSize = 13.sp), color = colors.text)
+                ScrollingText(
                     stringResource(R.string.browser_card_meta, prettySize(doc.size), prettyDate(doc.modified)),
                     style = KernType.caption,
                     color = colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
@@ -670,7 +666,7 @@ private fun FileInfoDialog(doc: ScannedDoc, onClose: () -> Unit) {
         onDismissRequest = onClose,
         containerColor = KernTheme.colors.surface,
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.common_close), color = KernTheme.colors.accent) } },
-        title = { Text(doc.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        title = { Text(doc.name) },
         text = {
             Column {
                 InfoLine(stringResource(R.string.info_type), stringResource(doc.format.labelRes))

@@ -39,7 +39,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -142,11 +141,10 @@ fun KernSegmented(
                     )
                     Spacer(Modifier.width(6.dp))
                 }
-                Text(
+                ScrollingText(
                     item.label,
                     style = KernType.chip.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
                     color = if (on) colors.text else colors.textMid,
-                    maxLines = 1,
                 )
             }
         }
@@ -310,7 +308,7 @@ fun KernTopBar(
                     if (formatColor != null) {
                         Box(Modifier.size(9.dp).clip(RoundedCornerShape(3.dp)).background(formatColor))
                     }
-                    Text(
+                    ScrollingText(
                         text = title,
                         style = if (monoTitle) {
                             KernType.meta.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
@@ -318,13 +316,11 @@ fun KernTopBar(
                             KernType.sectionTitle.copy(fontSize = 18.sp)
                         },
                         color = colors.text,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState()),
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                 }
                 if (subtitle != null) {
-                    Text(subtitle, style = KernType.meta, color = subtitleColor ?: colors.textMid, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    ScrollingText(subtitle, style = KernType.meta, color = subtitleColor ?: colors.textMid)
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically, content = actions)
@@ -411,9 +407,9 @@ fun SheetActionRow(
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(label, style = KernType.body, color = labelColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            ScrollingText(label, style = KernType.body, color = labelColor)
             if (sublabel != null) {
-                Text(sublabel, style = KernType.caption, color = colors.textMid, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                ScrollingText(sublabel, style = KernType.caption, color = colors.textMid)
             }
         }
         if (trailing != null) trailing()

@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.kern.i18n.AppLocale
@@ -46,6 +45,7 @@ import dev.kern.shared.ui.BrandLockup
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
+import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.SectionLabel
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
@@ -63,7 +63,7 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.0.2.21"
+internal const val APP_VERSION = "0.2.0.2.22"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
 
@@ -228,14 +228,12 @@ internal fun SettingsRow(
     ) {
         if (icon != null) RowIconWell(icon)
         Column(Modifier.weight(1f)) {
-            Text(label, style = KernType.body, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            ScrollingText(label, style = KernType.body, color = colors.text)
             if (sublabel != null) {
-                Text(
+                ScrollingText(
                     sublabel,
                     style = KernType.meta,
                     color = colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }

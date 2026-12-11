@@ -38,7 +38,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.kern.shared.find.FindQuery
@@ -130,12 +129,10 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                 val unavailable = target.unavailableReason
                 val note = (unavailable ?: invalid?.message ?: find.message?.text)?.asString()
                 val noteIsError = unavailable != null || invalid != null || find.message?.isError == true
-                Text(
+                ScrollingText(
                     text = note.orEmpty(),
                     style = KernType.meta,
                     color = if (noteIsError) colors.danger else colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
                 if (target.canReplace) {
@@ -271,6 +268,6 @@ private fun OptionChip(
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = KernType.chip.copy(fontFamily = FontFamily.Monospace), color = content, maxLines = 1)
+        ScrollingText(label, style = KernType.chip.copy(fontFamily = FontFamily.Monospace), color = content)
     }
 }
