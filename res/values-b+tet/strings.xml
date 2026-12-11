@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">La konsege loke %1$s atu aumenta.</string>
     <string name="file_open_write_failed">La konsege loke %1$s atu hakerek.</string>
     <string name="file_invalid_uri">URI fisheiru la válidu %1$s.</string>
+    <string name="file_unnamed">dokumentu</string>
     <string name="pdf_open_failed_uri">La konsege loke %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern la konsege hamoos kópia traballu %1$d ne\'ebé sei hela husi sesaun molok. Hamoos Kern nia cache iha konfigurasaun sistema sei hasai sira.</item>

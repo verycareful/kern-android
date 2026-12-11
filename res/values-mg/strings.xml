@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Tsy azo nosokafana hanampiana: %1$s</string>
     <string name="file_open_write_failed">Tsy azo nosokafana hosoratana: %1$s</string>
     <string name="file_invalid_uri">URI rakitra tsy mety: %1$s</string>
+    <string name="file_unnamed">antontan-taratasy</string>
     <string name="pdf_open_failed_uri">Tsy azo nosokafana: %1$s</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Tsy voafafan\'i Kern ny kopia fiasana %1$d navelan\'ny session teo aloha. Ho voaaisotra izany rehefa fafana ny cache an\'i Kern ao amin\'ny fanamboarana ny rafitra.</item>

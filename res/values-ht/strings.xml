@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Pa t ka louvri %1$s pou ajoute sou li.</string>
     <string name="file_open_write_failed">Pa t ka louvri %1$s pou ekri sou li.</string>
     <string name="file_invalid_uri">URI fichye pa valid: %1$s.</string>
+    <string name="file_unnamed">dokiman</string>
     <string name="pdf_open_failed_uri">Pa t ka louvri %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern pa t ka efase %1$d kopi travay ki rete nan yon sesyon anvan. Si w vide kachèt Kern nan paramèt sistèm lan, yo ap retire yo.</item>

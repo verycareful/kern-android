@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Pa tõog n peeg %1$s n tek a taab ye.</string>
     <string name="file_open_write_failed">Pa tõog n peeg %1$s n gʋls ye.</string>
     <string name="file_invalid_uri">File URI %1$s pa yaa sõma.</string>
+    <string name="file_unnamed">gãnga</string>
     <string name="pdf_open_failed_uri">Pa tõog n peeg %1$s ye.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern pa tõog n yiis kopi sẽn lagem sẽn yi a taoor wã ye : %1$d. Yiis Kern cache système paramɛtr pʋgẽ n yiis-b.</item>

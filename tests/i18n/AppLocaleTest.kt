@@ -50,6 +50,19 @@ class AppLocaleTest {
     }
 
     @Test
+    fun localized_applies_the_chosen_language_and_leaves_formatting_alone() {
+        AppLocale.set(activity(), "de-AT")
+        val before = Locale.getDefault()
+        assertEquals(Locale.forLanguageTag("de-AT"), AppLocale.localized(context).resources.configuration.locales[0])
+        assertEquals(before, Locale.getDefault())
+    }
+
+    @Test
+    fun localized_leaves_the_context_alone_with_no_choice() {
+        assertSame(context, AppLocale.localized(context))
+    }
+
+    @Test
     fun a_three_letter_language_is_applied() {
         AppLocale.set(activity(), "pcm")
         assertEquals(Locale.forLanguageTag("pcm"), wrappedLocale())

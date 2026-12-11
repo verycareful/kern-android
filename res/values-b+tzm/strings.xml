@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Aldi n %1$s i tmerna ur yeddi ara.</string>
     <string name="file_open_write_failed">Aldi n %1$s i tira ur yeddi ara.</string>
     <string name="file_invalid_uri">URI n ufaylu ur nṣeḥ ara %1$s.</string>
+    <string name="file_unnamed">isemli</string>
     <string name="pdf_open_failed_uri">Aldi n %1$s ur yeddi ara.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ur izmir ara ad yekkes anɣal n umahil %1$d i d-yeqqimen seg tqimit yezrin. Asfaḍ n tuffirt n Kern deg yiɣewwaren n unagraw ad t-yekkes.</item>

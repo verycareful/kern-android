@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Na lē mafai ona tatalaina %1$s mo le faʻaopoopoina i le iʻuga.</string>
     <string name="file_open_write_failed">Na lē mafai ona tatalaina %1$s mo le tusiaina.</string>
     <string name="file_invalid_uri">URI faila e lē saʻo %1$s.</string>
+    <string name="file_unnamed">pepa</string>
     <string name="pdf_open_failed_uri">Na lē mafai ona tatalaina %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Na lē mafai e Kern ona soloia kopi galue e %1$d na totoe mai se sauniga muamua. O le a tapeina pe a faʻamamā le faʻaputu a Kern i faʻatulagaga a le faiga.</item>

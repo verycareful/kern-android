@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s ን መጨረሻው ላይ ለመጨመር መክፈት አልተቻለም።</string>
     <string name="file_open_write_failed">%1$s ን ለመጻፍ መክፈት አልተቻለም።</string>
     <string name="file_invalid_uri">ልክ ያልሆነ የፋይል URI %1$s።</string>
+    <string name="file_unnamed">ሰነድ</string>
     <string name="pdf_open_failed_uri">%1$s ን መክፈት አልተቻለም።</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ከቀድሞ ክፍለ ጊዜ የተረፈውን %1$d የሥራ ቅጂ መሰረዝ አልቻለም። በስርዓት ቅንብሮች ውስጥ የKern መሸጎጫን ማጽዳት ያስወግደዋል።</item>

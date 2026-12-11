@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">Neizdevās atvērt %1$s papildināšanai.</string>
     <string name="file_open_write_failed">Neizdevās atvērt %1$s rakstīšanai.</string>
     <string name="file_invalid_uri">Nederīgs faila URI %1$s.</string>
+    <string name="file_unnamed">dokuments</string>
     <string name="pdf_open_failed_uri">Neizdevās atvērt %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="zero">Kern nevarēja izdzēst %1$d darba kopiju, kas palika no iepriekšējās sesijas. Notīrot Kern kešatmiņu sistēmas iestatījumos, tās tiks noņemtas.</item>

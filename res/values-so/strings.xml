@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s lama furi karin ku-dar.</string>
     <string name="file_open_write_failed">%1$s lama furi karin qorid.</string>
     <string name="file_invalid_uri">URI-ga faylka %1$s ma saxna.</string>
+    <string name="file_unnamed">dukumeenti</string>
     <string name="pdf_open_failed_uri">%1$s lama furi karin.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ma tirtiri karin %1$d nuqul oo shaqo oo ka haray fadhi hore. Nadiifinta kaydka Kern ee dejinta nidaamka ayaa meesha ka saaraysa.</item>

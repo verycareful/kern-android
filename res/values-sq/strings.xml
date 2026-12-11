@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s nuk u hap dot për shtim në fund.</string>
     <string name="file_open_write_failed">%1$s nuk u hap dot për shkrim.</string>
     <string name="file_invalid_uri">URI i pavlefshëm i skedarit %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">%1$s nuk u hap dot.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern nuk fshiu dot %1$d kopje pune të lënë nga një seancë e mëparshme. Pastrimi i memories së fshehtë të Kern te cilësimet e sistemit e heq.</item>

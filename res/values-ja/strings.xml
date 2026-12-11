@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">%1$s を追記用に開けませんでした。</string>
     <string name="file_open_write_failed">%1$s を書き込み用に開けませんでした。</string>
     <string name="file_invalid_uri">無効なファイル URI %1$s。</string>
+    <string name="file_unnamed">文書</string>
     <string name="pdf_open_failed_uri">%1$s を開けませんでした。</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">前回のセッションで残った作業用コピー %1$d 個を Kern が削除できませんでした。システム設定で Kern のキャッシュを消去すると削除されます。</item>

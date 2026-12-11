@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Ba a iya buɗe %1$s don ƙarawa a ƙarshensa ba.</string>
     <string name="file_open_write_failed">Ba a iya buɗe %1$s don rubutawa ba.</string>
     <string name="file_invalid_uri">URI na fayil bai dace ba %1$s.</string>
+    <string name="file_unnamed">takarda</string>
     <string name="pdf_open_failed_uri">Ba a iya buɗe %1$s ba.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern bai iya goge kwafin aiki %1$d da ya rage daga zaman da ya gabata ba. Share ma\'ajiyar Kern a cikin saitunan tsarin zai cire shi.</item>

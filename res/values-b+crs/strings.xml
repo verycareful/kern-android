@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Pa ti kapab ouver %1$s pou azout ladan.</string>
     <string name="file_open_write_failed">Pa ti kapab ouver %1$s pou ekri.</string>
     <string name="file_invalid_uri">URI fisye %1$s pa valid.</string>
+    <string name="file_unnamed">dokiman</string>
     <string name="pdf_open_failed_uri">Pa ti kapab ouver %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern pa ti kapab efas %1$d kopi travay ki ti reste depi enn sesyon avan. Si ou efas lamemwar tanporer Kern dan paramet sistenm, i pou ganny retire.</item>

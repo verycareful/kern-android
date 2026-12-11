@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s konnte nicht zum Anhängen geöffnet werden.</string>
     <string name="file_open_write_failed">%1$s konnte nicht zum Schreiben geöffnet werden.</string>
     <string name="file_invalid_uri">Ungültige Datei-URI %1$s.</string>
+    <string name="file_unnamed">Dokument</string>
     <string name="pdf_open_failed_uri">%1$s konnte nicht geöffnet werden.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern konnte %1$d Arbeitskopie aus einer früheren Sitzung nicht löschen. Wenn du den Cache von Kern in den Systemeinstellungen leerst, wird sie entfernt.</item>

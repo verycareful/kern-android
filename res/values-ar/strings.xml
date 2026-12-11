@@ -135,6 +135,7 @@
     <string name="file_open_append_failed">تعذّر فتح %1$s للإضافة إلى نهايته.</string>
     <string name="file_open_write_failed">تعذّر فتح %1$s للكتابة.</string>
     <string name="file_invalid_uri">عنوان URI للملف غير صالح: %1$s.</string>
+    <string name="file_unnamed">مستند</string>
     <string name="pdf_open_failed_uri">تعذّر فتح %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="zero">تعذّر على Kern حذف %1$d نسخة عمل من جلسة سابقة. يؤدي مسح ذاكرة Kern المؤقتة من إعدادات النظام إلى إزالتها.</item>

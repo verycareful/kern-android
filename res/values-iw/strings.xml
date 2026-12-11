@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">לא ניתן היה לפתוח את %1$s להוספת תוכן בסופו.</string>
     <string name="file_open_write_failed">לא ניתן היה לפתוח את %1$s לכתיבה.</string>
     <string name="file_invalid_uri">כתובת קובץ (URI) לא חוקית: %1$s.</string>
+    <string name="file_unnamed">מסמך</string>
     <string name="pdf_open_failed_uri">לא ניתן היה לפתוח את %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern לא הצליח למחוק עותק עבודה אחד שנשאר מהפעלה קודמת. ניקוי המטמון של Kern בהגדרות המערכת יסיר אותו.</item>

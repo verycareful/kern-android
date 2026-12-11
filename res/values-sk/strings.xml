@@ -127,6 +127,7 @@
     <string name="file_open_append_failed">Súbor %1$s sa nepodarilo otvoriť na pripisovanie.</string>
     <string name="file_open_write_failed">Súbor %1$s sa nepodarilo otvoriť na zápis.</string>
     <string name="file_invalid_uri">Neplatný identifikátor URI súboru %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">Súbor %1$s sa nepodarilo otvoriť.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern nedokázal vymazať %1$d pracovnú kópiu zostávajúcu z predchádzajúcej relácie. Vymažete ju vyčistením vyrovnávacej pamäte aplikácie Kern v nastaveniach systému.</item>

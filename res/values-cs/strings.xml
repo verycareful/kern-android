@@ -127,6 +127,7 @@
     <string name="file_open_append_failed">Soubor %1$s se nepodařilo otevřít pro připisování na konec.</string>
     <string name="file_open_write_failed">Soubor %1$s se nepodařilo otevřít pro zápis.</string>
     <string name="file_invalid_uri">Neplatné URI souboru %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">Soubor %1$s se nepodařilo otevřít.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern nedokázal smazat %1$d pracovní kopii zbylou z dřívější relace. Odstraníte ji vymazáním mezipaměti aplikace Kern v nastavení systému.</item>

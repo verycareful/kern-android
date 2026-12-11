@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">無法開啟 %1$s 進行附加。</string>
     <string name="file_open_write_failed">無法開啟 %1$s 進行寫入。</string>
     <string name="file_invalid_uri">無效的檔案 URI %1$s。</string>
+    <string name="file_unnamed">文件</string>
     <string name="pdf_open_failed_uri">無法開啟 %1$s。</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern 無法刪除先前工作階段留下的 %1$d 個工作副本。在系統設定中清除 Kern 的快取即可將其移除。</item>

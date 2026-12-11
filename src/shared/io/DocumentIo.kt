@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Environment
 import android.provider.OpenableColumns
 import dev.kern.R
+import dev.kern.i18n.AppLocale
 import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
@@ -62,18 +63,27 @@ object DocumentIo {
     fun writeText(context: Context, uri: Uri, text: String) =
         writeBytes(context, uri, text.toByteArray(Charsets.UTF_8))
 
-    /** The user-facing file name for a URI, falling back to the last path segment. */
+    /**
+     * The user-facing file name for a URI, falling back to the last path segment, and
+     * to the word for a document in the app's language when the URI names no file. A
+     * blank name counts as none.
+     */
     fun displayName(context: Context, uri: Uri): String {
-        if (uri.scheme == "file") return uri.path?.let { File(it).name } ?: "document"
+        if (uri.scheme == "file") return uri.path?.let { File(it).name }.named() ?: unnamed(context)
         context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { cursor ->
                 if (cursor.moveToFirst()) {
                     val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (idx >= 0) cursor.getString(idx)?.let { return it }
+                    if (idx >= 0) cursor.getString(idx).named()?.let { return it }
                 }
             }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: "document"
+        return uri.lastPathSegment?.substringAfterLast('/').named() ?: unnamed(context)
     }
+
+    private fun String?.named(): String? = this?.takeIf { it.isNotBlank() }
+
+    /** The word for a document in the app's language, which an editor's Application context does not carry. */
+    private fun unnamed(context: Context): String = AppLocale.localized(context).getString(R.string.file_unnamed)
 
     /**
      * The file on shared storage behind [uri], when one can be named: file:// URIs,

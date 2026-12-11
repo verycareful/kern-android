@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">No se pudo abrir %1$s para añadir al final.</string>
     <string name="file_open_write_failed">No se pudo abrir %1$s para escribir.</string>
     <string name="file_invalid_uri">URI de archivo no válido: %1$s.</string>
+    <string name="file_unnamed">documento</string>
     <string name="pdf_open_failed_uri">No se pudo abrir %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern no pudo eliminar %1$d copia de trabajo que dejó una sesión anterior. Si borras la caché de Kern en los ajustes del sistema, se eliminará.</item>

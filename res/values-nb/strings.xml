@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Kunne ikke åpne %1$s for å legge til på slutten.</string>
     <string name="file_open_write_failed">Kunne ikke åpne %1$s for skriving.</string>
     <string name="file_invalid_uri">Ugyldig fil-URI %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">Kunne ikke åpne %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern kunne ikke slette %1$d arbeidskopi som ble igjen fra en tidligere økt. Hvis du tømmer Kerns hurtigbuffer i systeminnstillingene, fjernes den.</item>

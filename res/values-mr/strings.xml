@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s शेवटी जोडण्यासाठी उघडता आले नाही.</string>
     <string name="file_open_write_failed">%1$s लिहिण्यासाठी उघडता आले नाही.</string>
     <string name="file_invalid_uri">अवैध फाइल URI %1$s.</string>
+    <string name="file_unnamed">दस्तऐवज</string>
     <string name="pdf_open_failed_uri">%1$s उघडता आले नाही.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">मागील सत्रातील %1$d कार्यप्रत Kern हटवू शकले नाही. सिस्टम सेटिंग्जमध्ये Kern चा कॅशे साफ केल्याने ती काढली जाईल.</item>

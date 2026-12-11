@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s kon niet worden geopend om eraan toe te voegen.</string>
     <string name="file_open_write_failed">%1$s kon niet worden geopend om te schrijven.</string>
     <string name="file_invalid_uri">Ongeldige bestands-URI %1$s.</string>
+    <string name="file_unnamed">document</string>
     <string name="pdf_open_failed_uri">%1$s kon niet worden geopend.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern kon %1$d werkkopie van een eerdere sessie niet verwijderen. Het wissen van de cache van Kern in de systeeminstellingen verwijdert die.</item>

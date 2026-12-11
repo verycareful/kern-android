@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Zwo kundelwa u vhura %1$s u engedza mafheloni.</string>
     <string name="file_open_write_failed">Zwo kundelwa u vhura %1$s u i nwala.</string>
     <string name="file_invalid_uri">URI ya faela i si yavhuḓi %1$s.</string>
+    <string name="file_unnamed">dokhumennde</string>
     <string name="pdf_open_failed_uri">Zwo kundelwa u vhura %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern yo kundelwa u bvisa khopi ya mushumo ya %1$d yo salaho kha tshifhinga tsho fhiraho. U phimola cache ya Kern kha zwiṋetshedzo zwa sisiteme zwi ḓo i bvisa.</item>

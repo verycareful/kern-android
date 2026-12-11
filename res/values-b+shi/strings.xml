@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">ⴰⵍⴷⵉ ⵏ %1$s ⵉ ⵜⵎⵔⵏⴰ ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <string name="file_open_write_failed">ⴰⵍⴷⵉ ⵏ %1$s ⵉ ⵜⵉⵔⴰ ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <string name="file_invalid_uri">URI ⵏ ⵓⴼⴰⵢⵍⵓ ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ %1$s.</string>
+    <string name="file_unnamed">ⵉⵙⵎⵍⵉ</string>
     <string name="pdf_open_failed_uri">ⴰⵍⴷⵉ ⵏ %1$s ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⵔⴰ ⴰⴷ ⵢⴽⴽⵙ ⴰⵏⵖⴰⵍ ⵏ ⵓⵎⴰⵀⵉⵍ %1$d ⵉ ⴷ-ⵢⵇⵇⵉⵎⵏ ⵙⴳ ⵜⵇⵉⵎⵉⵜ ⵢⵣⵔⵉⵏ. ⴰⵙⴼⴰⴹ ⵏ ⵜⵓⴼⴼⵉⵔⵜ ⵏ Kern ⴷⴳ ⵢⵉⵖⵡⵡⴰⵔⵏ ⵏ ⵓⵏⴰⴳⵔⴰⵡ ⴰⴷ ⵜ-ⵢⴽⴽⵙ.</item>

@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Naʻe ʻikai lava ʻo fakaava ʻa e %1$s ke fakaofiofi ki he faʻiteliha.</string>
     <string name="file_open_write_failed">Naʻe ʻikai lava ʻo fakaava ʻa e %1$s ke tohi.</string>
     <string name="file_invalid_uri">Ko e URI ʻo e faile ʻoku ʻikai tonu %1$s.</string>
+    <string name="file_unnamed">tokumeni</string>
     <string name="pdf_open_failed_uri">Naʻe ʻikai lava ʻo fakaava ʻa e %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Naʻe ʻikai lava ʻe he Kern ʻo toʻo ʻa e kōpiʻi ngāue ʻe %1$d naʻe toe mei he kuonga kimuʻa. Ko e fakamaʻa ʻo e cache ʻa e Kern ʻi he ngaahi seti ʻa e sisitemi ʻe toʻo ia.</item>

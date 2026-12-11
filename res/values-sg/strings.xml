@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">A hû %1$s tî mû yê na peko ni pëpe.</string>
     <string name="file_open_write_failed">A hû %1$s tî sû yê na yâ ni pëpe.</string>
     <string name="file_invalid_uri">URI tî mbëtï ayeke nzoni pëpe %1$s.</string>
+    <string name="file_unnamed">mbëtï</string>
     <string name="pdf_open_failed_uri">A hû %1$s pëpe.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern alingbi pëpe tî zi copie tî kua %1$d so angbâ desde session tî kozo. Tî zi cache tî Kern na yâ tî paramètre tî système, a zi ni.</item>

@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Go palelwe go bula %1$s gore go oketsiwe kwa bokhutlong.</string>
     <string name="file_open_write_failed">Go palelwe go bula %1$s gore e kwalwe.</string>
     <string name="file_invalid_uri">URI ya faele e e sa siamang %1$s.</string>
+    <string name="file_unnamed">tokomane</string>
     <string name="pdf_open_failed_uri">Go palelwe go bula %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern e palelwe ke go phimola kopi ya tiro e le %1$d e e setseng go tswa mo seboping se se fetileng. Go phimola cache ya Kern mo dipeakanyong tsa sisteme go a e tlosa.</item>

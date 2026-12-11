@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Kuhlulekile kuvula %1$s kuze kwengetwe.</string>
     <string name="file_open_write_failed">Kuhlulekile kuvula %1$s kuze kubhalwe.</string>
     <string name="file_invalid_uri">I-URI yefayela lengavumelekile %1$s.</string>
+    <string name="file_unnamed">dokhumenti</string>
     <string name="pdf_open_failed_uri">Kuhlulekile kuvula %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ayikhonanga kusula ikhophi yekusebenta %1$d lesele kusuka kuseshini lendlulile. Kuhlambulula i-cache ye-Kern etilungiselelweni tesistimu kuyayisusa.</item>

@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">E aki kona ni Open %1$s ni katoka i muri.</string>
     <string name="file_open_write_failed">E aki kona ni Open %1$s ni korea.</string>
     <string name="file_invalid_uri">File URI ae aki bon %1$s.</string>
+    <string name="file_unnamed">te document</string>
     <string name="pdf_open_failed_uri">E aki kona ni Open %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern e aki kona ni kamaunaia %1$d working copy are e kaki session ae mai mwaaka. Kamaunaia te cache n Kern n te settings n te system e na kamaunaia.</item>

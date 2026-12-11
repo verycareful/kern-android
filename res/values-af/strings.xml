@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Kon nie %1$s oopmaak om aan die einde by te voeg nie.</string>
     <string name="file_open_write_failed">Kon nie %1$s oopmaak om te skryf nie.</string>
     <string name="file_invalid_uri">Ongeldige lêer-URI %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">Kon nie %1$s oopmaak nie.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern kon nie %1$d werkkopie wat \'n vorige sessie agtergelaat het, skrap nie. As jy Kern se kas in die stelselinstellings uitvee, word dit verwyder.</item>

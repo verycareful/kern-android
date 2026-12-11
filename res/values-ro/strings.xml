@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">Nu s-a putut deschide %1$s pentru adăugare la sfârșit.</string>
     <string name="file_open_write_failed">Nu s-a putut deschide %1$s pentru scriere.</string>
     <string name="file_invalid_uri">URI de fișier nevalid %1$s.</string>
+    <string name="file_unnamed">document</string>
     <string name="pdf_open_failed_uri">Nu s-a putut deschide %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern nu a putut șterge %1$d copie de lucru rămasă dintr-o sesiune anterioară. Golirea memoriei cache a Kern din setările sistemului o elimină.</item>

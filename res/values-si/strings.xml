@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">එකතු කිරීමට %1$s විවෘත කළ නොහැකි විය.</string>
     <string name="file_open_write_failed">ලිවීමට %1$s විවෘත කළ නොහැකි විය.</string>
     <string name="file_invalid_uri">අවලංගු ගොනු URI එකක් %1$s.</string>
+    <string name="file_unnamed">ලේඛනය</string>
     <string name="pdf_open_failed_uri">%1$s විවෘත කළ නොහැකි විය.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">පෙර සැසියකින් ඉතිරි වූ වැඩ පිටපත් %1$d ක් Kern ට මැකිය නොහැකි විය. පද්ධති සැකසීම්වල Kern හි කෑෂය හිස් කිරීමෙන් එය ඉවත් වේ.</item>

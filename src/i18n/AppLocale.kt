@@ -68,13 +68,23 @@ object AppLocale {
      * does not do.
      */
     fun wrap(base: Context): Context {
-        val tag = current(base)
-        if (tag == SYSTEM_DEFAULT) {
-            LocaleList.setDefault(base.resources.configuration.locales)
-            return base
-        }
-        val locales = LocaleList.forLanguageTags(tag)
-        LocaleList.setDefault(locales)
+        val locales = chosenLocales(base)
+        LocaleList.setDefault(locales ?: base.resources.configuration.locales)
+        return if (locales == null) base else withLocales(base, locales)
+    }
+
+    /**
+     * [base] with the chosen language applied, for reading a string outside an Activity: the
+     * Application context carries the phone's language, not the app's. Unlike [wrap] it leaves
+     * the default locale alone.
+     */
+    fun localized(base: Context): Context = chosenLocales(base)?.let { withLocales(base, it) } ?: base
+
+    /** The locales of the chosen language, or null when the app follows the phone. */
+    private fun chosenLocales(base: Context): LocaleList? =
+        current(base).takeUnless { it == SYSTEM_DEFAULT }?.let(LocaleList::forLanguageTags)
+
+    private fun withLocales(base: Context, locales: LocaleList): Context {
         val configuration = Configuration(base.resources.configuration)
         configuration.setLocales(locales)
         return base.createConfigurationContext(configuration)

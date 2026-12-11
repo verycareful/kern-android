@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s చివర జోడించడానికి తెరవలేకపోయింది.</string>
     <string name="file_open_write_failed">%1$s‌ను రాయడానికి తెరవలేకపోయింది.</string>
     <string name="file_invalid_uri">చెల్లని ఫైల్ URI %1$s.</string>
+    <string name="file_unnamed">పత్రం</string>
     <string name="pdf_open_failed_uri">%1$s‌ను తెరవలేకపోయింది.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">మునుపటి సెషన్ నుండి మిగిలిన %1$d పని కాపీని Kern తొలగించలేకపోయింది. సిస్టమ్ సెట్టింగ్‌లలో Kern కాష్‌ను క్లియర్ చేస్తే అది తొలగిపోతుంది.</item>

@@ -127,6 +127,7 @@
     <string name="file_open_append_failed">Не ўдалося адкрыць %1$s для дапісвання ў канец.</string>
     <string name="file_open_write_failed">Не ўдалося адкрыць %1$s для запісу.</string>
     <string name="file_invalid_uri">Няправільны URI файла %1$s.</string>
+    <string name="file_unnamed">дакумент</string>
     <string name="pdf_open_failed_uri">Не ўдалося адкрыць %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern не змог выдаліць %1$d працоўную копію, якая засталася ад папярэдняга сеанса. Ачыстка кэшу Kern у сістэмных наладах выдаліць яе.</item>

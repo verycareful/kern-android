@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">មិនអាចបើក %1$s ដើម្បីបន្ថែមបានទេ។</string>
     <string name="file_open_write_failed">មិនអាចបើក %1$s ដើម្បីសរសេរបានទេ។</string>
     <string name="file_invalid_uri">URI ឯកសារមិនត្រឹមត្រូវ៖ %1$s។</string>
+    <string name="file_unnamed">ឯកសារ</string>
     <string name="pdf_open_failed_uri">មិនអាចបើក %1$s បានទេ។</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern មិនអាចលុបច្បាប់ចម្លងការងារ %1$d ដែលនៅសល់ពីសម័យមុនបានទេ។ ការសម្អាតឃ្លាំងសម្ងាត់របស់ Kern ក្នុងការកំណត់ប្រព័ន្ធនឹងលុបវាចេញ។</item>

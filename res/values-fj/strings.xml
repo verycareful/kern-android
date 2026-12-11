@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">E sega ni rawa ni dolava na %1$s me tarova kina e muri.</string>
     <string name="file_open_write_failed">E sega ni rawa ni dolava na %1$s me volai kina.</string>
     <string name="file_invalid_uri">URI ni faile e cala %1$s.</string>
+    <string name="file_unnamed">ivola</string>
     <string name="pdf_open_failed_uri">E sega ni rawa ni dolava na %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">E sega ni rawa vei Kern ni vakarusa na %1$d na kopi ni cakacaka e biu mai na session e liu. Na savasavataka na cache ni Kern ena settings ni system ena vakarusa.</item>

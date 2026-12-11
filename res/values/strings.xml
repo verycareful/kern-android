@@ -244,6 +244,8 @@
     <string name="file_open_write_failed">Could not open %1$s for writing.</string>
     <!-- Error when the app was given a file address (URI) that names no file. %1$s is the address. -->
     <string name="file_invalid_uri">Invalid file URI %1$s.</string>
+    <!-- Shown as the name of a file whose name the phone does not give, in the editor title. A plain noun, written as a file name would be. -->
+    <string name="file_unnamed">document</string>
     <!-- Error when a PDF cannot be opened. %1$s is the file's address on the phone (a URI). -->
     <string name="pdf_open_failed_uri">Could not open %1$s.</string>
     <!-- Note when a PDF opens. A working copy is a private copy of a PDF that Kern edits; %1$d is how many could not be deleted. -->

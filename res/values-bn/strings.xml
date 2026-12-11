@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s-এর শেষে যোগ করার জন্য খোলা যায়নি।</string>
     <string name="file_open_write_failed">%1$s লেখার জন্য খোলা যায়নি।</string>
     <string name="file_invalid_uri">অবৈধ ফাইল URI %1$s।</string>
+    <string name="file_unnamed">ডকুমেন্ট</string>
     <string name="pdf_open_failed_uri">%1$s খোলা যায়নি।</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">আগের সেশনে থেকে যাওয়া %1$dটি কাজের কপি Kern মুছতে পারেনি। সিস্টেম সেটিংসে Kern-এর ক্যাশ মুছলে এটি সরে যাবে।</item>

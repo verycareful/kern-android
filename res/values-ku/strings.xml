@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Ji bo lê zêdekirinê nehat vekirin: %1$s</string>
     <string name="file_open_write_failed">Ji bo nivîsandinê nehat vekirin: %1$s</string>
     <string name="file_invalid_uri">URI-ya pelê nederbasdar e: %1$s</string>
+    <string name="file_unnamed">belge</string>
     <string name="pdf_open_failed_uri">Nehat vekirin: %1$s</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern nikaribû %1$d kopiya xebatê ya ji danişîna berê mayî jê bibe. Paqijkirina cache-a Kern di mîhengên pergalê de wê rake.</item>

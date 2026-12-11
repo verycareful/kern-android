@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Tidak dapat membuka %1$s untuk ditambah.</string>
     <string name="file_open_write_failed">Tidak dapat membuka %1$s untuk ditulis.</string>
     <string name="file_invalid_uri">URI fail tidak sah %1$s.</string>
+    <string name="file_unnamed">dokumen</string>
     <string name="pdf_open_failed_uri">Tidak dapat membuka %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern tidak dapat memadam %1$d salinan kerja yang tertinggal daripada sesi terdahulu. Mengosongkan cache Kern dalam tetapan sistem akan mengalihkannya.</item>

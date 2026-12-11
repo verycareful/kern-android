@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s ގެ ފަހަތަށް އިތުރުކުރުމަށް ހުޅުވޭކަށް ނުކުރެވުނު.</string>
     <string name="file_open_write_failed">%1$s ލިޔުމަށް ހުޅުވޭކަށް ނުކުރެވުނު.</string>
     <string name="file_invalid_uri">ފައިލްގެ URI ރަނގަޅު ނޫން %1$s.</string>
+    <string name="file_unnamed">ޑޮކިއުމަންޓު</string>
     <string name="pdf_open_failed_uri">%1$s ހުޅުވޭކަށް ނުކުރެވުނު.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">ކުރީ ސެޝަނެއްގެ %1$d ވަޒީފާގެ ކޮޕީ Kern އަށް ފޮހެލަން ނުކުރެވުނު. ސިސްޓަމް ސެޓިންގްސްގައި Kern ގެ ކޭޝް ސާފުކޮށްފިނަމަ އެ ފޮހެލެވޭނެ.</item>

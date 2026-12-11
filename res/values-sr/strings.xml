@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">Није било могуће отворити %1$s за дописивање.</string>
     <string name="file_open_write_failed">Није било могуће отворити %1$s за писање.</string>
     <string name="file_invalid_uri">Неисправан URI датотеке %1$s.</string>
+    <string name="file_unnamed">документ</string>
     <string name="pdf_open_failed_uri">Није било могуће отворити %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern није могао да избрише %1$d радну копију преосталу из претходне сесије. Брисање кеша апликације Kern у подешавањима система уклања је.</item>

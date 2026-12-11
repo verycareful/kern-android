@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s ਦੇ ਅੰਤ ਵਿੱਚ ਜੋੜਨ ਲਈ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ।</string>
     <string name="file_open_write_failed">%1$s ਲਿਖਣ ਲਈ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ।</string>
     <string name="file_invalid_uri">ਗਲਤ ਫ਼ਾਈਲ URI %1$s।</string>
+    <string name="file_unnamed">ਦਸਤਾਵੇਜ਼</string>
     <string name="pdf_open_failed_uri">%1$s ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ।</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ਪਿਛਲੇ ਸੈਸ਼ਨ ਦੀ %1$d ਵਰਕਿੰਗ ਕਾਪੀ ਨਹੀਂ ਮਿਟਾ ਸਕਿਆ। ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Kern ਦੀ ਕੈਸ਼ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਉਹ ਹਟ ਜਾਵੇਗੀ।</item>

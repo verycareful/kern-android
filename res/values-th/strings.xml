@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">เปิด %1$s เพื่อเพิ่มต่อท้ายไม่ได้</string>
     <string name="file_open_write_failed">เปิด %1$s เพื่อเขียนไม่ได้</string>
     <string name="file_invalid_uri">URI ของไฟล์ไม่ถูกต้อง %1$s</string>
+    <string name="file_unnamed">เอกสาร</string>
     <string name="pdf_open_failed_uri">เปิด %1$s ไม่ได้</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern ลบสำเนาที่ใช้งานที่ค้างจากเซสชันก่อนหน้า %1$d รายการไม่ได้ ล้างแคชของ Kern ในการตั้งค่าระบบเพื่อลบออก</item>

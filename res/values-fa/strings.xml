@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s برای افزودن به انتها باز نشد.</string>
     <string name="file_open_write_failed">%1$s برای نوشتن باز نشد.</string>
     <string name="file_invalid_uri">نشانی فایل (URI) نامعتبر %1$s.</string>
+    <string name="file_unnamed">سند</string>
     <string name="pdf_open_failed_uri">%1$s باز نشد.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern نتوانست %1$d نسخهٔ کاری باقی‌مانده از نشست قبلی را حذف کند. پاک کردن حافظهٔ پنهان Kern در تنظیمات سیستم آن را برمی‌دارد.</item>

@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">U-%1$s akakwazanga ukuvulwa ukuze kwengezelelwe ekugcineni.</string>
     <string name="file_open_write_failed">U-%1$s akakwazanga ukuvulwa ukuze kubhalwe.</string>
     <string name="file_invalid_uri">I-URI yefayela engavumelekile %1$s.</string>
+    <string name="file_unnamed">idokhumenti</string>
     <string name="pdf_open_failed_uri">U-%1$s akakwazanga ukuvulwa.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">I-Kern ayikwazanga ukusula ikhophi yomsebenzi engu-%1$d eyashiywa yisikhathi esedlule. Ukususa i-cache ye-Kern kuzilungiso zesistimu kuyayisusa.</item>

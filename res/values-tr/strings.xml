@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s sonuna ekleme için açılamadı.</string>
     <string name="file_open_write_failed">%1$s yazmak için açılamadı.</string>
     <string name="file_invalid_uri">Geçersiz dosya URI\'si: %1$s.</string>
+    <string name="file_unnamed">belge</string>
     <string name="pdf_open_failed_uri">%1$s açılamadı.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern, önceki bir oturumdan kalan %1$d çalışma kopyasını silemedi. Sistem ayarlarında Kern önbelleğini temizlemek onu kaldırır.</item>

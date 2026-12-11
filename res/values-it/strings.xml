@@ -123,6 +123,7 @@
     <string name="file_open_append_failed">Impossibile aprire %1$s per aggiungere dati in coda.</string>
     <string name="file_open_write_failed">Impossibile aprire %1$s in scrittura.</string>
     <string name="file_invalid_uri">URI del file non valido: %1$s.</string>
+    <string name="file_unnamed">documento</string>
     <string name="pdf_open_failed_uri">Impossibile aprire %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern non è riuscito a eliminare %1$d copia di lavoro rimasta da una sessione precedente. Svuota la cache di Kern dalle impostazioni di sistema per rimuoverla.</item>

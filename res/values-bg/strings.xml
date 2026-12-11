@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s не можа да се отвори за добавяне в края.</string>
     <string name="file_open_write_failed">%1$s не можа да се отвори за запис.</string>
     <string name="file_invalid_uri">Невалиден URI на файл %1$s.</string>
+    <string name="file_unnamed">документ</string>
     <string name="pdf_open_failed_uri">%1$s не можа да се отвори.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern не успя да изтрие %1$d работно копие, останало от предишна сесия. Ще се премахне, ако изчистиш кеша на приложението Kern от системните настройки.</item>

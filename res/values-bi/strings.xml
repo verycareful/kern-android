@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Mi no save openem %1$s blong putum samting long en.</string>
     <string name="file_open_write_failed">Mi no save openem %1$s blong raetem.</string>
     <string name="file_invalid_uri">Fael URI %1$s i no stret.</string>
+    <string name="file_unnamed">dokumen</string>
     <string name="pdf_open_failed_uri">Mi no save openem %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern i no save rabisim %1$d wok kopi we i stap yet long wan taem bifo. Sipos yu klinim kas blong Kern app long ol seting blong sistem, bae oli go aot.</item>

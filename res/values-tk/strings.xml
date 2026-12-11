@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s faýlyny ahyryna goşmak üçin açyp bolmady.</string>
     <string name="file_open_write_failed">%1$s faýlyny ýazmak üçin açyp bolmady.</string>
     <string name="file_invalid_uri">Faýlyň URI salgysy nädogry: %1$s.</string>
+    <string name="file_unnamed">resminama</string>
     <string name="pdf_open_failed_uri">%1$s açyp bolmady.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern öňki sessiýadan galan %1$d iş nusgasyny pozup bilmedi. Ulgam sazlamalarynda Kern keşini arassalamak ony aýyrar.</item>

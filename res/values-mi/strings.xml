@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">Kāore i taea te whakatuwhera i a %1$s hei tāpiri ki tōna pito.</string>
     <string name="file_open_write_failed">Kāore i taea te whakatuwhera i a %1$s hei tuhi.</string>
     <string name="file_invalid_uri">URI kōnae hē %1$s.</string>
+    <string name="file_unnamed">tuhinga</string>
     <string name="pdf_open_failed_uri">Kāore i taea te whakatuwhera i a %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kāore i taea e Kern te muku i ngā kape mahi %1$d i toe mai i tētahi wā o mua. Mā te whakawātea i te keteroki o Kern i ngā tautuhinga pūnaha e tango.</item>

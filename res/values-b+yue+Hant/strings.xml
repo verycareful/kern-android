@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">打唔開 %1$s 嚟附加內容。</string>
     <string name="file_open_write_failed">打唔開 %1$s 嚟寫入。</string>
     <string name="file_invalid_uri">無效嘅檔案 URI %1$s。</string>
+    <string name="file_unnamed">文件</string>
     <string name="pdf_open_failed_uri">打唔開 %1$s。</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern 刪除唔到上次工作階段遺留嘅 %1$d 個工作副本。喺系統設定清除 Kern 嘅快取就可以移除。</item>

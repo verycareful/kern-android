@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Faili %1$s ei saanud lisamiseks avada.</string>
     <string name="file_open_write_failed">Faili %1$s ei saanud kirjutamiseks avada.</string>
     <string name="file_invalid_uri">Kehtetu faili URI %1$s.</string>
+    <string name="file_unnamed">dokument</string>
     <string name="pdf_open_failed_uri">Faili %1$s ei saanud avada.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ei saanud kustutada %1$d varasema seansi jäetud töökoopiat. Kerni vahemälu tühjendamine süsteemiseadetes eemaldab selle.</item>

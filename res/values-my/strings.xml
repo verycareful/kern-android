@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">%1$s ကို အဆုံးတွင် ထပ်ထည့်ရန် မဖွင့်နိုင်ခဲ့ပါ။</string>
     <string name="file_open_write_failed">%1$s ကို ရေးရန် မဖွင့်နိုင်ခဲ့ပါ။</string>
     <string name="file_invalid_uri">မမှန်ကန်သော ဖိုင် URI %1$s။</string>
+    <string name="file_unnamed">စာရွက်စာတမ်း</string>
     <string name="pdf_open_failed_uri">%1$s ကို မဖွင့်နိုင်ခဲ့ပါ။</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">ယခင်အသုံးပြုမှုမှ ကျန်နေသော အလုပ်လုပ်သည့် မိတ္တူ %1$d ခုကို Kern က မဖျက်နိုင်ခဲ့ပါ။ စနစ်ဆက်တင်များတွင် Kern အက်ပ်၏ ကက်ရှ်ကို ရှင်းလင်းလျှင် ၎င်းတို့ကို ဖယ်ရှားမည်။</item>

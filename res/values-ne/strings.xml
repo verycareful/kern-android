@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s अन्त्यमा थप्नका लागि खोल्न सकिएन।</string>
     <string name="file_open_write_failed">%1$s लेख्नका लागि खोल्न सकिएन।</string>
     <string name="file_invalid_uri">अमान्य फाइल URI %1$s।</string>
+    <string name="file_unnamed">कागजात</string>
     <string name="pdf_open_failed_uri">%1$s खोल्न सकिएन।</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern ले अघिल्लो सत्रबाट बाँकी रहेको %1$d कार्य प्रतिलिपि मेट्न सकेन। सिस्टम सेटिङमा Kern को क्यास खाली गर्दा त्यो हटाइन्छ।</item>

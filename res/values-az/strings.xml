@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">%1$s faylını sonuna əlavə etmək üçün açmaq mümkün olmadı.</string>
     <string name="file_open_write_failed">%1$s faylını yazmaq üçün açmaq mümkün olmadı.</string>
     <string name="file_invalid_uri">Yararsız fayl URI-si: %1$s.</string>
+    <string name="file_unnamed">sənəd</string>
     <string name="pdf_open_failed_uri">%1$s açmaq mümkün olmadı.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Kern əvvəlki seansdan qalan %1$d iş surətini silə bilmədi. Sistem ayarlarında Kern keşini təmizləmək onu aradan qaldırır.</item>

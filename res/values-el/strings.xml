@@ -119,6 +119,7 @@
     <string name="file_open_append_failed">Δεν ήταν δυνατό το άνοιγμα του %1$s για προσθήκη στο τέλος.</string>
     <string name="file_open_write_failed">Δεν ήταν δυνατό το άνοιγμα του %1$s για εγγραφή.</string>
     <string name="file_invalid_uri">Μη έγκυρο URI αρχείου %1$s.</string>
+    <string name="file_unnamed">έγγραφο</string>
     <string name="pdf_open_failed_uri">Δεν ήταν δυνατό το άνοιγμα του %1$s.</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="one">Το Kern δεν μπόρεσε να διαγράψει %1$d αντίγραφο εργασίας που άφησε μια προηγούμενη συνεδρία. Η εκκαθάριση της προσωρινής μνήμης του Kern στις ρυθμίσεις συστήματος το αφαιρεί.</item>

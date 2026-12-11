@@ -115,6 +115,7 @@
     <string name="file_open_append_failed">打唔开 %1$s 嚟附加内容。</string>
     <string name="file_open_write_failed">打唔开 %1$s 嚟写入。</string>
     <string name="file_invalid_uri">无效嘅文件 URI %1$s。</string>
+    <string name="file_unnamed">文件</string>
     <string name="pdf_open_failed_uri">打唔开 %1$s。</string>
     <plurals name="pdf_session_leftovers">
         <item quantity="other">Kern 删除唔到上次会话遗留嘅 %1$d 个工作副本。喺系统设置清除 Kern 嘅缓存就可以移除。</item>
