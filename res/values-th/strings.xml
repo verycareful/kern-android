@@ -244,7 +244,8 @@
     <string name="language_system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="language_system_default_sub">ใช้ภาษาของโทรศัพท์</string>
     <string name="language_search_hint">ค้นหาภาษา</string>
-    <string name="language_translation_note">คำแปลสร้างโดยเครื่อง มีเพียงภาษาเหล่านี้ที่มีคนตรวจทานแล้ว: %1$s</string>
+    <string name="language_translation_note">คำแปลสร้างโดยเครื่อง หากต้องการช่วยปรับปรุง ให้เปิด การตั้งค่า &gt; ซอร์สโค้ด แล้วแจ้งผู้พัฒนา</string>
+    <string name="language_low_confidence">ความน่าเชื่อถือต่ำ</string>
     <string name="language_unlisted_sub">ตั้งค่าไว้นอก Kern ไม่อยู่ในรายการนี้</string>
     <string name="language_no_match">ไม่พบภาษาที่ตรงกัน</string>
     <string name="language_show_variants">แสดงรูปแบบตามภูมิภาคของ%1$s</string>

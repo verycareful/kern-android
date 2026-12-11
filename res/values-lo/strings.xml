@@ -244,7 +244,9 @@
     <string name="language_system_default">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
     <string name="language_system_default_sub">ໃຊ້ພາສາຂອງໂທລະສັບ</string>
     <string name="language_search_hint">ຄົ້ນຫາພາສາ</string>
-    <string name="language_translation_note">ການແປສ້າງໂດຍເຄື່ອງ. ມີພຽງພາສາເຫຼົ່ານີ້ທີ່ຄົນໄດ້ກວດສອບ: %1$s.</string>
+    <string name="language_translation_note">ການແປແມ່ນສ້າງໂດຍເຄື່ອງ. ເພື່ອຊ່ວຍອັນໃດອັນໜຶ່ງ, ເປີດ ການຕັ້ງຄ່າ &gt; ໂຄດຕົ້ນສະບັບ ແລ້ວບອກຜູ້ພັດທະນາ.</string>
+    <string name="language_low_confidence">ຄວາມໜ້າເຊື່ອຖືຕໍ່າ</string>
+    <string name="language_low_confidence_note">ການແປນີ້ແມ່ນສ້າງໂດຍເຄື່ອງ ແລະ ອາດອ່ານແປກໆໃນບາງບ່ອນ. ທ່ານສາມາດປ່ຽນເປັນພາສາອັງກິດໄດ້ທຸກເວລາ.</string>
     <string name="language_unlisted_sub">ຕັ້ງຄ່າຢູ່ນອກ Kern, ບໍ່ຢູ່ໃນລາຍການນີ້</string>
     <string name="language_no_match">ບໍ່ມີພາສາທີ່ກົງກັນ</string>
     <string name="language_show_variants">ສະແດງຮູບແບບຕາມພາກພື້ນຂອງ %1$s</string>

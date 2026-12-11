@@ -256,7 +256,8 @@
     <string name="language_system_default">Predeterminat del sistema</string>
     <string name="language_system_default_sub">Fes servir l\'idioma del telèfon</string>
     <string name="language_search_hint">Cerca idiomes</string>
-    <string name="language_translation_note">Les traduccions són generades per màquina. Només aquests idiomes els ha revisat una persona: %1$s.</string>
+    <string name="language_translation_note">Les traduccions són generades per màquina. Per ajudar amb alguna, obre Configuració &gt; Codi font i digues-ho als desenvolupadors.</string>
+    <string name="language_low_confidence">Confiança baixa</string>
     <string name="language_unlisted_sub">Definit fora de Kern, no és en aquesta llista</string>
     <string name="language_no_match">Cap idioma coincideix</string>
     <string name="language_show_variants">Mostra les variants regionals de %1$s</string>

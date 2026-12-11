@@ -67,10 +67,33 @@ class LanguagesTest {
         }
     }
 
+    private val lowestConfidence = setOf(
+        "swb-Latn", "mh", "sg", "pau", "gil", "ve", "tvl", "nr", "zgh", "shi", "tzm", "mg", "gn",
+    )
+
+    private val lowConfidence = setOf(
+        "ay", "azb-Arab", "bm", "bi", "ny", "nso", "nd", "quz", "sm", "om", "dz", "dv", "fj", "ts", "to", "tn",
+        "uz-Cyrl", "crs", "sn", "st", "ss", "kab", "ti", "lo", "lb", "rn", "rw", "km",
+    )
+
     @Test
-    fun only_english_german_tamil_and_hindi_are_reviewed() {
-        val reviewed = all.filter { it.review == ReviewTier.REVIEWED }.map { it.tag }.toSet()
-        assertEquals(setOf("en", "de", "ta", "hi"), reviewed)
+    fun the_languages_with_the_lowest_confidence_are_these_thirteen() {
+        val tags = all.filter { it.review == ReviewTier.LOWEST_CONFIDENCE }.map { it.tag }.toSet()
+        assertEquals(lowestConfidence, tags)
+    }
+
+    @Test
+    fun the_languages_with_low_confidence_are_these_twenty_eight() {
+        val tags = all.filter { it.review == ReviewTier.LOW_CONFIDENCE }.map { it.tag }.toSet()
+        assertEquals(lowConfidence, tags)
+    }
+
+    @Test
+    fun every_other_language_carries_no_caveat() {
+        val flagged = lowestConfidence + lowConfidence
+        for (language in all.filter { it.tag !in flagged }) {
+            assertEquals(language.tag, ReviewTier.MACHINE, language.review)
+        }
     }
 
     @Test

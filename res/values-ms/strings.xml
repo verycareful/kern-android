@@ -244,7 +244,8 @@
     <string name="language_system_default">Lalai sistem</string>
     <string name="language_system_default_sub">Gunakan bahasa telefon</string>
     <string name="language_search_hint">Cari bahasa</string>
-    <string name="language_translation_note">Terjemahan dijana oleh mesin. Hanya bahasa ini yang telah disemak oleh manusia: %1$s.</string>
+    <string name="language_translation_note">Terjemahan dijana oleh mesin. Untuk membantu dengan salah satu, buka Tetapan &gt; Kod sumber dan beritahu pembangun.</string>
+    <string name="language_low_confidence">Keyakinan rendah</string>
     <string name="language_unlisted_sub">Ditetapkan di luar Kern, tiada dalam senarai ini</string>
     <string name="language_no_match">Tiada bahasa yang sepadan</string>
     <string name="language_show_variants">Tunjukkan varian serantau %1$s</string>

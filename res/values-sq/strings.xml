@@ -250,7 +250,8 @@
     <string name="language_system_default">Parazgjedhja e sistemit</string>
     <string name="language_system_default_sub">Përdor gjuhën e telefonit</string>
     <string name="language_search_hint">Kërko gjuhë</string>
-    <string name="language_translation_note">Përkthimet janë gjeneruar automatikisht. Vetëm këto gjuhë janë shqyrtuar nga një person: %1$s.</string>
+    <string name="language_translation_note">Përkthimet janë të gjeneruara nga makina. Për të ndihmuar me ndonjë, hap Cilësimet &gt; Kodi burimor dhe njofto zhvilluesit.</string>
+    <string name="language_low_confidence">Besueshmëri e ulët</string>
     <string name="language_unlisted_sub">Caktuar jashtë Kern, nuk është në këtë listë</string>
     <string name="language_no_match">Asnjë gjuhë nuk përputhet</string>
     <string name="language_show_variants">Shfaq variantet rajonale të %1$s</string>

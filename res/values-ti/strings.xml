@@ -250,7 +250,9 @@
     <string name="language_system_default">ናይ ስርዓት ነባሪ</string>
     <string name="language_system_default_sub">ቋንቋ ቴሌፎን ተጠቐም</string>
     <string name="language_search_hint">ቋንቋታት ድለይ</string>
-    <string name="language_translation_note">ትርጉማት ብማሺን ዝተሰርሑ እዮም። ነዞም ቋንቋታት ጥራይ እዮም ብሰብ ዝተመርመሩ: %1$s።</string>
+    <string name="language_translation_note">ትርጉማት ብመሳርሒ እተፈጥረ እዩ። ንሓደ ንምሕጋዝ ቅጥዕታት &gt; ምንጪ ኮድ ክፈት ንመዳለውቲ ንገሮም።</string>
+    <string name="language_low_confidence">ትሑት እምነት</string>
+    <string name="language_low_confidence_note">እዚ ትርጉም ብመሳርሒ እተፈጥረ ኮይኑ ኣብ ገለ ቦታታት ብሕማቕ ክንበብ ይኽእል። ኣብ ዝኾነ ግዜ ናብ እንግሊዝኛ ክትቅይር ትኽእል።</string>
     <string name="language_unlisted_sub">ካብ ወጻኢ Kern ዝተቐመጠ፣ ኣብዚ ዝርዝር የለን</string>
     <string name="language_no_match">ዝመሳሰል ቋንቋ የለን</string>
     <string name="language_show_variants">ዞባዊ ዓይነታት ናይ %1$s ኣርኢ</string>

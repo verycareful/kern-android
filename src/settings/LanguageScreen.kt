@@ -3,7 +3,6 @@ package dev.kern.settings
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import android.icu.text.ListFormatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -77,10 +76,6 @@ fun LanguageScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         AppLocale.set(context.activity(), tag)
         current = Languages.find(tag)?.appliedTag(tag) ?: tag
     }
-    val note = stringResource(
-        R.string.language_translation_note,
-        remember(model) { ListFormatter.getInstance(uiLocale).format(model.reviewedNames) },
-    )
 
     Column(modifier.fillMaxSize().background(colors.bg).statusBarsPadding().navigationBarsPadding().imePadding()) {
         SettingsHeader(title = stringResource(R.string.settings_language), onBack = onBack)
@@ -88,11 +83,21 @@ fun LanguageScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         LazyColumn(Modifier.fillMaxSize()) {
             item(key = "note") {
                 Text(
-                    note,
+                    stringResource(R.string.language_translation_note),
                     style = KernType.meta,
                     color = colors.textMid,
                     modifier = Modifier.padding(horizontal = CardPadding, vertical = 8.dp),
                 )
+            }
+            if (state.interfaceLowConfidence) {
+                item(key = "low-confidence-note") {
+                    Text(
+                        stringResource(R.string.language_low_confidence_note),
+                        style = KernType.meta,
+                        color = colors.textMid,
+                        modifier = Modifier.padding(horizontal = CardPadding, vertical = 8.dp),
+                    )
+                }
             }
             if (state.showSystemDefault) {
                 item(key = "system") {
@@ -171,6 +176,7 @@ private fun LanguageRow(
 ) = LanguageRow(
     name = option.name,
     detail = option.localName,
+    marker = if (option.lowConfidence) stringResource(R.string.language_low_confidence) else null,
     selected = option.selected,
     // Tapping the ticked row changes nothing. The tick can stand for a stored tag with a country
     // the row does not name, which applying the row's own tag would drop.
@@ -188,6 +194,7 @@ private fun LanguageRow(
     onClick: () -> Unit,
     indent: Dp = 0.dp,
     trailing: (@Composable () -> Unit)? = null,
+    marker: String? = null,
 ) {
     val colors = KernTheme.colors
     Row(
@@ -203,6 +210,9 @@ private fun LanguageRow(
             Text(name, style = KernType.body, color = if (selected) colors.accent else colors.text)
             if (detail != null) {
                 Text(detail, style = KernType.meta, color = colors.textMid, modifier = Modifier.padding(top = 2.dp))
+            }
+            if (marker != null) {
+                Text(marker, style = KernType.meta, color = colors.textMid, modifier = Modifier.padding(top = 2.dp))
             }
         }
         if (selected) {

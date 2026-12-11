@@ -250,7 +250,9 @@
     <string name="language_system_default">Zvesystem</string>
     <string name="language_system_default_sub">Shandisa mutauro wefoni</string>
     <string name="language_search_hint">Tsvaga mitauro</string>
-    <string name="language_translation_note">Nhanduro dzakagadzirwa nemachina. Mitauro iyi chete ndiyo yakaongororwa nevanhu: %1$s.</string>
+    <string name="language_translation_note">Shanduro dzakagadzirwa nemuchina. Kubatsira neimwe, vhura Masettings &gt; Source code uye udzivise vagadziri.</string>
+    <string name="language_low_confidence">Kuvimba kudiki</string>
+    <string name="language_low_confidence_note">Shanduro iyi yakagadzirwa nemuchina uye inogona kuverengeka zvisina kunaka kune dzimwe nzvimbo. Unogona kuchinjira kuChirungu chero nguva.</string>
     <string name="language_unlisted_sub">Yakagadzirwa kunze kweKern, haisi pamusoro uyu</string>
     <string name="language_no_match">Hapana mutauro unofanana</string>
     <string name="language_show_variants">Ratidza mhando dzedunhu dze: %1$s</string>

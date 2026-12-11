@@ -250,7 +250,8 @@
     <string name="language_system_default">Okuhlala kusetyenziswa yinkqubo</string>
     <string name="language_system_default_sub">Sebenzisa ulwimi lwefowuni</string>
     <string name="language_search_hint">Khangela iilwimi</string>
-    <string name="language_translation_note">Iinguqulelo zenziwe ngomatshini. Ezi lwimi kuphela ezijongwe ngumntu: %1$s.</string>
+    <string name="language_translation_note">Iinguqulelo zenziwe ngumatshini. Ukunceda ngenye, vula Iisetingi &gt; Ikhowudi yomthombo uxelele abaphuhlisi.</string>
+    <string name="language_low_confidence">Ukuthembeka okuphantsi</string>
     <string name="language_unlisted_sub">Isetelwe ngaphandle kwe-Kern, ayikho kolu luhlu</string>
     <string name="language_no_match">Akukho lwimi luhambelanayo</string>
     <string name="language_show_variants">Bonisa iindidi zengingqi ze-%1$s</string>

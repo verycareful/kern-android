@@ -256,7 +256,8 @@
     <string name="language_system_default">Implicită a sistemului</string>
     <string name="language_system_default_sub">Folosește limba telefonului</string>
     <string name="language_search_hint">Caută limbi</string>
-    <string name="language_translation_note">Traducerile sunt generate automat. Doar aceste limbi au fost verificate de un om: %1$s.</string>
+    <string name="language_translation_note">Traducerile sunt generate automat. Pentru a ajuta la una, deschide Setări &gt; Cod sursă și anunță dezvoltatorii.</string>
+    <string name="language_low_confidence">Încredere scăzută</string>
     <string name="language_unlisted_sub">Setată în afara Kern, nu este în această listă</string>
     <string name="language_no_match">Nicio limbă nu se potrivește</string>
     <string name="language_show_variants">Afișează variantele regionale pentru %1$s</string>

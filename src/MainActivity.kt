@@ -9,9 +9,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import dev.kern.browser.IntentHandler
 import dev.kern.i18n.AppLocale
+import dev.kern.i18n.LowConfidenceNotice
+import dev.kern.i18n.likelyScript
+import dev.kern.settings.LowConfidenceDialog
 import dev.kern.shared.settings.KernSettings
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernTheme
@@ -34,6 +41,12 @@ class MainActivity : ComponentActivity() {
         // If launched via "Open with", jump straight to the right editor.
         val deepLink = IntentHandler.resolve(intent)
         val settings = KernSettings.create(applicationContext)
+        val toAsk = LowConfidenceNotice.languageToAsk(
+            chosen = AppLocale.current(this),
+            phoneTag = resources.configuration.locales[0].toLanguageTag(),
+            answeredTag = AppLocale.lowConfidenceAnswered(this),
+            likelyScript = ::likelyScript,
+        )
 
         setContent {
             CompositionLocalProvider(LocalKernSettings provides settings) {
@@ -49,6 +62,21 @@ class MainActivity : ComponentActivity() {
                         KernNavHost(
                             startDestination = deepLink?.route ?: Destinations.BROWSER,
                         )
+                        var asking by remember { mutableStateOf(toAsk) }
+                        asking?.let { language ->
+                            LowConfidenceDialog(
+                                language,
+                                onKeep = {
+                                    AppLocale.answerLowConfidence(this@MainActivity, language.tag)
+                                    asking = null
+                                },
+                                onUseEnglish = {
+                                    AppLocale.answerLowConfidence(this@MainActivity, language.tag)
+                                    asking = null
+                                    AppLocale.set(this@MainActivity, "en")
+                                },
+                            )
+                        }
                     }
                 }
             }

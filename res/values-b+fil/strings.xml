@@ -250,7 +250,8 @@
     <string name="language_system_default">Default ng system</string>
     <string name="language_system_default_sub">Gamitin ang wika ng telepono</string>
     <string name="language_search_hint">Maghanap ng wika</string>
-    <string name="language_translation_note">Gawa ng makina ang mga salin. Ang mga wikang ito lang ang nasuri ng tao: %1$s.</string>
+    <string name="language_translation_note">Machine-generated ang mga pagsasalin. Para tumulong sa isa, buksan ang Mga setting &gt; Source code at sabihin sa mga developer.</string>
+    <string name="language_low_confidence">Mababang tiwala</string>
     <string name="language_unlisted_sub">Itinakda sa labas ng Kern, wala sa listahang ito</string>
     <string name="language_no_match">Walang tumutugmang wika</string>
     <string name="language_show_variants">Ipakita ang mga panrehiyong variant ng %1$s</string>

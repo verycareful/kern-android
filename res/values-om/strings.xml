@@ -250,7 +250,9 @@
     <string name="language_system_default">Kan sirnaa duraan</string>
     <string name="language_system_default_sub">Afaan bilbilaa fayyadami</string>
     <string name="language_search_hint">Afaanota barbaadi</string>
-    <string name="language_translation_note">Hiikawwan maashiniin hojjetaman. Afaanonni kun qofti nama tokkoon sakatta\'amaniiru: %1$s.</string>
+    <string name="language_translation_note">Hiikkaawwan maashiniin hojjetamaniiru. Tokko deeggaruuf, Qindaa\'ina &gt; Koodii madda bani, kan misoomsaniif himi.</string>
+    <string name="language_low_confidence">Amanamummaan gad aanaa</string>
+    <string name="language_low_confidence_note">Hiikni kun maashiniin kan hojjetame waan ta\'eef bakka tokko tokkotti haala hin sirreeffamneen dubbifamuu danda\'a. Yeroo kamiyyuu gara Afaan Ingilizii jijjiiruu dandeessa.</string>
     <string name="language_unlisted_sub">Kern alatti kaa\'ame, tarree kana keessa hin jiru</string>
     <string name="language_no_match">Afaan wal simu hin jiru</string>
     <string name="language_show_variants">Gosoota naannoo %1$s agarsiisi</string>

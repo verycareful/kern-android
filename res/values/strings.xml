@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The name of the app. A brand name, never translated. -->
     <string name="app_name" translatable="false">Kern</string>
 
@@ -522,8 +522,20 @@
     <string name="language_system_default_sub">Use the phone\’s language</string>
     <!-- Hint in the empty search field of the language picker. -->
     <string name="language_search_hint">Search languages</string>
-    <!-- Note above the list of languages. %1$s is a list of language names, for example English, German, Tamil, and Hindi. -->
-    <string name="language_translation_note">Translations are machine-generated. Only these languages have been reviewed by a person: %1$s.</string>
+    <!-- Note above the list of languages. "Source code" is the name of a row in Settings. -->
+    <string name="language_translation_note">Translations are machine-generated. To help with one, open Source code in Settings and tell the developers.</string>
+    <!-- Small label under a language in the list, for a language whose translation is the least reliable. Short. -->
+    <string name="language_low_confidence">Low confidence</string>
+    <!-- Note under the first note, shown only when Kern itself is in a language marked low confidence. Needed only in those languages. -->
+    <string name="language_low_confidence_note" tools:ignore="MissingTranslation">This translation was made by a machine and may read oddly in places. You can switch to English at any time.</string>
+    <!-- Title of the question asked once when the phone is set to one of the least reliable languages. %1$s is the name of the language, written in itself. Needed only in those languages. -->
+    <string name="low_confidence_title" tools:ignore="MissingTranslation">Kern in %1$s</string>
+    <!-- Body of that question. %1$s is the name of the language, written in itself. Needed only in those languages. -->
+    <string name="low_confidence_body" tools:ignore="MissingTranslation">Kern\'s text in %1$s was translated by a machine and may read oddly in places. You can keep it or use English. You can change this any time in Settings &gt; Language.</string>
+    <!-- Button that keeps the language. %1$s is the name of the language, written in itself. Short. Needed only in those languages. -->
+    <string name="low_confidence_keep" tools:ignore="MissingTranslation">Keep %1$s</string>
+    <!-- Button that switches the app to English. Short. Needed only in those languages. -->
+    <string name="low_confidence_english" tools:ignore="MissingTranslation">Use English</string>
     <!-- Line under a language tag that was set from outside the app and is not one of the listed languages. -->
     <string name="language_unlisted_sub">Set outside Kern, not in this list</string>
     <!-- Shown when no language matches the search. -->

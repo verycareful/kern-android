@@ -250,7 +250,8 @@
     <string name="language_system_default">Ulgam dili</string>
     <string name="language_system_default_sub">Telefonyň dilini ulan</string>
     <string name="language_search_hint">Dilleri gözle</string>
-    <string name="language_translation_note">Terjimeler maşyn tarapyndan döredildi. Diňe şu diller adam tarapyndan barlandy: %1$s.</string>
+    <string name="language_translation_note">Terjimeler maşyn tarapyndan döredildi. Biri bilen kömek etmek üçin Sazlamalar &gt; Çeşme kody bölümini açyp, ösdürijilere habar beriň.</string>
+    <string name="language_low_confidence">Pes ygtybarlylyk</string>
     <string name="language_unlisted_sub">Kern-den daşarda goýuldy, bu sanawda ýok</string>
     <string name="language_no_match">Gabat gelýän dil ýok</string>
     <string name="language_show_variants">%1$s diliniň sebitleýin görnüşlerini görkez</string>

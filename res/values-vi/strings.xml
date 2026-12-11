@@ -244,7 +244,8 @@
     <string name="language_system_default">Mặc định của hệ thống</string>
     <string name="language_system_default_sub">Dùng ngôn ngữ của điện thoại</string>
     <string name="language_search_hint">Tìm ngôn ngữ</string>
-    <string name="language_translation_note">Bản dịch do máy tạo. Chỉ những ngôn ngữ sau đã được người xem lại: %1$s.</string>
+    <string name="language_translation_note">Bản dịch được tạo bằng máy. Để giúp cải thiện một bản dịch, hãy mở Cài đặt &gt; Mã nguồn và báo cho nhà phát triển.</string>
+    <string name="language_low_confidence">Độ tin cậy thấp</string>
     <string name="language_unlisted_sub">Được đặt bên ngoài Kern, không có trong danh sách này</string>
     <string name="language_no_match">Không có ngôn ngữ phù hợp</string>
     <string name="language_show_variants">Hiện các biến thể theo vùng của %1$s</string>

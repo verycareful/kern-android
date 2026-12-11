@@ -250,7 +250,8 @@
     <string name="language_system_default">Järjestelmän oletus</string>
     <string name="language_system_default_sub">Käytä puhelimen kieltä</string>
     <string name="language_search_hint">Hae kieliä</string>
-    <string name="language_translation_note">Käännökset on tuotettu koneellisesti. Vain nämä kielet on tarkistanut ihminen: %1$s.</string>
+    <string name="language_translation_note">Käännökset on tehty koneellisesti. Jos haluat auttaa jonkin kanssa, avaa Asetukset &gt; Lähdekoodi ja kerro kehittäjille.</string>
+    <string name="language_low_confidence">Heikko luotettavuus</string>
     <string name="language_unlisted_sub">Asetettu Kernin ulkopuolella, ei tässä luettelossa</string>
     <string name="language_no_match">Yksikään kieli ei vastaa hakua</string>
     <string name="language_show_variants">Näytä kielen %1$s alueelliset muunnelmat</string>

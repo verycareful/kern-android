@@ -250,7 +250,8 @@
     <string name="language_system_default">Systemstandard</string>
     <string name="language_system_default_sub">Sprache des Telefons verwenden</string>
     <string name="language_search_hint">Sprachen suchen</string>
-    <string name="language_translation_note">Die Übersetzungen sind maschinell erstellt. Nur diese Sprachen hat ein Mensch geprüft: %1$s.</string>
+    <string name="language_translation_note">Die Übersetzungen sind maschinell erstellt. Wenn du bei einer helfen möchtest, öffne Einstellungen &gt; Quellcode und sag den Entwicklern Bescheid.</string>
+    <string name="language_low_confidence">Geringe Zuverlässigkeit</string>
     <string name="language_unlisted_sub">Außerhalb von Kern festgelegt, nicht in dieser Liste</string>
     <string name="language_no_match">Keine Sprache passt</string>
     <string name="language_show_variants">Regionale Varianten von %1$s anzeigen</string>

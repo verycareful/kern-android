@@ -244,7 +244,13 @@
     <string name="language_system_default">Ana default n te system</string>
     <string name="language_system_default_sub">Kamanena te taetae n te phone</string>
     <string name="language_search_hint">Find taetae</string>
-    <string name="language_translation_note">Translation a karaoaki ni machine. Taetae aikai bon ake a oota te aomata: %1$s.</string>
+    <string name="language_translation_note">Ana kaetieti n taetae a karaoaki mai matini. Ni buokiia, bwakai Settings &gt; Source code ao taetae nakon taan karaoi.</string>
+    <string name="language_low_confidence">Aki kantaningaaki</string>
+    <string name="language_low_confidence_note">E karaoaki ngaia ana kaetieti n taetae mai matini ao e kona n aki raoiroi i bukin tabeua taeka. N kona n kaaina nakon te taetae n Ingiriiti n tabetai ni kabane.</string>
+    <string name="low_confidence_title">Kern n %1$s</string>
+    <string name="low_confidence_body">Kaetieti n Kern n %1$s e karaoaki mai matini ao e kona n aki raoiroi i bukin tabeua taeka. N kona n kaina nakon te taetae n Ingiriiti n tabetai ni kabane ae n Settings &gt; Taetae.</string>
+    <string name="low_confidence_keep">Kaina %1$s</string>
+    <string name="low_confidence_english">Kaina te Ingiriiti</string>
     <string name="language_unlisted_sub">E katea i bon Kern, e aki iai n te list aei</string>
     <string name="language_no_match">E aki iai te taetae ae kaman</string>
     <string name="language_show_variants">Kaota te regional variant n %1$s</string>

@@ -15,7 +15,13 @@ import java.util.Locale
  * @param name the name in the language itself, or in English where none is on record.
  * @param localName the name in the interface language, or null where it would repeat [name].
  */
-internal data class LanguageOption(val tag: String, val name: String, val localName: String?, val selected: Boolean)
+internal data class LanguageOption(
+    val tag: String,
+    val name: String,
+    val localName: String?,
+    val selected: Boolean,
+    val lowConfidence: Boolean,
+)
 
 /** A language and the regional variants that open under it. */
 internal data class LanguageEntry(val option: LanguageOption, val variants: List<LanguageOption>, val expanded: Boolean)
@@ -24,11 +30,13 @@ internal data class LanguageEntry(val option: LanguageOption, val variants: List
  * What the picker shows.
  *
  * @param unlisted the stored tag when no language or variant in the picker stands for it.
+ * @param interfaceLowConfidence true when the interface itself is in a language with a caveat.
  */
 internal data class LanguagePickerState(
     val showSystemDefault: Boolean,
     val systemDefaultSelected: Boolean,
     val unlisted: String?,
+    val interfaceLowConfidence: Boolean,
     val entries: List<LanguageEntry>,
 )
 
@@ -87,7 +95,7 @@ internal fun platformCountryNames(region: String, languageTag: String, uiLocale:
  * @param likelyScript the script the platform assumes for a tag that names none.
  */
 internal class LanguagePickerModel(
-    uiLocale: Locale,
+    private val uiLocale: Locale,
     platformName: (String) -> String,
     private val likelyScript: (String) -> String,
     private val languages: List<Language> = Languages.all,
@@ -105,9 +113,13 @@ internal class LanguagePickerModel(
 
     private val sorted: List<Language> = languages.sortedWith { a, b -> collator.compare(a.displayName, b.displayName) }
 
-    /** The interface language names of the languages a person has reviewed, in registry order. */
-    val reviewedNames: List<String>
-        get() = languages.filter { it.review == ReviewTier.REVIEWED }.map { localNames.getValue(it.tag) }
+    /** True when the interface is in a language the registry gives a caveat. */
+    private val interfaceLowConfidence: Boolean
+        get() {
+            val listed = Languages.closest(uiLocale.toLanguageTag(), likelyScript, languages) ?: return false
+            val language = languages.firstOrNull { it.covers(listed) } ?: return false
+            return language.review != ReviewTier.MACHINE
+        }
 
     /**
      * @param query what is typed in the search field.
@@ -123,13 +135,15 @@ internal class LanguagePickerModel(
             showSystemDefault = !searching,
             systemDefaultSelected = systemDefault,
             unlisted = current.takeUnless { systemDefault || ticked != null || searching },
+            interfaceLowConfidence = interfaceLowConfidence,
             entries = LanguageSearch.search(query, sorted, ::localNamesOf).map { entry(it, query, ticked, toggled) },
         )
     }
 
     private fun entry(language: Language, query: String, ticked: String?, toggled: Set<String>): LanguageEntry {
-        val base = option(language.tag, language.displayName, ticked)
-        val variants = language.variants.map { option(it.tag, it.endonym ?: it.englishName, ticked) }
+        val flagged = language.review != ReviewTier.MACHINE
+        val base = option(language.tag, language.displayName, ticked, flagged)
+        val variants = language.variants.map { option(it.tag, it.endonym ?: it.englishName, ticked, flagged) }
         // A search the language itself does not answer was answered by one of its variants.
         val alone = language.copy(variants = emptyList())
         val onlyVariantMatches = LanguageSearch.search(query, listOf(alone), ::localNamesOf).isEmpty()
@@ -137,11 +151,12 @@ internal class LanguagePickerModel(
         return LanguageEntry(base, variants, expanded = openByDefault != (language.tag in toggled))
     }
 
-    private fun option(tag: String, name: String, ticked: String?) = LanguageOption(
+    private fun option(tag: String, name: String, ticked: String?, lowConfidence: Boolean) = LanguageOption(
         tag = tag,
         name = name,
         localName = localNames.getValue(tag).takeUnless { it.equals(name, ignoreCase = true) },
         selected = tag == ticked,
+        lowConfidence = lowConfidence,
     )
 
     private fun localNamesOf(language: Language): List<String> =

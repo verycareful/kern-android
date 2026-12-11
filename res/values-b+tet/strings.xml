@@ -244,7 +244,8 @@
     <string name="language_system_default">Padraun sistema</string>
     <string name="language_system_default_sub">Uza lian telemovel nian</string>
     <string name="language_search_hint">Buka lian</string>
-    <string name="language_translation_note">Tradusaun halo husi makina. Lian sira ne\'e deit mak ema ida hare ona: %1$s.</string>
+    <string name="language_translation_note">Tradusaun sira hamutuk husi makina. Atu ajuda ida, loke Konfigurasaun &gt; Kódigu fonte no hatete ba dezenvolvedór sira.</string>
+    <string name="language_low_confidence">Konfiansa ki\'ik</string>
     <string name="language_unlisted_sub">Define iha Kern liur, la iha lista ne\'e</string>
     <string name="language_no_match">La iha lian ne\'ebé hanesan</string>
     <string name="language_show_variants">Hatudu variante rejionál husi %1$s</string>

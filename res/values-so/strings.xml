@@ -250,7 +250,8 @@
     <string name="language_system_default">Habaynta nidaamka</string>
     <string name="language_system_default_sub">Isticmaal luqadda taleefanka</string>
     <string name="language_search_hint">Raadi luqado</string>
-    <string name="language_translation_note">Tarjumaadaha waxaa sameeyay mashiin. Luqadahan keliya ayaa dad dib u eegay: %1$s.</string>
+    <string name="language_translation_note">Tarjumaadu waa kuwo mashiin sameeyay. Si aad ugu caawiso mid, fur Dejinta &gt; Koodhka isha oo u sheeg horumariyayaasha.</string>
+    <string name="language_low_confidence">Kalsooni hoose</string>
     <string name="language_unlisted_sub">Waxaa la dejiyay Kern dibaddeeda, liiskan kuma jirto</string>
     <string name="language_no_match">Luqad ku habboon ma jirto</string>
     <string name="language_show_variants">Muuji noocyada gobolka ee: %1$s</string>

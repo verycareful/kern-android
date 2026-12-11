@@ -244,7 +244,8 @@
     <string name="language_system_default">Default sistem</string>
     <string name="language_system_default_sub">Gunakan bahasa ponsel</string>
     <string name="language_search_hint">Cari bahasa</string>
-    <string name="language_translation_note">Terjemahan dibuat oleh mesin. Hanya bahasa berikut yang sudah ditinjau oleh manusia: %1$s.</string>
+    <string name="language_translation_note">Terjemahan dibuat secara otomatis oleh mesin. Untuk membantu salah satunya, buka Pengaturan &gt; Kode sumber dan beri tahu pengembang.</string>
+    <string name="language_low_confidence">Keyakinan rendah</string>
     <string name="language_unlisted_sub">Diatur di luar Kern, tidak ada di daftar ini</string>
     <string name="language_no_match">Tidak ada bahasa yang cocok</string>
     <string name="language_show_variants">Tampilkan varian regional %1$s</string>

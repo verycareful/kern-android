@@ -244,7 +244,13 @@
     <string name="language_system_default">Sistema ñepyrũgua</string>
     <string name="language_system_default_sub">Eipuru pumbyry ñe\'ẽ</string>
     <string name="language_search_hint">Eheka ñe\'ẽ</string>
-    <string name="language_translation_note">Ñe\'ẽjoapy ojejapo mba\'e\'oka rupi. Ko\'ã ñe\'ẽ añoite ohecha peteĩ tapicha: %1$s.</string>
+    <string name="language_translation_note">Umi traducción ojejapo mákina rupi. Ikatu hag̃uáicha ndepytyvõ peteĩme, eipe\'a Ñemohenda &gt; Código fuente ha emombe\'u umi desarrollador-pe.</string>
+    <string name="language_low_confidence">Jerovia mbyky</string>
+    <string name="language_low_confidence_note">Ko traducción ojejapo mákina rupi ha ikatu ojehecha ndojoguái umi hendápe. Ikatu eñemoambue inglés-pe oimeraẽ ára.</string>
+    <string name="low_confidence_title">Kern %1$s-pe</string>
+    <string name="low_confidence_body">Kern ñe\'ẽ %1$s-pe ojejapo mákina rupi ha ikatu ojehecha ndojoguái umi hendápe. Ikatu eheja péicha térã eipuru inglés. Ikatu emoambue oimeraẽ ára Ñemohenda &gt; Ñe\'ẽ-pe.</string>
+    <string name="low_confidence_keep">Eheja %1$s</string>
+    <string name="low_confidence_english">Eipuru inglés</string>
     <string name="language_unlisted_sub">Oñemoĩ Kern okápe, ndaipóri ko lístape</string>
     <string name="language_no_match">Ndaipóri ñe\'ẽ ojojogua</string>
     <string name="language_show_variants">Ehechauka variante regional: %1$s</string>

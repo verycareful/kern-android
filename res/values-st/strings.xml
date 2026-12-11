@@ -250,7 +250,9 @@
     <string name="language_system_default">Tsa sistimi</string>
     <string name="language_system_default_sub">Sebelisa puo ea mohala</string>
     <string name="language_search_hint">Batla lipuo</string>
-    <string name="language_translation_note">Lithutelo li entsoe ke mochini. Ke lipuo tsena feela tse hlahlobiloeng ke batho: %1$s.</string>
+    <string name="language_translation_note">Liphetolelo li entsoe ke mochini. Ho thusa ka e ngoe, bula Litlhophiso &gt; Source code \'me o bolelle bahlahisi.</string>
+    <string name="language_low_confidence">Tšepo e tlaase</string>
+    <string name="language_low_confidence_note">Phetolelo ena e entsoe ke mochini \'me e ka baleha hampe libakeng tse ling. U ka fetohela Senyesemane neng kapa neng.</string>
     <string name="language_unlisted_sub">E behiloe ka ntle ho Kern, ha e lethathamong lena</string>
     <string name="language_no_match">Ha ho puo e tšoanang</string>
     <string name="language_show_variants">Bontša mefuta ea sebaka ea: %1$s</string>

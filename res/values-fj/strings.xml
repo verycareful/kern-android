@@ -244,7 +244,9 @@
     <string name="language_system_default">Na system</string>
     <string name="language_system_default_sub">Vakayagataka na vosa ni fone</string>
     <string name="language_search_hint">Saqara na vosa</string>
-    <string name="language_translation_note">Na vakadewa e caka ena machine. Na vosa oqo walega e raica e dua na tamata: %1$s.</string>
+    <string name="language_translation_note">Na vakadewa e vakayacori mai na masini. Me dua e vukei kina, mo tiko Settings &gt; Source code ka tukuna vei ira na dau vakarautaka.</string>
+    <string name="language_low_confidence">Sega ni dina vinaka</string>
+    <string name="language_low_confidence_note">E vakadewataki na vosa oqo ena masini, e rawa ni sega ni vakadeitaki vinaka na ivakamacala e so. O rawa ni sosomitaka ina vosa vakadelai ena gauna kece.</string>
     <string name="language_unlisted_sub">Sa tuvaki e taudaku ni Kern, e sega ena lisi oqo</string>
     <string name="language_no_match">E sega na vosa e vata</string>
     <string name="language_show_variants">Vakaraitaka na veisau ni vanua ni %1$s</string>

@@ -268,7 +268,8 @@
     <string name="language_system_default">Default tas-sistema</string>
     <string name="language_system_default_sub">Uża l-lingwa tat-telefon</string>
     <string name="language_search_hint">Fittex il-lingwi</string>
-    <string name="language_translation_note">It-traduzzjonijiet huma magħmula bil-magna. Dawn il-lingwi biss reviżwathom persuna: %1$s.</string>
+    <string name="language_translation_note">It-traduzzjonijiet huma ġġenerati mill-magna. Biex tgħin b\'waħda minnhom, iftaħ Settings &gt; Kodiċi sors u għid lill-iżviluppaturi.</string>
+    <string name="language_low_confidence">Fiduċja baxxa</string>
     <string name="language_unlisted_sub">Issettjata barra minn Kern, mhux f\'din il-lista</string>
     <string name="language_no_match">L-ebda lingwa ma taqbel</string>
     <string name="language_show_variants">Uri l-varjanti reġjonali ta\' %1$s</string>

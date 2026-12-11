@@ -250,7 +250,8 @@
     <string name="language_system_default">بنەڕەتی سیستەم</string>
     <string name="language_system_default_sub">زمانی تەلەفۆن بەکاربهێنە</string>
     <string name="language_search_hint">گەڕان بەدوای زمانەکان</string>
-    <string name="language_translation_note">وەرگێڕانەکان بە ماشێن دروستکراون. تەنیا ئەم زمانانە مرۆڤ پێداچوونەوەی بۆ کردوون: %1$s.</string>
+    <string name="language_translation_note">وەرگێڕانەکان بە ئامێر دروستکراون. بۆ یارمەتیدان لە یەکێکیان، ڕێکخستنەکان &gt; کۆدی سەرچاوە بکەرەوە و بە گەشەپێدەران بڵێ.</string>
+    <string name="language_low_confidence">متمانەی کەم</string>
     <string name="language_unlisted_sub">لە دەرەوەی Kern دانراوە، لەم لیستەدا نییە</string>
     <string name="language_no_match">هیچ زمانێک ناگونجێت</string>
     <string name="language_show_variants">پیشاندانی جۆرە ناوچەییەکانی %1$s</string>

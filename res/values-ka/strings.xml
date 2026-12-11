@@ -250,7 +250,8 @@
     <string name="language_system_default">სისტემის ნაგულისხმევი</string>
     <string name="language_system_default_sub">ტელეფონის ენის გამოყენება</string>
     <string name="language_search_hint">ენების ძიება</string>
-    <string name="language_translation_note">თარგმანები მანქანურია. მხოლოდ ეს ენებია გადამოწმებული ადამიანის მიერ: %1$s.</string>
+    <string name="language_translation_note">თარგმანები მანქანით არის შექმნილი. რომელიმეში დასახმარებლად გახსენით პარამეტრები &gt; წყარო კოდი და შეატყობინეთ დეველოპერებს.</string>
+    <string name="language_low_confidence">დაბალი სანდოობა</string>
     <string name="language_unlisted_sub">დაყენებულია Kern-ის გარეთ, ამ სიაში არ არის</string>
     <string name="language_no_match">არც ერთი ენა არ ემთხვევა</string>
     <string name="language_show_variants">%1$s-ის რეგიონული ვარიანტების ჩვენება</string>

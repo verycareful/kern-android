@@ -244,7 +244,8 @@
     <string name="language_system_default">系統預設</string>
     <string name="language_system_default_sub">使用手機的語言</string>
     <string name="language_search_hint">搜尋語言</string>
-    <string name="language_translation_note">翻譯由機器產生。只有以下語言經過人工審閱：%1$s。</string>
+    <string name="language_translation_note">譯文由機器生成。如需參與改進，請開啟「設定 &gt; 原始碼」並告知開發者。</string>
+    <string name="language_low_confidence">可信度低</string>
     <string name="language_unlisted_sub">在 Kern 以外設定，不在這份清單中</string>
     <string name="language_no_match">沒有相符的語言</string>
     <string name="language_show_variants">顯示%1$s的地區變體</string>

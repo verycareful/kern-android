@@ -250,7 +250,9 @@
     <string name="language_system_default">Тизим тили</string>
     <string name="language_system_default_sub">Телефон тилидан фойдаланиш</string>
     <string name="language_search_hint">Тилларни қидириш</string>
-    <string name="language_translation_note">Таржималар машина ёрдамида яратилган. Фақат шу тиллар инсон томонидан текширилган: %1$s.</string>
+    <string name="language_translation_note">Таржималар машина томонидан яратилган. Биттасига ёрдам бериш учун Созламалар &gt; Манба коди бўлимини очиб, ишлаб чиқувчиларга айтинг.</string>
+    <string name="language_low_confidence">Паст ишончлилик</string>
+    <string name="language_low_confidence_note">Ушбу таржима машина томонидан яратилган ва баъзи жойларда ғалати ўқилиши мумкин. Исталган вақтда инглиз тилига ўтишингиз мумкин.</string>
     <string name="language_unlisted_sub">Kern ташқарисида ўрнатилган, бу рўйхатда йўқ</string>
     <string name="language_no_match">Мос келадиган тил йўқ</string>
     <string name="language_show_variants">%1$s тилининг минтақавий вариантларини кўрсатиш</string>

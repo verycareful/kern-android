@@ -250,7 +250,9 @@
     <string name="language_system_default">Okwenziwa yisistimu</string>
     <string name="language_system_default_sub">Sebenzisa ulimi lwefoni</string>
     <string name="language_search_hint">Funa izilimi</string>
-    <string name="language_translation_note">Ukuhumusha kwenziwe ngomshini. Yilezi zilimi kuphela ezibuyekezwe ngumuntu: %1$s.</string>
+    <string name="language_translation_note">Izinguqulo zenziwe ngumshini. Ukuze usize ngolunye, vula Izilungiso &gt; Ikhodi yomthombo ubatshele abakhi.</string>
+    <string name="language_low_confidence">Ukuthembeka okuncane</string>
+    <string name="language_low_confidence_note">Lokhu kuhunyushwe ngumshini futhi kungafundeka kabi kwezinye izindawo. Ungaphendulela ku-English noma nini.</string>
     <string name="language_unlisted_sub">Kubekwe ngaphandle kwe-Kern, akukho kulolu hlu</string>
     <string name="language_no_match">Alukho ulimi olufanayo</string>
     <string name="language_show_variants">Khombisa izinguqulo zesifunda ze-%1$s</string>

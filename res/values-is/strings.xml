@@ -250,7 +250,8 @@
     <string name="language_system_default">Sjálfgefið kerfisins</string>
     <string name="language_system_default_sub">Nota tungumál símans</string>
     <string name="language_search_hint">Leita að tungumálum</string>
-    <string name="language_translation_note">Þýðingarnar eru vélgerðar. Aðeins þessi tungumál hefur manneskja yfirfarið: %1$s.</string>
+    <string name="language_translation_note">Þýðingarnar eru vélrænar. Til að hjálpa við eina þeirra skaltu opna Stillingar &gt; Frumkóði og láta þróunaraðilana vita.</string>
+    <string name="language_low_confidence">Lítið traust</string>
     <string name="language_unlisted_sub">Stillt utan Kern, ekki á þessum lista</string>
     <string name="language_no_match">Ekkert tungumál passar</string>
     <string name="language_show_variants">Sýna svæðisbundin afbrigði: %1$s</string>

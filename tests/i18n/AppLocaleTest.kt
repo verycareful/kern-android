@@ -92,6 +92,13 @@ class AppLocaleTest {
     }
 
     @Test
+    fun the_answer_to_the_low_confidence_question_is_kept_and_starts_empty() {
+        assertEquals("", AppLocale.lowConfidenceAnswered(context))
+        AppLocale.answerLowConfidence(context, "gil")
+        assertEquals("gil", AppLocale.lowConfidenceAnswered(context))
+    }
+
+    @Test
     fun the_choice_survives_a_new_process() {
         AppLocale.set(activity(), "ta-LK")
         val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)

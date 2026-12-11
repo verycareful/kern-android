@@ -250,7 +250,9 @@
     <string name="language_system_default">Systemstandard</string>
     <string name="language_system_default_sub">D\'Sprooch vum Telefon benotzen</string>
     <string name="language_search_hint">Sproochen sichen</string>
-    <string name="language_translation_note">D\'Iwwersetzunge si vu Maschinne generéiert. Just dës Sproochen huet e Mënsch iwwerpréift: %1$s.</string>
+    <string name="language_translation_note">D\'Iwwersetzunge si vun enger Maschinn generéiert. Fir bei enger ze hëllefen, maacht Astellungen &gt; Quellcode op a sot et den Entwéckler.</string>
+    <string name="language_low_confidence">Niddreg Zouverlässegkeet</string>
+    <string name="language_low_confidence_note">Dës Iwwersetzung gouf vun enger Maschinn gemaach a liest sech heiansdo komesch. Dir kënnt zu all Moment op Englesch wiesselen.</string>
     <string name="language_unlisted_sub">Ausserhalb vu Kern festgeluecht, net an dëser Lëscht</string>
     <string name="language_no_match">Keng Sprooch passt</string>
     <string name="language_show_variants">Regional Varianten vun %1$s weisen</string>

@@ -244,7 +244,8 @@
     <string name="language_system_default">Bawaan sistem</string>
     <string name="language_system_default_sub">Gunakna basa telpon</string>
     <string name="language_search_hint">Golek basa</string>
-    <string name="language_translation_note">Terjemahan digawe dening mesin. Mung basa-basa iki sing wis dipriksa wong: %1$s.</string>
+    <string name="language_translation_note">Terjemahane digawe nganggo mesin. Kanggo mbantu salah siji, bukak Setelan &gt; Kode sumber lan kandha marang pangembang.</string>
+    <string name="language_low_confidence">Kapercayan kurang</string>
     <string name="language_unlisted_sub">Disetel ing njaba Kern, ora ana ing dhaptar iki</string>
     <string name="language_no_match">Ora ana basa sing cocog</string>
     <string name="language_show_variants">Tuduhake varian regional %1$s</string>

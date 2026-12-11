@@ -250,7 +250,13 @@
     <string name="language_system_default">Mahazatra amin\'ny rafitra</string>
     <string name="language_system_default_sub">Ampiasao ny fitenin\'ny findainao</string>
     <string name="language_search_hint">Hikaroka fiteny</string>
-    <string name="language_translation_note">Natao amin\'ny milina ny fandikan-teny. Ireto fiteny ireto ihany no nojerena nataon\'olombelona: %1$s.</string>
+    <string name="language_translation_note">Natao amin\'ny milina ny fandikan-teny. Raha te hanampy amin\'ny iray, sokafy ny Fandrindrana &gt; Kaody fototra ary lazao ny mpamolavola.</string>
+    <string name="language_low_confidence">Fahatokisana ambany</string>
+    <string name="language_low_confidence_note">Navoaka tamin\'ny milina ity fandikan-teny ity ary mety ho hafahafa ny famakiana ny sasany. Azonao atao ny mifindra amin\'ny teny anglisy amin\'ny fotoana rehetra.</string>
+    <string name="low_confidence_title">Kern amin\'ny %1$s</string>
+    <string name="low_confidence_body">Ny soratra Kern amin\'ny %1$s dia nadika tamin\'ny milina ary mety ho hafahafa ny famakiana ny sasany. Azonao tazonina izany na ampiasaina ny teny anglisy. Azonao ovaina amin\'ny fotoana rehetra ao amin\'ny Fandrindrana &gt; Fiteny.</string>
+    <string name="low_confidence_keep">Tazony ny %1$s</string>
+    <string name="low_confidence_english">Ampiasao ny anglisy</string>
     <string name="language_unlisted_sub">Napetraka teo ivelan\'i Kern, tsy ao amin\'ity lisitra ity</string>
     <string name="language_no_match">Tsy misy fiteny mifanaraka</string>
     <string name="language_show_variants">Asehoy ny variana isam-paritra amin\'ny %1$s</string>

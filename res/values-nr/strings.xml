@@ -250,7 +250,13 @@
     <string name="language_system_default">Okwesistimu</string>
     <string name="language_system_default_sub">Sebenzisa ilimi lefoyini</string>
     <string name="language_search_hint">Funa iilimi</string>
-    <string name="language_translation_note">Iinguqulo zenziwe ngomatjhini. Yilezi iilimi kuphela ezihlolwe bantu: %1$s.</string>
+    <string name="language_translation_note">Iinguqulo zenziwa mshini. Ukusiza ngenye, vula Iisetingi &gt; Source code utjele abakhi.</string>
+    <string name="language_low_confidence">Ukuthembeka okuncani</string>
+    <string name="language_low_confidence_note">Lokhu kuhunyushwe ngumshini futhi kungafundeka kabi kwezinye iindawo. Ungatjhugululela ku-English noma nini.</string>
+    <string name="low_confidence_title">Kern ngesi-%1$s</string>
+    <string name="low_confidence_body">Imibhalo ye-Kern ngesi-%1$s ihunyushwe ngumshini futhi ingafundeka kabi kwezinye iindawo. Ungayigcina noma usebenzise isi-English. Ungatjhugulula noma nini ku-Iisetingi &gt; Ilimi.</string>
+    <string name="low_confidence_keep">Gcina %1$s</string>
+    <string name="low_confidence_english">Sebenzisa isi-English</string>
     <string name="language_unlisted_sub">Lisethwe ngaphandle kwe-Kern, aliko ohlwini lolu</string>
     <string name="language_no_match">Akukho lilimi elifanako</string>
     <string name="language_show_variants">Tjengisa iinhlobo zesifunda ze-: %1$s</string>

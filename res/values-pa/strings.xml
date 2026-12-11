@@ -250,7 +250,8 @@
     <string name="language_system_default">ਸਿਸਟਮ ਡਿਫ਼ਾਲਟ</string>
     <string name="language_system_default_sub">ਫ਼ੋਨ ਦੀ ਭਾਸ਼ਾ ਵਰਤੋ</string>
     <string name="language_search_hint">ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ</string>
-    <string name="language_translation_note">ਅਨੁਵਾਦ ਮਸ਼ੀਨ ਨੇ ਬਣਾਏ ਹਨ। ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਕਿਸੇ ਵਿਅਕਤੀ ਨੇ ਜਾਂਚਿਆ ਹੈ: %1$s।</string>
+    <string name="language_translation_note">ਅਨੁਵਾਦ ਮਸ਼ੀਨ ਦੁਆਰਾ ਬਣਾਏ ਗਏ ਹਨ। ਕਿਸੇ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਸੈਟਿੰਗਾਂ &gt; ਸੋਰਸ ਕੋਡ ਖੋਲ੍ਹੋ ਅਤੇ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਦੱਸੋ।</string>
+    <string name="language_low_confidence">ਘੱਟ ਭਰੋਸਾ</string>
     <string name="language_unlisted_sub">Kern ਤੋਂ ਬਾਹਰ ਤੈਅ ਕੀਤੀ ਗਈ, ਇਸ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ</string>
     <string name="language_no_match">ਕੋਈ ਭਾਸ਼ਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ</string>
     <string name="language_show_variants">%1$s ਦੇ ਖੇਤਰੀ ਰੂਪ ਦਿਖਾਓ</string>

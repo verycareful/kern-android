@@ -262,7 +262,8 @@
     <string name="language_system_default">Predvolené systémom</string>
     <string name="language_system_default_sub">Použiť jazyk telefónu</string>
     <string name="language_search_hint">Hľadať jazyky</string>
-    <string name="language_translation_note">Preklady sú strojové. Iba tieto jazyky skontrolovali ľudia: %1$s.</string>
+    <string name="language_translation_note">Preklady sú generované strojovo. Ak chcete s niektorým pomôcť, otvorte Nastavenia &gt; Zdrojový kód a dajte vedieť vývojárom.</string>
+    <string name="language_low_confidence">Nízka spoľahlivosť</string>
     <string name="language_unlisted_sub">Nastavené mimo aplikácie Kern, nie je v tomto zozname</string>
     <string name="language_no_match">Žiadny jazyk nevyhovuje</string>
     <string name="language_show_variants">Zobraziť regionálne varianty: %1$s</string>

@@ -250,7 +250,8 @@
     <string name="language_system_default">Sistem varsayılanı</string>
     <string name="language_system_default_sub">Telefonun dilini kullan</string>
     <string name="language_search_hint">Dil ara</string>
-    <string name="language_translation_note">Çeviriler makine tarafından üretilmiştir. Yalnızca şu dilleri bir insan gözden geçirmiştir: %1$s.</string>
+    <string name="language_translation_note">Çeviriler makine tarafından üretilmiştir. Birine yardım etmek için Ayarlar &gt; Kaynak kodu bölümünü açın ve geliştiricilere haber verin.</string>
+    <string name="language_low_confidence">Düşük güvenilirlik</string>
     <string name="language_unlisted_sub">Kern dışında ayarlanmış, bu listede yok</string>
     <string name="language_no_match">Eşleşen dil yok</string>
     <string name="language_show_variants">%1$s için bölgesel varyantları göster</string>

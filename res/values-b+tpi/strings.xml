@@ -244,7 +244,8 @@
     <string name="language_system_default">Standa bilong sistem</string>
     <string name="language_system_default_sub">Yusim tokples bilong fon</string>
     <string name="language_search_hint">Painim tokples</string>
-    <string name="language_translation_note">Ol tanim tok i kam long masin. Ol dispela tokples tasol wanpela man i lukim: %1$s.</string>
+    <string name="language_translation_note">Ol tanim tok i kam long masin. Sapos yu laik helpim wanpela, op Seting &gt; Sos kod na tokim ol man bilong wokim.</string>
+    <string name="language_low_confidence">Pasin bilong bilip i liklik</string>
     <string name="language_unlisted_sub">I set long ausait long Kern, i no stap long dispela lis</string>
     <string name="language_no_match">Nogat tokples i wankain</string>
     <string name="language_show_variants">Soim ol rijinal vesen bilong %1$s</string>

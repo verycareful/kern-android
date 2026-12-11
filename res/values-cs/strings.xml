@@ -262,7 +262,8 @@
     <string name="language_system_default">Výchozí nastavení systému</string>
     <string name="language_system_default_sub">Použít jazyk telefonu</string>
     <string name="language_search_hint">Hledat jazyky</string>
-    <string name="language_translation_note">Překlady jsou vytvořeny strojově. Pouze tyto jazyky zkontroloval člověk: %1$s.</string>
+    <string name="language_translation_note">Překlady jsou vytvořeny strojově. Chcete-li s některým pomoci, otevřete Nastavení &gt; Zdrojový kód a dejte vědět vývojářům.</string>
+    <string name="language_low_confidence">Nízká spolehlivost</string>
     <string name="language_unlisted_sub">Nastaveno mimo Kern, není v tomto seznamu</string>
     <string name="language_no_match">Žádný jazyk neodpovídá</string>
     <string name="language_show_variants">Zobrazit regionální varianty jazyka %1$s</string>

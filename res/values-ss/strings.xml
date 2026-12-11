@@ -250,7 +250,9 @@
     <string name="language_system_default">Lokuzenzekelako kwesistimu</string>
     <string name="language_system_default_sub">Sebentisa lulwimi lwefoni</string>
     <string name="language_search_hint">Sesha tilwimi</string>
-    <string name="language_translation_note">Kuhunyushwa kwenziwe ngemshini. Letilwimi kuphela letihlolwe ngumuntfu: %1$s.</string>
+    <string name="language_translation_note">Tinguqulo tentiwe ngumshini. Kusita ngalunye, vula Tilungiselelo &gt; Ikhodi yemsuka utjele bakhi.</string>
+    <string name="language_low_confidence">Kwetsembeka lokuncane</string>
+    <string name="language_low_confidence_note">Lokungetfulwe kuhunyushwe ngumshini futsi kungafundvwa kabi kulamanye emalanga. Ungatsintsela esiNgisini noma nini.</string>
     <string name="language_unlisted_sub">Kusetwe ngaphandle kwe-Kern, akusohlwini</string>
     <string name="language_no_match">Alukho lulwimi lolufanako</string>
     <string name="language_show_variants">Khombisa tinhlobo tesifundza te-%1$s</string>

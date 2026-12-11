@@ -250,7 +250,8 @@
     <string name="language_system_default">Wetin phone dey use</string>
     <string name="language_system_default_sub">Use di phone language</string>
     <string name="language_search_hint">Search language</string>
-    <string name="language_translation_note">Na machine do di translation. Na only dis languages person don check: %1$s.</string>
+    <string name="language_translation_note">Machine dey generate di translations. Make you open Settings &gt; Source code if you wan help wit one, then tell di developers.</string>
+    <string name="language_low_confidence">Low confidence</string>
     <string name="language_unlisted_sub">Dem set am outside Kern, e no dey dis list</string>
     <string name="language_no_match">No language match</string>
     <string name="language_show_variants">Show di regional types of %1$s</string>

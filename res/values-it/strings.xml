@@ -256,7 +256,8 @@
     <string name="language_system_default">Predefinita del sistema</string>
     <string name="language_system_default_sub">Usa la lingua del telefono</string>
     <string name="language_search_hint">Cerca lingue</string>
-    <string name="language_translation_note">Le traduzioni sono generate automaticamente. Solo queste lingue sono state riviste da una persona: %1$s.</string>
+    <string name="language_translation_note">Le traduzioni sono generate automaticamente. Per aiutare con una di esse, apri Impostazioni &gt; Codice sorgente e avvisa gli sviluppatori.</string>
+    <string name="language_low_confidence">Affidabilità bassa</string>
     <string name="language_unlisted_sub">Impostata fuori da Kern, non presente in questo elenco</string>
     <string name="language_no_match">Nessuna lingua corrisponde</string>
     <string name="language_show_variants">Mostra le varianti regionali di %1$s</string>

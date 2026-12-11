@@ -244,7 +244,9 @@
     <string name="language_system_default">Sistema ukan ajllita</string>
     <string name="language_system_default_sub">Telefono aru apnaqaña</string>
     <string name="language_search_hint">Arunaka thaqhaña</string>
-    <string name="language_translation_note">Jaqichata arunakax máquinampiw lurata. Aka arunakakiw mä jaqiw uñakipata: %1$s.</string>
+    <string name="language_translation_note">Jaqukipäwinakax makinampiw lurata. Mayni yanapt\'añataki, Ajustes &gt; Código fuente jist\'ar lurir jaqinakar yatiyam.</string>
+    <string name="language_low_confidence">Pisi atinisiña</string>
+    <string name="language_low_confidence_note">Aka jaqukipäwix makinampiw lurata, ukhamarus mä qhawqha chiqanakanx jan walt\'añax utjaspawa. Kunawsatix munta ukhaw inglés arur mayjt\'ayasma.</string>
     <string name="language_unlisted_sub">Kern ukat anqäxan uchata, janiw aka listanxa utjkiti</string>
     <string name="language_no_match">Janiw kunas aru pachpäkiti</string>
     <string name="language_show_variants">%1$s ukan jach\'a uraqinakan mayjt\'awinakap uñachayaña</string>

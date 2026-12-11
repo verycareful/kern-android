@@ -250,7 +250,9 @@
     <string name="language_system_default">Ntolovelo wa sisiteme</string>
     <string name="language_system_default_sub">Tirhisa ririmi ra foni</string>
     <string name="language_search_hint">Lava tirimi</string>
-    <string name="language_translation_note">Vuhundzuluxi byi endliwe hi muchini. Ntsena tirimi leti ti kambeleriwile hi munhu: %1$s.</string>
+    <string name="language_translation_note">Vuhundzuluxi byi endliwe hi muchini. Ku pfuna hi xin\'wana, pfula Masetingi &gt; Khodi ya xihlovo u byela vahlayisi.</string>
+    <string name="language_low_confidence">Ku tshembeka ko tsana</string>
+    <string name="language_low_confidence_note">Vuhundzuluxi lebyi byi endliwe hi muchini naswona byi nga hlayiwa hi ndlela yo biha eka tindhawu tin\'wana. U nga cinca u ya eka Xinghezi nkarhi wun\'wana ni wun\'wana.</string>
     <string name="language_unlisted_sub">Yi vekiwile handle ka Kern, a yi eka xiyenge lexi</string>
     <string name="language_no_match">A ku na ririmi leri fambisanaka</string>
     <string name="language_show_variants">Kombisa tindlela ta tiko ta %1$s</string>

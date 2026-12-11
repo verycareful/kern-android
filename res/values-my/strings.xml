@@ -244,7 +244,8 @@
     <string name="language_system_default">စနစ်မူလ</string>
     <string name="language_system_default_sub">ဖုန်း၏ဘာသာစကားကို သုံးရန်</string>
     <string name="language_search_hint">ဘာသာစကားများ ရှာရန်</string>
-    <string name="language_translation_note">ဘာသာပြန်ချက်များကို စက်ဖြင့် ထုတ်လုပ်ထားသည်။ ဤဘာသာစကားများကိုသာ လူက စစ်ဆေးခဲ့သည်: %1$s။</string>
+    <string name="language_translation_note">ဘာသာပြန်ချက်များကို စက်က ဖန်တီးထားသည်။ တစ်ခုခုကို ကူညီလိုပါက ဆက်တင်များ &gt; အရင်းအမြစ်ကုဒ် ကိုဖွင့်ပြီး ဆော့ဖ်ဝဲရေးသူများကို ပြောပါ။</string>
+    <string name="language_low_confidence">ယုံကြည်မှု နည်းသည်</string>
     <string name="language_unlisted_sub">Kern ပြင်ပတွင် သတ်မှတ်ထားသည်၊ ဤစာရင်းတွင် မပါပါ</string>
     <string name="language_no_match">ကိုက်ညီသော ဘာသာစကား မရှိပါ</string>
     <string name="language_show_variants">%1$s ၏ ဒေသဆိုင်ရာ မူကွဲများ ပြရန်</string>

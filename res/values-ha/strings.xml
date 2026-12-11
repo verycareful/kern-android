@@ -250,7 +250,8 @@
     <string name="language_system_default">Tsohon saitin tsarin</string>
     <string name="language_system_default_sub">Yi amfani da harshen waya</string>
     <string name="language_search_hint">Nemi harsuna</string>
-    <string name="language_translation_note">Na\'ura ce ta yi fassarorin. Waɗannan harsuna kawai mutum ya duba: %1$s.</string>
+    <string name="language_translation_note">Fassarorin na\'ura ce ta samar da su. Don taimaka da ɗaya, buɗe Saituna &gt; Lambar tushe ka gaya wa masu haɓakawa.</string>
+    <string name="language_low_confidence">Ƙarancin tabbaci</string>
     <string name="language_unlisted_sub">An saita a wajen Kern, ba ya cikin wannan jerin</string>
     <string name="language_no_match">Babu harshen da ya dace</string>
     <string name="language_show_variants">Nuna nau\'o\'in yanki na %1$s</string>

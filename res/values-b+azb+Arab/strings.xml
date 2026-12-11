@@ -244,7 +244,9 @@
     <string name="language_system_default">سیستم پیش‌فرضی</string>
     <string name="language_system_default_sub">تلفونون دیلیندن ایستیفاده ائت</string>
     <string name="language_search_hint">دیل آختار</string>
-    <string name="language_translation_note">ترجومه‌لر ماشین طرفیندن یارادیلیب. یالنیز بو دیللر بیر آدام طرفیندن یوخلانیلیب: %1$s.</string>
+    <string name="language_translation_note">ترجومه‌لر ماشین طرفیندن یارادیلیب. بیرینه کومک ائتمک اۆچون تنظیملر &gt; قایناق کودو آچیب گلیشدیریجیلره بیلدیرین.</string>
+    <string name="language_low_confidence">آشاغی ائتیبار</string>
+    <string name="language_low_confidence_note">بو ترجومه ماشین طرفیندن یارادیلیب و بعضی یئرلرده پیس اوخونا بیلر. ایستدیگینیز زامان اینگیلیس دیلینه دَییشه بیلرسینیز.</string>
     <string name="language_unlisted_sub">Kern-دن خاریجده تنظیم اولونوب، بو سیاهیدا یوخدور</string>
     <string name="language_no_match">هئچ بیر دیل اویغون گلمیر</string>
     <string name="language_show_variants">%1$s دیلینین بؤلگه‌وی نؤولرینی گؤستر</string>

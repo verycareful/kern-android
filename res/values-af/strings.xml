@@ -250,7 +250,8 @@
     <string name="language_system_default">Stelselstandaard</string>
     <string name="language_system_default_sub">Gebruik die foon se taal</string>
     <string name="language_search_hint">Soek tale</string>
-    <string name="language_translation_note">Vertalings is masjiengegenereer. Net hierdie tale is deur \'n mens nagegaan: %1$s.</string>
+    <string name="language_translation_note">Vertalings is masjiengegenereer. Om met een te help, maak Instellings &gt; Bronkode oop en sê vir die ontwikkelaars.</string>
+    <string name="language_low_confidence">Lae vertroue</string>
     <string name="language_unlisted_sub">Buite Kern gestel, nie in hierdie lys nie</string>
     <string name="language_no_match">Geen taal pas nie</string>
     <string name="language_show_variants">Wys streeksvariante van %1$s</string>

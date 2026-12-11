@@ -250,7 +250,8 @@
     <string name="language_system_default">సిస్టమ్ డిఫాల్ట్</string>
     <string name="language_system_default_sub">ఫోన్ భాషను ఉపయోగించు</string>
     <string name="language_search_hint">భాషలను వెతకండి</string>
-    <string name="language_translation_note">అనువాదాలు యంత్రం ద్వారా చేయబడ్డాయి. ఈ భాషలను మాత్రమే ఒక వ్యక్తి సమీక్షించారు: %1$s.</string>
+    <string name="language_translation_note">అనువాదాలు యంత్రం ద్వారా రూపొందించబడ్డాయి. ఒకదానికి సహాయం చేయడానికి సెట్టింగ్‌లు &gt; సోర్స్ కోడ్ తెరిచి డెవలపర్‌లకు చెప్పండి.</string>
+    <string name="language_low_confidence">తక్కువ నమ్మకం</string>
     <string name="language_unlisted_sub">Kern బయట సెట్ చేయబడింది, ఈ జాబితాలో లేదు</string>
     <string name="language_no_match">ఏ భాషా సరిపోలలేదు</string>
     <string name="language_show_variants">%1$s ప్రాంతీయ రకాలను చూపు</string>

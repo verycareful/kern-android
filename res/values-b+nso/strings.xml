@@ -250,7 +250,9 @@
     <string name="language_system_default">Sa sistimi</string>
     <string name="language_system_default_sub">Diriša polelo ya founu</string>
     <string name="language_search_hint">Nyaka dipolelo</string>
-    <string name="language_translation_note">Diphetolelo di dirilwe ke motšhene. Ke dipolelo tše fela tšeo di lekotšwego ke motho: %1$s.</string>
+    <string name="language_translation_note">Dipoeletšo di hlamilwe ke motšhene. Go thuša ka e nngwe, bula Dipeakanyo &gt; Khoutu ya mohlodi gomme o botše bahlami.</string>
+    <string name="language_low_confidence">Kholofelo ya tlase</string>
+    <string name="language_low_confidence_note">Phetolelo ye e dirilwe ke motšhene gomme e ka balega gampe mafelong a mangwe. O ka fetolela go Sekgoa nako efe goba efe.</string>
     <string name="language_unlisted_sub">E beilwe ka ntle ga Kern, ga e lenaneng le</string>
     <string name="language_no_match">Ga go polelo yeo e swanago</string>
     <string name="language_show_variants">Bontšha mehuta ya selete ya %1$s</string>

@@ -250,7 +250,9 @@
     <string name="language_system_default">Zosasintha za dongosolo</string>
     <string name="language_system_default_sub">Gwiritsani ntchito chilankhulo cha foni</string>
     <string name="language_search_hint">Sakani zilankhulo</string>
-    <string name="language_translation_note">Matembenuzidwe amapangidwa ndi makina. Zilankhulo izi zokha ndi zomwe munthu wazipenda: %1$s.</string>
+    <string name="language_translation_note">Matanthauzidwe amapangidwa ndi makina. Kuthandiza ndi imodzi, tsegulani Zikhazikiko &gt; Khodi yoyambira ndipo uzani opanga.</string>
+    <string name="language_low_confidence">Kudalirika kochepa</string>
+    <string name="language_low_confidence_note">Kumasulira kumeneku kunapangidwa ndi makina ndipo kungawerengeke molakwika m\'malo ena. Mutha kusintha kupita ku Chingerezi nthawi iliyonse.</string>
     <string name="language_unlisted_sub">Chakhazikitsidwa kunja kwa Kern, sichili mu mndandanda uwu</string>
     <string name="language_no_match">Palibe chilankhulo chofanana</string>
     <string name="language_show_variants">Onetsani mitundu ya m\'chigawo ya %1$s</string>

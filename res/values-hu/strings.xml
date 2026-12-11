@@ -250,7 +250,8 @@
     <string name="language_system_default">Rendszer alapértelmezése</string>
     <string name="language_system_default_sub">A telefon nyelvének használata</string>
     <string name="language_search_hint">Nyelvek keresése</string>
-    <string name="language_translation_note">A fordítások gépi úton készültek. Csak ezeket a nyelveket ellenőrizte ember: %1$s.</string>
+    <string name="language_translation_note">A fordítások gépi úton készültek. Ha segíteni szeretnél valamelyiken, nyisd meg ezt: Beállítások &gt; Forráskód, és szólj a fejlesztőknek.</string>
+    <string name="language_low_confidence">Alacsony megbízhatóság</string>
     <string name="language_unlisted_sub">A Kernen kívül beállítva, nincs ebben a listában</string>
     <string name="language_no_match">Nincs egyező nyelv</string>
     <string name="language_show_variants">A(z) %1$s regionális változatainak megjelenítése</string>

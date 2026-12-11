@@ -244,7 +244,9 @@
     <string name="language_system_default">Ivyisanzwe vya sisitemu</string>
     <string name="language_system_default_sub">Koresha ururimi rwa telefone</string>
     <string name="language_search_hint">Rondera indimi</string>
-    <string name="language_translation_note">Ivyahinduwe vyakozwe na mashini. Izi ndimi gusa nizo umuntu yasuzumye: %1$s.</string>
+    <string name="language_translation_note">Ivyahinduwe vyakozwe n\'imashini. Kugira ufashe ku kimwe, fungura Igenamiterere &gt; Kode y\'inkomoko maze umenyeshe abategura.</string>
+    <string name="language_low_confidence">Icizere gito</string>
+    <string name="language_low_confidence_note">Iyi ncamake yakozwe n\'imashini kandi irashobora gusomwa nabi mu bice bimwe. Ushobora guhindura ukaja mu Congereza igihe cose.</string>
     <string name="language_unlisted_sub">Vyashizweho hanze ya Kern, ntiviri kuri uru rutonde</string>
     <string name="language_no_match">Nta rurimi ruhuye</string>
     <string name="language_show_variants">Erekana ubundi buryo bw\'akarere ka %1$s</string>

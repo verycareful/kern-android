@@ -250,7 +250,8 @@
     <string name="language_system_default">Süsteemi vaikimisi</string>
     <string name="language_system_default_sub">Kasuta telefoni keelt</string>
     <string name="language_search_hint">Otsi keeli</string>
-    <string name="language_translation_note">Tõlked on masinloodud. Ainult need keeled on inimene üle vaadanud: %1$s.</string>
+    <string name="language_translation_note">Tõlked on masintõlked. Kui soovid mõnega aidata, ava Seaded &gt; Lähtekood ja anna arendajatele teada.</string>
+    <string name="language_low_confidence">Madal usaldusväärsus</string>
     <string name="language_unlisted_sub">Määratud Kernist väljaspool, pole selles loendis</string>
     <string name="language_no_match">Ükski keel ei vasta otsingule</string>
     <string name="language_show_variants">Näita keele %1$s piirkondlikke variante</string>

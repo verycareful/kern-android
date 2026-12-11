@@ -250,7 +250,8 @@
     <string name="language_system_default">Системанын демейкиси</string>
     <string name="language_system_default_sub">Телефондун тилин колдонуу</string>
     <string name="language_search_hint">Тилдерди издөө</string>
-    <string name="language_translation_note">Котормолор машина аркылуу түзүлгөн. Адам тарабынан текшерилген тилдер гана: %1$s.</string>
+    <string name="language_translation_note">Котормолор машина менен түзүлгөн. Бирине жардам бергиңиз келсе, Жөндөөлөр &gt; Булак коду бөлүмүн ачып, иштеп чыгуучуларга айтыңыз.</string>
+    <string name="language_low_confidence">Ишенимдүүлүгү төмөн</string>
     <string name="language_unlisted_sub">Kern-ден тышкары коюлган, бул тизмеде жок</string>
     <string name="language_no_match">Эч бир тил дал келбейт</string>
     <string name="language_show_variants">%1$s тилинин аймактык варианттарын көрсөтүү</string>

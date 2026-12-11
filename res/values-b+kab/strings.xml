@@ -250,7 +250,9 @@
     <string name="language_system_default">Amezwer n unagraw</string>
     <string name="language_system_default_sub">Seqdec tutlayt n tiliɣri</string>
     <string name="language_search_hint">Nadi tutlayin</string>
-    <string name="language_translation_note">Tisuqilin ttwaxedmant s tmacint. Tutlayin-agi kan i yettwasenqden s yiwen n umdan: %1$s.</string>
+    <string name="language_translation_note">Tisuqilin ttwaxedment s tmacint. I wakken ad tɛawneḍ deg yiwet, ldi Iɣewwaren &gt; Tangalt n uɣbalu syen ɣer inelfayen.</string>
+    <string name="language_low_confidence">Tukli meẓẓiyen</string>
+    <string name="language_low_confidence_note">Tasuqilt-a tella s tmacint, tezmer ad tettwaɣer ur nelhi ara deg kra n yiwen. Tzemreḍ ad tbeddleḍ ɣer teglizit anida tebɣiḍ.</string>
     <string name="language_unlisted_sub">Yettwasbadu deg berra n Kern, ulac-it deg wumuɣ</string>
     <string name="language_no_match">Ulac tutlayt yemṣadan</string>
     <string name="language_show_variants">Ssken tuggdiwin n tmurt n %1$s</string>

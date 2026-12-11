@@ -250,7 +250,8 @@
     <string name="language_system_default">Προεπιλογή συστήματος</string>
     <string name="language_system_default_sub">Χρήση της γλώσσας του τηλεφώνου</string>
     <string name="language_search_hint">Αναζήτηση γλωσσών</string>
-    <string name="language_translation_note">Οι μεταφράσεις έχουν παραχθεί από μηχανή. Μόνο αυτές οι γλώσσες έχουν ελεγχθεί από άνθρωπο: %1$s.</string>
+    <string name="language_translation_note">Οι μεταφράσεις είναι μηχανικές. Για να βοηθήσετε σε κάποια, ανοίξτε Ρυθμίσεις &gt; Πηγαίος κώδικας και ενημερώστε τους προγραμματιστές.</string>
+    <string name="language_low_confidence">Χαμηλή αξιοπιστία</string>
     <string name="language_unlisted_sub">Ορίστηκε εκτός του Kern, δεν υπάρχει σε αυτή τη λίστα</string>
     <string name="language_no_match">Καμία γλώσσα δεν ταιριάζει</string>
     <string name="language_show_variants">Εμφάνιση περιφερειακών παραλλαγών για %1$s</string>

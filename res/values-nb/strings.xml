@@ -250,7 +250,8 @@
     <string name="language_system_default">Systemstandard</string>
     <string name="language_system_default_sub">Bruk telefonens språk</string>
     <string name="language_search_hint">Søk etter språk</string>
-    <string name="language_translation_note">Oversettelsene er maskingenererte. Bare disse språkene er gjennomgått av et menneske: %1$s.</string>
+    <string name="language_translation_note">Oversettelsene er maskingenererte. Hvis du vil hjelpe med en, åpne Innstillinger &gt; Kildekode og si fra til utviklerne.</string>
+    <string name="language_low_confidence">Lav pålitelighet</string>
     <string name="language_unlisted_sub">Angitt utenfor Kern, ikke i denne listen</string>
     <string name="language_no_match">Ingen språk samsvarer</string>
     <string name="language_show_variants">Vis regionale varianter av %1$s</string>

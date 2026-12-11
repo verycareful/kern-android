@@ -244,7 +244,9 @@
     <string name="language_system_default">Sisitɛmu fɔlɔ</string>
     <string name="language_system_default_sub">Telefɔni kan baara kɛ</string>
     <string name="language_search_hint">Kanw ɲini</string>
-    <string name="language_translation_note">Kanna ɲɛfɔliw bɛ kɛ mashini fɛ. Kanw nin dɔrɔn ka da mɔgɔ fɛ: %1$s.</string>
+    <string name="language_translation_note">Kɔrɔfɔw bɛ kɛ mashinɛ fɛ. I ka dɛmɛ kɛ kelen na, Labɛnw &gt; Kodi sɔrɔyɔrɔ da yɛlɛ ka a fɔ yɛlɛmanbagaw ye.</string>
+    <string name="language_low_confidence">Dayɛlɛ dɔgɔmanin</string>
+    <string name="language_low_confidence_note">Nin kɔrɔfɔ in kɛra mashinɛ fɛ, a bɛ se ka kɛ ko a tɛ ye ka ɲɛ yɔrɔ dɔw la. I bɛ se ka u wuli angilɛkan na waati o waati.</string>
     <string name="language_unlisted_sub">A sigira Kern kɔfɛ, a tɛ nin lisi kɔnɔ</string>
     <string name="language_no_match">Kan si t\'a bɛn</string>
     <string name="language_show_variants">%1$s jamana cogoyaw jira</string>

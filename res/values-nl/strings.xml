@@ -250,7 +250,8 @@
     <string name="language_system_default">Systeemstandaard</string>
     <string name="language_system_default_sub">De taal van de telefoon gebruiken</string>
     <string name="language_search_hint">Talen zoeken</string>
-    <string name="language_translation_note">Vertalingen zijn machinaal gegenereerd. Alleen deze talen zijn door een persoon beoordeeld: %1$s.</string>
+    <string name="language_translation_note">De vertalingen zijn machinaal gemaakt. Wil je bij een helpen, open dan Instellingen &gt; Broncode en laat het de ontwikkelaars weten.</string>
+    <string name="language_low_confidence">Lage betrouwbaarheid</string>
     <string name="language_unlisted_sub">Buiten Kern ingesteld, niet in deze lijst</string>
     <string name="language_no_match">Geen taal gevonden</string>
     <string name="language_show_variants">Regionale varianten van %1$s tonen</string>

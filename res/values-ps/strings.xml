@@ -250,7 +250,8 @@
     <string name="language_system_default">د سیسټم ډیفالټ</string>
     <string name="language_system_default_sub">د تلیفون ژبه وکاروئ</string>
     <string name="language_search_hint">ژبې لټول</string>
-    <string name="language_translation_note">ژباړې په ماشیني ډول جوړ شوې دي. یوازې دغه ژبې د یو انسان لخوا کتل شوې دي: %1$s.</string>
+    <string name="language_translation_note">ژباړې په ماشین جوړې شوې دي. د یوې سره د مرستې لپاره تنظیمات &gt; سرچینې کوډ پرانیزئ او پراختیاکوونکو ته ووایاست.</string>
+    <string name="language_low_confidence">ټیټ باور</string>
     <string name="language_unlisted_sub">له Kern بهر ټاکل شوې، په دې لیست کې نشته</string>
     <string name="language_no_match">هېڅ ژبه نه ورته کېږي</string>
     <string name="language_show_variants">د %1$s سیمه ایز ډولونه ښودل</string>

@@ -250,7 +250,8 @@
     <string name="language_system_default">Համակարգի լռելյայն</string>
     <string name="language_system_default_sub">Օգտագործել հեռախոսի լեզուն</string>
     <string name="language_search_hint">Որոնել լեզուներ</string>
-    <string name="language_translation_note">Թարգմանություններն ստեղծված են մեքենայի կողմից։ Միայն այս լեզուներն են վերանայվել մարդու կողմից՝ %1$s։</string>
+    <string name="language_translation_note">Թարգմանությունները ստեղծվել են մեքենայով։ Որևէ մեկի հարցում օգնելու համար բացեք Կարգավորումներ &gt; Սկզբնական կոդ և տեղեկացրեք մշակողներին։</string>
+    <string name="language_low_confidence">Ցածր հուսալիություն</string>
     <string name="language_unlisted_sub">Սահմանված է Kern-ից դուրս, այս ցանկում չկա</string>
     <string name="language_no_match">Ոչ մի լեզու չի համընկնում</string>
     <string name="language_show_variants">Ցույց տալ %1$s-ի տարածաշրջանային տարբերակները</string>

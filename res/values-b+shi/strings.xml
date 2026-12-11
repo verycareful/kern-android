@@ -256,7 +256,13 @@
     <string name="language_system_default">ⴰⵎⵣⵡⵔ ⵏ ⵓⵏⴰⴳⵔⴰⵡ</string>
     <string name="language_system_default_sub">ⵙⵇⴷⵛ ⵜⵓⵜⵍⴰⵢⵜ ⵏ ⵜⵉⵍⵉⵖⵔⵉ</string>
     <string name="language_search_hint">ⵏⴰⴷⵉ ⵜⵓⵜⵍⴰⵢⵉⵏ</string>
-    <string name="language_translation_note">ⵜⵉⵙⵓⵇⵉⵍⵉⵏ ⵜⵜⵡⴰⵅⴷⵎⴰⵏⵜ ⵙ ⵜⵎⴰⵛⵉⵏⵜ. ⵜⵓⵜⵍⴰⵢⵉⵏ-ⴰⴳⵉ ⴽⴰⵏ ⵉ ⵢⵜⵜⵡⴰⵙⵏⵇⴷⵏ ⵙ ⵢⵉⵡⵏ ⵏ ⵓⵎⴷⴰⵏ: %1$s.</string>
+    <string name="language_translation_note">ⵜⵉⵙⵓⵖⵍⵉⵏ ⵜⵜⵓⵙⵏⴼⵍⵏ ⵙ ⵜⵎⴰⵛⵉⵏⵜ. ⵉ ⵜⵉⵡⵉⵔⵉ, ⵙⵙⵏ ⵉⵖⵡⵡⴰⵔⵏ &gt; ⵜⴰⵏⴳⴰⵍⵜ ⵏ ⵓⵖⴱⴰⵍⵓ ⴷ ⵙⵙⵏⵍⵎⴷ ⵉ ⵉⵏⵎⵍⴰⵢⵏ.</string>
+    <string name="language_low_confidence">ⵜⵉⴼⵓⵜⵉ ⵜⴰⵎⵥⵥⵉⵢⵜ</string>
+    <string name="language_low_confidence_note">ⴰⵙⵓⵖⵍ ⴰⴷ ⵜⵜⵓⵙⵏⴼⵍ ⵙ ⵜⵎⴰⵛⵉⵏⵜ ⵓⵔ ⵢⵏⵏⵉ ⴰⴷ ⵉⵍⵍⵉ ⵉⵙⵎⵓⵏⵏ ⵙ ⵜⵓⵍⴰⵡⵉⵏ. ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵙⵓⵖⵍⴷ ⵖⵔ ⵜⵏⴳⵍⵉⵣⵜ ⴳ ⵓⴳⴰⵔ ⵏ ⵜⵉⴼⵓⵜⵉ.</string>
+    <string name="low_confidence_title">Kern ⵙ %1$s</string>
+    <string name="low_confidence_body">ⴰⴹⵕⵉⵚ ⵏ Kern ⵙ %1$s ⵜⵜⵓⵙⵏⴼⵍ ⵙ ⵜⵎⴰⵛⵉⵏⵜ ⵓⵔ ⵢⵏⵏⵉ ⴰⴷ ⵉⵍⵍⵉ ⵉⵙⵎⵓⵏⵏ ⵙ ⵜⵓⵍⴰⵡⵉⵏ. ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⴰⵙⵙⵓⵍⴷ ⵏⵖ ⴰⴷ ⵜⵙⵙⵎⵔⵙⴷ ⵜⴰⵏⴳⵍⵉⵣⵜ. ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵙⵓⴼⵖⴷ ⴳ ⵓⴳⴰⵔ ⵏ ⵜⵉⴼⵓⵜⵉ ⴳ ⵉⵖⵡⵡⴰⵔⵏ &gt; ⵜⵓⵜⵍⴰⵢⵜ.</string>
+    <string name="low_confidence_keep">ⵙⵙⵓⵍ %1$s</string>
+    <string name="low_confidence_english">ⵙⵙⵎⵔⵙ ⵜⴰⵏⴳⵍⵉⵣⵜ</string>
     <string name="language_unlisted_sub">ⵢⵜⵜⵡⴰⵙⴱⴰⴷⵓ ⴷⴳ ⴱⵔⵔⴰ ⵏ Kern, ⵓⵍⴰⵛ-ⵉⵜ ⴷⴳ ⵡⵓⵎⵓⵖ</string>
     <string name="language_no_match">ⵓⵍⴰⵛ ⵜⵓⵜⵍⴰⵢⵜ ⵢⵎⵚⴰⴷⴰⵏ</string>
     <string name="language_show_variants">ⵙⵙⴽⵏ ⵜⵓⴳⴳⴷⵉⵡⵉⵏ ⵏ ⵜⵎⵓⵔⵜ ⵏ %1$s</string>

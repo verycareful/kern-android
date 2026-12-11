@@ -262,7 +262,8 @@
     <string name="language_system_default">Сістэмная па змаўчанні</string>
     <string name="language_system_default_sub">Выкарыстоўваць мову тэлефона</string>
     <string name="language_search_hint">Пошук моў</string>
-    <string name="language_translation_note">Пераклады створаны машынай. Толькі гэтыя мовы праверыў чалавек: %1$s.</string>
+    <string name="language_translation_note">Пераклады створаны машынай. Каб дапамагчы з адным, адкрыйце Налады &gt; Зыходны код і паведаміце распрацоўшчыкам.</string>
+    <string name="language_low_confidence">Нізкая надзейнасць</string>
     <string name="language_unlisted_sub">Усталявана па-за Kern, няма ў гэтым спісе</string>
     <string name="language_no_match">Няма адпаведных моў</string>
     <string name="language_show_variants">Паказаць рэгіянальныя варыянты мовы %1$s</string>

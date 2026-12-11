@@ -34,6 +34,7 @@ object AppLocale {
 
     private const val PREFS_NAME = "kern_language"
     private const val KEY_TAG = "language_tag"
+    private const val KEY_LOW_CONFIDENCE_ANSWERED = "low_confidence_answered"
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
     private fun hasSystemPerAppLocale(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -77,6 +78,15 @@ object AppLocale {
         val configuration = Configuration(base.resources.configuration)
         configuration.setLocales(locales)
         return base.createConfigurationContext(configuration)
+    }
+
+    /** The tag of the language the person last answered the low confidence question for, or empty. */
+    fun lowConfidenceAnswered(context: Context): String =
+        preferences(context).getString(KEY_LOW_CONFIDENCE_ANSWERED, "").orEmpty()
+
+    /** Records that the low confidence question was answered for the language [tag]. */
+    fun answerLowConfidence(context: Context, tag: String) {
+        preferences(context).edit().putString(KEY_LOW_CONFIDENCE_ANSWERED, tag).apply()
     }
 
     /**

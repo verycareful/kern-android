@@ -244,7 +244,9 @@
     <string name="language_system_default">Ibisanzwe bya sisitemu</string>
     <string name="language_system_default_sub">Koresha ururimi rwa telefone</string>
     <string name="language_search_hint">Shakisha indimi</string>
-    <string name="language_translation_note">Ibisobanuro byakozwe na mashini. Izi ndimi gusa nizo umuntu yasuzumye: %1$s.</string>
+    <string name="language_translation_note">Ibisobanuro byakozwe n\'imashini. Kugira ngo ufashe ku kimwe, fungura Igenamiterere &gt; Kode y\'inkomoko ubwire abakora porogaramu.</string>
+    <string name="language_low_confidence">Icyizere gike</string>
+    <string name="language_low_confidence_note">Ibi bisobanuro byakozwe n\'imashini kandi bishobora gusomwa nabi mu bice bimwe. Ushobora guhindukira ugakoresha Icyongereza igihe cyose.</string>
     <string name="language_unlisted_sub">Byashyizweho hanze ya Kern, ntibiri kuri uru rutonde</string>
     <string name="language_no_match">Nta rurimi ruhuye</string>
     <string name="language_show_variants">Erekana ubundi buryo bw\'akarere ka %1$s</string>

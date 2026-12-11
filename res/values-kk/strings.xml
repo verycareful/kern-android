@@ -250,7 +250,8 @@
     <string name="language_system_default">Жүйелік әдепкі</string>
     <string name="language_system_default_sub">Телефон тілін пайдалану</string>
     <string name="language_search_hint">Тілдерді іздеу</string>
-    <string name="language_translation_note">Аудармалар машинамен жасалған. Тек мына тілдерді адам тексерген: %1$s.</string>
+    <string name="language_translation_note">Аудармалар машинамен жасалған. Біреуіне көмектесу үшін Параметрлер &gt; Бастапқы код бөлімін ашып, әзірлеушілерге хабарлаңыз.</string>
+    <string name="language_low_confidence">Сенімділігі төмен</string>
     <string name="language_unlisted_sub">Kern сыртында орнатылған, бұл тізімде жоқ</string>
     <string name="language_no_match">Сәйкес тіл жоқ</string>
     <string name="language_show_variants">%1$s тілінің аймақтық нұсқаларын көрсету</string>

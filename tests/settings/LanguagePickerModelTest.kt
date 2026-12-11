@@ -2,7 +2,6 @@ package dev.kern.settings
 
 import dev.kern.i18n.AppLocale
 import dev.kern.i18n.Languages
-import dev.kern.i18n.ReviewTier
 import java.text.Collator
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -141,9 +140,34 @@ class LanguagePickerModelTest {
     }
 
     @Test
-    fun `the reviewed languages named in the note come from the registry`() {
-        val expected = Languages.all.filter { it.review == ReviewTier.REVIEWED }.map { it.englishName }
-        assertEquals(expected, model().reviewedNames)
+    fun `a language with a caveat carries the low confidence marker, and so do its variants`() {
+        val state = state()
+        assertTrue(state.entry("gil").option.lowConfidence)
+        assertTrue(state.entry("ay").option.lowConfidence)
+        val quechua = state.entry("quz")
+        assertTrue(quechua.variants.isNotEmpty())
+        assertTrue(quechua.variants.all { it.lowConfidence })
+    }
+
+    @Test
+    fun `a language with no caveat carries no marker`() {
+        val state = state()
+        assertFalse(state.entry("de").option.lowConfidence)
+        assertFalse(state.entry("en").option.lowConfidence)
+        assertTrue(state.entry("en").variants.none { it.lowConfidence })
+    }
+
+    @Test
+    fun `the note about the interface language shows only when the interface is in a flagged language`() {
+        fun noteFor(tag: String) = LanguagePickerModel(
+            uiLocale = Locale.forLanguageTag(tag),
+            platformName = { "" },
+            likelyScript = ::likely,
+        ).state("", AppLocale.SYSTEM_DEFAULT, emptySet()).interfaceLowConfidence
+        assertTrue(noteFor("gil"))
+        assertTrue(noteFor("ay"))
+        assertFalse(noteFor("de"))
+        assertFalse(noteFor("en"))
     }
 
     @Test

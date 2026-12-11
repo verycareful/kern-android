@@ -250,7 +250,8 @@
     <string name="language_system_default">Chaguo-msingi la mfumo</string>
     <string name="language_system_default_sub">Tumia lugha ya simu</string>
     <string name="language_search_hint">Tafuta lugha</string>
-    <string name="language_translation_note">Tafsiri zimetengenezwa na mashine. Lugha hizi tu ndizo zimekaguliwa na mtu: %1$s.</string>
+    <string name="language_translation_note">Tafsiri zimetengenezwa na mashine. Ili kusaidia na moja, fungua Mipangilio &gt; Msimbo wa chanzo na uwaambie wasanidi.</string>
+    <string name="language_low_confidence">Imani ya chini</string>
     <string name="language_unlisted_sub">Imewekwa nje ya Kern, haipo kwenye orodha hii</string>
     <string name="language_no_match">Hakuna lugha inayolingana</string>
     <string name="language_show_variants">Onyesha aina za kikanda za %1$s</string>

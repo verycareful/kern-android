@@ -244,7 +244,8 @@
     <string name="language_system_default">Taunoa pūnaha</string>
     <string name="language_system_default_sub">Whakamahia te reo o te waea</string>
     <string name="language_search_hint">Rapua ngā reo</string>
-    <string name="language_translation_note">Nā te mīhini ngā whakamāoritanga. Ko ēnei reo anake kua arotakengia e te tangata: %1$s.</string>
+    <string name="language_translation_note">He mīhini te hanga i ngā whakamāoritanga. Hei āwhina i tētahi, whakatuwheratia te Ngā tautuhinga &gt; Waehere pūtake ka kōrero ki ngā kaihanga.</string>
+    <string name="language_low_confidence">Tino iti te whakawhirinaki</string>
     <string name="language_unlisted_sub">I tautuhia i waho o Kern, kāore i tēnei rārangi</string>
     <string name="language_no_match">Kāore he reo e ōrite ana</string>
     <string name="language_show_variants">Whakaatu i ngā rerekētanga ā-rohe o %1$s</string>

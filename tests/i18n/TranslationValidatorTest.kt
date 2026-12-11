@@ -255,4 +255,56 @@ class TranslationValidatorTest {
             assertTrue(language.tag, "other" in PluralRules.forLocale(language.locale).keywords)
         }
     }
+
+    private val tieredValidator = TranslationValidator(
+        listOf(
+            Language("de", "Latn", ReviewTier.MACHINE, "German", "Deutsch"),
+            Language("ay", "Latn", ReviewTier.LOW_CONFIDENCE, "Aymara", null),
+            Language("mg", "Latn", ReviewTier.LOWEST_CONFIDENCE, "Malagasy", null),
+        ),
+        tieredKeys = mapOf("caveat" to ReviewTier.LOW_CONFIDENCE, "popup" to ReviewTier.LOWEST_CONFIDENCE),
+    ) { PluralRules.forLocale(it).keywords }
+
+    private val tieredEnglish = folder("values", """
+        <string name="greeting">Hello</string>
+        <string name="caveat">Careful</string>
+        <string name="popup">Really careful</string>
+    """)
+
+    private fun tiered(name: String, vararg keys: String): ResourceFolder =
+        folder(name, keys.joinToString("") { "<string name=\"$it\">Text</string>" })
+
+    private fun tieredProblems(vararg folders: ResourceFolder) =
+        tieredValidator.validate(tieredEnglish, folders.toList()).map { Triple(it.folder, it.kind, it.key) }
+
+    @Test
+    fun `a key for flagged languages is not asked of an ordinary language`() {
+        assertEquals(emptyList<Any>(), tieredProblems(tiered("values-de", "greeting")))
+    }
+
+    @Test
+    fun `a language with low confidence carries the low key and not the lowest one`() {
+        assertEquals(emptyList<Any>(), tieredProblems(tiered("values-ay", "greeting", "caveat")))
+        assertEquals(
+            listOf(Triple("values-ay", Kind.MISSING_KEY, "caveat")),
+            tieredProblems(tiered("values-ay", "greeting")),
+        )
+    }
+
+    @Test
+    fun `a language with the lowest confidence carries both keys`() {
+        assertEquals(emptyList<Any>(), tieredProblems(tiered("values-mg", "greeting", "caveat", "popup")))
+        assertEquals(
+            listOf(Triple("values-mg", Kind.MISSING_KEY, "popup")),
+            tieredProblems(tiered("values-mg", "greeting", "caveat")),
+        )
+    }
+
+    @Test
+    fun `a key a language has no use for is refused there`() {
+        val problems = tieredValidator.validate(tieredEnglish, listOf(tiered("values-de", "greeting", "caveat")))
+        assertEquals(listOf(Kind.NOT_FOR_THIS_LANGUAGE), problems.map { it.kind })
+        val ay = tieredValidator.validate(tieredEnglish, listOf(tiered("values-ay", "greeting", "caveat", "popup")))
+        assertEquals(listOf(Kind.NOT_FOR_THIS_LANGUAGE), ay.map { it.kind })
+    }
 }

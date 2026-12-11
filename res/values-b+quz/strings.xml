@@ -244,7 +244,9 @@
     <string name="language_system_default">Sistemap rimaynin</string>
     <string name="language_system_default_sub">Telefonopa rimayninta llamk\'achiy</string>
     <string name="language_search_hint">Rimaykunata maskay</string>
-    <string name="language_translation_note">Tikrasqa rimaykunaqa makinawan ruwasqam. Kay rimaykunallatam runa qhawarqan: %1$s.</string>
+    <string name="language_translation_note">Tikrasqakunaqa makinawan rurasqa kanku. Huknintaq yanapanaykipaq, Ruwanakuna &gt; Source code kichay hinaspa rurakunaman willay.</string>
+    <string name="language_low_confidence">Pisi hunt\'asqa</string>
+    <string name="language_low_confidence_note">Kay tikrayqa makinawanmi ruwasqa, huk kaqkunapiqa mana allinchu ñawichasqa kanman. Munaspaykiqa Inlis simiman tikrayta atinki.</string>
     <string name="language_unlisted_sub">Kernmanta hawapi churasqa, kay listapi manan kanchu</string>
     <string name="language_no_match">Manan rimaypas kaqllachu</string>
     <string name="language_show_variants">%1$s rimaypa suyu rikch\'ayninkunata rikuchiy</string>

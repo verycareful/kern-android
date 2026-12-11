@@ -250,7 +250,8 @@
     <string name="language_system_default">सिस्टम डीफॉल्ट</string>
     <string name="language_system_default_sub">फोनची भाषा वापरा</string>
     <string name="language_search_hint">भाषा शोधा</string>
-    <string name="language_translation_note">भाषांतरे यंत्राने केली आहेत. फक्त या भाषा एखाद्या व्यक्तीने तपासल्या आहेत: %1$s.</string>
+    <string name="language_translation_note">भाषांतरे यंत्राद्वारे तयार केली आहेत. एखाद्यात मदत करण्यासाठी सेटिंग्ज &gt; स्रोत कोड उघडा आणि डेव्हलपर्सना सांगा.</string>
+    <string name="language_low_confidence">कमी विश्वासार्हता</string>
     <string name="language_unlisted_sub">Kern बाहेर सेट केली, या यादीत नाही</string>
     <string name="language_no_match">कोणतीही भाषा जुळत नाही</string>
     <string name="language_show_variants">%1$s चे प्रादेशिक प्रकार दाखवा</string>

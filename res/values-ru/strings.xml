@@ -262,7 +262,8 @@
     <string name="language_system_default">Как в системе</string>
     <string name="language_system_default_sub">Использовать язык телефона</string>
     <string name="language_search_hint">Поиск языков</string>
-    <string name="language_translation_note">Переводы сделаны машиной. Человек проверил только эти языки: %1$s.</string>
+    <string name="language_translation_note">Переводы созданы машиной. Чтобы помочь с каким-либо из них, откройте Настройки &gt; Исходный код и сообщите разработчикам.</string>
+    <string name="language_low_confidence">Низкая надёжность</string>
     <string name="language_unlisted_sub">Задан вне Kern, нет в этом списке</string>
     <string name="language_no_match">Нет подходящих языков</string>
     <string name="language_show_variants">Показать региональные варианты: %1$s</string>

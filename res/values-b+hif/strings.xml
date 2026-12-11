@@ -244,7 +244,8 @@
     <string name="language_system_default">System ka default</string>
     <string name="language_system_default_sub">Phone ki bhasa use karo</string>
     <string name="language_search_hint">Bhasa khojo</string>
-    <string name="language_translation_note">Translation machine se bana hai. Sirf ye bhasa kisi insaan ne dekhi hai: %1$s.</string>
+    <string name="language_translation_note">Anuvaad machine se bana hai. Koi ek mein madad karne ke liye Settings &gt; Source code kholo aur developers ko batao.</string>
+    <string name="language_low_confidence">Kam bharosa</string>
     <string name="language_unlisted_sub">Kern ke bahar set kiya, is list me nai hai</string>
     <string name="language_no_match">Koi bhasa mel nai khaati</string>
     <string name="language_show_variants">%1$s ke regional variant dikhao</string>

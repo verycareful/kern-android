@@ -244,7 +244,8 @@
     <string name="language_system_default">시스템 기본값</string>
     <string name="language_system_default_sub">휴대전화 언어 사용</string>
     <string name="language_search_hint">언어 검색</string>
-    <string name="language_translation_note">번역은 기계로 생성되었습니다. 다음 언어만 사람이 검토했습니다: %1$s.</string>
+    <string name="language_translation_note">번역은 기계가 생성했습니다. 번역 개선에 도움을 주시려면 설정 &gt; 소스 코드을(를) 열고 개발자에게 알려 주세요.</string>
+    <string name="language_low_confidence">신뢰도 낮음</string>
     <string name="language_unlisted_sub">Kern 밖에서 설정됨, 이 목록에 없음</string>
     <string name="language_no_match">일치하는 언어가 없습니다</string>
     <string name="language_show_variants">%1$s의 지역별 변형 보기</string>

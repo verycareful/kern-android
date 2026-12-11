@@ -250,7 +250,8 @@
     <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="language_system_default_sub">फ़ोन की भाषा का उपयोग करें</string>
     <string name="language_search_hint">भाषाएँ खोजें</string>
-    <string name="language_translation_note">अनुवाद मशीन से बनाए गए हैं। केवल इन भाषाओं को किसी व्यक्ति ने जाँचा है: %1$s।</string>
+    <string name="language_translation_note">अनुवाद मशीन से बने हैं। किसी में मदद करने के लिए सेटिंग &gt; सोर्स कोड खोलें और डेवलपर्स को बताएँ।</string>
+    <string name="language_low_confidence">कम भरोसा</string>
     <string name="language_unlisted_sub">Kern के बाहर सेट की गई, इस सूची में नहीं</string>
     <string name="language_no_match">कोई भाषा मेल नहीं खाती</string>
     <string name="language_show_variants">%1$s के क्षेत्रीय रूप दिखाएँ</string>

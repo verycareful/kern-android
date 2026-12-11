@@ -244,7 +244,9 @@
     <string name="language_system_default">Tulaga masani o le faiga</string>
     <string name="language_system_default_sub">Faʻaaoga le gagana o le telefoni</string>
     <string name="language_search_hint">Suʻe gagana</string>
-    <string name="language_translation_note">O faaliliuga e faia e masini. O nei gagana e naʻo ni tagata na iloilo: %1$s.</string>
+    <string name="language_translation_note">O faaliliuga e faia e le masini. Ina ia fesoasoani i se tasi, tatala le Faʻatulagaga &gt; Source code ma taʻu atu i le au atiaʻe.</string>
+    <string name="language_low_confidence">Le mautinoa tele</string>
+    <string name="language_low_confidence_note">Na faia lenei faaliliuga e le masini ma e ono le lelei le faitauina i nisi mea. E mafai ona e sui i le Igilisi i soo se taimi.</string>
     <string name="language_unlisted_sub">Ua tuʻu i fafo atu o Kern, e leai i lenei lisi</string>
     <string name="language_no_match">E leai se gagana e fetaui</string>
     <string name="language_show_variants">Faʻaali ituaiga o le itulagi o %1$s</string>

@@ -250,7 +250,8 @@
     <string name="language_system_default">Standarda pergalê</string>
     <string name="language_system_default_sub">Zimanê têlefonê bi kar bîne</string>
     <string name="language_search_hint">Zimanan bigere</string>
-    <string name="language_translation_note">Wergerên makîneyî ne. Tenê van zimanan mirov kontrol kiriye: %1$s.</string>
+    <string name="language_translation_note">Wergerên bi makîneyê hatine çêkirin. Ji bo alîkariya yekê, Mîheng &gt; Koda çavkaniyê veke û ji pêşdebiran re bêje.</string>
+    <string name="language_low_confidence">Pêbawerî kêm</string>
     <string name="language_unlisted_sub">Li derveyî Kern hatiye danîn, ne di vê lîsteyê de ye</string>
     <string name="language_no_match">Tu ziman li hev nayê</string>
     <string name="language_show_variants">Guhertoyên herêmî yên %1$s nîşan bide</string>

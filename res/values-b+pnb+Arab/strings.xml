@@ -244,7 +244,8 @@
     <string name="language_system_default">سسٹم ڈیفالٹ</string>
     <string name="language_system_default_sub">فون دی زبان ورتو</string>
     <string name="language_search_hint">زباناں لبھو</string>
-    <string name="language_translation_note">ترجمے مشین نے بنائے نیں۔ صرف ایہناں زباناں نوں کسے بندے نے ویکھیا اے: %1$s۔</string>
+    <string name="language_translation_note">ترجمے مشین نال بنائے گئے نیں۔ کسے وچ مدد لئی سیٹنگز &gt; سورس کوڈ کھولو تے ڈویلپرز نوں دسو۔</string>
+    <string name="language_low_confidence">گھٹ بھروسہ</string>
     <string name="language_unlisted_sub">Kern توں باہر مقرر کیتی گئی، ایس فہرست وچ نہیں</string>
     <string name="language_no_match">کوئی زبان نہیں ملدی</string>
     <string name="language_show_variants">%1$s دیاں علاقائی شکلاں ویکھو</string>

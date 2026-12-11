@@ -244,7 +244,13 @@
     <string name="language_system_default">System default</string>
     <string name="language_system_default_sub">Ouchais a tekoi er a phone</string>
     <string name="language_search_hint">Search a tekoi</string>
-    <string name="language_translation_note">A translations a ng machine-generated. A tekoi el mo ra el mla review er a chad: %1$s.</string>
+    <string name="language_translation_note">A tekoi er a ngerel a mla klou el ngar a masin. Me ngmo ngklel, mengelebed Settings &gt; Source code me mengerdelel a ngikel.</string>
+    <string name="language_low_confidence">Ng diak ngmeklel</string>
+    <string name="language_low_confidence_note">A tekoi er tia a mla klou el ngar a masin me ng mo diak el ngar a tekoi er ngii. Ke mo omuaichel er a English el mo ngii.</string>
+    <string name="low_confidence_title">Kern er a %1$s</string>
+    <string name="low_confidence_body">A tekoi er a Kern er a %1$s a mla klou el ngar a masin me ng mo diak el ngar a tekoi er ngii. Ke mo omuaichel er a English el mo ngii. Ke mo omuaichel er a Settings &gt; Tekoi.</string>
+    <string name="low_confidence_keep">Mei omuaichel er a %1$s</string>
+    <string name="low_confidence_english">Mei omuaichel er a English</string>
     <string name="language_unlisted_sub">Ng mla set er ngii a Kern, diak er tia a list</string>
     <string name="language_no_match">Ng diak a tekoi el ketmeklii</string>
     <string name="language_show_variants">Show a regional variants er a %1$s</string>

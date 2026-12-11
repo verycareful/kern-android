@@ -250,7 +250,8 @@
     <string name="language_system_default">Системийн анхдагч</string>
     <string name="language_system_default_sub">Утасны хэлийг ашиглах</string>
     <string name="language_search_hint">Хэл хайх</string>
-    <string name="language_translation_note">Орчуулгыг машин хийсэн. Зөвхөн эдгээр хэлийг хүн хянасан: %1$s.</string>
+    <string name="language_translation_note">Орчуулгыг машин үүсгэсэн. Аль нэгэнд нь тусалъя гэвэл Тохиргоо &gt; Эх код хэсгийг нээж, хөгжүүлэгчдэд мэдэгдээрэй.</string>
+    <string name="language_low_confidence">Найдвар багатай</string>
     <string name="language_unlisted_sub">Kern-ээс гадуур тохируулсан, энэ жагсаалтад байхгүй</string>
     <string name="language_no_match">Тохирох хэл алга</string>
     <string name="language_show_variants">%1$s хэлний бүс нутгийн хувилбаруудыг харуулах</string>

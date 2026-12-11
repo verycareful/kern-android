@@ -262,7 +262,8 @@
     <string name="language_system_default">Sistemos numatytoji</string>
     <string name="language_system_default_sub">Naudoti telefono kalbą</string>
     <string name="language_search_hint">Ieškoti kalbų</string>
-    <string name="language_translation_note">Vertimai sukurti automatiškai. Tik šias kalbas peržiūrėjo žmogus: %1$s.</string>
+    <string name="language_translation_note">Vertimai sugeneruoti mašina. Jei norite padėti su kuriuo nors, atidarykite Nustatymai &gt; Šaltinio kodas ir pasakykite kūrėjams.</string>
+    <string name="language_low_confidence">Mažas patikimumas</string>
     <string name="language_unlisted_sub">Nustatyta ne programoje Kern, nėra šiame sąraše</string>
     <string name="language_no_match">Nėra tinkamos kalbos</string>
     <string name="language_show_variants">Rodyti regioninius kalbos %1$s variantus</string>

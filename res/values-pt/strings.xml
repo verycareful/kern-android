@@ -256,7 +256,8 @@
     <string name="language_system_default">Padrão do sistema</string>
     <string name="language_system_default_sub">Usar o idioma do telefone</string>
     <string name="language_search_hint">Pesquisar idiomas</string>
-    <string name="language_translation_note">As traduções são geradas automaticamente. Apenas estes idiomas foram revisados por uma pessoa: %1$s.</string>
+    <string name="language_translation_note">As traduções são geradas por máquina. Para ajudar com alguma, abra Configurações &gt; Código-fonte e avise os desenvolvedores.</string>
+    <string name="language_low_confidence">Confiança baixa</string>
     <string name="language_unlisted_sub">Definido fora do Kern, não está nesta lista</string>
     <string name="language_no_match">Nenhum idioma corresponde</string>
     <string name="language_show_variants">Mostrar variantes regionais de %1$s</string>

@@ -262,7 +262,8 @@
     <string name="language_system_default">Privzeto sistema</string>
     <string name="language_system_default_sub">Uporabi jezik telefona</string>
     <string name="language_search_hint">Iskanje jezikov</string>
-    <string name="language_translation_note">Prevodi so strojni. Samo te jezike so pregledali ljudje: %1$s.</string>
+    <string name="language_translation_note">Prevodi so strojno ustvarjeni. Če želite pomagati pri kakšnem, odprite Nastavitve &gt; Izvorna koda in sporočite razvijalcem.</string>
+    <string name="language_low_confidence">Nizka zanesljivost</string>
     <string name="language_unlisted_sub">Nastavljeno zunaj aplikacije Kern, ni na tem seznamu</string>
     <string name="language_no_match">Noben jezik se ne ujema</string>
     <string name="language_show_variants">Pokaži regionalne različice: %1$s</string>

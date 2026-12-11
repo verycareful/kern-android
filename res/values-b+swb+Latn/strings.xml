@@ -244,7 +244,13 @@
     <string name="language_system_default">Chaguo-msingi la mfumo</string>
     <string name="language_system_default_sub">Tumia lugha ya simu</string>
     <string name="language_search_hint">Tafuta lugha</string>
-    <string name="language_translation_note">Tafsiri zimetengenezwa na mashine. Lugha hizi tu ndizo zimekaguliwa na mtu: %1$s.</string>
+    <string name="language_translation_note">Tafsiri zinatengenezwa na mashine. Ili kusaidia moja, fungua Mipangilio &gt; Msimbo wa chanzo na uwaambie watengenezaji.</string>
+    <string name="language_low_confidence">Imani ndogo</string>
+    <string name="language_low_confidence_note">Tafsiri hii ilitengenezwa na mashine na inaweza kusomeka vibaya mahali pengine. Unaweza kubadili kuwa Kiingereza wakati wowote.</string>
+    <string name="low_confidence_title">Kern kwa %1$s</string>
+    <string name="low_confidence_body">Maandishi ya Kern kwa %1$s yametafsiriwa na mashine na yanaweza kusomeka vibaya mahali pengine. Unaweza kuyaacha hivyo au kutumia Kiingereza. Unaweza kubadilisha hili wakati wowote katika Mipangilio &gt; Lugha.</string>
+    <string name="low_confidence_keep">Endelea na %1$s</string>
+    <string name="low_confidence_english">Tumia Kiingereza</string>
     <string name="language_unlisted_sub">Imewekwa nje ya Kern, haipo kwenye orodha hii</string>
     <string name="language_no_match">Hakuna lugha inayolingana</string>
     <string name="language_show_variants">Onyesha aina za kikanda za %1$s</string>

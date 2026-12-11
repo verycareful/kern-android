@@ -244,7 +244,9 @@
     <string name="language_system_default">Defo sistenm</string>
     <string name="language_system_default_sub">Servi lalang telefonn</string>
     <string name="language_search_hint">Rod lalang</string>
-    <string name="language_translation_note">Bann tradiksyon i fer par machin. Zis sa bann lalang i\'n ganny reviz par bann dimoun: %1$s.</string>
+    <string name="language_translation_note">Tradiksyon i fer par en machin. Pou ed avek en, ouver Paramet &gt; Kod sours e dir bann developer.</string>
+    <string name="language_low_confidence">Konfyans ba</string>
+    <string name="language_low_confidence_note">Sa tradiksyon i ete fer par en machin e i kapab lir pa bon dan serten landrwa. Ou kapab sanze an Angle nenport kan.</string>
     <string name="language_unlisted_sub">Fikse deor Kern, pa dan sa lalis</string>
     <string name="language_no_match">Okenn lalang pa koresponn</string>
     <string name="language_show_variants">Montre bann variant rezyonal pou: %1$s</string>

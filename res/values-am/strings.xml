@@ -250,7 +250,8 @@
     <string name="language_system_default">የስርዓት ነባሪ</string>
     <string name="language_system_default_sub">የስልኩን ቋንቋ ተጠቀም</string>
     <string name="language_search_hint">ቋንቋዎችን ፈልግ</string>
-    <string name="language_translation_note">ትርጉሞች በማሽን የተፈጠሩ ናቸው። በሰው የተገመገሙት እነዚህ ቋንቋዎች ብቻ ናቸው፦ %1$s።</string>
+    <string name="language_translation_note">ትርጉሞች በማሽን የተፈጠሩ ናቸው። አንዱን ለመርዳት ቅንብሮች &gt; የምንጭ ኮድ ይክፈቱ እና ለገንቢዎቹ ይንገሩ።</string>
+    <string name="language_low_confidence">ዝቅተኛ እምነት</string>
     <string name="language_unlisted_sub">ከKern ውጭ የተቀመጠ፣ በዚህ ዝርዝር ውስጥ የለም</string>
     <string name="language_no_match">ምንም ቋንቋ አይመሳሰልም</string>
     <string name="language_show_variants">የ%1$s ክልላዊ ልዩነቶችን አሳይ</string>

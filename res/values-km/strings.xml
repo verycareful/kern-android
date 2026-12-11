@@ -244,7 +244,9 @@
     <string name="language_system_default">លំនាំដើមរបស់ប្រព័ន្ធ</string>
     <string name="language_system_default_sub">ប្រើភាសារបស់ទូរសព្ទ</string>
     <string name="language_search_hint">ស្វែងរកភាសា</string>
-    <string name="language_translation_note">ការបកប្រែត្រូវបានបង្កើតដោយម៉ាស៊ីន។ មានតែភាសាទាំងនេះប៉ុណ្ណោះដែលត្រូវបានមនុស្សពិនិត្យ៖ %1$s។</string>
+    <string name="language_translation_note">ការបកប្រែត្រូវបានបង្កើតដោយម៉ាស៊ីន។ ដើម្បីជួយណាមួយ សូមបើក ការកំណត់ &gt; កូដប្រភព ហើយប្រាប់អ្នកអភិវឌ្ឍន៍។</string>
+    <string name="language_low_confidence">ទំនុកចិត្តទាប</string>
+    <string name="language_low_confidence_note">ការបកប្រែនេះត្រូវបានបង្កើតដោយម៉ាស៊ីន ហើយអាចអានឮចម្លែកក្នុងកន្លែងខ្លះ។ អ្នកអាចប្តូរទៅភាសាអង់គ្លេសបានគ្រប់ពេល។</string>
     <string name="language_unlisted_sub">កំណត់នៅខាងក្រៅ Kern មិនមានក្នុងបញ្ជីនេះទេ</string>
     <string name="language_no_match">គ្មានភាសាត្រូវគ្នាទេ</string>
     <string name="language_show_variants">បង្ហាញវ៉ារ្យ៉ង់តាមតំបន់នៃ %1$s</string>

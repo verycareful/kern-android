@@ -256,7 +256,8 @@
     <string name="language_system_default">ברירת המחדל של המערכת</string>
     <string name="language_system_default_sub">שימוש בשפת הטלפון</string>
     <string name="language_search_hint">חיפוש שפות</string>
-    <string name="language_translation_note">התרגומים נוצרו על ידי מכונה. רק השפות האלה נבדקו על ידי אדם: %1$s.</string>
+    <string name="language_translation_note">התרגומים נוצרו על ידי מכונה. כדי לעזור באחד מהם, פתחו את הגדרות &gt; קוד מקור ועדכנו את המפתחים.</string>
+    <string name="language_low_confidence">אמינות נמוכה</string>
     <string name="language_unlisted_sub">הוגדרה מחוץ ל-Kern, אינה ברשימה הזו</string>
     <string name="language_no_match">אין שפה תואמת</string>
     <string name="language_show_variants">הצג גרסאות אזוריות של %1$s</string>

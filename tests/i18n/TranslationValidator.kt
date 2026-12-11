@@ -49,6 +49,9 @@ internal data class TranslationProblem(val folder: String, val key: String?, val
 
         /** The app's name or a format name of the English text is missing or rewritten. */
         NAME_CHANGED,
+
+        /** A key meant only for languages of a lower confidence tier than this folder's. */
+        NOT_FOR_THIS_LANGUAGE,
     }
 
     override fun toString(): String = "$folder${key?.let { " $it" }.orEmpty()}: $kind: $detail"
@@ -75,25 +78,32 @@ internal data class ResourceFolder(val name: String, val files: Map<String, Stri
  * translatable key. A variant's folder carries only the keys whose text differs from its base
  * language, since Android falls back to the base folder for the rest.
  *
+ * A key in [tieredKeys] is only for the languages whose [ReviewTier] is that tier or a later one:
+ * those folders carry it, and every other language folder is refused it.
+ *
  * @param pluralCategories the plural categories (`one`, `few`, `other`) the platform's rules use
  *   for a locale.
  */
 internal class TranslationValidator(
     languages: List<Language>,
+    private val tieredKeys: Map<String, ReviewTier> = TIERED_KEYS,
     private val pluralCategories: (Locale) -> Set<String>,
 ) {
 
-    private data class Target(val tag: String, val complete: Boolean)
+    private data class Target(val tag: String, val complete: Boolean, val review: ReviewTier)
 
     private val targets: Map<String, Target> = buildMap {
         for (language in languages) {
-            put(folderName(language.tag), Target(language.tag, complete = true))
+            put(folderName(language.tag), Target(language.tag, complete = true, language.review))
             for (variant in language.variants) {
                 // A variant applied as its base language never reaches a folder of its own.
-                if (variant.appliedAs(language) == variant.tag) put(folderName(variant.tag), Target(variant.tag, complete = false))
+                if (variant.appliedAs(language) == variant.tag) put(folderName(variant.tag), Target(variant.tag, complete = false, language.review))
             }
         }
     }
+
+    /** True where [key] is meant for this folder's language. */
+    private fun Target.wants(key: String): Boolean = review >= (tieredKeys[key] ?: ReviewTier.MACHINE)
 
     private sealed interface Entry {
         val name: String
@@ -143,6 +153,8 @@ internal class TranslationValidator(
             }
             val source = englishByName[entry.name]
             when {
+                !target.wants(entry.name) ->
+                    report(entry.name, TranslationProblem.Kind.NOT_FOR_THIS_LANGUAGE, "only for languages of ${tieredKeys.getValue(entry.name)} or lower confidence")
                 source == null -> report(entry.name, TranslationProblem.Kind.EXTRA_KEY, "not in the English file")
                 source is StringEntry && !source.translatable ->
                     report(entry.name, TranslationProblem.Kind.UNTRANSLATABLE_KEY, "marked translatable=\"false\" in English")
@@ -154,7 +166,7 @@ internal class TranslationValidator(
         }
         if (target.complete) {
             for (source in english) {
-                if ((source !is StringEntry || source.translatable) && source.name !in seen) {
+                if ((source !is StringEntry || source.translatable) && target.wants(source.name) && source.name !in seen) {
                     report(source.name, TranslationProblem.Kind.MISSING_KEY, "not translated")
                 }
             }
@@ -337,6 +349,15 @@ internal class TranslationValidator(
         private val HEX4 = Regex("[0-9a-fA-F]{4}")
 
         /** The characters a backslash escapes in an Android string, `u` aside. */
+        /** The strings only some languages need: the notices about a translation's confidence. */
+        val TIERED_KEYS: Map<String, ReviewTier> = mapOf(
+            "language_low_confidence_note" to ReviewTier.LOW_CONFIDENCE,
+            "low_confidence_title" to ReviewTier.LOWEST_CONFIDENCE,
+            "low_confidence_body" to ReviewTier.LOWEST_CONFIDENCE,
+            "low_confidence_keep" to ReviewTier.LOWEST_CONFIDENCE,
+            "low_confidence_english" to ReviewTier.LOWEST_CONFIDENCE,
+        )
+
         private const val ESCAPED = "'\"\\@?nt"
 
         /** The only two or three letter qualifier that is not a language. */

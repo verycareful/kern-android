@@ -244,7 +244,9 @@
     <string name="language_system_default">Standa blong sistem</string>
     <string name="language_system_default_sub">Yusum lanwis blong foun</string>
     <string name="language_search_hint">Faenem ol lanwis</string>
-    <string name="language_translation_note">Ol transleisen oli mekem wetem masin. Ol lanwis ia nomo wan man i jekem: %1$s.</string>
+    <string name="language_translation_note">Ol tanis oli kam long masin. Sapos yu wantem halpem wanwan, open Seting &gt; Sos kod mo talem ol man we oli mekem.</string>
+    <string name="language_low_confidence">Hop i smol</string>
+    <string name="language_low_confidence_note">Tanis ia i kam long masin, mo i save no gud long sam ples. Yu save jenisim i go long Inglis eni taem.</string>
     <string name="language_unlisted_sub">I setem aotsaed long Kern, i no stap long lis ia</string>
     <string name="language_no_match">Nogat lanwis i semmak</string>
     <string name="language_show_variants">Soem ol rijonal vesen blong %1$s</string>

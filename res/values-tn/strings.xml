@@ -250,7 +250,9 @@
     <string name="language_system_default">Se se tlwaelegileng sa sisteme</string>
     <string name="language_system_default_sub">Dirisa puo ya mogala</string>
     <string name="language_search_hint">Batla dipuo</string>
-    <string name="language_translation_note">Dipolelo di dirilwe ke metšhine. Ke dipuo tseno fela tse di tlhatlhobilweng ke motho: %1$s.</string>
+    <string name="language_translation_note">Dipopo di dirilwe ke motšhine. Go thusa ka nngwe, bula Dipeakanyo &gt; Khoutu ya motswedi mme o bolelele bahlami.</string>
+    <string name="language_low_confidence">Tshepo e e kwa tlase</string>
+    <string name="language_low_confidence_note">Phetolelo eno e dirilwe ke motšhine mme e ka nna ya balega ka tsela e e sa siamang mo mafelong a mangwe. O ka fetolela mo Sekgoa nako nngwe le nngwe.</string>
     <string name="language_unlisted_sub">E beilwe kwa ntle ga Kern, ga e mo lenaneong leno</string>
     <string name="language_no_match">Ga go na puo e e tsamaelanang</string>
     <string name="language_show_variants">Bontsha mefuta ya kgaolo ya %1$s</string>

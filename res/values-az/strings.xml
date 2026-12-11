@@ -250,7 +250,8 @@
     <string name="language_system_default">Sistem standartı</string>
     <string name="language_system_default_sub">Telefonun dilindən istifadə et</string>
     <string name="language_search_hint">Dil axtar</string>
-    <string name="language_translation_note">Tərcümələr maşın tərəfindən yaradılıb. Yalnız bu dillər insan tərəfindən yoxlanılıb: %1$s.</string>
+    <string name="language_translation_note">Tərcümələr maşın tərəfindən yaradılıb. Birinə kömək etmək üçün Ayarlar &gt; Mənbə kodu bölməsini açıb tərtibatçılara bildirin.</string>
+    <string name="language_low_confidence">Aşağı etibarlılıq</string>
     <string name="language_unlisted_sub">Kern-dən kənarda təyin edilib, bu siyahıda yoxdur</string>
     <string name="language_no_match">Heç bir dil uyğun gəlmir</string>
     <string name="language_show_variants">%1$s dilinin regional variantlarını göstər</string>

@@ -5,16 +5,19 @@ import java.util.Locale
 /** The direction a language is written in. */
 enum class TextDirection { LTR, RTL }
 
-/** How far the text of a language has been checked. */
+/**
+ * How far the machine translation of a language can be trusted. The tiers are ordered: a later
+ * one carries every caveat of the earlier ones.
+ */
 enum class ReviewTier {
-    /** Read by a person who knows the language. */
-    REVIEWED,
-
-    /** Machine translated, for a language with plenty of written material to learn from. */
+    /** Machine translated, with no caveat beyond that. The source language English is here too. */
     MACHINE,
 
-    /** Machine translated, for a language with little written material: more likely to read oddly. */
-    MACHINE_LOW,
+    /** The picker marks the language, and the language screen says the text may read oddly. */
+    LOW_CONFIDENCE,
+
+    /** As [LOW_CONFIDENCE], and a phone set to the language is asked once whether to keep it. */
+    LOWEST_CONFIDENCE,
 }
 
 /**

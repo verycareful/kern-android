@@ -274,7 +274,8 @@
     <string name="language_system_default">لغة النظام</string>
     <string name="language_system_default_sub">استخدام لغة الهاتف</string>
     <string name="language_search_hint">البحث عن لغة</string>
-    <string name="language_translation_note">الترجمات مُولَّدة آليًا. راجع شخصٌ هذه اللغات فقط: %1$s.</string>
+    <string name="language_translation_note">الترجمات مُولَّدة آليًا. للمساعدة في إحداها، افتح الإعدادات &gt; الشيفرة المصدرية وأخبر المطورين.</string>
+    <string name="language_low_confidence">ثقة منخفضة</string>
     <string name="language_unlisted_sub">ضُبطت خارج Kern، وليست في هذه القائمة</string>
     <string name="language_no_match">لا توجد لغة مطابقة</string>
     <string name="language_show_variants">إظهار الأشكال الإقليمية للغة %1$s</string>

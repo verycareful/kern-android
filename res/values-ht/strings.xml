@@ -244,7 +244,8 @@
     <string name="language_system_default">Default sistèm nan</string>
     <string name="language_system_default_sub">Sèvi ak lang telefòn lan</string>
     <string name="language_search_hint">Chèche lang</string>
-    <string name="language_translation_note">Tradiksyon yo fèt pa machin. Se sèlman lang sa yo yon moun revize: %1$s.</string>
+    <string name="language_translation_note">Se machin ki fè tradiksyon yo. Pou ede ak youn, louvri Paramèt &gt; Kòd sous epi di devlopè yo.</string>
+    <string name="language_low_confidence">Konfyans ba</string>
     <string name="language_unlisted_sub">Defini deyò Kern, pa nan lis sa a</string>
     <string name="language_no_match">Pa gen lang ki koresponn</string>
     <string name="language_show_variants">Montre varyant rejyonal %1$s</string>

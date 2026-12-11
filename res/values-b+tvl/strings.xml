@@ -244,7 +244,13 @@
     <string name="language_system_default">Masani a te sisitemi</string>
     <string name="language_system_default_sub">Fakaoga te gagana o te telefoni</string>
     <string name="language_search_hint">Sue gagana</string>
-    <string name="language_translation_note">A faaliliuga ne faia e te masini. Ko gagana nei fua ne siaki e se tagata: %1$s.</string>
+    <string name="language_translation_note">Fakaliliuga e fai ne masini. Ke fesoasoani ki te tasi, mafai Seti &gt; Koti puna kae fai atu ki tino fai polokalame.</string>
+    <string name="language_low_confidence">Fakamaoni maulalo</string>
+    <string name="language_low_confidence_note">Ne fai a fakaliliuga tenei ki se masini kae e mafai o se fakamaoni i nisi mea. E mafai tou fakasolo atu ki te Peletania i so se taimi.</string>
+    <string name="low_confidence_title">Kern i te %1$s</string>
+    <string name="low_confidence_body">Ne fai a fakaliliuga a Kern i te %1$s ki se masini kae e mafai o se fakamaoni i nisi mea. E mafai tou fakatumau atu io me fakaoga te Peletania. E mafai tou fakasolo atu i so se taimi i Seti &gt; Gagana.</string>
+    <string name="low_confidence_keep">Fakatumau %1$s</string>
+    <string name="low_confidence_english">Fakaoga te Peletania</string>
     <string name="language_unlisted_sub">Ne fakatulaga i fafo o Kern, e se i te lisi tenei</string>
     <string name="language_no_match">Se gagana e fakafetaui</string>
     <string name="language_show_variants">Fakaasi a tulaga fakafeituga o %1$s</string>

@@ -250,7 +250,13 @@
     <string name="language_system_default">Zwa sisiteme</string>
     <string name="language_system_default_sub">Shumisa luambo lwa foni</string>
     <string name="language_search_hint">Ṱoḓa nyambo</string>
-    <string name="language_translation_note">Mashumisele a dzinyambo o itwa nga mushini. Ndi nyambo idzi fhedzi dzo sedzuluswaho nga muthu: %1$s.</string>
+    <string name="language_translation_note">Mbekanyamaipfi dzo itwa nga mushini. U thusa nga yau, vulani Zwiṋetshedzo &gt; Khoudu ya mvelaphanda ni vha vhudze vhaitei.</string>
+    <string name="language_low_confidence">Fulufhelo la fhasi</string>
+    <string name="language_low_confidence_note">Mbekanyamaipfi iyi yo itwa nga mushini nahone i nga vha i sa fani zwavhuḓi fhethu huṅwe. Ni nga shandukisa ni ya kha English tshifhinga tshihulwane.</string>
+    <string name="low_confidence_title">Kern nga %1$s</string>
+    <string name="low_confidence_body">Mbekanyamaipfi dza Kern nga %1$s dzo itwa nga mushini nahone dzi nga vha dzi sa fani zwavhuḓi fhethu huṅwe. Ni nga dzi sia nga u no ya kana ni shumisa English. Ni nga shandukisa tshifhinga tshihulwane kha Zwiṋetshedzo &gt; Luambo.</string>
+    <string name="low_confidence_keep">Dzula na %1$s</string>
+    <string name="low_confidence_english">Shumisa English</string>
     <string name="language_unlisted_sub">Yo vhekanywa nnda ha Kern, a i kha uyu mutevhe</string>
     <string name="language_no_match">A hu na luambo lu linganaho</string>
     <string name="language_show_variants">Sumbedza nḓila dza vhupo dza %1$s</string>

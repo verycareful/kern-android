@@ -250,7 +250,13 @@
     <string name="language_system_default">Amezwer n unagraw</string>
     <string name="language_system_default_sub">Seqdec tutlayt n tiliɣri</string>
     <string name="language_search_hint">Nadi tutlayin</string>
-    <string name="language_translation_note">Tisuqilin ttwaxedmant s tmacint. Tutlayin-agi kan i yettwasenqden s yiwen n umdan: %1$s.</string>
+    <string name="language_translation_note">Tisuqilin ttwaxedmant s tmacint. I wakken ad tɛawnḍ deg yiwen, ldi Iɣewwaren &gt; Tangalt n uɣbalu syen ssiwl i inelfayen.</string>
+    <string name="language_low_confidence">Tukli meẓẓiyen</string>
+    <string name="language_low_confidence_note">Tasuqilt-a ttwaxdem s tmacint u izmer ad ur d-tettwaɣer ara akken ilaq deg kra n yiwen. Tzemreḍ ad tbeddleḍ ɣer teglizit nnig yiwen n wakud.</string>
+    <string name="low_confidence_title">Kern s %1$s</string>
+    <string name="low_confidence_body">Aḍris n Kern s %1$s yettwasuqqel s tmacint u izmer ad ur d-yettwaɣer ara akken ilaq deg kra n yiwen. Tzemreḍ ad tǧǧeḍ neɣ ad tseqdceḍ taglizit. Tzemreḍ ad tbeddleḍ ɣef kra n wakud deg Iɣewwaren &gt; Tutlayt.</string>
+    <string name="low_confidence_keep">Ǧǧ %1$s</string>
+    <string name="low_confidence_english">Seqdec taglizit</string>
     <string name="language_unlisted_sub">Yettwasbadu deg berra n Kern, ulac-it deg wumuɣ</string>
     <string name="language_no_match">Ulac tutlayt yemṣadan</string>
     <string name="language_show_variants">Ssken tuggdiwin n tmurt n %1$s</string>

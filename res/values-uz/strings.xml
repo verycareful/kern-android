@@ -250,7 +250,8 @@
     <string name="language_system_default">Tizim tili</string>
     <string name="language_system_default_sub">Telefon tilidan foydalanish</string>
     <string name="language_search_hint">Tillarni qidirish</string>
-    <string name="language_translation_note">Tarjimalar mashina yordamida yaratilgan. Faqat shu tillar inson tomonidan tekshirilgan: %1$s.</string>
+    <string name="language_translation_note">Tarjimalar mashina tomonidan yaratilgan. Biriga yordam berish uchun Sozlamalar &gt; Manba kodi bo‘limini ochib, dasturchilarga ayting.</string>
+    <string name="language_low_confidence">Ishonchlilik past</string>
     <string name="language_unlisted_sub">Kern tashqarisida oʻrnatilgan, bu roʻyxatda yoʻq</string>
     <string name="language_no_match">Mos keladigan til yoʻq</string>
     <string name="language_show_variants">%1$s tilining mintaqaviy variantlarini koʻrsatish</string>

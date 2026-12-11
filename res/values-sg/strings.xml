@@ -244,7 +244,13 @@
     <string name="language_system_default">Yângâ tî système</string>
     <string name="language_system_default_sub">Sara na yângâ tî telefone</string>
     <string name="language_search_hint">Wara yângâ</string>
-    <string name="language_translation_note">Âtraduction ayeke tî machine. Gï âyângâ so a bâ ni tî zo: %1$s.</string>
+    <string name="language_translation_note">Atërëzo ni asara na mašin. Ti mû maboko na ndö ti mbeni, zi Paramètre &gt; Code source na tene na azo so asara programme.</string>
+    <string name="language_low_confidence">Bê-ti-mbeni so ake</string>
+    <string name="language_low_confidence_note">A sara atërëzo so na mašin, na lo yeke nga ti sara so a lingbi ti kiri na yâ ti tënë. Mo lingbi ti kiri na anglais na ngbii.</string>
+    <string name="low_confidence_title">Kern na %1$s</string>
+    <string name="low_confidence_body">Atënë ti Kern na %1$s asara na mašin, na lo lingbi ti sara so a lingbi ti kiri na yâ ti tënë. Mo lingbi ti bâ lo nga ti sara ni na anglais. Mo lingbi ti sigi ni na ngbii na Paramètre &gt; Yângâ.</string>
+    <string name="low_confidence_keep">Bâ %1$s</string>
+    <string name="low_confidence_english">Sara na anglais</string>
     <string name="language_unlisted_sub">A sara ni na gigi tî Kern, ayeke na yâ tî liste so pëpe</string>
     <string name="language_no_match">Yângâ ayeke tî ni pëpe</string>
     <string name="language_show_variants">Fa âvariante tî région tî %1$s</string>

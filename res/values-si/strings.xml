@@ -250,7 +250,8 @@
     <string name="language_system_default">පද්ධති පෙරනිමිය</string>
     <string name="language_system_default_sub">දුරකථනයේ භාෂාව භාවිත කරන්න</string>
     <string name="language_search_hint">භාෂා සොයන්න</string>
-    <string name="language_translation_note">පරිවර්තන යන්ත්‍රයෙන් සාදා ඇත. පුද්ගලයන් විසින් සමාලෝචනය කර ඇත්තේ මෙම භාෂා පමණි: %1$s.</string>
+    <string name="language_translation_note">පරිවර්තන යන්ත්‍රයෙන් සාදා ඇත. එකක් සඳහා උදව් කිරීමට සැකසීම් &gt; මූලාශ්‍ර කේතය විවෘත කර සංවර්ධකයින්ට කියන්න.</string>
+    <string name="language_low_confidence">අඩු විශ්වාසය</string>
     <string name="language_unlisted_sub">Kern ට පිටතින් සකසා ඇත, මෙම ලැයිස්තුවේ නැත</string>
     <string name="language_no_match">ගැළපෙන භාෂාවක් නැත</string>
     <string name="language_show_variants">%1$s හි ප්‍රාදේශීය ප්‍රභේද පෙන්වන්න</string>

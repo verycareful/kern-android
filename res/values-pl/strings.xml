@@ -262,7 +262,8 @@
     <string name="language_system_default">Domyślny systemowy</string>
     <string name="language_system_default_sub">Użyj języka telefonu</string>
     <string name="language_search_hint">Szukaj języków</string>
-    <string name="language_translation_note">Tłumaczenia są generowane maszynowo. Tylko te języki zostały sprawdzone przez człowieka: %1$s.</string>
+    <string name="language_translation_note">Tłumaczenia są generowane maszynowo. Aby pomóc przy którymś, otwórz Ustawienia &gt; Kod źródłowy i powiadom twórców.</string>
+    <string name="language_low_confidence">Niska wiarygodność</string>
     <string name="language_unlisted_sub">Ustawiony poza Kern, nie ma go na tej liście</string>
     <string name="language_no_match">Żaden język nie pasuje</string>
     <string name="language_show_variants">Pokaż warianty regionalne: %1$s</string>

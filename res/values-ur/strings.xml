@@ -250,7 +250,8 @@
     <string name="language_system_default">سسٹم کی ڈیفالٹ</string>
     <string name="language_system_default_sub">فون کی زبان استعمال کریں</string>
     <string name="language_search_hint">زبانیں تلاش کریں</string>
-    <string name="language_translation_note">ترجمے مشین سے بنائے گئے ہیں۔ صرف ان زبانوں کا کسی انسان نے جائزہ لیا ہے: %1$s۔</string>
+    <string name="language_translation_note">ترجمے مشین نے بنائے ہیں۔ کسی میں مدد کرنے کے لیے ترتیبات &gt; سورس کوڈ کھولیں اور ڈویلپرز کو بتائیں۔</string>
+    <string name="language_low_confidence">کم اعتبار</string>
     <string name="language_unlisted_sub">Kern سے باہر مقرر کی گئی، اس فہرست میں نہیں</string>
     <string name="language_no_match">کوئی زبان میل نہیں کھاتی</string>
     <string name="language_show_variants">%1$s کی علاقائی اقسام دکھائیں</string>

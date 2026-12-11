@@ -244,7 +244,8 @@
     <string name="language_system_default">Пешфарзи система</string>
     <string name="language_system_default_sub">Забони телефонро истифода баред</string>
     <string name="language_search_hint">Ҷустуҷӯи забонҳо</string>
-    <string name="language_translation_note">Тарҷумаҳо бо мошин сохта шудаанд. Танҳо ин забонҳоро шахс санҷидааст: %1$s.</string>
+    <string name="language_translation_note">Тарҷумаҳо аз тарафи мошин сохта шудаанд. Барои кумак ба яке аз онҳо, Танзимот &gt; Коди сарчашма-ро кушоед ва ба таҳиягарон хабар диҳед.</string>
+    <string name="language_low_confidence">Эътимоднокии паст</string>
     <string name="language_unlisted_sub">Берун аз Kern танзим шудааст, дар ин рӯйхат нест</string>
     <string name="language_no_match">Ягон забон мувофиқ нест</string>
     <string name="language_show_variants">Нишон додани вариантҳои минтақавии %1$s</string>

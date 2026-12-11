@@ -250,7 +250,8 @@
     <string name="language_system_default">சிஸ்டம் இயல்பு</string>
     <string name="language_system_default_sub">ஃபோனின் மொழியைப் பயன்படுத்து</string>
     <string name="language_search_hint">மொழிகளைத் தேடு</string>
-    <string name="language_translation_note">மொழிபெயர்ப்புகள் இயந்திரத்தால் உருவாக்கப்பட்டவை. இந்த மொழிகளை மட்டுமே ஒருவர் சரிபார்த்துள்ளார்: %1$s.</string>
+    <string name="language_translation_note">மொழிபெயர்ப்புகள் இயந்திரத்தால் உருவாக்கப்பட்டவை. ஒன்றில் உதவ, அமைப்புகள் &gt; மூலக் குறியீடு என்பதைத் திறந்து உருவாக்குநர்களிடம் தெரிவிக்கவும்.</string>
+    <string name="language_low_confidence">குறைந்த நம்பகத்தன்மை</string>
     <string name="language_unlisted_sub">Kern-க்கு வெளியே அமைக்கப்பட்டது, இந்தப் பட்டியலில் இல்லை</string>
     <string name="language_no_match">எந்த மொழியும் பொருந்தவில்லை</string>
     <string name="language_show_variants">%1$s மொழியின் பிராந்திய வகைகளைக் காட்டு</string>

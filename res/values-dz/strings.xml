@@ -244,7 +244,9 @@
     <string name="language_system_default">རིམ་ལུགས་ཀྱི་སྔོན་སྒྲིག</string>
     <string name="language_system_default_sub">ཁ་པར་གྱི་སྐད་ཡིག་ལག་ལེན་འཐབ།</string>
     <string name="language_search_hint">སྐད་ཡིག་འཚོལ</string>
-    <string name="language_translation_note">སྐད་བསྒྱུར་ཚུ་ཡོ་ཆས་ཀྱིས་བཟོ་ཡོད། སྐད་ཡིག་འདི་ཚུ་ཁོ་ན་མི་གིས་བརྟག་ཅིནམ་ཨིན། %1$s།</string>
+    <string name="language_translation_note">ཡིག་སྒྱུར་ཚུ་འཕྲུལ་ཆས་ཀྱིས་བཟོ་ཡོདཔ་ཨིན། གཅིག་ལུ་རོགས་རམ་འབད་ནིའི་དོན་ལུ་ སྒྲིག་བཀོད &gt; འབྱུང་ཁུངས་ཨང་རྟགས། ཁ་ཕྱེ་ཞིནམ་ལས་ གསར་བསྐྲུན་པ་ཚུ་ལུ་སླབ།</string>
+    <string name="language_low_confidence">ཡིད་ཆེས་དམའ་ཤོས།</string>
+    <string name="language_low_confidence_note">ཡིག་སྒྱུར་འདི་ འཕྲུལ་ཆས་ཀྱིས་བཟོ་ཡོདཔ་ཨིནམ་ལས་ ས་སྒོ་ལ་ལུ་ལུ་ ལེགས་ཤོམ་མེན་པར་ཀློགས་ཚུགས། ཁྱོད་ཀྱིས་ དུས་ཚོད་གང་ཨིན་རུང་ ཨིང་ལིཤ་ལུ་སླར་ལོག་འབད་ཚུགས།</string>
     <string name="language_unlisted_sub">Kern གི་ཕྱི་ལས་གཞི་སྒྲིག་འབད་ཡོད། ཐོ་ཡིག་འདི་ནང་མེད།</string>
     <string name="language_no_match">སྐད་ཡིག་གང་ཡང་མི་མཐུན།</string>
     <string name="language_show_variants">%1$s གི་ཕྱོགས་ཁག་གི་ཁྱད་པར་སྟོན</string>

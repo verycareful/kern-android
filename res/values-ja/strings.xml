@@ -244,7 +244,8 @@
     <string name="language_system_default">システムのデフォルト</string>
     <string name="language_system_default_sub">端末の言語を使用</string>
     <string name="language_search_hint">言語を検索</string>
-    <string name="language_translation_note">翻訳は機械で生成されています。人が確認した言語は次のものだけです: %1$s。</string>
+    <string name="language_translation_note">翻訳は機械生成です。改善に協力するには、「設定 &gt; ソースコード」を開いて開発者にお知らせください。</string>
+    <string name="language_low_confidence">信頼度が低い</string>
     <string name="language_unlisted_sub">Kern の外で設定、この一覧にはありません</string>
     <string name="language_no_match">一致する言語がありません</string>
     <string name="language_show_variants">%1$s の地域別の種類を表示</string>

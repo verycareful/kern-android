@@ -250,7 +250,8 @@
     <string name="language_system_default">Системен по подразбиране</string>
     <string name="language_system_default_sub">Използвай езика на телефона</string>
     <string name="language_search_hint">Търсене на езици</string>
-    <string name="language_translation_note">Преводите са машинни. Само тези езици са прегледани от човек: %1$s.</string>
+    <string name="language_translation_note">Преводите са генерирани машинно. За да помогнете с някой, отворете Настройки &gt; Изходен код и кажете на разработчиците.</string>
+    <string name="language_low_confidence">Ниска надеждност</string>
     <string name="language_unlisted_sub">Зададен извън Kern, не е в този списък</string>
     <string name="language_no_match">Няма съвпадащ език</string>
     <string name="language_show_variants">Покажи регионалните варианти на %1$s</string>

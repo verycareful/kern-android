@@ -250,7 +250,8 @@
     <string name="language_system_default">সিস্টেম ডিফল্ট</string>
     <string name="language_system_default_sub">ফোনের ভাষা ব্যবহার করুন</string>
     <string name="language_search_hint">ভাষা খুঁজুন</string>
-    <string name="language_translation_note">অনুবাদগুলি মেশিনে তৈরি। শুধু এই ভাষাগুলি একজন মানুষ যাচাই করেছেন: %1$s।</string>
+    <string name="language_translation_note">অনুবাদগুলি মেশিনের তৈরি। কোনোটিতে সাহায্য করতে সেটিংস &gt; সোর্স কোড খুলুন এবং ডেভেলপারদের জানান।</string>
+    <string name="language_low_confidence">কম নির্ভরযোগ্যতা</string>
     <string name="language_unlisted_sub">Kern-এর বাইরে সেট করা, এই তালিকায় নেই</string>
     <string name="language_no_match">কোনো ভাষা মেলেনি</string>
     <string name="language_show_variants">%1$s-এর আঞ্চলিক রূপ দেখান</string>

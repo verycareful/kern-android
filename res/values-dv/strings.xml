@@ -250,7 +250,9 @@
     <string name="language_system_default">ސިސްޓަމް ޑިފޯލްޓް</string>
     <string name="language_system_default_sub">ފޯނުގެ ބަސް ބޭނުންކުރޭ</string>
     <string name="language_search_hint">ބަސްތައް ހޯދުން</string>
-    <string name="language_translation_note">ތަރްޖަމާތައް ހެދިފައިވަނީ މެޝިނުން. އިންސާނެއް ރިވިއުކުރީ މި ބަސްތައް ހަމައެކަނި: %1$s.</string>
+    <string name="language_translation_note">ތަރުޖަމާތައް ހެދިފައިވަނީ މެޝިނުންނެވެ. އެއްޗެއްގައި އެހީތެރިވުމަށް ސެޓިންގްސް &gt; ސޯސް ކޯޑް ހުޅުވާ ޑިވެލޮޕަރުންނަށް ކިޔައިދީ.</string>
+    <string name="language_low_confidence">ބަރޯސާ ކުޑަ</string>
+    <string name="language_low_confidence_note">މި ތަރުޖަމާ ހެދިފައިވަނީ މެޝިނުންނެވެ. ބައެއް ތަންތަނުގައި ރަނގަޅަށް ނުކިޔަވޭނެ ކަމަށް ވެދާނެއެވެ. ކޮންމެ ވަގުތެއްގައިވެސް އިނގިރޭސި ބަހަށް ބަދަލުކުރެވިދާނެއެވެ.</string>
     <string name="language_unlisted_sub">Kern އިން ބޭރުން ސެޓްކުރެވިފައި، މި ލިސްޓުގައި ނެތް</string>
     <string name="language_no_match">އެއްވެސް ބަހެއް ނުފެތޭ</string>
     <string name="language_show_variants">%1$s ގެ ސަރަޙައްދީ ވެރިއަންޓްތައް ދެއްކުން</string>

@@ -250,7 +250,8 @@
     <string name="language_system_default">پیش‌فرض سیستم</string>
     <string name="language_system_default_sub">استفاده از زبان تلفن</string>
     <string name="language_search_hint">جست‌وجوی زبان‌ها</string>
-    <string name="language_translation_note">ترجمه‌ها ماشینی هستند. فقط این زبان‌ها را یک انسان بازبینی کرده است: %1$s.</string>
+    <string name="language_translation_note">ترجمه‌ها به‌صورت ماشینی تولید شده‌اند. برای کمک به یکی از آن‌ها، تنظیمات &gt; کد منبع را باز کنید و به توسعه‌دهندگان بگویید.</string>
+    <string name="language_low_confidence">اطمینان پایین</string>
     <string name="language_unlisted_sub">بیرون از Kern تنظیم شده، در این فهرست نیست</string>
     <string name="language_no_match">زبانی مطابقت ندارد</string>
     <string name="language_show_variants">نمایش گونه‌های منطقه‌ای %1$s</string>

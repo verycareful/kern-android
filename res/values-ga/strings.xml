@@ -268,7 +268,8 @@
     <string name="language_system_default">Réamhshocrú an chórais</string>
     <string name="language_system_default_sub">Úsáid teanga an fhóin</string>
     <string name="language_search_hint">Cuardaigh teangacha</string>
-    <string name="language_translation_note">Is meaisín a ghin na haistriúcháin. Ní raibh ach na teangacha seo athbhreithnithe ag duine: %1$s.</string>
+    <string name="language_translation_note">Is ríomhaire a rinne na haistriúcháin. Más mian leat cabhrú le ceann acu, oscail Socruithe &gt; Cód foinse agus inis do na forbróirí.</string>
+    <string name="language_low_confidence">Muinín íseal</string>
     <string name="language_unlisted_sub">Socraithe lasmuigh de Kern, níl sa liosta seo</string>
     <string name="language_no_match">Níl aon teanga ag teacht</string>
     <string name="language_show_variants">Taispeáin leaganacha réigiúnacha: %1$s</string>

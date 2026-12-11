@@ -244,7 +244,9 @@
     <string name="language_system_default">Tuʻunga masani ʻa e sisitemi</string>
     <string name="language_system_default_sub">Ngāueʻaki ʻa e lea ʻa e telefoni</string>
     <string name="language_search_hint">Kumi ʻa e ngaahi lea</string>
-    <string name="language_translation_note">Ko e ngaahi liliu lea naʻe fai ʻe he mīsini. Ko e ngaahi lea ni pē kuo sivi ʻe ha tangata: %1$s.</string>
+    <string name="language_translation_note">Ko e ngaahi liliu ʻoku fakahoko ʻe ha mīsini. ʻOku ke fie tokoni ki ha taha, fakaava e Ngaahi seti &gt; Koniteni ʻa e puna pea ʻoange ki he kau fakalele.</string>
+    <string name="language_low_confidence">Falala ki he kehe</string>
+    <string name="language_low_confidence_note">Ko e liliu ni naʻe fai ʻe ha mīsini pea ʻe lava ke ʻikai ke lelei hono lau ʻi he ngaahi potu ʻe niʻihi. ʻOkú ke lava ʻo fakafoki ki he lea faka-Pilitānia ʻi ha taimi pē.</string>
     <string name="language_unlisted_sub">Kuo fokotuʻu ʻi tuʻa ʻi he Kern, ʻoku ʻikai ʻi he lisi ni</string>
     <string name="language_no_match">ʻIkai ha lea ʻoku fehoanaki</string>
     <string name="language_show_variants">Fakahā ʻa e ngaahi anga fakavahe ʻo e %1$s</string>

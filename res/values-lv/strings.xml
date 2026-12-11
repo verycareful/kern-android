@@ -256,7 +256,8 @@
     <string name="language_system_default">Sistēmas noklusējums</string>
     <string name="language_system_default_sub">Izmantot tālruņa valodu</string>
     <string name="language_search_hint">Meklēt valodas</string>
-    <string name="language_translation_note">Tulkojumi ir veidoti automātiski. Tikai šīs valodas ir pārbaudījis cilvēks: %1$s.</string>
+    <string name="language_translation_note">Tulkojumi ir mašīnģenerēti. Lai palīdzētu ar kādu no tiem, atveriet Iestatījumi &gt; Pirmkods un pastāstiet izstrādātājiem.</string>
+    <string name="language_low_confidence">Zema ticamība</string>
     <string name="language_unlisted_sub">Iestatīta ārpus Kern, nav šajā sarakstā</string>
     <string name="language_no_match">Neviena valoda neatbilst</string>
     <string name="language_show_variants">Rādīt valodas %1$s reģionālos variantus</string>

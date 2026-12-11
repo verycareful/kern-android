@@ -244,7 +244,13 @@
     <string name="language_system_default">System default</string>
     <string name="language_system_default_sub">Kōjerbale kajin in phone eo</string>
     <string name="language_search_hint">Kaje kajin ko</string>
-    <string name="language_translation_note">Kein ukok rej kōmmane kōn mōšin. Kajin kein wōt ewōr armej ekalimjek er: %1$s.</string>
+    <string name="language_translation_note">Kein ukok ko rej kõmmane ilo mashin. Ñan jipañ ippãn juon, iuñ Settings &gt; Source code im ba ñan ro rej kõmmane.</string>
+    <string name="language_low_confidence">Jouj eo ejjab laplap</string>
+    <string name="language_low_confidence_note">Kein in ekar kõmmane ilo mashin im emaroñ nana ilo jet jikin. Kwomaroñ ukot ñan English ilo ien otemjej.</string>
+    <string name="low_confidence_title">Kern ilo %1$s</string>
+    <string name="low_confidence_body">Kein ukok ko an Kern ilo %1$s rar kõmmane ilo mashin im emaroñ nana ilo jet jikin. Kwomaroñ kejbãrok ak kajerbal English. Kwomaroñ ukot ilo ien otemjej ilo Settings &gt; Kajin.</string>
+    <string name="low_confidence_keep">Kejbãrok %1$s</string>
+    <string name="low_confidence_english">Kajerbal English</string>
     <string name="language_unlisted_sub">Eukok ilo ṃōttan Kern, ejjab ilo list in</string>
     <string name="language_no_match">Ejjeļo̧k kajin ej pinej</string>
     <string name="language_show_variants">Kwalok variant ko in region in %1$s</string>
