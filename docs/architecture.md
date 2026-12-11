@@ -19,6 +19,8 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | Text and Markdown editor | `src/editors/text/` | Raw source editor for `.md`, `.txt`, `.rst`, `.org`; Markdown toolbar and syntax colouring |
 | Markdown preview | `src/editors/markdown/` | commonmark-java renderer and the offline WebView preview |
 | PDF bridge | `src/pdf-bridge/` | JNI bridge to the kernkraft PDF engine |
+| Languages | `src/i18n/` | Language registry, the app language, `UiText`, capitals and relative times |
+| Settings | `src/settings/` | Settings screen, language screen and its first-launch question, open source notices |
 | Shared | `src/shared/` | Compose theme, common components, file utilities |
 
 ## Navigation
@@ -79,6 +81,12 @@ Every editor has a magnifier in its top bar, left of Save, that opens the find b
 The engine (`TextFinder`) is plain Kotlin over `java.util.regex`. With regex off, the find text and the replacement are both literal; with regex on, `^` and `$` match at line boundaries and the replacement takes `$1` and `${name}` group references. Matches that are empty are skipped. A document is searched as segments (a paragraph, a cell, a text box, a chapter block), so a match never runs across two of them. In Word and PowerPoint, replacing inside styled text keeps the style of the first character replaced (`AnnotatedReplace.kt`). Replace all is one undo step where the editor has undo, and changes nothing if any replacement fails. An Excel formula cell is found but never replaced, since writing its text back would turn the formula into plain text.
 
 The Markdown preview and PDF can only find. The preview uses the WebView's own search; PDF uses `PdfTextLayer` (`src/editors/pdf/PdfTextLayer.kt`), read through the kernkraft engine session that opens with the document, so it works on every supported Android version and also serves text selection and links. Both search literally and ignore case, so the toggles are greyed out there.
+
+## Languages and text direction
+
+Interface text comes from string resources, one folder per language, listed in `Languages` (`src/i18n/Languages.kt`). `AppLocale` keeps the language the app is shown in, which may differ from the phone's: on Android 13 and later in the system's per app language setting, below that in private preferences, and `MainActivity` applies it to every screen when it starts. View models name their messages as `UiText`, resolved in the language on screen when drawn.
+
+Kern's screens follow the direction of the app's language. Documents are laid out in their own geometry (`DocumentGeometry`, `src/shared/ui/DocumentGeometry.kt`), and each paragraph, cell or table takes the direction saved in the file. See [localization.md](localization.md) for the folders, the checks and how to add a language.
 
 ## Open source notices
 

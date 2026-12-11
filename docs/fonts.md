@@ -1,44 +1,26 @@
-# Bundled fonts (res/font/)
+# Bundled fonts
 
-Kern has zero network permissions, so the design fonts cannot be loaded as
-downloadable Google Fonts. They must be bundled here as `.ttf` files.
+Kern has no network access, so it cannot download fonts at run time. Its typefaces ship inside the app as `.ttf` files in `res/font/`, and `src/shared/theme/Type.kt` builds the font families from them.
 
-Until these files are present, `src/shared/theme/Type.kt` falls back to the
-closest system faces (sans-serif / monospace) so the project still builds.
+| Family | Weights | Files in `res/font/` | Used for |
+|--------|---------|----------------------|----------|
+| Outfit | 400, 500, 600, 700 | `outfit_regular.ttf`, `outfit_medium.ttf`, `outfit_semibold.ttf`, `outfit_bold.ttf` | All interface text |
+| IBM Plex Mono | 400, 500, 600 | `ibm_plex_mono_regular.ttf`, `ibm_plex_mono_medium.ttf`, `ibm_plex_mono_semibold.ttf` | Metadata (sizes, dates, page counters) and monospaced editor text |
+| Quicksand | 700 | `quicksand_bold.ttf` | The `kern` wordmark only |
+| Sora | 400, 500 | `sora_regular.ttf`, `sora_medium.ttf` | EPUB body text in reading mode |
 
-## Files to add
+The Markdown preview cannot read `res/font/`, so it carries its own copies of Outfit (400 to 700) and IBM Plex Mono (400 and 600) in `assets/preview/fonts/`, loaded by `assets/preview/preview.css`. The copies are byte for byte the same as the files in `res/font/`; replace both when a font is updated.
 
-Drop the following `.ttf` files into this folder. Android generates an
-`R.font.<filename>` id from each filename, so the names must match exactly
-(all lowercase, underscores only).
+## Scripts other than Latin
 
-| Family        | Weight      | File name to use here          |
-|---------------|-------------|--------------------------------|
-| Outfit        | 400 Regular | `outfit_regular.ttf`           |
-| Outfit        | 500 Medium  | `outfit_medium.ttf`            |
-| Outfit        | 600 SemiBold| `outfit_semibold.ttf`          |
-| Outfit        | 700 Bold    | `outfit_bold.ttf`              |
-| Quicksand     | 700 Bold    | `quicksand_bold.ttf`           |
-| IBM Plex Mono | 400 Regular | `ibm_plex_mono_regular.ttf`    |
-| IBM Plex Mono | 500 Medium  | `ibm_plex_mono_medium.ttf`     |
-| IBM Plex Mono | 600 SemiBold| `ibm_plex_mono_semibold.ttf`   |
-| Sora          | 400 Regular | `sora_regular.ttf`             |
-| Sora          | 500 Medium  | `sora_medium.ttf`              |
+The bundled fonts are made for the Latin alphabet. A letter a bundled font lacks is drawn from the phone's system fonts, so in many of the app's languages some or all of the interface text appears in the phone's typeface.
 
-## Where to get them (all SIL Open Font License, redistribution OK)
+## Licences
 
-- Outfit:        https://fonts.google.com/specimen/Outfit
-- Quicksand:     https://fonts.google.com/specimen/Quicksand
-- IBM Plex Mono: https://fonts.google.com/specimen/IBM+Plex+Mono
-- Sora:          https://fonts.google.com/specimen/Sora
+All four families are under the SIL Open Font License 1.1. Their licence texts are in `licenses/fonts/`, and each has a line in `licenses/index.tsv`, so they appear in Settings > Notices.
 
-Google Fonts ships static instances named like `Outfit-Regular.ttf`; rename each
-to the lowercase form in the table above. Keep the OFL license text with the
-project (the OFL files can live in `res/font/` too, they are ignored by aapt).
+## Adding or replacing a font
 
-## Then enable them
-
-In `src/shared/theme/Type.kt`, swap the four system-fallback `…Family` values
-for the bundled `FontFamily(Font(R.font.…))` block (it is written out, commented,
-directly beneath them). No other changes are needed: every screen reads the
-families through `KernType` / `OutfitFamily` etc.
+1. Put the `.ttf` in `res/font/`. Android makes an `R.font.<name>` id from the file name, so it must be lower case with underscores only (`outfit_regular.ttf`, not `Outfit-Regular.ttf`).
+2. Add it to its family in `Type.kt`.
+3. For a new family, add its licence text to `licenses/fonts/` and a line to `licenses/index.tsv`.
