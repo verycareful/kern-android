@@ -165,7 +165,6 @@
     <locale android:name="mn" />
     <locale android:name="cnr" />
     <locale android:name="mos" />
-    <locale android:name="na" />
     <locale android:name="ne" />
     <locale android:name="nd" />
     <locale android:name="nso" />

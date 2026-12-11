@@ -68,7 +68,7 @@ class LanguagesTest {
     }
 
     private val lowestConfidence = setOf(
-        "swb-Latn", "mh", "sg", "pau", "gil", "ve", "tvl", "nr", "zgh", "shi", "tzm", "mg", "gn",
+        "swb-Latn", "mh", "sg", "pau", "gil", "ve", "tvl", "nr", "zgh", "shi", "tzm", "mg", "gn", "mos",
     )
 
     private val lowConfidence = setOf(
@@ -77,7 +77,7 @@ class LanguagesTest {
     )
 
     @Test
-    fun the_languages_with_the_lowest_confidence_are_these_thirteen() {
+    fun the_languages_with_the_lowest_confidence_are_these_fourteen() {
         val tags = all.filter { it.review == ReviewTier.LOWEST_CONFIDENCE }.map { it.tag }.toSet()
         assertEquals(lowestConfidence, tags)
     }
@@ -109,7 +109,7 @@ class LanguagesTest {
     @Test
     fun the_maintainers_list_is_all_there() {
         val names = all.flatMap { listOf(it.englishName) + it.variants.map { v -> v.englishName } }.joinToString("|")
-        for (wanted in listOf("Hausa", "Tok Pisin", "Bislama", "Tuvaluan", "Gilbertese", "Mooré", "Palauan", "Nauruan", "Tetum", "Dzongkha")) {
+        for (wanted in listOf("Hausa", "Tok Pisin", "Bislama", "Tuvaluan", "Gilbertese", "Mooré", "Palauan", "Tetum", "Dzongkha")) {
             assertTrue("missing $wanted", names.contains(wanted))
         }
         assertTrue("fewer languages than the list names: ${all.size}", all.size >= 120)
