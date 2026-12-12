@@ -8,8 +8,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /**
@@ -28,6 +30,9 @@ import androidx.compose.ui.unit.sp
 object WordRichText {
 
     private const val FONT_TAG = "ff"
+    private const val NOTE_MARK = "\u2020"
+    private val NOTE_MARK_SIZE = 0.9.em
+    private val NOTE_MARK_SHIFT = BaselineShift(0.3f)
 
     /** Builds an AnnotatedString carrying each run's formatting. */
     fun toAnnotated(runs: List<WordDocument.Run>): AnnotatedString = buildAnnotatedString {
@@ -38,6 +43,18 @@ object WordRichText {
             if (span != SpanStyle()) addStyle(span, start, length)
             run.style.fontFamily?.let { addStringAnnotation(FONT_TAG, it, start, length) }
         }
+    }
+
+    /**
+     * [text] as it is drawn: each footnote or endnote reference as a raised dagger. One character
+     * stands for one, so offsets in the drawn text are offsets in [text].
+     */
+    fun showNoteMarks(text: AnnotatedString, color: Color): AnnotatedString {
+        if (WordText.OBJECT !in text.text) return text
+        val mark = SpanStyle(color = color, fontSize = NOTE_MARK_SIZE, baselineShift = NOTE_MARK_SHIFT)
+        val marks = text.text.indices.filter { text.text[it] == WordText.OBJECT.single() }
+            .map { AnnotatedString.Range(mark, it, it + 1) }
+        return AnnotatedString(text.text.replace(WordText.OBJECT, NOTE_MARK), text.spanStyles + marks, text.paragraphStyles)
     }
 
     /** Splits an AnnotatedString back into runs at every style / font boundary. */

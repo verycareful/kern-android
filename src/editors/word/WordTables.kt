@@ -32,6 +32,8 @@ internal object WordTables {
             cellsRightToLeft = rows.map { row ->
                 row.map { cell -> paragraphsOf(cell).firstOrNull()?.let { direction.isParagraphRightToLeft(it, table) } ?: false }
             },
+            cellSpans = rows.map { row -> row.map { valueOf(it, "tcPr", "gridSpan") ?: 1 } },
+            columnsBeforeRows = rowsOf(table).map { valueOf(it, "trPr", "gridBefore") ?: 0 },
         )
     }
 
@@ -92,6 +94,9 @@ internal object WordTables {
 
     private fun has(element: Element, properties: String, name: String) =
         WordXml.child(element, properties)?.let { WordXml.child(it, name) } != null
+
+    private fun valueOf(element: Element, properties: String, name: String) =
+        WordXml.child(element, properties)?.let { WordXml.child(it, name) }?.let { WordXml.attribute(it, "val") }?.toIntOrNull()
 
     /** The row and cell of the file whose formatting the cell at [row], [col] of [edit] has or is given by [write]. */
     fun formatSourceOf(edit: WordDocument.TableEdit, row: Int, col: Int): Pair<Int, Int>? {

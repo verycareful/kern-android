@@ -1,6 +1,13 @@
 package dev.kern.editors.word
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.input.TextFieldValue
 import org.apache.poi.common.usermodel.PictureType
 import org.apache.poi.xwpf.usermodel.XWPFDocument
@@ -468,6 +475,59 @@ class WordDocumentTest {
         assertEquals(listOf("a1", "", "a2"), table(saved).rows[0])
         assertEquals(3, Regex("<w:gridCol").findAll(body(saved)).count())
         assertEquals(6, Regex("w:fill=").findAll(body(saved)).count())
+    }
+
+    /** Three grid columns: a cell over two of them, then a row of three. */
+    private fun wideCellTable(firstRowProperties: String = ""): ByteArray {
+        val wide = cell(para("wide"), "<w:tcPr><w:gridSpan w:val=\"2\"/></w:tcPr>")
+        val grid = "<w:tblGrid><w:gridCol/><w:gridCol/><w:gridCol/></w:tblGrid>"
+        return docx(
+            "<w:tbl><w:tblPr/>$grid<w:tr>$firstRowProperties$wide${cell(para("total"))}</w:tr>" +
+                "<w:tr>${cell(para("a"))}${cell(para("b"))}${cell(para("c"))}</w:tr></w:tbl>",
+        )
+    }
+
+    private fun layout(block: WordDocument.TableBlock, edit: WordDocument.TableEdit) =
+        edit.rows.indices.map { r -> edit.rows[r].indices.map { c -> block.columnOf(edit, r, c) to block.spanOf(edit, r, c) } }
+
+    @Test
+    fun mergedCell_coversItsGridColumns() {
+        val block = table(wideCellTable())
+        val edit = WordDocument.TableEdit.of(block.rows)
+        assertEquals(listOf(listOf(0 to 2, 2 to 1), listOf(0 to 1, 1 to 1, 2 to 1)), layout(block, edit))
+        assertEquals(3, block.columnCount(edit))
+    }
+
+    @Test
+    fun addedRow_isLaidOutLikeTheRowItCopies() {
+        val block = table(wideCellTable())
+        val edit = WordDocument.TableEdit.of(block.rows).insertRow(1)
+        assertEquals(listOf(0 to 2, 2 to 1), layout(block, edit)[1])
+    }
+
+    @Test
+    fun rowThatStartsLate_keepsItsColumns() {
+        val skipped = "<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>" +
+            "<w:tr><w:trPr><w:gridBefore w:val=\"1\"/></w:trPr>${cell(para("late"))}</w:tr>" +
+            "<w:tr>${cell(para("a"))}${cell(para("b"))}</w:tr></w:tbl>"
+        val block = table(docx(skipped))
+        val edit = WordDocument.TableEdit.of(block.rows)
+        assertEquals(listOf(listOf(1 to 1), listOf(0 to 1, 1 to 1)), layout(block, edit))
+        assertEquals(2, block.columnCount(edit))
+    }
+
+    @Test
+    fun noteReference_isDrawnAsARaisedMarkInItsPlace() {
+        val text = buildAnnotatedString {
+            append("note\uFFFC ")
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("bold") }
+        }
+        val drawn = WordRichText.showNoteMarks(text, Color.Red)
+        assertEquals("note\u2020 bold", drawn.text)
+        val mark = drawn.spanStyles.single { it.start == 4 && it.end == 5 }.item
+        assertEquals(Color.Red to BaselineShift(0.3f), mark.color to mark.baselineShift)
+        assertEquals(0.9.em, mark.fontSize)
+        assertTrue(drawn.spanStyles.containsAll(text.spanStyles))
     }
 
     @Test

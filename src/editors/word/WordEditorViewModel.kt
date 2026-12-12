@@ -360,6 +360,15 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** The first column of the table being edited is the rightmost one. */
     val activeTableRightToLeft: Boolean get() = activeBlock?.rightToLeft == true
 
+    /** The grid columns the table being edited has, merged cells counted by their width. */
+    val activeColumnCount: Int get() = activeTable?.let { activeBlock?.columnCount(it) } ?: 0
+
+    fun activeCellSpan(row: Int, col: Int): Int = activeTable?.let { activeBlock?.spanOf(it, row, col) } ?: 1
+
+    fun activeColumnOf(row: Int, col: Int): Int = activeTable?.let { activeBlock?.columnOf(it, row, col) } ?: col
+
+    fun activeColumnsBefore(row: Int): Int = activeTable?.let { activeBlock?.columnsBefore(it, row) } ?: 0
+
     fun isActiveCellRightToLeft(row: Int, col: Int): Boolean {
         val table = activeTable ?: return false
         if (row !in table.rows.indices || col !in table.rows[row].indices) return false

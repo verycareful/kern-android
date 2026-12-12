@@ -68,6 +68,7 @@ import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberZoomState
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.theme.KernColorScheme
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
@@ -323,6 +324,9 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
     }
 }
 
+private val PreviewColumnWidth = 100.dp
+private val SheetColumnWidth = 110.dp
+
 /** A revealed match lands this fraction of the viewport (1 / divisor) below the top. */
 private const val MATCH_SCROLL_DIVISOR = 4
 
@@ -370,6 +374,10 @@ private fun mapTextAlign(align: WordDocument.Align): TextAlign = when (align) {
     WordDocument.Align.JUSTIFY -> TextAlign.Justify
 }
 
+/** Draws note references as marks, then applies [highlights]; offsets are unchanged by the marks. */
+private fun noteMarks(color: Color, highlights: VisualTransformation = VisualTransformation.None) =
+    VisualTransformation { highlights.filter(WordRichText.showNoteMarks(it, color)) }
+
 private fun directionOf(rightToLeft: Boolean): TextDirection = if (rightToLeft) TextDirection.Rtl else TextDirection.Ltr
 
 /** One paragraph, laid out inside [DocumentGeometry] in its own direction: start is its leading side. */
@@ -401,7 +409,7 @@ private fun EditableParagraph(
         BasicTextField(
             value = value,
             onValueChange = onChange,
-            visualTransformation = highlights,
+            visualTransformation = noteMarks(colors.accent, highlights),
             textStyle = TextStyle(
                 fontFamily = OutfitFamily,
                 fontSize = m.size * scale,
@@ -454,7 +462,7 @@ private fun TablePreviewCard(
                 stringResource(
                     R.string.word_table_summary,
                     pluralStringResource(R.plurals.word_table_rows, rows.size, rows.size),
-                    (rows.firstOrNull()?.size ?: 0).let { pluralStringResource(R.plurals.word_table_cols, it, it) },
+                    block.columnCount(table).let { pluralStringResource(R.plurals.word_table_cols, it, it) },
                 ),
                 style = KernType.meta,
                 color = colors.textMid,
@@ -479,15 +487,16 @@ private fun TablePreviewCard(
                 ) {
                     rows.take(6).forEachIndexed { r, row ->
                         Row {
+                            Spacer(Modifier.width(PreviewColumnWidth * block.columnsBefore(table, r)))
                             row.forEachIndexed { c, cell ->
                                 Box(
                                     Modifier
-                                        .width(100.dp)
+                                        .width(PreviewColumnWidth * block.spanOf(table, r, c))
                                         .border(0.5.dp, colors.borderSoft)
                                         .padding(horizontal = 8.dp, vertical = 6.dp),
                                 ) {
                                     Text(
-                                        text = cell.ifBlank { "-" },
+                                        text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
                                         style = TextStyle(
                                             fontFamily = OutfitFamily,
                                             fontSize = 13.sp * scale,
@@ -527,7 +536,7 @@ private fun TableEditorSheet(
 
     KernBottomSheet(
         onDismiss = onDismiss,
-        title = stringResource(R.string.word_table_editor_title, grid.size, grid.firstOrNull()?.size ?: 0),
+        title = stringResource(R.string.word_table_editor_title, grid.size, vm.activeColumnCount),
     ) {
         Column(
             modifier = Modifier
@@ -553,7 +562,7 @@ private fun TableEditorSheet(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
-                        stringResource(R.string.word_cell_ref, selectedRow + 1, selectedCol + 1),
+                        stringResource(R.string.word_cell_ref, selectedRow + 1, vm.activeColumnOf(selectedRow, selectedCol) + 1),
                         style = KernType.meta,
                         color = colors.accent,
                         fontWeight = FontWeight.SemiBold,
@@ -569,6 +578,7 @@ private fun TableEditorSheet(
                         textDirection = directionOf(vm.isActiveCellRightToLeft(selectedRow, selectedCol)),
                     ),
                     cursorBrush = SolidColor(colors.accent),
+                    visualTransformation = noteMarks(colors.accent),
                     modifier = Modifier.weight(1f),
                     decorationBox = { inner ->
                         if (activeCellText.isEmpty()) {
@@ -626,11 +636,12 @@ private fun TableEditorSheet(
                     Column {
                         grid.forEachIndexed { r, row ->
                             Row {
+                                Spacer(Modifier.width(SheetColumnWidth * vm.activeColumnsBefore(r)))
                                 row.forEachIndexed { c, cell ->
                                     val isSelected = r == selectedRow && c == selectedCol
                                     Box(
                                         modifier = Modifier
-                                            .width(110.dp)
+                                            .width(SheetColumnWidth * vm.activeCellSpan(r, c))
                                             .heightIn(min = 44.dp)
                                             .border(
                                                 width = if (isSelected) 2.dp else 0.5.dp,
@@ -645,7 +656,7 @@ private fun TableEditorSheet(
                                         contentAlignment = Alignment.CenterStart,
                                     ) {
                                         Text(
-                                            text = cell.ifBlank { "-" },
+                                            text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
                                             style = TextStyle(
                                                 fontFamily = OutfitFamily,
                                                 fontSize = 13.sp,

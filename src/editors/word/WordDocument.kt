@@ -97,7 +97,32 @@ object WordDocument {
         val rightToLeft: Boolean = false,
         /** Whether the text of each cell in the file reads from right to left. */
         val cellsRightToLeft: List<List<Boolean>> = emptyList(),
+        /** The grid columns each cell of the file covers. */
+        val cellSpans: List<List<Int>> = emptyList(),
+        /** The grid columns each row of the file leaves empty before its first cell. */
+        val columnsBeforeRows: List<Int> = emptyList(),
     ) : Block {
+        /** The grid columns the cell of [edit], this table as edited, covers. */
+        fun spanOf(edit: TableEdit, row: Int, col: Int): Int {
+            val (sourceRow, sourceCell) = WordTables.formatSourceOf(edit, row, col) ?: return 1
+            return cellSpans.getOrNull(sourceRow)?.getOrNull(sourceCell) ?: 1
+        }
+
+        /** The grid columns of [edit] left empty before the first cell of [row]. */
+        fun columnsBefore(edit: TableEdit, row: Int): Int {
+            val source = WordTables.formatSourceOf(edit, row, 0)?.first ?: return 0
+            return columnsBeforeRows.getOrNull(source) ?: 0
+        }
+
+        /** The grid column, counted from 0, in which a cell of [edit] starts. */
+        fun columnOf(edit: TableEdit, row: Int, col: Int): Int =
+            columnsBefore(edit, row) + (0 until col).sumOf { spanOf(edit, row, it) }
+
+        /** The grid columns of the widest row of [edit]. */
+        fun columnCount(edit: TableEdit): Int = edit.rows.indices.maxOfOrNull { row ->
+            columnsBefore(edit, row) + edit.rows[row].indices.sumOf { spanOf(edit, row, it) }
+        } ?: 0
+
         /** The direction of a cell of [edit], this table as edited. */
         fun isCellRightToLeft(edit: TableEdit, row: Int, col: Int): Boolean {
             val (sourceRow, sourceCell) = WordTables.formatSourceOf(edit, row, col) ?: return rightToLeft
