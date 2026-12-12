@@ -251,7 +251,7 @@ object WordDocument {
                 // Update paragraph-level properties if modified
                 paraProps[index]?.let { update ->
                     update.align?.let { paragraph.alignment = mapAlignment(it) }
-                    update.indentTwips?.let { paragraph.indentationLeft = it.coerceAtLeast(0) }
+                    update.indentTwips?.let { setIndent(paragraph, it.coerceAtLeast(0)) }
                     update.kind?.let {
                         val styleName = when (it) {
                             Kind.TITLE -> "Title"
@@ -299,6 +299,24 @@ object WordDocument {
 
     // ---- Read Helpers -------------------------------------------------------
 
+    private fun indentElement(paragraph: XWPFParagraph) =
+        WordXml.child(paragraph.ctp.domNode as Element, "pPr")?.let { WordXml.child(it, "ind") }
+
+    /** The leading indent, which a file names `w:start` or, in the older form, `w:left`. */
+    private fun indentOf(paragraph: XWPFParagraph): Int =
+        indentElement(paragraph)?.let { WordXml.attribute(it, "start") }?.toIntOrNull() ?: paragraph.indentationLeft
+
+    /** Sets the leading indent under the name or names the paragraph already uses, so the two cannot disagree. */
+    private fun setIndent(paragraph: XWPFParagraph, twips: Int) {
+        val element = indentElement(paragraph)
+        if (element == null || WordXml.attribute(element, "start") == null) {
+            paragraph.indentationLeft = twips
+            return
+        }
+        WordXml.setAttribute(element, "start", twips.toString())
+        if (WordXml.attribute(element, "left") != null) paragraph.indentationLeft = twips
+    }
+
     private fun readParagraph(p: XWPFParagraph, direction: WordDirection): ParagraphBlock {
         val runs = WordText.runsOf(p.ctp.domNode as Element).map { Run(WordText.read(it), WordText.styleOf(it)) }
         val merged = collapse(runs).ifEmpty { listOf(Run("")) }
@@ -313,7 +331,7 @@ object WordDocument {
             p.numFmt.equals("bullet", ignoreCase = true) -> ListType.BULLET
             else -> ListType.NUMBER
         }
-        val indent = p.indentationLeft.coerceAtLeast(0)
+        val indent = indentOf(p).coerceAtLeast(0)
         val props = ParaProps(
             kind = kindOf(p.style),
             styleId = p.style,

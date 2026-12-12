@@ -177,6 +177,24 @@ class WordDocumentTest {
         assertEquals(720, paras[1].props.indentTwips)
     }
 
+    private val startIndented = "<w:p><w:pPr><w:ind w:start=\"720\"/></w:pPr><w:r><w:t>in</w:t></w:r></w:p>"
+
+    @Test
+    fun indentWrittenAsStart_isRead() {
+        assertEquals(720, paragraphs(docx(startIndented)).single().props.indentTwips)
+    }
+
+    @Test
+    fun changingAnIndentWrittenAsStart_changesThatAttribute() {
+        val saved = WordDocument.applyEditsAndSerialize(
+            docx(startIndented),
+            paraProps = mapOf(0 to WordDocument.ParaPropsUpdate(indentTwips = 1080)),
+        )
+        assertEquals(1080, paragraphs(saved).single().props.indentTwips)
+        assertTrue(body(saved), "w:start=\"1080\"" in body(saved))
+        assertFalse(body(saved), "w:left=" in body(saved))
+    }
+
     @Test
     fun applyEdits_canEditTableCellAndAddRow() {
         val bytes = tableDocx()

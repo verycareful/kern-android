@@ -137,7 +137,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                 ) {
                     Text(
                         chapterLabel,
-                        style = KernType.sectionLabel,
+                        style = KernType.sectionLabel.copy(textDirection = TextDirection.Content),
                         color = hue,
                         modifier = Modifier.padding(bottom = 14.dp),
                     )
@@ -204,7 +204,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                     Text("${i + 1}".padStart(2, '0'), style = KernType.meta, color = if (selected) hue else colors.textDim)
                     Text(
                         title.ifBlank { stringResource(R.string.epub_chapter_n, i + 1) },
-                        style = KernType.body.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
+                        style = KernType.body.copy(
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                            textDirection = TextDirection.Content,
+                        ),
                         color = if (selected) colors.text else colors.textMid,
                     )
                 }
