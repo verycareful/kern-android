@@ -67,6 +67,8 @@ Kern's own screens follow the direction of the chosen language, right to left fo
 
 See [docs/localization.md](docs/localization.md) for how translations are built and checked.
 
+To correct a translation, or to review your language, open an issue with the [Translation form](https://github.com/verycareful/kern-android/issues/new?template=translation.yml). Questions go in [Discussions > Translations](https://github.com/verycareful/kern-android/discussions/categories/translations), and [CONTRIBUTING.md](CONTRIBUTING.md#translations) says how to send a fix as a pull request.
+
 ## Tech stack
 
 - **Language:** Kotlin + Jetpack Compose
