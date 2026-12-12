@@ -58,6 +58,21 @@ jobs:
           echo "R8 outputs:"
           ls -l build/outputs/mapping/release/
 
+      # XmlBeans loads each schema type system by its class name. A renamed or
+      # removed holder still builds, and the release APK then cannot open a
+      # .docx. These two carry the XML and XML Schema namespaces.
+      - name: Verify XmlBeans type systems keep their names
+        run: |
+          status=0
+          for system in sXMLLANG sXMLSCHEMA; do
+            holder="org.apache.xmlbeans.metadata.system.$system.TypeSystemHolder"
+            if ! grep -qxF "$holder -> $holder:" build/outputs/mapping/release/mapping.txt; then
+              echo "::error title=R8 broke XmlBeans::$holder was renamed or removed. See the keep rules in proguard-rules.pro."
+              status=1
+            fi
+          done
+          exit $status
+
       # mapping.txt de-obfuscates release stack traces; usage.txt and seeds.txt
       # record exactly what R8 stripped and kept, which is how POI/OpenCSV shrink
       # breakage gets diagnosed. Uploaded on failure too, when they matter most.
