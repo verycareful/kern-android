@@ -155,6 +155,8 @@
         <item quantity="other">прескочено је %1$d пасуса само за читање</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Овај пасус је само за читање, па се проналази, али се не замењује</string>
+    <string name="word_cell_protected">Ова ћелија је заштићена у датотеци, па је Kern не може да промени.</string>
+    <string name="word_find_skipped_protected">заштићене ћелије су остале непромењене</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподржана врста датотеке</string>
     <string name="browser_open_file">Отвори датотеку</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Кол.</string>
     <string name="word_table_columns_locked">Ова табела има спојене ћелије, па се колоне не могу додавати ни уклањати.</string>
     <string name="word_table_locked">Ова табела има спојене ћелије, па се редови и колоне не могу додавати ни уклањати.</string>
+    <string name="word_table_protected">Делови ове табеле су заштићени у датотеци, па се неки редови и колоне не могу додавати ни уклањати.</string>
     <string name="word_table_done_desc">Сачувај и затвори</string>
     <string name="word_table_done_label">Готово</string>
     <string name="word_image_fallback">Уграђена слика</string>

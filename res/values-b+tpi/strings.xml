@@ -143,6 +143,8 @@
         <item quantity="other">lusim %1$d paragraf i ritim tasol</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dispela paragraf i ritim tasol, olsem na i painim tasol i no senis</string>
+    <string name="word_cell_protected">Fail i banisim dispela sel, olsem na Kern i no inap long senisim.</string>
+    <string name="word_find_skipped_protected">ol sel i gat banis i stap olsem bipo</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Kain fail i no gat sapot</string>
     <string name="browser_open_file">Opim fail</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Dispela tebol i gat ol sel i joinim, olsem na i no inap long putim o rausim kolam.</string>
     <string name="word_table_locked">Dispela tebol i gat ol sel i joinim, olsem na i no inap long putim o rausim lain na kolam.</string>
+    <string name="word_table_protected">Fail i banisim sampela hap bilong dispela tebol, olsem na i no inap long putim o rausim sampela lain na kolam.</string>
     <string name="word_table_done_desc">Sevim na Pasim</string>
     <string name="word_table_done_label">Pinis</string>
     <string name="word_image_fallback">Piksa i Insait</string>

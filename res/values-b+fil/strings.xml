@@ -149,6 +149,8 @@
         <item quantity="other">nilaktawan ang %1$d read-only na talata</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Read-only ang talatang ito, kaya nahahanap pero hindi pinapalitan</string>
+    <string name="word_cell_protected">Protektado sa file ang cell na ito, kaya hindi ito mapapalitan ng Kern.</string>
+    <string name="word_find_skipped_protected">hindi binago ang mga protektadong cell</string>
     <string name="format_text">Teksto</string>
     <string name="browser_unsupported_type">Hindi sinusuportahang uri ng file</string>
     <string name="browser_open_file">Magbukas ng file</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Hanay</string>
     <string name="word_table_columns_locked">May pinagsamang mga cell ang talahanayang ito, kaya hindi makakapagdagdag o makakapag-alis ng hanay.</string>
     <string name="word_table_locked">May pinagsamang mga cell ang talahanayang ito, kaya hindi makakapagdagdag o makakapag-alis ng hilera at hanay.</string>
+    <string name="word_table_protected">May mga bahagi ng talahanayang ito na protektado sa file, kaya hindi makakapagdagdag o makakapag-alis ng ilang hilera at hanay.</string>
     <string name="word_table_done_desc">I-save at isara</string>
     <string name="word_table_done_label">Tapos na</string>
     <string name="word_image_fallback">Nakapaloob na larawan</string>

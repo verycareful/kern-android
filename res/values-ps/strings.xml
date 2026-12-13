@@ -149,6 +149,8 @@
         <item quantity="other">%1$d یوازې د لوستلو بندونه پرېښودل شول</item>
     </plurals>
     <string name="word_find_read_only_paragraph">دا بند یوازې د لوستلو دی، نو موندل کېږي خو نه بدلېږي</string>
+    <string name="word_cell_protected">دا حجره په فایل کې خوندي ده، نو Kern یې نه شي بدلولای.</string>
+    <string name="word_find_skipped_protected">خوندي حجرې بدلې نه شوې</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">ناملاتړل شوی د فایل ډول</string>
     <string name="browser_open_file">فایل خلاصول</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-ستون</string>
     <string name="word_table_columns_locked">دا جدول یوځای شوې حجرې لري، نو ستونونه نه شي زیاتېدای یا لرې کېدای.</string>
     <string name="word_table_locked">دا جدول یوځای شوې حجرې لري، نو قطارونه او ستونونه نه شي زیاتېدای یا لرې کېدای.</string>
+    <string name="word_table_protected">د دې جدول ځینې برخې په فایل کې خوندي دي، نو ځینې قطارونه او ستونونه نه شي زیاتېدای یا لرې کېدای.</string>
     <string name="word_table_done_desc">خوندي کول او بندول</string>
     <string name="word_table_done_label">بشپړ</string>
     <string name="word_image_fallback">ځای پر ځای شوی انځور</string>

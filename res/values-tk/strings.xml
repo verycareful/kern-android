@@ -149,6 +149,8 @@
         <item quantity="other">diňe okamak üçin %1$d abzas geçirildi</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Bu abzas diňe okamak üçin, şonuň üçin ol tapylýar, ýöne çalşylmaýar</string>
+    <string name="word_cell_protected">Bu öýjük faýlda goragly, şonuň üçin Kern ony üýtgedip bilmeýär.</string>
+    <string name="word_find_skipped_protected">goragly öýjükler üýtgedilmedi</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Goldanylmaýan faýl görnüşi</string>
     <string name="browser_open_file">Faýly aç</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Sütün</string>
     <string name="word_table_columns_locked">Bu tablisada birleşdirilen öýjükler bar, şonuň üçin sütünleri goşup ýa-da aýryp bolmaýar.</string>
     <string name="word_table_locked">Bu tablisada birleşdirilen öýjükler bar, şonuň üçin setirleri we sütünleri goşup ýa-da aýryp bolmaýar.</string>
+    <string name="word_table_protected">Bu tablisanyň käbir bölekleri faýlda goragly, şonuň üçin käbir setirleri we sütünleri goşup ýa-da aýryp bolmaýar.</string>
     <string name="word_table_done_desc">Sakla we ýap</string>
     <string name="word_table_done_label">Taýýar</string>
     <string name="word_image_fallback">Girizilen surat</string>

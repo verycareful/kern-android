@@ -167,6 +167,8 @@
         <item quantity="other">%1$d paragrafu għall-qari biss maqbuż</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dan il-paragrafu huwa għall-qari biss, għalhekk jinstab iżda ma jinbidilx</string>
+    <string name="word_cell_protected">Din iċ-ċellola hija protetta fil-fajl, għalhekk Kern ma jistax jibdilha.</string>
+    <string name="word_find_skipped_protected">iċ-ċelloli protetti ma nbidlux</string>
     <string name="format_text">Test</string>
     <string name="browser_unsupported_type">Tip ta\' fajl mhux sostnut</string>
     <string name="browser_open_file">Iftaħ fajl</string>
@@ -569,6 +571,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Din it-tabella għandha ċelloli magħquda, għalhekk ma jistgħux jiżdiedu jew jitneħħew kolonni.</string>
     <string name="word_table_locked">Din it-tabella għandha ċelloli magħquda, għalhekk ma jistgħux jiżdiedu jew jitneħħew ringieli u kolonni.</string>
+    <string name="word_table_protected">Partijiet minn din it-tabella huma protetti fil-fajl, għalhekk xi ringieli u kolonni ma jistgħux jiżdiedu jew jitneħħew.</string>
     <string name="word_table_done_desc">Salva u agħlaq</string>
     <string name="word_table_done_label">Lest</string>
     <string name="word_image_fallback">Immaġni inkorporata</string>

@@ -173,6 +173,8 @@
         <item quantity="other">تم تخطي %1$d فقرة للقراءة فقط</item>
     </plurals>
     <string name="word_find_read_only_paragraph">هذه الفقرة للقراءة فقط، لذا يُعثر عليها لكنها لا تُستبدل</string>
+    <string name="word_cell_protected">هذه الخلية محمية في الملف، لذا لا يمكن لـ Kern تغييرها.</string>
+    <string name="word_find_skipped_protected">بقيت الخلايا المحمية دون تغيير</string>
     <string name="format_text">نص</string>
     <string name="browser_unsupported_type">نوع ملف غير مدعوم</string>
     <string name="browser_open_file">فتح ملف</string>
@@ -591,6 +593,7 @@
     <string name="word_col_delete_label">-عمود</string>
     <string name="word_table_columns_locked">يحتوي هذا الجدول على خلايا مدمجة، لذا لا يمكن إضافة أعمدة أو إزالتها.</string>
     <string name="word_table_locked">يحتوي هذا الجدول على خلايا مدمجة، لذا لا يمكن إضافة صفوف وأعمدة أو إزالتها.</string>
+    <string name="word_table_protected">أجزاء من هذا الجدول محمية في الملف، لذا لا يمكن إضافة بعض الصفوف والأعمدة أو إزالتها.</string>
     <string name="word_table_done_desc">حفظ وإغلاق</string>
     <string name="word_table_done_label">تم</string>
     <string name="word_image_fallback">صورة مضمَّنة</string>

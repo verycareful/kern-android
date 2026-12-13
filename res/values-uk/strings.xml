@@ -161,6 +161,8 @@
         <item quantity="other">пропущено %1$d абзацу лише для читання</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Цей абзац лише для читання, тому його знайдено, але не замінено</string>
+    <string name="word_cell_protected">Цю клітинку захищено у файлі, тому Kern не може її змінити.</string>
+    <string name="word_find_skipped_protected">захищені клітинки не змінено</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Непідтримуваний тип файлу</string>
     <string name="browser_open_file">Відкрити файл</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Стов.</string>
     <string name="word_table_columns_locked">У цій таблиці є об’єднані клітинки, тому стовпці не можна додавати чи видаляти.</string>
     <string name="word_table_locked">У цій таблиці є об’єднані клітинки, тому рядки й стовпці не можна додавати чи видаляти.</string>
+    <string name="word_table_protected">Частини цієї таблиці захищено у файлі, тому деякі рядки й стовпці не можна додавати чи видаляти.</string>
     <string name="word_table_done_desc">Зберегти й закрити</string>
     <string name="word_table_done_label">Готово</string>
     <string name="word_image_fallback">Вбудоване зображення</string>

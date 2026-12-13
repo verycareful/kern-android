@@ -149,6 +149,8 @@
         <item quantity="other">прескокнати %1$d параграфи само за читање</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Овој параграф е само за читање, па се наоѓа, но не се заменува</string>
+    <string name="word_cell_protected">Оваа ќелија е заштитена во датотеката, па Kern не може да ја менува.</string>
+    <string name="word_find_skipped_protected">заштитените ќелии останаа непроменети</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподдржан тип на датотека</string>
     <string name="browser_open_file">Отвори датотека</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Кол.</string>
     <string name="word_table_columns_locked">Оваа табела има споени ќелии, па колоните не може да се додаваат или отстрануваат.</string>
     <string name="word_table_locked">Оваа табела има споени ќелии, па редовите и колоните не може да се додаваат или отстрануваат.</string>
+    <string name="word_table_protected">Делови од оваа табела се заштитени во датотеката, па некои редови и колони не може да се додаваат или отстрануваат.</string>
     <string name="word_table_done_desc">Зачувај и затвори</string>
     <string name="word_table_done_label">Готово</string>
     <string name="word_image_fallback">Вметната слика</string>

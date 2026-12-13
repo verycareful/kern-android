@@ -149,6 +149,8 @@
         <item quantity="other">%1$d بند فقط‌خواندنی نادیده گرفته شد</item>
     </plurals>
     <string name="word_find_read_only_paragraph">این بند فقط‌خواندنی است، بنابراین پیدا می‌شود اما جایگزین نمی‌شود</string>
+    <string name="word_cell_protected">این سلول در فایل محافظت شده است، بنابراین Kern نمی‌تواند آن را تغییر دهد.</string>
+    <string name="word_find_skipped_protected">سلول‌های محافظت‌شده بدون تغییر ماندند</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">نوع فایل پشتیبانی نمی‌شود</string>
     <string name="browser_open_file">باز کردن فایل</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-ستون</string>
     <string name="word_table_columns_locked">این جدول سلول‌های ادغام‌شده دارد، بنابراین نمی‌توان ستون افزود یا برداشت.</string>
     <string name="word_table_locked">این جدول سلول‌های ادغام‌شده دارد، بنابراین نمی‌توان سطر و ستون افزود یا برداشت.</string>
+    <string name="word_table_protected">بخش‌هایی از این جدول در فایل محافظت شده است، بنابراین برخی سطرها و ستون‌ها را نمی‌توان افزود یا برداشت.</string>
     <string name="word_table_done_desc">ذخیره و بستن</string>
     <string name="word_table_done_label">تمام</string>
     <string name="word_image_fallback">تصویر جاسازی‌شده</string>

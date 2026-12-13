@@ -149,6 +149,8 @@
         <item quantity="other">la ka gudbay %1$d baaragaraaf oo akhris-oo-kaliya ah</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Baaragaraafkan waa akhris-oo-kaliya, sidaas darteed waa la helayaa laakiin lama beddelo</string>
+    <string name="word_cell_protected">Unuggan waa lagu ilaaliyay faylka dhexdiisa, sidaas darteed Kern ma beddeli karto.</string>
+    <string name="word_find_skipped_protected">unugyada la ilaaliyay lama beddelin</string>
     <string name="format_text">Qoraal</string>
     <string name="browser_unsupported_type">Nooc fayl oo aan la taageerin</string>
     <string name="browser_open_file">Fur fayl</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Tiir</string>
     <string name="word_table_columns_locked">Shaxdan waxay leedahay unugyo la isku daray, sidaas darteed tiirar lama dari karo lamana saari karo.</string>
     <string name="word_table_locked">Shaxdan waxay leedahay unugyo la isku daray, sidaas darteed safaf iyo tiirar lama dari karo lamana saari karo.</string>
+    <string name="word_table_protected">Qaybo ka mid ah shaxdan waa lagu ilaaliyay faylka dhexdiisa, sidaas darteed safaf iyo tiirar qaarkood lama dari karo lamana saari karo.</string>
     <string name="word_table_done_desc">Kaydi oo xir</string>
     <string name="word_table_done_label">Dhammaaday</string>
     <string name="word_image_fallback">Sawir ku dhex jira</string>

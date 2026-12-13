@@ -155,6 +155,8 @@
         <item quantity="other">%1$d de paragrafe numai în citire omise</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Acest paragraf este numai în citire, deci este găsit, dar nu este înlocuit</string>
+    <string name="word_cell_protected">Această celulă este protejată în fișier, deci Kern nu o poate schimba.</string>
+    <string name="word_find_skipped_protected">celulele protejate au rămas neschimbate</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Tip de fișier neacceptat</string>
     <string name="browser_open_file">Deschide fișier</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Acest tabel are celule îmbinate, deci coloanele nu pot fi adăugate sau eliminate.</string>
     <string name="word_table_locked">Acest tabel are celule îmbinate, deci rândurile și coloanele nu pot fi adăugate sau eliminate.</string>
+    <string name="word_table_protected">Unele părți ale acestui tabel sunt protejate în fișier, deci unele rânduri și coloane nu pot fi adăugate sau eliminate.</string>
     <string name="word_table_done_desc">Salvează și închide</string>
     <string name="word_table_done_label">Gata</string>
     <string name="word_image_fallback">Imagine încorporată</string>

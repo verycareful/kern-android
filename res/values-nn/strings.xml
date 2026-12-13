@@ -149,6 +149,8 @@
         <item quantity="other">hoppa over %1$d skrivebeskytta avsnitt</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dette avsnittet er skrivebeskytta, så det blir funne, men ikkje bytt ut</string>
+    <string name="word_cell_protected">Denne cella er verna i fila, så Kern kan ikkje endre henne.</string>
+    <string name="word_find_skipped_protected">verna celler vart ikkje endra</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Filtypen er ikkje støtta</string>
     <string name="browser_open_file">Opne fil</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Denne tabellen har samanslåtte celler, så kolonnar kan ikkje leggjast til eller fjernast.</string>
     <string name="word_table_locked">Denne tabellen har samanslåtte celler, så rader og kolonnar kan ikkje leggjast til eller fjernast.</string>
+    <string name="word_table_protected">Delar av denne tabellen er verna i fila, så nokre rader og kolonnar kan ikkje leggjast til eller fjernast.</string>
     <string name="word_table_done_desc">Lagre og lukk</string>
     <string name="word_table_done_label">Ferdig</string>
     <string name="word_image_fallback">Innebygd bilete</string>

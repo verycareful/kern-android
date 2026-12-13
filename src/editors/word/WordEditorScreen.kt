@@ -569,6 +569,7 @@ private fun TableEditorSheet(
                 }
                 BasicTextField(
                     value = activeCellText,
+                    readOnly = vm.activeCellReadOnly,
                     onValueChange = { vm.updateActiveTableCell(selectedRow, selectedCol, it) },
                     textStyle = TextStyle(
                         fontFamily = OutfitFamily,
@@ -596,16 +597,16 @@ private fun TableEditorSheet(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label), enabled = !vm.activeRowsLocked)
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label), enabled = !vm.activeRowsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label), enabled = vm.canInsertTableRow(selectedRow))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label), enabled = vm.canInsertTableRow(selectedRow + 1))
                     if (grid.size > 1) {
-                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label), enabled = !vm.activeRowsLocked)
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label), enabled = vm.canDeleteTableRow(selectedRow))
                     }
                     ToolbarSeparator()
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = !vm.activeColumnsLocked)
-                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = !vm.activeColumnsLocked)
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = vm.canInsertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = vm.canInsertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1))
                     if ((grid.firstOrNull()?.size ?: 0) > 1) {
-                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label), enabled = !vm.activeColumnsLocked)
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label), enabled = vm.canDeleteTableColumn(selectedCol))
                     }
                 }
             }
@@ -613,6 +614,20 @@ private fun TableEditorSheet(
             if (vm.activeColumnsLocked) {
                 Text(
                     stringResource(if (vm.activeRowsLocked) R.string.word_table_locked else R.string.word_table_columns_locked),
+                    style = KernType.caption,
+                    color = colors.textMid,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
+            val protectionNote = when {
+                vm.activeCellReadOnly -> R.string.word_cell_protected
+                vm.activeTableProtected -> R.string.word_table_protected
+                else -> null
+            }
+            if (protectionNote != null) {
+                Text(
+                    stringResource(protectionNote),
                     style = KernType.caption,
                     color = colors.textMid,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

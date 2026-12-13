@@ -149,6 +149,8 @@
         <item quantity="other">%1$d just liesbar Absätz iwwersprangen</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dësen Absaz ass just liesbar, dofir gëtt en fonnt, awer net ersat</string>
+    <string name="word_cell_protected">Dës Zell ass am Fichier geschützt, dofir kann Kern se net änneren.</string>
+    <string name="word_find_skipped_protected">geschützt Zelle sinn onverännert bliwwen</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Net ënnerstëtzte Fichierstyp</string>
     <string name="browser_open_file">Fichier opmaachen</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Dës Tabell huet verbonne Zellen, dofir kënne keng Kolonnen derbäigesat oder ewechgeholl ginn.</string>
     <string name="word_table_locked">Dës Tabell huet verbonne Zellen, dofir kënne keng Zeilen a Kolonnen derbäigesat oder ewechgeholl ginn.</string>
+    <string name="word_table_protected">Deeler vun dëser Tabell si am Fichier geschützt, dofir kënnen e puer Zeilen a Kolonnen net derbäigesat oder ewechgeholl ginn.</string>
     <string name="word_table_done_desc">Späicheren a zoumaachen</string>
     <string name="word_table_done_label">Fäerdeg</string>
     <string name="word_image_fallback">Agebettet Bild</string>

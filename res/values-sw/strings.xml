@@ -149,6 +149,8 @@
         <item quantity="other">aya %1$d za kusoma tu zimerukwa</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Aya hii ni ya kusoma tu, kwa hiyo inapatikana lakini haibadilishwi</string>
+    <string name="word_cell_protected">Kisanduku hiki kimelindwa ndani ya faili, kwa hiyo Kern haiwezi kukibadilisha.</string>
+    <string name="word_find_skipped_protected">visanduku vilivyolindwa havikubadilishwa</string>
     <string name="format_text">Maandishi</string>
     <string name="browser_unsupported_type">Aina ya faili haitumiki</string>
     <string name="browser_open_file">Fungua faili</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Wima</string>
     <string name="word_table_columns_locked">Jedwali hili lina visanduku vilivyounganishwa, kwa hiyo safuwima haziwezi kuongezwa wala kuondolewa.</string>
     <string name="word_table_locked">Jedwali hili lina visanduku vilivyounganishwa, kwa hiyo safu na safuwima haziwezi kuongezwa wala kuondolewa.</string>
+    <string name="word_table_protected">Sehemu za jedwali hili zimelindwa ndani ya faili, kwa hiyo baadhi ya safu na safuwima haziwezi kuongezwa wala kuondolewa.</string>
     <string name="word_table_done_desc">Hifadhi na Ufunge</string>
     <string name="word_table_done_label">Imekamilika</string>
     <string name="word_image_fallback">Picha Iliyopachikwa</string>

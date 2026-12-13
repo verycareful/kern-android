@@ -149,6 +149,8 @@
         <item quantity="other">මඟ හැරි කියවීමට පමණක් ඡේද: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">මෙම ඡේදය කියවීමට පමණි, එබැවින් එය සොයාගනී නමුත් ආදේශ නොකෙරේ</string>
+    <string name="word_cell_protected">මෙම කොටුව ගොනුවේ ආරක්ෂා කර ඇත, එබැවින් Kern ට එය වෙනස් කළ නොහැක.</string>
+    <string name="word_find_skipped_protected">ආරක්ෂිත කොටු වෙනස් නොකළේය</string>
     <string name="format_text">පෙළ</string>
     <string name="browser_unsupported_type">සහාය නොදක්වන ගොනු වර්ගයක්</string>
     <string name="browser_open_file">ගොනුව විවෘත කරන්න</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-තීරුව</string>
     <string name="word_table_columns_locked">මෙම වගුවේ ඒකාබද්ධ කොටු ඇත, එබැවින් තීරු එකතු කිරීමට හෝ ඉවත් කිරීමට නොහැක.</string>
     <string name="word_table_locked">මෙම වගුවේ ඒකාබද්ධ කොටු ඇත, එබැවින් පේළි සහ තීරු එකතු කිරීමට හෝ ඉවත් කිරීමට නොහැක.</string>
+    <string name="word_table_protected">මෙම වගුවේ කොටස් ගොනුවේ ආරක්ෂා කර ඇත, එබැවින් සමහර පේළි සහ තීරු එකතු කිරීමට හෝ ඉවත් කිරීමට නොහැක.</string>
     <string name="word_table_done_desc">සුරකින්න සහ වසන්න</string>
     <string name="word_table_done_label">නිමයි</string>
     <string name="word_image_fallback">කාවැදි පින්තූරය</string>

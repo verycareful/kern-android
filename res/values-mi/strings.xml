@@ -143,6 +143,8 @@
         <item quantity="other">%1$d rerenga tuhinga pānui anake i mahue</item>
     </plurals>
     <string name="word_find_read_only_paragraph">He pānui anake tēnei rerenga tuhinga, nō reira ka kitea engari kāore e whakakapia</string>
+    <string name="word_cell_protected">E tiakina ana tēnei pūtau i te kōnae, nō reira kāore e taea e Kern te huri.</string>
+    <string name="word_find_skipped_protected">kāore i hurihia ngā pūtau tiakina</string>
     <string name="format_text">Tuhinga</string>
     <string name="browser_unsupported_type">Momo kōnae kāore e tautokona</string>
     <string name="browser_open_file">Whakatuwhera kōnae</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Tīw.</string>
     <string name="word_table_columns_locked">He pūtau kua honoa kei tēnei ripanga, nō reira kāore e taea te tāpiri, te tango rānei i ngā tīwai.</string>
     <string name="word_table_locked">He pūtau kua honoa kei tēnei ripanga, nō reira kāore e taea te tāpiri, te tango rānei i ngā rārangi me ngā tīwai.</string>
+    <string name="word_table_protected">E tiakina ana ētahi wāhanga o tēnei ripanga i te kōnae, nō reira kāore e taea te tāpiri, te tango rānei i ētahi rārangi me ētahi tīwai.</string>
     <string name="word_table_done_desc">Tiaki ka katia</string>
     <string name="word_table_done_label">Kua oti</string>
     <string name="word_image_fallback">Pikitia kua whakauruhia</string>

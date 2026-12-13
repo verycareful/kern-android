@@ -155,6 +155,8 @@
         <item quantity="other">דילוג על %1$d פסקאות לקריאה בלבד</item>
     </plurals>
     <string name="word_find_read_only_paragraph">הפסקה הזאת היא לקריאה בלבד, ולכן היא נמצאת אך לא מוחלפת</string>
+    <string name="word_cell_protected">התא הזה מוגן בקובץ, ולכן Kern אינו יכול לשנות אותו.</string>
+    <string name="word_find_skipped_protected">תאים מוגנים לא שונו</string>
     <string name="format_text">טקסט</string>
     <string name="browser_unsupported_type">סוג קובץ לא נתמך</string>
     <string name="browser_open_file">פתח קובץ</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-עמודה</string>
     <string name="word_table_columns_locked">בטבלה הזאת יש תאים ממוזגים, ולכן אי אפשר להוסיף או להסיר עמודות.</string>
     <string name="word_table_locked">בטבלה הזאת יש תאים ממוזגים, ולכן אי אפשר להוסיף או להסיר שורות ועמודות.</string>
+    <string name="word_table_protected">חלקים מהטבלה הזאת מוגנים בקובץ, ולכן אי אפשר להוסיף או להסיר חלק מהשורות והעמודות.</string>
     <string name="word_table_done_desc">שמור וסגור</string>
     <string name="word_table_done_label">סיום</string>
     <string name="word_image_fallback">תמונה מוטבעת</string>

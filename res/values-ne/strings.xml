@@ -149,6 +149,8 @@
         <item quantity="other">पढ्न मात्र मिल्ने %1$d अनुच्छेद छाडिए</item>
     </plurals>
     <string name="word_find_read_only_paragraph">यो अनुच्छेद पढ्न मात्र मिल्ने छ, त्यसैले यो भेटिन्छ तर बदलिँदैन</string>
+    <string name="word_cell_protected">यो कक्ष फाइलमा सुरक्षित गरिएको छ, त्यसैले Kern ले यसलाई परिवर्तन गर्न सक्दैन।</string>
+    <string name="word_find_skipped_protected">सुरक्षित कक्ष परिवर्तन गरिएनन्</string>
     <string name="format_text">पाठ</string>
     <string name="browser_unsupported_type">असमर्थित फाइल प्रकार</string>
     <string name="browser_open_file">फाइल खोल्नुहोस्</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-स्तम्भ</string>
     <string name="word_table_columns_locked">यो तालिकामा गाभिएका कक्ष छन्, त्यसैले स्तम्भ थप्न वा हटाउन सकिँदैन।</string>
     <string name="word_table_locked">यो तालिकामा गाभिएका कक्ष छन्, त्यसैले पंक्ति र स्तम्भ थप्न वा हटाउन सकिँदैन।</string>
+    <string name="word_table_protected">यो तालिकाका केही भाग फाइलमा सुरक्षित गरिएका छन्, त्यसैले केही पंक्ति र स्तम्भ थप्न वा हटाउन सकिँदैन।</string>
     <string name="word_table_done_desc">सेभ गरेर बन्द गर्नुहोस्</string>
     <string name="word_table_done_label">सकियो</string>
     <string name="word_image_fallback">इम्बेड गरिएको छवि</string>

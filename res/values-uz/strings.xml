@@ -149,6 +149,8 @@
         <item quantity="other">faqat oʻqish uchun %1$d ta xatboshi oʻtkazib yuborildi</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Bu xatboshi faqat oʻqish uchun, shuning uchun u topiladi, lekin almashtirilmaydi</string>
+    <string name="word_cell_protected">Bu katak faylda himoyalangan, shuning uchun Kern uni oʻzgartira olmaydi.</string>
+    <string name="word_find_skipped_protected">himoyalangan kataklar oʻzgartirilmadi</string>
     <string name="format_text">Matn</string>
     <string name="browser_unsupported_type">Qoʻllab-quvvatlanmaydigan fayl turi</string>
     <string name="browser_open_file">Faylni ochish</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Ustun</string>
     <string name="word_table_columns_locked">Bu jadvalda birlashtirilgan kataklar bor, shuning uchun ustunlarni qoʻshib yoki olib tashlab boʻlmaydi.</string>
     <string name="word_table_locked">Bu jadvalda birlashtirilgan kataklar bor, shuning uchun qator va ustunlarni qoʻshib yoki olib tashlab boʻlmaydi.</string>
+    <string name="word_table_protected">Bu jadvalning ayrim qismlari faylda himoyalangan, shuning uchun baʼzi qator va ustunlarni qoʻshib yoki olib tashlab boʻlmaydi.</string>
     <string name="word_table_done_desc">Saqlash va yopish</string>
     <string name="word_table_done_label">Tayyor</string>
     <string name="word_image_fallback">Joylangan rasm</string>

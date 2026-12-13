@@ -143,6 +143,8 @@
         <item quantity="other">oñemboyke %1$d párrafo oñemoñe\'ẽ añoite</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ko párrafo oñemoñe\'ẽ añoite, upévare ojejuhu ha ndojemyengoviái</string>
+    <string name="word_cell_protected">Ko celda oñeñangareko marandurendápe, upévare Kern ndaikatúi omoambue.</string>
+    <string name="word_find_skipped_protected">celda oñeñangarekóva noñemoambuéi</string>
     <string name="format_text">Moñe\'ẽrã</string>
     <string name="browser_unsupported_type">Marandurenda mba\'eichagua ndojepytasóiva</string>
     <string name="browser_open_file">Embojuruja marandurenda</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Ko tabla oreko celda mbojuajúva, upévare ndaikatúi oñemoĩ térã oñeipe\'a columna.</string>
     <string name="word_table_locked">Ko tabla oreko celda mbojuajúva, upévare ndaikatúi oñemoĩ térã oñeipe\'a fila ha columna.</string>
+    <string name="word_table_protected">Ko tabla pehẽ oĩva oñeñangareko marandurendápe, upévare ndaikatúi oñemoĩ térã oñeipe\'a algun fila ha columna.</string>
     <string name="word_table_done_desc">Eñongatu ha emboty</string>
     <string name="word_table_done_label">Opa</string>
     <string name="word_image_fallback">Ta\'anga ñemoĩva</string>

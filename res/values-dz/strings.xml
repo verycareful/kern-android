@@ -143,6 +143,8 @@
         <item quantity="other">ཀློག་ཁོ་ན་གི་དུམ་མཚམས་ %1$d བཞག་ཡི།</item>
     </plurals>
     <string name="word_find_read_only_paragraph">དུམ་མཚམས་འདི་ཀློག་ཁོ་ན་ཨིན། དེ་འབདཝ་ལས་འཚོལ་ཐོབ་ཀྱང་ཚབ་མི་བཙུགས།</string>
+    <string name="word_cell_protected">སྒྲོམ་འདི་ཡིག་ཆ་ནང་སྲུང་སྐྱོབ་འབད་ཡོད། དེ་འབདཝ་ལས་ Kern གིས་སོར་མི་ཚུགས།</string>
+    <string name="word_find_skipped_protected">སྲུང་སྐྱོབ་འབད་ཡོད་པའི་སྒྲོམ་ཚུ་སོར་མ་འབད་བར་བཞག་ཡོད</string>
     <string name="format_text">ཡིག་ཚགས</string>
     <string name="browser_unsupported_type">ཡིག་ཆའི་དབྱེ་བ་ལུ་རྒྱབ་སྐྱོར་མེད།</string>
     <string name="browser_open_file">ཡིག་ཆ་ཁ་ཕྱེ</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-ཀེ་ལམ</string>
     <string name="word_table_columns_locked">ཐེམ་ཤོག་འདི་ལུ་མཉམ་སྦྱར་བའི་སྒྲོམ་ཡོད། དེ་འབདཝ་ལས་ཀེ་ལམ་བསྣན་ནི་ཡང་ན་བསལ་ནི་མི་ཚུགས།</string>
     <string name="word_table_locked">ཐེམ་ཤོག་འདི་ལུ་མཉམ་སྦྱར་བའི་སྒྲོམ་ཡོད། དེ་འབདཝ་ལས་གྲལ་དང་ཀེ་ལམ་བསྣན་ནི་ཡང་ན་བསལ་ནི་མི་ཚུགས།</string>
+    <string name="word_table_protected">ཐེམ་ཤོག་འདི་གི་ཆ་ལ་ལུ་ཡིག་ཆ་ནང་སྲུང་སྐྱོབ་འབད་ཡོད། དེ་འབདཝ་ལས་གྲལ་དང་ཀེ་ལམ་ལ་ལུ་བསྣན་ནི་ཡང་ན་བསལ་ནི་མི་ཚུགས།</string>
     <string name="word_table_done_desc">སྲུངས་ཏེ་ཁ་བསྡམ</string>
     <string name="word_table_done_label">གྲུབ།</string>
     <string name="word_image_fallback">བཙུགས་པའི་པར།</string>

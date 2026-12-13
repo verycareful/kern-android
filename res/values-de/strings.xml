@@ -149,6 +149,8 @@
         <item quantity="other">%1$d schreibgeschützte Absätze übersprungen</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dieser Absatz ist schreibgeschützt, daher wird er gefunden, aber nicht ersetzt</string>
+    <string name="word_cell_protected">Diese Zelle ist in der Datei geschützt, daher kann Kern sie nicht ändern.</string>
+    <string name="word_find_skipped_protected">geschützte Zellen blieben unverändert</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nicht unterstützter Dateityp</string>
     <string name="browser_open_file">Datei öffnen</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Sp.</string>
     <string name="word_table_columns_locked">Diese Tabelle hat verbundene Zellen, daher können keine Spalten hinzugefügt oder entfernt werden.</string>
     <string name="word_table_locked">Diese Tabelle hat verbundene Zellen, daher können keine Zeilen und Spalten hinzugefügt oder entfernt werden.</string>
+    <string name="word_table_protected">Teile dieser Tabelle sind in der Datei geschützt, daher können manche Zeilen und Spalten nicht hinzugefügt oder entfernt werden.</string>
     <string name="word_table_done_desc">Speichern und schließen</string>
     <string name="word_table_done_label">Fertig</string>
     <string name="word_image_fallback">Eingebettetes Bild</string>

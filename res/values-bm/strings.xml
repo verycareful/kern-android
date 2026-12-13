@@ -143,6 +143,8 @@
         <item quantity="other">paragarafi %1$d kalan dɔrɔn tɛmɛna</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Nin paragarafi in bɛ se ka kalan dɔrɔn, o la a sɔrɔla nka a ma wuli</string>
+    <string name="word_cell_protected">Nin kɛnɛ in lakananen don fisiye kɔnɔ, o la Kern t\'a yɛlɛma se.</string>
+    <string name="word_find_skipped_protected">kɛnɛ lakananenw ma yɛlɛma</string>
     <string name="format_text">Sɛbɛn</string>
     <string name="browser_unsupported_type">Fisiye suguya min tɛ dɛmɛ</string>
     <string name="browser_open_file">Fisiye da yɛlɛ</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Kolɔni</string>
     <string name="word_table_columns_locked">Nin tableu in na kɛnɛw bɛ ɲɔgɔn na, o la kolɔniw tɛ se ka fara a kan wala ka bɔ.</string>
     <string name="word_table_locked">Nin tableu in na kɛnɛw bɛ ɲɔgɔn na, o la ligniw ni kolɔniw tɛ se ka fara a kan wala ka bɔ.</string>
+    <string name="word_table_protected">Nin tableu in yɔrɔ dɔw lakananen don fisiye kɔnɔ, o la ligni ni kolɔni dɔw tɛ se ka fara a kan wala ka bɔ.</string>
     <string name="word_table_done_desc">Mara ka datugu</string>
     <string name="word_table_done_label">A banna</string>
     <string name="word_image_fallback">Jakɛ donnen</string>

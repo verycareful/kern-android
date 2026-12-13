@@ -143,6 +143,8 @@
         <item quantity="other">parágrafu %1$d bele lee deit liu ona</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Parágrafu ne\'e bele lee deit, tan ne\'e hetan maibé la troka</string>
+    <string name="word_cell_protected">Sélula ne\'e proteje iha fisheiru, tan ne\'e Kern la bele muda.</string>
+    <string name="word_find_skipped_protected">sélula sira ne\'ebé proteje la muda</string>
     <string name="format_text">Testu</string>
     <string name="browser_unsupported_type">Tipu fisheiru la apoia</string>
     <string name="browser_open_file">Loke fisheiru</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Tabela ne\'e iha sélula hamutuk, tan ne\'e labele aumenta ka hamoos kolona.</string>
     <string name="word_table_locked">Tabela ne\'e iha sélula hamutuk, tan ne\'e labele aumenta ka hamoos liña no kolona.</string>
+    <string name="word_table_protected">Parte balu husi tabela ne\'e proteje iha fisheiru, tan ne\'e labele aumenta ka hamoos liña no kolona balu.</string>
     <string name="word_table_done_desc">Salva no Taka</string>
     <string name="word_table_done_label">Hotu</string>
     <string name="word_image_fallback">Imajen Tama</string>

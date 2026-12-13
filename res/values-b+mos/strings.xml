@@ -143,6 +143,8 @@
         <item quantity="other">paragraphe karengo bal sẽn bas-b : %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraphe kãng yaa karengo bal, b yãa-a la b pa remplace-a ye</string>
+    <string name="word_cell_protected">Cellule kãng gũbga gãnga pʋgẽ, rẽ n kɩt tɩ Kern pa tõe n yɛlem-a ye.</string>
+    <string name="word_find_skipped_protected">cellule nins sẽn gũbga pa toeeme</string>
     <string name="format_text">Texte</string>
     <string name="browser_unsupported_type">Gãnga sẽn kɩt pa tõe n tũ ye</string>
     <string name="browser_open_file">Peeg gãnga</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Tableau kãng tall cellule sẽn tek a taab, rẽ n kɩt tɩ b pa tõe n ning bɩ n yiis col ye.</string>
     <string name="word_table_locked">Tableau kãng tall cellule sẽn tek a taab, rẽ n kɩt tɩ b pa tõe n ning bɩ n yiis ligne la col ye.</string>
+    <string name="word_table_protected">Tableau kãngã yɛl kẽer gũbga gãnga pʋgẽ, rẽ n kɩt tɩ b pa tõe n ning bɩ n yiis ligne la col kẽer ye.</string>
     <string name="word_table_done_desc">Ning n ferme</string>
     <string name="word_table_done_label">Yɛ</string>
     <string name="word_image_fallback">Foto sẽn be pʋgẽ</string>

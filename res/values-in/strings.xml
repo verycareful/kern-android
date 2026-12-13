@@ -143,6 +143,8 @@
         <item quantity="other">%1$d paragraf hanya-baca dilewati</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraf ini hanya-baca, jadi ditemukan tetapi tidak diganti</string>
+    <string name="word_cell_protected">Sel ini dilindungi di file, jadi Kern tidak dapat mengubahnya.</string>
+    <string name="word_find_skipped_protected">sel yang dilindungi tidak diubah</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Jenis file tidak didukung</string>
     <string name="browser_open_file">Buka file</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Kolom</string>
     <string name="word_table_columns_locked">Tabel ini memiliki sel gabungan, jadi kolom tidak dapat ditambah atau dihapus.</string>
     <string name="word_table_locked">Tabel ini memiliki sel gabungan, jadi baris dan kolom tidak dapat ditambah atau dihapus.</string>
+    <string name="word_table_protected">Sebagian tabel ini dilindungi di file, jadi beberapa baris dan kolom tidak dapat ditambah atau dihapus.</string>
     <string name="word_table_done_desc">Simpan dan Tutup</string>
     <string name="word_table_done_label">Selesai</string>
     <string name="word_image_fallback">Gambar Tersemat</string>

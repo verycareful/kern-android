@@ -149,6 +149,8 @@
         <item quantity="other">ndima dzinongoverengwa chete dzakasvetukwa: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ndima iyi inongoverengwa chete, saka inowanikwa asi haichinjwi</string>
+    <string name="word_cell_protected">Sero iri rakadzivirirwa mufaira, saka Kern haigone kurichinja.</string>
+    <string name="word_find_skipped_protected">masero akadzivirirwa haana kuchinjwa</string>
     <string name="format_text">Zvinyorwa</string>
     <string name="browser_unsupported_type">Rudzi rwefaira rusingatsigirwi</string>
     <string name="browser_open_file">Vhura faira</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Tebhuru iyi ine masero akabatanidzwa, saka makolamu haagone kuwedzerwa kana kubviswa.</string>
     <string name="word_table_locked">Tebhuru iyi ine masero akabatanidzwa, saka mitsara nemakolamu hazvigone kuwedzerwa kana kubviswa.</string>
+    <string name="word_table_protected">Zvimwe zvikamu zvetebhuru iri zvakadzivirirwa mufaira, saka mimwe mitsara nemamwe makoramu hazvigone kuwedzerwa kana kubviswa.</string>
     <string name="word_table_done_desc">Chengeta uye vhara</string>
     <string name="word_table_done_label">Zvaitwa</string>
     <string name="word_image_fallback">Mufananidzo wakaiswa</string>

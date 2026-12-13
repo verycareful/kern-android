@@ -143,6 +143,8 @@
         <item quantity="other">%1$d paragraf mung-waca dilewati</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraf iki mung-waca, mula bisa ditemokake nanging ora diganti</string>
+    <string name="word_cell_protected">Sel iki direksa ing berkas, mula Kern ora bisa ngowahi.</string>
+    <string name="word_find_skipped_protected">sel sing direksa ora diowahi</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Jinis berkas ora didhukung</string>
     <string name="browser_open_file">Bukak berkas</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Kolom</string>
     <string name="word_table_columns_locked">Tabel iki duwe sel gabungan, mula kolom ora bisa ditambah utawa dicopot.</string>
     <string name="word_table_locked">Tabel iki duwe sel gabungan, mula larik lan kolom ora bisa ditambah utawa dicopot.</string>
+    <string name="word_table_protected">Perangan tabel iki direksa ing berkas, mula sawetara larik lan kolom ora bisa ditambah utawa dicopot.</string>
     <string name="word_table_done_desc">Simpen lan tutup</string>
     <string name="word_table_done_label">Rampung</string>
     <string name="word_image_fallback">Gambar sing disisipake</string>

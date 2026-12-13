@@ -143,6 +143,8 @@
         <item quantity="other">%1$d сархати танҳо барои хондан гузаронида шуд</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ин сархат танҳо барои хондан аст, бинобар ин ёфт мешавад, аммо иваз намешавад</string>
+    <string name="word_cell_protected">Ин ҳуҷайра дар файл муҳофизат шудааст, бинобар ин Kern онро тағйир дода наметавонад.</string>
+    <string name="word_find_skipped_protected">ҳуҷайраҳои муҳофизатшуда тағйир наёфтанд</string>
     <string name="format_text">Матн</string>
     <string name="browser_unsupported_type">Навъи файл дастгирӣ намешавад</string>
     <string name="browser_open_file">Кушодани файл</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Сутун</string>
     <string name="word_table_columns_locked">Ин ҷадвал ҳуҷайраҳои якҷошуда дорад, бинобар ин сутунҳоро илова ё нест кардан мумкин нест.</string>
     <string name="word_table_locked">Ин ҷадвал ҳуҷайраҳои якҷошуда дорад, бинобар ин сатрҳо ва сутунҳоро илова ё нест кардан мумкин нест.</string>
+    <string name="word_table_protected">Қисмҳои ин ҷадвал дар файл муҳофизат шудаанд, бинобар ин баъзе сатрҳо ва сутунҳоро илова ё нест кардан мумкин нест.</string>
     <string name="word_table_done_desc">Захира ва пӯшидан</string>
     <string name="word_table_done_label">Тайёр</string>
     <string name="word_image_fallback">Тасвири дохилшуда</string>

@@ -111,7 +111,56 @@ object WordDocument {
         val cellSpans: List<List<Int>> = emptyList(),
         /** The grid columns each row of the file leaves empty before its first cell. */
         val columnsBeforeRows: List<Int> = emptyList(),
+        /** The cells of the file whose text a content control protects. */
+        val readOnlyCells: Set<CellRef> = emptySet(),
+        /** The content controls that limit what may be added or removed. */
+        val controls: List<TableControl> = emptyList(),
+        /** A repeating section is filled from a data part of the file, so the rows cannot change. */
+        val rowsBound: Boolean = false,
     ) : Block {
+        /** Whether a content control protects the text of a cell of [edit]; an added cell has none. */
+        fun isReadOnly(edit: TableEdit, row: Int, col: Int): Boolean {
+            val source = edit.rowSources.getOrNull(row) ?: return false
+            val cell = edit.cellSources[row].getOrNull(col) ?: return false
+            return CellRef(source, cell) in readOnlyCells
+        }
+
+        /** Whether [edit] leaves alone everything the table's content controls protect. */
+        fun allows(edit: TableEdit): Boolean {
+            if (rowsBound && edit.rowSources != rows.indices.toList()) return false
+            val kept = HashSet<CellRef>()
+            edit.rowSources.forEachIndexed { r, source ->
+                if (source == null) return@forEachIndexed
+                edit.cellSources[r].forEachIndexed { c, cell ->
+                    if (cell == null) return@forEachIndexed
+                    val ref = CellRef(source, cell)
+                    if (ref in readOnlyCells && edit.rows[r][c] != rows[source][cell]) return false
+                    kept.add(ref)
+                }
+            }
+            val addedRows = gapsOf(edit.rowSources)
+            val addedCells = edit.rowSources.indices.flatMap { r ->
+                val row = edit.rowSources[r] ?: return@flatMap emptyList()
+                gapsOf(edit.cellSources[r]).map { (before, after) ->
+                    AddedCell(row, before?.let { CellRef(row, it) }, after?.let { CellRef(row, it) })
+                }
+            }
+            return controls.all { it.allowsRemovals(kept) && it.allowsAdditions(addedRows, addedCells) }
+        }
+
+        /** For each entry the user added, the sources of the nearest ones of the file before and after it. */
+        private fun gapsOf(sources: List<Int?>): List<Pair<Int?, Int?>> = sources.indices.filter { sources[it] == null }.map { at ->
+            sources.subList(0, at).lastOrNull { it != null } to sources.subList(at + 1, sources.size).firstOrNull { it != null }
+        }
+
+        fun canInsertRow(edit: TableEdit, at: Int): Boolean = !rowsLocked && allows(edit.insertRow(at))
+
+        fun canDeleteRow(edit: TableEdit, at: Int): Boolean = !rowsLocked && allows(edit.deleteRow(at))
+
+        fun canInsertColumn(edit: TableEdit, at: Int): Boolean = !columnsLocked && allows(edit.insertColumn(at))
+
+        fun canDeleteColumn(edit: TableEdit, at: Int): Boolean = !columnsLocked && allows(edit.deleteColumn(at))
+
         /** The grid columns the cell of [edit], this table as edited, covers. */
         fun spanOf(edit: TableEdit, row: Int, col: Int): Int {
             val (sourceRow, sourceCell) = WordTables.formatSourceOf(edit, row, col) ?: return 1
@@ -138,6 +187,43 @@ object WordDocument {
             val (sourceRow, sourceCell) = WordTables.formatSourceOf(edit, row, col) ?: return rightToLeft
             val cells = cellsRightToLeft.getOrNull(sourceRow) ?: return rightToLeft
             return cells.getOrNull(sourceCell.coerceAtMost(cells.lastIndex)) ?: rightToLeft
+        }
+    }
+
+    /** A cell of the file: its row, and its place in that row. */
+    data class CellRef(val row: Int, val cell: Int)
+
+    /** A cell added to the row [row] of the file, between the cells of the file nearest to it. */
+    data class AddedCell(val row: Int, val before: CellRef?, val after: CellRef?)
+
+    /**
+     * A locked content control of a table. [cells] are those it wraps or sits in, [rows] the rows
+     * it wraps, and [repeats] marks a repeating section or one of its items, which a row added
+     * beside them repeats.
+     */
+    data class TableControl(
+        val cells: Set<CellRef>,
+        val rows: Set<Int>,
+        val keepsContent: Boolean,
+        val keepsItself: Boolean,
+        val repeats: Boolean,
+    ) {
+        /** Locked content goes only with the whole control, and a locked control keeps at least one of its cells. */
+        fun allowsRemovals(kept: Set<CellRef>): Boolean {
+            val removed = cells.count { it !in kept }
+            val gone = removed == cells.size
+            if (keepsContent && removed > 0 && !gone) return false
+            return !(keepsItself && gone)
+        }
+
+        /**
+         * Whether everything added falls outside locked content. [addedRows] names each added row by
+         * the rows of the file before and after it.
+         */
+        fun allowsAdditions(addedRows: List<Pair<Int?, Int?>>, addedCells: List<AddedCell>): Boolean {
+            if (!keepsContent) return true
+            return addedRows.none { (before, after) -> before in rows && after in rows || repeats && (before ?: after) in rows } &&
+                addedCells.none { it.row in rows || it.before in cells && it.after in cells }
         }
     }
 
@@ -295,9 +381,10 @@ object WordDocument {
             }
 
             // Apply table cell and structural edits
+            val placeholderStyles = WordControls.placeholderStyles(doc.styles?.ctStyles?.domNode as? Element)
             for ((index, edit) in tableEdits) {
                 val table = entries[index].first as XWPFTable
-                WordTables.write(table.ctTbl.domNode as Element, edit, direction)
+                WordTables.write(table.ctTbl.domNode as Element, edit, direction, placeholderStyles)
             }
 
             ByteArrayOutputStream().use { out ->

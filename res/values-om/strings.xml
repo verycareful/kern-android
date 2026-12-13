@@ -149,6 +149,8 @@
         <item quantity="other">keewwata dubbisuuf qofa %1$d irra darbameera</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Keewwanni kun dubbisuuf qofa, kanaaf ni argama garuu hin jijjiiramu</string>
+    <string name="word_cell_protected">Seeliin kun faayilii keessatti eegamaadha, kanaaf Kern jijjiiruu hin danda\'u.</string>
+    <string name="word_find_skipped_protected">seeliiwwan eegaman hin jijjiiramne</string>
     <string name="format_text">Barruu</string>
     <string name="browser_unsupported_type">Gosti faayilii kun hin deeggaramu</string>
     <string name="browser_open_file">Faayilii bani</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Gabateen kun seelii walitti makame qaba, kanaaf kolaamni dabaluun yookaan baasuun hin danda\'amu.</string>
     <string name="word_table_locked">Gabateen kun seelii walitti makame qaba, kanaaf sarara fi kolaama dabaluun yookaan baasuun hin danda\'amu.</string>
+    <string name="word_table_protected">Kutaaleen gabatee kanaa tokko tokko faayilii keessatti eegamoodha, kanaaf sararonnii fi kolaamonni tokko tokko dabalamuu yookaan haqamuu hin danda\'an.</string>
     <string name="word_table_done_desc">Olkaa\'iitii cufi</string>
     <string name="word_table_done_label">Xumurame</string>
     <string name="word_image_fallback">Fakkii keessa kaa\'ame</string>

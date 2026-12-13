@@ -149,6 +149,8 @@
         <item quantity="other">iimphragrafu ezifundwa kwaphela ezidlulisiweko: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Iphragrafu le ifundwa kwaphela, ngalokho iyatholakala kodwana ayitjhentjhwa</string>
+    <string name="word_cell_protected">Iseli le ivikelwe kufayili, ngalokho i-Kern ayikghoni ukulitjhentjha.</string>
+    <string name="word_find_skipped_protected">amaseli avikelweko akhange atjhentjhwe</string>
     <string name="format_text">Umbhalo</string>
     <string name="browser_unsupported_type">Uhlobo lwefayili olungasekelwako</string>
     <string name="browser_open_file">Vula ifayili</string>
@@ -508,6 +510,7 @@
     <string name="word_col_delete_label">-Khol.</string>
     <string name="word_table_columns_locked">Ithebula le linamaseli ahlanganisiweko, ngalokho amakholomu akhoni ukwengezwa namkha ukususwa.</string>
     <string name="word_table_locked">Ithebula le linamaseli ahlanganisiweko, ngalokho imigqa namakholomu akhoni ukwengezwa namkha ukususwa.</string>
+    <string name="word_table_protected">Ezinye iingcenye zethebula leli zivikelwe kufayili, ngalokho eminye imigqa namanye amakholomu akhoni ukwengezwa namkha ukususwa.</string>
     <string name="word_table_done_desc">Gcina bese uvala</string>
     <string name="word_table_done_label">Kuphelile</string>
     <string name="word_image_fallback">Umfanekiso ofakiweko</string>

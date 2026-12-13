@@ -143,6 +143,8 @@
         <item quantity="other">Ibika bisomwa gusa byasimbutswe: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Iki gika gisomwa gusa, bityo kiraboneka ariko ntigisimburwa</string>
+    <string name="word_cell_protected">Aka kazu karakingiwe muri dosiye, bityo Kern ntishobora kugahindura.</string>
+    <string name="word_find_skipped_protected">utuzu dukingiwe ntitwahinduwe</string>
     <string name="format_text">Inyandiko</string>
     <string name="browser_unsupported_type">Ubwoko bwa dosiye ntibushyigikiwe</string>
     <string name="browser_open_file">Fungura dosiye</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Ink.</string>
     <string name="word_table_columns_locked">Iyi mbonerahamwe ifite utugari duhujwe, bityo inkingi ntizishobora kongerwako cyangwa gukurwaho.</string>
     <string name="word_table_locked">Iyi mbonerahamwe ifite utugari duhujwe, bityo imirongo n\'inkingi ntivyoshoboka kongerwako cyangwa gukurwaho.</string>
+    <string name="word_table_protected">Ibice bimwebimwe vy\'iyi mbonerahamwe birakingiwe muri dosiye, bityo imirongo n\'inkingi bimwebimwe ntivyoshoboka kongerwako canke gukurwaho.</string>
     <string name="word_table_done_desc">Bika kandi ufunge</string>
     <string name="word_table_done_label">Byarangiye</string>
     <string name="word_image_fallback">Ishusho yinjijwemo</string>

@@ -149,6 +149,8 @@
         <item quantity="other">tindzimana leti tlulisiweke ta ku hlaya ntsena: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ndzimana leyi i ya ku hlaya ntsena, hikwalaho yi a kumeka kambe a yi cinciwi</string>
+    <string name="word_cell_protected">Sele leyi yi sirheleriwile eka fayili, hikwalaho Kern a yi nge yi cinci.</string>
+    <string name="word_find_skipped_protected">tisele leti sirheleriweke a ti cinciwanga</string>
     <string name="format_text">Matsalwa</string>
     <string name="browser_unsupported_type">Ndlela ya fayili leyi nga seketeriwiki</string>
     <string name="browser_open_file">Pfula fayili</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Khol.</string>
     <string name="word_table_columns_locked">Thebula leyi yi ni tisele leti hlanganisiweke, hikwalaho tikholomo a ti nge engeteriwi kumbe ku susiwa.</string>
     <string name="word_table_locked">Thebula leyi yi ni tisele leti hlanganisiweke, hikwalaho milongo na tikholomo a ti nge engeteriwi kumbe ku susiwa.</string>
+    <string name="word_table_protected">Swiphemu swin\'wana swa thebula leyi swi sirheleriwile eka fayili, hikwalaho milongo na tikholomo tin\'wana a ti nge engeteriwi kumbe ku susiwa.</string>
     <string name="word_table_done_desc">Hlayisa u pfala</string>
     <string name="word_table_done_label">Ku hetiwile</string>
     <string name="word_image_fallback">Xifaniso lexi nghenisiweke</string>

@@ -143,6 +143,8 @@
         <item quantity="other">%1$d qhawanallapaq parrafo saqisqa</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Kay parrafoqa qhawanallapaqmi, chayrayku tarisqa ichaqa manan tikrasqachu</string>
+    <string name="word_cell_protected">Kay celdaqa archivopi amachasqa, chayrayku Kernqa manan tikrayta atinchu.</string>
+    <string name="word_find_skipped_protected">amachasqa celdakunaqa mana tikrasqa</string>
     <string name="format_text">Qillqa</string>
     <string name="browser_unsupported_type">Mana yanapasqa archivo rikch\'ay</string>
     <string name="browser_open_file">Archivota kichay</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Kay tablapiqa hukllachasqa celdakuna kachkan, chayrayku columnakunata yapayqa utaq qichuyqa manan atikunchu.</string>
     <string name="word_table_locked">Kay tablapiqa hukllachasqa celdakuna kachkan, chayrayku filakunata columnakunatapas yapayqa utaq qichuyqa manan atikunchu.</string>
+    <string name="word_table_protected">Kay tablapa wakin partenkunaqa archivopi amachasqa, chayrayku wakin filakunata columnakunatapas yapayqa utaq qichuyqa manan atikunchu.</string>
     <string name="word_table_done_desc">Waqaychay, wichqaytaq</string>
     <string name="word_table_done_label">Tukusqa</string>
     <string name="word_image_fallback">Ukhupi kaq rikch\'ay</string>

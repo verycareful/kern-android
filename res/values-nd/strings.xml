@@ -149,6 +149,8 @@
         <item quantity="other">izigaba ezingu-%1$d ezilitshwa kuphela sedlulwe</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Lesi sigaba silitshwa kuphela, ngakho siyatholakala kodwa asishintshwa</string>
+    <string name="word_cell_protected">Lelicele livikelwe efayelini, ngakho i-Kern ayikwazi ukulitshintsha.</string>
+    <string name="word_find_skipped_protected">amacele avikelweyo awatshintshwanga</string>
     <string name="format_text">Umbhalo</string>
     <string name="browser_unsupported_type">Uhlobo lwefayela olungasekelwa</string>
     <string name="browser_open_file">Vula ifayela</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Kho.</string>
     <string name="word_table_columns_locked">Lelithebula lamaseli ahlanganisiweyo, ngakho amakholomu awakwazi ukwengezwa noma ukususwa.</string>
     <string name="word_table_locked">Lelithebula lamaseli ahlanganisiweyo, ngakho imigqa lamakholomu akwazi ukwengezwa noma ukususwa.</string>
+    <string name="word_table_protected">Ezinye ingxenye zalelithebula zivikelwe efayelini, ngakho eminye imigqa lamanye amakholomu akwazi ukwengezwa noma ukususwa.</string>
     <string name="word_table_done_desc">Gcina uvale</string>
     <string name="word_table_done_label">Kuphelile</string>
     <string name="word_image_fallback">Isithombe esifakiweyo</string>

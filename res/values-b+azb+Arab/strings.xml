@@ -143,6 +143,8 @@
         <item quantity="other">%1$d یالنیز اوخونان پاراقراف آتلاندی</item>
     </plurals>
     <string name="word_find_read_only_paragraph">بو پاراقراف یالنیز اوخونماق اوچوندور، بونا گؤره تاپیلیر، آمما عوض ائدیلمیر</string>
+    <string name="word_cell_protected">بو یووا فایلدا قورونور، بونا گؤره Kern اونو دییشه بیلمز.</string>
+    <string name="word_find_skipped_protected">قورونان یووالار دییشیلمدی</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">دستکلنمین فایل نؤوو</string>
     <string name="browser_open_file">فایل آچ</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-سوتون</string>
     <string name="word_table_columns_locked">بو جدولده بیرلشدیریلمیش یووالار وار، بونا گؤره سوتون آرتیرماق یا دا سیلمک اولماز.</string>
     <string name="word_table_locked">بو جدولده بیرلشدیریلمیش یووالار وار، بونا گؤره ساتیر و سوتون آرتیرماق یا دا سیلمک اولماز.</string>
+    <string name="word_table_protected">بو جدولون بعضی حیصه‌لری فایلدا قورونور، بونا گؤره بعضی ساتیر و سوتونلاری آرتیرماق یا دا سیلمک اولماز.</string>
     <string name="word_table_done_desc">ذخیره ائت و باغلا</string>
     <string name="word_table_done_label">حاضیردیر</string>
     <string name="word_image_fallback">یئرلشدیریلمیش شکیل</string>

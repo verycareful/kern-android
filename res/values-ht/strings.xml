@@ -143,6 +143,8 @@
         <item quantity="other">%1$d paragraf pou li sèlman sote</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraf sa a se pou li sèlman, kidonk yo jwenn li men yo pa ranplase l</string>
+    <string name="word_cell_protected">Selil sa a pwoteje nan fichye a, kidonk Kern pa ka chanje l.</string>
+    <string name="word_find_skipped_protected">selil ki pwoteje yo pa chanje</string>
     <string name="format_text">Tèks</string>
     <string name="browser_unsupported_type">Kalite fichye ki pa sipòte</string>
     <string name="browser_open_file">Louvri yon fichye</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Kolòn</string>
     <string name="word_table_columns_locked">Tablo sa a gen selil fizyone, kidonk yo pa ka ajoute oswa retire kolòn.</string>
     <string name="word_table_locked">Tablo sa a gen selil fizyone, kidonk yo pa ka ajoute oswa retire ranje ak kolòn.</string>
+    <string name="word_table_protected">Gen kèk pati nan tablo sa a ki pwoteje nan fichye a, kidonk yo pa ka ajoute oswa retire kèk ranje ak kolòn.</string>
     <string name="word_table_done_desc">Anrejistre epi fèmen</string>
     <string name="word_table_done_label">Fini</string>
     <string name="word_image_fallback">Imaj entegre</string>

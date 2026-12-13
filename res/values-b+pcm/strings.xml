@@ -149,6 +149,8 @@
         <item quantity="other">%1$d paragraph wey you fit only read no change</item>
     </plurals>
     <string name="word_find_read_only_paragraph">You fit only read dis paragraph, so we find am but we no change am</string>
+    <string name="word_cell_protected">Di file protect dis cell, so Kern no fit change am.</string>
+    <string name="word_find_skipped_protected">cell wey dem protect no change</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">We no dey open dis kind file</string>
     <string name="browser_open_file">Open file</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Dis table get cells wey dem join, so you no fit add or remove column.</string>
     <string name="word_table_locked">Dis table get cells wey dem join, so you no fit add or remove row and column.</string>
+    <string name="word_table_protected">Di file protect some part of dis table, so you no fit add or remove some row and column.</string>
     <string name="word_table_done_desc">Save and Close</string>
     <string name="word_table_done_label">Finish</string>
     <string name="word_image_fallback">Picture wey dey inside</string>

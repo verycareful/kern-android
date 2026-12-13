@@ -149,6 +149,8 @@
         <item quantity="other">dirapa tše %1$d tšeo di balwago fela di tlogetšwe</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Serapa se se balwa fela, ka fao se a hwetšwa eupša ga se fetolwe</string>
+    <string name="word_cell_protected">Sele ye e šireleditšwe ka faeleng, ka fao Kern e ka se e fetole.</string>
+    <string name="word_find_skipped_protected">disele tšeo di šireleditšwego ga se tša fetolwa</string>
     <string name="format_text">Mongwalo</string>
     <string name="browser_unsupported_type">Mohuta wa faele wo o sa thekgwego</string>
     <string name="browser_open_file">Bula faele</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Kho.</string>
     <string name="word_table_columns_locked">Tafola ye e na le disele tšeo di kopantšwego, ka fao dikholomo di ka se oketšwe goba tša tlošwa.</string>
     <string name="word_table_locked">Tafola ye e na le disele tšeo di kopantšwego, ka fao methaladi le dikholomo di ka se oketšwe goba tša tlošwa.</string>
+    <string name="word_table_protected">Dikarolo tše dingwe tša tafola ye di šireleditšwe ka faeleng, ka fao methaladi le dikholomo tše dingwe di ka se oketšwe goba tša tlošwa.</string>
     <string name="word_table_done_desc">Boloka gomme o tswalele</string>
     <string name="word_table_done_label">Go phethilwe</string>
     <string name="word_image_fallback">Seswantšho seo se tsentšwego</string>

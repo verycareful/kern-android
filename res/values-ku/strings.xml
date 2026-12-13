@@ -149,6 +149,8 @@
         <item quantity="other">%1$d paragrafên tenê-xwendinê hatin derbaskirin</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ev paragraf tenê-xwendinê ye, ji ber vê yekê tê dîtin lê nayê guhertin</string>
+    <string name="word_cell_protected">Ev şane di pelê de parastî ye, ji ber vê yekê Kern nikare wê biguhere.</string>
+    <string name="word_find_skipped_protected">şaneyên parastî neguherî man</string>
     <string name="format_text">Nivîs</string>
     <string name="browser_unsupported_type">Cureya pelê nayê piştgirîkirin</string>
     <string name="browser_open_file">Pelê veke</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Stûn</string>
     <string name="word_table_columns_locked">Di vê tabloyê de şaneyên yekkirî hene, ji ber vê yekê stûn nayên zêdekirin an jî rakirin.</string>
     <string name="word_table_locked">Di vê tabloyê de şaneyên yekkirî hene, ji ber vê yekê rêz û stûn nayên zêdekirin an jî rakirin.</string>
+    <string name="word_table_protected">Hin beşên vê tabloyê di pelê de parastî ne, ji ber vê yekê hin rêz û stûn nayên zêdekirin an jî rakirin.</string>
     <string name="word_table_done_desc">Tomar bike û bigire</string>
     <string name="word_table_done_label">Qediya</string>
     <string name="word_image_fallback">Wêneyê nav belgeyê</string>

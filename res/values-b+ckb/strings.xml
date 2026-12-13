@@ -149,6 +149,8 @@
         <item quantity="other">%1$d بڕگەی تەنیا-خوێندنەوە بازدران</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ئەم بڕگەیە تەنیا بۆ خوێندنەوەیە، بۆیە دەدۆزرێتەوە بەڵام جێگۆڕ ناکرێت</string>
+    <string name="word_cell_protected">ئەم خانەیە لە پەڕگەکەدا پارێزراوە، بۆیە Kern ناتوانێت بیگۆڕێت.</string>
+    <string name="word_find_skipped_protected">خانە پارێزراوەکان بەبێ گۆڕان مانەوە</string>
     <string name="format_text">دەق</string>
     <string name="browser_unsupported_type">جۆری پەڕگەی پشتگیرینەکراو</string>
     <string name="browser_open_file">کردنەوەی پەڕگە</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-ستوون</string>
     <string name="word_table_columns_locked">ئەم خشتەیە خانەی یەکخراوی تێدایە، بۆیە ناتوانرێت ستوون زیاد یان لاببرێت.</string>
     <string name="word_table_locked">ئەم خشتەیە خانەی یەکخراوی تێدایە، بۆیە ناتوانرێت ڕیز و ستوون زیاد یان لاببرێت.</string>
+    <string name="word_table_protected">بەشێک لەم خشتەیە لە پەڕگەکەدا پارێزراوە، بۆیە ناتوانرێت هەندێک ڕیز و ستوون زیاد یان لاببرێت.</string>
     <string name="word_table_done_desc">پاشەکەوتکردن و داخستن</string>
     <string name="word_table_done_label">تەواو</string>
     <string name="word_image_fallback">وێنەی نێوکراو</string>

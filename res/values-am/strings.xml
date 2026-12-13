@@ -149,6 +149,8 @@
         <item quantity="other">%1$d ለማንበብ ብቻ የሆኑ አንቀጾች ተዘልለዋል</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ይህ አንቀጽ ለማንበብ ብቻ ነው፣ ስለዚህ ይገኛል ግን አይተካም</string>
+    <string name="word_cell_protected">ይህ ሴል በፋይሉ ውስጥ የተጠበቀ ነው፣ ስለዚህ Kern ሊቀይረው አይችልም።</string>
+    <string name="word_find_skipped_protected">የተጠበቁ ሴሎች ሳይቀየሩ ቀርተዋል</string>
     <string name="format_text">ጽሑፍ</string>
     <string name="browser_unsupported_type">የማይደገፍ የፋይል ዓይነት</string>
     <string name="browser_open_file">ፋይል ክፈት</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-ዓምድ</string>
     <string name="word_table_columns_locked">ይህ ሠንጠረዥ የተዋሃዱ ሴሎች አሉት፣ ስለዚህ ዓምዶችን ማከል ወይም ማስወገድ አይቻልም።</string>
     <string name="word_table_locked">ይህ ሠንጠረዥ የተዋሃዱ ሴሎች አሉት፣ ስለዚህ ረድፎችን እና ዓምዶችን ማከል ወይም ማስወገድ አይቻልም።</string>
+    <string name="word_table_protected">የዚህ ሠንጠረዥ ክፍሎች በፋይሉ ውስጥ የተጠበቁ ናቸው፣ ስለዚህ አንዳንድ ረድፎችን እና ዓምዶችን ማከል ወይም ማስወገድ አይቻልም።</string>
     <string name="word_table_done_desc">አስቀምጥ እና ዝጋ</string>
     <string name="word_table_done_label">ተጠናቅቋል</string>
     <string name="word_image_fallback">የተካተተ ምስል</string>

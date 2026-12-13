@@ -6,7 +6,8 @@ import org.w3c.dom.Node
 /**
  * Reading and writing a `w:tbl`. Rows and cells move with everything they hold, a cell is
  * rewritten only when its text changed, and an added row or cell takes the formatting and text
- * direction of its neighbour.
+ * direction of its neighbour. Rows and cells inside content controls are read and edited in place,
+ * and what the controls protect stays as it is (see [WordControls]).
  */
 internal object WordTables {
 
@@ -17,20 +18,27 @@ internal object WordTables {
         "trPrChange", "tcPrChange", "pPrChange", "rPrChange",
     )
 
-    /** The elements that open or close a range by id, which a copy would give to a second range. */
-    private val RANGE_MARKERS = listOf(
-        "bookmarkStart", "bookmarkEnd", "commentRangeStart", "commentRangeEnd", "permStart", "permEnd",
-        "moveFromRangeStart", "moveFromRangeEnd", "moveToRangeStart", "moveToRangeEnd",
-        "customXmlInsRangeStart", "customXmlInsRangeEnd", "customXmlDelRangeStart", "customXmlDelRangeEnd",
-        "customXmlMoveFromRangeStart", "customXmlMoveFromRangeEnd", "customXmlMoveToRangeStart", "customXmlMoveToRangeEnd",
-    )
-
     fun read(table: Element, direction: WordDirection): WordDocument.TableBlock {
-        val rows = rowsOf(table).map { cellsOf(it) }
+        val rowElements = rowsOf(table)
+        val rows = rowElements.map { cellsOf(it) }
+        val readOnly = HashSet<WordDocument.CellRef>()
+        val cellsOfControl = LinkedHashMap<Element, MutableSet<WordDocument.CellRef>>()
+        val rowsOfControl = HashMap<Element, MutableSet<Int>>()
+        rows.forEachIndexed { r, row ->
+            for (control in WordControls.around(rowElements[r], table)) rowsOfControl.getOrPut(control) { HashSet() }.add(r)
+            row.forEachIndexed { c, cell ->
+                val ref = WordDocument.CellRef(r, c)
+                val around = WordControls.around(cell, table)
+                for (control in around + WordControls.inside(cell, nestedTables = true)) {
+                    cellsOfControl.getOrPut(control) { HashSet() }.add(ref)
+                }
+                if ((around + WordControls.inside(cell, nestedTables = false)).any(WordControls::isReadOnly)) readOnly.add(ref)
+            }
+        }
         val columns = gridOf(table).size
         fun any(name: String) = rows.any { row -> row.any { has(it, "tcPr", name) } }
         val verticalMerge = any("vMerge")
-        val offset = rowsOf(table).any { has(it, "trPr", "gridBefore") || has(it, "trPr", "gridAfter") }
+        val offset = rowElements.any { has(it, "trPr", "gridBefore") || has(it, "trPr", "gridAfter") }
         return WordDocument.TableBlock(
             rows = rows.map { row -> row.map { WordText.read(paragraphsOf(it)) } },
             rowsLocked = verticalMerge,
@@ -41,11 +49,23 @@ internal object WordTables {
                 row.map { cell -> paragraphsOf(cell).firstOrNull()?.let { direction.isParagraphRightToLeft(it, table) } ?: false }
             },
             cellSpans = rows.map { row -> row.map { valueOf(it, "tcPr", "gridSpan") ?: 1 } },
-            columnsBeforeRows = rowsOf(table).map { valueOf(it, "trPr", "gridBefore") ?: 0 },
+            columnsBeforeRows = rowElements.map { valueOf(it, "trPr", "gridBefore") ?: 0 },
+            readOnlyCells = readOnly,
+            controls = cellsOfControl.filterKeys { WordControls.keepsContent(it) || WordControls.keepsItself(it) }
+                .map { (control, cells) ->
+                    WordDocument.TableControl(
+                        cells = cells,
+                        rows = rowsOfControl[control].orEmpty(),
+                        keepsContent = WordControls.keepsContent(control),
+                        keepsItself = WordControls.keepsItself(control),
+                        repeats = WordControls.isRepeatingSection(control) || WordControls.isRepeatingItem(control),
+                    )
+                },
+            rowsBound = rowsOfControl.keys.any { WordControls.isRepeatingSection(it) && WordControls.isBound(it) },
         )
     }
 
-    fun write(table: Element, edit: WordDocument.TableEdit, direction: WordDirection) {
+    fun write(table: Element, edit: WordDocument.TableEdit, direction: WordDirection, placeholderStyles: Set<String>) {
         val current = read(table, direction)
         val rows = rowsOf(table)
         val rowsChanged = edit.rowSources != rows.indices.toList()
@@ -55,6 +75,7 @@ internal object WordTables {
         }
         check(!(rowsChanged && current.rowsLocked)) { "Rows of a merged table cannot change" }
         check(!(columnsChanged && current.columnsLocked)) { "Columns of a merged table cannot change" }
+        check(current.allows(edit)) { "A content control protects this part of the table" }
 
         // New rows and cells are copied before anything moves, while their neighbours are whole.
         val targets = edit.rowSources.mapIndexed { r, source ->
@@ -62,7 +83,7 @@ internal object WordTables {
                 rows[source]
             } else {
                 val neighbour = neighbourOf(edit.rowSources, r)?.let { rows[it] } ?: rows.last()
-                blankRow(neighbour, edit.rows[r].size)
+                blankRow(neighbour, edit.rows[r].size, placeholderStyles)
             }
         }
         val cells = targets.mapIndexed { r, row ->
@@ -72,31 +93,33 @@ internal object WordTables {
             } else {
                 edit.cellSources[r].mapIndexed { c, source ->
                     if (source != null) own[source]
-                    else blankCell(own[neighbourOf(edit.cellSources[r], c) ?: own.lastIndex])
+                    else blankCell(own[neighbourOf(edit.cellSources[r], c) ?: own.lastIndex], placeholderStyles)
                 }
             }
         }
 
         if (columnsChanged) writeGrid(table, edit)
         targets.forEachIndexed { r, row ->
-            replace(row, cellsOf(row), cells[r])
+            replace(row, "tc", cellsOf(row), cells[r])
             cells[r].forEachIndexed { c, cell ->
                 val paragraphs = paragraphsOf(cell)
                 val text = edit.rows[r][c]
                 if (WordText.read(paragraphs) != text) {
-                    // A cell whose paragraphs all sit in a content control has none to write into.
-                    WordText.write(paragraphs.ifEmpty { listOf(WordXml.create(cell, "p").also { cell.appendChild(it) }) }, text)
+                    WordControls.retype(cell, table, placeholderStyles) {
+                        // A cell may hold no paragraph to write into: only a nested table, or an empty control.
+                        WordText.write(paragraphs.ifEmpty { listOf(WordXml.create(cell, "p").also { cell.appendChild(it) }) }, text)
+                    }
                 }
             }
         }
-        replace(table, rows, targets)
+        replace(table, "tr", rows, targets)
     }
 
-    private fun rowsOf(table: Element) = WordXml.children(table, "tr")
+    private fun rowsOf(table: Element) = WordControls.within(table, "tr")
 
-    private fun cellsOf(row: Element) = WordXml.children(row, "tc")
+    private fun cellsOf(row: Element) = WordControls.within(row, "tc")
 
-    private fun paragraphsOf(cell: Element) = WordXml.children(cell, "p")
+    private fun paragraphsOf(cell: Element) = WordControls.within(cell, "p")
 
     private fun gridOf(table: Element) = WordXml.child(table, "tblGrid")?.let { WordXml.children(it, "gridCol") }.orEmpty()
 
@@ -119,23 +142,47 @@ internal object WordTables {
         (at - 1 downTo 0).firstNotNullOfOrNull { sources[it] } ?: (at + 1 until sources.size).firstNotNullOfOrNull { sources[it] }
 
     /**
-     * Turns the [present] children of [parent] into [wanted]. Kept elements do not move, so whatever
-     * stands between them (bookmarks, content controls) stays where it is; a new one goes after the
-     * one before it.
+     * Turns the [present] [name] elements of [container], which content controls may wrap, into
+     * [wanted]. Kept elements do not move, so whatever stands around and between them stays. A new
+     * one goes after the one before it: inside a control only when the control also holds the kept
+     * one after it, or as a new item of a repeating section. A control left with nothing goes.
      */
-    private fun replace(parent: Element, present: List<Element>, wanted: List<Element>) {
+    private fun replace(container: Element, name: String, present: List<Element>, wanted: List<Element>) {
         if (present == wanted) return
         val end: Node? = present.lastOrNull()?.nextSibling
         var previous: Element? = null
-        for (element in wanted) {
+        wanted.forEachIndexed { i, element ->
             if (element !in present) {
+                val next = wanted.drop(i + 1).firstOrNull { it in present }
+                val item = WordControls.itemToRepeat(previous, next, container)
                 val before = previous
-                if (before != null) WordXml.insertAfter(element, before)
-                else parent.insertBefore(element, present.firstOrNull() ?: end)
+                if (item != null) {
+                    val copy = WordControls.itemHolding(item, element)
+                    if (before != null) WordXml.insertAfter(copy, item) else item.parentNode.insertBefore(copy, item)
+                } else if (before != null) {
+                    WordXml.insertAfter(element, childHolding(sharedLevel(before, next, container), before))
+                } else {
+                    container.insertBefore(element, present.firstOrNull()?.let { childHolding(container, it) } ?: end)
+                }
             }
             previous = element
         }
-        for (element in present) if (element !in wanted) parent.removeChild(element)
+        for (element in present) if (element !in wanted) WordControls.removeWithEmptied(element, container, name)
+    }
+
+    /** The closest node below or at [container] that holds both [first] and [second]. */
+    private fun sharedLevel(first: Element, second: Element?, container: Element): Node {
+        if (second == null) return container
+        fun ancestors(node: Node) = generateSequence(node.parentNode) { it.parentNode }
+        val ofFirst = ancestors(first).takeWhile { it != container }.toList()
+        return ancestors(second).firstOrNull { it == container || it in ofFirst } ?: container
+    }
+
+    /** The child of [level] that is, or holds, [element]. */
+    private fun childHolding(level: Node, element: Node): Node {
+        var node = element
+        while (node.parentNode != level) node = node.parentNode
+        return node
     }
 
     private fun writeGrid(table: Element, edit: WordDocument.TableEdit) {
@@ -147,19 +194,23 @@ internal object WordTables {
             if (source != null) columns[source]
             else columns[neighbourOf(sources, c) ?: columns.lastIndex].cloneNode(true) as Element
         }
-        replace(grid, columns, wanted)
+        replace(grid, "gridCol", columns, wanted)
     }
 
-    private fun blankRow(neighbour: Element, width: Int): Element {
+    private fun blankRow(neighbour: Element, width: Int, placeholderStyles: Set<String>): Element {
         val row = neighbour.cloneNode(true) as Element
         row.removeAttributeNS(W14, "paraId")
         // A copy of a heading row is an ordinary row.
         WordXml.child(row, "trPr")?.let { properties -> WordXml.child(properties, "tblHeader")?.let(WordXml::remove) }
         row.removeAttributeNS(W14, "textId")
         WordXml.child(row, "trPr")?.let { removeAll(it, TRACKED) }
-        removeAll(row, RANGE_MARKERS)
         val own = cellsOf(row)
-        replace(row, own, List(width) { blankCell(own[it.coerceAtMost(own.lastIndex)]) })
+        val cells = List(width) { blankCell(own[it.coerceAtMost(own.lastIndex)], placeholderStyles) }
+        // Only the row's properties are copied: a control or a range marker carries an id of its own.
+        for (child in WordXml.elements(row)) {
+            if (!WordXml.isWord(child, "trPr") && !WordXml.isWord(child, "tblPrEx")) row.removeChild(child)
+        }
+        cells.forEach(row::appendChild)
         return row
     }
 
@@ -171,10 +222,11 @@ internal object WordTables {
     }
 
     /** A copy of [neighbour] with its cell, paragraph and character formatting and no content. */
-    private fun blankCell(neighbour: Element): Element {
+    private fun blankCell(neighbour: Element, placeholderStyles: Set<String>): Element {
         val cell = neighbour.cloneNode(true) as Element
         val template = paragraphsOf(neighbour).firstOrNull()?.let { WordText.runsOf(it).firstOrNull() }
-        val first = paragraphsOf(cell).firstOrNull()
+        // The first paragraph comes out of any control around it; the copy is a plain cell.
+        val first = paragraphsOf(cell).firstOrNull()?.also { cell.appendChild(it) }
         for (child in WordXml.elements(cell)) {
             if (!WordXml.isWord(child, "tcPr") && child !== first) cell.removeChild(child)
         }
@@ -189,6 +241,7 @@ internal object WordTables {
         }
         // A copy takes the formatting, not the record of who changed the original.
         removeAll(cell, TRACKED)
+        WordControls.removePlaceholderStyle(cell, placeholderStyles)
         return cell
     }
 }

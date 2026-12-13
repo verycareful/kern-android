@@ -149,6 +149,8 @@
         <item quantity="other">фақат ўқиш учун %1$d та хатбоши ўтказиб юборилди</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Бу хатбоши фақат ўқиш учун, шунинг учун у топилади, лекин алмаштирилмайди</string>
+    <string name="word_cell_protected">Бу катак файлда ҳимояланган, шунинг учун Kern уни ўзгартира олмайди.</string>
+    <string name="word_find_skipped_protected">ҳимояланган катаклар ўзгартирилмади</string>
     <string name="format_text">Матн</string>
     <string name="browser_unsupported_type">Қўллаб-қувватланмайдиган файл тури</string>
     <string name="browser_open_file">Файлни очиш</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Устун</string>
     <string name="word_table_columns_locked">Бу жадвалда бирлаштирилган катаклар бор, шунинг учун устунларни қўшиб ёки олиб ташлаб бўлмайди.</string>
     <string name="word_table_locked">Бу жадвалда бирлаштирилган катаклар бор, шунинг учун қатор ва устунларни қўшиб ёки олиб ташлаб бўлмайди.</string>
+    <string name="word_table_protected">Бу жадвалнинг айрим қисмлари файлда ҳимояланган, шунинг учун баъзи қатор ва устунларни қўшиб ёки олиб ташлаб бўлмайди.</string>
     <string name="word_table_done_desc">Сақлаш ва ёпиш</string>
     <string name="word_table_done_label">Тайёр</string>
     <string name="word_image_fallback">Жойланган расм</string>

@@ -143,6 +143,8 @@
         <item quantity="other">palakalafi faitau fua ne ngalo: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Te palakalafi tenei e faitau fua, ko te mea e maua kae e se fakasuia</string>
+    <string name="word_cell_protected">Te sela tenei ko puipui i te faila, ko te mea e se mafai ne Kern o suia.</string>
+    <string name="word_find_skipped_protected">a sela puipuia ne seki suia</string>
     <string name="format_text">Tusi</string>
     <string name="browser_unsupported_type">Te tulaga o te faila e se lagolagoina</string>
     <string name="browser_open_file">Tatala se faila</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Te laulau tenei e iai a sela ne tuufaatasi, ko te mea e se mafai o fakaopoopo io tape a kolomu.</string>
     <string name="word_table_locked">Te laulau tenei e iai a sela ne tuufaatasi, ko te mea e se mafai o fakaopoopo io tape a laina mo kolomu.</string>
+    <string name="word_table_protected">A nisi vaega o te laulau tenei ko puipui i te faila, ko te mea e se mafai o fakaopoopo io tape a nisi laina mo kolomu.</string>
     <string name="word_table_done_desc">Teu ao tapuni</string>
     <string name="word_table_done_label">Ko oti</string>
     <string name="word_image_fallback">Ata ne fakapipi</string>

@@ -155,6 +155,8 @@
         <item quantity="other">%1$d paragraphes en lecture seule ignorés</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ce paragraphe est en lecture seule : il est trouvé, mais pas remplacé</string>
+    <string name="word_cell_protected">Cette cellule est protégée dans le fichier, Kern ne peut donc pas la modifier.</string>
+    <string name="word_find_skipped_protected">cellules protégées laissées telles quelles</string>
     <string name="format_text">Texte</string>
     <string name="browser_unsupported_type">Type de fichier non pris en charge</string>
     <string name="browser_open_file">Ouvrir un fichier</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Ce tableau contient des cellules fusionnées : impossible d’ajouter ou de supprimer des colonnes.</string>
     <string name="word_table_locked">Ce tableau contient des cellules fusionnées : impossible d’ajouter ou de supprimer des lignes et des colonnes.</string>
+    <string name="word_table_protected">Des parties de ce tableau sont protégées dans le fichier : impossible d’ajouter ou de supprimer certaines lignes et colonnes.</string>
     <string name="word_table_done_desc">Enregistrer et fermer</string>
     <string name="word_table_done_label">OK</string>
     <string name="word_image_fallback">Image intégrée</string>

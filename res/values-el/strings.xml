@@ -149,6 +149,8 @@
         <item quantity="other">παραλείφθηκαν %1$d παράγραφοι μόνο για ανάγνωση</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Αυτή η παράγραφος είναι μόνο για ανάγνωση, επομένως βρίσκεται αλλά δεν αντικαθίσταται</string>
+    <string name="word_cell_protected">Αυτό το κελί προστατεύεται στο αρχείο, επομένως το Kern δεν μπορεί να το αλλάξει.</string>
+    <string name="word_find_skipped_protected">τα προστατευμένα κελιά έμειναν αμετάβλητα</string>
     <string name="format_text">Κείμενο</string>
     <string name="browser_unsupported_type">Μη υποστηριζόμενος τύπος αρχείου</string>
     <string name="browser_open_file">Άνοιγμα αρχείου</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Στήλ.</string>
     <string name="word_table_columns_locked">Αυτός ο πίνακας έχει συγχωνευμένα κελιά, επομένως δεν μπορούν να προστεθούν ή να αφαιρεθούν στήλες.</string>
     <string name="word_table_locked">Αυτός ο πίνακας έχει συγχωνευμένα κελιά, επομένως δεν μπορούν να προστεθούν ή να αφαιρεθούν γραμμές και στήλες.</string>
+    <string name="word_table_protected">Μέρη αυτού του πίνακα προστατεύονται στο αρχείο, επομένως ορισμένες γραμμές και στήλες δεν μπορούν να προστεθούν ή να αφαιρεθούν.</string>
     <string name="word_table_done_desc">Αποθήκευση και κλείσιμο</string>
     <string name="word_table_done_label">Τέλος</string>
     <string name="word_image_fallback">Ενσωματωμένη εικόνα</string>

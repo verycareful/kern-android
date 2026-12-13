@@ -143,6 +143,8 @@
         <item quantity="other">E a kaotaki %1$d paragraph ae wareka ni kaain</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Te paragraph aei e wareka ni kaain, ngaia are e Find ma e aki Replace</string>
+    <string name="word_cell_protected">Te cell aei e kamanoaki n te file, ngaia are e aki kona Kern ni rikaki.</string>
+    <string name="word_find_skipped_protected">cell aika kamanoaki a aki bitaki</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Te file type ae aki kakoauaki</string>
     <string name="browser_open_file">Open te file</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Te table aei e iai cell aika a merge, ngaia are column a aki kona ni katoka ke kamoa.</string>
     <string name="word_table_locked">Te table aei e iai cell aika a merge, ngaia are row ma column a aki kona ni katoka ke kamoa.</string>
+    <string name="word_table_protected">Iteraniba tabeua n te table aei a kamanoaki n te file, ngaia are row ma column tabeua a aki kona ni katoka ke kamoa.</string>
     <string name="word_table_done_desc">Kawakina ao Close</string>
     <string name="word_table_done_label">Done</string>
     <string name="word_image_fallback">Te taamnei ae iai n roko</string>

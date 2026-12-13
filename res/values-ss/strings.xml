@@ -149,6 +149,8 @@
         <item quantity="other">kweqiwe tigaba: %1$d letifundvwa kuphela</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Lesigaba sifundvwa kuphela, ngako siyatfolakala kodvwa asishintjwa</string>
+    <string name="word_cell_protected">Leliseli livikelwe efayelini, ngako Kern ayikhoni kulishintja.</string>
+    <string name="word_find_skipped_protected">emaseli lavikelwe akashintjwanga</string>
     <string name="format_text">Umbhalo</string>
     <string name="browser_unsupported_type">Luhlobo lwefayela lalungasekelwa</string>
     <string name="browser_open_file">Vula lifayela</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Khol</string>
     <string name="word_table_columns_locked">Lelitafula line maseli lahlanganisiwe, ngako emakholomu angeke engetwe noma asuswe.</string>
     <string name="word_table_locked">Lelitafula line maseli lahlanganisiwe, ngako marowu nemakholomu angeke engetwe noma asuswe.</string>
+    <string name="word_table_protected">Letinye tincenye talelitafula tivikelwe efayelini, ngako lamanye emarowu nemakholomu angeke engetwe noma asuswe.</string>
     <string name="word_table_done_desc">Londvolota bese uyavala</string>
     <string name="word_table_done_label">Kuphelile</string>
     <string name="word_image_fallback">Sithombe Lesifakiwe</string>

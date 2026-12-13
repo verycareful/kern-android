@@ -143,6 +143,8 @@
         <item quantity="other">略過了 %1$d 個唯讀段落</item>
     </plurals>
     <string name="word_find_read_only_paragraph">這個段落為唯讀，因此只會被找到，不會被取代</string>
+    <string name="word_cell_protected">這個儲存格在檔案中受保護，Kern 無法變更。</string>
+    <string name="word_find_skipped_protected">受保護的儲存格未變更</string>
     <string name="format_text">文字</string>
     <string name="browser_unsupported_type">不支援的檔案類型</string>
     <string name="browser_open_file">開啟檔案</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-欄</string>
     <string name="word_table_columns_locked">這個表格含有合併的儲存格，因此無法新增或移除欄。</string>
     <string name="word_table_locked">這個表格含有合併的儲存格，因此無法新增或移除列和欄。</string>
+    <string name="word_table_protected">這個表格的部分內容在檔案中受保護，因此某些列和欄無法新增或移除。</string>
     <string name="word_table_done_desc">儲存並關閉</string>
     <string name="word_table_done_label">完成</string>
     <string name="word_image_fallback">內嵌圖片</string>

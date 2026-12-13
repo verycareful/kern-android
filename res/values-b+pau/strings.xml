@@ -143,6 +143,8 @@
         <item quantity="other">ng mla skip a %1$d read-only a paragraph</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tia a paragraph a read-only, e ng mla find e ng diak el replace</string>
+    <string name="word_cell_protected">Tia a cell a protected er a file, e a Kern a diak el kmal el mo change ngii.</string>
+    <string name="word_find_skipped_protected">protected el cells a diak lomuklatk</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Unsupported a file type</string>
     <string name="browser_open_file">Open a file</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Tia a table a ngar er ngii a merged cells, e a columns a diak el kmal el mo add me remove.</string>
     <string name="word_table_locked">Tia a table a ngar er ngii a merged cells, e a rows me columns a diak el kmal el mo add me remove.</string>
+    <string name="word_table_protected">A ruumang a taem er tia el table a protected er a file, e a rebek el rows me columns a diak el sebechel el mo add me remove.</string>
     <string name="word_table_done_desc">Save me close</string>
     <string name="word_table_done_label">Done</string>
     <string name="word_image_fallback">Embedded image</string>

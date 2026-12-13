@@ -54,7 +54,20 @@ class WordEditorViewModelTest {
             doc.createParagraph().createRun().setText("cat cat")
             doc.write(out)
         }
-        val file = File(dir, "doc.docx").apply { writeBytes(out.toByteArray()) }
+        return openBytes(out.toByteArray())
+    }
+
+    /** A one-row table whose first cell is locked against editing and removal. */
+    private fun openProtected(): WordEditorViewModel = openBytes(
+        docx(
+            "<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid><w:tr>" +
+                "<w:sdt><w:sdtPr><w:lock w:val=\"sdtContentLocked\"/></w:sdtPr><w:sdtContent>${cell(para("cat"))}</w:sdtContent></w:sdt>" +
+                "${cell(para("cat"))}</w:tr></w:tbl>",
+        ),
+    )
+
+    private fun openBytes(bytes: ByteArray): WordEditorViewModel {
+        val file = File(dir, "doc.docx").apply { writeBytes(bytes) }
         val vm = WordEditorViewModel(RuntimeEnvironment.getApplication())
         vm.start(Uri.fromFile(file.absoluteFile).toString())
         waitFor { !vm.loading }
@@ -182,6 +195,51 @@ class WordEditorViewModelTest {
         vm.saveTableEditor()
         val table = WordDocument.read(saved(vm)).blocks[1] as WordDocument.TableBlock
         assertEquals(listOf(listOf("dog")), table.rows)
+    }
+
+    @Test
+    fun aProtectedCell_takesNoTyping() {
+        val vm = openProtected()
+        vm.openTableEditor(0)
+        assertTrue(vm.activeCellReadOnly)
+        vm.updateActiveTableCell(0, 0, "dog")
+        vm.updateActiveTableCell(0, 1, "dog")
+        assertEquals(listOf(listOf("cat", "dog")), vm.activeTableData)
+    }
+
+    @Test
+    fun replaceCurrent_leavesAProtectedCellAndSaysWhy() {
+        val vm = openProtected()
+        vm.replaceCurrent()
+        assertEquals(listOf(listOf("cat", "cat")), vm.tableStates.getValue(0).rows)
+        assertEquals(uiText(R.string.word_cell_protected), vm.find.message!!.text)
+        assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun replaceAll_passesProtectedCellsAndSaysSo() {
+        val vm = openProtected()
+        vm.replaceAll()
+        assertEquals(listOf(listOf("cat", "tiger")), vm.tableStates.getValue(0).rows)
+        assertEquals(
+            uiText(R.string.find_replaced_and_skipped, uiQuantity(R.plurals.find_replaced, 1), uiText(R.string.word_find_skipped_protected)),
+            vm.find.message!!.text,
+        )
+    }
+
+    @Test
+    fun theTableEditor_refusesWhatTheFileProtects() {
+        val vm = openProtected()
+        vm.openTableEditor(0)
+        assertEquals(false to true, vm.canDeleteTableColumn(0) to vm.canDeleteTableColumn(1))
+        assertFalse(vm.canDeleteTableRow(0))
+        assertTrue(vm.canInsertTableRow(1))
+        assertTrue(vm.activeTableProtected)
+        vm.deleteTableColumn(0)
+        assertEquals(listOf(listOf("cat", "cat")), vm.activeTableData)
+        vm.activeSelectedCol = 1
+        vm.deleteTableColumn(1)
+        assertEquals(listOf(listOf("cat")), vm.activeTableData)
     }
 
     @Test

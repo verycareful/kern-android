@@ -149,6 +149,8 @@
         <item quantity="other">hoppet over %1$d skrivebeskyttede avsnitt</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dette avsnittet er skrivebeskyttet, så det blir funnet, men ikke erstattet</string>
+    <string name="word_cell_protected">Denne cellen er beskyttet i filen, så Kern kan ikke endre den.</string>
+    <string name="word_find_skipped_protected">beskyttede celler ble ikke endret</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Filtypen støttes ikke</string>
     <string name="browser_open_file">Åpne fil</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Denne tabellen har sammenslåtte celler, så kolonner kan ikke legges til eller fjernes.</string>
     <string name="word_table_locked">Denne tabellen har sammenslåtte celler, så rader og kolonner kan ikke legges til eller fjernes.</string>
+    <string name="word_table_protected">Deler av denne tabellen er beskyttet i filen, så noen rader og kolonner kan ikke legges til eller fjernes.</string>
     <string name="word_table_done_desc">Lagre og lukk</string>
     <string name="word_table_done_label">Ferdig</string>
     <string name="word_image_fallback">Innebygd bilde</string>

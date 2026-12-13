@@ -143,6 +143,8 @@
         <item quantity="other">跳过了 %1$d 个只读段落</item>
     </plurals>
     <string name="word_find_read_only_paragraph">此段落为只读，因此只会被找到，不会被替换</string>
+    <string name="word_cell_protected">此单元格在文件中受保护，Kern 无法更改。</string>
+    <string name="word_find_skipped_protected">受保护的单元格未作更改</string>
     <string name="format_text">文本</string>
     <string name="browser_unsupported_type">不支持的文件类型</string>
     <string name="browser_open_file">打开文件</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-列</string>
     <string name="word_table_columns_locked">此表格包含合并的单元格，因此无法添加或删除列。</string>
     <string name="word_table_locked">此表格包含合并的单元格，因此无法添加或删除行和列。</string>
+    <string name="word_table_protected">此表格的部分内容在文件中受保护，因此某些行和列无法添加或删除。</string>
     <string name="word_table_done_desc">保存并关闭</string>
     <string name="word_table_done_label">完成</string>
     <string name="word_image_fallback">嵌入的图片</string>

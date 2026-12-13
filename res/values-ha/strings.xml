@@ -149,6 +149,8 @@
         <item quantity="other">an tsallake sakin layi %1$d na karantawa kawai</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Wannan sakin layi na karantawa ne kawai, don haka ana samunsa amma ba a maye gurbinsa</string>
+    <string name="word_cell_protected">An kare wannan sel a cikin fayil ɗin, don haka Kern ba zai iya canza shi ba.</string>
+    <string name="word_find_skipped_protected">ba a canza sel masu kariya ba</string>
     <string name="format_text">Rubutu</string>
     <string name="browser_unsupported_type">Ba a goyi bayan irin wannan fayil ba</string>
     <string name="browser_open_file">Buɗe fayil</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Ginsh.</string>
     <string name="word_table_columns_locked">Wannan tebur yana da sel da aka haɗa, don haka ba za a iya ƙara ko cire ginshiƙai ba.</string>
     <string name="word_table_locked">Wannan tebur yana da sel da aka haɗa, don haka ba za a iya ƙara ko cire layuka da ginshiƙai ba.</string>
+    <string name="word_table_protected">An kare wasu sassan wannan tebur a cikin fayil ɗin, don haka ba za a iya ƙara ko cire wasu layuka da ginshiƙai ba.</string>
     <string name="word_table_done_desc">Ajiye ka Rufe</string>
     <string name="word_table_done_label">An gama</string>
     <string name="word_image_fallback">Hoton da aka saka</string>

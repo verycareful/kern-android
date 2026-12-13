@@ -149,6 +149,8 @@
         <item quantity="other">%1$d alleen-lezen alinea\'s overgeslagen</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Deze alinea is alleen-lezen, dus hij wordt gevonden maar niet vervangen</string>
+    <string name="word_cell_protected">Deze cel is beveiligd in het bestand, dus Kern kan hem niet wijzigen.</string>
+    <string name="word_find_skipped_protected">beveiligde cellen niet gewijzigd</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Bestandstype wordt niet ondersteund</string>
     <string name="browser_open_file">Bestand openen</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol</string>
     <string name="word_table_columns_locked">Deze tabel heeft samengevoegde cellen, dus kolommen kunnen niet worden toegevoegd of verwijderd.</string>
     <string name="word_table_locked">Deze tabel heeft samengevoegde cellen, dus rijen en kolommen kunnen niet worden toegevoegd of verwijderd.</string>
+    <string name="word_table_protected">Delen van deze tabel zijn beveiligd in het bestand, dus sommige rijen en kolommen kunnen niet worden toegevoegd of verwijderd.</string>
     <string name="word_table_done_desc">Opslaan en sluiten</string>
     <string name="word_table_done_label">Klaar</string>
     <string name="word_image_fallback">Ingesloten afbeelding</string>

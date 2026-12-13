@@ -149,6 +149,8 @@
         <item quantity="other">բաց թողնվեց %1$d միայն կարդալու պարբերություն</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Այս պարբերությունը միայն կարդալու համար է, ուստի այն գտնվում է, բայց չի փոխարինվում</string>
+    <string name="word_cell_protected">Այս բջիջը պաշտպանված է ֆայլում, ուստի Kern-ը չի կարող այն փոխել։</string>
+    <string name="word_find_skipped_protected">պաշտպանված բջիջները չեն փոխվել</string>
     <string name="format_text">Տեքստ</string>
     <string name="browser_unsupported_type">Չաջակցվող ֆայլի տեսակ</string>
     <string name="browser_open_file">Բացել ֆայլ</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Սյուն</string>
     <string name="word_table_columns_locked">Այս աղյուսակն ունի միավորված բջիջներ, ուստի սյուներ ավելացնել կամ հեռացնել հնարավոր չէ։</string>
     <string name="word_table_locked">Այս աղյուսակն ունի միավորված բջիջներ, ուստի տողեր և սյուներ ավելացնել կամ հեռացնել հնարավոր չէ։</string>
+    <string name="word_table_protected">Այս աղյուսակի որոշ մասեր պաշտպանված են ֆայլում, ուստի որոշ տողեր և սյուներ ավելացնել կամ հեռացնել հնարավոր չէ։</string>
     <string name="word_table_done_desc">Պահել և փակել</string>
     <string name="word_table_done_label">Պատրաստ է</string>
     <string name="word_image_fallback">Ներկառուցված պատկեր</string>

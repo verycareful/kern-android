@@ -149,6 +149,8 @@
         <item quantity="other">jäeti vahele %1$d kirjutuskaitstud lõiku</item>
     </plurals>
     <string name="word_find_read_only_paragraph">See lõik on kirjutuskaitstud, seega see leitakse, kuid ei asendata</string>
+    <string name="word_cell_protected">See lahter on failis kaitstud, seega Kern ei saa seda muuta.</string>
+    <string name="word_find_skipped_protected">kaitstud lahtrid jäid muutmata</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Toetamata failitüüp</string>
     <string name="browser_open_file">Ava fail</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Veerg</string>
     <string name="word_table_columns_locked">Selles tabelis on ühendatud lahtreid, seega veerge ei saa lisada ega eemaldada.</string>
     <string name="word_table_locked">Selles tabelis on ühendatud lahtreid, seega ridu ja veerge ei saa lisada ega eemaldada.</string>
+    <string name="word_table_protected">Osa sellest tabelist on failis kaitstud, seega mõnda rida ja veergu ei saa lisada ega eemaldada.</string>
     <string name="word_table_done_desc">Salvesta ja sulge</string>
     <string name="word_table_done_label">Valmis</string>
     <string name="word_image_fallback">Manustatud pilt</string>

@@ -161,6 +161,8 @@
         <item quantity="other">praleista %1$d tik skaitomų pastraipų</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ši pastraipa skirta tik skaityti, todėl ji randama, bet nekeičiama</string>
+    <string name="word_cell_protected">Šis langelis faile apsaugotas, todėl Kern negali jo pakeisti.</string>
+    <string name="word_find_skipped_protected">apsaugoti langeliai nepakeisti</string>
     <string name="format_text">Tekstas</string>
     <string name="browser_unsupported_type">Nepalaikomas failo tipas</string>
     <string name="browser_open_file">Atidaryti failą</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Stl.</string>
     <string name="word_table_columns_locked">Šioje lentelėje yra sujungtų langelių, todėl stulpelių pridėti ar pašalinti negalima.</string>
     <string name="word_table_locked">Šioje lentelėje yra sujungtų langelių, todėl eilučių ir stulpelių pridėti ar pašalinti negalima.</string>
+    <string name="word_table_protected">Dalis šios lentelės faile apsaugota, todėl kai kurių eilučių ir stulpelių pridėti ar pašalinti negalima.</string>
     <string name="word_table_done_desc">Išsaugoti ir uždaryti</string>
     <string name="word_table_done_label">Atlikta</string>
     <string name="word_image_fallback">Įterptas paveikslėlis</string>

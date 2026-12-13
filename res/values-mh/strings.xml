@@ -143,6 +143,8 @@
         <item quantity="other">ejab kōmmane paragraph %1$d ilo kalimjek wōt</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraph in ilo kalimjek wōt, kōn men in ekaje ak ejjab replace</string>
+    <string name="word_cell_protected">Cell in ej kōjparok ilo faelo eo, kōn men in Kern ejjab maron ukok.</string>
+    <string name="word_find_skipped_protected">cell ko rej kōjparok rejjañin oktak</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Type in faelo ejjab kōjerbal</string>
     <string name="browser_open_file">Kōpooļ faelo</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Table in ewōr cell ko ekōpaak, kōn men in column ko rejjab maron kōkkar ak jolok.</string>
     <string name="word_table_locked">Table in ewōr cell ko ekōpaak, kōn men in row im column ko rejjab maron kōkkar ak jolok.</string>
+    <string name="word_table_protected">Jet mōttan table in rej kōjparok ilo faelo eo, kōn men in jet row im column ko rejjab maron kōkkar ak jolok.</string>
     <string name="word_table_done_desc">Kōjparok im kloos</string>
     <string name="word_table_done_label">Eōr</string>
     <string name="word_image_fallback">Image eo ilo lowan</string>

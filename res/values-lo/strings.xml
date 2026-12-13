@@ -143,6 +143,8 @@
         <item quantity="other">ຂ້າມ %1$d ວັກທີ່ອ່ານໄດ້ຢ່າງດຽວ</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ວັກນີ້ອ່ານໄດ້ຢ່າງດຽວ ຈຶ່ງພົບແຕ່ບໍ່ແທນທີ່</string>
+    <string name="word_cell_protected">ຕາລາງນີ້ຖືກປ້ອງກັນໄວ້ໃນໄຟລ໌ ຈຶ່ງ Kern ປ່ຽນບໍ່ໄດ້.</string>
+    <string name="word_find_skipped_protected">ຕາລາງທີ່ປ້ອງກັນໄວ້ບໍ່ໄດ້ຖືກປ່ຽນ</string>
     <string name="format_text">ຂໍ້ຄວາມ</string>
     <string name="browser_unsupported_type">ປະເພດໄຟລ໌ທີ່ບໍ່ຮອງຮັບ</string>
     <string name="browser_open_file">ເປີດໄຟລ໌</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-ຖັນ</string>
     <string name="word_table_columns_locked">ຕາຕະລາງນີ້ມີຕາລາງທີ່ລວມກັນ ຈຶ່ງເພີ່ມ ຫຼື ເອົາຖັນອອກບໍ່ໄດ້.</string>
     <string name="word_table_locked">ຕາຕະລາງນີ້ມີຕາລາງທີ່ລວມກັນ ຈຶ່ງເພີ່ມ ຫຼື ເອົາແຖວ ແລະ ຖັນອອກບໍ່ໄດ້.</string>
+    <string name="word_table_protected">ບາງສ່ວນຂອງຕາຕະລາງນີ້ຖືກປ້ອງກັນໄວ້ໃນໄຟລ໌ ຈຶ່ງເພີ່ມ ຫຼື ເອົາບາງແຖວ ແລະ ຖັນອອກບໍ່ໄດ້.</string>
     <string name="word_table_done_desc">ບັນທຶກ ແລະ ປິດ</string>
     <string name="word_table_done_label">ແລ້ວໆ</string>
     <string name="word_image_fallback">ຮູບທີ່ຝັງໄວ້</string>

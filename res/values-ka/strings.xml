@@ -149,6 +149,8 @@
         <item quantity="other">გამოტოვებულია %1$d მხოლოდ წასაკითხი აბზაცი</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ეს აბზაცი მხოლოდ წასაკითხია, ამიტომ ის მოიძებნება, მაგრამ არ ჩანაცვლდება</string>
+    <string name="word_cell_protected">ეს უჯრა ფაილში დაცულია, ამიტომ Kern მას ვერ შეცვლის.</string>
+    <string name="word_find_skipped_protected">დაცული უჯრები უცვლელი დარჩა</string>
     <string name="format_text">ტექსტი</string>
     <string name="browser_unsupported_type">ფაილის მხარდაუჭერელი ტიპი</string>
     <string name="browser_open_file">ფაილის გახსნა</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-სვეტი</string>
     <string name="word_table_columns_locked">ამ ცხრილს გაერთიანებული უჯრები აქვს, ამიტომ სვეტების დამატება ან წაშლა შეუძლებელია.</string>
     <string name="word_table_locked">ამ ცხრილს გაერთიანებული უჯრები აქვს, ამიტომ რიგებისა და სვეტების დამატება ან წაშლა შეუძლებელია.</string>
+    <string name="word_table_protected">ამ ცხრილის ნაწილები ფაილში დაცულია, ამიტომ ზოგიერთი რიგისა და სვეტის დამატება ან წაშლა შეუძლებელია.</string>
     <string name="word_table_done_desc">შენახვა და დახურვა</string>
     <string name="word_table_done_label">მზადაა</string>
     <string name="word_image_fallback">ჩაშენებული გამოსახულება</string>

@@ -143,6 +143,8 @@
         <item quantity="other">đã bỏ qua %1$d đoạn chỉ đọc</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Đoạn này chỉ đọc, nên được tìm thấy nhưng không bị thay thế</string>
+    <string name="word_cell_protected">Ô này được bảo vệ trong tệp, nên Kern không thể sửa.</string>
+    <string name="word_find_skipped_protected">giữ nguyên các ô được bảo vệ</string>
     <string name="format_text">Văn bản</string>
     <string name="browser_unsupported_type">Loại tệp không được hỗ trợ</string>
     <string name="browser_open_file">Mở tệp</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Cột</string>
     <string name="word_table_columns_locked">Bảng này có ô đã gộp, nên không thể thêm hoặc xóa cột.</string>
     <string name="word_table_locked">Bảng này có ô đã gộp, nên không thể thêm hoặc xóa hàng và cột.</string>
+    <string name="word_table_protected">Một số phần của bảng này được bảo vệ trong tệp, nên không thể thêm hoặc xóa một số hàng và cột.</string>
     <string name="word_table_done_desc">Lưu và đóng</string>
     <string name="word_table_done_label">Xong</string>
     <string name="word_image_fallback">Hình ảnh nhúng</string>

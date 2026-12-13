@@ -149,6 +149,8 @@
         <item quantity="other">ndime %1$d zowerenga zokha zasiyidwa</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ndime iyi ndi yowerenga yokha, choncho imapezeka koma siisinthidwa</string>
+    <string name="word_cell_protected">Selo ili latetezedwa mu fayilo, choncho Kern siingalisinthe.</string>
+    <string name="word_find_skipped_protected">maselo otetezedwa sanasinthidwe</string>
     <string name="format_text">Mawu</string>
     <string name="browser_unsupported_type">Mtundu wa fayilo wosathandizidwa</string>
     <string name="browser_open_file">Tsegulani fayilo</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Gawo</string>
     <string name="word_table_columns_locked">Tebulo ili lili ndi maselo ophatikizidwa, choncho magawo sangawonjezedwe kapena kuchotsedwa.</string>
     <string name="word_table_locked">Tebulo ili lili ndi maselo ophatikizidwa, choncho mizere ndi magawo sizingawonjezedwe kapena kuchotsedwa.</string>
+    <string name="word_table_protected">Mbali zina za tebulo ili zatetezedwa mu fayilo, choncho mizere ndi magawo ena sizingawonjezedwe kapena kuchotsedwa.</string>
     <string name="word_table_done_desc">Sungani ndi kutseka</string>
     <string name="word_table_done_label">Zatha</string>
     <string name="word_image_fallback">Chithunzi cholowetsedwa</string>

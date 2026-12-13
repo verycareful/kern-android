@@ -143,6 +143,8 @@
         <item quantity="other">읽기 전용 단락 %1$d개 건너뜀</item>
     </plurals>
     <string name="word_find_read_only_paragraph">이 단락은 읽기 전용이라 찾기만 되고 바꾸지는 않습니다</string>
+    <string name="word_cell_protected">이 셀은 파일에서 보호되어 있어 Kern이 바꿀 수 없습니다.</string>
+    <string name="word_find_skipped_protected">보호된 셀은 바꾸지 않음</string>
     <string name="format_text">텍스트</string>
     <string name="browser_unsupported_type">지원하지 않는 파일 형식</string>
     <string name="browser_open_file">파일 열기</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-열</string>
     <string name="word_table_columns_locked">이 표에는 병합된 셀이 있어 열을 추가하거나 제거할 수 없습니다.</string>
     <string name="word_table_locked">이 표에는 병합된 셀이 있어 행과 열을 추가하거나 제거할 수 없습니다.</string>
+    <string name="word_table_protected">이 표의 일부가 파일에서 보호되어 있어 일부 행과 열은 추가하거나 제거할 수 없습니다.</string>
     <string name="word_table_done_desc">저장하고 닫기</string>
     <string name="word_table_done_label">완료</string>
     <string name="word_image_fallback">삽입된 이미지</string>

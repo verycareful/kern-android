@@ -149,6 +149,8 @@
         <item quantity="other">%1$d salt okunur paragraf atlandı</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Bu paragraf salt okunur, bu yüzden bulunur ancak değiştirilmez</string>
+    <string name="word_cell_protected">Bu hücre dosyada korumalı, bu yüzden Kern onu değiştiremez.</string>
+    <string name="word_find_skipped_protected">korumalı hücreler değiştirilmedi</string>
     <string name="format_text">Metin</string>
     <string name="browser_unsupported_type">Desteklenmeyen dosya türü</string>
     <string name="browser_open_file">Dosya aç</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Sütun</string>
     <string name="word_table_columns_locked">Bu tabloda birleştirilmiş hücreler var, bu yüzden sütun eklenemez veya kaldırılamaz.</string>
     <string name="word_table_locked">Bu tabloda birleştirilmiş hücreler var, bu yüzden satır ve sütun eklenemez veya kaldırılamaz.</string>
+    <string name="word_table_protected">Bu tablonun bazı bölümleri dosyada korumalı, bu yüzden bazı satır ve sütunlar eklenemez veya kaldırılamaz.</string>
     <string name="word_table_done_desc">Kaydet ve kapat</string>
     <string name="word_table_done_label">Bitti</string>
     <string name="word_image_fallback">Gömülü resim</string>

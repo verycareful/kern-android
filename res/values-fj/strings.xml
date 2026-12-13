@@ -143,6 +143,8 @@
         <item quantity="other">sa laurai wale na %1$d na paragraph e wili walega</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Na paragraph oqo e wili walega, e kunei ia e sega ni veisautaki</string>
+    <string name="word_cell_protected">Na cell oqo e taqomaki ena faile, e sega kina ni rawa vei Kern ni veisautaka.</string>
+    <string name="word_find_skipped_protected">na cell taqomaki e sega ni veisautaki</string>
     <string name="format_text">Ivola</string>
     <string name="browser_unsupported_type">Ivakarau ni faile e sega ni vakadonui</string>
     <string name="browser_open_file">Dolava na faile</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Na table oqo e tiko kina na cell sa vakaduavata, e sega kina ni rawa ni tarova se cavuta na column.</string>
     <string name="word_table_locked">Na table oqo e tiko kina na cell sa vakaduavata, e sega kina ni rawa ni tarova se cavuta na ilawa kei na column.</string>
+    <string name="word_table_protected">Eso na tikina ni table oqo e taqomaki ena faile, e sega kina ni rawa ni kuri se kau tani eso na ilawa kei na column.</string>
     <string name="word_table_done_desc">Maroroya ka maqosa</string>
     <string name="word_table_done_label">Sa oti</string>
     <string name="word_image_fallback">Yaloyalo e tiko ena ruku</string>

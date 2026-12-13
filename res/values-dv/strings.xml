@@ -149,6 +149,8 @@
         <item quantity="other">ކިޔުމަށް ހަމައެކަނި %1$d ޕެރެގްރާފް ދޫކޮށްލެވުނު</item>
     </plurals>
     <string name="word_find_read_only_paragraph">މި ޕެރެގްރާފް ކިޔުމަށް ހަމައެކަނި، ފެނޭ ނަމަވެސް ބަދަލެއް ނުކުރެވޭ</string>
+    <string name="word_cell_protected">މި ސެލް ފައިލްގައި ރައްކާތެރިކުރެވިފައި، އެހެންކަމުން Kern އަށް ބަދަލުކުރެވޭނެ ނޫން.</string>
+    <string name="word_find_skipped_protected">ރައްކާތެރިކުރެވިފައިވާ ސެލްތަކަށް ބަދަލެއް ނުގެނެވުނު</string>
     <string name="format_text">ޓެކްސްޓް</string>
     <string name="browser_unsupported_type">ސަޕޯޓްނުކުރެވޭ ފައިލް ބާވަތެއް</string>
     <string name="browser_open_file">ފައިލް ހުޅުވުން</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-ކޮލަމް</string>
     <string name="word_table_columns_locked">މި ޓޭބަލްގައި ގުޅިފައިވާ ސެލްތައް ހުރީމަ ކޮލަމްތައް އިތުރުކުރަން ނުވަތަ ނެގޭކަށް ނުކުރެވޭ.</string>
     <string name="word_table_locked">މި ޓޭބަލްގައި ގުޅިފައިވާ ސެލްތައް ހުރީމަ ކަތާރުތަކާއި ކޮލަމްތައް އިތުރުކުރަން ނުވަތަ ނެގޭކަށް ނުކުރެވޭ.</string>
+    <string name="word_table_protected">މި ޓޭބަލްގެ ބައެއް ބައިތައް ފައިލްގައި ރައްކާތެރިކުރެވިފައި ހުރީމަ ބައެއް ކަތާރުތަކާއި ކޮލަމްތައް އިތުރުކުރަން ނުވަތަ ނެގޭކަށް ނުކުރެވޭ.</string>
     <string name="word_table_done_desc">ސޭވްކޮށް ބަންދުކުރުން</string>
     <string name="word_table_done_label">ނިމުނު</string>
     <string name="word_image_fallback">ބެހެއްޓިފައިވާ ފޮޓޯ</string>

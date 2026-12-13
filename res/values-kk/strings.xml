@@ -149,6 +149,8 @@
         <item quantity="other">%1$d тек оқуға арналған абзац өткізілді</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Бұл абзац тек оқуға арналған, сондықтан ол табылады, бірақ ауыстырылмайды</string>
+    <string name="word_cell_protected">Бұл ұяшық файлда қорғалған, сондықтан Kern оны өзгерте алмайды.</string>
+    <string name="word_find_skipped_protected">қорғалған ұяшықтар өзгертілмеді</string>
     <string name="format_text">Мәтін</string>
     <string name="browser_unsupported_type">Қолдау көрсетілмейтін файл түрі</string>
     <string name="browser_open_file">Файлды ашу</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Баған</string>
     <string name="word_table_columns_locked">Бұл кестеде біріктірілген ұяшықтар бар, сондықтан бағандарды қосу немесе алып тастау мүмкін емес.</string>
     <string name="word_table_locked">Бұл кестеде біріктірілген ұяшықтар бар, сондықтан жолдар мен бағандарды қосу немесе алып тастау мүмкін емес.</string>
+    <string name="word_table_protected">Бұл кестенің кейбір бөліктері файлда қорғалған, сондықтан кейбір жолдар мен бағандарды қосу немесе алып тастау мүмкін емес.</string>
     <string name="word_table_done_desc">Сақтау және жабу</string>
     <string name="word_table_done_label">Дайын</string>
     <string name="word_image_fallback">Ендірілген сурет</string>

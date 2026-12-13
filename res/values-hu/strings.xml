@@ -149,6 +149,8 @@
         <item quantity="other">%1$d csak olvasható bekezdés kihagyva</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ez a bekezdés csak olvasható, ezért megtalálja, de nem cseréli</string>
+    <string name="word_cell_protected">Ez a cella védett a fájlban, ezért a Kern nem tudja módosítani.</string>
+    <string name="word_find_skipped_protected">a védett cellák változatlanok maradtak</string>
     <string name="format_text">Szöveg</string>
     <string name="browser_unsupported_type">Nem támogatott fájltípus</string>
     <string name="browser_open_file">Fájl megnyitása</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Oszl.</string>
     <string name="word_table_columns_locked">Ez a táblázat egyesített cellákat tartalmaz, ezért oszlopokat nem lehet hozzáadni vagy eltávolítani.</string>
     <string name="word_table_locked">Ez a táblázat egyesített cellákat tartalmaz, ezért sorokat és oszlopokat nem lehet hozzáadni vagy eltávolítani.</string>
+    <string name="word_table_protected">A táblázat egyes részei védettek a fájlban, ezért bizonyos sorokat és oszlopokat nem lehet hozzáadni vagy eltávolítani.</string>
     <string name="word_table_done_desc">Mentés és bezárás</string>
     <string name="word_table_done_label">Kész</string>
     <string name="word_image_fallback">Beágyazott kép</string>

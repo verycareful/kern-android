@@ -155,6 +155,8 @@
         <item quantity="other">s\'han omès %1$d paràgrafs de només lectura</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Aquest paràgraf és de només lectura, de manera que es troba però no es reemplaça</string>
+    <string name="word_cell_protected">Aquesta cel·la està protegida al fitxer, de manera que Kern no la pot canviar.</string>
+    <string name="word_find_skipped_protected">les cel·les protegides no s\'han canviat</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Tipus de fitxer no compatible</string>
     <string name="browser_open_file">Obre un fitxer</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Aquesta taula té cel·les combinades, de manera que no es poden afegir ni treure columnes.</string>
     <string name="word_table_locked">Aquesta taula té cel·les combinades, de manera que no es poden afegir ni treure files ni columnes.</string>
+    <string name="word_table_protected">Hi ha parts d\'aquesta taula protegides al fitxer, de manera que algunes files i columnes no es poden afegir ni treure.</string>
     <string name="word_table_done_desc">Desa i tanca</string>
     <string name="word_table_done_label">Fet</string>
     <string name="word_image_fallback">Imatge incrustada</string>

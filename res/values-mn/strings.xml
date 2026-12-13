@@ -149,6 +149,8 @@
         <item quantity="other">зөвхөн унших боломжтой %1$d догол мөрийг алгаслаа</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Энэ догол мөр зөвхөн унших боломжтой тул олдох боловч солигдохгүй</string>
+    <string name="word_cell_protected">Энэ нүд файлд хамгаалагдсан тул Kern үүнийг өөрчилж чадахгүй.</string>
+    <string name="word_find_skipped_protected">хамгаалагдсан нүдийг өөрчлөөгүй</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Дэмжигдээгүй файлын төрөл</string>
     <string name="browser_open_file">Файл нээх</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Баг.</string>
     <string name="word_table_columns_locked">Энэ хүснэгт нэгтгэсэн нүдтэй тул багана нэмэх, арилгах боломжгүй.</string>
     <string name="word_table_locked">Энэ хүснэгт нэгтгэсэн нүдтэй тул мөр, багана нэмэх, арилгах боломжгүй.</string>
+    <string name="word_table_protected">Энэ хүснэгтийн зарим хэсэг файлд хамгаалагдсан тул зарим мөр, багана нэмэх, арилгах боломжгүй.</string>
     <string name="word_table_done_desc">Хадгалаад хаах</string>
     <string name="word_table_done_label">Болсон</string>
     <string name="word_image_fallback">Шигтгэсэн зураг</string>

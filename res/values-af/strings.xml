@@ -149,6 +149,8 @@
         <item quantity="other">%1$d leesalleen-paragrawe oorgeslaan</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Hierdie paragraaf is leesalleen, so dit word gevind maar nie vervang nie</string>
+    <string name="word_cell_protected">Hierdie sel is in die lêer beskerm, so Kern kan dit nie verander nie.</string>
+    <string name="word_find_skipped_protected">beskermde selle onveranderd gelaat</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Lêertipe word nie ondersteun nie</string>
     <string name="browser_open_file">Maak lêer oop</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol</string>
     <string name="word_table_columns_locked">Hierdie tabel het saamgevoegde selle, so kolomme kan nie bygevoeg of verwyder word nie.</string>
     <string name="word_table_locked">Hierdie tabel het saamgevoegde selle, so rye en kolomme kan nie bygevoeg of verwyder word nie.</string>
+    <string name="word_table_protected">Dele van hierdie tabel is in die lêer beskerm, so sommige rye en kolomme kan nie bygevoeg of verwyder word nie.</string>
     <string name="word_table_done_desc">Stoor en maak toe</string>
     <string name="word_table_done_label">Klaar</string>
     <string name="word_image_fallback">Ingebedde prent</string>

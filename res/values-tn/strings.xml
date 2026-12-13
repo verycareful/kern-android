@@ -149,6 +149,8 @@
         <item quantity="other">dirapa tse di tlolilweng tsa go bala fela: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Serapa seno ke sa go bala fela, ka jalo se a bonwa mme ga se emisiwe</string>
+    <string name="word_cell_protected">Sele eno e sireleditswe mo faeleng, ka jalo Kern e ka se e fetole.</string>
+    <string name="word_find_skipped_protected">disele tse di sireleditsweng ga di a fetolwa</string>
     <string name="format_text">Mokwalo</string>
     <string name="browser_unsupported_type">Mofuta wa faele o o sa tshegetswang</string>
     <string name="browser_open_file">Bula faele</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Khol.</string>
     <string name="word_table_columns_locked">Tafole eno e na le disele tse di kopantsweng, ka jalo dikholomo ga di ka tsenngwa kgotsa tsa tlosiwa.</string>
     <string name="word_table_locked">Tafole eno e na le disele tse di kopantsweng, ka jalo meola le dikholomo ga di ka tsenngwa kgotsa tsa tlosiwa.</string>
+    <string name="word_table_protected">Dikarolo dingwe tsa tafole eno di sireleditswe mo faeleng, ka jalo meola mengwe le dikholomo dingwe ga di ka tsenngwa kgotsa tsa tlosiwa.</string>
     <string name="word_table_done_desc">Boloka o bo o tswala</string>
     <string name="word_table_done_label">Go dirilwe</string>
     <string name="word_image_fallback">Seswantsho se se tsentsweng</string>

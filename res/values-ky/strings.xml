@@ -149,6 +149,8 @@
         <item quantity="other">окуу үчүн гана %1$d абзац өткөрүлдү</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Бул абзац окуу үчүн гана, ошондуктан ал табылат, бирок алмаштырылбайт</string>
+    <string name="word_cell_protected">Бул уяча файлда корголгон, ошондуктан Kern аны өзгөртө албайт.</string>
+    <string name="word_find_skipped_protected">корголгон уячалар өзгөртүлгөн жок</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Колдоого алынбаган файл түрү</string>
     <string name="browser_open_file">Файлды ачуу</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Мам.</string>
     <string name="word_table_columns_locked">Бул таблицада бириктирилген уячалар бар, ошондуктан мамычаларды кошууга же алып салууга болбойт.</string>
     <string name="word_table_locked">Бул таблицада бириктирилген уячалар бар, ошондуктан саптарды жана мамычаларды кошууга же алып салууга болбойт.</string>
+    <string name="word_table_protected">Бул таблицанын айрым бөлүктөрү файлда корголгон, ошондуктан кээ бир саптарды жана мамычаларды кошууга же алып салууга болбойт.</string>
     <string name="word_table_done_desc">Сактоо жана жабуу</string>
     <string name="word_table_done_label">Бүттү</string>
     <string name="word_image_fallback">Киргизилген сүрөт</string>

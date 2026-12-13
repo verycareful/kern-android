@@ -143,6 +143,8 @@
         <item quantity="other">ဖတ်ရန်သာ စာပိုဒ် %1$d ခုကို ကျော်ထားသည်</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ဤစာပိုဒ်သည် ဖတ်ရန်သာ ဖြစ်သဖြင့် တွေ့ရှိနိုင်သော်လည်း အစားထိုးမည် မဟုတ်ပါ</string>
+    <string name="word_cell_protected">ဤဆဲလ်ကို ဖိုင်တွင် ကာကွယ်ထားသဖြင့် Kern က မပြောင်းနိုင်ပါ။</string>
+    <string name="word_find_skipped_protected">ကာကွယ်ထားသော ဆဲလ်များကို မပြောင်းခဲ့ပါ</string>
     <string name="format_text">စာသား</string>
     <string name="browser_unsupported_type">မပံ့ပိုးသော ဖိုင်အမျိုးအစား</string>
     <string name="browser_open_file">ဖိုင်ဖွင့်ရန်</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-ကော်လံ</string>
     <string name="word_table_columns_locked">ဤဇယားတွင် ပေါင်းထားသော ဆဲလ်များ ပါသဖြင့် ကော်လံများ ထည့်၍ သို့မဟုတ် ဖယ်၍ မရပါ။</string>
     <string name="word_table_locked">ဤဇယားတွင် ပေါင်းထားသော ဆဲလ်များ ပါသဖြင့် အတန်းနှင့် ကော်လံများ ထည့်၍ သို့မဟုတ် ဖယ်၍ မရပါ။</string>
+    <string name="word_table_protected">ဤဇယား၏ အစိတ်အပိုင်းအချို့ကို ဖိုင်တွင် ကာကွယ်ထားသဖြင့် အတန်းနှင့် ကော်လံအချို့ကို ထည့်၍ သို့မဟုတ် ဖယ်၍ မရပါ။</string>
     <string name="word_table_done_desc">သိမ်းပြီး ပိတ်ရန်</string>
     <string name="word_table_done_label">ပြီးပြီ</string>
     <string name="word_image_fallback">ထည့်သွင်းထားသော ပုံ</string>

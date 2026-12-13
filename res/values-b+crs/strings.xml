@@ -143,6 +143,8 @@
         <item quantity="other">sote: %1$d paragraf pou lir selman</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Sa paragraf i pou lir selman, alor i ganny trouve me pa ranplase</string>
+    <string name="word_cell_protected">Sa selil i protezé dan fisye, alor Kern pa kapab sanz li.</string>
+    <string name="word_find_skipped_protected">selil protezé in reste parey</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Tip fisye pa sipòrte</string>
     <string name="browser_open_file">Ouver fisye</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Sa latab annan bann selil fizyonne, alor pa kapab azoute oubyen retir kolonn.</string>
     <string name="word_table_locked">Sa latab annan bann selil fizyonne, alor pa kapab azoute oubyen retir lin ek kolonn.</string>
+    <string name="word_table_protected">Serten parti sa latab i protezé dan fisye, alor pa kapab azoute oubyen retir serten lin ek kolonn.</string>
     <string name="word_table_done_desc">Sovgard e ferm</string>
     <string name="word_table_done_label">Fini</string>
     <string name="word_image_fallback">Zimaz entegre</string>

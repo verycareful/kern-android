@@ -149,6 +149,8 @@
         <item quantity="other">%1$d ਸਿਰਫ਼-ਪੜ੍ਹਨ ਵਾਲੇ ਪੈਰੇ ਛੱਡੇ ਗਏ</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ਇਹ ਪੈਰਾ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੈ, ਇਸ ਲਈ ਲੱਭਿਆ ਜਾਂਦਾ ਹੈ ਪਰ ਬਦਲਿਆ ਨਹੀਂ ਜਾਂਦਾ</string>
+    <string name="word_cell_protected">ਇਹ ਖਾਨਾ ਫ਼ਾਈਲ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ, ਇਸ ਲਈ Kern ਇਸਨੂੰ ਬਦਲ ਨਹੀਂ ਸਕਦਾ।</string>
+    <string name="word_find_skipped_protected">ਸੁਰੱਖਿਅਤ ਖਾਨੇ ਨਹੀਂ ਬਦਲੇ ਗਏ</string>
     <string name="format_text">ਪਾਠ</string>
     <string name="browser_unsupported_type">ਅਣਸਮਰਥਿਤ ਫ਼ਾਈਲ ਕਿਸਮ</string>
     <string name="browser_open_file">ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-ਕਾਲਮ</string>
     <string name="word_table_columns_locked">ਇਸ ਸਾਰਣੀ ਵਿੱਚ ਜੋੜੇ ਹੋਏ ਖਾਨੇ ਹਨ, ਇਸ ਲਈ ਕਾਲਮ ਨਹੀਂ ਪਾਏ ਜਾਂ ਹਟਾਏ ਜਾ ਸਕਦੇ।</string>
     <string name="word_table_locked">ਇਸ ਸਾਰਣੀ ਵਿੱਚ ਜੋੜੇ ਹੋਏ ਖਾਨੇ ਹਨ, ਇਸ ਲਈ ਕਤਾਰਾਂ ਅਤੇ ਕਾਲਮ ਨਹੀਂ ਪਾਏ ਜਾਂ ਹਟਾਏ ਜਾ ਸਕਦੇ।</string>
+    <string name="word_table_protected">ਇਸ ਸਾਰਣੀ ਦੇ ਕੁਝ ਹਿੱਸੇ ਫ਼ਾਈਲ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ, ਇਸ ਲਈ ਕੁਝ ਕਤਾਰਾਂ ਅਤੇ ਕਾਲਮ ਨਹੀਂ ਪਾਏ ਜਾਂ ਹਟਾਏ ਜਾ ਸਕਦੇ।</string>
     <string name="word_table_done_desc">ਸੰਭਾਲ ਕੇ ਬੰਦ ਕਰੋ</string>
     <string name="word_table_done_label">ਹੋ ਗਿਆ</string>
     <string name="word_image_fallback">ਸ਼ਾਮਲ ਕੀਤੀ ਤਸਵੀਰ</string>

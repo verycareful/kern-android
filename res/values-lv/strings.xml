@@ -155,6 +155,8 @@
         <item quantity="other">izlaistas %1$d tikai lasāmas rindkopas</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Šī rindkopa ir tikai lasāma, tāpēc tā tiek atrasta, bet netiek aizstāta</string>
+    <string name="word_cell_protected">Šī šūna failā ir aizsargāta, tāpēc Kern to nevar mainīt.</string>
+    <string name="word_find_skipped_protected">aizsargātās šūnas netika mainītas</string>
     <string name="format_text">Teksts</string>
     <string name="browser_unsupported_type">Neatbalstīts faila veids</string>
     <string name="browser_open_file">Atvērt failu</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Šajā tabulā ir apvienotas šūnas, tāpēc kolonnas nevar pievienot vai noņemt.</string>
     <string name="word_table_locked">Šajā tabulā ir apvienotas šūnas, tāpēc rindas un kolonnas nevar pievienot vai noņemt.</string>
+    <string name="word_table_protected">Daļa šīs tabulas failā ir aizsargāta, tāpēc dažas rindas un kolonnas nevar pievienot vai noņemt.</string>
     <string name="word_table_done_desc">Saglabāt un aizvērt</string>
     <string name="word_table_done_label">Gatavs</string>
     <string name="word_image_fallback">Iegults attēls</string>

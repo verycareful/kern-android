@@ -149,6 +149,8 @@
         <item quantity="other">फक्त वाचण्याजोगे %1$d परिच्छेद वगळले</item>
     </plurals>
     <string name="word_find_read_only_paragraph">हा परिच्छेद फक्त वाचण्यासाठी आहे, म्हणून तो सापडतो पण बदलला जात नाही</string>
+    <string name="word_cell_protected">हा सेल फाइलमध्ये संरक्षित आहे, म्हणून Kern तो बदलू शकत नाही.</string>
+    <string name="word_find_skipped_protected">संरक्षित सेल बदलले नाहीत</string>
     <string name="format_text">मजकूर</string>
     <string name="browser_unsupported_type">असमर्थित फाइल प्रकार</string>
     <string name="browser_open_file">फाइल उघडा</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-स्तंभ</string>
     <string name="word_table_columns_locked">या सारणीत एकत्र केलेले सेल आहेत, म्हणून स्तंभ जोडता किंवा काढता येत नाहीत.</string>
     <string name="word_table_locked">या सारणीत एकत्र केलेले सेल आहेत, म्हणून ओळी आणि स्तंभ जोडता किंवा काढता येत नाहीत.</string>
+    <string name="word_table_protected">या सारणीचे काही भाग फाइलमध्ये संरक्षित आहेत, म्हणून काही ओळी आणि स्तंभ जोडता किंवा काढता येत नाहीत.</string>
     <string name="word_table_done_desc">जतन करा आणि बंद करा</string>
     <string name="word_table_done_label">झाले</string>
     <string name="word_image_fallback">अंतर्भूत चित्र</string>

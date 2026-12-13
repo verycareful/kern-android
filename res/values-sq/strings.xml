@@ -149,6 +149,8 @@
         <item quantity="other">u anashkaluan %1$d paragrafë vetëm për lexim</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ky paragraf është vetëm për lexim, ndaj gjendet por nuk zëvendësohet</string>
+    <string name="word_cell_protected">Kjo qelizë është e mbrojtur në skedar, ndaj Kern nuk mund ta ndryshojë.</string>
+    <string name="word_find_skipped_protected">qelizat e mbrojtura mbetën të pandryshuara</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Lloj skedari i pambështetur</string>
     <string name="browser_open_file">Hap skedar</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Kjo tabelë ka qeliza të bashkuara, ndaj kolonat nuk mund të shtohen ose hiqen.</string>
     <string name="word_table_locked">Kjo tabelë ka qeliza të bashkuara, ndaj rreshtat dhe kolonat nuk mund të shtohen ose hiqen.</string>
+    <string name="word_table_protected">Pjesë të kësaj tabele janë të mbrojtura në skedar, ndaj disa rreshta dhe kolona nuk mund të shtohen ose hiqen.</string>
     <string name="word_table_done_desc">Ruaj dhe mbyll</string>
     <string name="word_table_done_label">U krye</string>
     <string name="word_image_fallback">Figurë e ngulitur</string>

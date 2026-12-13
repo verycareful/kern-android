@@ -149,6 +149,8 @@
         <item quantity="other">শুধু পড়া যায় এমন %1$dটি অনুচ্ছেদ বাদ দেওয়া হয়েছে</item>
     </plurals>
     <string name="word_find_read_only_paragraph">এই অনুচ্ছেদটি শুধু পড়া যায়, তাই এটি খুঁজে পাওয়া যায় কিন্তু বদলানো হয় না</string>
+    <string name="word_cell_protected">এই সেলটি ফাইলে সুরক্ষিত, তাই Kern এটি বদলাতে পারে না।</string>
+    <string name="word_find_skipped_protected">সুরক্ষিত সেলগুলো অপরিবর্তিত রাখা হয়েছে</string>
     <string name="format_text">টেক্সট</string>
     <string name="browser_unsupported_type">অসমর্থিত ফাইলের ধরন</string>
     <string name="browser_open_file">ফাইল খুলুন</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-কলাম</string>
     <string name="word_table_columns_locked">এই টেবিলে জোড়া সেল আছে, তাই কলাম যোগ বা সরানো যাবে না।</string>
     <string name="word_table_locked">এই টেবিলে জোড়া সেল আছে, তাই সারি ও কলাম যোগ বা সরানো যাবে না।</string>
+    <string name="word_table_protected">এই টেবিলের কিছু অংশ ফাইলে সুরক্ষিত, তাই কিছু সারি ও কলাম যোগ বা সরানো যাবে না।</string>
     <string name="word_table_done_desc">সেভ করে বন্ধ করুন</string>
     <string name="word_table_done_label">হয়ে গেছে</string>
     <string name="word_image_fallback">এমবেড করা ছবি</string>

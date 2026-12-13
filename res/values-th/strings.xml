@@ -143,6 +143,8 @@
         <item quantity="other">ข้ามย่อหน้าแบบอ่านอย่างเดียว %1$d ย่อหน้า</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ย่อหน้านี้เป็นแบบอ่านอย่างเดียว จึงค้นหาได้แต่ไม่ถูกแทนที่</string>
+    <string name="word_cell_protected">เซลล์นี้ได้รับการป้องกันในไฟล์ Kern จึงแก้ไขไม่ได้</string>
+    <string name="word_find_skipped_protected">ไม่ได้เปลี่ยนเซลล์ที่ได้รับการป้องกัน</string>
     <string name="format_text">ข้อความ</string>
     <string name="browser_unsupported_type">ไม่รองรับไฟล์ประเภทนี้</string>
     <string name="browser_open_file">เปิดไฟล์</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-คอลัมน์</string>
     <string name="word_table_columns_locked">ตารางนี้มีเซลล์ที่ผสานกัน จึงเพิ่มหรือเอาคอลัมน์ออกไม่ได้</string>
     <string name="word_table_locked">ตารางนี้มีเซลล์ที่ผสานกัน จึงเพิ่มหรือเอาแถวและคอลัมน์ออกไม่ได้</string>
+    <string name="word_table_protected">บางส่วนของตารางนี้ได้รับการป้องกันในไฟล์ จึงเพิ่มหรือเอาแถวและคอลัมน์บางรายการออกไม่ได้</string>
     <string name="word_table_done_desc">บันทึกและปิด</string>
     <string name="word_table_done_label">เสร็จ</string>
     <string name="word_image_fallback">รูปภาพที่ฝังไว้</string>

@@ -149,6 +149,8 @@
         <item quantity="other">%1$d skrivebeskyttede afsnit sprunget over</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Dette afsnit er skrivebeskyttet, så det findes, men erstattes ikke</string>
+    <string name="word_cell_protected">Denne celle er beskyttet i filen, så Kern kan ikke ændre den.</string>
+    <string name="word_find_skipped_protected">beskyttede celler blev ikke ændret</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Filtypen understøttes ikke</string>
     <string name="browser_open_file">Åbn fil</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Denne tabel har sammenflettede celler, så kolonner kan ikke tilføjes eller fjernes.</string>
     <string name="word_table_locked">Denne tabel har sammenflettede celler, så rækker og kolonner kan ikke tilføjes eller fjernes.</string>
+    <string name="word_table_protected">Dele af denne tabel er beskyttet i filen, så nogle rækker og kolonner kan ikke tilføjes eller fjernes.</string>
     <string name="word_table_done_desc">Gem og luk</string>
     <string name="word_table_done_label">Færdig</string>
     <string name="word_image_fallback">Indlejret billede</string>

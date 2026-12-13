@@ -300,6 +300,10 @@
     </plurals>
     <!-- Note under the find bar when the current match is inside a paragraph that cannot be edited. -->
     <string name="word_find_read_only_paragraph">This paragraph is read-only, so it is found but not replaced</string>
+    <!-- Shown when the selected table cell, or the current find match, is in a cell the file itself protects (locked, filled from data in the file, or a checkbox). -->
+    <string name="word_cell_protected">This cell is protected in the file, so Kern cannot change it.</string>
+    <!-- Second half of a note, after a comma, when a replace left matches in protected table cells alone. -->
+    <string name="word_find_skipped_protected">protected cells left unchanged</string>
 
     <!-- ===== File formats ===== -->
     <!-- Name of a file format. Not translated. -->
@@ -1004,6 +1008,8 @@
     <string name="word_table_columns_locked">This table has merged cells, so columns cannot be added or removed.</string>
     <!-- Shown in the table editor, under its toolbar, when merged cells stop rows and columns being added or removed. -->
     <string name="word_table_locked">This table has merged cells, so rows and columns cannot be added or removed.</string>
+    <!-- Note in the table editor when the file protects parts of the table, so that some of the add and delete buttons are off. -->
+    <string name="word_table_protected">The file protects parts of this table, so some rows and columns cannot be added or removed.</string>
     <!-- Accessibility label of the button that applies the table edits and closes the editor. -->
     <string name="word_table_done_desc">Save and Close</string>
     <!-- Toolbar label of the same button. Short. -->

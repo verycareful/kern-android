@@ -149,6 +149,8 @@
         <item quantity="other">చదవడానికి మాత్రమే ఉన్న %1$d పేరాలు వదిలివేయబడ్డాయి</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ఈ పేరా చదవడానికి మాత్రమే, కాబట్టి కనిపిస్తుంది కానీ మార్చబడదు</string>
+    <string name="word_cell_protected">ఈ సెల్ ఫైల్‌లో రక్షించబడింది, కాబట్టి Kern దీన్ని మార్చలేదు.</string>
+    <string name="word_find_skipped_protected">రక్షిత సెల్‌లు మార్చబడలేదు</string>
     <string name="format_text">వచనం</string>
     <string name="browser_unsupported_type">మద్దతు లేని ఫైల్ రకం</string>
     <string name="browser_open_file">ఫైల్ తెరువు</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-నిలువు</string>
     <string name="word_table_columns_locked">ఈ పట్టికలో విలీనమైన సెల్‌లు ఉన్నాయి, కాబట్టి నిలువు వరుసలను జోడించలేరు లేదా తీసివేయలేరు.</string>
     <string name="word_table_locked">ఈ పట్టికలో విలీనమైన సెల్‌లు ఉన్నాయి, కాబట్టి వరుసలను, నిలువు వరుసలను జోడించలేరు లేదా తీసివేయలేరు.</string>
+    <string name="word_table_protected">ఈ పట్టికలోని కొన్ని భాగాలు ఫైల్‌లో రక్షించబడ్డాయి, కాబట్టి కొన్ని వరుసలను, నిలువు వరుసలను జోడించలేరు లేదా తీసివేయలేరు.</string>
     <string name="word_table_done_desc">సేవ్ చేసి మూసివేయి</string>
     <string name="word_table_done_label">పూర్తయింది</string>
     <string name="word_image_fallback">పొందుపరిచిన చిత్రం</string>

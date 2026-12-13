@@ -143,6 +143,8 @@
         <item quantity="other">%1$d liytañatak ukakir párrafonakaw jay apatata</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Aka párrafox liytañatakikiwa, ukhamat jikxatatawa ukampis janiw mayjt\'ayatäkiti</string>
+    <string name="word_cell_protected">Aka celdax archivon jark\'aqatawa, ukhamat Kernax janiw mayjt\'ayañ atkiti.</string>
+    <string name="word_find_skipped_protected">jark\'aqat celdanakax kikpakiw jaytata</string>
     <string name="format_text">Qillqata</string>
     <string name="browser_unsupported_type">Jan yanapt\'ata archivo laya</string>
     <string name="browser_open_file">Archivo jist\'araña</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Aka cuadrox mayachata celdanakaniwa, ukhamat janiw columnanakas yapxatañ jan ukax apsuñ atiskiti.</string>
     <string name="word_table_locked">Aka cuadrox mayachata celdanakaniwa, ukhamat janiw siq\'inakas columnanakas yapxatañ jan ukax apsuñ atiskiti.</string>
+    <string name="word_table_protected">Aka cuadron yaqhip chiqanakapax archivon jark\'aqatawa, ukhamat yaqhip siq\'inakas columnanakas janiw yapxatañ jan ukax apsuñ atiskiti.</string>
     <string name="word_table_done_desc">Imaña ukat jist\'antaña</string>
     <string name="word_table_done_label">Tukuyata</string>
     <string name="word_image_fallback">Mantat uñacht\'awi</string>

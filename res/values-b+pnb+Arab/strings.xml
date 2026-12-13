@@ -143,6 +143,8 @@
         <item quantity="other">%1$d صرف پڑھن والا پیراگراف چھڈ دتا گیا</item>
     </plurals>
     <string name="word_find_read_only_paragraph">ایہہ پیراگراف صرف پڑھن لئی اے، ایس لئی لبھیا جاندا اے پر بدلیا نہیں جاندا</string>
+    <string name="word_cell_protected">ایہہ خانہ فائل وچ محفوظ اے، ایس لئی Kern اینوں نہیں بدل سکدا۔</string>
+    <string name="word_find_skipped_protected">محفوظ خانے نہیں بدلے گئے</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">غیر معاون فائل قسم</string>
     <string name="browser_open_file">فائل کھولو</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-کالم</string>
     <string name="word_table_columns_locked">ایس جدول وچ جُڑے ہوئے خانے نیں، ایس لئی کالم نہیں پائے یا ہٹائے جا سکدے۔</string>
     <string name="word_table_locked">ایس جدول وچ جُڑے ہوئے خانے نیں، ایس لئی قطاراں تے کالم نہیں پائے یا ہٹائے جا سکدے۔</string>
+    <string name="word_table_protected">ایس جدول دے کجھ حصے فائل وچ محفوظ نیں، ایس لئی کجھ قطاراں تے کالم نہیں پائے یا ہٹائے جا سکدے۔</string>
     <string name="word_table_done_desc">محفوظ کر کے بند کرو</string>
     <string name="word_table_done_label">ہو گیا</string>
     <string name="word_image_fallback">شامل کیتی تصویر</string>

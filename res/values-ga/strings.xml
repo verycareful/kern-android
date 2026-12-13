@@ -167,6 +167,8 @@
         <item quantity="other">Ailt inléite amháin scipeáilte: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tá an t-alt seo inléite amháin, mar sin aimsítear é ach ní dhéantar é a ionadú</string>
+    <string name="word_cell_protected">Tá an chill seo faoi chosaint sa chomhad, mar sin ní féidir le Kern í a athrú.</string>
+    <string name="word_find_skipped_protected">fágadh na cealla faoi chosaint gan athrú</string>
     <string name="format_text">Téacs</string>
     <string name="browser_unsupported_type">Cineál comhaid gan tacaíocht</string>
     <string name="browser_open_file">Oscail comhad</string>
@@ -569,6 +571,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Tá cealla cumasctha sa tábla seo, mar sin ní féidir colúin a chur leis ná a bhaint.</string>
     <string name="word_table_locked">Tá cealla cumasctha sa tábla seo, mar sin ní féidir sraitheanna agus colúin a chur leis ná a bhaint.</string>
+    <string name="word_table_protected">Tá codanna den tábla seo faoi chosaint sa chomhad, mar sin ní féidir roinnt sraitheanna agus colúin a chur leis ná a bhaint.</string>
     <string name="word_table_done_desc">Sábháil agus dún</string>
     <string name="word_table_done_label">Déanta</string>
     <string name="word_image_fallback">Íomhá leabaithe</string>

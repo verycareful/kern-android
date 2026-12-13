@@ -149,6 +149,8 @@
         <item quantity="other">ohitettu %1$d vain luettavaa kappaletta</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tämä kappale on vain luettavissa, joten se löydetään mutta sitä ei korvata</string>
+    <string name="word_cell_protected">Tämä solu on suojattu tiedostossa, joten Kern ei voi muuttaa sitä.</string>
+    <string name="word_find_skipped_protected">suojatut solut jätettiin ennalleen</string>
     <string name="format_text">Teksti</string>
     <string name="browser_unsupported_type">Tiedostotyyppiä ei tueta</string>
     <string name="browser_open_file">Avaa tiedosto</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Sar.</string>
     <string name="word_table_columns_locked">Tässä taulukossa on yhdistettyjä soluja, joten sarakkeita ei voi lisätä tai poistaa.</string>
     <string name="word_table_locked">Tässä taulukossa on yhdistettyjä soluja, joten rivejä ja sarakkeita ei voi lisätä tai poistaa.</string>
+    <string name="word_table_protected">Osa tästä taulukosta on suojattu tiedostossa, joten joitakin rivejä ja sarakkeita ei voi lisätä tai poistaa.</string>
     <string name="word_table_done_desc">Tallenna ja sulje</string>
     <string name="word_table_done_label">Valmis</string>
     <string name="word_image_fallback">Upotettu kuva</string>

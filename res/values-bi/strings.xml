@@ -143,6 +143,8 @@
         <item quantity="other">mi lego %1$d paragraf blong ridim nomo</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraf ia i blong ridim nomo, from hemia mi faenem be mi no senisim</string>
+    <string name="word_cell_protected">File i blokem sel ia, from hemia Kern i no save senisim.</string>
+    <string name="word_find_skipped_protected">ol sel we oli blokem oli no jenis</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Fael taep ia mi no sapotem</string>
     <string name="browser_open_file">Openem fael</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Tebol ia i gat ol sel we oli joen, from hemia yu no save putum o tekemaot kolom.</string>
     <string name="word_table_locked">Tebol ia i gat ol sel we oli joen, from hemia yu no save putum o tekemaot rao mo kolom.</string>
+    <string name="word_table_protected">File i blokem sam pat blong tebol ia, from hemia yu no save putum o tekemaot sam rao mo kolom.</string>
     <string name="word_table_done_desc">Sevem mo sarem</string>
     <string name="word_table_done_label">Finis</string>
     <string name="word_image_fallback">Pija we i stap insaed</string>

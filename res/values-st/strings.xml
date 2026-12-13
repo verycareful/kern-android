@@ -149,6 +149,8 @@
         <item quantity="other">lirapa tse baloang feela tse tlolitsoeng: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Serapa sena se baloa feela, kahoo se fumanoa empa ha se fetoloe</string>
+    <string name="word_cell_protected">Sele ena e sirelelitsoe faeleng, kahoo Kern e ke ke ea e fetola.</string>
+    <string name="word_find_skipped_protected">lisele tse sirelelitsoeng ha lia fetoloa</string>
     <string name="format_text">Mongolo</string>
     <string name="browser_unsupported_type">Mofuta oa faele o sa tšehetsoeng</string>
     <string name="browser_open_file">Bula faele</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-Khol.</string>
     <string name="word_table_columns_locked">Tafole ena e na le lisele tse kopantsoeng, kahoo likholomo li ke ke tsa eketsoa kapa tsa tlosoa.</string>
     <string name="word_table_locked">Tafole ena e na le lisele tse kopantsoeng, kahoo mela le likholomo li ke ke tsa eketsoa kapa tsa tlosoa.</string>
+    <string name="word_table_protected">Likarolo tse ling tsa tafole ena li sirelelitsoe faeleng, kahoo mela le likholomo tse ling li ke ke tsa eketsoa kapa tsa tlosoa.</string>
     <string name="word_table_done_desc">Boloka \'me u koale</string>
     <string name="word_table_done_label">Ho phethiloe</string>
     <string name="word_image_fallback">Setšoantšo se kentsoeng</string>

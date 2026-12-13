@@ -143,6 +143,8 @@
         <item quantity="other">sirf padhne wala %1$d paragraph chhod diya gaya</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ye paragraph sirf padhne ke liye hai, isliye mil jaata hai par badla nai jaata</string>
+    <string name="word_cell_protected">Ye cell file me protected hai, isliye Kern ise badal nai sakta.</string>
+    <string name="word_find_skipped_protected">protected cell ke nai badla gais</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Ye file type nai chalta</string>
     <string name="browser_open_file">File kholo</string>
@@ -481,6 +483,7 @@
     <string name="word_col_delete_label">-Col</string>
     <string name="word_table_columns_locked">Is table me mile hue cell hai, isliye column jodna ya hatana nai ho sakta.</string>
     <string name="word_table_locked">Is table me mile hue cell hai, isliye row aur column jodna ya hatana nai ho sakta.</string>
+    <string name="word_table_protected">Is table ke kuch hissa file me protected hai, isliye kuch row aur column jodna ya hatana nai ho sakta.</string>
     <string name="word_table_done_desc">Save karo aur band karo</string>
     <string name="word_table_done_label">Ho gaya</string>
     <string name="word_image_fallback">Andar ki picture</string>

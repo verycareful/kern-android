@@ -161,6 +161,8 @@
         <item quantity="other">přeskočeno %1$d odstavců jen pro čtení</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tento odstavec je jen pro čtení, proto se najde, ale nenahradí</string>
+    <string name="word_cell_protected">Tato buňka je v souboru chráněná, proto ji Kern nemůže změnit.</string>
+    <string name="word_find_skipped_protected">chráněné buňky zůstaly beze změny</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nepodporovaný typ souboru</string>
     <string name="browser_open_file">Otevřít soubor</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Sl.</string>
     <string name="word_table_columns_locked">Tato tabulka má sloučené buňky, proto nelze přidávat ani odebírat sloupce.</string>
     <string name="word_table_locked">Tato tabulka má sloučené buňky, proto nelze přidávat ani odebírat řádky a sloupce.</string>
+    <string name="word_table_protected">Části této tabulky jsou v souboru chráněné, proto některé řádky a sloupce nelze přidat ani odebrat.</string>
     <string name="word_table_done_desc">Uložit a zavřít</string>
     <string name="word_table_done_label">Hotovo</string>
     <string name="word_image_fallback">Vložený obrázek</string>

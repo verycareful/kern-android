@@ -379,6 +379,46 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         return activeBlock?.isCellRightToLeft(table, row, col) == true
     }
 
+    /** The file protects the selected cell of the table being edited. */
+    val activeCellReadOnly: Boolean get() = isActiveCellReadOnly(activeSelectedRow, activeSelectedCol)
+
+    private fun isActiveCellReadOnly(row: Int, col: Int): Boolean {
+        val table = activeTable ?: return false
+        return row in table.rows.indices && activeBlock?.isReadOnly(table, row, col) == true
+    }
+
+    /** The file's protection, not a merged cell, keeps a row or column from being added or removed here. */
+    val activeTableProtected: Boolean
+        get() {
+            val table = activeTable ?: return false
+            val block = activeBlock ?: return false
+            val rows = if (block.rowsLocked) {
+                emptyList()
+            } else {
+                listOf(table.insertRow(activeSelectedRow), table.insertRow(activeSelectedRow + 1), table.deleteRow(activeSelectedRow))
+            }
+            val columns = if (block.columnsLocked) {
+                emptyList()
+            } else {
+                listOf(table.insertColumn(activeSelectedCol), table.insertColumn(activeSelectedCol + 1), table.deleteColumn(activeSelectedCol))
+            }
+            return (rows + columns).any { !block.allows(it) }
+        }
+
+    fun canInsertTableRow(at: Int): Boolean = canChange { block, table -> block.canInsertRow(table, at) }
+
+    fun canDeleteTableRow(at: Int): Boolean = canChange { block, table -> block.canDeleteRow(table, at) }
+
+    fun canInsertTableColumn(at: Int): Boolean = canChange { block, table -> block.canInsertColumn(table, at) }
+
+    fun canDeleteTableColumn(at: Int): Boolean = canChange { block, table -> block.canDeleteColumn(table, at) }
+
+    private fun canChange(allowed: (WordDocument.TableBlock, WordDocument.TableEdit) -> Boolean): Boolean {
+        val table = activeTable ?: return false
+        val block = activeBlock ?: return false
+        return allowed(block, table)
+    }
+
     fun openTableEditor(blockIndex: Int) {
         val table = tableStates[blockIndex] ?: return
         activeTableBlockIndex = blockIndex
@@ -395,28 +435,29 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun updateActiveTableCell(row: Int, col: Int, text: String) {
         val table = activeTable ?: return
         if (row !in table.rows.indices || col !in table.rows[row].indices) return
+        if (isActiveCellReadOnly(row, col)) return
         activeTable = table.setCell(row, col, text)
     }
 
     fun insertTableRow(atIndex: Int) {
         val table = activeTable ?: return
-        if (activeRowsLocked) return
         val position = atIndex.coerceIn(0, table.rows.size)
+        if (!canInsertTableRow(position)) return
         activeTable = table.insertRow(position)
         activeSelectedRow = position
     }
 
     fun deleteTableRow(atIndex: Int) {
         val table = activeTable ?: return
-        if (activeRowsLocked || table.rows.size <= 1 || atIndex !in table.rows.indices) return
+        if (table.rows.size <= 1 || atIndex !in table.rows.indices || !canDeleteTableRow(atIndex)) return
         activeTable = table.deleteRow(atIndex)
         activeSelectedRow = activeSelectedRow.coerceAtMost(table.rows.size - 2)
     }
 
     fun insertTableColumn(atIndex: Int) {
         val table = activeTable ?: return
-        if (activeColumnsLocked) return
         val position = atIndex.coerceIn(0, table.rows.firstOrNull()?.size ?: 0)
+        if (!canInsertTableColumn(position)) return
         activeTable = table.insertColumn(position)
         activeSelectedCol = position
     }
@@ -424,7 +465,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun deleteTableColumn(atIndex: Int) {
         val table = activeTable ?: return
         val columns = table.rows.firstOrNull()?.size ?: 0
-        if (activeColumnsLocked || columns <= 1 || atIndex !in 0 until columns) return
+        if (columns <= 1 || atIndex !in 0 until columns || !canDeleteTableColumn(atIndex)) return
         activeTable = table.deleteColumn(atIndex)
         activeSelectedCol = activeSelectedCol.coerceAtMost(columns - 2)
     }
@@ -441,11 +482,14 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun editTableCell(blockIndex: Int, row: Int, col: Int, text: String) {
         val table = tableStates[blockIndex] ?: return
         if (row !in table.rows.indices || col !in table.rows[row].indices) return
-        if (table.rows[row][col] == text) return
+        if (table.rows[row][col] == text || isReadOnly(blockIndex, table, row, col)) return
         pushSnapshot()
         tableStates[blockIndex] = table.setCell(row, col, text)
         dirty = true
     }
+
+    private fun isReadOnly(blockIndex: Int, table: WordDocument.TableEdit, row: Int, col: Int): Boolean =
+        (blocks[blockIndex] as? WordDocument.TableBlock)?.isReadOnly(table, row, col) == true
 
     // ---- Find & Replace Actions ---------------------------------------------
 
@@ -458,7 +502,12 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val match = currentMatch ?: return
         val spot = match.key
         if (spot.isCell) {
-            val cell = tableStates[spot.block]?.rows?.getOrNull(spot.row)?.getOrNull(spot.col) ?: return
+            val table = tableStates[spot.block] ?: return
+            val cell = table.rows.getOrNull(spot.row)?.getOrNull(spot.col) ?: return
+            if (isReadOnly(spot.block, table, spot.row, spot.col)) {
+                find.message = PROTECTED_CELL
+                return
+            }
             finder.replaceAt(cell, match.match, find.replacement)
                 .onSuccess { editTableCell(spot.block, spot.row, spot.col, it); afterReplace() }
                 .onFailure { find.message = FindMessages.failed(it) }
@@ -483,6 +532,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val tables = HashMap<Int, WordDocument.TableEdit>()
             var count = 0
             var readOnly = 0
+            var protectedCells = 0
             blocks.forEachIndexed { i, block ->
                 when (block) {
                     is WordDocument.ParagraphBlock -> {
@@ -499,6 +549,10 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                         var table = tableStates[i] ?: return@forEachIndexed
                         table.rows.forEachIndexed { r, row ->
                             row.forEachIndexed { c, cell ->
+                                if (isReadOnly(i, table, r, c)) {
+                                    if (finder.count(cell) > 0) protectedCells++
+                                    return@forEachIndexed
+                                }
                                 val result = finder.replaceAll(cell, replacement).getOrThrow()
                                 if (result.count > 0) {
                                     table = table.setCell(r, c, result.value)
@@ -511,7 +565,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
                 }
             }
-            Triple(paragraphs, tables, count to readOnly)
+            Triple(paragraphs, tables, Triple(count, readOnly, protectedCells))
         }
         val (paragraphs, tables, counts) = outcome.getOrElse { find.message = FindMessages.failed(it); return }
         if (paragraphs.isNotEmpty() || tables.isNotEmpty()) {
@@ -520,16 +574,14 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             tableStates.putAll(tables)
             dirty = true
         }
-        val (count, readOnly) = counts
-        val replaced = FindMessages.replaced(count, replacement.isEmpty())
-        find.message = if (readOnly == 0) {
-            replaced
-        } else {
-            FindMessage(
-                uiText(R.string.find_replaced_and_skipped, replaced.text, uiQuantity(R.plurals.word_find_skipped_read_only, readOnly)),
-                isError = false,
-            )
+        val (count, readOnly, protectedCells) = counts
+        var message = FindMessages.replaced(count, replacement.isEmpty())
+        fun skipped(note: UiText) {
+            message = FindMessage(uiText(R.string.find_replaced_and_skipped, message.text, note), isError = false)
         }
+        if (readOnly > 0) skipped(uiQuantity(R.plurals.word_find_skipped_read_only, readOnly))
+        if (protectedCells > 0) skipped(uiText(R.string.word_find_skipped_protected))
+        find.message = message
     }
 
     private fun setParagraph(index: Int, field: TextFieldValue, text: AnnotatedString) {
@@ -681,6 +733,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     private companion object {
+        val PROTECTED_CELL = FindMessage(uiText(R.string.word_cell_protected), isError = true)
         val READ_ONLY_PARAGRAPH = FindMessage(uiText(R.string.word_find_read_only_paragraph), isError = true)
     }
 }

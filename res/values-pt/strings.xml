@@ -155,6 +155,8 @@
         <item quantity="other">%1$d parágrafos somente leitura ignorados</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Este parágrafo é somente leitura, então é encontrado, mas não substituído</string>
+    <string name="word_cell_protected">Esta célula está protegida no arquivo, então o Kern não pode alterá-la.</string>
+    <string name="word_find_skipped_protected">as células protegidas não foram alteradas</string>
     <string name="format_text">Texto</string>
     <string name="browser_unsupported_type">Tipo de arquivo não suportado</string>
     <string name="browser_open_file">Abrir arquivo</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Esta tabela tem células mescladas, então não é possível adicionar nem remover colunas.</string>
     <string name="word_table_locked">Esta tabela tem células mescladas, então não é possível adicionar nem remover linhas e colunas.</string>
+    <string name="word_table_protected">Há partes desta tabela protegidas no arquivo, então algumas linhas e colunas não podem ser adicionadas nem removidas.</string>
     <string name="word_table_done_desc">Salvar e fechar</string>
     <string name="word_table_done_label">Concluir</string>
     <string name="word_image_fallback">Imagem incorporada</string>

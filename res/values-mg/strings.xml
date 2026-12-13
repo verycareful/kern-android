@@ -149,6 +149,8 @@
         <item quantity="other">nolalovana ny fehintsoratra vakiana fotsiny %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Vakiana fotsiny ity fehintsoratra ity, ka hita nefa tsy soloina</string>
+    <string name="word_cell_protected">Voaaro ao amin\'ny rakitra ity sela ity, ka tsy azon\'i Kern ovaina.</string>
+    <string name="word_find_skipped_protected">tsy novana ny sela voaaro</string>
     <string name="format_text">Lahatsoratra</string>
     <string name="browser_unsupported_type">Karazana rakitra tsy tohanana</string>
     <string name="browser_open_file">Sokafy ny rakitra</string>
@@ -508,6 +510,7 @@
     <string name="word_col_delete_label">-Tsan.</string>
     <string name="word_table_columns_locked">Misy sela nampiarahina ity tabilao ity, ka tsy azo ampiana na esorina ny tsanganana.</string>
     <string name="word_table_locked">Misy sela nampiarahina ity tabilao ity, ka tsy azo ampiana na esorina ny andalana sy ny tsanganana.</string>
+    <string name="word_table_protected">Voaaro ao amin\'ny rakitra ny ampahany amin\'ity tabilao ity, ka tsy azo ampiana na esorina ny andalana sy tsanganana sasany.</string>
     <string name="word_table_done_desc">Tehirizo ary akatony</string>
     <string name="word_table_done_label">Vita</string>
     <string name="word_image_fallback">Sary tafiditra</string>

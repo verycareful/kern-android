@@ -143,6 +143,8 @@
         <item quantity="other">a zia paragraphe %1$d so ayeke gï tî bâ</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Paragraphe so ayeke gï tî bâ, ndâli ni a wara ni me a changer ni pëpe</string>
+    <string name="word_cell_protected">A bata cellule so na yâ tî mbëtï, ndâli ni Kern alingbi pëpe tî changer ni.</string>
+    <string name="word_find_skipped_protected">a changer pëpe acellule so a bata</string>
     <string name="format_text">Tënë</string>
     <string name="browser_unsupported_type">Mara tî mbëtï so a sïngïla ni pëpe</string>
     <string name="browser_open_file">Hû mbëtï</string>
@@ -486,6 +488,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Tableau so ayeke na cellule so a sara oko ni, ndâli ni a mû wala a zi colonne pëpe.</string>
     <string name="word_table_locked">Tableau so ayeke na cellule so a sara oko ni, ndâli ni a mû wala a zi ligne na colonne pëpe.</string>
+    <string name="word_table_protected">A bata ambage tî tableau so na yâ tî mbëtï, ndâli ni a mû wala a zi ambeni ligne na colonne pëpe.</string>
     <string name="word_table_done_desc">Bata na kanga</string>
     <string name="word_table_done_label">Ahunzi</string>
     <string name="word_image_fallback">Image so ayeke na yâ ni</string>

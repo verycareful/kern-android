@@ -149,6 +149,8 @@
         <item quantity="other">%1$d ንንባብ ጥራይ ዝኾኑ ዓንቀጻት ተሓሊፎም</item>
     </plurals>
     <string name="word_find_read_only_paragraph">እዚ ዓንቀጽ ንንባብ ጥራይ እዩ፣ ስለዚ ይርከብ እንተኾነ ግን ኣይትክእን</string>
+    <string name="word_cell_protected">እዚ ሕዋስ ኣብ ፋይል ዝተሓለወ እዩ፣ ስለዚ Kern ክቕይሮ ኣይክእልን።</string>
+    <string name="word_find_skipped_protected">ዝተሓለዉ ሕዋሳት ኣይተቐየሩን</string>
     <string name="format_text">ጽሑፍ</string>
     <string name="browser_unsupported_type">እዚ ዓይነት ፋይል ኣይድገፍን</string>
     <string name="browser_open_file">ፋይል ክፈት</string>
@@ -504,6 +506,7 @@
     <string name="word_col_delete_label">-ዓምዲ</string>
     <string name="word_table_columns_locked">እዚ ሰንጠረዥ ዝተሓወሱ ሕዋሳት ኣለዉዎ፣ ስለዚ ዓምድታት ክውሰኹ ወይ ክወገዱ ኣይክእሉን።</string>
     <string name="word_table_locked">እዚ ሰንጠረዥ ዝተሓወሱ ሕዋሳት ኣለዉዎ፣ ስለዚ ረድፍታትን ዓምድታትን ክውሰኹ ወይ ክወገዱ ኣይክእሉን።</string>
+    <string name="word_table_protected">ክፋላት ናይዚ ሰንጠረዥ ኣብ ፋይል ዝተሓለዉ እዮም፣ ስለዚ ገለ ረድፍታትን ዓምድታትን ክውሰኹ ወይ ክወገዱ ኣይክእሉን።</string>
     <string name="word_table_done_desc">ዓቅብን ዕጸውን</string>
     <string name="word_table_done_label">ወዲኡ</string>
     <string name="word_image_fallback">ዝተኣተወ ስእሊ</string>

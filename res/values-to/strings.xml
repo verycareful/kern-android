@@ -143,6 +143,8 @@
         <item quantity="other">palakalafi lau pē kuo lavaki: %1$d</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ko e palakalafi ni ko e lau pē, ko ia ʻoku ʻilo ka ʻoku ʻikai fetongi</string>
+    <string name="word_cell_protected">Ko e sela ni ʻoku maluʻi ʻi he faile, ko ia ʻoku ʻikai lava ʻe he Kern ʻo liliu ia.</string>
+    <string name="word_find_skipped_protected">naʻe ʻikai liliu ʻa e ngaahi sela maluʻi</string>
     <string name="format_text">Tohi</string>
     <string name="browser_unsupported_type">Ko e anga ʻo e faile ʻoku ʻikai poupouʻi</string>
     <string name="browser_open_file">Fakaava ha faile</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Ko e tēpile ni ʻoku ʻi ai ʻa e ngaahi sela kuo fakataha, ko ia ʻoku ʻikai lava ke fakaʻatu pe toʻo ʻa e ngaahi kolomu.</string>
     <string name="word_table_locked">Ko e tēpile ni ʻoku ʻi ai ʻa e ngaahi sela kuo fakataha, ko ia ʻoku ʻikai lava ke fakaʻatu pe toʻo ʻa e ngaahi laine mo e kolomu.</string>
+    <string name="word_table_protected">Ko e ngaahi konga ʻo e tēpile ni ʻoku maluʻi ʻi he faile, ko ia ʻoku ʻikai lava ke fakaʻatu pe toʻo ʻa e ngaahi laine mo e kolomu ʻe niʻihi.</string>
     <string name="word_table_done_desc">Tauhi pea tāpuni</string>
     <string name="word_table_done_label">Kuo ʻosi</string>
     <string name="word_image_fallback">Tā kuo fakaʻatu</string>

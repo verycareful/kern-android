@@ -149,6 +149,8 @@
         <item quantity="other">%1$d skrifvörðum málsgreinum sleppt</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Þessi málsgrein er skrifvarin, svo hún finnst en er ekki skipt út</string>
+    <string name="word_cell_protected">Þessi reitur er varinn í skránni, svo Kern getur ekki breytt honum.</string>
+    <string name="word_find_skipped_protected">vörðum reitum var ekki breytt</string>
     <string name="format_text">Texti</string>
     <string name="browser_unsupported_type">Skráargerð ekki studd</string>
     <string name="browser_open_file">Opna skrá</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Dálk.</string>
     <string name="word_table_columns_locked">Þessi tafla hefur sameinaða reiti, svo ekki er hægt að bæta við eða fjarlægja dálka.</string>
     <string name="word_table_locked">Þessi tafla hefur sameinaða reiti, svo ekki er hægt að bæta við eða fjarlægja raðir og dálka.</string>
+    <string name="word_table_protected">Hlutar þessarar töflu eru varðir í skránni, svo ekki er hægt að bæta við eða fjarlægja sumar raðir og dálka.</string>
     <string name="word_table_done_desc">Vista og loka</string>
     <string name="word_table_done_label">Lokið</string>
     <string name="word_image_fallback">Innfelld mynd</string>

@@ -149,6 +149,8 @@
         <item quantity="other">%1$d yalnız oxunuş abzas keçildi</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Bu abzas yalnız oxunuşdur, ona görə də tapılır, lakin əvəz edilmir</string>
+    <string name="word_cell_protected">Bu xana faylda qorunur, ona görə də Kern onu dəyişə bilməz.</string>
+    <string name="word_find_skipped_protected">qorunan xanalar dəyişdirilmədi</string>
     <string name="format_text">Mətn</string>
     <string name="browser_unsupported_type">Dəstəklənməyən fayl növü</string>
     <string name="browser_open_file">Fayl aç</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-Sütun</string>
     <string name="word_table_columns_locked">Bu cədvəldə birləşdirilmiş xanalar var, ona görə də sütun əlavə etmək və ya silmək olmaz.</string>
     <string name="word_table_locked">Bu cədvəldə birləşdirilmiş xanalar var, ona görə də sətir və sütun əlavə etmək və ya silmək olmaz.</string>
+    <string name="word_table_protected">Bu cədvəlin bəzi hissələri faylda qorunur, ona görə də bəzi sətir və sütunları əlavə etmək və ya silmək olmaz.</string>
     <string name="word_table_done_desc">Saxla və bağla</string>
     <string name="word_table_done_label">Hazırdır</string>
     <string name="word_image_fallback">Yerləşdirilmiş şəkil</string>

@@ -155,6 +155,8 @@
         <item quantity="other">preskočeno je %1$d odlomaka samo za čitanje</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ovaj je odlomak samo za čitanje pa se pronalazi, ali se ne zamjenjuje</string>
+    <string name="word_cell_protected">Ova je ćelija zaštićena u datoteci pa je Kern ne može promijeniti.</string>
+    <string name="word_find_skipped_protected">zaštićene ćelije ostale su nepromijenjene</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Nepodržana vrsta datoteke</string>
     <string name="browser_open_file">Otvori datoteku</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Stup.</string>
     <string name="word_table_columns_locked">Ova tablica ima spojene ćelije pa se stupci ne mogu dodavati ni uklanjati.</string>
     <string name="word_table_locked">Ova tablica ima spojene ćelije pa se retci i stupci ne mogu dodavati ni uklanjati.</string>
+    <string name="word_table_protected">Dijelovi ove tablice zaštićeni su u datoteci pa se neki retci i stupci ne mogu dodavati ni uklanjati.</string>
     <string name="word_table_done_desc">Spremi i zatvori</string>
     <string name="word_table_done_label">Gotovo</string>
     <string name="word_image_fallback">Umetnuta slika</string>

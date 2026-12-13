@@ -155,6 +155,8 @@
         <item quantity="other">se omitieron %1$d párrafos de solo lectura</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Este párrafo es de solo lectura, así que se encuentra pero no se reemplaza</string>
+    <string name="word_cell_protected">Esta celda está protegida en el archivo, así que Kern no puede cambiarla.</string>
+    <string name="word_find_skipped_protected">las celdas protegidas no se cambiaron</string>
     <string name="format_text">Texto</string>
     <string name="browser_unsupported_type">Tipo de archivo no compatible</string>
     <string name="browser_open_file">Abrir archivo</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Esta tabla tiene celdas combinadas, así que no se pueden añadir ni quitar columnas.</string>
     <string name="word_table_locked">Esta tabla tiene celdas combinadas, así que no se pueden añadir ni quitar filas ni columnas.</string>
+    <string name="word_table_protected">Hay partes de esta tabla protegidas en el archivo, así que algunas filas y columnas no se pueden añadir ni quitar.</string>
     <string name="word_table_done_desc">Guardar y cerrar</string>
     <string name="word_table_done_label">Listo</string>
     <string name="word_image_fallback">Imagen incrustada</string>

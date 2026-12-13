@@ -143,6 +143,8 @@
         <item quantity="other">parakalafa faitau wale e %1$d ua tuʻua</item>
     </plurals>
     <string name="word_find_read_only_paragraph">O lenei parakalafa e faitau wale ai, o lea e maua ae lē suia</string>
+    <string name="word_cell_protected">O lenei sela ua puipuia i le faila, o lea e lē mafai e Kern ona suia.</string>
+    <string name="word_find_skipped_protected">e leʻi suia sela puipuia</string>
     <string name="format_text">Tusitusiga</string>
     <string name="browser_unsupported_type">Ituaiga faila e lē lagolagoina</string>
     <string name="browser_open_file">Tatala le faila</string>
@@ -482,6 +484,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">O lenei laulau e iai sela ua tuʻufaatasia, o lea e lē mafai ai ona faʻaopoopo pe aveese kolomu.</string>
     <string name="word_table_locked">O lenei laulau e iai sela ua tuʻufaatasia, o lea e lē mafai ai ona faʻaopoopo pe aveese laina ma kolomu.</string>
+    <string name="word_table_protected">O isi vaega o lenei laulau ua puipuia i le faila, o lea e lē mafai ai ona faʻaopoopo pe aveese nisi laina ma kolomu.</string>
     <string name="word_table_done_desc">Faʻasao ma tapunia</string>
     <string name="word_table_done_label">Uma</string>
     <string name="word_image_fallback">Ata ua tuʻu i totonu</string>

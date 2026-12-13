@@ -161,6 +161,8 @@
         <item quantity="other">vynechaných %1$d odsekov iba na čítanie</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tento odsek je iba na čítanie, preto sa nájde, ale nenahradí sa</string>
+    <string name="word_cell_protected">Táto bunka je v súbore chránená, takže ju Kern nemôže zmeniť.</string>
+    <string name="word_find_skipped_protected">chránené bunky zostali bez zmeny</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nepodporovaný typ súboru</string>
     <string name="browser_open_file">Otvoriť súbor</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Stĺp.</string>
     <string name="word_table_columns_locked">Táto tabuľka má zlúčené bunky, takže stĺpce nemožno pridávať ani odstraňovať.</string>
     <string name="word_table_locked">Táto tabuľka má zlúčené bunky, takže riadky a stĺpce nemožno pridávať ani odstraňovať.</string>
+    <string name="word_table_protected">Časti tejto tabuľky sú v súbore chránené, takže niektoré riadky a stĺpce nemožno pridať ani odstrániť.</string>
     <string name="word_table_done_desc">Uložiť a zavrieť</string>
     <string name="word_table_done_label">Hotovo</string>
     <string name="word_image_fallback">Vložený obrázok</string>

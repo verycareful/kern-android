@@ -149,6 +149,8 @@
         <item quantity="other">ttwaɛddan %1$d n tseddasin i tɣuri kan</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Tseddast-a i tɣuri kan, ihi tettwaf maca ur tettwabeddil ara</string>
+    <string name="word_cell_protected">Taxxamt-agi tettwaḥrez deg ufaylu, ihi Kern ur izmir ara ad tt-ibeddel.</string>
+    <string name="word_find_skipped_protected">tixxamin yettwaḥerzen ur ttubeddlent ara</string>
     <string name="format_text">Aḍris</string>
     <string name="browser_unsupported_type">Anaw n ufaylu ur yettwasefrek ara</string>
     <string name="browser_open_file">Ldi afaylu</string>
@@ -508,6 +510,7 @@
     <string name="word_col_delete_label">-Ɛmud</string>
     <string name="word_table_columns_locked">Tafelwit-agi tesɛa ixxamen yemlalen, ihi ur zmiren ara iɛmuden ad ttwarnun neɣ ad ttwakksen.</string>
     <string name="word_table_locked">Tafelwit-agi tesɛa ixxamen yemlalen, ihi ur zmiren ara izirigen d yiɛmuden ad ttwarnun neɣ ad ttwakksen.</string>
+    <string name="word_table_protected">Kra n yiḥricen n tfelwit-agi ttwaḥerzen deg ufaylu, ihi ur zmiren ara kra n yizirigen d yiɛmuden ad ttwarnun neɣ ad ttwakksen.</string>
     <string name="word_table_done_desc">Sekles u mdel</string>
     <string name="word_table_done_label">Yekfa</string>
     <string name="word_image_fallback">Tugna yettwarnan</string>

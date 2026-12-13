@@ -161,6 +161,8 @@
         <item quantity="other">пропущено %1$d абзаца только для чтения</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Этот абзац доступен только для чтения: он находится, но не заменяется</string>
+    <string name="word_cell_protected">Эта ячейка защищена в файле, поэтому Kern не может её изменить.</string>
+    <string name="word_find_skipped_protected">защищённые ячейки не изменены</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподдерживаемый тип файла</string>
     <string name="browser_open_file">Открыть файл</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Стлб.</string>
     <string name="word_table_columns_locked">В таблице есть объединённые ячейки, поэтому столбцы нельзя добавлять или удалять.</string>
     <string name="word_table_locked">В таблице есть объединённые ячейки, поэтому строки и столбцы нельзя добавлять или удалять.</string>
+    <string name="word_table_protected">Части этой таблицы защищены в файле, поэтому некоторые строки и столбцы нельзя добавлять или удалять.</string>
     <string name="word_table_done_desc">Сохранить и закрыть</string>
     <string name="word_table_done_label">Готово</string>
     <string name="word_image_fallback">Встроенное изображение</string>

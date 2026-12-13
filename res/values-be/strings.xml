@@ -161,6 +161,8 @@
         <item quantity="other">прапушчана %1$d абзаца толькі для чытання</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Гэты абзац даступны толькі для чытання, таму ён знаходзіцца, але не замяняецца</string>
+    <string name="word_cell_protected">Гэтая ячэйка абаронена ў файле, таму Kern не можа яе змяніць.</string>
+    <string name="word_find_skipped_protected">абароненыя ячэйкі не змяняліся</string>
     <string name="format_text">Тэкст</string>
     <string name="browser_unsupported_type">Тып файла не падтрымліваецца</string>
     <string name="browser_open_file">Адкрыць файл</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Слп</string>
     <string name="word_table_columns_locked">У гэтай табліцы ёсць аб\'яднаныя ячэйкі, таму слупкі нельга дадаваць або выдаляць.</string>
     <string name="word_table_locked">У гэтай табліцы ёсць аб\'яднаныя ячэйкі, таму радкі і слупкі нельга дадаваць або выдаляць.</string>
+    <string name="word_table_protected">Часткі гэтай табліцы абаронены ў файле, таму некаторыя радкі і слупкі нельга дадаваць або выдаляць.</string>
     <string name="word_table_done_desc">Захаваць і закрыць</string>
     <string name="word_table_done_label">Гатова</string>
     <string name="word_image_fallback">Убудаваны відарыс</string>

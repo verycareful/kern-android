@@ -149,6 +149,8 @@
         <item quantity="other">படிக்க மட்டுமான %1$d பத்திகள் தவிர்க்கப்பட்டன</item>
     </plurals>
     <string name="word_find_read_only_paragraph">இந்தப் பத்தியைப் படிக்க மட்டுமே முடியும், எனவே இது கண்டறியப்படும், ஆனால் மாற்றப்படாது</string>
+    <string name="word_cell_protected">இந்தக் கலம் கோப்பில் பாதுகாக்கப்பட்டுள்ளது, எனவே Kern-ஆல் அதை மாற்ற முடியாது.</string>
+    <string name="word_find_skipped_protected">பாதுகாக்கப்பட்ட கலங்கள் மாற்றப்படவில்லை</string>
     <string name="format_text">உரை</string>
     <string name="browser_unsupported_type">ஆதரிக்கப்படாத கோப்பு வகை</string>
     <string name="browser_open_file">கோப்பைத் திற</string>
@@ -503,6 +505,7 @@
     <string name="word_col_delete_label">-நெடு</string>
     <string name="word_table_columns_locked">இந்த அட்டவணையில் இணைக்கப்பட்ட கலங்கள் உள்ளன, எனவே நெடுவரிசைகளைச் சேர்க்கவோ அகற்றவோ முடியாது.</string>
     <string name="word_table_locked">இந்த அட்டவணையில் இணைக்கப்பட்ட கலங்கள் உள்ளன, எனவே வரிசைகளையும் நெடுவரிசைகளையும் சேர்க்கவோ அகற்றவோ முடியாது.</string>
+    <string name="word_table_protected">இந்த அட்டவணையின் சில பகுதிகள் கோப்பில் பாதுகாக்கப்பட்டுள்ளன, எனவே சில வரிசைகளையும் நெடுவரிசைகளையும் சேர்க்கவோ அகற்றவோ முடியாது.</string>
     <string name="word_table_done_desc">சேமித்து மூடு</string>
     <string name="word_table_done_label">முடிந்தது</string>
     <string name="word_image_fallback">உட்பொதிந்த படம்</string>

@@ -161,6 +161,8 @@
         <item quantity="other">pominięto %1$d akapitu tylko do odczytu</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Ten akapit jest tylko do odczytu, więc jest znajdowany, ale nie zamieniany</string>
+    <string name="word_cell_protected">Ta komórka jest chroniona w pliku, więc Kern nie może jej zmienić.</string>
+    <string name="word_find_skipped_protected">chronione komórki pozostały bez zmian</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Nieobsługiwany typ pliku</string>
     <string name="browser_open_file">Otwórz plik</string>
@@ -547,6 +549,7 @@
     <string name="word_col_delete_label">-Kol.</string>
     <string name="word_table_columns_locked">Ta tabela ma scalone komórki, więc nie można dodawać ani usuwać kolumn.</string>
     <string name="word_table_locked">Ta tabela ma scalone komórki, więc nie można dodawać ani usuwać wierszy i kolumn.</string>
+    <string name="word_table_protected">Części tej tabeli są chronione w pliku, więc niektórych wierszy i kolumn nie można dodać ani usunąć.</string>
     <string name="word_table_done_desc">Zapisz i zamknij</string>
     <string name="word_table_done_label">Gotowe</string>
     <string name="word_image_fallback">Osadzony obraz</string>

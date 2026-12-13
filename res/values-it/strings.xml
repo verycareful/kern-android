@@ -155,6 +155,8 @@
         <item quantity="other">%1$d paragrafi di sola lettura saltati</item>
     </plurals>
     <string name="word_find_read_only_paragraph">Questo paragrafo è di sola lettura, quindi viene trovato ma non sostituito</string>
+    <string name="word_cell_protected">Questa cella è protetta nel file, quindi Kern non può modificarla.</string>
+    <string name="word_find_skipped_protected">celle protette lasciate invariate</string>
     <string name="format_text">Testo</string>
     <string name="browser_unsupported_type">Tipo di file non supportato</string>
     <string name="browser_open_file">Apri file</string>
@@ -525,6 +527,7 @@
     <string name="word_col_delete_label">-Col.</string>
     <string name="word_table_columns_locked">Questa tabella ha celle unite, quindi non si possono aggiungere o rimuovere colonne.</string>
     <string name="word_table_locked">Questa tabella ha celle unite, quindi non si possono aggiungere o rimuovere righe e colonne.</string>
+    <string name="word_table_protected">Alcune parti di questa tabella sono protette nel file, quindi alcune righe e colonne non si possono aggiungere o rimuovere.</string>
     <string name="word_table_done_desc">Salva e chiudi</string>
     <string name="word_table_done_label">Fine</string>
     <string name="word_image_fallback">Immagine incorporata</string>
