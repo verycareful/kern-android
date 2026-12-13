@@ -85,6 +85,7 @@
     <string name="grid_sort">Rendit</string>
     <string name="grid_filter">Filtro</string>
     <string name="grid_empty_cell">Qelizë boshe</string>
+    <string name="grid_formula_read_only">Kjo qelizë përmban një formulë, ndaj është vetëm për lexim</string>
     <string name="pdf_text_preparing">Po përgatitet teksti</string>
     <string name="pdf_text_unavailable_bundle">Kërkimi, përzgjedhja dhe lidhjet nuk janë të disponueshme: motori PDF nuk është i përfshirë në këtë version.</string>
     <string name="pdf_text_unavailable_reason">Kërkimi, përzgjedhja dhe lidhjet nuk janë të disponueshme: %1$s</string>

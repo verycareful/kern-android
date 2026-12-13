@@ -82,6 +82,7 @@
     <string name="grid_sort">Redim</string>
     <string name="grid_filter">Filta</string>
     <string name="grid_empty_cell">Sel i nating</string>
+    <string name="grid_formula_read_only">Dispela sel i gat fomula, olsem na yu ken ritim tasol</string>
     <string name="pdf_text_preparing">Redim tekst</string>
     <string name="pdf_text_unavailable_bundle">Painim, makim na ol link i no wok: PDF inpin i no stap long dispela vesen.</string>
     <string name="pdf_text_unavailable_reason">Painim, makim na ol link i no wok: %1$s</string>

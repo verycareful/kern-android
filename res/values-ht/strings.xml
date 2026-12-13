@@ -82,6 +82,7 @@
     <string name="grid_sort">Òdone</string>
     <string name="grid_filter">Filtre</string>
     <string name="grid_empty_cell">Selil vid</string>
+    <string name="grid_formula_read_only">Selil sa a gen yon fòmil, kidonk se pou li sèlman</string>
     <string name="pdf_text_preparing">Ap prepare tèks la</string>
     <string name="pdf_text_unavailable_bundle">Rechèch, seleksyon ak lyen pa disponib: motè PDF la pa enkli nan vèsyon sa a.</string>
     <string name="pdf_text_unavailable_reason">Rechèch, seleksyon ak lyen pa disponib: %1$s</string>

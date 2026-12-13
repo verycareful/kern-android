@@ -85,6 +85,7 @@
     <string name="grid_sort">Pangani dongosolo</string>
     <string name="grid_filter">Sefani</string>
     <string name="grid_empty_cell">Selo lopanda kanthu</string>
+    <string name="grid_formula_read_only">Selo ili lili ndi fomula, choncho ndi yowerenga yokha</string>
     <string name="pdf_text_preparing">Mawu akukonzedwa</string>
     <string name="pdf_text_unavailable_bundle">Kusaka, kusankha ndi maulalo sizikupezeka: injini ya PDF sinaphatikizidwe mu mtundu uwu.</string>
     <string name="pdf_text_unavailable_reason">Kusaka, kusankha ndi maulalo sizikupezeka: %1$s</string>

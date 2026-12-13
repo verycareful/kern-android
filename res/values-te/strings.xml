@@ -85,6 +85,7 @@
     <string name="grid_sort">క్రమీకరించు</string>
     <string name="grid_filter">ఫిల్టర్</string>
     <string name="grid_empty_cell">ఖాళీ సెల్</string>
+    <string name="grid_formula_read_only">ఈ సెల్‌లో ఫార్ములా ఉంది, కాబట్టి చదవడానికి మాత్రమే</string>
     <string name="pdf_text_preparing">వచనాన్ని సిద్ధం చేస్తోంది</string>
     <string name="pdf_text_unavailable_bundle">శోధన, ఎంపిక, లింక్‌లు అందుబాటులో లేవు: ఈ బిల్డ్‌లో PDF ఇంజిన్ లేదు.</string>
     <string name="pdf_text_unavailable_reason">శోధన, ఎంపిక, లింక్‌లు అందుబాటులో లేవు: %1$s</string>

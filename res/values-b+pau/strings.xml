@@ -82,6 +82,7 @@
     <string name="grid_sort">Sort</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Empty cell</string>
+    <string name="grid_formula_read_only">Tia a cell a ngar er ngii a formula, me ng di read-only</string>
     <string name="pdf_text_preparing">Ng mo prepare a text</string>
     <string name="pdf_text_unavailable_bundle">A search, selection me a links a diak el ngar: a PDF engine a diak el ngar er tia a build.</string>
     <string name="pdf_text_unavailable_reason">A search, selection me a links a diak el ngar: %1$s</string>

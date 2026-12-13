@@ -85,6 +85,7 @@
     <string name="grid_sort">क्रमबद्ध करें</string>
     <string name="grid_filter">फ़िल्टर</string>
     <string name="grid_empty_cell">खाली सेल</string>
+    <string name="grid_formula_read_only">इस सेल में फ़ॉर्मूला है, इसलिए यह केवल पढ़ने के लिए है</string>
     <string name="pdf_text_preparing">टेक्स्ट तैयार किया जा रहा है</string>
     <string name="pdf_text_unavailable_bundle">खोज, चयन और लिंक उपलब्ध नहीं हैं: इस बिल्ड में PDF इंजन शामिल नहीं है।</string>
     <string name="pdf_text_unavailable_reason">खोज, चयन और लिंक उपलब्ध नहीं हैं: %1$s</string>

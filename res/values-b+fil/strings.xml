@@ -85,6 +85,7 @@
     <string name="grid_sort">Ayusin</string>
     <string name="grid_filter">I-filter</string>
     <string name="grid_empty_cell">Walang laman na cell</string>
+    <string name="grid_formula_read_only">May formula ang cell na ito, kaya read-only ito</string>
     <string name="pdf_text_preparing">Inihahanda ang teksto</string>
     <string name="pdf_text_unavailable_bundle">Hindi magagamit ang paghahanap, pagpili at mga link: wala ang PDF engine sa build na ito.</string>
     <string name="pdf_text_unavailable_reason">Hindi magagamit ang paghahanap, pagpili at mga link: %1$s</string>

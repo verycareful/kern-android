@@ -88,6 +88,7 @@
     <string name="grid_sort">Ordenar</string>
     <string name="grid_filter">Filtrar</string>
     <string name="grid_empty_cell">Célula vazia</string>
+    <string name="grid_formula_read_only">Esta célula contém uma fórmula, então é somente leitura</string>
     <string name="pdf_text_preparing">Preparando o texto</string>
     <string name="pdf_text_unavailable_bundle">Pesquisa, seleção e links indisponíveis: o mecanismo de PDF não está incluído nesta versão.</string>
     <string name="pdf_text_unavailable_reason">Pesquisa, seleção e links indisponíveis: %1$s</string>

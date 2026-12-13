@@ -82,6 +82,7 @@
     <string name="grid_sort">རིམ་སྒྲིག</string>
     <string name="grid_filter">འཚག</string>
     <string name="grid_empty_cell">སྟོངམ་གྱི་སྒྲོམ།</string>
+    <string name="grid_formula_read_only">སྒྲོམ་འདི་ནང་ཨང་རྩིས་ཡོད། དེ་འབདཝ་ལས་ཀློག་ཁོ་ན་ཨིན།</string>
     <string name="pdf_text_preparing">ཡིག་ཚགས་གྲ་སྒྲིག་འབད་དོ།</string>
     <string name="pdf_text_unavailable_bundle">འཚོལ་ནི་དང་ གདམ་ཁ་ འབྲེལ་ལམ་ཚུ་མེད། PDF ཨེན་ཇིན་འདི་བཟོ་བསྐྲུན་འདི་ནང་མ་བཙུགས་པས།</string>
     <string name="pdf_text_unavailable_reason">འཚོལ་ནི་དང་ གདམ་ཁ་ འབྲེལ་ལམ་ཚུ་མེད། %1$s</string>

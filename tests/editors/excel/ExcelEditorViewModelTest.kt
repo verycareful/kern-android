@@ -23,7 +23,7 @@ import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
 
-/** Find and replace through the spreadsheet ViewModel: every sheet, and formula cells left alone. */
+/** The spreadsheet ViewModel: find and replace over every sheet, and formula cells left alone. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ExcelEditorViewModelTest {
@@ -125,13 +125,23 @@ class ExcelEditorViewModelTest {
     }
 
     @Test
-    fun editingAFormulaCellByHand_makesItReplaceable() {
+    fun editSelected_leavesAFormulaCellAsItIs() {
         val vm = open()
         vm.select(0, 1)
-        vm.editSelected("cat")
-        vm.find.replacement = "owl"
-        vm.replaceAll()
-        assertEquals(uiQuantity(R.plurals.find_replaced, 5), vm.find.message!!.text)
+        vm.editSelected("owl")
+        assertEquals("LOWER(\"CAT\")", vm.selectedValue())
+        assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun editSelected_refusesAFormulaCellThatHasMoved() {
+        val vm = open()
+        vm.select(0, 0)
+        vm.addRow()
+        vm.addColumn()
+        vm.select(0, 2)
+        vm.editSelected("owl")
+        assertEquals("LOWER(\"CAT\")", vm.selectedValue())
     }
 
     @Test

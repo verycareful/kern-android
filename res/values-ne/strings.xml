@@ -85,6 +85,7 @@
     <string name="grid_sort">क्रमबद्ध गर्नुहोस्</string>
     <string name="grid_filter">फिल्टर गर्नुहोस्</string>
     <string name="grid_empty_cell">खाली कक्ष</string>
+    <string name="grid_formula_read_only">यो कक्षमा सूत्र छ, त्यसैले यो पढ्न मात्र मिल्ने छ</string>
     <string name="pdf_text_preparing">पाठ तयार गरिँदै छ</string>
     <string name="pdf_text_unavailable_bundle">खोजी, चयन र लिङ्कहरू उपलब्ध छैनन्: यो बिल्डमा PDF इन्जिन समावेश गरिएको छैन।</string>
     <string name="pdf_text_unavailable_reason">खोजी, चयन र लिङ्कहरू उपलब्ध छैनन्: %1$s</string>

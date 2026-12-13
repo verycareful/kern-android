@@ -177,6 +177,8 @@
     <string name="grid_filter">Filter</string>
     <!-- Hint in the formula bar when the selected cell has no content. -->
     <string name="grid_empty_cell">Empty Cell</string>
+    <!-- Note under the formula bar when the selected spreadsheet cell holds a formula, which cannot be typed over. -->
+    <string name="grid_formula_read_only">This cell holds a formula, so it is read-only</string>
 
     <!-- ===== PDF find, text and save results ===== -->
     <!-- Note in the find bar while the PDF engine reads the text of the document. -->

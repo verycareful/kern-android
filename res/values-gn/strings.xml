@@ -82,6 +82,7 @@
     <string name="grid_sort">Emohenda</string>
     <string name="grid_filter">Filtro</string>
     <string name="grid_empty_cell">Celda nandi</string>
+    <string name="grid_formula_read_only">Ko celda oguereko peteĩ fórmula, upévare oñemoñe\'ẽ añoite</string>
     <string name="pdf_text_preparing">Oñembosako\'i moñe\'ẽrã</string>
     <string name="pdf_text_unavailable_bundle">Jeheka, jeiporavo ha juajuha ndaikatúi ojeporu: motor PDF ndaipóri ko versiónpe.</string>
     <string name="pdf_text_unavailable_reason">Jeheka, jeiporavo ha juajuha ndaikatúi ojeporu: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Hlophisa</string>
     <string name="grid_filter">Sefa</string>
     <string name="grid_empty_cell">Sele e se nang letho</string>
+    <string name="grid_formula_read_only">Sele ena e na le foromula, kahoo e baloa feela</string>
     <string name="pdf_text_preparing">Ho lokisa mongolo</string>
     <string name="pdf_text_unavailable_bundle">Ho batla, ho khetha le likhokahano ha li fumaneha: enjene ea PDF ha e na ho phetolelo ena.</string>
     <string name="pdf_text_unavailable_reason">Ho batla, ho khetha le likhokahano ha li fumaneha: %1$s</string>

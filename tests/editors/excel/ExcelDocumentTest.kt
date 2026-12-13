@@ -1,6 +1,7 @@
 package dev.kern.editors.excel
 
 import org.apache.poi.ss.usermodel.CellType
+import org.apache.poi.ss.util.CellRangeAddress
 import org.apache.poi.xssf.usermodel.XSSFCell
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.junit.Assert.assertEquals
@@ -46,6 +47,18 @@ class ExcelDocumentTest {
         }
         val parsed = ExcelDocument.read(out.toByteArray())
         assertEquals(listOf(setOf(0 to 1), emptySet<Pair<Int, Int>>()), parsed.formulaCells)
+    }
+
+    @Test
+    fun read_listsEveryCellAnArrayFormulaFills() {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { wb ->
+            val sheet = wb.createSheet("Array")
+            for (r in 0..2) sheet.createRow(r).createCell(0).setCellValue(r + 1.0)
+            sheet.setArrayFormula("A1:A3*3", CellRangeAddress.valueOf("B1:B3"))
+            wb.write(out)
+        }
+        assertEquals(listOf(setOf(0 to 1, 1 to 1, 2 to 1)), ExcelDocument.read(out.toByteArray()).formulaCells)
     }
 
     @Test

@@ -82,6 +82,7 @@
     <string name="grid_sort">Urutake</string>
     <string name="grid_filter">Saring</string>
     <string name="grid_empty_cell">Sel kosong</string>
+    <string name="grid_formula_read_only">Sel iki isine rumus, mula mung-waca</string>
     <string name="pdf_text_preparing">Nyiapake teks</string>
     <string name="pdf_text_unavailable_bundle">Panggoleki, pilihan, lan pranala ora kasedhiya: mesin PDF ora kalebu ing build iki.</string>
     <string name="pdf_text_unavailable_reason">Panggoleki, pilihan, lan pranala ora kasedhiya: %1$s</string>

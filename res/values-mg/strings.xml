@@ -85,6 +85,7 @@
     <string name="grid_sort">Alamino</string>
     <string name="grid_filter">Sivano</string>
     <string name="grid_empty_cell">Sela foana</string>
+    <string name="grid_formula_read_only">Misy formula ity sela ity, ka vakiana fotsiny</string>
     <string name="pdf_text_preparing">Manomana ny lahatsoratra</string>
     <string name="pdf_text_unavailable_bundle">Tsy azo ampiasaina ny fikarohana, ny fisafidianana ary ny rohy: tsy ao anatin\'ity version ity ny motera PDF.</string>
     <string name="pdf_text_unavailable_reason">Tsy azo ampiasaina ny fikarohana, ny fisafidianana ary ny rohy: %1$s</string>

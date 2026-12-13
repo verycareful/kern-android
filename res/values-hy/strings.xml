@@ -85,6 +85,7 @@
     <string name="grid_sort">Դասավորել</string>
     <string name="grid_filter">Զտել</string>
     <string name="grid_empty_cell">Դատարկ բջիջ</string>
+    <string name="grid_formula_read_only">Այս բջիջը բանաձև է պարունակում, ուստի միայն կարդալու համար է</string>
     <string name="pdf_text_preparing">Տեքստը պատրաստվում է</string>
     <string name="pdf_text_unavailable_bundle">Որոնումը, ընտրությունը և հղումները հասանելի չեն. PDF շարժիչը ներառված չէ այս կառուցվածքում։</string>
     <string name="pdf_text_unavailable_reason">Որոնումը, ընտրությունը և հղումները հասանելի չեն. %1$s</string>

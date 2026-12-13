@@ -85,6 +85,7 @@
     <string name="grid_sort">Ronga</string>
     <string name="grid_filter">Sefa</string>
     <string name="grid_empty_cell">Sero risina chinhu</string>
+    <string name="grid_formula_read_only">Sero iri rine fomula, saka rinongoverengwa chete</string>
     <string name="pdf_text_preparing">Kugadzirira zvinyorwa</string>
     <string name="pdf_text_unavailable_bundle">Kutsvaga, kusarudza nezvinongedzo hazvipo: injini yePDF haisi mushanduro iyi.</string>
     <string name="pdf_text_unavailable_reason">Kutsvaga, kusarudza nezvinongedzo hazvipo: %1$s</string>

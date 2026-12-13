@@ -85,6 +85,7 @@
     <string name="grid_sort">Hlela</string>
     <string name="grid_filter">Hlunga</string>
     <string name="grid_empty_cell">Iseli elingenalutho</string>
+    <string name="grid_formula_read_only">Iseli le line-fomula, ngalokho ifundwa kwaphela</string>
     <string name="pdf_text_preparing">Ukulungiselela umbhalo</string>
     <string name="pdf_text_unavailable_bundle">Ukufuna, ukukhetha namalinki akutholakali: injini ye-PDF ayikho kuphethulo le.</string>
     <string name="pdf_text_unavailable_reason">Ukufuna, ukukhetha namalinki akutholakali: %1$s</string>

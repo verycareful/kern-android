@@ -91,6 +91,7 @@
     <string name="grid_sort">Rikiuoti</string>
     <string name="grid_filter">Filtruoti</string>
     <string name="grid_empty_cell">Tuščias langelis</string>
+    <string name="grid_formula_read_only">Šiame langelyje yra formulė, todėl jis skirtas tik skaityti</string>
     <string name="pdf_text_preparing">Ruošiamas tekstas</string>
     <string name="pdf_text_unavailable_bundle">Paieška, žymėjimas ir nuorodos nepasiekiami: PDF variklis šioje versijoje neįtrauktas.</string>
     <string name="pdf_text_unavailable_reason">Paieška, žymėjimas ir nuorodos nepasiekiami: %1$s</string>

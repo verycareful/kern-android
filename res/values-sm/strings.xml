@@ -82,6 +82,7 @@
     <string name="grid_sort">Faʻatulaga</string>
     <string name="grid_filter">Filitara</string>
     <string name="grid_empty_cell">Sela gaogao</string>
+    <string name="grid_formula_read_only">O le sela lenei o loo i ai se fua, o lea e faitau wale ai</string>
     <string name="pdf_text_preparing">O loʻo sauniuni le tusitusiga</string>
     <string name="pdf_text_unavailable_bundle">E leai se suʻega, filifiliga ma soʻoga: e leʻi aofia le afi PDF i lenei lomiga.</string>
     <string name="pdf_text_unavailable_reason">E leai se suʻega, filifiliga ma soʻoga: %1$s</string>

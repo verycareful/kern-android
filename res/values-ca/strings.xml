@@ -88,6 +88,7 @@
     <string name="grid_sort">Ordena</string>
     <string name="grid_filter">Filtra</string>
     <string name="grid_empty_cell">Cel·la buida</string>
+    <string name="grid_formula_read_only">Aquesta cel·la conté una fórmula, de manera que és de només lectura</string>
     <string name="pdf_text_preparing">S\'està preparant el text</string>
     <string name="pdf_text_unavailable_bundle">La cerca, la selecció i els enllaços no estan disponibles: el motor de PDF no s\'inclou en aquesta compilació.</string>
     <string name="pdf_text_unavailable_reason">La cerca, la selecció i els enllaços no estan disponibles: %1$s</string>

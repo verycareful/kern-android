@@ -82,6 +82,7 @@
     <string name="grid_sort">Fakahokohoko</string>
     <string name="grid_filter">Sivi</string>
     <string name="grid_empty_cell">Sela maha</string>
+    <string name="grid_formula_read_only">ʻOku ʻi ai ha fōmula ʻi he sela ni, ko ia ko e lau pē</string>
     <string name="pdf_text_preparing">ʻOku teuteu ʻa e tohi</string>
     <string name="pdf_text_unavailable_bundle">ʻIkai ke lava ʻa e kumi, filifili mo e ngaahi fehokotaki: ʻoku ʻikai ʻi he fakafuofua ni ʻa e ʻenisini PDF.</string>
     <string name="pdf_text_unavailable_reason">ʻIkai ke lava ʻa e kumi, filifili mo e ngaahi fehokotaki: %1$s</string>

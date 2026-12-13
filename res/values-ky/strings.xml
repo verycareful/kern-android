@@ -85,6 +85,7 @@
     <string name="grid_sort">Иреттөө</string>
     <string name="grid_filter">Чыпкалоо</string>
     <string name="grid_empty_cell">Бош уяча</string>
+    <string name="grid_formula_read_only">Бул уячада формула бар, ошондуктан ал окуу үчүн гана</string>
     <string name="pdf_text_preparing">Текст даярдалууда</string>
     <string name="pdf_text_unavailable_bundle">Издөө, тандоо жана шилтемелер жеткиликсиз: PDF кыймылдаткычы бул нускага кошулган эмес.</string>
     <string name="pdf_text_unavailable_reason">Издөө, тандоо жана шилтемелер жеткиликсиз: %1$s</string>

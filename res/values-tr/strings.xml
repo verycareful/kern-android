@@ -85,6 +85,7 @@
     <string name="grid_sort">Sırala</string>
     <string name="grid_filter">Filtrele</string>
     <string name="grid_empty_cell">Boş hücre</string>
+    <string name="grid_formula_read_only">Bu hücre formül içeriyor, bu yüzden salt okunur</string>
     <string name="pdf_text_preparing">Metin hazırlanıyor</string>
     <string name="pdf_text_unavailable_bundle">Arama, seçim ve bağlantılar kullanılamıyor: PDF motoru bu sürüme dahil değil.</string>
     <string name="pdf_text_unavailable_reason">Arama, seçim ve bağlantılar kullanılamıyor: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Kala sooc</string>
     <string name="grid_filter">Shaandhee</string>
     <string name="grid_empty_cell">Unug madhan</string>
+    <string name="grid_formula_read_only">Unuggan waxaa ku jirta qaacido, sidaas darteed waa akhris-oo-kaliya</string>
     <string name="pdf_text_preparing">Qoraalka waa la diyaarinayaa</string>
     <string name="pdf_text_unavailable_bundle">Raadinta, xulashada iyo xiriirrada lama heli karo: makiinadda PDF kuma jirto nooca barnaamijkan.</string>
     <string name="pdf_text_unavailable_reason">Raadinta, xulashada iyo xiriirrada lama heli karo: %1$s</string>

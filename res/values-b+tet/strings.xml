@@ -82,6 +82,7 @@
     <string name="grid_sort">Ordena</string>
     <string name="grid_filter">Filtru</string>
     <string name="grid_empty_cell">Sélula mamuk</string>
+    <string name="grid_formula_read_only">Sélula ne\'e iha fórmula, tan ne\'e bele lee deit</string>
     <string name="pdf_text_preparing">Prepara testu</string>
     <string name="pdf_text_unavailable_bundle">Buka, hili no liga la disponivel: motór PDF la inklui iha versaun ne\'e.</string>
     <string name="pdf_text_unavailable_reason">Buka, hili no liga la disponivel: %1$s</string>

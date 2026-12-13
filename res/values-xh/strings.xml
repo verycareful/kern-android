@@ -85,6 +85,7 @@
     <string name="grid_sort">Cwangcisa</string>
     <string name="grid_filter">Hluza</string>
     <string name="grid_empty_cell">Iseli engenanto</string>
+    <string name="grid_formula_read_only">Le seli inefomyula, ngoko yeyokufunda kuphela</string>
     <string name="pdf_text_preparing">Kulungiswa isicatshulwa</string>
     <string name="pdf_text_unavailable_bundle">Ukukhangela, ukukhetha neekhonkco aziyifumaneki: injini ye-PDF ayifakwanga kolu hlobo.</string>
     <string name="pdf_text_unavailable_reason">Ukukhangela, ukukhetha neekhonkco aziyifumaneki: %1$s</string>

@@ -82,6 +82,7 @@
     <string name="grid_sort">စီရန်</string>
     <string name="grid_filter">စစ်ထုတ်ရန်</string>
     <string name="grid_empty_cell">ဗလာ ဆဲလ်</string>
+    <string name="grid_formula_read_only">ဤဆဲလ်တွင် ဖော်မြူလာ ပါဝင်သဖြင့် ဖတ်ရန်သာ ဖြစ်သည်</string>
     <string name="pdf_text_preparing">စာသား ပြင်ဆင်နေသည်</string>
     <string name="pdf_text_unavailable_bundle">ရှာဖွေခြင်း၊ ရွေးချယ်ခြင်းနှင့် လင့်ခ်များ အသုံးပြု၍ မရပါ: ဤဗားရှင်းတွင် PDF အင်ဂျင် မပါဝင်ပါ။</string>
     <string name="pdf_text_unavailable_reason">ရှာဖွေခြင်း၊ ရွေးချယ်ခြင်းနှင့် လင့်ခ်များ အသုံးပြု၍ မရပါ: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Hlelela</string>
     <string name="grid_filter">Hlawula</string>
     <string name="grid_empty_cell">Sele leyi nga ni nchumu</string>
+    <string name="grid_formula_read_only">Sele leyi yi na fomula, hikwalaho i ya ku hlaya ntsena</string>
     <string name="pdf_text_preparing">Matsalwa ma lulamisiwa</string>
     <string name="pdf_text_unavailable_bundle">Ku lava, ku hlawula na swihlanganisi a swi kumeki: enjini ya PDF a yi nghenisiwanga eka vuxokoxoko lebyi.</string>
     <string name="pdf_text_unavailable_reason">Ku lava, ku hlawula na swihlanganisi a swi kumeki: %1$s</string>

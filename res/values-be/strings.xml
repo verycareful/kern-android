@@ -91,6 +91,7 @@
     <string name="grid_sort">Сартаваць</string>
     <string name="grid_filter">Фільтр</string>
     <string name="grid_empty_cell">Пустая ячэйка</string>
+    <string name="grid_formula_read_only">У гэтай ячэйцы формула, таму яна даступная толькі для чытання</string>
     <string name="pdf_text_preparing">Падрыхтоўка тэксту</string>
     <string name="pdf_text_unavailable_bundle">Пошук, вылучэнне і спасылкі недаступныя: модуль PDF не ўключаны ў гэту зборку.</string>
     <string name="pdf_text_unavailable_reason">Пошук, вылучэнне і спасылкі недаступныя: %1$s</string>

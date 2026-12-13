@@ -85,6 +85,7 @@
     <string name="grid_sort">সাজান</string>
     <string name="grid_filter">ফিল্টার</string>
     <string name="grid_empty_cell">খালি সেল</string>
+    <string name="grid_formula_read_only">এই সেলে একটি ফর্মুলা আছে, তাই এটি শুধু পড়া যায়</string>
     <string name="pdf_text_preparing">লেখা তৈরি করা হচ্ছে</string>
     <string name="pdf_text_unavailable_bundle">খোঁজা, নির্বাচন ও লিঙ্ক উপলভ্য নয়: এই বিল্ডে PDF ইঞ্জিন নেই।</string>
     <string name="pdf_text_unavailable_reason">খোঁজা, নির্বাচন ও লিঙ্ক উপলভ্য নয়: %1$s</string>

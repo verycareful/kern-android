@@ -82,6 +82,7 @@
     <string name="grid_sort">Rɩk a taab</string>
     <string name="grid_filter">Filtre</string>
     <string name="grid_empty_cell">Cellule sẽn be pʋ</string>
+    <string name="grid_formula_read_only">Cellule kãnga tara formule, woto yaa karengo bal</string>
     <string name="pdf_text_preparing">Ma texte sẽn tɩ sɩ</string>
     <string name="pdf_text_unavailable_bundle">Sɔɔgr, sẽn tãag la link pa tõe ye: PDF moteur pa be ne applikasyõ kãng.</string>
     <string name="pdf_text_unavailable_reason">Sɔɔgr, sẽn tãag la link pa tõe ye: %1$s</string>

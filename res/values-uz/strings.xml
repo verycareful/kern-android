@@ -85,6 +85,7 @@
     <string name="grid_sort">Saralash</string>
     <string name="grid_filter">Filtr</string>
     <string name="grid_empty_cell">Boʻsh katak</string>
+    <string name="grid_formula_read_only">Bu katakda formula bor, shuning uchun u faqat oʻqish uchun</string>
     <string name="pdf_text_preparing">Matn tayyorlanmoqda</string>
     <string name="pdf_text_unavailable_bundle">Qidiruv, belgilash va havolalar mavjud emas: PDF mexanizmi ushbu versiyaga kiritilmagan.</string>
     <string name="pdf_text_unavailable_reason">Qidiruv, belgilash va havolalar mavjud emas: %1$s</string>

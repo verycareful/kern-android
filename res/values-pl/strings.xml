@@ -91,6 +91,7 @@
     <string name="grid_sort">Sortuj</string>
     <string name="grid_filter">Filtruj</string>
     <string name="grid_empty_cell">Pusta komórka</string>
+    <string name="grid_formula_read_only">Ta komórka zawiera formułę, więc jest tylko do odczytu</string>
     <string name="pdf_text_preparing">Przygotowywanie tekstu</string>
     <string name="pdf_text_unavailable_bundle">Wyszukiwanie, zaznaczanie i linki są niedostępne: silnik PDF nie jest dołączony do tej wersji.</string>
     <string name="pdf_text_unavailable_reason">Wyszukiwanie, zaznaczanie i linki są niedostępne: %1$s</string>

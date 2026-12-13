@@ -85,6 +85,7 @@
     <string name="grid_sort">வரிசைப்படுத்து</string>
     <string name="grid_filter">வடிகட்டு</string>
     <string name="grid_empty_cell">காலிக் கலம்</string>
+    <string name="grid_formula_read_only">இந்தக் கலத்தில் சூத்திரம் உள்ளது, எனவே இதைப் படிக்க மட்டுமே முடியும்</string>
     <string name="pdf_text_preparing">உரை தயாராகிறது</string>
     <string name="pdf_text_unavailable_bundle">தேடல், தேர்வு, இணைப்புகள் கிடைக்கவில்லை: இந்தப் பதிப்பில் PDF இன்ஜின் சேர்க்கப்படவில்லை.</string>
     <string name="pdf_text_unavailable_reason">தேடல், தேர்வு, இணைப்புகள் கிடைக்கவில்லை: %1$s</string>

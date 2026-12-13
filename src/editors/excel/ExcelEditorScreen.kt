@@ -30,6 +30,7 @@ fun ExcelEditorScreen(
         selectedValue = vm.selectedValue(),
         onSelect = vm::select,
         onEditSelected = vm::editSelected,
+        selectedIsFormula = vm.selectedIsFormula,
         onSave = vm::save,
         exportMimeType = XLSX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.xlsx" },

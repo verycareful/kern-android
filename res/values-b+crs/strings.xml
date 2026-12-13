@@ -82,6 +82,7 @@
     <string name="grid_sort">Triye</string>
     <string name="grid_filter">Filtre</string>
     <string name="grid_empty_cell">Selil vid</string>
+    <string name="grid_formula_read_only">Sa selil i annan en formil, alor i pou lir selman</string>
     <string name="pdf_text_preparing">Pe prepar teks</string>
     <string name="pdf_text_unavailable_bundle">Rechèrch, seleksyon ek lyen pa disponib: motè PDF pa inkli dan sa vèrsyon.</string>
     <string name="pdf_text_unavailable_reason">Rechèrch, seleksyon ek lyen pa disponib: %1$s</string>

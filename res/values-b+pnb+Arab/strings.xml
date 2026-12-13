@@ -82,6 +82,7 @@
     <string name="grid_sort">ترتیب دیو</string>
     <string name="grid_filter">چھانو</string>
     <string name="grid_empty_cell">خالی خانہ</string>
+    <string name="grid_formula_read_only">ایس خانے وچ فارمولا اے، ایس لئی ایہہ صرف پڑھن لئی اے</string>
     <string name="pdf_text_preparing">متن تیار ہو رہیا اے</string>
     <string name="pdf_text_unavailable_bundle">لبھنا، چننا تے لنک دستیاب نہیں: ایس بلڈ وچ PDF انجن شامل نہیں۔</string>
     <string name="pdf_text_unavailable_reason">لبھنا، چننا تے لنک دستیاب نہیں: %1$s</string>

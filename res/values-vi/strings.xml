@@ -82,6 +82,7 @@
     <string name="grid_sort">Sắp xếp</string>
     <string name="grid_filter">Lọc</string>
     <string name="grid_empty_cell">Ô trống</string>
+    <string name="grid_formula_read_only">Ô này chứa công thức nên chỉ đọc</string>
     <string name="pdf_text_preparing">Đang chuẩn bị văn bản</string>
     <string name="pdf_text_unavailable_bundle">Không dùng được tìm kiếm, chọn và liên kết: bản dựng này không kèm công cụ PDF.</string>
     <string name="pdf_text_unavailable_reason">Không dùng được tìm kiếm, chọn và liên kết: %1$s</string>

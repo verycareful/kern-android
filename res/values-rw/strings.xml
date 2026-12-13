@@ -82,6 +82,7 @@
     <string name="grid_sort">Tondeka</string>
     <string name="grid_filter">Shungura</string>
     <string name="grid_empty_cell">Akagari kirimo ubusa</string>
+    <string name="grid_formula_read_only">Aka kagari karimo ifomula, bityo gasomwa gusa</string>
     <string name="pdf_text_preparing">Hategurwa inyandiko</string>
     <string name="pdf_text_unavailable_bundle">Gushakisha, guhitamo n\'imirongo ntibiboneka: moteri ya PDF ntiri muri iyi verisiyo.</string>
     <string name="pdf_text_unavailable_reason">Gushakisha, guhitamo n\'imirongo ntibiboneka: %1$s</string>

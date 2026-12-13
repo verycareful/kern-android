@@ -85,6 +85,7 @@
     <string name="grid_sort">ترتیب دیں</string>
     <string name="grid_filter">فلٹر</string>
     <string name="grid_empty_cell">خالی خانہ</string>
+    <string name="grid_formula_read_only">اس خانے میں فارمولا ہے، اس لیے یہ صرف پڑھنے کے لیے ہے</string>
     <string name="pdf_text_preparing">متن تیار کیا جا رہا ہے</string>
     <string name="pdf_text_unavailable_bundle">تلاش، انتخاب اور لنک دستیاب نہیں: اس بلڈ میں PDF انجن شامل نہیں ہے۔</string>
     <string name="pdf_text_unavailable_reason">تلاش، انتخاب اور لنک دستیاب نہیں: %1$s</string>

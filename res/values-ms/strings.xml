@@ -82,6 +82,7 @@
     <string name="grid_sort">Isih</string>
     <string name="grid_filter">Tapis</string>
     <string name="grid_empty_cell">Sel kosong</string>
+    <string name="grid_formula_read_only">Sel ini mengandungi formula, jadi ia baca sahaja</string>
     <string name="pdf_text_preparing">Menyediakan teks</string>
     <string name="pdf_text_unavailable_bundle">Carian, pemilihan dan pautan tidak tersedia: enjin PDF tidak disertakan dalam binaan ini.</string>
     <string name="pdf_text_unavailable_reason">Carian, pemilihan dan pautan tidak tersedia: %1$s</string>

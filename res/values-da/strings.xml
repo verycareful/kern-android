@@ -85,6 +85,7 @@
     <string name="grid_sort">Sortér</string>
     <string name="grid_filter">Filtrér</string>
     <string name="grid_empty_cell">Tom celle</string>
+    <string name="grid_formula_read_only">Denne celle indeholder en formel, så den er skrivebeskyttet</string>
     <string name="pdf_text_preparing">Gør teksten klar</string>
     <string name="pdf_text_unavailable_bundle">Søgning, markering og links er ikke tilgængelige: PDF-motoren er ikke inkluderet i denne build.</string>
     <string name="pdf_text_unavailable_reason">Søgning, markering og links er ikke tilgængelige: %1$s</string>

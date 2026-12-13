@@ -82,6 +82,7 @@
     <string name="grid_sort">Sort</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Cell ejjeļo̧k ilo</string>
+    <string name="grid_formula_read_only">Ewōr formula ilo cell in, kōn men in ilo kalimjek wōt</string>
     <string name="pdf_text_preparing">Ej kōmmane tekst eo</string>
     <string name="pdf_text_unavailable_bundle">Kaje, select, im link ko rejjeļo̧k: PDF engine eo ejjab ilo build in.</string>
     <string name="pdf_text_unavailable_reason">Kaje, select, im link ko rejjeļo̧k: %1$s</string>

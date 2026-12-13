@@ -85,6 +85,7 @@
     <string name="grid_sort">ڕیزکردن</string>
     <string name="grid_filter">پاڵاوتن</string>
     <string name="grid_empty_cell">خانەی بەتاڵ</string>
+    <string name="grid_formula_read_only">ئەم خانەیە فۆرمولێکی تێدایە، بۆیە تەنیا بۆ خوێندنەوەیە</string>
     <string name="pdf_text_preparing">دەق ئامادە دەکرێت</string>
     <string name="pdf_text_unavailable_bundle">گەڕان، دیاریکردن و بەستەرەکان بەردەست نین: بزوێنەری PDF لەم وەشانەدا نییە.</string>
     <string name="pdf_text_unavailable_reason">گەڕان، دیاریکردن و بەستەرەکان بەردەست نین: %1$s</string>

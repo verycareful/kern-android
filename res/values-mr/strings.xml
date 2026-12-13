@@ -85,6 +85,7 @@
     <string name="grid_sort">क्रमवारी</string>
     <string name="grid_filter">फिल्टर</string>
     <string name="grid_empty_cell">रिकामा सेल</string>
+    <string name="grid_formula_read_only">या सेलमध्ये सूत्र आहे, म्हणून तो फक्त वाचण्यासाठी आहे</string>
     <string name="pdf_text_preparing">मजकूर तयार करत आहे</string>
     <string name="pdf_text_unavailable_bundle">शोध, निवड आणि लिंक उपलब्ध नाहीत: या बिल्डमध्ये PDF इंजिन समाविष्ट नाही.</string>
     <string name="pdf_text_unavailable_reason">शोध, निवड आणि लिंक उपलब्ध नाहीत: %1$s</string>

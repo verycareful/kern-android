@@ -85,6 +85,7 @@
     <string name="grid_sort">Саралаш</string>
     <string name="grid_filter">Фильтр</string>
     <string name="grid_empty_cell">Бўш катак</string>
+    <string name="grid_formula_read_only">Бу катакда формула бор, шунинг учун у фақат ўқиш учун</string>
     <string name="pdf_text_preparing">Матн тайёрланмоқда</string>
     <string name="pdf_text_unavailable_bundle">Қидирув, белгилаш ва ҳаволалар мавжуд эмас: PDF механизми ушбу версияга киритилмаган.</string>
     <string name="pdf_text_unavailable_reason">Қидирув, белгилаш ва ҳаволалар мавжуд эмас: %1$s</string>

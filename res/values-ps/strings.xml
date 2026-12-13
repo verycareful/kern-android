@@ -85,6 +85,7 @@
     <string name="grid_sort">ترتیبول</string>
     <string name="grid_filter">فلټر کول</string>
     <string name="grid_empty_cell">تشه حجره</string>
+    <string name="grid_formula_read_only">په دې حجره کې فورمول دی، نو یوازې د لوستلو ده</string>
     <string name="pdf_text_preparing">متن چمتو کېږي</string>
     <string name="pdf_text_unavailable_bundle">لټون، ټاکنه او لینکونه شتون نه لري: د PDF انجن په دې جوړښت کې نه دی شامل.</string>
     <string name="pdf_text_unavailable_reason">لټون، ټاکنه او لینکونه شتون نه لري: %1$s</string>

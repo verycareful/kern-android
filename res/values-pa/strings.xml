@@ -85,6 +85,7 @@
     <string name="grid_sort">ਲੜੀਬੱਧ ਕਰੋ</string>
     <string name="grid_filter">ਫਿਲਟਰ ਕਰੋ</string>
     <string name="grid_empty_cell">ਖਾਲੀ ਖਾਨਾ</string>
+    <string name="grid_formula_read_only">ਇਸ ਖਾਨੇ ਵਿੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੈ</string>
     <string name="pdf_text_preparing">ਪਾਠ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="pdf_text_unavailable_bundle">ਖੋਜ, ਚੋਣ ਅਤੇ ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ: ਇਸ ਬਿਲਡ ਵਿੱਚ PDF ਇੰਜਣ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ।</string>
     <string name="pdf_text_unavailable_reason">ਖੋਜ, ਚੋਣ ਅਤੇ ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ: %1$s</string>

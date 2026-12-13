@@ -85,6 +85,7 @@
     <string name="grid_sort">Zortéieren</string>
     <string name="grid_filter">Filteren</string>
     <string name="grid_empty_cell">Eidel Zell</string>
+    <string name="grid_formula_read_only">Dës Zell huet eng Formel, dofir ass se just liesbar</string>
     <string name="pdf_text_preparing">Text gëtt virbereet</string>
     <string name="pdf_text_unavailable_bundle">Sich, Auswiel a Linke sinn net disponibel: De PDF-Motor ass an dëser Versioun net abegraff.</string>
     <string name="pdf_text_unavailable_reason">Sich, Auswiel a Linke sinn net disponibel: %1$s</string>

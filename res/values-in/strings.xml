@@ -82,6 +82,7 @@
     <string name="grid_sort">Urutkan</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Sel kosong</string>
+    <string name="grid_formula_read_only">Sel ini berisi rumus, jadi hanya-baca</string>
     <string name="pdf_text_preparing">Menyiapkan teks</string>
     <string name="pdf_text_unavailable_bundle">Pencarian, pemilihan, dan tautan tidak tersedia: mesin PDF tidak disertakan dalam build ini.</string>
     <string name="pdf_text_unavailable_reason">Pencarian, pemilihan, dan tautan tidak tersedia: %1$s</string>

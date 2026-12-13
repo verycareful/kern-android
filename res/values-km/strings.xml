@@ -82,6 +82,7 @@
     <string name="grid_sort">តម្រៀប</string>
     <string name="grid_filter">តម្រង</string>
     <string name="grid_empty_cell">ក្រឡាទទេ</string>
+    <string name="grid_formula_read_only">ក្រឡានេះមានរូបមន្ត ដូច្នេះវាអានបានតែប៉ុណ្ណោះ</string>
     <string name="pdf_text_preparing">កំពុងរៀបចំអត្ថបទ</string>
     <string name="pdf_text_unavailable_bundle">ការស្វែងរក ការជ្រើសរើស និងតំណមិនអាចប្រើបានទេ៖ ម៉ាស៊ីន PDF មិនត្រូវបានដាក់បញ្ចូលក្នុងកំណែនេះទេ។</string>
     <string name="pdf_text_unavailable_reason">ការស្វែងរក ការជ្រើសរើស និងតំណមិនអាចប្រើបានទេ៖ %1$s</string>

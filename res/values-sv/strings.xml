@@ -85,6 +85,7 @@
     <string name="grid_sort">Sortera</string>
     <string name="grid_filter">Filtrera</string>
     <string name="grid_empty_cell">Tom cell</string>
+    <string name="grid_formula_read_only">Cellen innehåller en formel och är därför skrivskyddad</string>
     <string name="pdf_text_preparing">Förbereder texten</string>
     <string name="pdf_text_unavailable_bundle">Sökning, markering och länkar är inte tillgängliga: PDF-motorn ingår inte i den här versionen.</string>
     <string name="pdf_text_unavailable_reason">Sökning, markering och länkar är inte tillgängliga: %1$s</string>

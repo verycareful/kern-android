@@ -82,6 +82,7 @@
     <string name="grid_sort">Whakarārangi</string>
     <string name="grid_filter">Tātari</string>
     <string name="grid_empty_cell">Pūtau kau</string>
+    <string name="grid_formula_read_only">He tātai kei tēnei pūtau, nō reira he pānui anake</string>
     <string name="pdf_text_preparing">E whakareri ana i te tuhinga</string>
     <string name="pdf_text_unavailable_bundle">Kāore e wātea ana te rapu, te kōwhiri me ngā hono: kāore te mīhini PDF i roto i tēnei putanga.</string>
     <string name="pdf_text_unavailable_reason">Kāore e wātea ana te rapu, te kōwhiri me ngā hono: %1$s</string>

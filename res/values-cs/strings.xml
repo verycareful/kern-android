@@ -91,6 +91,7 @@
     <string name="grid_sort">Seřadit</string>
     <string name="grid_filter">Filtrovat</string>
     <string name="grid_empty_cell">Prázdná buňka</string>
+    <string name="grid_formula_read_only">Tato buňka obsahuje vzorec, proto je jen pro čtení</string>
     <string name="pdf_text_preparing">Připravuje se text</string>
     <string name="pdf_text_unavailable_bundle">Hledání, výběr a odkazy nejsou k dispozici: modul PDF není v tomto sestavení obsažen.</string>
     <string name="pdf_text_unavailable_reason">Hledání, výběr a odkazy nejsou k dispozici: %1$s</string>

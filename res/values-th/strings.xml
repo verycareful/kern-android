@@ -82,6 +82,7 @@
     <string name="grid_sort">เรียงลำดับ</string>
     <string name="grid_filter">กรอง</string>
     <string name="grid_empty_cell">เซลล์ว่าง</string>
+    <string name="grid_formula_read_only">เซลล์นี้มีสูตร จึงเป็นแบบอ่านอย่างเดียว</string>
     <string name="pdf_text_preparing">กำลังเตรียมข้อความ</string>
     <string name="pdf_text_unavailable_bundle">ใช้การค้นหา การเลือก และลิงก์ไม่ได้: บิลด์นี้ไม่มีเอนจิน PDF</string>
     <string name="pdf_text_unavailable_reason">ใช้การค้นหา การเลือก และลิงก์ไม่ได้: %1$s</string>

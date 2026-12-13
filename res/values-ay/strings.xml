@@ -82,6 +82,7 @@
     <string name="grid_sort">Ch\'amanchaña</string>
     <string name="grid_filter">Ch\'iqiyaña</string>
     <string name="grid_empty_cell">Ch\'usa celda</string>
+    <string name="grid_formula_read_only">Aka celdax mä fórmula utji, ukhamat liytañatakikiwa</string>
     <string name="pdf_text_preparing">Qillqatax wakichatawa</string>
     <string name="pdf_text_unavailable_bundle">Thaqhañ, ajlliñ, linknakas janiw utjkiti: PDF máquinax janiw aka versionanxa utjkiti.</string>
     <string name="pdf_text_unavailable_reason">Thaqhañ, ajlliñ, linknakas janiw utjkiti: %1$s</string>

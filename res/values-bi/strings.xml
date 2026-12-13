@@ -82,6 +82,7 @@
     <string name="grid_sort">Sotem</string>
     <string name="grid_filter">Filtarem</string>
     <string name="grid_empty_cell">Sel i empti</string>
+    <string name="grid_formula_read_only">Sel ia i gat fomula, from hemia i blong ridim nomo</string>
     <string name="pdf_text_preparing">Mi stap redim teks</string>
     <string name="pdf_text_unavailable_bundle">Faenem, jusum mo ol link oli no wok: PDF inglen i no stap long vesen ia.</string>
     <string name="pdf_text_unavailable_reason">Faenem, jusum mo ol link oli no wok: %1$s</string>

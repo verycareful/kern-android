@@ -85,6 +85,7 @@
     <string name="grid_sort">Rengulula</string>
     <string name="grid_filter">Sefa</string>
     <string name="grid_empty_cell">Seli i si na tshithu</string>
+    <string name="grid_formula_read_only">Iri seli li na fomula, ngauralo ndi la u vhala fhedzi</string>
     <string name="pdf_text_preparing">Mutalo wo lugiselwa</string>
     <string name="pdf_text_unavailable_bundle">U ṱoḓa, u nanga na zwiṱumanyi a zwi wanali: injini ya PDF a yo ngo dzheniswa kha tshanduko iyi.</string>
     <string name="pdf_text_unavailable_reason">U ṱoḓa, u nanga na zwiṱumanyi a zwi wanali: %1$s</string>

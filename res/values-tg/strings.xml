@@ -82,6 +82,7 @@
     <string name="grid_sort">Мураттаб кардан</string>
     <string name="grid_filter">Филтр</string>
     <string name="grid_empty_cell">Ҳуҷайраи холӣ</string>
+    <string name="grid_formula_read_only">Дар ин ҳуҷайра формула ҳаст, бинобар ин танҳо барои хондан аст</string>
     <string name="pdf_text_preparing">Матн омода мешавад</string>
     <string name="pdf_text_unavailable_bundle">Ҷустуҷӯ, интихоб ва пайвандҳо дастнорасанд: муҳаррики PDF дар ин нусха дохил нест.</string>
     <string name="pdf_text_unavailable_reason">Ҷустуҷӯ, интихоб ва пайвандҳо дастнорасанд: %1$s</string>

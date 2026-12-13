@@ -91,6 +91,7 @@
     <string name="grid_sort">Zoradiť</string>
     <string name="grid_filter">Filtrovať</string>
     <string name="grid_empty_cell">Prázdna bunka</string>
+    <string name="grid_formula_read_only">Táto bunka obsahuje vzorec, preto je iba na čítanie</string>
     <string name="pdf_text_preparing">Príprava textu</string>
     <string name="pdf_text_unavailable_bundle">Hľadanie, výber a odkazy nie sú dostupné: modul PDF nie je súčasťou tejto zostavy.</string>
     <string name="pdf_text_unavailable_reason">Hľadanie, výber a odkazy nie sú dostupné: %1$s</string>

@@ -88,6 +88,7 @@
     <string name="grid_sort">ⵙⵎⵉⵣⵣⵡⵔ</string>
     <string name="grid_filter">ⵙⵉⵣⴷⴳ</string>
     <string name="grid_empty_cell">ⵜⴰⵅⵅⴰⵎⵜ ⵜⵉⵍⵎ</string>
+    <string name="grid_formula_read_only">ⵜⵍⵍⴰ ⴼⵓⵔⵎⵓⵍⴰ ⴳ ⵓⵅⵅⴰⵎ-ⴰ, ⵉⵀⵉ ⵉ ⵜⵖⵓⵔⵉ ⴽⴰⵏ</string>
     <string name="pdf_text_preparing">ⴰⴹⵔⵉⵙ ⵍⴰ ⵢⵜⵜⵡⴰⵀⵢⵢⵉ</string>
     <string name="pdf_text_unavailable_bundle">ⴰⵏⴰⴷⵉ, ⴰⴼⵔⴰⵏ ⴷ ⵢⵉⵙⵖⵡⴰⵏ ⵓⵍⴰⵛ-ⵉⵜⵏ: ⴰⵎⵙⴷⴷⴰⵢ ⵏ PDF ⵓⵍⴰⵛ-ⵉⵜ ⴷⴳ ⵍⵇⵎ-ⴰⴳⵉ.</string>
     <string name="pdf_text_unavailable_reason">ⴰⵏⴰⴷⵉ, ⴰⴼⵔⴰⵏ ⴷ ⵢⵉⵙⵖⵡⴰⵏ ⵓⵍⴰⵛ-ⵉⵜⵏ: %1$s</string>

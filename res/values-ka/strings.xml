@@ -85,6 +85,7 @@
     <string name="grid_sort">დალაგება</string>
     <string name="grid_filter">ფილტრი</string>
     <string name="grid_empty_cell">ცარიელი უჯრა</string>
+    <string name="grid_formula_read_only">ეს უჯრა ფორმულას შეიცავს, ამიტომ მხოლოდ წასაკითხია</string>
     <string name="pdf_text_preparing">ტექსტი მზადდება</string>
     <string name="pdf_text_unavailable_bundle">ძიება, მონიშვნა და ბმულები მიუწვდომელია: PDF ძრავა ამ ვერსიაში არ შედის.</string>
     <string name="pdf_text_unavailable_reason">ძიება, მონიშვნა და ბმულები მიუწვდომელია: %1$s</string>

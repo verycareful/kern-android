@@ -82,6 +82,7 @@
     <string name="grid_sort">Zia na lêgë</string>
     <string name="grid_filter">Filtre</string>
     <string name="grid_empty_cell">Cellule so ayeke gï</string>
+    <string name="grid_formula_read_only">Cellule so ayeke na formule, ndâli ni ayeke gï tî bâ</string>
     <string name="pdf_text_preparing">A sara tënë ni</string>
     <string name="pdf_text_unavailable_bundle">Wara, sï tî sïngïla na lien ayeke pëpe: moteur PDF ayeke na yâ tî version so pëpe.</string>
     <string name="pdf_text_unavailable_reason">Wara, sï tî sïngïla na lien ayeke pëpe: %1$s</string>

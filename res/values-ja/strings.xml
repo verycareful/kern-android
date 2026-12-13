@@ -82,6 +82,7 @@
     <string name="grid_sort">並べ替え</string>
     <string name="grid_filter">フィルタ</string>
     <string name="grid_empty_cell">空のセル</string>
+    <string name="grid_formula_read_only">このセルには数式があるため、読み取り専用です</string>
     <string name="pdf_text_preparing">テキストを準備しています</string>
     <string name="pdf_text_unavailable_bundle">検索、選択、リンクは使えません: このビルドには PDF エンジンが含まれていません。</string>
     <string name="pdf_text_unavailable_reason">検索、選択、リンクは使えません: %1$s</string>

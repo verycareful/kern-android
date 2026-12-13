@@ -85,6 +85,7 @@
     <string name="grid_sort">Сұрыптау</string>
     <string name="grid_filter">Сүзгі</string>
     <string name="grid_empty_cell">Бос ұяшық</string>
+    <string name="grid_formula_read_only">Бұл ұяшықта формула бар, сондықтан ол тек оқуға арналған</string>
     <string name="pdf_text_preparing">Мәтін дайындалуда</string>
     <string name="pdf_text_unavailable_bundle">Іздеу, таңдау және сілтемелер қолжетімсіз: PDF қозғалтқышы бұл құрастырмада жоқ.</string>
     <string name="pdf_text_unavailable_reason">Іздеу, таңдау және сілтемелер қолжетімсіз: %1$s</string>

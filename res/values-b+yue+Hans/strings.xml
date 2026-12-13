@@ -82,6 +82,7 @@
     <string name="grid_sort">排序</string>
     <string name="grid_filter">筛选</string>
     <string name="grid_empty_cell">空白单元格</string>
+    <string name="grid_formula_read_only">呢个单元格有公式，所以系只读</string>
     <string name="pdf_text_preparing">准备紧文字</string>
     <string name="pdf_text_unavailable_bundle">搜索、选择同链接用唔到：呢个版本冇包含 PDF 引擎。</string>
     <string name="pdf_text_unavailable_reason">搜索、选择同链接用唔到：%1$s</string>

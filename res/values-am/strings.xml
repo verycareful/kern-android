@@ -85,6 +85,7 @@
     <string name="grid_sort">ደርድር</string>
     <string name="grid_filter">አጣራ</string>
     <string name="grid_empty_cell">ባዶ ሴል</string>
+    <string name="grid_formula_read_only">ይህ ሴል ቀመር ይዟል፣ ስለዚህ ለማንበብ ብቻ ነው</string>
     <string name="pdf_text_preparing">ጽሑፉን በማዘጋጀት ላይ</string>
     <string name="pdf_text_unavailable_bundle">ፍለጋ፣ ምርጫ እና አገናኞች አይገኙም፦ የPDF ሞተር በዚህ ግንባታ ውስጥ አልተካተተም።</string>
     <string name="pdf_text_unavailable_reason">ፍለጋ፣ ምርጫ እና አገናኞች አይገኙም፦ %1$s</string>

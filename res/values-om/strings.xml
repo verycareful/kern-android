@@ -85,6 +85,7 @@
     <string name="grid_sort">Tarreessi</string>
     <string name="grid_filter">Filtara</string>
     <string name="grid_empty_cell">Seelii duwwaa</string>
+    <string name="grid_formula_read_only">Seeliin kun foormulaa qaba, kanaaf dubbisuuf qofa</string>
     <string name="pdf_text_preparing">Barreeffamni qophaa\'aa jira</string>
     <string name="pdf_text_unavailable_bundle">Barbaaduun, filachuun fi linkiiwwan hin argamu: Injiiniin PDF gosa kana keessa hin jiru.</string>
     <string name="pdf_text_unavailable_reason">Barbaaduun, filachuun fi linkiiwwan hin argamu: %1$s</string>

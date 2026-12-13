@@ -97,6 +97,7 @@
     <string name="grid_sort">فرز</string>
     <string name="grid_filter">تصفية</string>
     <string name="grid_empty_cell">خلية فارغة</string>
+    <string name="grid_formula_read_only">تحتوي هذه الخلية على صيغة، لذا فهي للقراءة فقط</string>
     <string name="pdf_text_preparing">جارٍ تجهيز النص</string>
     <string name="pdf_text_unavailable_bundle">البحث والتحديد والروابط غير متاحة: محرك PDF غير مضمَّن في هذا الإصدار.</string>
     <string name="pdf_text_unavailable_reason">البحث والتحديد والروابط غير متاحة: %1$s</string>

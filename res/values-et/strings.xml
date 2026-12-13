@@ -85,6 +85,7 @@
     <string name="grid_sort">Sordi</string>
     <string name="grid_filter">Filtreeri</string>
     <string name="grid_empty_cell">Tühi lahter</string>
+    <string name="grid_formula_read_only">Selles lahtris on valem, seega on see kirjutuskaitstud</string>
     <string name="pdf_text_preparing">Teksti ettevalmistamine</string>
     <string name="pdf_text_unavailable_bundle">Otsing, valik ja lingid pole saadaval: PDF-mootor pole selles järgus kaasatud.</string>
     <string name="pdf_text_unavailable_reason">Otsing, valik ja lingid pole saadaval: %1$s</string>

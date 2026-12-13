@@ -88,8 +88,8 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         private set
 
     /**
-     * Per sheet, the cells still holding a formula. Find matches them, but replace leaves
-     * them alone, since writing their text back would turn the formula into plain text.
+     * Per sheet, the cells holding a formula. They are read-only: find matches them, but neither
+     * typing nor replace changes them, since a grid holds text and not formulas.
      */
     private var formulaCells: List<MutableSet<Pair<Int, Int>>> = emptyList()
 
@@ -149,10 +149,9 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
 
     private fun setCell(ref: CellRef, value: String) {
         val row = sheetGrids.getOrNull(ref.sheet)?.getOrNull(ref.row) ?: return
-        if (ref.col !in row.indices || row[ref.col] == value) return
+        if (ref.col !in row.indices || row[ref.col] == value || isFormula(ref)) return
         row[ref.col] = value
         edits[Triple(ref.sheet, ref.row, ref.col)] = value
-        formulaCells.getOrNull(ref.sheet)?.remove(ref.row to ref.col)
         dirty = true
     }
 
@@ -224,6 +223,9 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     }
 
     fun selectedValue(): String = sheetGrids.getOrNull(currentSheet)?.getOrNull(selectedRow)?.getOrNull(selectedCol) ?: ""
+
+    /** The selected cell holds a formula, so it cannot be typed over. */
+    val selectedIsFormula: Boolean get() = isFormula(CellRef(currentSheet, selectedRow, selectedCol))
 
     fun editSelected(value: String) = setCell(CellRef(currentSheet, selectedRow, selectedCol), value)
 

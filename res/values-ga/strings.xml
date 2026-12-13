@@ -94,6 +94,7 @@
     <string name="grid_sort">Sórtáil</string>
     <string name="grid_filter">Scag</string>
     <string name="grid_empty_cell">Cill fholamh</string>
+    <string name="grid_formula_read_only">Tá foirmle sa chill seo, mar sin tá sí inléite amháin</string>
     <string name="pdf_text_preparing">Ag ullmhú an téacs</string>
     <string name="pdf_text_unavailable_bundle">Níl cuardach, roghnú ná naisc ar fáil: níl an t-inneall PDF san áireamh sa tógáil seo.</string>
     <string name="pdf_text_unavailable_reason">Níl cuardach, roghnú ná naisc ar fáil: %1$s</string>

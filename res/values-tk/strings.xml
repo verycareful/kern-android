@@ -85,6 +85,7 @@
     <string name="grid_sort">Tertiple</string>
     <string name="grid_filter">Süzgüç</string>
     <string name="grid_empty_cell">Boş öýjük</string>
+    <string name="grid_formula_read_only">Bu öýjükde formula bar, şonuň üçin ol diňe okamak üçin</string>
     <string name="pdf_text_preparing">Tekst taýýarlanýar</string>
     <string name="pdf_text_unavailable_bundle">Gözleg, saýlama we baglanyşyklar elýeterli däl: PDF motory bu gurnama goşulmady.</string>
     <string name="pdf_text_unavailable_reason">Gözleg, saýlama we baglanyşyklar elýeterli däl: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Sortieren</string>
     <string name="grid_filter">Filtern</string>
     <string name="grid_empty_cell">Leere Zelle</string>
+    <string name="grid_formula_read_only">Diese Zelle enthält eine Formel und ist daher schreibgeschützt</string>
     <string name="pdf_text_preparing">Text wird vorbereitet</string>
     <string name="pdf_text_unavailable_bundle">Suche, Auswahl und Links sind nicht verfügbar: Die PDF-Engine ist in diesem Build nicht enthalten.</string>
     <string name="pdf_text_unavailable_reason">Suche, Auswahl und Links sind nicht verfügbar: %1$s</string>

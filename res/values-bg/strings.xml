@@ -85,6 +85,7 @@
     <string name="grid_sort">Сортирай</string>
     <string name="grid_filter">Филтрирай</string>
     <string name="grid_empty_cell">Празна клетка</string>
+    <string name="grid_formula_read_only">Тази клетка съдържа формула, затова е само за четене</string>
     <string name="pdf_text_preparing">Текстът се подготвя</string>
     <string name="pdf_text_unavailable_bundle">Търсенето, избирането и връзките не са налични: PDF механизмът не е включен в тази версия.</string>
     <string name="pdf_text_unavailable_reason">Търсенето, избирането и връзките не са налични: %1$s</string>

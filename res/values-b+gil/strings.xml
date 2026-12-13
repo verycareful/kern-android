@@ -82,6 +82,7 @@
     <string name="grid_sort">Sort</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Cell ae aki iai</string>
+    <string name="grid_formula_read_only">E iai formula te cell aei, ngaia are e wareka ni kaain</string>
     <string name="pdf_text_preparing">E katauraoi te text</string>
     <string name="pdf_text_unavailable_bundle">Te Find, te select ma te link a aki kona: te PDF engine e aki iai n te build aei.</string>
     <string name="pdf_text_unavailable_reason">Te Find, te select ma te link a aki kona: %1$s</string>

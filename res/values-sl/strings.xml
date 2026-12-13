@@ -91,6 +91,7 @@
     <string name="grid_sort">Razvrsti</string>
     <string name="grid_filter">Filtriraj</string>
     <string name="grid_empty_cell">Prazna celica</string>
+    <string name="grid_formula_read_only">Ta celica vsebuje formulo, zato je samo za branje</string>
     <string name="pdf_text_preparing">Priprava besedila</string>
     <string name="pdf_text_unavailable_bundle">Iskanje, izbira in povezave niso na voljo: pogon PDF ni vključen v to različico.</string>
     <string name="pdf_text_unavailable_reason">Iskanje, izbira in povezave niso na voljo: %1$s</string>

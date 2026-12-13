@@ -94,6 +94,7 @@
     <string name="grid_sort">Ordna</string>
     <string name="grid_filter">Iffiltra</string>
     <string name="grid_empty_cell">Ċellola vojta</string>
+    <string name="grid_formula_read_only">Din iċ-ċellola fiha formula, għalhekk hija għall-qari biss</string>
     <string name="pdf_text_preparing">It-test qed jitħejja</string>
     <string name="pdf_text_unavailable_bundle">It-tiftix, l-għażla u l-links mhumiex disponibbli: il-magna tal-PDF mhijiex inkluża f\'dan il-bini.</string>
     <string name="pdf_text_unavailable_reason">It-tiftix, l-għażla u l-links mhumiex disponibbli: %1$s</string>

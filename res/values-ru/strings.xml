@@ -91,6 +91,7 @@
     <string name="grid_sort">Сортировка</string>
     <string name="grid_filter">Фильтр</string>
     <string name="grid_empty_cell">Пустая ячейка</string>
+    <string name="grid_formula_read_only">В этой ячейке формула, поэтому она доступна только для чтения</string>
     <string name="pdf_text_preparing">Подготовка текста</string>
     <string name="pdf_text_unavailable_bundle">Поиск, выделение и ссылки недоступны: в эту сборку не входит движок PDF.</string>
     <string name="pdf_text_unavailable_reason">Поиск, выделение и ссылки недоступны: %1$s</string>

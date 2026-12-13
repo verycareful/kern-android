@@ -85,6 +85,7 @@
     <string name="grid_sort">Sorter</string>
     <string name="grid_filter">Filtrer</string>
     <string name="grid_empty_cell">Tom celle</string>
+    <string name="grid_formula_read_only">Denne cella inneheld ein formel, så ho er skrivebeskytta</string>
     <string name="pdf_text_preparing">Gjer teksten klar</string>
     <string name="pdf_text_unavailable_bundle">Søk, markering og lenkjer er utilgjengelege: PDF-motoren er ikkje med i denne versjonen.</string>
     <string name="pdf_text_unavailable_reason">Søk, markering og lenkjer er utilgjengelege: %1$s</string>

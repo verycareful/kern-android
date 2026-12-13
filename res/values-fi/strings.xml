@@ -85,6 +85,7 @@
     <string name="grid_sort">Lajittele</string>
     <string name="grid_filter">Suodata</string>
     <string name="grid_empty_cell">Tyhjä solu</string>
+    <string name="grid_formula_read_only">Tässä solussa on kaava, joten se on vain luettavissa</string>
     <string name="pdf_text_preparing">Valmistellaan tekstiä</string>
     <string name="pdf_text_unavailable_bundle">Haku, valinta ja linkit eivät ole käytettävissä: PDF-moottoria ei ole sisällytetty tähän versioon.</string>
     <string name="pdf_text_unavailable_reason">Haku, valinta ja linkit eivät ole käytettävissä: %1$s</string>

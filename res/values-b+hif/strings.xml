@@ -82,6 +82,7 @@
     <string name="grid_sort">Sort karo</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Khali cell</string>
+    <string name="grid_formula_read_only">Is cell me formula hai, isliye ye sirf padhne ke liye hai</string>
     <string name="pdf_text_preparing">Text taiyaar ho raha hai</string>
     <string name="pdf_text_unavailable_bundle">Khoj, select aur link nai mil sakta: PDF engine is build me nai hai.</string>
     <string name="pdf_text_unavailable_reason">Khoj, select aur link nai mil sakta: %1$s</string>

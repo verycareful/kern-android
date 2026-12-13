@@ -88,6 +88,7 @@
     <string name="grid_sort">Sortiraj</string>
     <string name="grid_filter">Filtriraj</string>
     <string name="grid_empty_cell">Prazna ćelija</string>
+    <string name="grid_formula_read_only">Ova ćelija sadrži formulu pa je samo za čitanje</string>
     <string name="pdf_text_preparing">Priprema teksta</string>
     <string name="pdf_text_unavailable_bundle">Pretraga, odabir i poveznice nisu dostupni: PDF mehanizam nije uključen u ovu inačicu.</string>
     <string name="pdf_text_unavailable_reason">Pretraga, odabir i poveznice nisu dostupni: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Hlunga</string>
     <string name="grid_filter">Hlunga ngokukhetha</string>
     <string name="grid_empty_cell">Iseli elingenalutho</string>
+    <string name="grid_formula_read_only">Leli seli linefomula, ngakho elokufunda kuphela</string>
     <string name="pdf_text_preparing">Kulungiswa umbhalo</string>
     <string name="pdf_text_unavailable_bundle">Ukusesha, ukukhetha nezixhumanisi akutholakali: injini ye-PDF ayifakiwe kule nguqulo.</string>
     <string name="pdf_text_unavailable_reason">Ukusesha, ukukhetha nezixhumanisi akutholakali: %1$s</string>

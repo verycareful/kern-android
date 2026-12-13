@@ -91,6 +91,7 @@
     <string name="grid_sort">Сортувати</string>
     <string name="grid_filter">Фільтр</string>
     <string name="grid_empty_cell">Порожня клітинка</string>
+    <string name="grid_formula_read_only">У цій клітинці формула, тому вона лише для читання</string>
     <string name="pdf_text_preparing">Підготовка тексту</string>
     <string name="pdf_text_unavailable_bundle">Пошук, виділення та посилання недоступні: модуль PDF не входить до цієї збірки.</string>
     <string name="pdf_text_unavailable_reason">Пошук, виділення та посилання недоступні: %1$s</string>

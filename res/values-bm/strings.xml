@@ -82,6 +82,7 @@
     <string name="grid_sort">Latilen</string>
     <string name="grid_filter">Sɛgɛsɛgɛ</string>
     <string name="grid_empty_cell">Kɛnɛ lankolon</string>
+    <string name="grid_formula_read_only">Formili bɛ nin kɛnɛ in kɔnɔ, o la a bɛ se ka kalan dɔrɔn</string>
     <string name="pdf_text_preparing">Sɛbɛn bɛ labɛn</string>
     <string name="pdf_text_unavailable_bundle">Ɲinini, sugandili ni lɛnkiw t\'a la: PDF mɔni t\'a la nin versiyɔn in na.</string>
     <string name="pdf_text_unavailable_reason">Ɲinini, sugandili ni lɛnkiw t\'a la: %1$s</string>

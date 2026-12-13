@@ -167,6 +167,7 @@ fun GridEditorScreen(
     find: GridFindTarget? = null,
     rightToLeft: Boolean = false,
     cellRightToLeft: (row: Int, col: Int) -> Boolean? = { _, _ -> null },
+    selectedIsFormula: Boolean = false,
 ) {
     val directionOf: (Int, Int) -> TextDirection = { r, c -> cellDirection(cellRightToLeft(r, c), rightToLeft) }
     UnsavedChangesGuard(dirty)
@@ -240,7 +241,7 @@ fun GridEditorScreen(
                     val revealCell = find?.currentCell?.takeIf { it.sheet == currentSheet }?.let { it.row to it.col }
                     val markOf: (Int, Int) -> FindMark = { r, c -> find?.cellMark(currentSheet, r, c) ?: FindMark.NONE }
                     if (sheetNames.size > 1) SheetBar(sheetNames, currentSheet, onSelectSheet, hue)
-                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol))
+                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol), selectedIsFormula)
                     Box(Modifier.weight(1f).pinchZoom(zoom)) {
                         Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell, rightToLeft, directionOf)
                         if (zoom.scale != 1f) {
@@ -326,6 +327,7 @@ private fun CellReferenceBar(
     hue: Color,
     onEditSelected: (String) -> Unit,
     direction: TextDirection,
+    isFormula: Boolean,
 ) {
     val colors = KernTheme.colors
     val ref = if (hasCells) "${spreadsheetColumnLabel(selectedCol)}${selectedRow + 1}" else "-"
@@ -354,12 +356,24 @@ private fun CellReferenceBar(
                 value = value,
                 onValueChange = onEditSelected,
                 enabled = hasCells,
+                readOnly = isFormula,
                 singleLine = true,
                 textStyle = KernType.meta.copy(fontSize = 13.sp, color = colors.text, textDirection = direction),
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+    }
+    if (isFormula) {
+        Text(
+            stringResource(R.string.grid_formula_read_only),
+            style = KernType.meta,
+            color = colors.textDim,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(colors.bg)
+                .padding(start = KernTheme.density.screenPadding, end = KernTheme.density.screenPadding, bottom = 8.dp),
+        )
     }
 }
 

@@ -88,6 +88,7 @@
     <string name="grid_sort">Sortează</string>
     <string name="grid_filter">Filtrează</string>
     <string name="grid_empty_cell">Celulă goală</string>
+    <string name="grid_formula_read_only">Această celulă conține o formulă, deci este numai în citire</string>
     <string name="pdf_text_preparing">Se pregătește textul</string>
     <string name="pdf_text_unavailable_bundle">Căutarea, selectarea și linkurile nu sunt disponibile: motorul PDF nu este inclus în această versiune.</string>
     <string name="pdf_text_unavailable_reason">Căutarea, selectarea și linkurile nu sunt disponibile: %1$s</string>

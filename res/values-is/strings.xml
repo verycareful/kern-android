@@ -85,6 +85,7 @@
     <string name="grid_sort">Raða</string>
     <string name="grid_filter">Sía</string>
     <string name="grid_empty_cell">Tómur reitur</string>
+    <string name="grid_formula_read_only">Þessi reitur inniheldur formúlu og er því skrifvarinn</string>
     <string name="pdf_text_preparing">Textinn er undirbúinn</string>
     <string name="pdf_text_unavailable_bundle">Leit, val og tenglar eru ekki tiltæk: PDF-vélin fylgir ekki með þessari útgáfu.</string>
     <string name="pdf_text_unavailable_reason">Leit, val og tenglar eru ekki tiltæk: %1$s</string>

@@ -85,6 +85,7 @@
     <string name="grid_sort">Smizzwer</string>
     <string name="grid_filter">Sizdeg</string>
     <string name="grid_empty_cell">Taxxamt tilem</string>
+    <string name="grid_formula_read_only">Deg uxxam-a tella formula, ihi i tɣuri kan</string>
     <string name="pdf_text_preparing">Aḍris la yettwaheyyi</string>
     <string name="pdf_text_unavailable_bundle">Anadi, afran d yiseɣwan ulac-iten: amsedday n PDF ulac-it deg lqem-agi.</string>
     <string name="pdf_text_unavailable_reason">Anadi, afran d yiseɣwan ulac-iten: %1$s</string>

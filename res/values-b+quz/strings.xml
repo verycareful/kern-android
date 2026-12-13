@@ -82,6 +82,7 @@
     <string name="grid_sort">Ordenay</string>
     <string name="grid_filter">Filtray</string>
     <string name="grid_empty_cell">Ch\'usaq celda</string>
+    <string name="grid_formula_read_only">Kay celdapiqa fórmulan kashan, chayrayku qhawanallapaqmi</string>
     <string name="pdf_text_preparing">Qillqata allichashan</string>
     <string name="pdf_text_unavailable_bundle">Maskayqa, akllayqa, t\'inkikunapas manan kanchu: PDF motorqa kay versionpi manan kanchu.</string>
     <string name="pdf_text_unavailable_reason">Maskayqa, akllayqa, t\'inkikunapas manan kanchu: %1$s</string>

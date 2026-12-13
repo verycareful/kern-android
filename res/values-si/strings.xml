@@ -85,6 +85,7 @@
     <string name="grid_sort">පෙළගස්වන්න</string>
     <string name="grid_filter">පෙරන්න</string>
     <string name="grid_empty_cell">හිස් කොටුව</string>
+    <string name="grid_formula_read_only">මෙම කොටුවේ සූත්‍රයක් ඇත, එබැවින් එය කියවීමට පමණි</string>
     <string name="pdf_text_preparing">පෙළ සූදානම් කරමින්</string>
     <string name="pdf_text_unavailable_bundle">සෙවීම, තේරීම සහ සබැඳි ලබාගත නොහැක: මෙම අනුවාදයේ PDF එන්ජිම ඇතුළත් කර නැත.</string>
     <string name="pdf_text_unavailable_reason">සෙවීම, තේරීම සහ සබැඳි ලබාගත නොහැක: %1$s</string>

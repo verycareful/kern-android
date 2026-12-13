@@ -82,6 +82,7 @@
     <string name="grid_sort">سیرالا</string>
     <string name="grid_filter">سۆزگجله</string>
     <string name="grid_empty_cell">بوش یووا</string>
+    <string name="grid_formula_read_only">بو یوواده فرمول وار، بونا گؤره یالنیز اوخونماق اوچوندور</string>
     <string name="pdf_text_preparing">متن حاضیرلانیر</string>
     <string name="pdf_text_unavailable_bundle">آختاریش، سئچیم و لینکلر اله گئچمیر: PDF موتورو بو نسخه‌یه داخیل ائدیلمیب.</string>
     <string name="pdf_text_unavailable_reason">آختاریش، سئچیم و لینکلر اله گئچمیر: %1$s</string>

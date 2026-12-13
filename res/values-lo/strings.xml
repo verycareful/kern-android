@@ -82,6 +82,7 @@
     <string name="grid_sort">ຮຽງລຳດັບ</string>
     <string name="grid_filter">ກັ່ນຕອງ</string>
     <string name="grid_empty_cell">ຕາລາງຫວ່າງ</string>
+    <string name="grid_formula_read_only">ຕາລາງນີ້ມີສູດ ຈຶ່ງອ່ານໄດ້ຢ່າງດຽວ</string>
     <string name="pdf_text_preparing">ກຳລັງກຽມຂໍ້ຄວາມ</string>
     <string name="pdf_text_unavailable_bundle">ການຄົ້ນຫາ, ການເລືອກ ແລະ ລິ້ງໃຊ້ບໍ່ໄດ້: ເຄື່ອງຈັກ PDF ບໍ່ໄດ້ຮວມຢູ່ໃນເວີຊັນນີ້.</string>
     <string name="pdf_text_unavailable_reason">ການຄົ້ນຫາ, ການເລືອກ ແລະ ລິ້ງໃຊ້ບໍ່ໄດ້: %1$s</string>

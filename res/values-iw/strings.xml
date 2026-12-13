@@ -88,6 +88,7 @@
     <string name="grid_sort">מיון</string>
     <string name="grid_filter">סינון</string>
     <string name="grid_empty_cell">תא ריק</string>
+    <string name="grid_formula_read_only">התא הזה מכיל נוסחה, ולכן הוא לקריאה בלבד</string>
     <string name="pdf_text_preparing">מכין את הטקסט</string>
     <string name="pdf_text_unavailable_bundle">חיפוש, בחירה וקישורים אינם זמינים: מנוע ה-PDF אינו כלול בבנייה זו.</string>
     <string name="pdf_text_unavailable_reason">חיפוש, בחירה וקישורים אינם זמינים: %1$s</string>

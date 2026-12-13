@@ -85,6 +85,7 @@
     <string name="grid_sort">Arrange</string>
     <string name="grid_filter">Filter</string>
     <string name="grid_empty_cell">Empty cell</string>
+    <string name="grid_formula_read_only">Dis cell get formula, so you fit only read am</string>
     <string name="pdf_text_preparing">We dey prepare di text</string>
     <string name="pdf_text_unavailable_bundle">Search, select and link no dey work: di PDF engine no dey inside dis build.</string>
     <string name="pdf_text_unavailable_reason">Search, select and link no dey work: %1$s</string>
