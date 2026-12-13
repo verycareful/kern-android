@@ -460,7 +460,6 @@
     <string name="word_numbered_list">نمبر والی فہرست</string>
     <string name="word_indent_more">حاشیہ بڑھائیں</string>
     <string name="word_indent_less">حاشیہ کم کریں</string>
-    <string name="word_status_page">صفحہ 1 از 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d بلاک</item>
         <item quantity="other">%1$d بلاک</item>

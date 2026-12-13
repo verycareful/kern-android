@@ -444,7 +444,6 @@
     <string name="word_numbered_list">번호 매기기 목록</string>
     <string name="word_indent_more">들여쓰기 늘리기</string>
     <string name="word_indent_less">들여쓰기 줄이기</string>
-    <string name="word_status_page">1 / 1 페이지</string>
     <plurals name="word_status_blocks">
         <item quantity="other">블록 %1$d개</item>
     </plurals>

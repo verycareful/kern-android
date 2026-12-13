@@ -123,13 +123,13 @@ class OrganisePagesSheetTest {
 
     @Test
     fun every_page_cannot_be_deleted_and_the_sheet_says_why() {
-        compose.onNodeWithText("Select all").performClick()
+        compose.onNodeWithText("Select All").performClick()
         compose.onNodeWithText("4 selected").assertExists()
         compose.onNodeWithTag(DELETE_TAG).assertIsNotEnabled()
         compose.onNodeWithText("A PDF keeps at least one page", substring = true).assertExists()
         compose.onNodeWithTag(ROTATE_RIGHT_TAG).assertIsEnabled()
         compose.onNodeWithText("Clear").performClick()
-        compose.onNodeWithText("Select all").assertExists()
+        compose.onNodeWithText("Select All").assertExists()
     }
 
     @Test
@@ -147,9 +147,9 @@ class OrganisePagesSheetTest {
         tile(0).performClick()
         tile(2).performClick()
         compose.onNodeWithTag(DELETE_TAG).performClick()
-        compose.onNodeWithText("Delete 2 pages?").assertExists()
+        compose.onNodeWithText("Delete 2 Pages?").assertExists()
         compose.onNode(hasText("Cancel")).performClick()
-        compose.onNodeWithText("Delete 2 pages?").assertDoesNotExist()
+        compose.onNodeWithText("Delete 2 Pages?").assertDoesNotExist()
         assertEquals(widths, TestPdfs.pageWidths(pdf))
         compose.onNodeWithTag(DELETE_TAG).performClick()
         compose.onNodeWithTag(CONFIRM_DELETE_TAG).performClick()

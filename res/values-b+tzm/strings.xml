@@ -465,7 +465,6 @@
     <string name="word_numbered_list">Tabdart s yuṭṭunen</string>
     <string name="word_indent_more">Ugar n usenneḍ</string>
     <string name="word_indent_less">Drus n usenneḍ</string>
-    <string name="word_status_page">Asebter 1 seg 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d n uḥric</item>
         <item quantity="other">%1$d n yiḥricen</item>

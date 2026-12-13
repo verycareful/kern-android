@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Genummerde lijst</string>
     <string name="word_indent_more">Inspringing vergroten</string>
     <string name="word_indent_less">Inspringing verkleinen</string>
-    <string name="word_status_page">Pagina 1 van 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="other">%1$d blokken</item>

@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Номерленген тизме</string>
     <string name="word_indent_more">Чегинүүнү көбөйтүү</string>
     <string name="word_indent_less">Чегинүүнү азайтуу</string>
-    <string name="word_status_page">Бет 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d блок</item>
         <item quantity="other">%1$d блок</item>

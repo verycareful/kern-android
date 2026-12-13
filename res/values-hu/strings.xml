@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Számozott lista</string>
     <string name="word_indent_more">Behúzás növelése</string>
     <string name="word_indent_less">Behúzás csökkentése</string>
-    <string name="word_status_page">1. oldal, összesen 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blokk</item>
         <item quantity="other">%1$d blokk</item>

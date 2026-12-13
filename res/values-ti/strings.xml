@@ -461,7 +461,6 @@
     <string name="word_numbered_list">ዝርዝር ብቁጽሪ</string>
     <string name="word_indent_more">ምእታው ወስኽ</string>
     <string name="word_indent_less">ምእታው ኣንእስ</string>
-    <string name="word_status_page">ገጽ 1 ካብ 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ብሎክ</item>
         <item quantity="other">%1$d ብሎክ</item>

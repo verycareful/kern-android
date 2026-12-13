@@ -460,7 +460,6 @@
     <string name="word_numbered_list">ਨੰਬਰ ਵਾਲੀ ਸੂਚੀ</string>
     <string name="word_indent_more">ਹਾਸ਼ੀਆ ਵਧਾਓ</string>
     <string name="word_indent_less">ਹਾਸ਼ੀਆ ਘਟਾਓ</string>
-    <string name="word_status_page">ਪੰਨਾ 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ਬਲਾਕ</item>
         <item quantity="other">%1$d ਬਲਾਕ</item>

@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Orodha ya namba</string>
     <string name="word_indent_more">Ongeza ujongezaji</string>
     <string name="word_indent_less">Punguza ujongezaji</string>
-    <string name="word_status_page">Ukurasa 1 kati ya 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">kizuizi %1$d</item>
         <item quantity="other">vizuizi %1$d</item>

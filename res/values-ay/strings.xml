@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Jakhuta lista</string>
     <string name="word_indent_more">Sangría jach\'aptayaña</string>
     <string name="word_indent_less">Sangría jisk\'aptayaña</string>
-    <string name="word_status_page">Laphi 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d bloque</item>
     </plurals>

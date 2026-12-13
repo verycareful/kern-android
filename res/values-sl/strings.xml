@@ -492,7 +492,6 @@
     <string name="word_numbered_list">Oštevilčen seznam</string>
     <string name="word_indent_more">Povečaj zamik</string>
     <string name="word_indent_less">Zmanjšaj zamik</string>
-    <string name="word_status_page">Stran 1 od 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="two">%1$d bloka</item>

@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Lis wetem namba</string>
     <string name="word_indent_more">Mekem indent i bigwan</string>
     <string name="word_indent_less">Mekem indent i smol</string>
-    <string name="word_status_page">Pej 1 long 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d blok</item>
     </plurals>

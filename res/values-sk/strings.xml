@@ -492,7 +492,6 @@
     <string name="word_numbered_list">Číslovaný zoznam</string>
     <string name="word_indent_more">Zväčšiť odsadenie</string>
     <string name="word_indent_less">Zmenšiť odsadenie</string>
-    <string name="word_status_page">Strana 1 z 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="few">%1$d bloky</item>

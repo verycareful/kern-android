@@ -444,7 +444,6 @@
     <string name="word_numbered_list">番号付きリスト</string>
     <string name="word_indent_more">インデントを増やす</string>
     <string name="word_indent_less">インデントを減らす</string>
-    <string name="word_status_page">1 / 1 ページ</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d ブロック</item>
     </plurals>

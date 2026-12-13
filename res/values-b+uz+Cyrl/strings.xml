@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Рақамланган рўйхат</string>
     <string name="word_indent_more">Чекинишни ошириш</string>
     <string name="word_indent_less">Чекинишни камайтириш</string>
-    <string name="word_status_page">Саҳифа 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d та блок</item>
         <item quantity="other">%1$d та блок</item>

@@ -9,6 +9,8 @@ All interface text lives in one file, `res/values/strings.xml`. A key is named `
 - Placeholders are numbered (`%1$s`, `%2$d`), so a translation can put them in any order. A literal percent sign is `%%`.
 - Text that depends on a count is a `<plurals>` entry, never a sentence built around a number.
 - A key that must not be translated, such as the app's name, is marked `translatable="false"`.
+- The English is British (`licence`, `colour`, `centre`).
+- Labels are in Title Case: buttons, titles, menu entries, settings rows, toolbar labels, spoken descriptions and the hints in empty fields. `a`, `an`, `the`, `and`, `or`, `but`, `nor`, `as`, `of`, `to`, `in`, `on`, `at`, `by` and `for` stay lower case unless first or last. Sentences, messages, status lines and the lines under a row stay in sentence case. A translation follows its own language's capitals.
 
 Code never holds prose. A screen reads its text with `stringResource`; a view model or a model class names a message as a `UiText` (`src/i18n/UiText.kt`): a string or plural resource with its arguments, resolved only when it is drawn, so it is always in the language the screen is showing. `UiText.Verbatim` carries text that is not Kern's to translate, such as a file name or a message from a library.
 
@@ -46,7 +48,7 @@ A variant whose language code differs from its language's (Tosk `als` under Alba
 - the app's name or a format name that is missing or rewritten
 - a confidence notice key in a language whose tier does not use it
 
-`StringResourcesTest` checks the English file itself: every string resolves with arguments of the right kind, every plural resolves for a range of counts, and every placeholder is numbered.
+`StringResourcesTest` checks the English file itself: every string resolves with arguments of the right kind, every plural resolves for a range of counts, every placeholder is numbered, and the spelling is British.
 
 ## Writing a translation
 

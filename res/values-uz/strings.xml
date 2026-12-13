@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Raqamlangan roʻyxat</string>
     <string name="word_indent_more">Chekinishni oshirish</string>
     <string name="word_indent_less">Chekinishni kamaytirish</string>
-    <string name="word_status_page">Sahifa 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ta blok</item>
         <item quantity="other">%1$d ta blok</item>

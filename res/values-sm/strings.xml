@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Lisi numera</string>
     <string name="word_indent_more">Faʻateleina le faʻalatalata</string>
     <string name="word_indent_less">Faʻaitiitia le faʻalatalata</string>
-    <string name="word_status_page">Itulau 1 o le 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">poloka e %1$d</item>
     </plurals>

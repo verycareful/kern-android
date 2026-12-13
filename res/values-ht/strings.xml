@@ -444,7 +444,6 @@
     <string name="word_numbered_list">Lis nimewote</string>
     <string name="word_indent_more">Ogmante dekalaj</string>
     <string name="word_indent_less">Diminye dekalaj</string>
-    <string name="word_status_page">Paj 1 sou 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d blòk</item>
     </plurals>

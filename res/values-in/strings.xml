@@ -444,7 +444,6 @@
     <string name="word_numbered_list">Daftar bernomor</string>
     <string name="word_indent_more">Tambah inden</string>
     <string name="word_indent_less">Kurangi inden</string>
-    <string name="word_status_page">Halaman 1 dari 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d blok</item>
     </plurals>

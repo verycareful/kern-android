@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Lalis nimerote</string>
     <string name="word_indent_more">Ogmant lenkroter</string>
     <string name="word_indent_less">Redwir lenkroter</string>
-    <string name="word_status_page">Paz 1 lo 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d blok</item>
     </plurals>

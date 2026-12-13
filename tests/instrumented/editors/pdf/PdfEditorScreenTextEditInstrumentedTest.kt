@@ -80,7 +80,7 @@ class PdfEditorScreenTextEditInstrumentedTest {
 
     private fun chooseEditPageText() {
         compose.onNodeWithContentDescription("Actions").performClick()
-        compose.onNodeWithText("Edit page text").performClick()
+        compose.onNodeWithText("Edit Page Text").performClick()
         compose.waitForIdle()
     }
 
@@ -137,7 +137,7 @@ class PdfEditorScreenTextEditInstrumentedTest {
         tapOnBlock()
         compose.waitUntil(10_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasSetTextAction()).performTextReplacement("")
-        compose.onNodeWithText("Remove text").assertIsDisplayed()
+        compose.onNodeWithText("Remove Text").assertIsDisplayed()
     }
 
     @Test
@@ -161,9 +161,9 @@ class PdfEditorScreenTextEditInstrumentedTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Helvetica").assertIsDisplayed()
         compose.onNodeWithText("24 pt").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Width of the new text").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Width of the New Text").assertIsDisplayed()
         compose.onNode(hasSetTextAction()).performTextReplacement("Added here")
-        compose.onNodeWithText("Add text").performClick()
+        compose.onNodeWithText("Add Text").performClick()
         await("the warning") { vm.editWarning != null }
         InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.editWithoutCopy() }
         await("the edit") { vm.dirty && !vm.editBusy }

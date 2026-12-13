@@ -87,7 +87,7 @@ class PdfEditorScreenNoteInstrumentedTest {
     @Test
     fun the_bar_shows_the_chosen_note_on_the_real_screen() {
         compose.onNodeWithText("Check this note").assertIsDisplayed()
-        compose.onNodeWithText("Edit text").assertIsDisplayed()
+        compose.onNodeWithText("Edit Text").assertIsDisplayed()
         compose.onNodeWithText("Delete").assertIsDisplayed()
     }
 

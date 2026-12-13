@@ -460,7 +460,6 @@
     <string name="word_numbered_list">নম্বরযুক্ত তালিকা</string>
     <string name="word_indent_more">ইন্ডেন্ট বাড়ান</string>
     <string name="word_indent_less">ইন্ডেন্ট কমান</string>
-    <string name="word_status_page">পৃষ্ঠা 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$dটি ব্লক</item>
         <item quantity="other">%1$dটি ব্লক</item>

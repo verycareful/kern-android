@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Number list</string>
     <string name="word_indent_more">Push am inside more</string>
     <string name="word_indent_less">Bring am out small</string>
-    <string name="word_status_page">Page 1 of 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d block</item>
         <item quantity="other">%1$d blocks</item>

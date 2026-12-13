@@ -445,7 +445,6 @@
     <string name="word_numbered_list">បញ្ជីលេខរៀង</string>
     <string name="word_indent_more">បង្កើនការចូលបន្ទាត់</string>
     <string name="word_indent_less">បន្ថយការចូលបន្ទាត់</string>
-    <string name="word_status_page">ទំព័រ 1 នៃ 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d ប្លុក</item>
     </plurals>

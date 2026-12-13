@@ -444,7 +444,6 @@
     <string name="word_numbered_list">รายการลำดับเลข</string>
     <string name="word_indent_more">เพิ่มการเยื้อง</string>
     <string name="word_indent_less">ลดการเยื้อง</string>
-    <string name="word_status_page">หน้า 1 จาก 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d บล็อก</item>
     </plurals>

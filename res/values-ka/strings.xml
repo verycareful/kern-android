@@ -460,7 +460,6 @@
     <string name="word_numbered_list">დანომრილი სია</string>
     <string name="word_indent_more">შეწევის გაზრდა</string>
     <string name="word_indent_less">შეწევის შემცირება</string>
-    <string name="word_status_page">გვერდი 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ბლოკი</item>
         <item quantity="other">%1$d ბლოკი</item>

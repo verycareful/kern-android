@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Urutonde rufite nomero</string>
     <string name="word_indent_more">Ongera intera y\'imbere</string>
     <string name="word_indent_less">Gabanya intera y\'imbere</string>
-    <string name="word_status_page">Urupapuro 1 kuri 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">Blok %1$d</item>
     </plurals>

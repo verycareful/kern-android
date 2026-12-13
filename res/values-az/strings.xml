@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Nömrəli siyahı</string>
     <string name="word_indent_more">Girintini artır</string>
     <string name="word_indent_less">Girintini azalt</string>
-    <string name="word_status_page">Səhifə 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="other">%1$d blok</item>

@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Lisi ʻaki ʻa e nambá</string>
     <string name="word_indent_more">Fakatupu ʻa e fakaʻuli</string>
     <string name="word_indent_less">Fakasiʻi ʻa e fakaʻuli</string>
-    <string name="word_status_page">Peesi 1 ʻo e 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">poloka ʻe %1$d</item>
     </plurals>

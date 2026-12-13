@@ -460,7 +460,6 @@
     <string name="word_numbered_list">సంఖ్యల జాబితా</string>
     <string name="word_indent_more">ఇండెంట్ పెంచు</string>
     <string name="word_indent_less">ఇండెంట్ తగ్గించు</string>
-    <string name="word_status_page">పేజీ 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d బ్లాక్</item>
         <item quantity="other">%1$d బ్లాక్‌లు</item>

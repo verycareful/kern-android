@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Lîsteya jimartî</string>
     <string name="word_indent_more">Têkevîbûnê zêde bike</string>
     <string name="word_indent_less">Têkevîbûnê kêm bike</string>
-    <string name="word_status_page">Rûpel 1 ji 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="other">%1$d blok</item>

@@ -449,7 +449,6 @@
     <string name="word_numbered_list">ⵜⴰⴱⴷⴰⵔⵜ ⵙ ⵢⵓⵟⵟⵓⵏⵏ</string>
     <string name="word_indent_more">ⵓⴳⴰⵔ ⵏ ⵓⵙⵏⵏⴹ</string>
     <string name="word_indent_less">ⴷⵔⵓⵙ ⵏ ⵓⵙⵏⵏⴹ</string>
-    <string name="word_status_page">ⴰⵙⴱⵜⵔ 1 ⵙⴳ 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d ⵏ ⵢⵉⵃⵔⵉⵛⵏ</item>
     </plurals>

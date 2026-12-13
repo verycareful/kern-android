@@ -460,7 +460,6 @@
     <string name="word_numbered_list">எண்ணிட்ட பட்டியல்</string>
     <string name="word_indent_more">உள்தள்ளலைக் கூட்டு</string>
     <string name="word_indent_less">உள்தள்ளலைக் குறை</string>
-    <string name="word_status_page">பக்கம் 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d தொகுதி</item>
         <item quantity="other">%1$d தொகுதிகள்</item>

@@ -444,7 +444,6 @@
     <string name="word_numbered_list">Lista ho númeru</string>
     <string name="word_indent_more">Aumenta indentasaun</string>
     <string name="word_indent_less">Hamenus indentasaun</string>
-    <string name="word_status_page">Pájina 1 husi 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d bloku</item>
     </plurals>

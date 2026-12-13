@@ -460,7 +460,6 @@
     <string name="word_numbered_list">فهرست شماره‌دار</string>
     <string name="word_indent_more">افزایش تورفتگی</string>
     <string name="word_indent_less">کاهش تورفتگی</string>
-    <string name="word_status_page">صفحهٔ 1 از 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d بلوک</item>
         <item quantity="other">%1$d بلوک</item>

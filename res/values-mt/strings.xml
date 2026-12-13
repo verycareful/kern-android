@@ -508,7 +508,6 @@
     <string name="word_numbered_list">Lista numerata</string>
     <string name="word_indent_more">Żid l-indentazzjoni</string>
     <string name="word_indent_less">Naqqas l-indentazzjoni</string>
-    <string name="word_status_page">Paġna 1 minn 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blokk</item>
         <item quantity="two">%1$d blokok</item>

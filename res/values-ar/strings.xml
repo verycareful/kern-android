@@ -524,7 +524,6 @@
     <string name="word_numbered_list">قائمة مرقّمة</string>
     <string name="word_indent_more">زيادة المسافة البادئة</string>
     <string name="word_indent_less">إنقاص المسافة البادئة</string>
-    <string name="word_status_page">صفحة 1 من 1</string>
     <plurals name="word_status_blocks">
         <item quantity="zero">%1$d كتلة</item>
         <item quantity="one">كتلة واحدة</item>

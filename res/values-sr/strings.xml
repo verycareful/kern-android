@@ -476,7 +476,6 @@
     <string name="word_numbered_list">Нумерисана листа</string>
     <string name="word_indent_more">Повећај увлачење</string>
     <string name="word_indent_less">Смањи увлачење</string>
-    <string name="word_status_page">Страница 1 од 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d блок</item>
         <item quantity="few">%1$d блока</item>

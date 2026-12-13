@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Listë e numëruar</string>
     <string name="word_indent_more">Rrit zhvendosjen</string>
     <string name="word_indent_less">Zvogëlo zhvendosjen</string>
-    <string name="word_status_page">Faqja 1 nga 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d bllok</item>
         <item quantity="other">%1$d blloqe</item>

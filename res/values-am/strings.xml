@@ -460,7 +460,6 @@
     <string name="word_numbered_list">ቁጥር ያለው ዝርዝር</string>
     <string name="word_indent_more">ውስጠ ገብ ጨምር</string>
     <string name="word_indent_less">ውስጠ ገብ ቀንስ</string>
-    <string name="word_status_page">ገጽ 1 ከ1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ብሎክ</item>
         <item quantity="other">%1$d ብሎኮች</item>

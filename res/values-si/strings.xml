@@ -460,7 +460,6 @@
     <string name="word_numbered_list">අංකිත ලැයිස්තුව</string>
     <string name="word_indent_more">ඉන්ඩෙන්ට් වැඩි කරන්න</string>
     <string name="word_indent_less">ඉන්ඩෙන්ට් අඩු කරන්න</string>
-    <string name="word_status_page">පිටුව 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">කොටස්: %1$d</item>
         <item quantity="other">කොටස්: %1$d</item>

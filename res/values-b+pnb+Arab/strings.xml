@@ -444,7 +444,6 @@
     <string name="word_numbered_list">نمبر والی فہرست</string>
     <string name="word_indent_more">حاشیہ ودھاؤ</string>
     <string name="word_indent_less">حاشیہ گھٹاؤ</string>
-    <string name="word_status_page">صفحہ 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d بلاک</item>
     </plurals>

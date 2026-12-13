@@ -22,6 +22,16 @@ class StringResourcesTest {
 
     private val placeholder = Regex("%(\\d+)\\$([sdf]|\\.\\d+f)")
 
+    /** American spellings of words the app writes the British way. `LICENSE` in capitals is the file of that name. */
+    private val americanSpelling = Regex("(?i)\\b(colors?|colored|center(ed)?|license[sd]?|cozy|gray|favorites?|organiz\\w*)\\b")
+
+    /** Every string and every plural form the app can show, by resource name. */
+    private fun allTexts(): List<Pair<String, String>> =
+        ids(R.string::class.java).map { (name, id) -> name to context.resources.getString(id) } +
+            ids(R.plurals::class.java).flatMap { (name, id) ->
+                listOf(1, 2).map { name to context.resources.getQuantityString(id, it) }
+            }
+
     private fun ids(clazz: Class<*>): Map<String, Int> =
         clazz.fields.filter { it.type == Int::class.javaPrimitiveType }.associate { it.name to it.getInt(null) }
 
@@ -45,6 +55,14 @@ class StringResourcesTest {
             val raw = context.resources.getString(id)
             val text = context.getString(id, *argsFor(raw))
             assertTrue("string $name resolved to nothing", text.isNotBlank())
+        }
+    }
+
+    @Test
+    fun the_english_text_is_british() {
+        for ((name, text) in allTexts()) {
+            val american = americanSpelling.findAll(text).map { it.value }.filter { it != "LICENSE" }.toList()
+            assertTrue("$name is spelled the American way: $american in $text", american.isEmpty())
         }
     }
 

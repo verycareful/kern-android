@@ -449,7 +449,6 @@
     <string name="word_numbered_list">Liste ne nɔmbr</string>
     <string name="word_indent_more">Pʋ-n kẽ</string>
     <string name="word_indent_less">Pʋ-n yi</string>
-    <string name="word_status_page">Page 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">Bloc : %1$d</item>
     </plurals>

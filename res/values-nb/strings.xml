@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Nummerert liste</string>
     <string name="word_indent_more">Øk innrykk</string>
     <string name="word_indent_less">Reduser innrykk</string>
-    <string name="word_status_page">Side 1 av 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blokk</item>
         <item quantity="other">%1$d blokker</item>

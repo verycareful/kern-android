@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Lenaane le le nang le dinomore</string>
     <string name="word_indent_more">Oketsa go tsena</string>
     <string name="word_indent_less">Fokotsa go tsena</string>
-    <string name="word_status_page">Tsebe 1 ya 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d boloko</item>
         <item quantity="other">%1$d dibolooko</item>

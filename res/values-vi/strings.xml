@@ -444,7 +444,6 @@
     <string name="word_numbered_list">Danh sách đánh số</string>
     <string name="word_indent_more">Tăng thụt lề</string>
     <string name="word_indent_less">Giảm thụt lề</string>
-    <string name="word_status_page">Trang 1/1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d khối</item>
     </plurals>

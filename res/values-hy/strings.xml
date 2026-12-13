@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Համարակալված ցանկ</string>
     <string name="word_indent_more">Մեծացնել ներքաշումը</string>
     <string name="word_indent_less">Փոքրացնել ներքաշումը</string>
-    <string name="word_status_page">Էջ 1՝ 1-ից</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d բլոկ</item>
         <item quantity="other">%1$d բլոկ</item>

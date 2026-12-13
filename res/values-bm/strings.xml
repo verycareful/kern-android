@@ -445,7 +445,6 @@
     <string name="word_numbered_list">Lisi ni nɔmɔrɔ</string>
     <string name="word_indent_more">Don ka bon</string>
     <string name="word_indent_less">Don ka dɔgɔya</string>
-    <string name="word_status_page">Paji 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">bloku %1$d</item>
     </plurals>

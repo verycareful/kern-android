@@ -476,7 +476,6 @@
     <string name="word_numbered_list">Listă numerotată</string>
     <string name="word_indent_more">Mărește indentarea</string>
     <string name="word_indent_less">Micșorează indentarea</string>
-    <string name="word_status_page">Pagina 1 din 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d bloc</item>
         <item quantity="few">%1$d blocuri</item>

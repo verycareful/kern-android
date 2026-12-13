@@ -476,7 +476,6 @@
     <string name="word_numbered_list">Elenco numerato</string>
     <string name="word_indent_more">Aumenta rientro</string>
     <string name="word_indent_less">Riduci rientro</string>
-    <string name="word_status_page">Pagina 1 di 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blocco</item>
         <item quantity="many">%1$d di blocchi</item>

@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Belgili sanaw</string>
     <string name="word_indent_more">Çekinmäni artdyr</string>
     <string name="word_indent_less">Çekinmäni azalt</string>
-    <string name="word_status_page">Sahypa 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blok</item>
         <item quantity="other">%1$d blok</item>

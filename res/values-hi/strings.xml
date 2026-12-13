@@ -460,7 +460,6 @@
     <string name="word_numbered_list">क्रमांकित सूची</string>
     <string name="word_indent_more">इंडेंट बढ़ाएँ</string>
     <string name="word_indent_less">इंडेंट घटाएँ</string>
-    <string name="word_status_page">पेज 1 में से 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ब्लॉक</item>
         <item quantity="other">%1$d ब्लॉक</item>

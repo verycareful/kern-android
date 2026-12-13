@@ -25,7 +25,7 @@
     <!-- Snackbar after a copy of the document was written to a new file. -->
     <string name="editor_exported">Exported</string>
     <!-- Title of the error dialog when writing a copy failed. -->
-    <string name="editor_export_failed">Export failed</string>
+    <string name="editor_export_failed">Export Failed</string>
     <!-- Body of an error dialog when no reason is known. -->
     <string name="editor_unknown_error">Unknown error</string>
     <!-- Subtitle under the file name while there are edits not yet saved. Keep the dot at the start. -->
@@ -37,17 +37,17 @@
     <!-- Snackbar after the document was saved. -->
     <string name="editor_saved">Saved</string>
     <!-- Title of the error dialog when saving failed. -->
-    <string name="editor_save_failed">Save failed</string>
-    <!-- Body of the Save failed dialog when the file cannot be written. Export refers to the Export a copy button. -->
+    <string name="editor_save_failed">Save Failed</string>
+    <!-- Body of the Save failed dialog when the file cannot be written. Export refers to the Export a Copy button. -->
     <string name="editor_read_only">This file is read-only. Use Export to save a copy.</string>
     <!-- Accessibility label of the button that saves a copy of the document to a new file. -->
-    <string name="editor_export_copy">Export a copy</string>
+    <string name="editor_export_copy">Export a Copy</string>
     <!-- Error shown when Save is used but no document is open. -->
     <string name="save_nothing">Nothing to save.</string>
 
     <!-- ===== Unsaved changes dialog ===== -->
     <!-- DESTRUCTIVE. Title of the dialog shown when leaving an editor with unsaved edits. -->
-    <string name="unsaved_title">Discard unsaved changes?</string>
+    <string name="unsaved_title">Discard Unsaved Changes?</string>
     <!-- DESTRUCTIVE. Body of the dialog shown when leaving an editor with unsaved edits. -->
     <string name="unsaved_body">You have unsaved changes. Leaving will discard them.</string>
     <!-- DESTRUCTIVE. Button that leaves the editor and throws the unsaved edits away. Must clearly mean throw away. -->
@@ -59,17 +59,17 @@
     <!-- Toast shown when no installed app handles a link. -->
     <string name="open_link_none">No app can open this link</string>
     <!-- Title of the dialog that asks before opening a web address from a document. -->
-    <string name="open_link_title">Open link?</string>
+    <string name="open_link_title">Open Link?</string>
     <!-- Button that opens the link. Short. -->
     <string name="open_link_open">Open</string>
 
     <!-- ===== Go to page, slide or chapter ===== -->
     <!-- Dialog title. The dialog asks for a page number of a PDF. -->
-    <string name="go_to_page_title">Go to page</string>
+    <string name="go_to_page_title">Go to Page</string>
     <!-- Dialog title. The dialog asks for a slide number of a presentation. -->
-    <string name="go_to_slide_title">Go to slide</string>
+    <string name="go_to_slide_title">Go to Slide</string>
     <!-- Dialog title. The dialog asks for a chapter number of a book. -->
-    <string name="go_to_chapter_title">Go to chapter</string>
+    <string name="go_to_chapter_title">Go to Chapter</string>
     <!-- Shown under the field when the document has no pages. -->
     <string name="go_to_page_none">There is no page to go to</string>
     <!-- Shown under the field when the presentation has no slides. -->
@@ -91,49 +91,49 @@
 
     <!-- ===== Find and replace bar ===== -->
     <!-- Accessibility label of the buttons that close the find bar. -->
-    <string name="find_close">Close find</string>
+    <string name="find_close">Close Find</string>
     <!-- Accessibility label of the magnifier button that opens the find bar. -->
-    <string name="find_open">Find in document</string>
+    <string name="find_open">Find in Document</string>
     <!-- Hint inside the empty find field. Short. -->
     <string name="find_placeholder">Find</string>
     <!-- Accessibility label of the button that empties the find field. -->
-    <string name="find_clear_search">Clear search</string>
+    <string name="find_clear_search">Clear Search</string>
     <!-- Accessibility label of the button that goes to the previous match. -->
-    <string name="find_previous">Previous match</string>
+    <string name="find_previous">Previous Match</string>
     <!-- Accessibility label of the button that goes to the next match. -->
-    <string name="find_next">Next match</string>
+    <string name="find_next">Next Match</string>
     <!-- Chip label for match case. Two or three characters at most. -->
     <string name="find_chip_case">Aa</string>
     <!-- Accessibility label of the match case chip. -->
-    <string name="find_chip_case_desc">Match case</string>
+    <string name="find_chip_case_desc">Match Case</string>
     <!-- Chip label for regular expressions. Eight characters at most. -->
     <string name="find_chip_regex">Regex</string>
     <!-- Accessibility label of the regular expression chip. -->
-    <string name="find_chip_regex_desc">Regular expression</string>
+    <string name="find_chip_regex_desc">Regular Expression</string>
     <!-- Chip label that opens the replace row. Ten characters at most. -->
     <string name="find_chip_replace">Replace</string>
     <!-- Accessibility label of the chip that closes the replace row. -->
-    <string name="find_hide_replace">Hide replace</string>
+    <string name="find_hide_replace">Hide Replace</string>
     <!-- Accessibility label of the chip that opens the replace row. -->
-    <string name="find_show_replace">Show replace</string>
+    <string name="find_show_replace">Show Replace</string>
     <!-- Hint inside the empty replacement field. An empty replacement deletes the matches. -->
     <string name="find_replacement_placeholder">Empty: matches are deleted</string>
     <!-- Accessibility label of the button that empties the replacement field. -->
-    <string name="find_clear_replacement">Clear replacement</string>
+    <string name="find_clear_replacement">Clear Replacement</string>
     <!-- Accessibility label of the button that deletes the current match. -->
-    <string name="find_delete_this">Delete this match</string>
+    <string name="find_delete_this">Delete This Match</string>
     <!-- DESTRUCTIVE. Toolbar label under the delete current match button. Eight characters at most. -->
     <string name="find_delete_label">Delete</string>
     <!-- DESTRUCTIVE. Accessibility label of the button that deletes every match. -->
-    <string name="find_delete_all">Delete all matches</string>
+    <string name="find_delete_all">Delete All Matches</string>
     <!-- Toolbar label under the button that applies to all matches. Five characters at most. -->
     <string name="find_all_label">All</string>
     <!-- Accessibility label of the button that replaces the current match. -->
-    <string name="find_replace_this">Replace this match</string>
+    <string name="find_replace_this">Replace This Match</string>
     <!-- Toolbar label under the replace current match button. Ten characters at most. -->
     <string name="find_replace_label">Replace</string>
     <!-- Accessibility label of the button that replaces every match. -->
-    <string name="find_replace_all">Replace all matches</string>
+    <string name="find_replace_all">Replace All Matches</string>
     <!-- Note under the find bar after a replace. %1$d is how many matches changed. -->
     <plurals name="find_replaced">
         <item quantity="one">Replaced %1$d match</item>
@@ -168,15 +168,15 @@
     <!-- Toolbar label under the insert column button. Five characters at most. -->
     <string name="grid_col_label">Col</string>
     <!-- Accessibility label of the insert row button. -->
-    <string name="grid_insert_row">Insert row</string>
+    <string name="grid_insert_row">Insert Row</string>
     <!-- Accessibility label of the insert column button. -->
-    <string name="grid_insert_column">Insert column</string>
+    <string name="grid_insert_column">Insert Column</string>
     <!-- Accessibility label of the sort button. -->
     <string name="grid_sort">Sort</string>
     <!-- Accessibility label of the filter button. -->
     <string name="grid_filter">Filter</string>
     <!-- Hint in the formula bar when the selected cell has no content. -->
-    <string name="grid_empty_cell">Empty cell</string>
+    <string name="grid_empty_cell">Empty Cell</string>
 
     <!-- ===== PDF find, text and save results ===== -->
     <!-- Note in the find bar while the PDF engine reads the text of the document. -->
@@ -198,11 +198,11 @@
     <string name="pdf_save_busy">Wait for the edit in progress to finish.</string>
     <!-- Error when saving failed and no reason is known. -->
     <string name="pdf_save_failed_generic">Saving failed.</string>
-    <!-- DESTRUCTIVE. Shown when Save is refused because another app changed the file. Export refers to the Export a copy button. -->
+    <!-- DESTRUCTIVE. Shown when Save is refused because another app changed the file. Export refers to the Export a Copy button. -->
     <string name="pdf_save_changed_outside">This PDF changed outside Kern since you opened it, so saving would overwrite those changes. Use Export to keep your version as a separate file.</string>
-    <!-- DESTRUCTIVE. Shown after a failed save. %1$s is the reason, a sentence that ends with a full stop. Export refers to the Export a copy button. -->
+    <!-- DESTRUCTIVE. Shown after a failed save. %1$s is the reason, a sentence that ends with a full stop. Export refers to the Export a Copy button. -->
     <string name="pdf_save_failed_export">%1$s Use Export to keep your version as a separate file.</string>
-    <!-- DESTRUCTIVE. Shown when a save left the file in doubt. %1$s is the reason, a sentence that ends with a full stop. Export refers to the Export a copy button. -->
+    <!-- DESTRUCTIVE. Shown when a save left the file in doubt. %1$s is the reason, a sentence that ends with a full stop. Export refers to the Export a Copy button. -->
     <string name="pdf_save_damaged_export">%1$s Export your version now, then check the original file.</string>
     <!-- Stands in for the reason when the phone reported a file error without one. Ends a sentence that begins with what failed. -->
     <string name="io_no_reason">the phone gave no reason.</string>
@@ -323,9 +323,9 @@
     <!-- Snackbar when the chosen file is not a format Kern opens. -->
     <string name="browser_unsupported_type">Unsupported file type</string>
     <!-- Label of the floating button that opens the system file picker. -->
-    <string name="browser_open_file">Open file</string>
+    <string name="browser_open_file">Open File</string>
     <!-- DESTRUCTIVE. Title of the confirmation dialog for deleting a file from the phone. -->
-    <string name="browser_delete_title">Delete file?</string>
+    <string name="browser_delete_title">Delete File?</string>
     <!-- DESTRUCTIVE. Body of the delete confirmation. %1$s is the file name, shown between quotation marks. -->
     <string name="browser_delete_body">\"%1$s\" will be permanently deleted from this device. This cannot be undone.</string>
     <!-- DESTRUCTIVE. Button and menu row that deletes the file for good. Must clearly mean delete, not hide or remove from list. -->
@@ -337,11 +337,11 @@
     <!-- Accessibility label of the settings button. -->
     <string name="browser_settings">Settings</string>
     <!-- Accessibility label of the button that switches between list and grid. -->
-    <string name="browser_toggle_layout">Toggle layout</string>
+    <string name="browser_toggle_layout">Toggle Layout</string>
     <!-- Name of the Recent tab and of the section of recent files. -->
     <string name="browser_recent">Recent</string>
     <!-- Name of the All files tab and its default section title. -->
-    <string name="browser_all_files">All files</string>
+    <string name="browser_all_files">All Files</string>
     <!-- Hint in the empty search field. Documents and Downloads are the names of the two phone folders that are searched. -->
     <string name="browser_search_hint">Search Documents &amp; Downloads</string>
     <!-- Accessibility label of the button that empties the search field. -->
@@ -353,7 +353,7 @@
     <!-- Accessibility label of the button that opens the actions of a file. -->
     <string name="browser_more">More</string>
     <!-- Accessibility label of the lock icon on a file that can be read but not edited. -->
-    <string name="browser_view_only">View only</string>
+    <string name="browser_view_only">View Only</string>
     <!-- Section title above the file list. %1$s is the filter name, %2$d how many files. Keep the middle dot. -->
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <!-- Second line of a file row, after the format code. %1$s is the size, %2$s how long ago it changed. Keep the leading spaces and the middle dots. -->
@@ -363,27 +363,27 @@
     <!-- Second line of a file card. %1$s is the size, %2$s how long ago it changed. Keep the middle dot. -->
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <!-- Title of the empty state after a search that found nothing. -->
-    <string name="browser_empty_no_matches">No matches</string>
+    <string name="browser_empty_no_matches">No Matches</string>
     <!-- Title of the empty state when there are no files to show. -->
-    <string name="browser_empty_none">No documents yet</string>
+    <string name="browser_empty_none">No Documents Yet</string>
     <!-- Body of the empty search state. %1$s is what was typed. Documents and Downloads are folder names. -->
     <string name="browser_empty_no_matches_body">Nothing in Documents or Downloads matches \"%1$s\".</string>
     <!-- Body of the empty state when no files are listed. -->
     <string name="browser_empty_none_body">Files you open from your file manager will appear here. Kern reads them in place: nothing is copied or uploaded.</string>
     <!-- Title of the screen that asks for permission to list files. -->
-    <string name="browser_storage_title">Storage access needed</string>
+    <string name="browser_storage_title">Storage Access Needed</string>
     <!-- Body of the storage permission screen. Documents and Downloads are folder names. -->
     <string name="browser_storage_body">Kern lists documents from your Documents and Downloads folders and edits them in place. It never copies your files and has no network access.</string>
     <!-- Button that asks for storage permission. -->
-    <string name="browser_grant_access">Grant access</string>
+    <string name="browser_grant_access">Grant Access</string>
     <!-- Button that opens the file picker instead of granting storage access. -->
-    <string name="browser_open_single_file">Or open a single file</string>
+    <string name="browser_open_single_file">Or Open a Single File</string>
     <!-- Title of the sort options sheet. -->
-    <string name="browser_sort_title">Sort by</string>
+    <string name="browser_sort_title">Sort By</string>
     <!-- Hint under the sort options. -->
     <string name="browser_sort_hint">Tap the active field again to reverse direction.</string>
     <!-- Sort option: by the time a file changed. -->
-    <string name="sort_key_recent">Date modified</string>
+    <string name="sort_key_recent">Date Modified</string>
     <!-- Sort option: by file name. -->
     <string name="sort_key_name">Name</string>
     <!-- Sort option: by file size. -->
@@ -407,11 +407,11 @@
     <!-- Row in the file actions sheet that removes the pin. -->
     <string name="browser_action_unpin">Unpin</string>
     <!-- Row in the file actions sheet that pins the file to the top. -->
-    <string name="browser_action_pin">Pin to top</string>
+    <string name="browser_action_pin">Pin to Top</string>
     <!-- Row in the file actions sheet and title of the system share chooser. A copy of the file is sent to another app. -->
-    <string name="browser_action_share">Share a copy</string>
+    <string name="browser_action_share">Share a Copy</string>
     <!-- Row in the file actions sheet that shows the details of the file. -->
-    <string name="browser_action_info">File info</string>
+    <string name="browser_action_info">File Info</string>
     <!-- Label in the file info dialog: the file format. -->
     <string name="info_type">Type</string>
     <!-- Label in the file info dialog: the file size. -->
@@ -491,11 +491,11 @@
     <!-- Density option in a segmented control. Short. -->
     <string name="density_compact">Compact</string>
     <!-- Density option in a segmented control. Short. -->
-    <string name="density_cozy">Cozy</string>
+    <string name="density_cozy">Cosy</string>
     <!-- Settings group title. Short, shown in capitals. -->
     <string name="settings_group_accent">Accent</string>
     <!-- Label above the colour swatches. -->
-    <string name="settings_accent_color">Accent color</string>
+    <string name="settings_accent_color">Accent Colour</string>
     <!-- Name of an accent colour. Also read aloud for the selected swatch. -->
     <string name="accent_slate">Slate</string>
     <!-- Name of an accent colour. -->
@@ -521,23 +521,23 @@
     <!-- Name of an accent colour. -->
     <string name="accent_graphite">Graphite</string>
     <!-- Settings group title. Short, shown in capitals. -->
-    <string name="settings_group_files">Files &amp; storage</string>
+    <string name="settings_group_files">Files &amp; Storage</string>
     <!-- Settings row: list files from the Documents folder. Documents is a folder name. -->
     <string name="settings_scan_documents">Scan Documents</string>
     <!-- Settings row: list files from the Downloads folder. Downloads is a folder name. -->
     <string name="settings_scan_downloads">Scan Downloads</string>
     <!-- Settings row: Kern edits files where they are. -->
-    <string name="settings_in_place">Open files in place</string>
+    <string name="settings_in_place">Open Files in Place</string>
     <!-- Line under the previous row. -->
     <string name="settings_in_place_sub">No app folder, files never copied</string>
     <!-- Settings group title. Short, shown in capitals. -->
-    <string name="settings_group_privacy">Privacy &amp; permissions</string>
+    <string name="settings_group_privacy">Privacy &amp; Permissions</string>
     <!-- Settings row: the app never uses the network. -->
-    <string name="settings_network">Network access</string>
+    <string name="settings_network">Network Access</string>
     <!-- Line under the Network access row. -->
     <string name="settings_network_sub">Not requested, guaranteed offline</string>
     <!-- Settings row: permission to see files on the phone. -->
-    <string name="settings_storage">Storage access</string>
+    <string name="settings_storage">Storage Access</string>
     <!-- Line under Storage access when only two folders are visible. Documents and Downloads are folder names. -->
     <string name="settings_storage_scoped">Documents &amp; Downloads (scoped)</string>
     <!-- Line under Storage access when permission is missing. Tapping asks for it. -->
@@ -547,7 +547,7 @@
     <!-- Status label in capitals: permission missing. Short. -->
     <string name="settings_not_granted">NOT GRANTED</string>
     <!-- Settings row: the app sends no usage data. -->
-    <string name="settings_analytics">Analytics &amp; telemetry</string>
+    <string name="settings_analytics">Analytics &amp; Telemetry</string>
     <!-- Line under the Analytics row. -->
     <string name="settings_analytics_sub">None collected</string>
     <!-- Settings group title. Short, shown in capitals. -->
@@ -555,13 +555,13 @@
     <!-- Settings row that opens the language picker, and the title of that screen. -->
     <string name="settings_language">Language</string>
     <!-- Language picker: the choice that follows the language of the phone. Also shown under Language in settings. -->
-    <string name="language_system_default">System default</string>
+    <string name="language_system_default">System Default</string>
     <!-- Line under System default. -->
-    <string name="language_system_default_sub">Use the phone\’s language</string>
+    <string name="language_system_default_sub">Use the phone’s language</string>
     <!-- Hint in the empty search field of the language picker. -->
-    <string name="language_search_hint">Search languages</string>
-    <!-- Note above the list of languages. "Source code" is the name of a row in Settings. -->
-    <string name="language_translation_note">Translations are machine-generated. To help with one, open Source code in Settings and tell the developers.</string>
+    <string name="language_search_hint">Search Languages</string>
+    <!-- Note above the list of languages. "Source Code" is the name of a row in Settings. -->
+    <string name="language_translation_note">Translations are machine-generated. To help with one, open Source Code in Settings and tell the developers.</string>
     <!-- Small label under a language in the list, for a language whose translation is the least reliable. Short. -->
     <string name="language_low_confidence">Low confidence</string>
     <!-- Note under the first note, shown only when Kern itself is in a language marked low confidence. Needed only in those languages. -->
@@ -579,15 +579,15 @@
     <!-- Shown when no language matches the search. -->
     <string name="language_no_match">No language matches</string>
     <!-- Screen reader label of the arrow that opens the regional variants of a language. %1$s is the language name. -->
-    <string name="language_show_variants">Show regional variants of %1$s</string>
+    <string name="language_show_variants">Show Regional Variants of %1$s</string>
     <!-- Screen reader label of the arrow that closes the regional variants. %1$s is the language name. -->
-    <string name="language_hide_variants">Hide regional variants of %1$s</string>
+    <string name="language_hide_variants">Hide Regional Variants of %1$s</string>
     <!-- Settings row: the app version number. -->
     <string name="settings_version">Version</string>
     <!-- Line under Version: the app is an early alpha release. -->
     <string name="settings_version_alpha">Alpha</string>
     <!-- Settings row and dialog title: the software licence. -->
-    <string name="settings_license">License</string>
+    <string name="settings_license">Licence</string>
     <!-- Line under the License row. -->
     <string name="settings_license_sub">Tap to read the full text</string>
     <!-- Settings row and dialog title: licences of the open source libraries inside the app. -->
@@ -595,11 +595,11 @@
     <!-- Line under the Notices row. -->
     <string name="settings_notices_sub">Licences of the open source software in Kern</string>
     <!-- Settings row that opens the project page. -->
-    <string name="settings_source">Source code</string>
+    <string name="settings_source">Source Code</string>
     <!-- Settings row that opens the page of the library that handles PDF files. -->
-    <string name="settings_pdf_engine">PDF engine</string>
+    <string name="settings_pdf_engine">PDF Engine</string>
     <!-- Shown in the licence dialog when the text cannot be read. -->
-    <string name="license_unavailable">License text unavailable. See the LICENSE file in the project root.</string>
+    <string name="license_unavailable">Licence text unavailable. See the LICENSE file in the project root.</string>
     <!-- Text above the list of open source libraries. -->
     <string name="notices_intro">Kern is built with the open source software below. Tap an entry for its licence.</string>
     <!-- Shown when the list of libraries cannot be read. -->
@@ -719,57 +719,57 @@
     <!-- Accessibility label of the three dot menu button in the PDF editor. -->
     <string name="pdf_actions">Actions</string>
     <!-- Accessibility label of the same button while its menu is open. -->
-    <string name="pdf_actions_close">Close actions</string>
+    <string name="pdf_actions_close">Close Actions</string>
     <!-- Menu entry that opens the find bar in a PDF. -->
     <string name="pdf_action_find">Find</string>
     <!-- Menu entry: highlight, underline or strike out text in a PDF. -->
-    <string name="pdf_action_markup">Mark up text</string>
+    <string name="pdf_action_markup">Mark Up Text</string>
     <!-- Menu entry: draw freehand on a PDF page. -->
     <string name="pdf_action_draw">Draw</string>
     <!-- Menu entry: add or change sticky notes on a PDF page. -->
     <string name="pdf_action_notes">Notes</string>
     <!-- Menu entry: change the text that is on a PDF page. -->
-    <string name="pdf_action_edit_text">Edit page text</string>
+    <string name="pdf_action_edit_text">Edit Page Text</string>
     <!-- Menu entry that opens the PDF tools sheet (merge, organise pages, extract). -->
     <string name="pdf_action_tools">Tools</string>
     <!-- Menu entry: save a smaller copy of the PDF as a new file. -->
-    <string name="pdf_action_save_compacted">Save compacted copy</string>
+    <string name="pdf_action_save_compacted">Save Compacted Copy</string>
     <!-- Menu entry shown for a damaged PDF: save a repaired copy and edit that. -->
-    <string name="pdf_action_edit_repaired">Edit a repaired copy</string>
+    <string name="pdf_action_edit_repaired">Edit a Repaired Copy</string>
     <!-- Title of the dialog offered for a damaged PDF. -->
-    <string name="pdf_repair_title">Edit a repaired copy?</string>
+    <string name="pdf_repair_title">Edit a Repaired Copy?</string>
     <!-- DESTRUCTIVE. Body of the dialog for a damaged PDF. Says the original file stays untouched. -->
     <string name="pdf_repair_body">This PDF is damaged: Kern had to rebuild its index of contents to read it, so changes cannot be added to it without risking the file. Kern can save a repaired copy as a new file and open the copy for editing. This file is not changed.</string>
     <!-- Button of the damaged PDF dialog: write the repaired copy as a new file. -->
-    <string name="pdf_repair_save">Save repaired copy</string>
+    <string name="pdf_repair_save">Save Repaired Copy</string>
     <!-- DESTRUCTIVE. Title of the dialog shown before the first edit of a PDF. -->
-    <string name="pdf_first_edit_title">Editing changes this file</string>
+    <string name="pdf_first_edit_title">Editing Changes This File</string>
     <!-- DESTRUCTIVE. Body of the dialog shown before the first edit of a PDF. Says edits are written into the file and offers an untouched copy. -->
     <string name="pdf_first_edit_body">Kern writes your edits into this PDF. Some apps may show it differently afterwards, and a damaged or unusual PDF could be changed in ways you do not expect. Save an untouched copy next to it first?</string>
     <!-- Extra line in the first edit dialog when the copy cannot be written beside the file. -->
     <string name="pdf_first_edit_picker">Kern cannot save next to this file, so you choose where the copy goes.</string>
     <!-- Button of the first edit dialog: keep an untouched copy, then edit. Recommended choice. -->
-    <string name="pdf_first_edit_copy_first">Save a copy first</string>
+    <string name="pdf_first_edit_copy_first">Save a Copy First</string>
     <!-- DESTRUCTIVE. Button of the first edit dialog: edit the file with no backup copy. -->
-    <string name="pdf_first_edit_without_copy">Edit without a copy</string>
+    <string name="pdf_first_edit_without_copy">Edit Without a Copy</string>
     <!-- Indicator over a PDF: the page on screen and the page count. -->
     <string name="pdf_page_indicator">Page %1$d / %2$d</string>
     <!-- Accessibility description of a page picture. %1$d is the page number. -->
     <string name="pdf_page_description">Page %1$d</string>
     <!-- Title of the PDF tools sheet and of its error dialog. -->
-    <string name="pdf_tools_title">PDF tools</string>
+    <string name="pdf_tools_title">PDF Tools</string>
     <!-- Warning at the top of the PDF tools sheet. The file name is a technical name and stays as it is. -->
     <string name="pdf_native_engine_missing">Native engine (libkernkraft_jni.so) is not bundled in this build.</string>
     <!-- Row in the PDF tools sheet. -->
-    <string name="pdf_tool_merge">Merge with another PDF</string>
+    <string name="pdf_tool_merge">Merge With Another PDF</string>
     <!-- Line under the merge row. -->
     <string name="pdf_tool_merge_sub">Append other PDFs to this one</string>
     <!-- Row in the PDF tools sheet and title of the page organiser. -->
-    <string name="pdf_tool_organise">Organise pages</string>
+    <string name="pdf_tool_organise">Organise Pages</string>
     <!-- Line under the organise row. -->
     <string name="pdf_tool_organise_sub">Reorder, rotate or delete pages</string>
     <!-- Row in the PDF tools sheet and title of its dialog. -->
-    <string name="pdf_tool_extract">Extract pages</string>
+    <string name="pdf_tool_extract">Extract Pages</string>
     <!-- Line under the extract row. -->
     <string name="pdf_tool_extract_sub">Save a page range as a new PDF</string>
     <!-- Hint in the extract dialog. 1-based means the first page is number 1. -->
@@ -779,9 +779,9 @@
 
     <!-- ===== PDF page organiser ===== -->
     <!-- Button and accessibility label: turn the selected pages a quarter turn to the left. Twelve characters at most. -->
-    <string name="organise_rotate_left">Rotate left</string>
+    <string name="organise_rotate_left">Rotate Left</string>
     <!-- Button and accessibility label: turn the selected pages a quarter turn to the right. Twelve characters at most. -->
-    <string name="organise_rotate_right">Rotate right</string>
+    <string name="organise_rotate_right">Rotate Right</string>
     <!-- DESTRUCTIVE. Button that asks to delete the selected pages. Eight characters at most. -->
     <string name="organise_delete">Delete</string>
     <!-- Hint above the page grid while nothing is selected. -->
@@ -792,15 +792,15 @@
         <item quantity="other">%1$d selected</item>
     </plurals>
     <!-- Button that selects every page. -->
-    <string name="organise_select_all">Select all</string>
+    <string name="organise_select_all">Select All</string>
     <!-- Button that removes the selection. -->
     <string name="organise_clear">Clear</string>
     <!-- Note shown when every page is selected. -->
     <string name="organise_keep_one">A PDF keeps at least one page, so not every page can be deleted.</string>
     <!-- DESTRUCTIVE. Title of the dialog that confirms deleting pages. %1$d is how many. -->
     <plurals name="organise_delete_title">
-        <item quantity="one">Delete %1$d page?</item>
-        <item quantity="other">Delete %1$d pages?</item>
+        <item quantity="one">Delete %1$d Page?</item>
+        <item quantity="other">Delete %1$d Pages?</item>
     </plurals>
     <!-- DESTRUCTIVE. Body of the delete pages dialog. Undo is the undo button in the top bar. -->
     <string name="organise_delete_body">They are removed from this PDF. Undo brings them back.</string>
@@ -823,9 +823,9 @@
     <!-- Hint on the notes bar. -->
     <string name="pdf_note_hint">Tap a note to open it, or an empty place to add one</string>
     <!-- Chip that adds the typed text to the page. Short. -->
-    <string name="pdf_text_add">Add text</string>
+    <string name="pdf_text_add">Add Text</string>
     <!-- DESTRUCTIVE. Chip that removes the existing text from the page when the field was emptied. Short. -->
-    <string name="pdf_text_remove">Remove text</string>
+    <string name="pdf_text_remove">Remove Text</string>
     <!-- Chip that applies the changed text to the page. Short. -->
     <string name="pdf_text_apply">Apply</string>
     <!-- Chip that leaves markup, drawing or notes. Short. -->
@@ -859,11 +859,11 @@
     <!-- Shown in the selection panel for a note with no text. -->
     <string name="pdf_note_empty">This note has no text.</string>
     <!-- Chip that changes the text of the selected note. Short. -->
-    <string name="pdf_chip_edit_text">Edit text</string>
+    <string name="pdf_chip_edit_text">Edit Text</string>
     <!-- Chip and dialog title: add a note to the selected mark. Short. -->
-    <string name="pdf_chip_add_note">Add note</string>
+    <string name="pdf_chip_add_note">Add Note</string>
     <!-- Chip and dialog title: change the note of the selected mark. Short. -->
-    <string name="pdf_chip_edit_note">Edit note</string>
+    <string name="pdf_chip_edit_note">Edit Note</string>
     <!-- DESTRUCTIVE. Chip that deletes the selected mark or note from the PDF. Short. -->
     <string name="pdf_annot_delete">Delete</string>
     <!-- Hint inside the empty note text field. -->
@@ -887,13 +887,13 @@
     <!-- Explanation shown for a note whose text is locked. -->
     <string name="pdf_annot_text_locked_note">The text of this note is locked in the file.</string>
     <!-- Accessibility label of the left handle of a new text box. -->
-    <string name="pdf_text_handle_move_new">Move the new text</string>
+    <string name="pdf_text_handle_move_new">Move the New Text</string>
     <!-- Accessibility label of the right handle of a new text box. -->
-    <string name="pdf_text_handle_width_new">Width of the new text</string>
+    <string name="pdf_text_handle_width_new">Width of the New Text</string>
     <!-- Accessibility label of the left handle of a text box being edited. -->
-    <string name="pdf_text_handle_move">Move the text box</string>
+    <string name="pdf_text_handle_move">Move the Text Box</string>
     <!-- Accessibility label of the right handle of a text box being edited. -->
-    <string name="pdf_text_handle_width">Width of the text box</string>
+    <string name="pdf_text_handle_width">Width of the Text Box</string>
 
     <!-- ===== Text formatting shared by the editors ===== -->
     <!-- Toolbar button and accessibility label: bold text. Short. -->
@@ -921,23 +921,21 @@
     <!-- Toolbar label for body text. Six characters at most. -->
     <string name="word_kind_body">Body</string>
     <!-- Accessibility label of the font size button and title of the font size sheet. -->
-    <string name="word_font_size">Font size</string>
+    <string name="word_font_size">Font Size</string>
     <!-- Accessibility label of the text colour button and title of the colour sheet. -->
-    <string name="word_text_colour">Text colour</string>
+    <string name="word_text_colour">Text Colour</string>
     <!-- Accessibility label of the style button and title of the style sheet. -->
-    <string name="word_paragraph_style">Paragraph style</string>
+    <string name="word_paragraph_style">Paragraph Style</string>
     <!-- Accessibility label of the alignment button. -->
     <string name="word_alignment">Alignment</string>
     <!-- Accessibility label of the bullet list button. -->
-    <string name="word_bullet_list">Bullet list</string>
+    <string name="word_bullet_list">Bullet List</string>
     <!-- Accessibility label of the numbered list button. -->
-    <string name="word_numbered_list">Numbered list</string>
+    <string name="word_numbered_list">Numbered List</string>
     <!-- Accessibility label of the button that indents the paragraph further. -->
-    <string name="word_indent_more">Increase indent</string>
+    <string name="word_indent_more">Increase Indent</string>
     <!-- Accessibility label of the button that reduces the indent. -->
-    <string name="word_indent_less">Decrease indent</string>
-    <!-- Status line under the document: the page count. The editor shows one continuous page. -->
-    <string name="word_status_page">Page 1 of 1</string>
+    <string name="word_indent_less">Decrease Indent</string>
     <!-- Status line: how many paragraphs and tables the document has. -->
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d block</item>
@@ -977,7 +975,7 @@
     <!-- Label of the selected cell in the table editor: R is row, C is column, then the numbers. -->
     <string name="word_cell_ref">R%1$d:C%2$d</string>
     <!-- Hint inside the empty cell field of the table editor. -->
-    <string name="word_cell_hint">Cell text...</string>
+    <string name="word_cell_hint">Cell Text...</string>
     <!-- Accessibility label of the button that inserts a row above the selected one. -->
     <string name="word_row_above_desc">Add Row Above</string>
     <!-- Toolbar label of the same button. Twelve characters at most. -->
@@ -1021,17 +1019,17 @@
     <!-- Row in the paragraph style list. -->
     <string name="word_style_body">Body Text</string>
     <!-- Title of the alignment sheet. -->
-    <string name="word_align_title">Text alignment</string>
+    <string name="word_align_title">Text Alignment</string>
     <!-- Row in the alignment list. -->
     <string name="word_align_left">Left Align</string>
     <!-- Row in the alignment list. -->
-    <string name="word_align_center">Center Align</string>
+    <string name="word_align_center">Centre Align</string>
     <!-- Row in the alignment list. -->
     <string name="word_align_right">Right Align</string>
     <!-- Row in the alignment list: align both edges. -->
     <string name="word_align_justify">Justify</string>
     <!-- Row in the colour sheet: let the document style choose the colour. -->
-    <string name="word_color_automatic">Automatic (default)</string>
+    <string name="word_color_automatic">Automatic (Default)</string>
     <!-- Section title in the colour sheet: the colours of the app. -->
     <string name="word_color_brand">Brand</string>
     <!-- Section title in the colour sheet: a general colour palette. -->
@@ -1049,31 +1047,31 @@
     <!-- Title shown for a presentation that has no file name. -->
     <string name="ppt_default_title">Presentation</string>
     <!-- Accessibility label of the button that adds a slide. -->
-    <string name="ppt_add_slide">Add slide</string>
+    <string name="ppt_add_slide">Add Slide</string>
     <!-- Accessibility label of the button that adds a text box to the slide. -->
-    <string name="ppt_add_text">Add text</string>
+    <string name="ppt_add_text">Add Text</string>
     <!-- Accessibility label of the button that opens the list of slides. -->
-    <string name="ppt_all_slides">All slides</string>
+    <string name="ppt_all_slides">All Slides</string>
     <!-- Accessibility label of the font size button. -->
-    <string name="ppt_font_size_desc">Font size</string>
+    <string name="ppt_font_size_desc">Font Size</string>
     <!-- Title of the font size sheet. -->
     <string name="ppt_font_size_title">Font Size</string>
     <!-- Accessibility label of the font colour button. -->
-    <string name="ppt_font_color_desc">Font color</string>
+    <string name="ppt_font_color_desc">Font Colour</string>
     <!-- Title of the font colour sheet. -->
-    <string name="ppt_font_color_title">Font Color</string>
+    <string name="ppt_font_color_title">Font Colour</string>
     <!-- Accessibility label of the alignment button. -->
-    <string name="ppt_para_align">Paragraph alignment</string>
+    <string name="ppt_para_align">Paragraph Alignment</string>
     <!-- Title of the alignment sheet. -->
     <string name="ppt_align_title">Alignment</string>
     <!-- Heading in the alignment sheet above the left, centre, right and justify rows. -->
     <string name="ppt_align_paragraph">Paragraph</string>
     <!-- Heading in the alignment sheet above the top, middle and bottom rows: where the text sits inside its box. -->
-    <string name="ppt_align_text_in_box">Text in box</string>
+    <string name="ppt_align_text_in_box">Text in Box</string>
     <!-- Row in the alignment sheet. -->
     <string name="ppt_align_left">Left</string>
     <!-- Row in the alignment sheet. -->
-    <string name="ppt_align_center">Center</string>
+    <string name="ppt_align_center">Centre</string>
     <!-- Row in the alignment sheet. -->
     <string name="ppt_align_right">Right</string>
     <!-- Row in the alignment sheet: align both edges. -->
@@ -1091,9 +1089,9 @@
     <!-- Accessibility label of the handle that drags a shape. -->
     <string name="ppt_move_handle">Move</string>
     <!-- Accessibility label of the previous slide button. -->
-    <string name="ppt_prev_slide">Previous slide</string>
+    <string name="ppt_prev_slide">Previous Slide</string>
     <!-- Accessibility label of the next slide button. -->
-    <string name="ppt_next_slide">Next slide</string>
+    <string name="ppt_next_slide">Next Slide</string>
     <!-- Slide counter: the slide on screen and the number of slides. -->
     <string name="ppt_slide_counter">%1$d / %2$d</string>
     <!-- Title of the sheet that offers layouts for a new slide. -->
@@ -1125,7 +1123,7 @@
     <!-- Placeholder drawn on a slide for a shape the app cannot draw. %1$s is the technical name of the shape, in English. -->
     <string name="ppt_unsupported_shape">Shape: %1$s</string>
     <!-- Accessibility description of a picture on a slide that has no name. -->
-    <string name="ppt_slide_image">Slide image</string>
+    <string name="ppt_slide_image">Slide Image</string>
 
     <!-- ===== Text and Markdown editor ===== -->
     <!-- Switch between editing the source and the preview. Short. -->
@@ -1135,15 +1133,15 @@
     <!-- Shown in place of the editor when a text file is bigger than the editor can take. -->
     <string name="text_file_too_large">This file is too large to edit here (over 8 MB).</string>
     <!-- Accessibility label of the Markdown button for code inside a line. -->
-    <string name="md_inline_code">Inline code</string>
+    <string name="md_inline_code">Inline Code</string>
     <!-- Accessibility label of the Markdown heading button. -->
     <string name="md_heading">Heading</string>
     <!-- Accessibility label of the Markdown bullet list button. -->
-    <string name="md_bulleted_list">Bulleted list</string>
+    <string name="md_bulleted_list">Bulleted List</string>
     <!-- Accessibility label of the Markdown numbered list button. -->
-    <string name="md_numbered_list">Numbered list</string>
+    <string name="md_numbered_list">Numbered List</string>
     <!-- Accessibility label of the Markdown checklist button. -->
-    <string name="md_task_list">Task list</string>
+    <string name="md_task_list">Task List</string>
     <!-- Accessibility label of the Markdown block quote button. -->
     <string name="md_quote">Quote</string>
     <!-- Accessibility label of the Markdown link button. -->
@@ -1151,11 +1149,11 @@
     <!-- Accessibility label of the Markdown image button. -->
     <string name="md_image">Image</string>
     <!-- Accessibility label of the Markdown button for a block of code. -->
-    <string name="md_code_block">Code block</string>
+    <string name="md_code_block">Code Block</string>
     <!-- Accessibility label of the Markdown table button. -->
     <string name="md_table">Table</string>
     <!-- Accessibility label of the Markdown button that inserts a horizontal line. -->
-    <string name="md_rule">Horizontal rule</string>
+    <string name="md_rule">Horizontal Rule</string>
 
     <!-- ===== EPUB reader ===== -->
     <!-- Title shown for an EPUB that has no title and no file name. -->
@@ -1167,11 +1165,11 @@
     <!-- Title of the sheet that lists the chapters. -->
     <string name="epub_contents">Contents</string>
     <!-- Accessibility label of the previous chapter button. -->
-    <string name="epub_prev_chapter">Previous chapter</string>
+    <string name="epub_prev_chapter">Previous Chapter</string>
     <!-- Accessibility label of the button that opens the list of chapters. -->
-    <string name="epub_toc">Table of contents</string>
+    <string name="epub_toc">Table of Contents</string>
     <!-- Accessibility label of the next chapter button. -->
-    <string name="epub_next_chapter">Next chapter</string>
+    <string name="epub_next_chapter">Next Chapter</string>
     <!-- Chapter counter: the chapter on screen and the number of chapters. -->
     <string name="epub_counter">%1$d / %2$d</string>
     <!-- Shown in the Markdown preview in place of a picture that is a web address, because the app never goes online. The picture description may follow after a colon. -->
@@ -1179,7 +1177,7 @@
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->
-    <string name="pdf_default_font">Default font</string>
+    <string name="pdf_default_font">Default Font</string>
     <!-- A font name and its size in a list, for example Arial, 11 pt. -->
     <string name="pdf_font_and_size">%1$s, %2$s</string>
 </resources>

@@ -444,7 +444,6 @@
     <string name="word_numbered_list">Рӯйхати рақамдор</string>
     <string name="word_indent_more">Калон кардани ақибнишинӣ</string>
     <string name="word_indent_less">Хурд кардани ақибнишинӣ</string>
-    <string name="word_status_page">Саҳифаи 1 аз 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d блок</item>
     </plurals>

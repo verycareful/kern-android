@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Дугаарласан жагсаалт</string>
     <string name="word_indent_more">Догол нэмэх</string>
     <string name="word_indent_less">Догол багасгах</string>
-    <string name="word_status_page">Хуудас 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d блок</item>
         <item quantity="other">%1$d блок</item>

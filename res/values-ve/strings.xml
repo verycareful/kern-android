@@ -465,7 +465,6 @@
     <string name="word_numbered_list">Mutevhe wa nomboro</string>
     <string name="word_indent_more">Engedza u dzhena</string>
     <string name="word_indent_less">Fhungudza u dzhena</string>
-    <string name="word_status_page">Peji 1 kha 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">bloko ya %1$d</item>
         <item quantity="other">dzibloko dza %1$d</item>

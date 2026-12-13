@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Nummerdatud loend</string>
     <string name="word_indent_more">Suurenda taanet</string>
     <string name="word_indent_less">Vähenda taanet</string>
-    <string name="word_status_page">Leht 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d plokk</item>
         <item quantity="other">%1$d plokki</item>

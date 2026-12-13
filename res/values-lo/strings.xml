@@ -445,7 +445,6 @@
     <string name="word_numbered_list">ລາຍການມີເລກ</string>
     <string name="word_indent_more">ເພີ່ມການຍັບເຂົ້າ</string>
     <string name="word_indent_less">ຫຼຸດການຍັບເຂົ້າ</string>
-    <string name="word_status_page">ໜ້າ 1 ຈາກ 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d ບລັອກ</item>
     </plurals>

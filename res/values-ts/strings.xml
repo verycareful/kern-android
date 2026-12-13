@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Nxaxamelo lowu nga ni tinomboro</string>
     <string name="word_indent_more">Engetela ku nghena</string>
     <string name="word_indent_less">Hunguta ku nghena</string>
-    <string name="word_status_page">Pheji 1 eka 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">bloko ra %1$d</item>
         <item quantity="other">tibloko ta %1$d</item>

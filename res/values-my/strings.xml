@@ -444,7 +444,6 @@
     <string name="word_numbered_list">နံပါတ်စဉ်စာရင်း</string>
     <string name="word_indent_more">ဆုတ်ကွက် တိုးရန်</string>
     <string name="word_indent_less">ဆုတ်ကွက် လျှော့ရန်</string>
-    <string name="word_status_page">စာမျက်နှာ 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">ဘလောက် %1$d ခု</item>
     </plurals>

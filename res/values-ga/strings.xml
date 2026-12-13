@@ -508,7 +508,6 @@
     <string name="word_numbered_list">Liosta uimhrithe</string>
     <string name="word_indent_more">Méadaigh an eangú</string>
     <string name="word_indent_less">Laghdaigh an eangú</string>
-    <string name="word_status_page">Leathanach 1 as 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">Bloic: %1$d</item>
         <item quantity="two">Bloic: %1$d</item>

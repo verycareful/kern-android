@@ -449,7 +449,6 @@
     <string name="word_numbered_list">Lista papapy</string>
     <string name="word_indent_more">Emoakãhetave sangría</string>
     <string name="word_indent_less">Emomichĩ sangría</string>
-    <string name="word_status_page">Kuatiarogue 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d bloque</item>
     </plurals>

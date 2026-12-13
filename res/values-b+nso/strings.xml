@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Lenaneo la dinomoro</string>
     <string name="word_indent_more">Oketša go tsena</string>
     <string name="word_indent_less">Fokotša go tsena</string>
-    <string name="word_status_page">Letlakala 1 go 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d legato</item>
         <item quantity="other">%1$d dikgato</item>

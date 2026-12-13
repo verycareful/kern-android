@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Нөмірленген тізім</string>
     <string name="word_indent_more">Шегіністі үлкейту</string>
     <string name="word_indent_less">Шегіністі кішірейту</string>
-    <string name="word_status_page">1-бет, барлығы 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d блок</item>
         <item quantity="other">%1$d блок</item>

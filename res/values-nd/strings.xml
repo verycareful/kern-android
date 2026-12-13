@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Uhlu olunamanombolo</string>
     <string name="word_indent_more">Khulisa ukungena</string>
     <string name="word_indent_less">Nciphisa ukungena</string>
-    <string name="word_status_page">Ikhasi 1 kwali-1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d ibhulokhi</item>
         <item quantity="other">%1$d amabhulokhi</item>

@@ -445,7 +445,6 @@
     <string name="word_numbered_list">نؤمره‌لی سیاهی</string>
     <string name="word_indent_more">گیرینتینی آرتیر</string>
     <string name="word_indent_less">گیرینتینی آزالت</string>
-    <string name="word_status_page">صفحه 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d بلوک</item>
     </plurals>

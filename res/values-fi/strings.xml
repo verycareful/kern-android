@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Numeroitu luettelo</string>
     <string name="word_indent_more">Suurenna sisennystä</string>
     <string name="word_indent_less">Pienennä sisennystä</string>
-    <string name="word_status_page">Sivu 1 / 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d lohko</item>
         <item quantity="other">%1$d lohkoa</item>

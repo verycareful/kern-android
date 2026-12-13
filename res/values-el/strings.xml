@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Αριθμημένη λίστα</string>
     <string name="word_indent_more">Αύξηση εσοχής</string>
     <string name="word_indent_less">Μείωση εσοχής</string>
-    <string name="word_status_page">Σελίδα 1 από 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d μπλοκ</item>
         <item quantity="other">%1$d μπλοκ</item>

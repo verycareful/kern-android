@@ -460,7 +460,6 @@
     <string name="word_numbered_list">لیستی ژمارەدار</string>
     <string name="word_indent_more">زیادکردنی بۆشایی سەرەتا</string>
     <string name="word_indent_less">کەمکردنەوەی بۆشایی سەرەتا</string>
-    <string name="word_status_page">لاپەڕە 1 لە 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d بلۆک</item>
         <item quantity="other">%1$d بلۆک</item>

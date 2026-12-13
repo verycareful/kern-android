@@ -476,7 +476,6 @@
     <string name="word_numbered_list">Llista numerada</string>
     <string name="word_indent_more">Augmenta el sagnat</string>
     <string name="word_indent_less">Redueix el sagnat</string>
-    <string name="word_status_page">Pàgina 1 de 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d bloc</item>
         <item quantity="many">%1$d de blocs</item>

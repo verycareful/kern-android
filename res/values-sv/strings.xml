@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Numrerad lista</string>
     <string name="word_indent_more">Öka indrag</string>
     <string name="word_indent_less">Minska indrag</string>
-    <string name="word_status_page">Sida 1 av 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d block</item>
         <item quantity="other">%1$d block</item>

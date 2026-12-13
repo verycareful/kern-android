@@ -476,7 +476,6 @@
     <string name="word_numbered_list">רשימה ממוספרת</string>
     <string name="word_indent_more">הגדל כניסה</string>
     <string name="word_indent_less">הקטן כניסה</string>
-    <string name="word_status_page">עמוד 1 מתוך 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">בלוק אחד</item>
         <item quantity="two">שני בלוקים</item>

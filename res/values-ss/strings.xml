@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Luhlu lwetinombolo</string>
     <string name="word_indent_more">Khulisa kungena</string>
     <string name="word_indent_less">Nciphisa kungena</string>
-    <string name="word_status_page">Likhasi 1 kwelilodvwa</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d sigaba</item>
         <item quantity="other">%1$d tigaba</item>

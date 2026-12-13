@@ -444,7 +444,6 @@
     <string name="word_numbered_list">編號清單</string>
     <string name="word_indent_more">增加縮排</string>
     <string name="word_indent_less">減少縮排</string>
-    <string name="word_status_page">第 1 頁，共 1 頁</string>
     <plurals name="word_status_blocks">
         <item quantity="other">%1$d 個區塊</item>
     </plurals>

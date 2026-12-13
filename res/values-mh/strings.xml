@@ -449,7 +449,6 @@
     <string name="word_numbered_list">Numbered list</string>
     <string name="word_indent_more">Kōkkar indent</string>
     <string name="word_indent_less">Kōjjidik indent</string>
-    <string name="word_status_page">Peij 1 jen 1</string>
     <plurals name="word_status_blocks">
         <item quantity="other">block %1$d</item>
     </plurals>

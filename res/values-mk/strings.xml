@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Нумериран список</string>
     <string name="word_indent_more">Зголеми вовлекување</string>
     <string name="word_indent_less">Намали вовлекување</string>
-    <string name="word_status_page">Страница 1 од 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d блок</item>
         <item quantity="other">%1$d блока</item>

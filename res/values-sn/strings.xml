@@ -461,7 +461,6 @@
     <string name="word_numbered_list">Runyorwa rune nhamba</string>
     <string name="word_indent_more">Wedzera indent</string>
     <string name="word_indent_less">Deredza indent</string>
-    <string name="word_status_page">Peji 1 pa1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">mabhuroko: %1$d</item>
         <item quantity="other">mabhuroko: %1$d</item>

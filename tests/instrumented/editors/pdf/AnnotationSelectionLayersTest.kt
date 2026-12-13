@@ -100,7 +100,7 @@ class AnnotationSelectionLayersTest {
         show { SelectionBar(vm) }
         compose.onNodeWithText("Note").assertIsDisplayed()
         compose.onNodeWithText("Check this").assertIsDisplayed()
-        compose.onNodeWithText("Edit text").assertIsDisplayed()
+        compose.onNodeWithText("Edit Text").assertIsDisplayed()
         compose.onNodeWithText("Delete").assertIsDisplayed()
         compose.onNodeWithText("Close").assertIsDisplayed()
         compose.onNodeWithContentDescription("Yellow, chosen").assertIsDisplayed()
@@ -143,7 +143,7 @@ class AnnotationSelectionLayersTest {
     @Test
     fun edit_text_asks_with_the_old_text() {
         show { SelectionBar(vm) }
-        compose.onNodeWithText("Edit text").performClick()
+        compose.onNodeWithText("Edit Text").performClick()
         compose.waitForIdle()
         assertEquals("Check this", vm.noteRequest!!.initial)
     }

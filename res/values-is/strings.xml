@@ -460,7 +460,6 @@
     <string name="word_numbered_list">Tölusettur listi</string>
     <string name="word_indent_more">Auka inndrátt</string>
     <string name="word_indent_less">Minnka inndrátt</string>
-    <string name="word_status_page">Síða 1 af 1</string>
     <plurals name="word_status_blocks">
         <item quantity="one">%1$d blokk</item>
         <item quantity="other">%1$d blokkir</item>

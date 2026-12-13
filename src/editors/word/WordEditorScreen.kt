@@ -297,7 +297,6 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                 }
                 Text(
                     listOf(
-                        stringResource(R.string.word_status_page),
                         pluralStringResource(R.plurals.word_status_blocks, vm.blocks.size, vm.blocks.size),
                         pluralStringResource(R.plurals.word_status_words, vm.totalWordCount, vm.totalWordCount),
                         pluralStringResource(R.plurals.word_status_chars, vm.totalCharCount, vm.totalCharCount),
