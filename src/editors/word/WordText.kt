@@ -73,7 +73,6 @@ internal object WordText {
             strike = WordXml.isOn(properties, "strike"),
             sizePt = halfPoints?.takeIf { it > 0f }?.div(2f),
             colorHex = value("color")?.takeIf { it.isNotBlank() && !it.equals("auto", ignoreCase = true) }?.uppercase(),
-            fontFamily = value("rFonts", "ascii") ?: value("rFonts", "hAnsi"),
             linkUrl = linkOf(run),
         )
     }
@@ -349,13 +348,6 @@ internal object WordText {
         if (from.colorHex != to.colorHex) {
             WordXml.removeProperty(properties, "color")
             to.colorHex?.let { WordXml.setAttribute(WordXml.property(properties, "color"), "val", it) }
-        }
-        if (from.fontFamily != to.fontFamily) {
-            val fonts = WordXml.property(properties, "rFonts")
-            for (slot in listOf("ascii", "hAnsi", "cs")) {
-                val family = to.fontFamily
-                if (family == null) WordXml.removeAttribute(fonts, slot) else WordXml.setAttribute(fonts, slot, family)
-            }
         }
     }
 }

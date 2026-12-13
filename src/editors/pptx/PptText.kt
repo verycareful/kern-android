@@ -48,10 +48,8 @@ internal object PptText {
 
     private val LINKS = setOf("hlinkClick", "hlinkMouseOver")
 
-    /** What the schema puts before a run's fill, and before its `latin` font. */
+    /** What the schema puts before a run's fill. */
     private val BEFORE_FILL = setOf("ln")
-    private val BEFORE_LATIN =
-        BEFORE_FILL + FILLS + setOf("effectLst", "effectDag", "highlight", "uLnTx", "uLn", "uFillTx", "uFill")
 
     /** An `a:r`, `a:br` or `a:fld`, with the style it is shown in. */
     private class Run(val element: Element, val style: PptDocument.RunStyle) {
@@ -153,7 +151,7 @@ internal object PptText {
             }
         }
         val tokens = runs.flatMap { run ->
-            codePoints(run.text).map { Token(if (it == "\n" && run.lineBreak) LINE_BREAK else it, run.style) }
+            codePoints(run.text).map { Token(if (it == "\n" && run.lineBreak) LINE_BREAK else it, written(run.style)) }
         }
         val kept = wholeParagraphs(atoms, commonTokens(atoms.map { it.key }, tokens.map { it.key }))
 
@@ -170,6 +168,12 @@ internal object PptText {
             direction?.let { properties.setAttribute("rtl", if (it) "1" else "0") }
         }
     }
+
+    /**
+     * What a save writes of [style]. A run keeps the typefaces the file gives it, so the one
+     * shown is left out: text differing only in it stays one run.
+     */
+    private fun written(style: PptDocument.RunStyle) = style.copy(fontFamily = null)
 
     /**
      * [kept] with each deletion moved, where the text allows it, to end with a paragraph end.
@@ -321,7 +325,7 @@ internal object PptText {
             }
             item as Piece
             val run = item.run
-            val base = run?.style ?: source.emptyStyle
+            val base = written(run?.style ?: source.emptyStyle)
 
             if (item.raw.isEmpty() || item.raw == LINE_BREAK) {
                 val element = if (item.atom != null) run!!.element else newRun(paragraph, "br", run, source, item.keepsLink)
@@ -465,14 +469,6 @@ internal object PptText {
         if (from.colorHex != to.colorHex) {
             for (fill in elements(properties)) if (fill.namespaceURI == A && fill.localName in FILLS) properties.removeChild(fill)
             to.colorHex?.let { insertAfterAll(properties, solidFill(properties, it), BEFORE_FILL) }
-        }
-        if (from.fontFamily != to.fontFamily) {
-            child(properties, "latin")?.let { properties.removeChild(it) }
-            to.fontFamily?.let { family ->
-                val latin = create(properties, "latin")
-                latin.setAttribute("typeface", family)
-                insertAfterAll(properties, latin, BEFORE_LATIN)
-            }
         }
     }
 

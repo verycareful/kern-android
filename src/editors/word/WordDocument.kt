@@ -44,6 +44,7 @@ object WordDocument {
 
     /**
      * Character-level formatting for a run. Null fields inherit the paragraph / style default.
+     * A run's fonts are not part of it: a save leaves them as the file has them.
      */
     data class RunStyle(
         val bold: Boolean = false,
@@ -52,7 +53,6 @@ object WordDocument {
         val strike: Boolean = false,
         val sizePt: Float? = null,
         val colorHex: String? = null,
-        val fontFamily: String? = null,
         val linkUrl: String? = null,
     )
 

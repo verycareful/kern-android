@@ -57,6 +57,7 @@ object PptDocument {
         val underline: Boolean = false,
         val sizePt: Float? = null,
         val colorHex: String? = null,
+        /** For the preview only; a save leaves each run's typefaces as the file has them. */
         val fontFamily: String? = null,
     )
 

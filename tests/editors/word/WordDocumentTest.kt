@@ -696,4 +696,46 @@ class WordDocumentTest {
             assertTrue("formatting still copied", Regex("<w:b/>").findAll(saved).count() == 2)
         }
     }
+
+    /** `one ` with the run properties [first], then `two` with [second]. */
+    private fun twoRuns(first: String, second: String) = docx(
+        "<w:p><w:r>$first<w:t xml:space=\"preserve\">one </w:t></w:r><w:r>$second<w:t>two</w:t></w:r></w:p>",
+    )
+
+    /** [original] saved after the editor's text field has reported [after] as its first paragraph. */
+    private fun typed(original: ByteArray, after: String): String {
+        val before = WordRichText.toAnnotated(paragraphs(original)[0].runs)
+        val runs = WordRichText.toRuns(WordRichText.mergeEdit(before, after))
+        return body(WordDocument.applyEditsAndSerialize(original, edits = mapOf(0 to runs)))
+    }
+
+    private fun fonts(attributes: String) = "<w:rPr><w:rFonts $attributes/></w:rPr>"
+
+    private fun named(name: String, eastAsia: String) =
+        fonts("w:ascii=\"$name\" w:hAnsi=\"$name\" w:eastAsia=\"$eastAsia\" w:cs=\"$name\"")
+
+    private val themeFonts = fonts(
+        "w:asciiTheme=\"majorHAnsi\" w:hAnsiTheme=\"majorHAnsi\" w:eastAsiaTheme=\"majorEastAsia\" w:cstheme=\"majorBidi\"",
+    )
+
+    /** Typing over `two` keeps the fonts of both runs exactly as [first] and [second] have them. */
+    private fun assertTypingKeepsFonts(first: String, second: String) {
+        val saved = typed(twoRuns(first, second), "one 三x")
+        assertEquals(body(twoRuns(first, second)).replace("<w:t>two</w:t>", "<w:t xml:space=\"preserve\">三x</w:t>"), saved)
+    }
+
+    @Test
+    fun typedOverText_keepsAllFourFontSlotsOfTheRunItReplaces() =
+        assertTypingKeepsFonts(named("Arial", "MS Mincho"), named("Courier New", "SimSun"))
+
+    @Test
+    fun typedOverThemeFontText_addsNoNamedFontBesideTheThemeOnes() =
+        assertTypingKeepsFonts(named("Arial", "MS Mincho"), themeFonts)
+
+    @Test
+    fun typedAfterThemeFontText_leavesTheNamedFontsOfTheReplacedRun() =
+        assertTypingKeepsFonts(themeFonts, named("Courier New", "SimSun"))
+
+    @Test
+    fun typedOverTextWithNoRunProperties_addsNone() = assertTypingKeepsFonts(named("Arial", "MS Mincho"), "")
 }
