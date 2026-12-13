@@ -3,8 +3,10 @@ package dev.kern.editors.pdf
 import android.graphics.Color
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.kern.pdfbridge.PdfLeftOut
 import java.io.File
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -45,9 +47,11 @@ class PdfNonEmbeddedFontInstrumentedTest {
         PdfEditSession.create(File(dir, "sessions/session"), FileDocumentTarget(pdf)) { "D:20261208120000+05'30'" }
             .use { session ->
                 // One pixel per point. `page 1` starts 20 points from the left, its baseline 40 from the top.
-                val page = session.render(0, TestPdfs.WIDTH)
+                val render = session.render(0, TestPdfs.WIDTH)
+                val page = render.bitmap
                 val inked = (20 until 120).sumOf { x -> (16 until 48).count { y -> Color.red(page.getPixel(x, y)) < 128 } }
                 assertTrue("$baseFont drew $inked dark pixels", inked > MIN_INKED_PIXELS)
+                assertEquals("$baseFont left text out", emptyList<PdfLeftOut>(), render.leftOut)
             }
     }
 

@@ -11,6 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.i18n.UiText
 
 /**
  * Reorder, rotate and delete through the ViewModel, saved to the file and read back from disk.
@@ -61,7 +62,7 @@ class OrganisePagesInstrumentedTest {
     }
 
     private fun save() {
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> result = ok to message } }
         await("the save") { result != null }
         assertEquals(true to null, result)

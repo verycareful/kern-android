@@ -1,5 +1,6 @@
 package dev.kern.shared.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,15 +24,27 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.asString
+import dev.kern.i18n.uiText
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
+
+/** What a typed number counts, with the wording for each. */
+enum class PageUnit(@StringRes val title: Int, @StringRes val none: Int, @StringRes val enter: Int) {
+    Page(R.string.go_to_page_title, R.string.go_to_page_none, R.string.go_to_page_enter),
+    Slide(R.string.go_to_slide_title, R.string.go_to_slide_none, R.string.go_to_slide_enter),
+    Chapter(R.string.go_to_chapter_title, R.string.go_to_chapter_none, R.string.go_to_chapter_enter),
+}
 
 /** Reading a typed page number against the number of pages there are. */
 object PageNumber {
@@ -42,18 +55,18 @@ object PageNumber {
     data class Index(val index: Int) : Parsed
 
     /** Input that names no page, with the [message] to show under the field. */
-    data class Invalid(val message: String) : Parsed
+    data class Invalid(val message: UiText) : Parsed
 
     /**
-     * Reads [input] as a one-based number of a [unit] ("page", "slide", "chapter")
-     * out of [total]. Surrounding spaces are ignored.
+     * Reads [input] as a one-based number of a [unit] out of [total]. Surrounding
+     * spaces are ignored.
      */
-    fun parse(input: String, total: Int, unit: String): Parsed {
+    fun parse(input: String, total: Int, unit: PageUnit): Parsed {
         val text = input.trim()
-        val range = "Enter a number from 1 to $total"
+        val range = uiText(R.string.go_to_range, total)
         return when {
-            total <= 0 -> Invalid("There is no $unit to go to")
-            text.isEmpty() -> Invalid("Enter a $unit number")
+            total <= 0 -> Invalid(uiText(unit.none))
+            text.isEmpty() -> Invalid(uiText(unit.enter))
             !text.all { it in '0'..'9' } -> Invalid(range)
             else -> {
                 val number = text.toIntOrNull()
@@ -71,7 +84,7 @@ object PageNumber {
  */
 @Composable
 fun GoToPageDialog(
-    unit: String,
+    unit: PageUnit,
     current: Int,
     total: Int,
     onDismiss: () -> Unit,
@@ -79,7 +92,7 @@ fun GoToPageDialog(
 ) {
     val colors = KernTheme.colors
     var input by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<UiText?>(null) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -93,10 +106,10 @@ fun GoToPageDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.surface,
-        title = { Text("Go to $unit") },
+        title = { Text(stringResource(unit.title)) },
         text = {
             Column {
-                Text("1 to $total", style = KernType.body, color = colors.textMid)
+                Text(stringResource(R.string.go_to_hint_range, total), style = KernType.body, color = colors.textMid)
                 Box(
                     modifier = Modifier
                         .padding(top = 8.dp)
@@ -120,15 +133,15 @@ fun GoToPageDialog(
                     )
                 }
                 error?.let { message ->
-                    Text(message, style = KernType.caption, color = colors.danger, modifier = Modifier.padding(top = 8.dp))
+                    Text(message.asString(), style = KernType.caption, color = colors.danger, modifier = Modifier.padding(top = 8.dp))
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { submit() }) { Text("Go", color = colors.accent) }
+            TextButton(onClick = { submit() }) { Text(stringResource(R.string.go_to_go), color = colors.accent) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel", color = colors.textMid) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = colors.textMid) }
         },
     )
 }

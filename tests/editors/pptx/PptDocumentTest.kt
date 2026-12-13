@@ -28,6 +28,8 @@ import org.openxmlformats.schemas.drawingml.x2006.main.STTextAlignType
 import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.openxmlformats.schemas.presentationml.x2006.main.CTShape
 import org.openxmlformats.schemas.presentationml.x2006.main.STPlaceholderType
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 class PptDocumentTest {
 
@@ -299,7 +301,7 @@ class PptDocumentTest {
         assertFalse(picture.fillsShape)
         assertTrue(picture.bytes.contentEquals(image))
         assertEquals(listOf(listOf("a", "b"), listOf("c", "d")), (decorations[1] as PptDocument.TableDecoration).rows)
-        assertEquals("Grouped shapes", (decorations[2] as PptDocument.UnsupportedDecoration).label)
+        assertEquals(uiText(R.string.ppt_unsupported_group), (decorations[2] as PptDocument.UnsupportedDecoration).label)
     }
 
     // PptText.write, through applyEditsAndSerialize
@@ -366,16 +368,72 @@ class PptDocumentTest {
     }
 
     @Test
-    fun richEdit_explicitSizeAndFontAreWritten() {
+    fun richEdit_explicitSizeIsWrittenAndNoFontIs() {
         val runs = listOf(ShapeRun("Sized", RunStyle(sizePt = 32f, fontFamily = "Georgia", italic = true, underline = true)))
         val out = PptDocument.applyEditsAndSerialize(richDeck(), richEdits = mapOf((0 to 0) to runs))
         val style = model(out).shapes[0].runs.single().style
         assertEquals(32f, style.sizePt)
-        assertEquals("Georgia", style.fontFamily)
         assertTrue(style.italic)
         assertTrue(style.underline)
         assertFalse(style.bold)
+        assertTrue(ctShapeAt(out, 0, 0).txBody.pList.flatMap { it.rList }.none { it.rPr.isSetLatin })
     }
+
+    /** One text box whose runs are `one ` and `two`, each with the latin, ea and cs typefaces given. */
+    private fun twoFontDeck(first: List<String>, second: List<String>): ByteArray {
+        val ppt = PptFixtures.themed()
+        val paragraph = ppt.createSlide().createTextBox().also { it.clearText() }.addNewTextParagraph()
+        for ((text, faces) in listOf("one " to first, "two" to second)) {
+            val run = paragraph.addNewTextRun().also { it.setText(text) }
+            val xml = run.xmlObject as CTRegularTextRun
+            val properties = xml.rPr ?: xml.addNewRPr()
+            val (latin, ea, cs) = faces
+            properties.addNewLatin().typeface = latin
+            properties.addNewEa().typeface = ea
+            properties.addNewCs().typeface = cs
+        }
+        return PptFixtures.bytesOf(ppt)
+    }
+
+    /** The latin, ea and cs typefaces of each run of the first shape, with the run's text. */
+    private fun faces(bytes: ByteArray): List<Pair<String, List<String?>>> =
+        ctShapeAt(bytes, 0, 0).txBody.pList.flatMap { it.rList }.map { run ->
+            run.t to listOf(run.rPr.latin?.typeface, run.rPr.ea?.typeface, run.rPr.cs?.typeface)
+        }
+
+    /** Typing over `two` leaves both runs the typefaces they had. */
+    private fun assertTypingKeepsFaces(first: List<String>, second: List<String>) {
+        val original = twoFontDeck(first, second)
+        val before = PptRichText.toAnnotated(model(original).shapes[0].runs)
+        val runs = PptRichText.toRuns(PptRichText.mergeEdit(before, "one \u4E09x"))
+        val saved = PptDocument.applyEditsAndSerialize(original, richEdits = mapOf((0 to 0) to runs))
+        assertEquals(listOf("one " to first, "\u4E09x" to second), faces(saved))
+    }
+
+    @Test
+    fun runsDifferingOnlyInTheShownFont_areNotSplit() {
+        val original = twoFontDeck(listOf("Arial", "MS Mincho", "Arial"), listOf("Courier New", "SimSun", "Courier New"))
+        val (first, second) = model(original).shapes[0].runs
+        val runs = listOf(
+            ShapeRun("on", first.style),
+            ShapeRun("e ", first.style.copy(fontFamily = "Georgia")),
+            second,
+        )
+        val saved = PptDocument.applyEditsAndSerialize(original, richEdits = mapOf((0 to 0) to runs))
+        assertEquals(listOf("one ", "two"), faces(saved).map { it.first })
+    }
+
+    @Test
+    fun typedOverText_keepsTheTypefacesOfTheRunItReplaces() = assertTypingKeepsFaces(
+        listOf("Arial", "MS Mincho", "Arial"),
+        listOf("Courier New", "SimSun", "Courier New"),
+    )
+
+    @Test
+    fun typedOverThemeFontText_keepsItsThemeReferences() = assertTypingKeepsFaces(
+        listOf("Arial", "MS Mincho", "Arial"),
+        listOf("+mj-lt", "+mj-ea", "+mj-cs"),
+    )
 
     @Test
     fun richEdit_readsBackAsTheRunsThatWereWritten() {

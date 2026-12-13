@@ -8,6 +8,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 class TextEditModelTest {
 
@@ -47,14 +51,16 @@ class TextEditModelTest {
             "SplitAcrossStreams", "StraddlesStreams", "UnterminatedTextObject", "StateChangedBeforeEnd",
         )
         val said = names.map { TextEditModel.refusal(it) }
-        assertTrue("no reason falls through to the unnamed sentence", said.none { it.startsWith("Kern cannot change this text") })
-        assertTrue(said.all { it.endsWith(".") })
+        assertTrue(
+            "no reason falls through to the unnamed sentence: $said",
+            said.all { it is UiText.Res && it.id != R.string.pdf_refusal_other && it.id != R.string.pdf_refusal_unknown },
+        )
     }
 
     @Test
     fun a_reason_the_app_does_not_know_is_passed_on_by_name() {
-        assertEquals("Kern cannot change this text (Brand New).", TextEditModel.refusal("Brand New"))
-        assertEquals("Kern cannot change this text.", TextEditModel.refusal(null))
+        assertEquals(uiText(R.string.pdf_refusal_other, uiVerbatim("Brand New")), TextEditModel.refusal("Brand New"))
+        assertEquals(uiText(R.string.pdf_refusal_unknown), TextEditModel.refusal(null))
     }
 
     @Test
@@ -76,7 +82,7 @@ class TextEditModelTest {
     @Test
     fun the_letter_no_font_has_is_named_from_the_engines_message() {
         assertEquals(
-            "No font on this device has the letter U+E000, so Kern cannot put it in this text.",
+            uiText(R.string.pdf_missing_letter, uiVerbatim("U+E000")),
             TextEditModel.missingLetter("the font has no glyph for U+E000"),
         )
         assertNull(TextEditModel.missingLetter("the file is damaged"))
@@ -86,18 +92,30 @@ class TextEditModelTest {
     @Test
     fun a_fonts_problem_is_told_with_its_reason() {
         assertEquals(
-            "Kern could not read the fonts of this device (no access). Text can be changed only with letters its own font has.",
-            TextEditModel.fontsProblemMessage("no access"),
+            uiText(R.string.pdf_fonts_problem, uiVerbatim("no access")),
+            TextEditModel.fontsProblemMessage(uiVerbatim("no access")),
         )
     }
 
     @Test
-    fun the_notes_of_an_edit_become_one_message_with_capital_letters() {
+    fun the_notes_of_an_edit_become_one_message_a_line_each() {
         assertNull(TextEditModel.noteFor(emptyList()))
         assertEquals(
-            "Substitute font used for: Arial (sans)\nSubstitute font used for: Times (serif)",
-            TextEditModel.noteFor(listOf("substitute font used for: Arial (sans)", "substitute font used for: Times (serif)")),
+            UiText.Lines(
+                listOf(
+                    uiText(R.string.pdf_note_substitute_font, uiVerbatim("Arial"), uiVerbatim("Noto Sans")),
+                    uiText(R.string.pdf_note_substitute_font, uiVerbatim("Times (Bold)"), uiVerbatim("Noto Serif")),
+                ),
+            ),
+            TextEditModel.noteFor(
+                listOf("substitute font used for: Arial (Noto Sans)", "substitute font used for: Times (Bold) (Noto Serif)"),
+            ),
         )
+    }
+
+    @Test
+    fun a_note_kern_does_not_know_is_shown_as_the_engine_wrote_it() {
+        assertEquals(UiText.Lines(listOf(uiVerbatim("something new"))), TextEditModel.noteFor(listOf("something new")))
     }
 
     @Test
@@ -148,16 +166,16 @@ class TextEditModelTest {
 
     @Test
     fun sizes_are_shown_whole_or_to_a_tenth() {
-        assertEquals("11 pt", TextEditModel.sizeLabel(11.0))
-        assertEquals("10.5 pt", TextEditModel.sizeLabel(10.5))
-        assertEquals("12 pt", TextEditModel.sizeLabel(11.998))
+        assertEquals(uiText(R.string.fmt_font_size_pt, 11), TextEditModel.sizeLabel(11.0))
+        assertEquals(uiText(R.string.fmt_font_size_pt_decimal, 10.5), TextEditModel.sizeLabel(10.5))
+        assertEquals(uiText(R.string.fmt_font_size_pt, 12), TextEditModel.sizeLabel(11.998))
     }
 
     @Test
     fun the_font_chip_names_the_followed_font_or_the_default_on_an_empty_page() {
         val font = PdfPageFont("ABCDEF+Arial", true, 11.0, PdfColour(0.0, 0.0, 0.0), listOf(0), 10, true)
-        assertEquals("Arial", TextEditModel.fontLabel(font))
-        assertEquals(TextEditModel.EMPTY_PAGE_FACE, TextEditModel.fontLabel(null))
+        assertEquals(uiVerbatim("Arial"), TextEditModel.fontLabel(font))
+        assertEquals(uiText(R.string.pdf_default_font), TextEditModel.fontLabel(null))
     }
 
     @Test
@@ -177,7 +195,6 @@ class TextEditModelTest {
 
     @Test
     fun a_text_drawn_as_pictures_of_letters_is_said_so_in_plain_words() {
-        val said = TextEditModel.refusal("Type3Font")
-        assertTrue(said, said.contains("Type 3") && said.contains("pictures of letters"))
+        assertEquals(uiText(R.string.pdf_refusal_type3), TextEditModel.refusal("Type3Font"))
     }
 }

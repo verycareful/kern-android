@@ -6,6 +6,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.GridEditorScreen
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun CsvEditorScreen(
@@ -15,7 +17,7 @@ fun CsvEditorScreen(
     LaunchedEffect(filePath) { vm.start(filePath) }
 
     GridEditorScreen(
-        title = vm.fileName.ifBlank { "CSV" },
+        title = vm.fileName.ifBlank { stringResource(R.string.format_csv) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,

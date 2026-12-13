@@ -62,6 +62,10 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.asString
+import dev.kern.shared.ui.AppDirection
 
 /**
  * The layer over a page while its text is being changed: every block of text outlined, the ones that can
@@ -149,18 +153,20 @@ private fun NewTextField(
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = (WIDTH_HANDLE_WIDTH / 2).dp).focusRequester(focus),
             )
-            SideHandle("Move the new text", Alignment.CenterStart, pageWidthPx) { dx -> vm.moveNewTextBy(dx / pageWidthPx) }
-            SideHandle("Width of the new text", Alignment.CenterEnd, pageWidthPx) { dx ->
+            SideHandle(stringResource(R.string.pdf_text_handle_move_new), Alignment.CenterStart, pageWidthPx) { dx -> vm.moveNewTextBy(dx / pageWidthPx) }
+            SideHandle(stringResource(R.string.pdf_text_handle_width_new), Alignment.CenterEnd, pageWidthPx) { dx ->
                 dragged += dx / pageWidthPx
                 vm.resizeNewText(dragged)
             }
         }
-        Row(
-            Modifier.background(colors.surface, RoundedCornerShape(KernRadius.innerSmall)).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            FontChip(vm, edit)
-            SizeChip(vm, edit)
+        AppDirection {
+            Row(
+                Modifier.background(colors.surface, RoundedCornerShape(KernRadius.innerSmall)).padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FontChip(vm, edit)
+                SizeChip(vm, edit)
+            }
         }
     }
     // The bar over the foot of the page is not part of the field; scrolling the field into view leaves room for it.
@@ -174,13 +180,13 @@ private fun FontChip(vm: PdfEditorViewModel, edit: PdfEditorViewModel.NewText) {
     val colors = KernTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
-        BarChip(TextEditModel.fontLabel(edit.font), selected = false, enabled = edit.fonts.fonts.size > 1) { open = true }
+        BarChip(TextEditModel.fontLabel(edit.font).asString(), selected = false, enabled = edit.fonts.fonts.size > 1) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surface) {
             for (font in edit.fonts.fonts) {
                 DropdownMenuItem(
                     text = {
                         Text(
-                            "${TextEditModel.fontName(font.font)}, ${TextEditModel.sizeLabel(font.size)}",
+                            stringResource(R.string.pdf_font_and_size, TextEditModel.fontName(font.font), TextEditModel.sizeLabel(font.size).asString()),
                             color = if (font == edit.font) colors.accent else colors.text,
                         )
                     },
@@ -197,12 +203,12 @@ private fun SizeChip(vm: PdfEditorViewModel, edit: PdfEditorViewModel.NewText) {
     val colors = KernTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
-        BarChip(TextEditModel.sizeLabel(edit.effectiveSize), selected = false) { open = true }
+        BarChip(TextEditModel.sizeLabel(edit.effectiveSize).asString(), selected = false) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surface) {
             for (size in TextEditModel.SIZES) {
                 DropdownMenuItem(
                     text = {
-                        Text(TextEditModel.sizeLabel(size), color = if (size == edit.effectiveSize) colors.accent else colors.text)
+                        Text(TextEditModel.sizeLabel(size).asString(), color = if (size == edit.effectiveSize) colors.accent else colors.text)
                     },
                     onClick = { open = false; vm.chooseNewTextSize(size) },
                 )
@@ -296,8 +302,8 @@ private fun TextEditField(
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = (WIDTH_HANDLE_WIDTH / 2).dp).focusRequester(focus),
             )
-            SideHandle("Move the text box", Alignment.CenterStart, pageWidthPx) { dx -> vm.moveTextEditBy(dx / pageWidthPx) }
-            SideHandle("Width of the text box", Alignment.CenterEnd, pageWidthPx) { dx ->
+            SideHandle(stringResource(R.string.pdf_text_handle_move), Alignment.CenterStart, pageWidthPx) { dx -> vm.moveTextEditBy(dx / pageWidthPx) }
+            SideHandle(stringResource(R.string.pdf_text_handle_width), Alignment.CenterEnd, pageWidthPx) { dx ->
                 dragged += dx / pageWidthPx
                 vm.resizeTextEdit(dragged)
             }

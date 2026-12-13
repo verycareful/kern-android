@@ -29,6 +29,11 @@ import androidx.compose.ui.unit.dp
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.theme.KernTheme
 import kotlinx.coroutines.launch
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.uiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.asString
 
 /**
  * Shared editor chrome: a titled top bar with save-state subtitle, back, Save, and
@@ -51,12 +56,12 @@ fun EditorChrome(
     title: String,
     dirty: Boolean,
     loading: Boolean,
-    error: String?,
+    error: UiText?,
     hue: Color,
-    onSave: (onResult: (Boolean, String?) -> Unit) -> Unit,
+    onSave: (onResult: (Boolean, UiText?) -> Unit) -> Unit,
     exportMimeType: String,
     exportFileName: String,
-    onExportToUri: (Uri, onResult: (Boolean, String?) -> Unit) -> Unit,
+    onExportToUri: (Uri, onResult: (Boolean, UiText?) -> Unit) -> Unit,
     toolbar: (@Composable () -> Unit)? = null,
     find: FindTarget? = null,
     showFindButton: Boolean = true,
@@ -65,18 +70,20 @@ fun EditorChrome(
 ) {
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
-    var errorDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var errorDialog by remember { mutableStateOf<Pair<UiText, UiText>?>(null) }
     val scope = rememberCoroutineScope()
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val colors = KernTheme.colors
+    val exportedText = stringResource(R.string.editor_exported)
+    val savedText = stringResource(R.string.editor_saved)
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(exportMimeType),
     ) { uri ->
         if (uri != null) {
             onExportToUri(uri) { ok, msg ->
-                if (ok) scope.launch { snackbar.showSnackbar("Exported") }
-                else errorDialog = "Export failed" to (msg ?: "Unknown error")
+                if (ok) scope.launch { snackbar.showSnackbar(exportedText) }
+                else errorDialog = uiText(R.string.editor_export_failed) to (msg ?: uiText(R.string.editor_unknown_error))
             }
         }
     }
@@ -90,7 +97,7 @@ fun EditorChrome(
                 title = title,
                 monoTitle = true,
                 formatColor = hue,
-                subtitle = if (dirty) "● Unsaved changes" else "Saved · on-device",
+                subtitle = stringResource(if (dirty) R.string.editor_unsaved_changes else R.string.editor_saved_on_device),
                 subtitleColor = if (dirty) colors.accent else null,
                 onBack = { backDispatcher?.onBackPressed() },
                 actions = {
@@ -98,17 +105,17 @@ fun EditorChrome(
                     if (showFindButton) find?.let { FindButton(it) }
                     KernIconButton(
                         KernIcons.Save,
-                        "Save",
+                        stringResource(R.string.editor_save),
                         onClick = {
                             onSave { ok, msg ->
-                                if (ok) scope.launch { snackbar.showSnackbar("Saved") }
-                                else errorDialog = "Save failed" to (msg ?: "This file is read-only. Use Export to save a copy.")
+                                if (ok) scope.launch { snackbar.showSnackbar(savedText) }
+                                else errorDialog = uiText(R.string.editor_save_failed) to (msg ?: uiText(R.string.editor_read_only))
                             }
                         },
                         enabled = dirty,
                         tint = if (dirty) colors.accent else null,
                     )
-                    KernIconButton(KernIcons.Download, "Export a copy", onClick = { exportLauncher.launch(exportFileName) })
+                    KernIconButton(KernIcons.Download, stringResource(R.string.editor_export_copy), onClick = { exportLauncher.launch(exportFileName) })
                 },
             )
             find?.let { FindBar(it) }
@@ -120,7 +127,7 @@ fun EditorChrome(
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.accent)
                 error != null -> Text(
-                    text = error,
+                    text = error.asString(),
                     modifier = Modifier.align(Alignment.Center).padding(24.dp),
                     color = colors.danger,
                 )
@@ -133,9 +140,9 @@ fun EditorChrome(
         AlertDialog(
             onDismissRequest = { errorDialog = null },
             containerColor = colors.surface,
-            title = { Text(dialogTitle) },
-            text = { Text(body) },
-            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text("OK", color = colors.accent) } },
+            title = { Text(dialogTitle.asString()) },
+            text = { Text(body.asString()) },
+            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text(stringResource(R.string.common_ok), color = colors.accent) } },
         )
     }
 }

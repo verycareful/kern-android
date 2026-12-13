@@ -5,6 +5,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /** The find bar's state: opening, toggles, stepping through matches, and segment search. */
 class FindStateTest {
@@ -124,11 +128,11 @@ class FindStateTest {
 
     @Test
     fun messages_readNaturally() {
-        assertEquals(FindMessage("Replaced 1 match", isError = false), FindMessages.replaced(1))
-        assertEquals(FindMessage("Replaced 4 matches", isError = false), FindMessages.replaced(4))
-        assertEquals(FindMessage("Deleted 1 match", isError = false), FindMessages.replaced(1, deleted = true))
-        assertEquals(FindMessage("Deleted 3 matches", isError = false), FindMessages.replaced(3, deleted = true))
-        assertEquals(FindMessage("No group 2", isError = true), FindMessages.failed(InvalidReplacementException("No group 2")))
+        assertEquals(FindMessage(uiQuantity(R.plurals.find_replaced, 1), isError = false), FindMessages.replaced(1))
+        assertEquals(FindMessage(uiQuantity(R.plurals.find_replaced, 4), isError = false), FindMessages.replaced(4))
+        assertEquals(FindMessage(uiQuantity(R.plurals.find_deleted, 1), isError = false), FindMessages.replaced(1, deleted = true))
+        assertEquals(FindMessage(uiQuantity(R.plurals.find_deleted, 3), isError = false), FindMessages.replaced(3, deleted = true))
+        assertEquals(FindMessage(uiVerbatim("No group 2"), isError = true), FindMessages.failed(InvalidReplacementException("No group 2")))
     }
 
     @Test

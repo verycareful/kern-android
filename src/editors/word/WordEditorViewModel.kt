@@ -26,6 +26,12 @@ import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * Word editor state with full rich-text character formatting, paragraph/list styles,
@@ -39,7 +45,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var dirty by mutableStateOf(false)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
 
     /** Body blocks in order. */
@@ -53,7 +59,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     val paraProps = mutableStateMapOf<Int, WordDocument.ParaProps>()
 
     /** Editable table cell states, keyed by block index. */
-    val tableStates = mutableStateMapOf<Int, List<List<String>>>()
+    val tableStates = mutableStateMapOf<Int, WordDocument.TableEdit>()
 
     var focusedIndex by mutableStateOf<Int?>(null)
         private set
@@ -70,7 +76,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private data class Snapshot(
         val fields: Map<Int, TextFieldValue>,
         val paraProps: Map<Int, WordDocument.ParaProps>,
-        val tableStates: Map<Int, List<List<String>>>,
+        val tableStates: Map<Int, WordDocument.TableEdit>,
     )
 
     private val undoStack = ArrayDeque<Snapshot>()
@@ -106,7 +112,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         blocks.forEachIndexed { i, block ->
             when (block) {
                 is WordDocument.ParagraphBlock -> yield(WordSpot(i) to (fields[i]?.text ?: block.text))
-                is WordDocument.TableBlock -> (tableStates[i] ?: block.rows).forEachIndexed { r, row ->
+                is WordDocument.TableBlock -> (tableStates[i]?.rows ?: block.rows).forEachIndexed { r, row ->
                     row.forEachIndexed { c, cell -> yield(WordSpot(i, r, c) to cell) }
                 }
                 WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
@@ -125,7 +131,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     count += countWords(t)
                 }
                 is WordDocument.TableBlock -> {
-                    val grid = tableStates[i] ?: block.rows
+                    val grid = tableStates[i]?.rows ?: block.rows
                     grid.forEach { row -> row.forEach { cell -> count += countWords(cell) } }
                 }
                 WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
@@ -143,7 +149,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     count += t.length
                 }
                 is WordDocument.TableBlock -> {
-                    val grid = tableStates[i] ?: block.rows
+                    val grid = tableStates[i]?.rows ?: block.rows
                     grid.forEach { row -> row.forEach { cell -> count += cell.length } }
                 }
                 WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
@@ -154,9 +160,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
-    private val edits = mutableMapOf<Int, List<WordDocument.Run>>()
-    private val paraPropOps = mutableMapOf<Int, WordDocument.ParaPropsUpdate>()
-    private val tableEdits = mutableMapOf<Int, List<List<String>>>()
     private var started = false
 
     fun start(routeArgument: String?) {
@@ -166,16 +169,19 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    Triple(DocumentIo.displayName(ctx, decoded), bytes, WordDocument.read(bytes))
+                    Triple(name, bytes, WordDocument.read(bytes))
                 }
             }
             result.onSuccess { (name, bytes, parsed) ->
@@ -194,14 +200,15 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                             }
                         }
                         is WordDocument.TableBlock -> {
-                            tableStates[i] = block.rows
+                            tableStates[i] = WordDocument.TableEdit.of(block.rows)
                         }
                         WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
                     }
                 }
                 loading = false
             }.onFailure {
-                error = it.message ?: "Could not open the document."
+                fileName = name
+                error = it.uiReason(uiText(R.string.open_failed_document))
                 loading = false
             }
         }
@@ -212,16 +219,13 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     fun onValueChange(index: Int, value: TextFieldValue) {
-        val previous = fields[index]
-        if (previous != null && previous.annotatedString.text != value.annotatedString.text) {
-            pushSnapshot()
-        }
-        fields[index] = value
+        val previous = fields[index] ?: return
+        val typed = previous.text != value.text
+        if (typed) pushSnapshot()
+        // The field reports plain text, so the styles are carried over from the previous value.
+        fields[index] = value.copy(annotatedString = WordRichText.mergeEdit(previous.annotatedString, value.text))
         focusedIndex = index
-        if (previous == null || previous.annotatedString != value.annotatedString) {
-            edits[index] = WordRichText.toRuns(value.annotatedString)
-            dirty = true
-        }
+        if (typed) dirty = true
     }
 
     fun canFormat(): Boolean {
@@ -289,7 +293,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         pushSnapshot()
         val updated = current.copy(kind = kind)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(kind = kind)
         dirty = true
     }
 
@@ -299,7 +302,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         pushSnapshot()
         val updated = current.copy(align = align)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(align = align)
         dirty = true
     }
 
@@ -310,7 +312,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val target = if (current.listType == WordDocument.ListType.BULLET) WordDocument.ListType.NONE else WordDocument.ListType.BULLET
         val updated = current.copy(listType = target)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(listType = target)
         dirty = true
     }
 
@@ -321,7 +322,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val target = if (current.listType == WordDocument.ListType.NUMBER) WordDocument.ListType.NONE else WordDocument.ListType.NUMBER
         val updated = current.copy(listType = target)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(listType = target)
         dirty = true
     }
 
@@ -332,7 +332,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val newIndent = current.indentTwips + 360 // 0.25 in
         val updated = current.copy(indentTwips = newIndent)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(indentTwips = newIndent)
         dirty = true
     }
 
@@ -343,7 +342,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val newIndent = (current.indentTwips - 360).coerceAtLeast(0)
         val updated = current.copy(indentTwips = newIndent)
         paraProps[idx] = updated
-        paraPropOps[idx] = (paraPropOps[idx] ?: WordDocument.ParaPropsUpdate()).copy(indentTwips = newIndent)
         dirty = true
     }
 
@@ -351,145 +349,147 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     var activeTableBlockIndex by mutableStateOf<Int?>(null)
         private set
-    var activeTableData by mutableStateOf<List<List<String>>>(emptyList())
-        private set
+    private var activeTable by mutableStateOf<WordDocument.TableEdit?>(null)
+    val activeTableData: List<List<String>> get() = activeTable?.rows.orEmpty()
     var activeSelectedRow by mutableIntStateOf(0)
     var activeSelectedCol by mutableIntStateOf(0)
 
+    private val activeBlock: WordDocument.TableBlock?
+        get() = activeTableBlockIndex?.let { blocks.getOrNull(it) as? WordDocument.TableBlock }
+
+    /** Merged cells tie the table's structure; see [WordDocument.TableBlock]. */
+    val activeRowsLocked: Boolean get() = activeBlock?.rowsLocked == true
+    val activeColumnsLocked: Boolean get() = activeBlock?.columnsLocked == true
+
+    /** The first column of the table being edited is the rightmost one. */
+    val activeTableRightToLeft: Boolean get() = activeBlock?.rightToLeft == true
+
+    /** The grid columns the table being edited has, merged cells counted by their width. */
+    val activeColumnCount: Int get() = activeTable?.let { activeBlock?.columnCount(it) } ?: 0
+
+    fun activeCellSpan(row: Int, col: Int): Int = activeTable?.let { activeBlock?.spanOf(it, row, col) } ?: 1
+
+    fun activeColumnOf(row: Int, col: Int): Int = activeTable?.let { activeBlock?.columnOf(it, row, col) } ?: col
+
+    fun activeColumnsBefore(row: Int): Int = activeTable?.let { activeBlock?.columnsBefore(it, row) } ?: 0
+
+    fun isActiveCellRightToLeft(row: Int, col: Int): Boolean {
+        val table = activeTable ?: return false
+        if (row !in table.rows.indices || col !in table.rows[row].indices) return false
+        return activeBlock?.isCellRightToLeft(table, row, col) == true
+    }
+
+    /** The file protects the selected cell of the table being edited. */
+    val activeCellReadOnly: Boolean get() = isActiveCellReadOnly(activeSelectedRow, activeSelectedCol)
+
+    private fun isActiveCellReadOnly(row: Int, col: Int): Boolean {
+        val table = activeTable ?: return false
+        return row in table.rows.indices && activeBlock?.isReadOnly(table, row, col) == true
+    }
+
+    /** The file's protection, not a merged cell, keeps a row or column from being added or removed here. */
+    val activeTableProtected: Boolean
+        get() {
+            val table = activeTable ?: return false
+            val block = activeBlock ?: return false
+            val rows = if (block.rowsLocked) {
+                emptyList()
+            } else {
+                listOf(table.insertRow(activeSelectedRow), table.insertRow(activeSelectedRow + 1), table.deleteRow(activeSelectedRow))
+            }
+            val columns = if (block.columnsLocked) {
+                emptyList()
+            } else {
+                listOf(table.insertColumn(activeSelectedCol), table.insertColumn(activeSelectedCol + 1), table.deleteColumn(activeSelectedCol))
+            }
+            return (rows + columns).any { !block.allows(it) }
+        }
+
+    fun canInsertTableRow(at: Int): Boolean = canChange { block, table -> block.canInsertRow(table, at) }
+
+    fun canDeleteTableRow(at: Int): Boolean = canChange { block, table -> block.canDeleteRow(table, at) }
+
+    fun canInsertTableColumn(at: Int): Boolean = canChange { block, table -> block.canInsertColumn(table, at) }
+
+    fun canDeleteTableColumn(at: Int): Boolean = canChange { block, table -> block.canDeleteColumn(table, at) }
+
+    private fun canChange(allowed: (WordDocument.TableBlock, WordDocument.TableEdit) -> Boolean): Boolean {
+        val table = activeTable ?: return false
+        val block = activeBlock ?: return false
+        return allowed(block, table)
+    }
+
     fun openTableEditor(blockIndex: Int) {
-        val grid = tableStates[blockIndex] ?: (blocks.getOrNull(blockIndex) as? WordDocument.TableBlock)?.rows ?: return
+        val table = tableStates[blockIndex] ?: return
         activeTableBlockIndex = blockIndex
-        activeTableData = grid.map { it.toList() }
+        activeTable = table
         activeSelectedRow = 0
         activeSelectedCol = 0
     }
 
     fun closeTableEditor() {
         activeTableBlockIndex = null
-        activeTableData = emptyList()
+        activeTable = null
     }
 
     fun updateActiveTableCell(row: Int, col: Int, text: String) {
-        if (row !in activeTableData.indices || col !in activeTableData[row].indices) return
-        activeTableData = activeTableData.mapIndexed { r, rList ->
-            if (r == row) {
-                rList.mapIndexed { c, cellText -> if (c == col) text else cellText }
-            } else {
-                rList
-            }
-        }
+        val table = activeTable ?: return
+        if (row !in table.rows.indices || col !in table.rows[row].indices) return
+        if (isActiveCellReadOnly(row, col)) return
+        activeTable = table.setCell(row, col, text)
     }
 
     fun insertTableRow(atIndex: Int) {
-        val colCount = activeTableData.firstOrNull()?.size ?: 2
-        val newRow = List(colCount) { "" }
-        val insertPos = atIndex.coerceIn(0, activeTableData.size)
-        val list = activeTableData.toMutableList()
-        list.add(insertPos, newRow)
-        activeTableData = list
-        activeSelectedRow = insertPos
+        val table = activeTable ?: return
+        val position = atIndex.coerceIn(0, table.rows.size)
+        if (!canInsertTableRow(position)) return
+        activeTable = table.insertRow(position)
+        activeSelectedRow = position
     }
 
     fun deleteTableRow(atIndex: Int) {
-        if (activeTableData.size <= 1 || atIndex !in activeTableData.indices) return
-        val list = activeTableData.toMutableList()
-        list.removeAt(atIndex)
-        activeTableData = list
-        if (activeSelectedRow >= activeTableData.size) {
-            activeSelectedRow = (activeTableData.size - 1).coerceAtLeast(0)
-        }
+        val table = activeTable ?: return
+        if (table.rows.size <= 1 || atIndex !in table.rows.indices || !canDeleteTableRow(atIndex)) return
+        activeTable = table.deleteRow(atIndex)
+        activeSelectedRow = activeSelectedRow.coerceAtMost(table.rows.size - 2)
     }
 
     fun insertTableColumn(atIndex: Int) {
-        val insertPos = atIndex.coerceIn(0, activeTableData.firstOrNull()?.size ?: 0)
-        activeTableData = activeTableData.map { row ->
-            val rList = row.toMutableList()
-            rList.add(insertPos, "")
-            rList
-        }
-        activeSelectedCol = insertPos
+        val table = activeTable ?: return
+        val position = atIndex.coerceIn(0, table.rows.firstOrNull()?.size ?: 0)
+        if (!canInsertTableColumn(position)) return
+        activeTable = table.insertColumn(position)
+        activeSelectedCol = position
     }
 
     fun deleteTableColumn(atIndex: Int) {
-        val colCount = activeTableData.firstOrNull()?.size ?: 0
-        if (colCount <= 1 || atIndex !in 0 until colCount) return
-        activeTableData = activeTableData.map { row ->
-            val rList = row.toMutableList()
-            if (atIndex in rList.indices) rList.removeAt(atIndex)
-            rList
-        }
-        val maxCol = (activeTableData.firstOrNull()?.size ?: 1) - 1
-        if (activeSelectedCol > maxCol) {
-            activeSelectedCol = maxCol.coerceAtLeast(0)
-        }
+        val table = activeTable ?: return
+        val columns = table.rows.firstOrNull()?.size ?: 0
+        if (columns <= 1 || atIndex !in 0 until columns || !canDeleteTableColumn(atIndex)) return
+        activeTable = table.deleteColumn(atIndex)
+        activeSelectedCol = activeSelectedCol.coerceAtMost(columns - 2)
     }
 
     fun saveTableEditor() {
         val blockIndex = activeTableBlockIndex ?: return
-        val newGrid = activeTableData
+        val table = activeTable ?: return
         pushSnapshot()
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
+        tableStates[blockIndex] = table
         dirty = true
         closeTableEditor()
     }
 
     fun editTableCell(blockIndex: Int, row: Int, col: Int, text: String) {
-        val grid = tableStates[blockIndex] ?: return
-        if (row !in grid.indices || col !in grid[row].indices) return
-        if (grid[row][col] == text) return
+        val table = tableStates[blockIndex] ?: return
+        if (row !in table.rows.indices || col !in table.rows[row].indices) return
+        if (table.rows[row][col] == text || isReadOnly(blockIndex, table, row, col)) return
         pushSnapshot()
-        val newGrid = grid.mapIndexed { r, rList ->
-            if (r == row) {
-                rList.mapIndexed { c, cellText -> if (c == col) text else cellText }
-            } else {
-                rList
-            }
-        }
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
+        tableStates[blockIndex] = table.setCell(row, col, text)
         dirty = true
     }
 
-    fun addTableRow(blockIndex: Int) {
-        val grid = tableStates[blockIndex] ?: return
-        pushSnapshot()
-        val colCount = grid.firstOrNull()?.size ?: 2
-        val newRow = List(colCount) { "" }
-        val newGrid = grid + listOf(newRow)
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
-        dirty = true
-    }
-
-    fun deleteTableRow(blockIndex: Int, row: Int) {
-        val grid = tableStates[blockIndex] ?: return
-        if (grid.size <= 1 || row !in grid.indices) return
-        pushSnapshot()
-        val newGrid = grid.filterIndexed { index, _ -> index != row }
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
-        dirty = true
-    }
-
-    fun addTableColumn(blockIndex: Int) {
-        val grid = tableStates[blockIndex] ?: return
-        pushSnapshot()
-        val newGrid = grid.map { row -> row + "" }
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
-        dirty = true
-    }
-
-    fun deleteTableColumn(blockIndex: Int, col: Int) {
-        val grid = tableStates[blockIndex] ?: return
-        if ((grid.firstOrNull()?.size ?: 0) <= 1) return
-        pushSnapshot()
-        val newGrid = grid.map { row -> row.filterIndexed { index, _ -> index != col } }
-        tableStates[blockIndex] = newGrid
-        tableEdits[blockIndex] = newGrid
-        dirty = true
-    }
+    private fun isReadOnly(blockIndex: Int, table: WordDocument.TableEdit, row: Int, col: Int): Boolean =
+        (blocks[blockIndex] as? WordDocument.TableBlock)?.isReadOnly(table, row, col) == true
 
     // ---- Find & Replace Actions ---------------------------------------------
 
@@ -502,7 +502,12 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val match = currentMatch ?: return
         val spot = match.key
         if (spot.isCell) {
-            val cell = tableStates[spot.block]?.getOrNull(spot.row)?.getOrNull(spot.col) ?: return
+            val table = tableStates[spot.block] ?: return
+            val cell = table.rows.getOrNull(spot.row)?.getOrNull(spot.col) ?: return
+            if (isReadOnly(spot.block, table, spot.row, spot.col)) {
+                find.message = PROTECTED_CELL
+                return
+            }
             finder.replaceAt(cell, match.match, find.replacement)
                 .onSuccess { editTableCell(spot.block, spot.row, spot.col, it); afterReplace() }
                 .onFailure { find.message = FindMessages.failed(it) }
@@ -524,9 +529,10 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val replacement = find.replacement
         val outcome = runCatching {
             val paragraphs = HashMap<Int, AnnotatedString>()
-            val tables = HashMap<Int, List<List<String>>>()
+            val tables = HashMap<Int, WordDocument.TableEdit>()
             var count = 0
             var readOnly = 0
+            var protectedCells = 0
             blocks.forEachIndexed { i, block ->
                 when (block) {
                     is WordDocument.ParagraphBlock -> {
@@ -540,41 +546,46 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                         }
                     }
                     is WordDocument.TableBlock -> {
-                        val grid = tableStates[i] ?: return@forEachIndexed
-                        var changed = false
-                        val newGrid = grid.map { row ->
-                            row.map { cell ->
+                        var table = tableStates[i] ?: return@forEachIndexed
+                        table.rows.forEachIndexed { r, row ->
+                            row.forEachIndexed { c, cell ->
+                                if (isReadOnly(i, table, r, c)) {
+                                    if (finder.count(cell) > 0) protectedCells++
+                                    return@forEachIndexed
+                                }
                                 val result = finder.replaceAll(cell, replacement).getOrThrow()
-                                if (result.count > 0) changed = true
-                                count += result.count
-                                result.value
+                                if (result.count > 0) {
+                                    table = table.setCell(r, c, result.value)
+                                    tables[i] = table
+                                    count += result.count
+                                }
                             }
                         }
-                        if (changed) tables[i] = newGrid
                     }
                     WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
                 }
             }
-            Triple(paragraphs, tables, count to readOnly)
+            Triple(paragraphs, tables, Triple(count, readOnly, protectedCells))
         }
         val (paragraphs, tables, counts) = outcome.getOrElse { find.message = FindMessages.failed(it); return }
         if (paragraphs.isNotEmpty() || tables.isNotEmpty()) {
             pushSnapshot()
             for ((i, text) in paragraphs) setParagraph(i, fields.getValue(i), text)
-            for ((i, grid) in tables) {
-                tableStates[i] = grid
-                tableEdits[i] = grid
-            }
+            tableStates.putAll(tables)
             dirty = true
         }
-        val (count, readOnly) = counts
-        val replaced = FindMessages.replaced(count, replacement.isEmpty())
-        find.message = if (readOnly == 0) replaced else FindMessage("${replaced.text}, skipped $readOnly read-only paragraphs", isError = false)
+        val (count, readOnly, protectedCells) = counts
+        var message = FindMessages.replaced(count, replacement.isEmpty())
+        fun skipped(note: UiText) {
+            message = FindMessage(uiText(R.string.find_replaced_and_skipped, message.text, note), isError = false)
+        }
+        if (readOnly > 0) skipped(uiQuantity(R.plurals.word_find_skipped_read_only, readOnly))
+        if (protectedCells > 0) skipped(uiText(R.string.word_find_skipped_protected))
+        find.message = message
     }
 
     private fun setParagraph(index: Int, field: TextFieldValue, text: AnnotatedString) {
         fields[index] = field.copy(annotatedString = text, selection = TextRange(field.selection.start.coerceAtMost(text.length)))
-        edits[index] = WordRichText.toRuns(text)
         dirty = true
     }
 
@@ -630,8 +641,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         paraProps.putAll(snap.paraProps)
         tableStates.clear()
         tableStates.putAll(snap.tableStates)
-        snap.fields.forEach { (i, v) -> edits[i] = WordRichText.toRuns(v.annotatedString) }
-        snap.tableStates.forEach { (i, grid) -> tableEdits[i] = grid }
         dirty = true
     }
 
@@ -650,7 +659,6 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         pushSnapshot()
         val updated = block(current)
         fields[idx] = updated
-        edits[idx] = WordRichText.toRuns(updated.annotatedString)
         dirty = true
         return true
     }
@@ -662,22 +670,24 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     // ---- Save & Export ------------------------------------------------------
 
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         write(target) { ok, msg ->
             if (ok) dirty = false
             onResult(ok, msg)
         }
     }
 
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) = write(target, onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
-        val bytes = originalBytes ?: run { onResult(false, "Nothing to save."); return }
-        val editsSnap = edits.toMap()
-        val propsSnap = paraPropOps.toMap()
-        val tablesSnap = tableEdits.toMap()
+        val bytes = originalBytes ?: run { onResult(false, uiText(R.string.save_nothing)); return }
+        // What to save is the difference between the editor and the file as opened, so an undone
+        // change is not written.
+        val editsSnap = changedText()
+        val propsSnap = changedProps()
+        val tablesSnap = changedTables()
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
@@ -690,11 +700,40 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     DocumentIo.writeBytes(ctx, target, serialized)
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 
+    private fun changedText(): Map<Int, List<WordDocument.Run>> = buildMap {
+        for ((i, field) in fields) {
+            val block = blocks[i] as WordDocument.ParagraphBlock
+            val now = WordRichText.toRuns(field.annotatedString)
+            if (now != WordRichText.toRuns(WordRichText.toAnnotated(block.runs))) put(i, now)
+        }
+    }
+
+    private fun changedProps(): Map<Int, WordDocument.ParaPropsUpdate> = buildMap {
+        for ((i, now) in paraProps) {
+            val was = (blocks[i] as WordDocument.ParagraphBlock).props
+            if (now == was) continue
+            put(
+                i,
+                WordDocument.ParaPropsUpdate(
+                    kind = now.kind.takeIf { it != was.kind },
+                    align = now.align.takeIf { it != was.align },
+                    listType = now.listType.takeIf { it != was.listType },
+                    indentTwips = now.indentTwips.takeIf { it != was.indentTwips },
+                ),
+            )
+        }
+    }
+
+    private fun changedTables(): Map<Int, WordDocument.TableEdit> = tableStates.filter { (i, now) ->
+        now != WordDocument.TableEdit.of((blocks[i] as WordDocument.TableBlock).rows)
+    }
+
     private companion object {
-        val READ_ONLY_PARAGRAPH = FindMessage("This paragraph is read-only, so it is found but not replaced", isError = true)
+        val PROTECTED_CELL = FindMessage(uiText(R.string.word_cell_protected), isError = true)
+        val READ_ONLY_PARAGRAPH = FindMessage(uiText(R.string.word_find_read_only_paragraph), isError = true)
     }
 }

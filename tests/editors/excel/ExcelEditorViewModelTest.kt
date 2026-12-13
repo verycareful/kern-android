@@ -9,6 +9,7 @@ import java.io.File
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -18,8 +19,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
-/** Find and replace through the spreadsheet ViewModel: every sheet, and formula cells left alone. */
+/** The spreadsheet ViewModel: find and replace over every sheet, and formula cells left alone. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ExcelEditorViewModelTest {
@@ -101,7 +105,7 @@ class ExcelEditorViewModelTest {
         vm.find.replacement = "owl"
         vm.replaceAll()
         assertTrue(vm.dirty)
-        assertEquals("Replaced 4 matches, skipped 1 formula cell", vm.find.message!!.text)
+        assertEquals(uiText(R.string.find_replaced_and_skipped, uiQuantity(R.plurals.find_replaced, 4), uiQuantity(R.plurals.find_skipped_formula_cells, 1)), vm.find.message!!.text)
         assertEquals(listOf("owl", "LOWER(\"CAT\")"), vm.rows[0])
         assertEquals("owl owl", vm.rows[1][0])
         vm.selectSheet(1)
@@ -116,18 +120,38 @@ class ExcelEditorViewModelTest {
         vm.addColumn()
         vm.find.replacement = "owl"
         vm.replaceAll()
-        assertEquals("Replaced 4 matches, skipped 1 formula cell", vm.find.message!!.text)
+        assertEquals(uiText(R.string.find_replaced_and_skipped, uiQuantity(R.plurals.find_replaced, 4), uiQuantity(R.plurals.find_skipped_formula_cells, 1)), vm.find.message!!.text)
         assertEquals("LOWER(\"CAT\")", vm.rows[0][2])
     }
 
     @Test
-    fun editingAFormulaCellByHand_makesItReplaceable() {
+    fun editSelected_leavesAFormulaCellAsItIs() {
         val vm = open()
         vm.select(0, 1)
-        vm.editSelected("cat")
-        vm.find.replacement = "owl"
-        vm.replaceAll()
-        assertEquals("Replaced 5 matches", vm.find.message!!.text)
+        vm.editSelected("owl")
+        assertEquals("LOWER(\"CAT\")", vm.selectedValue())
+        assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun editSelected_refusesAFormulaCellThatHasMoved() {
+        val vm = open()
+        vm.select(0, 0)
+        vm.addRow()
+        vm.addColumn()
+        vm.select(0, 2)
+        vm.editSelected("owl")
+        assertEquals("LOWER(\"CAT\")", vm.selectedValue())
+    }
+
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.xlsx").apply { writeBytes("not a document".toByteArray()) }
+        val vm = ExcelEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.xlsx", vm.fileName)
     }
 
     private companion object {

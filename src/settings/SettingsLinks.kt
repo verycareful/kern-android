@@ -30,6 +30,7 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
+import androidx.compose.ui.res.stringResource
 
 // About-section link targets and the license viewer, kept here so SettingsScreen.kt
 // stays a manageable size.
@@ -55,7 +56,7 @@ internal fun LicenseDialog(onDismiss: () -> Unit) {
     val licenseText = remember {
         runCatching {
             context.resources.openRawResource(R.raw.license).bufferedReader().use { it.readText() }
-        }.getOrDefault("License text unavailable. See the LICENSE file in the project root.")
+        }.getOrDefault(context.getString(R.string.license_unavailable))
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
@@ -68,8 +69,8 @@ internal fun LicenseDialog(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("License", style = KernType.sectionTitle, color = colors.text, modifier = Modifier.weight(1f))
-                    KernIconButton(KernIcons.Close, "Close", onDismiss, tint = colors.text)
+                    Text(stringResource(R.string.settings_license), style = KernType.sectionTitle, color = colors.text, modifier = Modifier.weight(1f))
+                    KernIconButton(KernIcons.Close, stringResource(R.string.common_close), onDismiss, tint = colors.text)
                 }
                 KernDivider()
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {

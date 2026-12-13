@@ -1,20 +1,132 @@
+# Publishes a GitHub Release for a version tag: the APK built from the tag,
+# with the notes taken from CHANGELOG.md.
+#
+# Only the newest version tag publishes. Several tags can arrive in one push
+# (a patch series tagged locally and pushed together), and each starts its own
+# run; the runs for older tags see a newer tag and stop. The release notes are
+# every CHANGELOG.md section newer than the previous published release, up to
+# the tag, so a series that publishes once still lists all of its changes.
+# GitHub starts no run at all when more than three tags arrive in one push; the
+# manual dispatch with the newest tag publishes that case.
 name: Release
 
 on:
   push:
+    # Four-component version tags only, e.g. 0.2.1.0, with no prefix. A tag
+    # that is not a version publishes nothing.
     tags:
-      - '*'
+      - "[0-9]+.[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing version tag to publish a release for"
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 jobs:
+  plan:
+    name: Choose what to publish
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      publish: ${{ steps.plan.outputs.publish }}
+      since: ${{ steps.plan.outputs.since }}
+    steps:
+      # since is the newest published release older than the tag, empty when
+      # there is none. A dispatched tag always publishes; a pushed tag
+      # publishes only when no newer version tag exists.
+      - name: Resolve the tag, whether it is the newest, and the previous release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          version='^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'
+          tag="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          if ! [[ "$tag" =~ $version ]]; then
+            echo "::error::$tag is not a four-part version tag"
+            exit 1
+          fi
+
+          publish=true
+          if [ "$EVENT" = push ]; then
+            newest=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags" \
+                       --paginate --jq '.[].ref' \
+                     | sed 's#^refs/tags/##' | grep -E "$version" \
+                     | sort -V | tail -n 1)
+            if [ "$newest" != "$tag" ]; then
+              publish=false
+              echo "::notice::$tag is not the newest version tag ($newest is), so it publishes nothing"
+            fi
+          fi
+
+          releases=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 \
+                       --exclude-drafts --json tagName --jq '.[].tagName' \
+                     | grep -E "$version" || true)
+          since=$(printf '%s\n%s\n' "$releases" "$tag" | grep -v '^$' | sort -Vu \
+                  | grep -x -B1 -- "$tag" | sed -n 1p)
+          if [ "$since" = "$tag" ]; then
+            since=
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "publish=$publish"
+            echo "since=$since"
+          } >> "$GITHUB_OUTPUT"
+          echo "tag: $tag  publish: $publish  previous release: ${since:-none}"
+
   release:
     name: Build and publish APK
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    # One publish at a time: a later one waits and a running one is not cancelled. The group
+    # sits on this job, not on the workflow, because only one run waits per group: a run that
+    # publishes nothing must not take that place from one that does.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      SINCE: ${{ needs.plan.outputs.since }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      # The tag must name the tree it points at: versionName holds the label.
+      - name: Check the tag matches the tree
+        run: |
+          set -euo pipefail
+          TREE=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' build.gradle.kts)
+          echo "tag:  $TAG"
+          echo "tree: $TREE"
+          if [ "$TAG" != "$TREE" ]; then
+            echo "::error::tag $TAG does not match versionName $TREE"
+            exit 1
+          fi
+
+      # Every section newer than the previous release, up to this tag. Fails
+      # when the tag's own section is missing or empty, so a release page is
+      # never published with nothing on it.
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ -n "$SINCE" ]; then
+            python3 -I scripts/changelog_section.py --since "$SINCE" "$TAG" CHANGELOG.md \
+              > dist/changelog-section.md
+          else
+            python3 -I scripts/changelog_section.py "$TAG" CHANGELOG.md \
+              > dist/changelog-section.md
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -37,11 +149,11 @@ jobs:
       # block releases outright. See issue #16 for the signing work that removes this.
       - name: Warn that this release publishes a debug build
         run: |
-          echo "::warning title=Publishing a debug build::${GITHUB_REF_NAME} ships a debug-signed, debuggable APK. Switching to a signed assembleRelease build needs a keystore in repo secrets - see issue #16."
+          echo "::warning title=Publishing a debug build::${TAG} ships a debug-signed, debuggable APK. Switching to a signed assembleRelease build needs a keystore in repo secrets - see issue #16."
           {
             echo "## Warning: this release publishes a debug build"
             echo
-            echo "\`kern-${GITHUB_REF_NAME}-debug.apk\` comes from \`assembleDebug\`:"
+            echo "\`kern-${TAG}-debug.apk\` comes from \`assembleDebug\`:"
             echo
             echo "- signed with Android's auto-generated debug keystore, not a stable release key"
             echo "- \`debuggable=true\`"
@@ -55,28 +167,16 @@ jobs:
 
       - name: Stage APK named for the tag
         run: |
-          mkdir -p dist
-          cp build/outputs/apk/debug/*.apk "dist/kern-${GITHUB_REF_NAME}-debug.apk"
+          cp build/outputs/apk/debug/*.apk "dist/kern-${TAG}-debug.apk"
 
-      # The release notes are the debug-build note followed by the tag's own
-      # section of CHANGELOG.md. A tag with no section stops here instead of
-      # publishing a release without its changes.
+      # The release notes are the debug-build note followed by the CHANGELOG.md
+      # sections extracted above.
       - name: Write release notes
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v version="$version" '
-            index($0, "## [" version "]") == 1 { found = 1; next }
-            found && /^## \[/ { exit }
-            found { print }
-          ' CHANGELOG.md | sed -e '/./,$!d' > dist/changelog-section.md
-          if [ ! -s dist/changelog-section.md ]; then
-            echo "::error title=No changelog entry::CHANGELOG.md has no '## [${version}]' section."
-            exit 1
-          fi
           {
             echo "**Note: this asset is a debug build.**"
             echo
-            echo "\`kern-${GITHUB_REF_NAME}-debug.apk\` is produced by \`assembleDebug\`. It is signed with"
+            echo "\`kern-${TAG}-debug.apk\` is produced by \`assembleDebug\`. It is signed with"
             echo "Android's auto-generated debug keystore and is marked \`debuggable\`. Kern does not have a"
             echo "release signing key yet, and an unsigned release build cannot be installed at all, so the"
             echo "debug build is what ships for now."
@@ -88,12 +188,16 @@ jobs:
             echo
             cat dist/changelog-section.md
           } > dist/release-notes.md
+          echo "notes that will be published:"
           cat dist/release-notes.md
 
+      # gh ships on the runner, so no third-party action is needed.
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: Kern ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
-          body_path: dist/release-notes.md
-          files: dist/kern-${{ github.ref_name }}-debug.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" \
+            --title "Kern $TAG" \
+            --notes-file dist/release-notes.md \
+            --verify-tag \
+            "dist/kern-${TAG}-debug.apk"

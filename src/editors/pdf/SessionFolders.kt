@@ -1,5 +1,8 @@
 package dev.kern.editors.pdf
 
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiQuantity
 import java.io.File
 
 /**
@@ -34,7 +37,5 @@ internal object SessionFolders {
     }
 
     /** What to tell the user when [left] working copies of earlier sessions could not be deleted. */
-    fun leftoverMessage(left: List<String>): String =
-        "Kern could not delete ${left.size} working ${if (left.size == 1) "copy" else "copies"} left by an " +
-            "earlier session. Clearing Kern's cache in the system settings removes them."
+    fun leftoverMessage(left: List<String>): UiText = uiQuantity(R.plurals.pdf_session_leftovers, left.size)
 }

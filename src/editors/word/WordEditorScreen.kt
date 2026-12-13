@@ -44,6 +44,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,11 +68,17 @@ import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberZoomState
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.theme.KernColorScheme
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import kotlin.math.roundToInt
+import dev.kern.R
+import dev.kern.shared.ui.AppDirection
+import dev.kern.shared.ui.DocumentGeometry
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 
 private const val DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -90,7 +97,7 @@ fun WordEditorScreen(
     var showAlign by remember { mutableStateOf(false) }
 
     EditorChrome(
-        title = vm.fileName.ifBlank { "Document" },
+        title = vm.fileName.ifBlank { stringResource(R.string.word_default_title) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -139,7 +146,7 @@ fun WordEditorScreen(
     }
     if (showAlign) {
         WordAlignPicker(
-            current = vm.activeParaProps()?.align ?: WordDocument.Align.START,
+            props = vm.activeParaProps() ?: WordDocument.ParaProps(),
             onPick = { vm.setAlignment(it); showAlign = false },
             onDismiss = { showAlign = false },
         )
@@ -167,32 +174,38 @@ private fun WordToolbar(
     val style = vm.activeStyle()
     val props = vm.activeParaProps()
     val enabled = vm.canFormat()
-    val sizeLabel = style?.sizePt?.let { "${it.roundToInt()}" } ?: "Size"
-    val kindLabel = when (props?.kind) {
-        WordDocument.Kind.TITLE -> "Title"
-        WordDocument.Kind.HEADING1 -> "H1"
-        WordDocument.Kind.HEADING2 -> "H2"
-        WordDocument.Kind.BODY, null -> "Body"
-    }
+    val sizeLabel = style?.sizePt?.let { "${it.roundToInt()}" } ?: stringResource(R.string.word_size_label)
+    val kindLabel = stringResource(
+        when (props?.kind) {
+            WordDocument.Kind.TITLE -> R.string.word_kind_title
+            WordDocument.Kind.HEADING1 -> R.string.word_kind_h1
+            WordDocument.Kind.HEADING2 -> R.string.word_kind_h2
+            WordDocument.Kind.BODY, null -> R.string.word_kind_body
+        },
+    )
 
     EditorToolbar {
-        ToolbarButton(KernIcons.Undo, "Undo", onClick = vm::undo, enabled = vm.canUndo)
-        ToolbarButton(KernIcons.Redo, "Redo", onClick = vm::redo, enabled = vm.canRedo)
+        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo)
+        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Bold, "Bold", onClick = vm::toggleBold, active = style?.bold == true, enabled = enabled)
-        ToolbarButton(KernIcons.Italic, "Italic", onClick = vm::toggleItalic, active = style?.italic == true, enabled = enabled)
-        ToolbarButton(KernIcons.Underline, "Underline", onClick = vm::toggleUnderline, active = style?.underline == true, enabled = enabled)
-        ToolbarButton(KernIcons.Strikethrough, "Strikethrough", onClick = vm::toggleStrike, active = style?.strike == true, enabled = enabled)
+        ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), onClick = vm::toggleBold, active = style?.bold == true, enabled = enabled)
+        ToolbarButton(KernIcons.Italic, stringResource(R.string.fmt_italic), onClick = vm::toggleItalic, active = style?.italic == true, enabled = enabled)
+        ToolbarButton(KernIcons.Underline, stringResource(R.string.fmt_underline), onClick = vm::toggleUnderline, active = style?.underline == true, enabled = enabled)
+        ToolbarButton(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), onClick = vm::toggleStrike, active = style?.strike == true, enabled = enabled)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.FontSize, "Font size", onClick = onSize, label = sizeLabel, enabled = enabled)
-        ToolbarButton(KernIcons.FontColor, "Text colour", onClick = onColor, active = style?.colorHex != null, enabled = enabled)
+        ToolbarButton(KernIcons.FontSize, stringResource(R.string.word_font_size), onClick = onSize, label = sizeLabel, enabled = enabled)
+        ToolbarButton(KernIcons.FontColor, stringResource(R.string.word_text_colour), onClick = onColor, active = style?.colorHex != null, enabled = enabled)
         ToolbarSeparator()
-        ToolbarButton(KernIcons.Text, "Paragraph style", onClick = onStyles, label = kindLabel, enabled = enabled)
-        ToolbarButton(KernIcons.AlignLeft, "Alignment", onClick = onAlign, enabled = enabled)
-        ToolbarButton(KernIcons.Bullet, "Bullet list", onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
-        ToolbarButton(KernIcons.NumberedList, "Numbered list", onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
-        ToolbarButton(KernIcons.IndentIncrease, "Increase indent", onClick = vm::increaseIndent, enabled = enabled)
-        ToolbarButton(KernIcons.IndentDecrease, "Decrease indent", onClick = vm::decreaseIndent, enabled = enabled)
+        ToolbarButton(KernIcons.Text, stringResource(R.string.word_paragraph_style), onClick = onStyles, label = kindLabel, enabled = enabled)
+        ToolbarButton(KernIcons.AlignLeft, stringResource(R.string.word_alignment), onClick = onAlign, enabled = enabled)
+        ToolbarButton(KernIcons.Bullet, stringResource(R.string.word_bullet_list), onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
+        ToolbarButton(KernIcons.NumberedList, stringResource(R.string.word_numbered_list), onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
+        // The arrows point the way the paragraph moves; with none active, the way the app reads.
+        val indentButtons = @Composable {
+            ToolbarButton(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), onClick = vm::increaseIndent, enabled = enabled)
+            ToolbarButton(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), onClick = vm::decreaseIndent, enabled = enabled)
+        }
+        if (props == null) indentButtons() else DocumentGeometry(props.rightToLeft, indentButtons)
     }
 }
 
@@ -240,20 +253,21 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     when (block) {
                         is WordDocument.ParagraphBlock -> {
                             val props = vm.paraProps[index] ?: block.props
-                            EditableParagraph(
-                                value = vm.fields[index] ?: TextFieldValue(WordRichText.toAnnotated(block.runs)),
-                                props = props,
-                                highlights = findHighlights(vm, index, colors),
-                                scale = zoom.scale,
-                                onChange = { vm.onValueChange(index, it) },
-                                onFocus = { vm.setFocus(index) },
-                            )
+                            DocumentGeometry(props.rightToLeft) {
+                                EditableParagraph(
+                                    value = vm.fields[index] ?: TextFieldValue(WordRichText.toAnnotated(block.runs)),
+                                    props = props,
+                                    highlights = findHighlights(vm, index, colors),
+                                    scale = zoom.scale,
+                                    onChange = { vm.onValueChange(index, it) },
+                                    onFocus = { vm.setFocus(index) },
+                                )
+                            }
                         }
                         is WordDocument.TableBlock -> {
-                            val currentRows = vm.tableStates[index] ?: block.rows
                             TablePreviewCard(
-                                blockIndex = index,
-                                rows = currentRows,
+                                block = block,
+                                table = vm.tableStates[index] ?: WordDocument.TableEdit.of(block.rows),
                                 findMark = tableMark(vm, index),
                                 scale = zoom.scale,
                                 onEditTable = { vm.openTableEditor(index) },
@@ -282,7 +296,11 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     Spacer(Modifier.height(16.dp))
                 }
                 Text(
-                    "Page 1 of 1 · ${vm.blocks.size} blocks · ${vm.totalWordCount} words · ${vm.totalCharCount} chars",
+                    listOf(
+                        pluralStringResource(R.plurals.word_status_blocks, vm.blocks.size, vm.blocks.size),
+                        pluralStringResource(R.plurals.word_status_words, vm.totalWordCount, vm.totalWordCount),
+                        pluralStringResource(R.plurals.word_status_chars, vm.totalCharCount, vm.totalCharCount),
+                    ).joinToString(" \u00b7 "),
                     style = KernType.caption,
                     color = colors.textMid,
                     textAlign = TextAlign.Center,
@@ -299,11 +317,14 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     .background(colors.sunken)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
-                Text("${(zoom.scale * 100).roundToInt()}%", style = KernType.meta, color = hue)
+                Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
             }
         }
     }
 }
+
+private val PreviewColumnWidth = 100.dp
+private val SheetColumnWidth = 110.dp
 
 /** A revealed match lands this fraction of the viewport (1 / divisor) below the top. */
 private const val MATCH_SCROLL_DIVISOR = 4
@@ -352,6 +373,13 @@ private fun mapTextAlign(align: WordDocument.Align): TextAlign = when (align) {
     WordDocument.Align.JUSTIFY -> TextAlign.Justify
 }
 
+/** Draws note references as marks, then applies [highlights]; offsets are unchanged by the marks. */
+private fun noteMarks(color: Color, highlights: VisualTransformation = VisualTransformation.None) =
+    VisualTransformation { highlights.filter(WordRichText.showNoteMarks(it, color)) }
+
+private fun directionOf(rightToLeft: Boolean): TextDirection = if (rightToLeft) TextDirection.Rtl else TextDirection.Ltr
+
+/** One paragraph, laid out inside [DocumentGeometry] in its own direction: start is its leading side. */
 @Composable
 private fun EditableParagraph(
     value: TextFieldValue,
@@ -380,7 +408,7 @@ private fun EditableParagraph(
         BasicTextField(
             value = value,
             onValueChange = onChange,
-            visualTransformation = highlights,
+            visualTransformation = noteMarks(colors.accent, highlights),
             textStyle = TextStyle(
                 fontFamily = OutfitFamily,
                 fontSize = m.size * scale,
@@ -388,6 +416,7 @@ private fun EditableParagraph(
                 color = colors.text,
                 lineHeight = m.lineHeight * scale,
                 textAlign = mapTextAlign(props.align),
+                textDirection = directionOf(props.rightToLeft),
             ),
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier
@@ -399,13 +428,14 @@ private fun EditableParagraph(
 
 @Composable
 private fun TablePreviewCard(
-    blockIndex: Int,
-    rows: List<List<String>>,
+    block: WordDocument.TableBlock,
+    table: WordDocument.TableEdit,
     scale: Float,
     onEditTable: () -> Unit,
     findMark: FindMark = FindMark.NONE,
 ) {
     val colors = KernTheme.colors
+    val rows = table.rows
     Column(
         Modifier
             .fillMaxWidth()
@@ -428,52 +458,63 @@ private fun TablePreviewCard(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                "Table · ${rows.size} rows × ${rows.firstOrNull()?.size ?: 0} cols",
+                stringResource(
+                    R.string.word_table_summary,
+                    pluralStringResource(R.plurals.word_table_rows, rows.size, rows.size),
+                    block.columnCount(table).let { pluralStringResource(R.plurals.word_table_cols, it, it) },
+                ),
                 style = KernType.meta,
                 color = colors.textMid,
             )
             ToolbarButton(
                 icon = KernIcons.Table,
-                contentDescription = "Edit Table",
+                contentDescription = stringResource(R.string.word_table_edit),
                 onClick = onEditTable,
-                label = "Edit Table",
+                label = stringResource(R.string.word_table_edit),
             )
         }
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-        ) {
-            Column(
+        DocumentGeometry(block.rightToLeft) {
+            Box(
                 Modifier
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .border(0.5.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
             ) {
-                rows.take(6).forEach { row ->
-                    Row {
-                        row.forEach { cell ->
-                            Box(
-                                Modifier
-                                    .width(100.dp)
-                                    .border(0.5.dp, colors.borderSoft)
-                                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                            ) {
-                                Text(
-                                    text = cell.ifBlank { "-" },
-                                    style = TextStyle(
-                                        fontFamily = OutfitFamily,
-                                        fontSize = 13.sp * scale,
-                                        color = if (cell.isBlank()) colors.textDim else colors.text,
-                                    ),
-                                    maxLines = 1,
-                                )
+                Column(
+                    Modifier
+                        .clip(RoundedCornerShape(KernRadius.innerSmall))
+                        .border(0.5.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
+                ) {
+                    rows.take(6).forEachIndexed { r, row ->
+                        Row {
+                            Spacer(Modifier.width(PreviewColumnWidth * block.columnsBefore(table, r)))
+                            row.forEachIndexed { c, cell ->
+                                Box(
+                                    Modifier
+                                        .width(PreviewColumnWidth * block.spanOf(table, r, c))
+                                        .border(0.5.dp, colors.borderSoft)
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                ) {
+                                    Text(
+                                        text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
+                                        style = TextStyle(
+                                            fontFamily = OutfitFamily,
+                                            fontSize = 13.sp * scale,
+                                            color = if (cell.isBlank()) colors.textDim else colors.text,
+                                            textDirection = directionOf(block.isCellRightToLeft(table, r, c)),
+                                        ),
+                                        maxLines = 1,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
                             }
                         }
                     }
-                }
-                if (rows.size > 6) {
-                    Box(Modifier.padding(6.dp)) {
-                        Text("+ ${rows.size - 6} more rows", style = KernType.caption, color = colors.textDim)
+                    if (rows.size > 6) {
+                        AppDirection {
+                            Box(Modifier.padding(6.dp)) {
+                                Text(pluralStringResource(R.plurals.word_table_more_rows, rows.size - 6, rows.size - 6), style = KernType.caption, color = colors.textDim)
+                            }
+                        }
                     }
                 }
             }
@@ -494,7 +535,7 @@ private fun TableEditorSheet(
 
     KernBottomSheet(
         onDismiss = onDismiss,
-        title = "Edit Table (${grid.size} × ${grid.firstOrNull()?.size ?: 0})",
+        title = stringResource(R.string.word_table_editor_title, grid.size, vm.activeColumnCount),
     ) {
         Column(
             modifier = Modifier
@@ -520,7 +561,7 @@ private fun TableEditorSheet(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
-                        "R${selectedRow + 1}:C${selectedCol + 1}",
+                        stringResource(R.string.word_cell_ref, selectedRow + 1, vm.activeColumnOf(selectedRow, selectedCol) + 1),
                         style = KernType.meta,
                         color = colors.accent,
                         fontWeight = FontWeight.SemiBold,
@@ -528,17 +569,20 @@ private fun TableEditorSheet(
                 }
                 BasicTextField(
                     value = activeCellText,
+                    readOnly = vm.activeCellReadOnly,
                     onValueChange = { vm.updateActiveTableCell(selectedRow, selectedCol, it) },
                     textStyle = TextStyle(
                         fontFamily = OutfitFamily,
                         fontSize = 14.sp,
                         color = colors.text,
+                        textDirection = directionOf(vm.isActiveCellRightToLeft(selectedRow, selectedCol)),
                     ),
                     cursorBrush = SolidColor(colors.accent),
+                    visualTransformation = noteMarks(colors.accent),
                     modifier = Modifier.weight(1f),
                     decorationBox = { inner ->
                         if (activeCellText.isEmpty()) {
-                            Text("Cell text...", color = colors.textDim, fontSize = 14.sp)
+                            Text(stringResource(R.string.word_cell_hint), color = colors.textDim, fontSize = 14.sp)
                         }
                         inner()
                     },
@@ -553,63 +597,91 @@ private fun TableEditorSheet(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ToolbarButton(KernIcons.Plus, "Add Row Above", onClick = { vm.insertTableRow(selectedRow) }, label = "+Row Above")
-                    ToolbarButton(KernIcons.Plus, "Add Row Below", onClick = { vm.insertTableRow(selectedRow + 1) }, label = "+Row Below")
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_above_desc), onClick = { vm.insertTableRow(selectedRow) }, label = stringResource(R.string.word_row_above_label), enabled = vm.canInsertTableRow(selectedRow))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_row_below_desc), onClick = { vm.insertTableRow(selectedRow + 1) }, label = stringResource(R.string.word_row_below_label), enabled = vm.canInsertTableRow(selectedRow + 1))
                     if (grid.size > 1) {
-                        ToolbarButton(KernIcons.Trash, "Delete Row", onClick = { vm.deleteTableRow(selectedRow) }, label = "-Row")
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_row_delete_desc), onClick = { vm.deleteTableRow(selectedRow) }, label = stringResource(R.string.word_row_delete_label), enabled = vm.canDeleteTableRow(selectedRow))
                     }
                     ToolbarSeparator()
-                    ToolbarButton(KernIcons.Plus, "Add Col Left", onClick = { vm.insertTableColumn(selectedCol) }, label = "+Col Left")
-                    ToolbarButton(KernIcons.Plus, "Add Col Right", onClick = { vm.insertTableColumn(selectedCol + 1) }, label = "+Col Right")
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_left_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol) }, label = stringResource(R.string.word_col_left_label), enabled = vm.canInsertTableColumn(if (vm.activeTableRightToLeft) selectedCol + 1 else selectedCol))
+                    ToolbarButton(KernIcons.Plus, stringResource(R.string.word_col_right_desc), onClick = { vm.insertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1) }, label = stringResource(R.string.word_col_right_label), enabled = vm.canInsertTableColumn(if (vm.activeTableRightToLeft) selectedCol else selectedCol + 1))
                     if ((grid.firstOrNull()?.size ?: 0) > 1) {
-                        ToolbarButton(KernIcons.Trash, "Delete Col", onClick = { vm.deleteTableColumn(selectedCol) }, label = "-Col")
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.word_col_delete_desc), onClick = { vm.deleteTableColumn(selectedCol) }, label = stringResource(R.string.word_col_delete_label), enabled = vm.canDeleteTableColumn(selectedCol))
                     }
                 }
             }
 
+            if (vm.activeColumnsLocked) {
+                Text(
+                    stringResource(if (vm.activeRowsLocked) R.string.word_table_locked else R.string.word_table_columns_locked),
+                    style = KernType.caption,
+                    color = colors.textMid,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
+            val protectionNote = when {
+                vm.activeCellReadOnly -> R.string.word_cell_protected
+                vm.activeTableProtected -> R.string.word_table_protected
+                else -> null
+            }
+            if (protectionNote != null) {
+                Text(
+                    stringResource(protectionNote),
+                    style = KernType.caption,
+                    color = colors.textMid,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
             // 2D Scrollable Matrix of Selectable Tiles
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 300.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .background(colors.sunken)
-                    .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState()),
-            ) {
-                Column {
-                    grid.forEachIndexed { r, row ->
-                        Row {
-                            row.forEachIndexed { c, cell ->
-                                val isSelected = r == selectedRow && c == selectedCol
-                                Box(
-                                    modifier = Modifier
-                                        .width(110.dp)
-                                        .heightIn(min = 44.dp)
-                                        .border(
-                                            width = if (isSelected) 2.dp else 0.5.dp,
-                                            color = if (isSelected) colors.accent else colors.borderSoft,
+            DocumentGeometry(vm.activeTableRightToLeft) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 300.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .clip(RoundedCornerShape(KernRadius.innerSmall))
+                        .background(colors.sunken)
+                        .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
+                        .verticalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState()),
+                ) {
+                    Column {
+                        grid.forEachIndexed { r, row ->
+                            Row {
+                                Spacer(Modifier.width(SheetColumnWidth * vm.activeColumnsBefore(r)))
+                                row.forEachIndexed { c, cell ->
+                                    val isSelected = r == selectedRow && c == selectedCol
+                                    Box(
+                                        modifier = Modifier
+                                            .width(SheetColumnWidth * vm.activeCellSpan(r, c))
+                                            .heightIn(min = 44.dp)
+                                            .border(
+                                                width = if (isSelected) 2.dp else 0.5.dp,
+                                                color = if (isSelected) colors.accent else colors.borderSoft,
+                                            )
+                                            .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
+                                            .clickable {
+                                                vm.activeSelectedRow = r
+                                                vm.activeSelectedCol = c
+                                            }
+                                            .padding(8.dp),
+                                        contentAlignment = Alignment.CenterStart,
+                                    ) {
+                                        Text(
+                                            text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
+                                            style = TextStyle(
+                                                fontFamily = OutfitFamily,
+                                                fontSize = 13.sp,
+                                                color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
+                                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                                textDirection = directionOf(vm.isActiveCellRightToLeft(r, c)),
+                                            ),
+                                            maxLines = 2,
+                                            modifier = Modifier.fillMaxWidth(),
                                         )
-                                        .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
-                                        .clickable {
-                                            vm.activeSelectedRow = r
-                                            vm.activeSelectedCol = c
-                                        }
-                                        .padding(8.dp),
-                                    contentAlignment = Alignment.CenterStart,
-                                ) {
-                                    Text(
-                                        text = cell.ifBlank { "-" },
-                                        style = TextStyle(
-                                            fontFamily = OutfitFamily,
-                                            fontSize = 13.sp,
-                                            color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
-                                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
-                                        ),
-                                        maxLines = 2,
-                                    )
+                                    }
                                 }
                             }
                         }
@@ -626,9 +698,9 @@ private fun TableEditorSheet(
             ) {
                 ToolbarButton(
                     icon = KernIcons.Check,
-                    contentDescription = "Save and Close",
+                    contentDescription = stringResource(R.string.word_table_done_desc),
                     onClick = vm::saveTableEditor,
-                    label = "Done",
+                    label = stringResource(R.string.word_table_done_label),
                     active = true,
                 )
             }
@@ -654,7 +726,7 @@ private fun ImageView(block: WordDocument.ImageBlock, scale: Float) {
         ) {
             Image(
                 bitmap = bitmap,
-                contentDescription = block.fileName ?: "Embedded Image",
+                contentDescription = block.fileName ?: stringResource(R.string.word_image_fallback),
                 modifier = Modifier
                     .clip(RoundedCornerShape(KernRadius.innerSmall))
                     .heightIn(max = (260 * scale).dp),
@@ -666,11 +738,11 @@ private fun ImageView(block: WordDocument.ImageBlock, scale: Float) {
 @Composable
 private fun WordSizePicker(current: Float?, onPick: (Float?) -> Unit, onDismiss: () -> Unit) {
     val colors = KernTheme.colors
-    KernBottomSheet(onDismiss = onDismiss, title = "Font size") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_font_size)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Default", selected = current == null, onClick = { onPick(null) })
+            OptionRow(stringResource(R.string.word_size_default), selected = current == null, onClick = { onPick(null) })
             FontSizes.forEach { pt ->
-                OptionRow("${pt.roundToInt()} pt", selected = current == pt, onClick = { onPick(pt) })
+                OptionRow(stringResource(R.string.fmt_font_size_pt, pt.roundToInt()), selected = current == pt, onClick = { onPick(pt) })
             }
         }
     }
@@ -678,24 +750,24 @@ private fun WordSizePicker(current: Float?, onPick: (Float?) -> Unit, onDismiss:
 
 @Composable
 private fun WordStylePicker(current: WordDocument.Kind, onPick: (WordDocument.Kind) -> Unit, onDismiss: () -> Unit) {
-    KernBottomSheet(onDismiss = onDismiss, title = "Paragraph style") {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_paragraph_style)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Title", selected = current == WordDocument.Kind.TITLE, onClick = { onPick(WordDocument.Kind.TITLE) })
-            OptionRow("Heading 1", selected = current == WordDocument.Kind.HEADING1, onClick = { onPick(WordDocument.Kind.HEADING1) })
-            OptionRow("Heading 2", selected = current == WordDocument.Kind.HEADING2, onClick = { onPick(WordDocument.Kind.HEADING2) })
-            OptionRow("Body Text", selected = current == WordDocument.Kind.BODY, onClick = { onPick(WordDocument.Kind.BODY) })
+            OptionRow(stringResource(R.string.word_kind_title), selected = current == WordDocument.Kind.TITLE, onClick = { onPick(WordDocument.Kind.TITLE) })
+            OptionRow(stringResource(R.string.word_style_h1), selected = current == WordDocument.Kind.HEADING1, onClick = { onPick(WordDocument.Kind.HEADING1) })
+            OptionRow(stringResource(R.string.word_style_h2), selected = current == WordDocument.Kind.HEADING2, onClick = { onPick(WordDocument.Kind.HEADING2) })
+            OptionRow(stringResource(R.string.word_style_body), selected = current == WordDocument.Kind.BODY, onClick = { onPick(WordDocument.Kind.BODY) })
         }
     }
 }
 
 @Composable
-private fun WordAlignPicker(current: WordDocument.Align, onPick: (WordDocument.Align) -> Unit, onDismiss: () -> Unit) {
-    KernBottomSheet(onDismiss = onDismiss, title = "Text alignment") {
+private fun WordAlignPicker(props: WordDocument.ParaProps, onPick: (WordDocument.Align) -> Unit, onDismiss: () -> Unit) {
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_align_title)) {
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            OptionRow("Left Align", selected = current == WordDocument.Align.START, onClick = { onPick(WordDocument.Align.START) })
-            OptionRow("Center Align", selected = current == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
-            OptionRow("Right Align", selected = current == WordDocument.Align.END, onClick = { onPick(WordDocument.Align.END) })
-            OptionRow("Justify", selected = current == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
+            OptionRow(stringResource(R.string.word_align_left), selected = props.align == props.leftAlign, onClick = { onPick(props.leftAlign) })
+            OptionRow(stringResource(R.string.word_align_center), selected = props.align == WordDocument.Align.CENTER, onClick = { onPick(WordDocument.Align.CENTER) })
+            OptionRow(stringResource(R.string.word_align_right), selected = props.align == props.rightAlign, onClick = { onPick(props.rightAlign) })
+            OptionRow(stringResource(R.string.word_align_justify), selected = props.align == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
         }
     }
 }

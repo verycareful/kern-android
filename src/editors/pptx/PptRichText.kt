@@ -12,6 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
 /**
@@ -22,19 +24,30 @@ object PptRichText {
     /** Marks a newline that breaks a line inside a paragraph, see [PptDocument.ShapeRun.lineBreak]. */
     private const val LineBreakTag = "lineBreak"
 
+    /** A zero width space: gives a line with no text its height. Only ever shown, never saved. */
+    private const val FILLER = "\u200B"
+
     /** How text typed into an empty shape looks: nothing in the shape's text can say. */
     data class Opening(
         val style: PptDocument.RunStyle = PptDocument.RunStyle(),
         val align: TextAlign? = null,
+        val rightToLeft: Boolean = false,
     )
+
+    /** A paragraph's alignment and direction, each null where the text states none. */
+    private class Look(val align: TextAlign?, val rightToLeft: Boolean?)
 
     /**
      * Styled text from runs, with one paragraph style per paragraph from [alignments]
-     * (one entry per paragraph, in order; null for a paragraph with no alignment). A
-     * paragraph's range includes its trailing newline, which is what keeps Compose
-     * from treating the newline as a paragraph of its own.
+     * and [rightToLeft] (one entry per paragraph, in order; null for a paragraph with no
+     * alignment). A paragraph's range includes its trailing newline, which is what keeps
+     * Compose from treating the newline as a paragraph of its own.
      */
-    fun toAnnotated(runs: List<PptDocument.ShapeRun>, alignments: List<TextAlign?> = emptyList()): AnnotatedString {
+    fun toAnnotated(
+        runs: List<PptDocument.ShapeRun>,
+        alignments: List<TextAlign?> = emptyList(),
+        rightToLeft: List<Boolean?> = emptyList(),
+    ): AnnotatedString {
         val text = buildAnnotatedString {
             for (run in runs) {
                 val start = length
@@ -45,15 +58,66 @@ object PptRichText {
                 if (run.lineBreak) addStringAnnotation(LineBreakTag, "", start, length)
             }
         }
-        return withAlignments(text, alignments)
+        return withLooks(text, List(paragraphRanges(text).size) { Look(alignments.getOrNull(it), rightToLeft.getOrNull(it)) })
     }
 
     /**
-     * [text] with its paragraph styles replaced by [alignments], one per paragraph.
+     * [text] as the slide draws it, in a field whose own font size is close to nothing.
+     *
+     * Compose lays out each paragraph by itself, and Android ends one that closes with a newline with
+     * an empty line in the field's size. So that size is tiny, and [defaultSize] is given here to the
+     * text that names none. Where the caret stands on such an empty line, after the last newline or in
+     * an empty shape, [FILLER] follows the text and makes the line as high as what is typed there.
+     */
+    fun forDisplay(text: AnnotatedString, opening: Opening, defaultSize: TextUnit): AnnotatedString = buildAnnotatedString {
+        val filled = text.isEmpty() || text.text.last() == '\n'
+        append(text.text)
+        if (filled) append(FILLER)
+        // First, so that the sizes of the runs win over it.
+        addStyle(SpanStyle(fontSize = defaultSize), 0, length)
+        for (span in text.spanStyles) addStyle(span.item, span.start, span.end)
+        val last = text.paragraphStyles.maxByOrNull { it.end }
+        // A line break leaves the caret in the same paragraph, a paragraph end in a new one like it.
+        val sameParagraph = filled && last != null && text.getStringAnnotations(LineBreakTag, text.length - 1, text.length).isNotEmpty()
+        for (paragraph in text.paragraphStyles) {
+            addStyle(paragraph.item, paragraph.start, if (sameParagraph && paragraph === last) length else paragraph.end)
+        }
+        if (filled) {
+            val style = if (text.isEmpty()) opening.style else toRuns(text).last().style
+            addStyle(spanOf(style), text.length, length)
+            if (!sameParagraph) addStyle(last?.item ?: paragraphStyleOf(Look(opening.align, opening.rightToLeft)), text.length, length)
+        }
+    }
+
+    /**
+     * A table cell's text, each paragraph on its own side and in its own direction. The paragraph
+     * styles alone separate the lines: a newline as well would draw an empty one.
+     */
+    fun cellText(cell: List<PptDocument.CellParagraph>): AnnotatedString = buildAnnotatedString {
+        for (paragraph in cell) {
+            val start = length
+            append(paragraph.text.ifEmpty { FILLER })
+            addStyle(paragraphStyleOf(Look(fromOoxmlAlign(paragraph.look.alignment), paragraph.look.rightToLeft)), start, length)
+        }
+    }
+
+    /**
+     * The direction is always stated: Compose gives a paragraph without one the direction of the
+     * app's layout, and a slide reads the same in every app language.
+     */
+    private fun paragraphStyleOf(look: Look) = ParagraphStyle(
+        textAlign = look.align ?: TextAlign.Unspecified,
+        textDirection = directionOf(look.rightToLeft ?: false),
+    )
+
+    fun directionOf(rightToLeft: Boolean): TextDirection = if (rightToLeft) TextDirection.Rtl else TextDirection.Ltr
+
+    /**
+     * [text] with its paragraph styles replaced by [looks], one per paragraph.
      * The span styles and the string annotations carry over: a run's font name lives
      * in an annotation, since a SpanStyle holds only the Compose font it maps to.
      */
-    private fun withAlignments(text: AnnotatedString, alignments: List<TextAlign?>): AnnotatedString =
+    private fun withLooks(text: AnnotatedString, looks: List<Look>): AnnotatedString =
         buildAnnotatedString {
             append(text.text)
             for (span in text.spanStyles) addStyle(span.item, span.start, span.end)
@@ -61,8 +125,7 @@ object PptRichText {
                 addStringAnnotation(note.tag, note.item, note.start, note.end)
             }
             paragraphRanges(text).forEachIndexed { i, range ->
-                val align = alignments.getOrNull(i) ?: return@forEachIndexed
-                if (range.last >= range.first) addStyle(ParagraphStyle(textAlign = align), range.first, range.last + 1)
+                if (range.last >= range.first) addStyle(paragraphStyleOf(looks[i]), range.first, range.last + 1)
             }
         }
 
@@ -83,22 +146,32 @@ object PptRichText {
 
     /** The alignment of each paragraph of [text], null where none is set. */
     fun paragraphAlignments(text: AnnotatedString): List<TextAlign?> =
-        paragraphRanges(text).map { range -> alignmentAt(text, range.first) }
+        paragraphLooks(text).map { it.align }
+
+    /** Whether each paragraph of [text] reads from right to left, null for an empty last one. */
+    fun paragraphDirections(text: AnnotatedString): List<Boolean?> = paragraphLooks(text).map { it.rightToLeft }
+
+    private fun paragraphLooks(text: AnnotatedString): List<Look> = paragraphRanges(text).map { lookAt(text, it.first) }
 
     /** The alignment of the paragraph the caret or the start of the selection is in. */
     fun alignmentAtCaret(value: TextFieldValue): TextAlign? =
-        alignmentAt(value.annotatedString, paragraphRanges(value.annotatedString).last { it.first <= value.selection.min }.first)
+        lookAt(value.annotatedString, paragraphRanges(value.annotatedString).last { it.first <= value.selection.min }.first).align
 
-    private fun alignmentAt(text: AnnotatedString, offset: Int): TextAlign? =
-        text.paragraphStyles.firstOrNull { offset >= it.start && (offset < it.end || (it.start == it.end && offset == it.start)) }
-            ?.item?.textAlign?.takeIf { it != TextAlign.Unspecified }
+    private fun lookAt(text: AnnotatedString, offset: Int): Look {
+        val style = text.paragraphStyles
+            .firstOrNull { offset >= it.start && (offset < it.end || (it.start == it.end && offset == it.start)) }?.item
+        return Look(
+            align = style?.textAlign?.takeIf { it != TextAlign.Unspecified },
+            rightToLeft = style?.textDirection?.takeIf { it != TextDirection.Unspecified }?.let { it == TextDirection.Rtl },
+        )
+    }
 
     /** Aligns every paragraph that the selection touches. */
     fun alignParagraphs(value: TextFieldValue, align: TextAlign): TextFieldValue {
         val text = value.annotatedString
         val selection = value.selection
         val ranges = paragraphRanges(text)
-        val current = paragraphAlignments(text)
+        val current = paragraphLooks(text)
         val updated = ranges.mapIndexed { i, range ->
             // A paragraph is touched when the selection covers some of it, and a collapsed
             // caret touches the paragraph it sits in, including an empty last one.
@@ -107,9 +180,9 @@ object PptRichText {
             } else {
                 selection.min <= range.last && selection.max > range.first
             }
-            if (touched) align else current[i]
+            if (touched) Look(align, current[i].rightToLeft) else current[i]
         }
-        return value.copy(annotatedString = withAlignments(text, updated))
+        return value.copy(annotatedString = withLooks(text, updated))
     }
 
     fun toOoxmlAlign(align: TextAlign?): String? = when (align) {
@@ -161,7 +234,7 @@ object PptRichText {
      * the untouched text keeps its runs, and the inserted text takes the style of
      * the character before it, as a word processor does, transformed by [pending] if
      * a formatting command is waiting for the next keystroke. Text typed into an empty
-     * shape takes the style and alignment of [opening].
+     * shape takes the style, alignment and direction of [opening].
      */
     fun mergeEdit(
         before: AnnotatedString,
@@ -187,22 +260,22 @@ object PptRichText {
             kept += PptDocument.ShapeRun(inserted, pending?.invoke(base) ?: base)
         }
         kept += sliceRuns(runs, old.length - suffix, old.length)
-        // Each new paragraph keeps the alignment of the old character its first
+        // Each new paragraph keeps the alignment and direction of the old character its first
         // character came from; a paragraph born inside the insertion takes the one
         // before the edit, which is what pressing Enter does in any editor.
         val shift = after.length - old.length
         val merged = toAnnotated(collapse(kept))
-        val alignments = paragraphRanges(merged).map { range ->
-            if (old.isEmpty()) return@map opening.align
+        val looks = paragraphRanges(merged).map { range ->
+            if (old.isEmpty()) return@map Look(opening.align, opening.rightToLeft)
             val start = range.first
             val oldIndex = when {
                 start < prefix -> start
                 start >= after.length - suffix -> start - shift
                 else -> (prefix - 1).coerceAtLeast(0)
             }
-            alignmentAt(before, oldIndex.coerceIn(0, old.length))
+            lookAt(before, oldIndex.coerceIn(0, old.length))
         }
-        return withAlignments(merged, alignments)
+        return withLooks(merged, looks)
     }
 
     /** The runs covering [from, to) of the text the runs spell out, cut at the ends. */
@@ -254,7 +327,7 @@ object PptRichText {
         transform: (PptDocument.RunStyle) -> PptDocument.RunStyle,
     ): TextFieldValue {
         val restyled = reStyleRange(toRuns(value.annotatedString), from, to, transform)
-        return value.copy(annotatedString = toAnnotated(restyled, paragraphAlignments(value.annotatedString)))
+        return value.copy(annotatedString = withLooks(toAnnotated(restyled), paragraphLooks(value.annotatedString)))
     }
 
     fun styleAt(value: TextFieldValue): PptDocument.RunStyle {

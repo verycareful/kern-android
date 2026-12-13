@@ -49,11 +49,37 @@ were trying to do, and where Kern stopped you. A proposed design is optional.
 `PDF: dark mode` cannot be acted on; `PDF: reading at night, white pages are too
 bright` can, because it says what the change is for.
 
+## Translations
+
+Kern's interface text was translated by a machine. If you speak one of its
+languages, corrections are welcome, from a single word to a review of the whole
+language.
+
+- **One correction, or an offer to review a language**: open an issue with the
+  **Translation** form. Give the text as Kern shows it and what it should say.
+- **A question, or a term that affects several languages** (how to write `Theme`,
+  whether to translate a technical word): post in
+  [Discussions > Translations](https://github.com/verycareful/kern-android/discussions/categories/translations).
+- **The fix itself**: a pull request is welcome. A language's text is in
+  `res/values-<qualifier>/strings.xml`; the English it translates, with a comment
+  on each entry saying where it appears, is in `res/values/strings.xml`.
+
+A translation keeps every placeholder (`%1$s`, `%2$d`), never translates `Kern` or a
+format name, and leaves the text listed under "What stays in English" in
+[docs/localization.md](docs/localization.md) untouched. That file says how folders
+are named and what the validator checks. Run the language tests before opening the
+pull request: `gradle testDebugUnitTest --tests 'dev.kern.i18n.*'`.
+
+Say in the pull request how well you know the language. Each change is checked
+against the English and the validator, so a reviewer may ask about a word they cannot
+read.
+
 ## Labels
 
 Maintainers set labels when triaging. Suggesting them in a report is welcome.
 
-- **Type**: `bug`, `enhancement`, `documentation`, `performance`, `question`.
+- **Type**: `bug`, `enhancement`, `documentation`, `performance`, `question`,
+  `translation`.
 - **Area**: `csv`, `excel`, `word`, `pptx`, `pdf`, `epub`, `markdown`, `text`,
   `browser` (the file browser and opening files from other apps), `settings`.
 - **Severity**, on bugs only, exactly one:

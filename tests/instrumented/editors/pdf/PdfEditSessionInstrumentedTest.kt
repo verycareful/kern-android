@@ -2,6 +2,9 @@ package dev.kern.editors.pdf
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import dev.kern.pdfbridge.PdfOp
 import java.io.File
 import java.io.IOException
@@ -160,7 +163,10 @@ class PdfEditSessionInstrumentedTest {
         s.apply(PdfOp.Rotate(listOf(0), 90), nothing)
         val outcome = s.save(nothing)
         assertTrue(outcome.toString(), outcome is PdfEditSession.SaveOutcome.Failed)
-        assertTrue((outcome as PdfEditSession.SaveOutcome.Failed).message.contains("put back"))
+        assertEquals(
+            uiText(R.string.pdf_save_failed_put_back, uiText(R.string.pdf_save_read_back_mismatch)),
+            (outcome as PdfEditSession.SaveOutcome.Failed).message,
+        )
         assertArrayEquals(originalBytes, original.readBytes())
         assertTrue(s.step.modified)
     }
@@ -177,6 +183,14 @@ class PdfEditSessionInstrumentedTest {
         s.apply(PdfOp.Rotate(listOf(0), 90), nothing)
         val outcome = s.save(nothing)
         assertTrue(outcome.toString(), outcome is PdfEditSession.SaveOutcome.Damaged)
+        assertEquals(
+            uiText(
+                R.string.pdf_save_damaged_put_back_failed,
+                uiText(R.string.pdf_save_read_back_mismatch),
+                uiVerbatim("provider refuses writes"),
+            ),
+            (outcome as PdfEditSession.SaveOutcome.Damaged).message,
+        )
         assertTrue(File(sessions, "session-0").resolve("view.pdf").length() >= originalBytes.size)
     }
 
@@ -191,7 +205,10 @@ class PdfEditSessionInstrumentedTest {
         s.apply(PdfOp.Rotate(listOf(0), 90), nothing)
         val outcome = s.save(nothing)
         assertTrue(outcome.toString(), outcome is PdfEditSession.SaveOutcome.Failed)
-        assertTrue((outcome as PdfEditSession.SaveOutcome.Failed).message.contains("no append mode"))
+        assertEquals(
+            uiText(R.string.pdf_save_failed_reason, uiVerbatim("no append mode")),
+            (outcome as PdfEditSession.SaveOutcome.Failed).message,
+        )
         assertArrayEquals(originalBytes, original.readBytes())
     }
 

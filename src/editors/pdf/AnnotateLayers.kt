@@ -47,6 +47,9 @@ import dev.kern.pdfbridge.MarkupKind
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 
 /** The bar at the foot of the page while the user marks text or draws: what to mark with, and how to finish. */
 @Composable
@@ -69,31 +72,33 @@ internal fun AnnotateBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier) 
         ) {
             when (vm.annotateMode) {
                 PdfEditorViewModel.AnnotateMode.Markup -> for (kind in MarkupKind.entries) {
-                    BarChip(kindLabel(kind), vm.markupKind == kind) { vm.chooseMarkupKind(kind) }
+                    BarChip(stringResource(kindLabel(kind)), vm.markupKind == kind) { vm.chooseMarkupKind(kind) }
                 }
-                PdfEditorViewModel.AnnotateMode.Note -> Text("Tap a note to open it, or an empty place to add one", style = KernType.meta, color = colors.textMid)
+                PdfEditorViewModel.AnnotateMode.Note -> Text(stringResource(R.string.pdf_note_hint), style = KernType.meta, color = colors.textMid)
                 PdfEditorViewModel.AnnotateMode.Text ->
                     if (vm.textFieldOpen) {
                         BarChip(
-                            when {
-                                vm.newText != null -> "Add text"
-                                vm.textDraft.isEmpty() -> "Remove text"
-                                else -> "Apply"
-                            },
+                            stringResource(
+                                when {
+                                    vm.newText != null -> R.string.pdf_text_add
+                                    vm.textDraft.isEmpty() -> R.string.pdf_text_remove
+                                    else -> R.string.pdf_text_apply
+                                },
+                            ),
                             selected = true,
                             enabled = !vm.editBusy,
                             onClick = vm::commitTextEdit,
                         )
-                        BarChip("Cancel", selected = false, onClick = vm::cancelTextEdit)
+                        BarChip(stringResource(R.string.common_cancel), selected = false, onClick = vm::cancelTextEdit)
                     }
                 else -> for (width in InkWidth.entries) {
-                    BarChip(width.label, vm.inkWidth == width) { vm.chooseInkWidth(width) }
+                    BarChip(stringResource(width.labelRes), vm.inkWidth == width) { vm.chooseInkWidth(width) }
                 }
             }
-            if (!vm.textFieldOpen) BarChip("Done", selected = false, onClick = vm::finishAnnotating)
+            if (!vm.textFieldOpen) BarChip(stringResource(R.string.pdf_annotate_done), selected = false, onClick = vm::finishAnnotating)
         }
         if (vm.annotateMode == PdfEditorViewModel.AnnotateMode.Text && !vm.textFieldOpen) {
-            Text(TextEditModel.TAP_HINT, style = KernType.meta, color = colors.textMid)
+            Text(stringResource(TextEditModel.TAP_HINT), style = KernType.meta, color = colors.textMid)
         }
         if (vm.annotateMode != PdfEditorViewModel.AnnotateMode.Text) Row(
             Modifier.horizontalScroll(rememberScrollState()),
@@ -104,7 +109,7 @@ internal fun AnnotateBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier) 
             if (marking) {
                 val selected = vm.markupSelection != null
                 BarChip(
-                    if (selected) "Mark" else "Press and hold text, then drag",
+                    stringResource(if (selected) R.string.pdf_markup_apply else R.string.pdf_markup_hint),
                     selected = selected,
                     enabled = selected && !vm.editBusy,
                     onClick = vm::applyMarkup,
@@ -120,22 +125,25 @@ internal fun ColourDots(chosen: MarkColour?, onChoose: (MarkColour) -> Unit) {
     val colors = KernTheme.colors
     for (colour in MarkColour.entries) {
         val isChosen = chosen == colour
+        val colourName = stringResource(colour.labelRes)
+        val description = if (isChosen) stringResource(R.string.pdf_colour_chosen, colourName) else colourName
         Box(
             Modifier
                 .size(28.dp)
                 .clip(CircleShape)
                 .background(Color(colour.red.toFloat(), colour.green.toFloat(), colour.blue.toFloat()))
                 .border(if (isChosen) 3.dp else 1.dp, if (isChosen) colors.accent else colors.borderSoft, CircleShape)
-                .semantics { contentDescription = "${colour.label}${if (isChosen) ", chosen" else ""}" }
+                .semantics { contentDescription = description }
                 .clickable { onChoose(colour) },
         )
     }
 }
 
+@StringRes
 private fun kindLabel(kind: MarkupKind) = when (kind) {
-    MarkupKind.Highlight -> "Highlight"
-    MarkupKind.Underline -> "Underline"
-    MarkupKind.StrikeOut -> "Strikeout"
+    MarkupKind.Highlight -> R.string.pdf_kind_highlight
+    MarkupKind.Underline -> R.string.pdf_kind_underline
+    MarkupKind.StrikeOut -> R.string.pdf_kind_strikeout
 }
 
 @Composable

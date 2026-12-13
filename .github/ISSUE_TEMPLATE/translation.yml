@@ -1,0 +1,59 @@
+name: Translation
+description: A word or sentence in your language that is wrong, odd or missing, or an offer to review a whole language.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kern's translations were made by a machine, so corrections from people who speak the language are welcome.
+        One language per issue. Questions, and terms that affect several languages, go in [Discussions > Translations](https://github.com/verycareful/kern-android/discussions/categories/translations). To send the fix yourself as a pull request, see [CONTRIBUTING.md](https://github.com/verycareful/kern-android/blob/main/CONTRIBUTING.md#translations).
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Its name as Kern's language list shows it, and the region if you use a regional variant.
+      placeholder: Bambara
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What this is about
+      options:
+        - A word or sentence is wrong or reads oddly
+        - Text is still in English where it should be translated
+        - I can review the whole language
+    validations:
+      required: true
+  - type: dropdown
+    id: fluency
+    attributes:
+      label: How well you know the language
+      options:
+        - It is my first language
+        - I speak it fluently
+        - I speak it well, but not fluently
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Where it shows
+      description: The screen or button, for a single correction.
+      placeholder: Settings > Theme
+  - type: textarea
+    id: current
+    attributes:
+      label: The text as Kern shows it
+      description: Copy it exactly, or attach a screenshot.
+  - type: textarea
+    id: suggested
+    attributes:
+      label: What it should say
+      description: Keep any placeholder such as %1$s, and leave Kern and format names (PDF, EPUB, Markdown) as they are.
+  - type: input
+    id: version
+    attributes:
+      label: Kern version
+      description: Settings > About > Version.
+      placeholder: 0.2.1.0

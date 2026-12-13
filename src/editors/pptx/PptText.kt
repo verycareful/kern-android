@@ -4,6 +4,7 @@ import dev.kern.shared.text.TextDifference.codePoints
 import dev.kern.shared.text.TextDifference.commonTokens
 import org.apache.poi.ooxml.util.POIXMLUnits
 import org.apache.poi.sl.usermodel.TextParagraph
+import org.apache.poi.xslf.model.ParagraphPropertyFetcher
 import org.apache.poi.xslf.usermodel.XSLFTextParagraph
 import org.apache.poi.xslf.usermodel.XSLFTextRun
 import org.apache.poi.xslf.usermodel.XSLFTextShape
@@ -29,6 +30,7 @@ internal object PptText {
     class Content(
         val runs: List<PptDocument.ShapeRun>,
         val alignments: List<String?>,
+        val rightToLeft: List<Boolean>,
         val opening: PptDocument.RunStyle,
     )
 
@@ -46,10 +48,8 @@ internal object PptText {
 
     private val LINKS = setOf("hlinkClick", "hlinkMouseOver")
 
-    /** What the schema puts before a run's fill, and before its `latin` font. */
+    /** What the schema puts before a run's fill. */
     private val BEFORE_FILL = setOf("ln")
-    private val BEFORE_LATIN =
-        BEFORE_FILL + FILLS + setOf("effectLst", "effectDag", "highlight", "uLnTx", "uLn", "uFillTx", "uFill")
 
     /** An `a:r`, `a:br` or `a:fld`, with the style it is shown in. */
     private class Run(val element: Element, val style: PptDocument.RunStyle) {
@@ -69,7 +69,7 @@ internal object PptText {
     private class Paragraph(
         val element: Element,
         val runs: List<Run>,
-        val alignment: String?,
+        val look: PptDocument.ParagraphLook,
         /** The style of text typed into the paragraph when it is empty. */
         val emptyStyle: PptDocument.RunStyle,
     ) {
@@ -116,17 +116,19 @@ internal object PptText {
                 }
             }
         }
-        return Content(runs, paragraphs.map { it.alignment }, paragraphs.first().opening)
+        return Content(runs, paragraphs.map { it.look.alignment }, paragraphs.map { it.look.rightToLeft }, paragraphs.first().opening)
     }
 
     /**
      * Makes [shape] read as [runs]. [alignments] gives the alignment of each paragraph as its
-     * OOXML token; null, or the alignment the paragraph already has, leaves it as it is.
+     * OOXML token and [rightToLeft] its direction; null, or what the paragraph already has,
+     * leaves it as it is.
      */
     fun write(
         shape: XSLFTextShape,
         runs: List<PptDocument.ShapeRun>,
         alignments: List<String?>,
+        rightToLeft: List<Boolean?>,
         theme: PptTheme?,
     ) {
         // A shape that was never given a text body does not need one to hold no text.
@@ -149,20 +151,29 @@ internal object PptText {
             }
         }
         val tokens = runs.flatMap { run ->
-            codePoints(run.text).map { Token(if (it == "\n" && run.lineBreak) LINE_BREAK else it, run.style) }
+            codePoints(run.text).map { Token(if (it == "\n" && run.lineBreak) LINE_BREAK else it, written(run.style)) }
         }
         val kept = wholeParagraphs(atoms, commonTokens(atoms.map { it.key }, tokens.map { it.key }))
 
         val outputs = assemble(paragraphs, atoms, carried, tokens, kept)
         render(paragraphs, atoms, outputs, fontScaleOf(shape))
         outputs.forEachIndexed { index, (output, element) ->
-            val alignment = alignments.getOrNull(index) ?: return@forEachIndexed
-            if (alignment == paragraphs[output.source].alignment) return@forEachIndexed
+            val look = paragraphs[output.source].look
+            val alignment = alignments.getOrNull(index)?.takeIf { it != look.alignment }
+            val direction = rightToLeft.getOrNull(index)?.takeIf { it != look.rightToLeft }
+            if (alignment == null && direction == null) return@forEachIndexed
             val properties = child(element, "pPr")
                 ?: create(element, "pPr").also { element.insertBefore(it, element.firstChild) }
-            properties.setAttribute("algn", alignment)
+            alignment?.let { properties.setAttribute("algn", it) }
+            direction?.let { properties.setAttribute("rtl", if (it) "1" else "0") }
         }
     }
+
+    /**
+     * What a save writes of [style]. A run keeps the typefaces the file gives it, so the one
+     * shown is left out: text differing only in it stays one run.
+     */
+    private fun written(style: PptDocument.RunStyle) = style.copy(fontFamily = null)
 
     /**
      * [kept] with each deletion moved, where the text allows it, to end with a paragraph end.
@@ -314,7 +325,7 @@ internal object PptText {
             }
             item as Piece
             val run = item.run
-            val base = run?.style ?: source.emptyStyle
+            val base = written(run?.style ?: source.emptyStyle)
 
             if (item.raw.isEmpty() || item.raw == LINE_BREAK) {
                 val element = if (item.atom != null) run!!.element else newRun(paragraph, "br", run, source, item.keepsLink)
@@ -372,7 +383,7 @@ internal object PptText {
             Paragraph(
                 element = element,
                 runs = paragraph.textRuns.map { Run(it.xmlObject.domNode as Element, styleOf(it, theme)) },
-                alignment = alignmentOf(paragraph),
+                look = lookOf(paragraph),
                 emptyStyle = emptyStyleOf(paragraph, theme),
             )
         }
@@ -412,6 +423,14 @@ internal object PptText {
         )
     }
 
+    /** A paragraph's effective alignment and direction, inherited values included. */
+    fun lookOf(paragraph: XSLFTextParagraph) = PptDocument.ParagraphLook(alignmentOf(paragraph), isRightToLeft(paragraph))
+
+    /** POI has no getter for `rtl`; this is the walk its getters for the other properties make. */
+    private fun isRightToLeft(paragraph: XSLFTextParagraph): Boolean =
+        ParagraphPropertyFetcher<Boolean>(paragraph) { properties, found -> if (properties.isSetRtl) found.accept(properties.rtl) }
+            .fetchProperty(paragraph.parentShape) ?: false
+
     /** A paragraph's effective alignment as its OOXML token, inherited values included. */
     private fun alignmentOf(paragraph: XSLFTextParagraph): String? = when (paragraph.textAlign) {
         TextParagraph.TextAlign.LEFT -> "l"
@@ -450,14 +469,6 @@ internal object PptText {
         if (from.colorHex != to.colorHex) {
             for (fill in elements(properties)) if (fill.namespaceURI == A && fill.localName in FILLS) properties.removeChild(fill)
             to.colorHex?.let { insertAfterAll(properties, solidFill(properties, it), BEFORE_FILL) }
-        }
-        if (from.fontFamily != to.fontFamily) {
-            child(properties, "latin")?.let { properties.removeChild(it) }
-            to.fontFamily?.let { family ->
-                val latin = create(properties, "latin")
-                latin.setAttribute("typeface", family)
-                insertAfterAll(properties, latin, BEFORE_LATIN)
-            }
         }
     }
 

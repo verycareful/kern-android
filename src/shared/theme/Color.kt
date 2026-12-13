@@ -2,6 +2,8 @@ package dev.kern.shared.theme
 
 import androidx.compose.ui.graphics.Color
 import dev.kern.shared.DocumentFormat
+import androidx.annotation.StringRes
+import dev.kern.R
 
 // ============================================================================
 // Kern design tokens (0.1.9.0 "UI update").
@@ -50,19 +52,19 @@ const val AccentSoftAlphaDark = 0.20f
  * accentSoft alpha differs. Drives active states, FAB, selection, links, and
  * the ON-DEVICE badge. Default is Slate (Kern's seed brand colour).
  */
-enum class AccentColor(val displayName: String, val color: Color) {
-    SLATE("Slate", Color(0xFF3F5B8B)),
-    INDIGO("Indigo", Color(0xFF4F46E5)),
-    VIOLET("Violet", Color(0xFF7C6CF4)),
-    PLUM("Plum", Color(0xFF9B4DCA)),
-    OCEAN("Ocean", Color(0xFF0E7490)),
-    TEAL("Teal", Color(0xFF1E8C84)),
-    FOREST("Forest", Color(0xFF2F7A52)),
-    AMBER("Amber", Color(0xFFC9881F)),
-    COPPER("Copper", Color(0xFFB5651D)),
-    CRIMSON("Crimson", Color(0xFFBE3455)),
-    ROSE("Rose", Color(0xFFC24A6B)),
-    GRAPHITE("Graphite", Color(0xFF52525B));
+enum class AccentColor(@StringRes val nameRes: Int, val color: Color) {
+    SLATE(R.string.accent_slate, Color(0xFF3F5B8B)),
+    INDIGO(R.string.accent_indigo, Color(0xFF4F46E5)),
+    VIOLET(R.string.accent_violet, Color(0xFF7C6CF4)),
+    PLUM(R.string.accent_plum, Color(0xFF9B4DCA)),
+    OCEAN(R.string.accent_ocean, Color(0xFF0E7490)),
+    TEAL(R.string.accent_teal, Color(0xFF1E8C84)),
+    FOREST(R.string.accent_forest, Color(0xFF2F7A52)),
+    AMBER(R.string.accent_amber, Color(0xFFC9881F)),
+    COPPER(R.string.accent_copper, Color(0xFFB5651D)),
+    CRIMSON(R.string.accent_crimson, Color(0xFFBE3455)),
+    ROSE(R.string.accent_rose, Color(0xFFC24A6B)),
+    GRAPHITE(R.string.accent_graphite, Color(0xFF52525B));
 
     companion object {
         val Default = SLATE

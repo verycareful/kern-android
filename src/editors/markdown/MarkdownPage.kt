@@ -30,9 +30,10 @@ object MarkdownPage {
         val accent: String,
     )
 
-    fun build(rendered: MarkdownRenderer.Rendered, theme: Theme): String = buildString {
+    fun build(rendered: MarkdownRenderer.Rendered, theme: Theme, imageMissingLabel: String): String = buildString {
         append("<!DOCTYPE html>\n<html data-theme=\"")
         append(if (theme.dark) "dark" else "light")
+        append("\" data-image-missing=\"").append(escapeAttribute(imageMissingLabel))
         append("\"><head><meta charset=\"utf-8\">")
         append("<meta http-equiv=\"Content-Security-Policy\" content=\"").append(CONTENT_POLICY).append("\">")
         append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
@@ -57,4 +58,7 @@ object MarkdownPage {
         if (rendered.hasMermaid) append("<script src=\"mermaid/mermaid.min.js\"></script>")
         append("<script src=\"preview.js\"></script></body></html>")
     }
+
+    private fun escapeAttribute(text: String): String =
+        text.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 }

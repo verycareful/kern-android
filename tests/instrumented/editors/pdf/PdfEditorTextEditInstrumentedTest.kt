@@ -15,6 +15,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /** Changing the text of a block through the ViewModel: read the blocks, open one, change it, undo, save, reopen. */
 @RunWith(AndroidJUnit4::class)
@@ -256,7 +260,7 @@ class PdfEditorTextEditInstrumentedTest {
     fun the_new_text_survives_a_save_and_a_reopen() {
         openBlock()
         change("page 7")
-        var saved: Pair<Boolean, String?>? = null
+        var saved: Pair<Boolean, UiText?>? = null
         onMain { vm.save { ok, message -> saved = ok to message } }
         await("the save") { saved != null }
         assertEquals(true to null, saved)
@@ -291,7 +295,12 @@ class PdfEditorTextEditInstrumentedTest {
         assertEquals(listOf("\u65e5\u672c"), texts())
         assertNull("the edit did not fail", vm.toolError)
         val note = vm.toolMessage
-        assertTrue("the user is told a substitute font was used: $note", note?.startsWith("Substitute font used for") == true)
+        // Kern recognises the engine's note and words it itself, so a change in the engine's wording shows here.
+        val lines = (note as? UiText.Lines)?.lines.orEmpty()
+        assertTrue(
+            "the user is told a substitute font was used: $note",
+            lines.isNotEmpty() && lines.all { it is UiText.Res && it.id == R.string.pdf_note_substitute_font },
+        )
     }
 
     @Test
@@ -302,7 +311,7 @@ class PdfEditorTextEditInstrumentedTest {
         await("the warning") { vm.editWarning != null }
         onMain { vm.editWithoutCopy() }
         await("the failure") { vm.toolError != null && !vm.editBusy }
-        assertTrue(vm.toolError!!, vm.toolError!!.startsWith("No font on this device has the letter U+10FFFD"))
+        assertEquals(uiText(R.string.pdf_missing_letter, uiVerbatim("U+10FFFD")), vm.toolError)
         assertFalse(vm.dirty)
         assertEquals("the page keeps its text", listOf("page 1"), texts())
     }

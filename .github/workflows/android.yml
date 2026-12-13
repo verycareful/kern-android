@@ -117,3 +117,14 @@ jobs:
             build/reports/lint-results-debug.xml
           if-no-files-found: warn
           retention-days: 14
+
+  scripts:
+    name: Script tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Release-notes script tests
+        timeout-minutes: 5
+        run: python3 -I scripts/test_changelog_section.py

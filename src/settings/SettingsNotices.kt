@@ -31,6 +31,8 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 /**
  * Full-screen list of the open source software in Kern, built from the notices the
@@ -49,7 +51,7 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
     val texts = remember { mutableMapOf<String, List<String>>() }
     fun paragraphsFor(id: String): List<String> = texts.getOrPut(id) {
         runCatching { context.assets.open(Notices.textPath(id)).bufferedReader().use { Notices.paragraphs(it.readText()) } }
-            .getOrDefault(listOf("Licence text unavailable."))
+            .getOrDefault(listOf(context.getString(R.string.notices_licence_unavailable)))
     }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -63,14 +65,14 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Notices", style = KernType.sectionTitle, color = colors.text, modifier = Modifier.weight(1f))
-                    KernIconButton(KernIcons.Close, "Close", onDismiss, tint = colors.text)
+                    Text(stringResource(R.string.settings_notices), style = KernType.sectionTitle, color = colors.text, modifier = Modifier.weight(1f))
+                    KernIconButton(KernIcons.Close, stringResource(R.string.common_close), onDismiss, tint = colors.text)
                 }
                 KernDivider()
                 LazyColumn(Modifier.fillMaxSize()) {
                     item {
                         Text(
-                            "Kern is built with the open source software below. Tap an entry for its licence.",
+                            stringResource(R.string.notices_intro),
                             style = KernType.body,
                             color = colors.textMid,
                             modifier = Modifier.padding(16.dp),
@@ -78,7 +80,7 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
                     }
                     if (notices.isEmpty()) {
                         item {
-                            Text("Notices unavailable.", style = KernType.body, color = colors.danger, modifier = Modifier.padding(16.dp))
+                            Text(stringResource(R.string.notices_unavailable), style = KernType.body, color = colors.danger, modifier = Modifier.padding(16.dp))
                         }
                     }
                     for (notice in notices) {

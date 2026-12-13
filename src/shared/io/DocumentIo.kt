@@ -5,8 +5,12 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Environment
 import android.provider.OpenableColumns
+import dev.kern.R
+import dev.kern.i18n.AppLocale
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import java.io.File
-import java.io.IOException
 
 /**
  * Reads and writes documents directly at their content:// URI. Kern never copies
@@ -27,16 +31,16 @@ object DocumentIo {
     fun fromRouteArgument(argument: String?): Uri? =
         argument?.takeIf { it.isNotBlank() }?.let(Uri::parse)
 
-    /** Reads the whole document as bytes. Throws IOException if the URI can't be opened. */
+    /** Reads the whole document as bytes. Throws an IOException if the URI can't be opened. */
     fun readBytes(context: Context, uri: Uri): ByteArray {
         // Files from the in-app browser scan arrive as file:// URIs (MANAGE_EXTERNAL_STORAGE);
         // read them directly. SAF content:// URIs go through the resolver.
         if (uri.scheme == "file") {
             return uri.path?.let { File(it).readBytes() }
-                ?: throw IOException("Invalid file URI $uri")
+                ?: throw invalidUri(uri)
         }
         return context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            ?: throw IOException("Could not open $uri for reading")
+            ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(uri.toString())))
     }
 
     /** Reads the whole document as UTF-8 text. */
@@ -46,29 +50,40 @@ object DocumentIo {
     /** Overwrites the document with [bytes] (truncating any previous content). */
     fun writeBytes(context: Context, uri: Uri, bytes: ByteArray) {
         if (uri.scheme == "file") {
-            uri.path?.let { File(it).writeBytes(bytes) } ?: throw IOException("Invalid file URI $uri")
+            uri.path?.let { File(it).writeBytes(bytes) } ?: throw invalidUri(uri)
             return
         }
         context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) }
-            ?: throw IOException("Could not open $uri for writing")
+            ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(uri.toString())))
     }
+
+    private fun invalidUri(uri: Uri) = UiTextIOException(uiText(R.string.file_invalid_uri, uiVerbatim(uri.toString())))
 
     /** Overwrites the document with [text] as UTF-8. */
     fun writeText(context: Context, uri: Uri, text: String) =
         writeBytes(context, uri, text.toByteArray(Charsets.UTF_8))
 
-    /** The user-facing file name for a URI, falling back to the last path segment. */
+    /**
+     * The user-facing file name for a URI, falling back to the last path segment, and
+     * to the word for a document in the app's language when the URI names no file. A
+     * blank name counts as none.
+     */
     fun displayName(context: Context, uri: Uri): String {
-        if (uri.scheme == "file") return uri.path?.let { File(it).name } ?: "document"
+        if (uri.scheme == "file") return uri.path?.let { File(it).name }.named() ?: unnamed(context)
         context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { cursor ->
                 if (cursor.moveToFirst()) {
                     val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (idx >= 0) cursor.getString(idx)?.let { return it }
+                    if (idx >= 0) cursor.getString(idx).named()?.let { return it }
                 }
             }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: "document"
+        return uri.lastPathSegment?.substringAfterLast('/').named() ?: unnamed(context)
     }
+
+    private fun String?.named(): String? = this?.takeIf { it.isNotBlank() }
+
+    /** The word for a document in the app's language, which an editor's Application context does not carry. */
+    private fun unnamed(context: Context): String = AppLocale.localized(context).getString(R.string.file_unnamed)
 
     /**
      * The file on shared storage behind [uri], when one can be named: file:// URIs,

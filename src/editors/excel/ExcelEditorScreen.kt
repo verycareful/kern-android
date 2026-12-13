@@ -6,6 +6,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.GridEditorScreen
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 private const val XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
@@ -17,7 +19,7 @@ fun ExcelEditorScreen(
     LaunchedEffect(filePath) { vm.start(filePath) }
 
     GridEditorScreen(
-        title = vm.fileName.ifBlank { "Excel" },
+        title = vm.fileName.ifBlank { stringResource(R.string.format_excel) },
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -28,6 +30,7 @@ fun ExcelEditorScreen(
         selectedValue = vm.selectedValue(),
         onSelect = vm::select,
         onEditSelected = vm::editSelected,
+        selectedIsFormula = vm.selectedIsFormula,
         onSave = vm::save,
         exportMimeType = XLSX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.xlsx" },
@@ -45,5 +48,7 @@ fun ExcelEditorScreen(
         onAutoResizeColumn = vm::autoResizeColumn,
         onAutoResizeRow = vm::autoResizeRow,
         find = vm,
+        rightToLeft = vm.rightToLeft,
+        cellRightToLeft = vm::cellRightToLeft,
     )
 }

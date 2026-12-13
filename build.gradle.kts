@@ -19,12 +19,20 @@ android {
         applicationId = "dev.kern"
         minSdk = 26
         targetSdk = 35
-        versionCode = 39
-        versionName = "0.2.0.2"
+        versionCode = 40
+        versionName = "0.2.0.2.39"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
             abiFilters += setOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+    }
+
+    // Any language can be picked in the app whatever the phone is set to, and with no network
+    // nothing can be fetched later, so an app bundle must not split resources by language.
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 
@@ -48,9 +56,10 @@ android {
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
-    sourceSets["test"].java.srcDirs("tests/editors", "tests/pdf-bridge", "tests/settings", "tests/shared")
+    sourceSets["test"].java.srcDirs("tests/editors", "tests/i18n", "tests/pdf-bridge", "tests/settings", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
     sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets", "sample-files")
+    sourceSets["androidTest"].res.srcDirs("tests/instrumented/res")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -64,6 +73,12 @@ android {
     }
     lint {
         lintConfig = file("config/lint.xml")
+    }
+    testOptions {
+        unitTests {
+            // The resource tests resolve every string and plural of the app.
+            isIncludeAndroidResources = true
+        }
     }
     packaging {
         resources {

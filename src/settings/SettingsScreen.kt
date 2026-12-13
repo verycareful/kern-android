@@ -30,10 +30,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.kern.i18n.AppLocale
+import dev.kern.i18n.likelyScript
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
@@ -42,12 +45,15 @@ import dev.kern.shared.ui.BrandLockup
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
+import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.SectionLabel
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
 
 // Settings screen (design handoff section 7). This file holds the screen scaffold,
 // header, privacy hero, and the shared row/group primitives. The grouped sections
 // live in SettingsGroups.kt; the license dialog + links in SettingsLinks.kt; the
-// storage-access state in SettingsStorage.kt.
+// storage-access state in SettingsStorage.kt; the language picker in LanguageScreen.kt.
 
 // Shared with SettingsGroups.kt (internal).
 internal val CardPadding = 16.dp
@@ -57,10 +63,9 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.0.2"
+internal const val APP_VERSION = "0.2.0.2.39"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
-internal const val PERMISSION_GRANTED = "GRANTED"
 
 private val BrandLockupHeight = 34.dp
 private val HeroIconWell = 42.dp
@@ -74,14 +79,16 @@ private val HeroTitleSize = 15.5.sp
 
 /** The Settings screen. Reads and persists preferences via [LocalKernSettings]. */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Modifier = Modifier) {
     val colors = KernTheme.colors
+    val language = AppLocale.picked(LocalContext.current)
+    val uiLocale = LocalConfiguration.current.locales[0]
     val settings = LocalKernSettings.current
     var showLicense by remember { mutableStateOf(false) }
     var showNotices by remember { mutableStateOf(false) }
 
     Column(modifier.fillMaxSize().background(colors.bg).statusBarsPadding().navigationBarsPadding()) {
-        SettingsHeader(onBack = onBack)
+        SettingsHeader(title = stringResource(R.string.settings_title), onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             BrandLockupRow()
             PrivacyHero()
@@ -91,6 +98,12 @@ fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 onThemeMode = settings::updateThemeMode,
                 density = settings.density,
                 onDensity = settings::updateDensity,
+                language = if (language == AppLocale.SYSTEM_DEFAULT) {
+                    stringResource(R.string.language_system_default)
+                } else {
+                    chosenLanguageName(language, ::likelyScript) { region, tag -> platformCountryNames(region, tag, uiLocale) }
+                },
+                onOpenLanguage = onOpenLanguage,
             )
             AccentGroup(accent = settings.accent, onAccent = settings::updateAccent)
             FilesGroup(
@@ -109,17 +122,18 @@ fun SettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     if (showNotices) NoticesDialog(onDismiss = { showNotices = false })
 }
 
+/** The back button and title over the Settings screens. */
 @Composable
-private fun SettingsHeader(onBack: () -> Unit) {
+internal fun SettingsHeader(title: String, onBack: () -> Unit) {
     val colors = KernTheme.colors
     Column(Modifier.fillMaxWidth().background(colors.bg)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            KernIconButton(KernIcons.Back, "Back", onBack, tint = colors.text)
+            KernIconButton(KernIcons.Back, stringResource(R.string.common_back), onBack, tint = colors.text)
             Text(
-                "Settings",
+                title,
                 style = KernType.screenTitle.copy(fontSize = 22.sp),
                 color = colors.text,
                 modifier = Modifier.padding(start = 2.dp),
@@ -162,12 +176,12 @@ private fun PrivacyHero() {
         }
         Column {
             Text(
-                "Nothing leaves this device",
+                stringResource(R.string.settings_hero_title),
                 style = KernType.body.copy(fontSize = HeroTitleSize, fontWeight = FontWeight.Bold),
                 color = titleColor,
             )
             Text(
-                "Kern has zero network permissions. No accounts, no sync, no analytics, ever.",
+                stringResource(R.string.settings_hero_body),
                 style = KernType.body.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal),
                 color = colors.textMid,
                 modifier = Modifier.padding(top = 3.dp),
@@ -214,14 +228,12 @@ internal fun SettingsRow(
     ) {
         if (icon != null) RowIconWell(icon)
         Column(Modifier.weight(1f)) {
-            Text(label, style = KernType.body, color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            ScrollingText(label, style = KernType.body, color = colors.text)
             if (sublabel != null) {
-                Text(
+                ScrollingText(
                     sublabel,
                     style = KernType.meta,
                     color = colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }

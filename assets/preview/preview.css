@@ -21,6 +21,12 @@ body {
 .markdown-body { padding: 16px 18px 48px; max-width: 980px; margin: 0 auto; }
 .markdown-body > *:first-child { margin-top: 0 !important; }
 
+/* Each piece of text goes by its first letter, unless HTML in the document gives it a direction. */
+:is(p, h1, h2, h3, h4, h5, h6, li, th, td, dt, dd, summary):not([dir]) { unicode-bidi: plaintext; }
+/* Code goes line by line; maths and diagrams are always left to right. */
+pre { direction: ltr; text-align: start; unicode-bidi: plaintext; }
+.math, pre.mermaid { direction: ltr; unicode-bidi: isolate; }
+
 h1, h2, h3, h4, h5, h6 { margin: 24px 0 16px; font-weight: 600; line-height: 1.25; }
 h1 { font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
 h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
@@ -38,14 +44,14 @@ img { max-width: 100%; box-sizing: border-box; }
 mark { background: #fff3a3; color: #1f2328; padding: 0 .2em; border-radius: 3px; }
 sup, sub { line-height: 0; }
 
-ul, ol { padding-left: 2em; }
+ul, ol { padding-inline: 2em 0; }
 li + li { margin-top: .25em; }
 li > p { margin-top: 16px; }
 ul ul, ul ol, ol ol, ol ul { margin: 0; }
-li > input[type="checkbox"] { margin: 0 .35em .2em -1.4em; vertical-align: middle; }
+li > input[type="checkbox"] { margin-block: 0 .2em; margin-inline: -1.4em .35em; vertical-align: middle; }
 ul:has(> li > input[type="checkbox"]) { list-style: none; }
 
-blockquote { margin-left: 0; padding: 0 1em; color: var(--muted); border-left: .25em solid var(--border); }
+blockquote { margin-inline: 0; padding: 0 1em; color: var(--muted); border-inline-start: .25em solid var(--border); }
 blockquote > :last-child { margin-bottom: 0; }
 
 code, kbd, pre, samp, tt {
@@ -77,7 +83,7 @@ details[open] > summary { margin-bottom: 8px; }
 pre.mermaid { background: transparent; text-align: center; padding: 8px 0; }
 pre.mermaid svg { max-width: 100%; height: auto; }
 
-.markdown-alert { padding: 8px 16px; border-left: .25em solid var(--alert, var(--border)); }
+.markdown-alert { padding: 8px 16px; border-inline-start: .25em solid var(--alert, var(--border)); }
 .markdown-alert > :last-child { margin-bottom: 0; }
 .markdown-alert-title { display: flex; align-items: center; font-weight: 600; color: var(--alert); margin-bottom: 4px; }
 .markdown-alert-note { --alert: #4493f8; }
@@ -87,7 +93,7 @@ pre.mermaid svg { max-width: 100%; height: auto; }
 .markdown-alert-caution { --alert: #f85149; }
 
 .footnotes { font-size: 85%; color: var(--muted); border-top: 1px solid var(--border); margin-top: 32px; padding-top: 8px; }
-.footnotes ol { padding-left: 1.5em; }
+.footnotes ol { padding-inline: 1.5em 0; }
 .footnotes li:target, :target { scroll-margin-top: 12px; }
 
 .image-missing {

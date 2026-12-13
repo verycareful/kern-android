@@ -1,5 +1,9 @@
 package dev.kern.shared.find
 
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiQuantity
+
 /** One cell of a spreadsheet: [sheet] is 0 for a CSV file. */
 data class CellRef(val sheet: Int, val row: Int, val col: Int)
 
@@ -60,14 +64,16 @@ object GridSearch {
     fun replacedMessage(result: GridReplaceAll, deleted: Boolean = false): FindMessage = when (result.skippedCells) {
         0 -> FindMessages.replaced(result.replaced, deleted)
         else -> FindMessage(
-            FindMessages.replaced(result.replaced, deleted).text + ", " + skippedText(result.skippedCells),
+            uiText(
+                R.string.find_replaced_and_skipped,
+                FindMessages.replaced(result.replaced, deleted).text,
+                uiQuantity(R.plurals.find_skipped_formula_cells, result.skippedCells),
+            ),
             isError = false,
         )
     }
 
-    val formulaNotReplaced = FindMessage("Formula cells are found but not replaced", isError = true)
-
-    private fun skippedText(cells: Int) = if (cells == 1) "skipped 1 formula cell" else "skipped $cells formula cells"
+    val formulaNotReplaced = FindMessage(uiText(R.string.find_formula_not_replaced), isError = true)
 
     private fun cells(sheets: List<List<List<String>>>): Sequence<Pair<CellRef, CharSequence>> = sequence {
         sheets.forEachIndexed { s, rows ->

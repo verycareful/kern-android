@@ -36,11 +36,13 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 
 /** How long the bar stays on screen after the finger lifts. */
 const val FAST_SCROLL_HIDE_DELAY_MS = 1_500L
 
-/** Width of the strip along the right edge where a vertical swipe grabs the bar. */
+/** Width of the strip along the end edge where a vertical swipe grabs the bar. */
 private val EdgeStripWidth = 24.dp
 private val TrackInset = 6.dp
 private val ThumbWidth = 4.dp
@@ -195,9 +197,10 @@ fun rememberFastScrollTarget(state: LazyListState): FastScrollTarget = remember(
 }
 
 /**
- * A box whose right edge carries a fast scroll bar for [target].
+ * A box whose end edge carries a fast scroll bar for [target]: the right edge, or the left one when the
+ * app's language reads right to left.
  *
- * A vertical swipe that starts in the strip along the right edge shows the bar and
+ * A vertical swipe that starts in the strip along that edge shows the bar and
  * moves its thumb with the finger, from wherever the thumb already is, so showing
  * the bar never jumps the position. The bar fades out [FAST_SCROLL_HIDE_DELAY_MS]
  * after the finger lifts. Taps, long presses and horizontal swipes in the strip are
@@ -217,12 +220,14 @@ fun FastScrollBox(
     val insetPx = with(density) { TrackInset.toPx() }
     val minThumbPx = with(density) { ThumbMinLength.toPx() }
     val trackPx = (heightPx - 2 * insetPx).coerceAtLeast(0f)
+    val onLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Box(
         modifier
             .onSizeChanged { heightPx = it.height }
             .edgeDrag(
                 edgePx = with(density) { EdgeStripWidth.toPx() },
+                onLeft = onLeft,
                 enabled = { target.canScroll },
                 onStart = { bar.hold() },
                 onDrag = { startFraction, dragPx ->
@@ -267,21 +272,23 @@ fun FastScrollBox(
 
 /**
  * Watches every gesture before the content does. One that starts within [edgePx]
- * of the right edge and moves vertically past the touch slop, before the long
+ * of the edge [onLeft] names and moves vertically past the touch slop, before the long
  * press timeout and before moving sideways, is taken from the content and reported
  * as a drag from the position [currentFraction] had at the start.
  */
 private fun Modifier.edgeDrag(
     edgePx: Float,
+    onLeft: Boolean,
     enabled: () -> Boolean,
     onStart: () -> Unit,
     onDrag: (startFraction: Float, dragPx: Float) -> Unit,
     onEnd: () -> Unit,
     currentFraction: () -> Float,
-): Modifier = pointerInput(edgePx) {
+): Modifier = pointerInput(edgePx, onLeft) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-        if (down.position.x < size.width - edgePx || !enabled()) return@awaitEachGesture
+        val inStrip = if (onLeft) down.position.x <= edgePx else down.position.x >= size.width - edgePx
+        if (!inStrip || !enabled()) return@awaitEachGesture
         val slop = viewConfiguration.touchSlop
 
         var grabbed: Boolean? = null

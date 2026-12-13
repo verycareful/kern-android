@@ -16,6 +16,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Find and replace through the PowerPoint ViewModel: every slide, formatting kept, one undo step. */
 @RunWith(RobolectricTestRunner::class)
@@ -94,7 +97,7 @@ class PptEditorFindTest {
         vm.replaceAll()
         assertTrue(text(vm, 0).contains("The owl"))
         assertTrue(text(vm, 2).contains("owl owl"))
-        assertEquals("Replaced 3 matches", vm.find.message!!.text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 3), vm.find.message!!.text)
         vm.undo()
         assertTrue(text(vm, 0).contains("The cat"))
         assertTrue(text(vm, 2).contains("cat cat"))

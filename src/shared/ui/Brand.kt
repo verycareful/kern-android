@@ -7,6 +7,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import dev.kern.R
 import dev.kern.shared.theme.KernTheme
+import androidx.compose.ui.res.stringResource
 
 /**
  * Brand chevron mark (the "k"). Theme-aware: navy on light surfaces, light on
@@ -18,7 +19,7 @@ fun BrandMark(modifier: Modifier = Modifier) {
     val res = if (KernTheme.colors.dark) R.drawable.kern_mark_light else R.drawable.kern_mark_navy
     Image(
         painter = painterResource(res),
-        contentDescription = "Kern",
+        contentDescription = stringResource(R.string.app_name),
         contentScale = ContentScale.Fit,
         modifier = modifier,
     )
@@ -33,7 +34,7 @@ fun BrandLockup(modifier: Modifier = Modifier) {
     val res = if (KernTheme.colors.dark) R.drawable.kern_lockup_light else R.drawable.kern_lockup_navy
     Image(
         painter = painterResource(res),
-        contentDescription = "Kern",
+        contentDescription = stringResource(R.string.app_name),
         contentScale = ContentScale.Fit,
         modifier = modifier,
     )

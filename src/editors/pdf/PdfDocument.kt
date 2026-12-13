@@ -6,6 +6,10 @@ import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import dev.kern.R
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
@@ -71,7 +75,7 @@ class PdfDocument private constructor(
         /** Opens the PDF at [uri] for reading. Throws [IOException] if it can't be opened. */
         fun open(context: Context, uri: Uri): PdfDocument {
             val pfd = context.contentResolver.openFileDescriptor(uri, "r")
-                ?: throw IOException("Could not open $uri")
+                ?: throw UiTextIOException(uiText(R.string.pdf_open_failed_uri, uiVerbatim(uri.toString())))
             return try {
                 PdfDocument(pfd, PdfRenderer(pfd))
             } catch (t: Throwable) {

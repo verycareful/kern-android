@@ -1,5 +1,7 @@
 package dev.kern.editors.epub
 
+import dev.kern.R
+import dev.kern.i18n.uiText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -137,7 +139,7 @@ class EpubDocumentTest {
             EpubDocument.read(drm)
             fail("expected EpubException for DRM-protected EPUB")
         } catch (e: EpubDocument.EpubException) {
-            assertTrue(e.message!!.contains("DRM"))
+            assertEquals(uiText(R.string.epub_drm), e.text)
         }
     }
 }

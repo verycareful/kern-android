@@ -1,5 +1,11 @@
 package dev.kern.editors.epub
 
+import dev.kern.R
+import dev.kern.i18n.HasUiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.logText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.parser.Parser
@@ -15,50 +21,51 @@ import java.util.zip.ZipOutputStream
  * EPUB reader/editor. An EPUB is a ZIP whose `META-INF/container.xml` points at an
  * OPF package file; the OPF `<spine>` lists the XHTML chapters in reading order.
  *
- * Editing mirrors the Word editor: each chapter's block-level elements (h1-h6, p,
- * li) are read as plain text tagged with a coarse style. Saving re-opens the
- * ORIGINAL zip, copies every entry byte-for-byte except edited chapter files, and
- * for those sets only the edited blocks' text via Jsoup (preserving every other
- * block's inline markup). An edited block's intra-block formatting collapses to
- * plain text (the same tradeoff as Word paragraphs).
+ * Each chapter's block-level elements (h1-h6, p, li) are read as plain text tagged
+ * with a coarse style. Saving re-opens the ORIGINAL zip, copies the content of every
+ * entry except edited chapter files, and changes in those only the characters that
+ * were edited (see [EpubText]).
  *
  * No Android/Compose dependencies, so it stays testable.
  */
 object EpubDocument {
 
     /** Thrown for malformed or unsupported (DRM) EPUBs. */
-    class EpubException(message: String) : Exception(message)
+    class EpubException(override val text: UiText) : Exception(text.logText()), HasUiText
 
     enum class Style { TITLE, HEADING1, HEADING2, BODY }
 
-    /** One editable block. [index] is its ordinal in the chapter's full block selection. */
-    data class Block(val text: String, val style: Style, val index: Int)
+    /**
+     * One editable block. [index] is its ordinal in the chapter's full block selection.
+     * [rightToLeft] is the direction the book states for it, or null when its text decides.
+     */
+    data class Block(val text: String, val style: Style, val index: Int, val rightToLeft: Boolean? = null)
 
     /** [path] is the chapter's zip entry name (used when saving). */
     data class Chapter(val path: String, val title: String, val blocks: List<Block>)
 
-    data class Parsed(val title: String, val chapters: List<Chapter>)
-
-    private val BLOCK_SELECTOR = "h1, h2, h3, h4, h5, h6, p, li"
+    /** [pagesRightToLeft] is whether the next page is to the left, or null when the book does not say. */
+    data class Parsed(val title: String, val chapters: List<Chapter>, val pagesRightToLeft: Boolean? = null)
 
     fun read(bytes: ByteArray): Parsed {
         val entries = readZip(bytes)
         if (isDrmProtected(entries)) {
-            throw EpubException("This EPUB is DRM-protected and cannot be edited.")
+            throw EpubException(uiText(R.string.epub_drm))
         }
         val opfPath = opfPath(entries)
-        val opf = xml(entries[opfPath] ?: throw EpubException("Invalid EPUB: OPF not found ($opfPath)"))
+        val opf = xml(entries[opfPath] ?: throw EpubException(uiText(R.string.epub_opf_missing, uiVerbatim(opfPath))))
         val title = opf.getElementsByTag("dc:title").firstOrNull()?.text()?.takeIf { it.isNotBlank() } ?: ""
 
         val paths = resolveSpinePaths(entries)
-        if (paths.isEmpty()) throw EpubException("This EPUB has no readable chapters.")
+        if (paths.isEmpty()) throw EpubException(uiText(R.string.epub_no_chapters))
         val titles = runCatching { tocTitles(entries, opfPath, opf) }.getOrDefault(emptyMap())
 
         val chapters = paths.mapIndexed { i, path ->
             val blocks = runCatching { parseBlocks(entries[path] ?: ByteArray(0)) }.getOrDefault(emptyList())
-            Chapter(path, titles[path] ?: "Chapter ${i + 1}", blocks)
+            Chapter(path, titles[path].orEmpty(), blocks)
         }
-        return Parsed(title, chapters)
+        val pages = opf.selectFirst("spine")?.attr("page-progression-direction")
+        return Parsed(title, chapters, EpubText.directionOf(pages.orEmpty()))
     }
 
     /**
@@ -74,7 +81,7 @@ object EpubDocument {
             for ((chapterIndex, blockEdits) in byChapter) {
                 val path = paths.getOrNull(chapterIndex) ?: continue
                 val original = entries[path] ?: continue
-                entries[path] = applyChapterEdits(original, blockEdits.toMap())
+                entries[path] = applyChapterEdits(path, original, blockEdits.toMap())
             }
         }
         return writeZip(entries)
@@ -83,33 +90,22 @@ object EpubDocument {
     // --- parsing ---------------------------------------------------------------
 
     private fun parseBlocks(xhtml: ByteArray): List<Block> {
-        val doc = Jsoup.parse(String(xhtml, Charsets.UTF_8))
-        val elements = doc.body().select(BLOCK_SELECTOR)
-        val out = ArrayList<Block>()
-        elements.forEachIndexed { i, el ->
-            val text = el.text().trim()
-            if (text.isNotEmpty()) out.add(Block(text, styleFor(el.tagName()), i))
+        val chapter = EpubText.of(xhtml)
+        val directions = chapter.directions()
+        return chapter.read().mapIndexedNotNull { i, (tag, text) ->
+            if (text.isEmpty()) null else Block(text, styleFor(tag), i, directions[i])
         }
-        return out
     }
 
-    private fun applyChapterEdits(xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
-        val doc = Jsoup.parse(String(xhtml, Charsets.UTF_8))
-        val elements = doc.body().select(BLOCK_SELECTOR)
-        for ((idx, text) in blockEdits) {
-            if (idx in 0 until elements.size) elements[idx].text(text)
+    private fun applyChapterEdits(path: String, xhtml: ByteArray, blockEdits: Map<Int, String>): ByteArray {
+        if (!EpubText.isLossless(xhtml)) {
+            throw EpubException(uiText(R.string.epub_not_saved_encoding, uiVerbatim(path)))
         }
-        doc.outputSettings()
-            .syntax(Document.OutputSettings.Syntax.xml)
-            .charset("UTF-8")
-            .prettyPrint(false)
-        val html = doc.outerHtml()
-        val withProlog = if (html.trimStart().startsWith("<?xml")) html
-        else "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n$html"
-        return withProlog.toByteArray(Charsets.UTF_8)
+        return EpubText.of(xhtml).write(blockEdits)
+            ?: throw EpubException(uiText(R.string.epub_not_saved_markup, uiVerbatim(path)))
     }
 
-    private fun styleFor(tag: String): Style = when (tag.lowercase()) {
+    private fun styleFor(tag: String): Style = when (tag) {
         "h1" -> Style.TITLE
         "h2" -> Style.HEADING1
         "h3" -> Style.HEADING2
@@ -120,7 +116,7 @@ object EpubDocument {
     private fun resolveSpinePaths(entries: Map<String, ByteArray>): List<String> {
         val opfPath = opfPath(entries)
         val opfDir = opfPath.substringBeforeLast('/', "")
-        val opf = xml(entries[opfPath] ?: throw EpubException("Invalid EPUB: OPF not found ($opfPath)"))
+        val opf = xml(entries[opfPath] ?: throw EpubException(uiText(R.string.epub_opf_missing, uiVerbatim(opfPath))))
 
         val idToHref = HashMap<String, String>()
         for (item in opf.select("manifest > item")) {
@@ -180,11 +176,11 @@ object EpubDocument {
 
     private fun opfPath(entries: Map<String, ByteArray>): String {
         val container = entries["META-INF/container.xml"]
-            ?: throw EpubException("Invalid EPUB: missing META-INF/container.xml")
+            ?: throw EpubException(uiText(R.string.epub_container_missing))
         val rootfile = xml(container).select("rootfile").firstOrNull()
-            ?: throw EpubException("Invalid EPUB: no rootfile in container.xml")
+            ?: throw EpubException(uiText(R.string.epub_no_rootfile))
         return rootfile.attr("full-path").takeIf { it.isNotBlank() }
-            ?: throw EpubException("Invalid EPUB: rootfile has no full-path")
+            ?: throw EpubException(uiText(R.string.epub_rootfile_no_path))
     }
 
     /** Adobe-style DRM; a lone encryption.xml that only obfuscates fonts is allowed. */
@@ -229,7 +225,7 @@ object EpubDocument {
                 entry = zis.nextEntry
             }
         }
-        if (map.isEmpty()) throw EpubException("Not a valid EPUB (empty or unreadable archive).")
+        if (map.isEmpty()) throw EpubException(uiText(R.string.epub_not_valid))
         return map
     }
 

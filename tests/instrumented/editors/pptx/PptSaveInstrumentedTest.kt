@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.kern.i18n.UiText
 import dev.kern.shared.settings.KernSettings
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernTheme
@@ -90,7 +91,7 @@ class PptSaveInstrumentedTest {
             .use { input -> deck.outputStream().use { input.copyTo(it) } }
         compose.runOnUiThread { vm.start(Uri.fromFile(deck).toString()) }
         compose.waitUntil(WAIT_MS) { !vm.loading }
-        var result: Pair<Boolean, String?>? = null
+        var result: Pair<Boolean, UiText?>? = null
         compose.runOnUiThread {
             vm.edit()
             vm.save { ok, message -> result = ok to message }

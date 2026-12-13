@@ -1,5 +1,6 @@
 package dev.kern.pdfbridge
 
+import dev.kern.i18n.uiVerbatim
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -69,6 +70,7 @@ class KernkraftSessionTest {
         }.exceptionOrNull() as PdfEngineException
         assertEquals("RebuiltNotEditable", failure.kind)
         assertEquals("rebuilt", failure.message)
+        assertEquals("the engine's own words are shown as it wrote them", uiVerbatim("rebuilt"), failure.text)
         assertTrue(failure.needsCompactedCopy)
     }
 
@@ -107,6 +109,31 @@ class KernkraftSessionTest {
         )
         assertEquals(listOf(2, 1), found.map { it.boxes.size })
         assertEquals(PdfBox(0.1f, 0.16f, 0.3f, 0.21f), found[0].boxes[1])
+    }
+
+    @Test
+    fun a_render_names_each_font_it_left_out_and_why() {
+        val leftOut = KernkraftSession.parseLeftOut(
+            JSONObject(
+                """{"ok":true,"width":10,"height":10,"bytes":400,"left_out":[
+                    {"kind":"font_unavailable","font":"F1"},
+                    {"kind":"glyph_missing","font":"F2"},
+                    {"kind":"something_new","font":"F3"}]}""",
+            ),
+        )
+        assertEquals(
+            listOf(
+                PdfLeftOut(PdfLeftOutKind.FontUnavailable, "F1"),
+                PdfLeftOut(PdfLeftOutKind.GlyphMissing, "F2"),
+                PdfLeftOut(PdfLeftOutKind.Other("something_new"), "F3"),
+            ),
+            leftOut,
+        )
+    }
+
+    @Test
+    fun a_render_that_left_nothing_out_has_an_empty_list() {
+        assertEquals(emptyList<PdfLeftOut>(), KernkraftSession.parseLeftOut(JSONObject("""{"ok":true,"left_out":[]}""")))
     }
 
     @Test

@@ -2,10 +2,13 @@ package dev.kern.editors.pdf
 
 import android.content.Context
 import android.net.Uri
+import dev.kern.R
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.DigestInputStream
@@ -32,19 +35,19 @@ open class FileDocumentTarget(private val file: File) : DocumentTarget {
 /** A document behind a content:// address; every access is asked of the provider. */
 class ContentDocumentTarget(private val context: Context, private val uri: Uri) : DocumentTarget {
     override fun openRead(): InputStream = context.contentResolver.openInputStream(uri)
-        ?: throw IOException("Could not open $uri for reading")
+        ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(uri.toString())))
 
     override fun openAppend(): OutputStream = context.contentResolver.openOutputStream(uri, "wa")
-        ?: throw IOException("Could not open $uri for appending")
+        ?: throw UiTextIOException(uiText(R.string.file_open_append_failed, uiVerbatim(uri.toString())))
 
     override fun openTruncate(): OutputStream = context.contentResolver.openOutputStream(uri, "wt")
-        ?: throw IOException("Could not open $uri for writing")
+        ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(uri.toString())))
 
     companion object {
         /** The target for [uri]: a file for file:// addresses, the provider for anything else. */
         fun forUri(context: Context, uri: Uri): DocumentTarget {
             if (uri.scheme == "file") {
-                val path = uri.path ?: throw IOException("Invalid file URI $uri")
+                val path = uri.path ?: throw UiTextIOException(uiText(R.string.file_invalid_uri, uiVerbatim(uri.toString())))
                 return FileDocumentTarget(File(path))
             }
             return ContentDocumentTarget(context, uri)

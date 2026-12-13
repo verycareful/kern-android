@@ -8,6 +8,11 @@ import dev.kern.pdfbridge.PdfPoint
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sqrt
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiVerbatim
+import androidx.annotation.StringRes
 
 /** An annotation chosen by a tap: the page it is on (0-based) and what the engine read of it. */
 data class SelectedAnnotation(val page: Int, val annotation: PdfAnnotation)
@@ -19,7 +24,7 @@ data class AnnotationActions(
     val delete: Boolean,
     val editText: Boolean,
     /** Said to the user when [recolour], [move] or [delete] is out of reach; null when nothing is. */
-    val limit: String?,
+    val limit: UiText?,
 )
 
 /**
@@ -105,10 +110,10 @@ object AnnotationSelectionModel {
             delete = named && !locked,
             editText = named && !locked && !textLocked && (note || marked),
             limit = when {
-                !named -> "Kern cannot change this annotation: the file stores it in a form Kern cannot address."
-                locked -> "This annotation is locked in the file, so Kern cannot change it."
-                !annotation.drawnByLibrary -> "This is a ${nameOf(annotation)} annotation. Kern can delete it but cannot recolour or move it."
-                textLocked && (note || marked) -> "The text of this ${nameOf(annotation).lowercase()} is locked in the file."
+                !named -> uiText(R.string.pdf_annot_unaddressable)
+                locked -> uiText(R.string.pdf_annot_locked)
+                !annotation.drawnByLibrary -> uiText(R.string.pdf_annot_foreign, nameOf(annotation))
+                textLocked && (note || marked) -> uiText(textLockedMessage(annotation.kind))
                 else -> null
             },
         )
@@ -118,20 +123,30 @@ object AnnotationSelectionModel {
     private val MARKUP_KINDS = setOf(PdfAnnotationKind.Highlight, PdfAnnotationKind.Underline, PdfAnnotationKind.StrikeOut)
 
     /** What the chip that changes the text of [annotation] says: a note's text is edited, a mark has a note added or changed. */
-    fun noteChipLabel(annotation: PdfAnnotation): String = when {
-        annotation.kind == PdfAnnotationKind.Note -> "Edit text"
-        annotation.contents.isNullOrBlank() -> "Add note"
-        else -> "Edit note"
+    fun noteChipLabel(annotation: PdfAnnotation): UiText = uiText(
+        when {
+            annotation.kind == PdfAnnotationKind.Note -> R.string.pdf_chip_edit_text
+            annotation.contents.isNullOrBlank() -> R.string.pdf_chip_add_note
+            else -> R.string.pdf_chip_edit_note
+        },
+    )
+
+    @StringRes
+    private fun textLockedMessage(kind: PdfAnnotationKind): Int = when (kind) {
+        PdfAnnotationKind.Highlight -> R.string.pdf_annot_text_locked_highlight
+        PdfAnnotationKind.Underline -> R.string.pdf_annot_text_locked_underline
+        PdfAnnotationKind.StrikeOut -> R.string.pdf_annot_text_locked_strikeout
+        else -> R.string.pdf_annot_text_locked_note
     }
 
     /** What the user calls [annotation]. */
-    fun nameOf(annotation: PdfAnnotation): String = when (val kind = annotation.kind) {
-        PdfAnnotationKind.Highlight -> "Highlight"
-        PdfAnnotationKind.Underline -> "Underline"
-        PdfAnnotationKind.StrikeOut -> "Strikeout"
-        PdfAnnotationKind.Ink -> "Drawing"
-        PdfAnnotationKind.Note -> "Note"
-        is PdfAnnotationKind.Other -> kind.subtype
+    fun nameOf(annotation: PdfAnnotation): UiText = when (val kind = annotation.kind) {
+        PdfAnnotationKind.Highlight -> uiText(R.string.pdf_kind_highlight)
+        PdfAnnotationKind.Underline -> uiText(R.string.pdf_kind_underline)
+        PdfAnnotationKind.StrikeOut -> uiText(R.string.pdf_kind_strikeout)
+        PdfAnnotationKind.Ink -> uiText(R.string.pdf_kind_drawing)
+        PdfAnnotationKind.Note -> uiText(R.string.pdf_kind_note)
+        is PdfAnnotationKind.Other -> uiVerbatim(kind.subtype)
     }
 
     /**

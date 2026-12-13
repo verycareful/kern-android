@@ -27,7 +27,7 @@ class SettingsScreenTest {
         val settings = KernSettings.create(InstrumentationRegistry.getInstrumentation().targetContext)
         compose.setContent {
             CompositionLocalProvider(LocalKernSettings provides settings) {
-                KernTheme { SettingsScreen(onBack = {}) }
+                KernTheme { SettingsScreen(onBack = {}, onOpenLanguage = {}) }
             }
         }
     }
@@ -37,14 +37,14 @@ class SettingsScreenTest {
         showSettings()
         compose.onNodeWithText("Settings").assertIsDisplayed()
         compose.onNodeWithText("Nothing leaves this device").assertIsDisplayed()
-        compose.onNodeWithText("Accent color").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Storage access").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Accent Colour").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Storage Access").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun license_row_opens_full_text() {
         showSettings()
-        compose.onNodeWithText("License").performScrollTo().performClick()
+        compose.onNodeWithText("Licence").performScrollTo().performClick()
         compose.onNodeWithText("GNU AFFERO GENERAL PUBLIC LICENSE", substring = true).assertIsDisplayed()
     }
 }

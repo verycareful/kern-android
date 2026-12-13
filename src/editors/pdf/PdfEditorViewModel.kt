@@ -24,6 +24,7 @@ import dev.kern.pdfbridge.PdfOp
 import dev.kern.pdfbridge.PdfPageBlocks
 import dev.kern.pdfbridge.PdfPageFont
 import dev.kern.pdfbridge.PdfPageFonts
+import dev.kern.pdfbridge.PdfLeftOut
 import dev.kern.pdfbridge.PdfPoint
 import dev.kern.pdfbridge.PdfStep
 import dev.kern.pdfbridge.PdfTextBlock
@@ -47,6 +48,14 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.UiTextIOException
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * PDF editor state: opens a PDF in a [PdfEditSession] on the kernkraft engine, which
@@ -60,7 +69,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         private set
     var loading by mutableStateOf(true)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
     var pageCount by mutableIntStateOf(0)
         private set
@@ -77,7 +86,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     private var textLayer by mutableStateOf<PdfTextLayer?>(null)
 
     /** Why there is no text layer, when the session could not be opened; null while it is still opening. */
-    private var textFailure by mutableStateOf<String?>(null)
+    private var textFailure by mutableStateOf<UiText?>(null)
 
     /** Bumped by every edit, undo and redo: what was found or read from the text is out of date. */
     private var textRevision by mutableIntStateOf(0)
@@ -90,7 +99,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     override val matchCount: Int get() = if (searchQuery.isEmpty()) 0 else pdfMatches.size
     override val supportsOptions: Boolean get() = false
-    override val unavailableReason: String?
+    override val unavailableReason: UiText?
         get() = if (loading || error != null || textLayer != null) null else textFailure ?: PREPARING_TEXT
 
     val currentMatch: PdfTextMatch? get() = if (searchQuery.isEmpty()) null else pdfMatches.getOrNull(find.currentIn(pdfMatches.size))
@@ -263,7 +272,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 touched == null -> placeNote(page, point)
                 id != null && AnnotationSelectionModel.actionsOf(touched).editText ->
                     noteRequest = NoteRequest.Change(page, id, touched.contents.orEmpty())
-                else -> toolMessage = AnnotationSelectionModel.actionsOf(touched).limit ?: "Kern cannot change this note."
+                else -> toolMessage = AnnotationSelectionModel.actionsOf(touched).limit ?: uiText(R.string.pdf_note_cannot_change)
             }
         }
     }
@@ -379,7 +388,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         viewModelScope.launch {
             val read = blocksOf(page)
             if (read == null) {
-                toolError = "Kern could not read the text of this page."
+                toolError = uiText(R.string.pdf_page_text_unreadable)
                 return@launch
             }
             val block = TextEditModel.blockAt(read.blocks, point)
@@ -401,7 +410,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            toolError = "Kern could not read the fonts of this page: ${e.message ?: "the PDF engine failed."}"
+            toolError = uiText(R.string.pdf_fonts_unreadable, e.uiReason(uiText(R.string.pdf_engine_failed)))
             return
         }
         if (editBusy || textFieldOpen) return
@@ -594,6 +603,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     private val pageVersions = mutableStateMapOf<Int, Int>()
 
+    /** What the latest picture of each page left out; a page drawn again replaces its own list. */
+    private val leftOutByPage = mutableStateMapOf<Int, List<PdfLeftOut>>()
+
+    /** The text the engine did not draw in the pages drawn so far, or null when it drew all of it. */
+    val leftOutNotice: UiText? get() = LeftOutNotice.of(leftOutByPage)
+
     /** Changes whenever the picture of [index] does, for the page view to draw again. */
     fun pageVersion(index: Int): Int = pageVersions[index] ?: 0
 
@@ -620,7 +635,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     /** The edit session, opened if it is not yet. Runs on [sessionDispatcher]. */
     private fun sessionOrOpen(): PdfEditSession = session ?: PdfEditSession.create(
         sessionDir,
-        ContentDocumentTarget.forUri(getApplication(), uri ?: throw IOException("No file was provided.")),
+        ContentDocumentTarget.forUri(getApplication(), uri ?: throw UiTextIOException(uiText(R.string.pdf_no_file))),
         PdfDate::now,
     ).also {
         session = it
@@ -633,7 +648,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      */
     private fun prepareText() {
         if (!KernkraftPdf.available) {
-            textFailure = "Search, selection and links are unavailable: the PDF engine is not bundled in this build."
+            textFailure = uiText(R.string.pdf_text_unavailable_bundle)
             return
         }
         viewModelScope.launch {
@@ -641,7 +656,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 .onSuccess { publishText() }
                 .onFailure {
                     if (it is PdfEngineException && it.needsCompactedCopy) needsRepairedCopy = true
-                    textFailure = "Search, selection and links are unavailable: ${it.message ?: "the PDF engine could not open this file."}"
+                    textFailure = uiText(
+                        R.string.pdf_text_unavailable_reason,
+                        it.uiReason(uiText(R.string.pdf_engine_could_not_open)),
+                    )
                 }
         }
     }
@@ -662,7 +680,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     fun requestEdit(op: PdfOp): Boolean {
         if (editBusy || loading || error != null) return false
         if (!KernkraftPdf.available) {
-            toolError = "The PDF engine is not bundled in this build, so this PDF cannot be edited."
+            toolError = uiText(R.string.pdf_engine_missing_cannot_edit)
             return false
         }
         if (needsRepairedCopy) {
@@ -913,7 +931,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         runCopy(
             write = {
                 ContentDocumentTarget.forUri(ctx, source).openRead().use { input ->
-                    (ctx.contentResolver.openOutputStream(target, "wt") ?: throw IOException("Could not open $target for writing"))
+                    (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
                         .use { input.copyTo(it) }
                 }
             },
@@ -952,13 +970,13 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     }
 
     /** Runs [write] off the main thread; on success the edit that waits goes ahead, on failure it never does. */
-    private fun runCopy(write: () -> Unit, onFailure: (reason: String) -> Unit) {
+    private fun runCopy(write: () -> Unit, onFailure: (reason: UiText) -> Unit) {
         editBusy = true
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching(write) }
             editBusy = false
             result.onSuccess { handle(gate.copyDone()) }
-                .onFailure { onFailure(it.message ?: "The copy could not be written.") }
+                .onFailure { onFailure(it.uiReason(uiText(R.string.pdf_copy_could_not_write))) }
         }
     }
 
@@ -1012,6 +1030,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             lineCache.clear()
             linkCache.clear()
             pageVersions.clear()
+            leftOutByPage.clear()
             documentEpoch++
         } else {
             for (page in step.changedPages) {
@@ -1034,9 +1053,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             needsRepairedCopy = true
             repairOffer = true
         } else {
+            val missingLetter = if (failure is PdfEngineException) TextEditModel.missingLetter(failure.message) else null
             toolError = when {
-                failure is PdfEngineException && TextEditModel.missingLetter(failure.message) != null -> TextEditModel.missingLetter(failure.message)
-                else -> failure.message ?: "The edit failed."
+                missingLetter != null -> missingLetter
+                else -> failure.uiReason(uiText(R.string.pdf_edit_failed))
             }
         }
         val open = session
@@ -1048,10 +1068,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     }
 
     /** Appends the edits to the file. [onResult] gets whether it worked, and why not when it did not. */
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val open = session
         if (open == null || !dirty) { onResult(true, null); return }
-        if (editBusy) { onResult(false, "Wait for the edit in progress to finish."); return }
+        if (editBusy) { onResult(false, uiText(R.string.pdf_save_busy)); return }
         editBusy = true
         viewModelScope.launch {
             val outcome = withContext(sessionDispatcher) {
@@ -1067,13 +1087,13 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }.onFailure {
                 runCatching { withContext(sessionDispatcher) { PdfDocument.open(open.viewFile) } }
                     .onSuccess { document = it }
-                onResult(false, it.message ?: "Saving failed.")
+                onResult(false, it.uiReason(uiText(R.string.pdf_save_failed_generic)))
             }
             editBusy = false
         }
     }
 
-    private fun reportSave(result: PdfEditSession.SaveOutcome, onResult: (Boolean, String?) -> Unit) {
+    private fun reportSave(result: PdfEditSession.SaveOutcome, onResult: (Boolean, UiText?) -> Unit) {
         when (result) {
             is PdfEditSession.SaveOutcome.Saved -> {
                 dirty = false
@@ -1081,18 +1101,14 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 onResult(true, null)
             }
             PdfEditSession.SaveOutcome.NothingToSave -> { dirty = false; onResult(true, null) }
-            PdfEditSession.SaveOutcome.ChangedOutside -> onResult(
-                false,
-                "This PDF changed outside Kern since you opened it, so saving would overwrite those changes. " +
-                    "Use Export to keep your version as a separate file.",
-            )
+            PdfEditSession.SaveOutcome.ChangedOutside -> onResult(false, uiText(R.string.pdf_save_changed_outside))
             is PdfEditSession.SaveOutcome.Failed -> onResult(
                 false,
-                "${result.message} Use Export to keep your version as a separate file.",
+                uiText(R.string.pdf_save_failed_export, result.message),
             )
             is PdfEditSession.SaveOutcome.Damaged -> onResult(
                 false,
-                "${result.message} Export your version now, then check the original file.",
+                uiText(R.string.pdf_save_damaged_export, result.message),
             )
         }
     }
@@ -1124,17 +1140,17 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      */
     fun saveRepairedCopy(target: Uri) {
         repairOffer = false
-        writeCompacted(target, onSaved = { openCopy = target }, failed = "The repaired copy could not be saved.")
+        writeCompacted(target, onSaved = { openCopy = target }, failed = uiText(R.string.pdf_repaired_not_saved))
     }
 
     /** The document as it stands, compacted, as a new file at [target]; the original is not touched. */
     fun saveCompactedTo(target: Uri) =
-        writeCompacted(target, onSaved = { toolMessage = "Saved a compacted copy" }, failed = "The compacted copy could not be saved.")
+        writeCompacted(target, onSaved = { toolMessage = uiText(R.string.pdf_compacted_saved) }, failed = uiText(R.string.pdf_compacted_not_saved))
 
-    private fun writeCompacted(target: Uri, onSaved: () -> Unit, failed: String) {
+    private fun writeCompacted(target: Uri, onSaved: () -> Unit, failed: UiText) {
         if (uri == null || editBusy) return
         if (!KernkraftPdf.available) {
-            toolError = "The PDF engine is not bundled in this build."
+            toolError = uiText(R.string.pdf_engine_missing)
             return
         }
         val ctx = getApplication<Application>()
@@ -1144,7 +1160,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 runCatching {
                     val compacted = compactedCopy()
                     try {
-                        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw IOException("Could not open $target for writing"))
+                        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
                             .use { out -> compacted.inputStream().use { it.copyTo(out) } }
                     } finally {
                         compacted.delete()
@@ -1153,7 +1169,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }
             publishText()
             result.onSuccess { onSaved() }
-                .onFailure { toolError = it.message ?: failed }
+                .onFailure { toolError = it.uiReason(failed) }
             editBusy = false
         }
     }
@@ -1172,14 +1188,14 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }
         }
         val dir = toolsCacheDir()
-        val source = copyToCache(uri ?: throw IOException("No file was provided."), dir, uniqueName("repair-source"))
+        val source = copyToCache(uri ?: throw UiTextIOException(uiText(R.string.pdf_no_file)), dir, uniqueName("repair-source"))
         try {
             val out = File(dir, uniqueName("repaired"))
             return when (val result = KernkraftPdf.compactFile(source.path, out.path)) {
                 is KernkraftPdf.Result.Success -> out
                 is KernkraftPdf.Result.Failure -> {
                     out.delete()
-                    throw IOException(result.message)
+                    throw UiTextIOException(result.message)
                 }
             }
         } finally {
@@ -1195,10 +1211,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     var pendingOutput by mutableStateOf<PendingOutput?>(null)
         private set
     /** A transient success message shown briefly as a snackbar. */
-    var toolMessage by mutableStateOf<String?>(null)
+    var toolMessage by mutableStateOf<UiText?>(null)
         private set
     /** An error or instructional message to display in a dialog. */
-    var toolError by mutableStateOf<String?>(null)
+    var toolError by mutableStateOf<UiText?>(null)
         private set
 
     /** A cache file produced by a tool, plus a suggested save-as name. */
@@ -1214,15 +1230,17 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
-                    val name = DocumentIo.displayName(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val doc = PdfDocument.open(ctx, decoded)
                     name to doc
                 }
@@ -1234,7 +1252,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 loading = false
                 prepareText()
             }.onFailure {
-                error = it.message ?: "Could not open the PDF."
+                fileName = name
+                error = it.uiReason(uiText(R.string.open_failed_pdf))
                 loading = false
             }
         }
@@ -1250,7 +1269,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         snapshotFlow { textLayer != null || textFailure != null }.first { it }
         val open = session
         if (open != null) {
-            return@withContext runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
+            val render = runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
+                ?: return@withContext null
+            leftOutByPage[index] = render.leftOut
+            return@withContext render.bitmap
         }
         renderWithFramework(index, widthPx)
     }
@@ -1270,9 +1292,9 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     }
 
     /** Writes a copy of the document as it stands, edits included, to [target]. */
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
-        val source = uri ?: run { onResult(false, "Nothing to export."); return }
+        val source = uri ?: run { onResult(false, uiText(R.string.pdf_export_nothing)); return }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
@@ -1282,7 +1304,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     DocumentIo.writeBytes(ctx, target, edited ?: DocumentIo.readBytes(ctx, source))
                 }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 
@@ -1292,8 +1314,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      * path; the result is staged in [pendingOutput] for the caller to save out.
      */
     fun merge(extraUris: List<Uri>) {
-        val source = uri ?: run { toolError = "No open PDF to merge."; return }
-        if (extraUris.isEmpty()) { toolError = "Pick at least one more PDF to merge."; return }
+        val source = uri ?: run { toolError = uiText(R.string.pdf_merge_no_pdf); return }
+        if (extraUris.isEmpty()) { toolError = uiText(R.string.pdf_merge_pick_more); return }
         runTool {
             val dir = toolsCacheDir()
             val inputs = buildList {
@@ -1314,12 +1336,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      * range. Ranges are extracted one at a time.
      */
     fun extractPages(rangeSpec: String) {
-        val source = uri ?: run { toolError = "No open PDF."; return }
+        val source = uri ?: run { toolError = uiText(R.string.pdf_extract_no_pdf); return }
         val spec = rangeSpec.filterNot { it.isWhitespace() }
         rangeSpecError(spec)?.let { toolError = it; return }
         val pages = checkNotNull(pageRange(spec))
         if (pages.last > pageCount) {
-            toolError = "This PDF has $pageCount ${if (pageCount == 1) "page" else "pages"}."
+            toolError = uiQuantity(R.plurals.pdf_extract_pages_in_pdf, pageCount)
             return
         }
         runTool {
@@ -1341,15 +1363,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         /** How long typing must pause before a PDF search starts. */
         private const val SEARCH_DEBOUNCE_MS = 250L
 
-        private val SEARCHING = FindMessage("Searching", isError = false)
-        private const val PREPARING_TEXT = "Getting the text ready"
+        private val SEARCHING = FindMessage(uiText(R.string.pdf_find_searching), isError = false)
+        private val PREPARING_TEXT = uiText(R.string.pdf_text_preparing)
 
         /** What find says when [count] pages could not be read, so the matches shown may be incomplete. */
-        internal fun unreadPagesMessage(count: Int) = FindMessage(
-            if (count == 1) "Could not read the text of 1 page, so it was not searched"
-            else "Could not read the text of $count pages, so they were not searched",
-            isError = true,
-        )
+        internal fun unreadPagesMessage(count: Int) =
+            FindMessage(uiQuantity(R.plurals.pdf_find_unread_pages, count), isError = true)
 
         /** One 1-based page range: "4" or "2-7", after whitespace has been stripped. */
         private val SINGLE_RANGE = Regex("""(\d{1,6})(?:-(\d{1,6}))?""")
@@ -1360,17 +1379,16 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
          * dialog so bad input is refused at the point of entry rather than costing
          * the user a range further down the pipeline.
          */
-        fun rangeSpecError(spec: String): String? {
+        fun rangeSpecError(spec: String): UiText? {
             val compact = spec.filterNot { it.isWhitespace() }
-            if (compact.isEmpty()) return "Enter a page range, e.g. 1-3."
+            if (compact.isEmpty()) return uiText(R.string.pdf_range_enter)
             if (compact.contains(',')) {
-                return "Extract handles one range at a time. Enter a single range like 1-3, " +
-                    "then run Extract again for the next one."
+                return uiText(R.string.pdf_range_one_at_a_time)
             }
             val range = pageRange(compact)
-                ?: return "Use one range like 1-3, or a single page number like 4."
-            if (range.first < 1) return "Page numbers start at 1."
-            if (range.last < range.first) return "The last page of the range cannot come before the first."
+                ?: return uiText(R.string.pdf_range_shape)
+            if (range.first < 1) return uiText(R.string.pdf_range_from_one)
+            if (range.last < range.first) return uiText(R.string.pdf_range_order)
             return null
         }
 
@@ -1398,7 +1416,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val result = withContext(Dispatchers.IO) {
                 val written = runCatching {
                     val source = resolveToolFile(output.cachePath)
-                        ?: throw java.io.IOException("Output is not in the tool cache")
+                        ?: throw UiTextIOException(uiText(R.string.pdf_tool_output_missing))
                     DocumentIo.writeBytes(ctx, target, source.readBytes())
                 }
                 // Drop the staged copy only once it is safely written. If the save
@@ -1409,9 +1427,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             }
             if (result.isSuccess) {
                 pendingOutput = null
-                toolMessage = "Saved"
+                toolMessage = uiText(R.string.pdf_tool_saved)
             } else {
-                toolError = "Save failed: ${result.exceptionOrNull()?.message}"
+                val reason = result.exceptionOrNull()?.uiReasonOrNull() ?: uiText(R.string.io_no_reason)
+                toolError = uiText(R.string.pdf_tool_save_failed, reason)
             }
         }
     }
@@ -1434,7 +1453,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 // Anything left over from an earlier operation is dead weight.
                 pruneToolsCache(staged)
                 val outcome = runCatching { block() }
-                    .getOrElse { KernkraftPdf.Result.Failure(it.message ?: "Operation failed") to "" }
+                    .getOrElse { KernkraftPdf.Result.Failure(it.uiReason(uiText(R.string.pdf_tool_failed))) to "" }
                 // The copied inputs are only needed for the duration of the native
                 // call, and a failed call leaves nothing worth keeping at all.
                 pruneToolsCache(staged + (outcome.first as? KernkraftPdf.Result.Success)?.outputPaths.orEmpty())
@@ -1446,9 +1465,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                     // Only one produced file can be staged for saving, so keeping just
                     // the first would discard the rest: say so rather than lose it.
                     when {
-                        paths.isEmpty() -> toolError = "The operation produced no output."
-paths.size > 1 -> toolError =
-    "That request produced ${paths.size} files, but only one can be saved at a time."
+                        paths.isEmpty() -> toolError = uiText(R.string.pdf_tool_no_output)
+                        paths.size > 1 -> toolError = uiQuantity(R.plurals.pdf_tool_many_files, paths.size)
                         else -> pendingOutput = PendingOutput(paths[0], suggestedName)
                     }
                 }
@@ -1507,7 +1525,7 @@ paths.size > 1 -> toolError =
         val dest = File(dir, name)
         ctx.contentResolver.openInputStream(src)?.use { input ->
             dest.outputStream().use { input.copyTo(it) }
-        } ?: throw java.io.IOException("Could not read $src")
+        } ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(src.toString())))
         return dest
     }
 

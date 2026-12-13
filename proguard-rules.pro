@@ -15,6 +15,10 @@
 -dontwarn javax.xml.**
 -dontwarn java.awt.**
 
+# XmlBeans loads each schema type system by class name, so those names must
+# survive. Without them a .docx does not open: xml:space cannot be resolved.
+-keep class org.apache.xmlbeans.metadata.system.** { *; }
+
 # POI reaches these through optional transitive dependencies that have no
 # implementation on the Android runtime: no slf4j binding, no OSGi container and
 # no XZ or Zstandard codec are on the classpath, and the FindBugs and bnd

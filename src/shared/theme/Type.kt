@@ -72,7 +72,7 @@ object KernType {
         fontFamily = PlexMonoFamily, fontWeight = FontWeight.Normal,
         fontSize = 11.5.sp, lineHeight = 15.sp,
     )
-    /** Mono uppercase section label (e.g. PINNED, RECENT). */
+    /** Mono section label, shown in capitals (e.g. PINNED, RECENT), and the EPUB chapter label. */
     val sectionLabel = TextStyle(
         fontFamily = PlexMonoFamily, fontWeight = FontWeight.SemiBold,
         fontSize = 11.5.sp, lineHeight = 14.sp, letterSpacing = 0.08.em,

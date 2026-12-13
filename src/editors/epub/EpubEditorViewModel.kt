@@ -19,11 +19,17 @@ import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
 
 /**
  * EPUB editor state. Chapters are loaded once; the user pages through them (TOC +
  * prev/next) and edits block text. Edits are tracked by (chapter index, block
- * index) so saving applies only them onto the original EPUB (see [EpubDocument]).
+ * index) so saving applies only them onto the EPUB as it was opened (see [EpubDocument]).
+ * They are kept after a save: every save writes all edits since the book was opened.
  */
 class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
@@ -33,20 +39,27 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var loading by mutableStateOf(true)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<UiText?>(null)
         private set
     var currentChapter by mutableIntStateOf(0)
         private set
 
     private var chapters by mutableStateOf<List<EpubDocument.Chapter>>(emptyList())
+
+    /** Whether the next chapter is to the left, or null when the book does not say. */
+    var pagesRightToLeft by mutableStateOf<Boolean?>(null)
+        private set
     private val edits = mutableStateMapOf<Pair<Int, Int>, String>()
+
+    /** The [edits] the file has. */
+    private var savedEdits by mutableStateOf<Map<Pair<Int, Int>, String>>(emptyMap())
 
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
     private var started = false
 
     val chapterCount: Int get() = chapters.size
-    val dirty: Boolean get() = edits.isNotEmpty()
+    val dirty: Boolean get() = edits.toMap() != savedEdits
     val currentBlocks: List<EpubDocument.Block> get() = chapters.getOrNull(currentChapter)?.blocks ?: emptyList()
 
     fun chapterTitles(): List<String> = chapters.map { it.title }
@@ -127,16 +140,19 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val decoded = DocumentIo.fromRouteArgument(routeArgument)
         if (decoded == null) {
             loading = false
-            error = "No file was provided."
+            error = uiText(R.string.open_no_file)
             return
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    Triple(DocumentIo.displayName(ctx, decoded), bytes, EpubDocument.read(bytes))
+                    Triple(name, bytes, EpubDocument.read(bytes))
                 }
             }
             result.onSuccess { (name, bytes, parsed) ->
@@ -144,33 +160,40 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 bookTitle = parsed.title
                 originalBytes = bytes
                 chapters = parsed.chapters
+                pagesRightToLeft = parsed.pagesRightToLeft
                 loading = false
             }.onFailure {
-                error = it.message ?: "Could not open the EPUB."
+                fileName = name
+                error = it.uiReason(uiText(R.string.open_failed_epub))
                 loading = false
             }
         }
     }
 
-    fun save(onResult: (ok: Boolean, message: String?) -> Unit) {
-        val target = uri ?: run { onResult(false, "Nothing to save."); return }
-        write(target) { ok, msg ->
-            if (ok) edits.clear()
+    fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
+        val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
+        val snapshot = edits.toMap()
+        write(target, snapshot) { ok, msg ->
+            if (ok) savedEdits = snapshot
             onResult(ok, msg)
         }
     }
 
-    fun exportTo(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) = write(target, onResult)
+    fun exportTo(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) =
+        write(target, edits.toMap(), onResult)
 
-    private fun write(target: Uri, onResult: (ok: Boolean, message: String?) -> Unit) {
+    private fun write(
+        target: Uri,
+        snapshot: Map<Pair<Int, Int>, String>,
+        onResult: (ok: Boolean, message: UiText?) -> Unit,
+    ) {
         val ctx = getApplication<Application>()
-        val bytes = originalBytes ?: run { onResult(false, "Nothing to save."); return }
-        val snapshot = edits.toMap()
+        val bytes = originalBytes ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeBytes(ctx, target, EpubDocument.applyEditsAndSerialize(bytes, snapshot)) }
             }
-            onResult(result.isSuccess, result.exceptionOrNull()?.message)
+            onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
     }
 }

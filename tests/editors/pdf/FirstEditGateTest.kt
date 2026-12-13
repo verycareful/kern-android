@@ -7,6 +7,9 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiText
+import dev.kern.i18n.uiVerbatim
 
 /** The warning before the first edit: it asks once, and nothing gets past it without a decision. */
 class FirstEditGateTest {
@@ -46,10 +49,10 @@ class FirstEditGateTest {
         val gate = gate(beside)
         gate.request("rotate")
         gate.chooseCopy()
-        gate.copyFailed("disk full")
+        gate.copyFailed(uiVerbatim("disk full"))
         assertFalse(gate.cleared)
         assertEquals(CopyDestination.Picker("a (original).pdf"), gate.warning?.destination)
-        assertTrue(gate.warning?.problem!!.contains("disk full"))
+        assertEquals(uiText(R.string.pdf_copy_failed_next_to_file, uiVerbatim("disk full")), gate.warning?.problem)
         assertEquals(FirstEditGate.Action.OpenPicker("a (original).pdf"), gate.chooseCopy())
     }
 

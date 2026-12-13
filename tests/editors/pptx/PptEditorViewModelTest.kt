@@ -11,6 +11,8 @@ import dev.kern.editors.pptx.PptEditorViewModel.ShapeState
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 /**
  * The change tracking the editor's save is built on: a shape goes into the writer's
@@ -128,7 +130,7 @@ class PptEditorViewModelTest {
 
     @Test
     fun decoration_changesOnlyWhenMoved() {
-        val decoration = PptDocument.UnsupportedDecoration("Chart or diagram", bounds)
+        val decoration = PptDocument.UnsupportedDecoration(uiText(R.string.ppt_unsupported_chart), bounds)
         val state = DecorationState(decoration, bounds)
         assertFalse(state.boundsChanged)
         state.bounds = bounds.copy(width = 120f)
@@ -139,7 +141,7 @@ class PptEditorViewModelTest {
     @Test
     fun decorationWithoutGeometry_isUnchangedAtItsFallback_untilMoved() {
         // Nothing in the file places it, so the editor draws it at a spot of its own.
-        val decoration = PptDocument.UnsupportedDecoration("Grouped shapes", null)
+        val decoration = PptDocument.UnsupportedDecoration(uiText(R.string.ppt_unsupported_group), null)
         val state = DecorationState(decoration, bounds)
         assertFalse(state.boundsChanged)
         state.bounds = bounds.copy(x = 40f)

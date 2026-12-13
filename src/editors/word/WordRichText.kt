@@ -8,18 +8,19 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /**
  * Bridges the pure [WordDocument] run model to Compose rich-text editing.
  *
  * Visual attributes (bold, italic, underline, strike, size, colour) ride on the
- * [AnnotatedString] as [SpanStyle]s so the text field renders them directly. Font
- * family is NOT rendered (the editor draws every run in the UI face for consistency)
- * but is preserved for round-trip by stashing it in a string annotation, so editing a
- * paragraph never drops the document's named fonts.
+ * [AnnotatedString] as [SpanStyle]s so the text field renders them directly. The
+ * document's fonts are not carried: the editor draws every run in the UI face, and a
+ * save leaves each run's fonts as the file has them.
  *
  * Formatting actions operate at run granularity: the current value is converted to
  * runs, the selected range is re-styled (splitting runs at the selection boundaries),
@@ -27,7 +28,9 @@ import androidx.compose.ui.unit.sp
  */
 object WordRichText {
 
-    private const val FONT_TAG = "ff"
+    private const val NOTE_MARK = "\u2020"
+    private val NOTE_MARK_SIZE = 0.9.em
+    private val NOTE_MARK_SHIFT = BaselineShift(0.3f)
 
     /** Builds an AnnotatedString carrying each run's formatting. */
     fun toAnnotated(runs: List<WordDocument.Run>): AnnotatedString = buildAnnotatedString {
@@ -36,17 +39,26 @@ object WordRichText {
             append(run.text)
             val span = spanOf(run.style)
             if (span != SpanStyle()) addStyle(span, start, length)
-            run.style.fontFamily?.let { addStringAnnotation(FONT_TAG, it, start, length) }
         }
     }
 
-    /** Splits an AnnotatedString back into runs at every style / font boundary. */
+    /**
+     * [text] as it is drawn: each footnote or endnote reference as a raised dagger. One character
+     * stands for one, so offsets in the drawn text are offsets in [text].
+     */
+    fun showNoteMarks(text: AnnotatedString, color: Color): AnnotatedString {
+        if (WordText.OBJECT !in text.text) return text
+        val mark = SpanStyle(color = color, fontSize = NOTE_MARK_SIZE, baselineShift = NOTE_MARK_SHIFT)
+        val marks = text.text.indices.filter { text.text[it] == WordText.OBJECT.single() }
+            .map { AnnotatedString.Range(mark, it, it + 1) }
+        return AnnotatedString(text.text.replace(WordText.OBJECT, NOTE_MARK), text.spanStyles + marks, text.paragraphStyles)
+    }
+
+    /** Splits an AnnotatedString back into runs at every style boundary. */
     fun toRuns(text: AnnotatedString): List<WordDocument.Run> {
         if (text.text.isEmpty()) return listOf(WordDocument.Run(""))
-        val fonts = text.getStringAnnotations(FONT_TAG, 0, text.text.length)
         val bounds = sortedSetOf(0, text.text.length)
         text.spanStyles.forEach { bounds.add(it.start); bounds.add(it.end) }
-        fonts.forEach { bounds.add(it.start); bounds.add(it.end) }
         val points = bounds.filter { it in 0..text.text.length }.toList()
         val out = ArrayList<WordDocument.Run>()
         for (i in 0 until points.size - 1) {
@@ -54,10 +66,37 @@ object WordRichText {
             val e = points[i + 1]
             if (e <= s) continue
             val spans = text.spanStyles.filter { it.start <= s && it.end >= e }.map { it.item }
-            val family = fonts.firstOrNull { it.start <= s && it.end >= e }?.item
-            out.add(WordDocument.Run(text.text.substring(s, e), styleOf(spans, family)))
+            out.add(WordDocument.Run(text.text.substring(s, e), styleOf(spans)))
         }
         return collapse(out)
+    }
+
+    /**
+     * The styled text after an edit the text field reported as plain text.
+     *
+     * The legacy `BasicTextField` hands back `AnnotatedString(toString())` on every change, a
+     * moved cursor included, so the styles have to be carried across here. The edit is the region
+     * between the longest common prefix and suffix; the rest keeps its runs and the inserted text
+     * takes the style of the character before it.
+     */
+    fun mergeEdit(before: AnnotatedString, after: String): AnnotatedString {
+        val old = before.text
+        if (old == after) return before
+        val shorter = minOf(old.length, after.length)
+        var prefix = 0
+        while (prefix < shorter && old[prefix] == after[prefix]) prefix++
+        var suffix = 0
+        while (suffix < shorter - prefix && old[old.length - 1 - suffix] == after[after.length - 1 - suffix]) suffix++
+
+        val runs = toRuns(before)
+        val inserted = after.substring(prefix, after.length - suffix)
+        val styles = runs.flatMap { run -> List(run.text.length) { run.style } }
+        val base = styles.getOrNull((prefix - 1).coerceAtLeast(0)) ?: runs.first().style
+        val merged = ArrayList<WordDocument.Run>()
+        for (i in 0 until prefix) merged.add(WordDocument.Run(old[i].toString(), styles[i]))
+        if (inserted.isNotEmpty()) merged.add(WordDocument.Run(inserted, base))
+        for (i in old.length - suffix until old.length) merged.add(WordDocument.Run(old[i].toString(), styles[i]))
+        return toAnnotated(collapse(merged))
     }
 
     /** The style at the caret (collapsed selection) or the start of the selection. */
@@ -104,7 +143,7 @@ object WordRichText {
         )
     }
 
-    private fun styleOf(spans: List<SpanStyle>, family: String?): WordDocument.RunStyle {
+    private fun styleOf(spans: List<SpanStyle>): WordDocument.RunStyle {
         var bold = false
         var italic = false
         var underline = false
@@ -122,7 +161,7 @@ object WordRichText {
             if (span.fontSize != TextUnit.Unspecified) sizePt = span.fontSize.value
             if (span.color != Color.Unspecified) colorHex = colorToHex(span.color)
         }
-        return WordDocument.RunStyle(bold, italic, underline, strike, sizePt, colorHex, family)
+        return WordDocument.RunStyle(bold, italic, underline, strike, sizePt, colorHex)
     }
 
     private fun reStyleRange(

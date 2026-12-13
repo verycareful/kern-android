@@ -1,5 +1,9 @@
 package dev.kern.editors.pdf
 
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiText
 import dev.kern.pdfbridge.KernkraftPdf
 import java.io.File
 import java.io.IOException
@@ -29,14 +33,14 @@ internal object SystemFonts {
      * fonts, so a failure is for the caller to tell the user about when they change text, not to stop a file opening.
      */
     @Synchronized
-    fun register(folders: List<File> = FOLDERS.map(::File)): String? {
+    fun register(folders: List<File> = FOLDERS.map(::File)): UiText? {
         if (registered) return null
         return try {
             KernkraftPdf.setSystemFonts(filesIn(folders))
             registered = true
             null
         } catch (e: IOException) {
-            e.message ?: "the engine could not index them"
+            e.uiReason(uiText(R.string.pdf_fonts_not_indexed))
         }
     }
 }

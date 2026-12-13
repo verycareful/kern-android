@@ -6,6 +6,13 @@
 <lint>
     <!-- Kern declares no network permission; treat any network API call as an error. -->
     <issue id="MissingPermission" severity="error" />
+    <!-- A language that lacks a string or a plural form, or whose placeholders do not match the English text, fails the build. -->
+    <issue id="MissingTranslation" severity="error" />
+    <issue id="ExtraTranslation" severity="error" />
+    <issue id="MissingQuantity" severity="error" />
+    <issue id="StringFormatMatches" severity="error" />
+    <issue id="StringFormatCount" severity="error" />
+    <issue id="StringFormatInvalid" severity="error" />
     <!-- Keep accessibility honest for the editor UI. -->
     <issue id="ContentDescription" severity="warning" />
     <!--

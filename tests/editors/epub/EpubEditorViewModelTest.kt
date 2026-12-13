@@ -9,6 +9,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -18,6 +19,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiQuantity
+import dev.kern.i18n.uiText
 
 /** Find and replace through the EPUB ViewModel: every chapter is searched and edited. */
 @RunWith(RobolectricTestRunner::class)
@@ -116,7 +120,7 @@ class EpubEditorViewModelTest {
     fun replaceAll_coversEveryChapter() {
         val vm = open()
         vm.replaceAll()
-        assertEquals("Replaced 3 matches", vm.find.message!!.text)
+        assertEquals(uiQuantity(R.plurals.find_replaced, 3), vm.find.message!!.text)
         assertEquals("A owl.", texts(vm, 0).first())
         assertEquals("owl and owl", texts(vm, 1).single())
     }
@@ -130,6 +134,16 @@ class EpubEditorViewModelTest {
         vm.find.replacement = "cat"
         vm.replaceCurrent()
         assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.epub").apply { writeBytes("not a document".toByteArray()) }
+        val vm = EpubEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.epub", vm.fileName)
     }
 
     private companion object {

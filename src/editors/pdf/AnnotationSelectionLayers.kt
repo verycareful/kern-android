@@ -48,6 +48,9 @@ import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.asString
 
 /** How far from a thin annotation a touch still means it. */
 private val TouchReach = 20.dp
@@ -156,11 +159,11 @@ internal fun SelectionBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(AnnotationSelectionModel.nameOf(annotation), style = KernType.meta, color = colors.textMid)
+        Text(AnnotationSelectionModel.nameOf(annotation).asString(), style = KernType.meta, color = colors.textMid)
         val text = annotation.contents?.takeIf { it.isNotBlank() }
         if (text != null || annotation.kind == PdfAnnotationKind.Note) {
             Text(
-                text ?: "This note has no text.",
+                text ?: stringResource(R.string.pdf_note_empty),
                 style = KernType.body,
                 color = if (text != null) colors.text else colors.textDim,
                 modifier = Modifier.heightIn(max = NoteTextMaxHeight).verticalScroll(rememberScrollState()),
@@ -172,10 +175,10 @@ internal fun SelectionBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier)
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (actions.editText) {
-                BarChip(AnnotationSelectionModel.noteChipLabel(annotation), selected = false, enabled = !vm.editBusy, onClick = vm::editSelectedNoteText)
+                BarChip(AnnotationSelectionModel.noteChipLabel(annotation).asString(), selected = false, enabled = !vm.editBusy, onClick = vm::editSelectedNoteText)
             }
-            if (actions.delete) BarChip("Delete", selected = false, enabled = !vm.editBusy, onClick = vm::deleteSelected)
-            BarChip("Close", selected = false, onClick = vm::deselect)
+            if (actions.delete) BarChip(stringResource(R.string.pdf_annot_delete), selected = false, enabled = !vm.editBusy, onClick = vm::deleteSelected)
+            BarChip(stringResource(R.string.common_close), selected = false, onClick = vm::deselect)
         }
         if (actions.recolour) {
             Row(
@@ -186,7 +189,7 @@ internal fun SelectionBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier)
                 ColourDots(AnnotationSelectionModel.offeredColour(annotation.colour)) { if (!vm.editBusy) vm.recolourSelected(it) }
             }
         }
-        actions.limit?.let { Text(it, style = KernType.caption, color = colors.textMid) }
+        actions.limit?.let { Text(it.asString(), style = KernType.caption, color = colors.textMid) }
     }
 }
 
@@ -201,7 +204,7 @@ internal fun NoteDialog(request: PdfEditorViewModel.NoteRequest, onCancel: () ->
     AlertDialog(
         onDismissRequest = onCancel,
         containerColor = colors.surface,
-        title = { Text(if (adding) "Add note" else "Edit note") },
+        title = { Text(stringResource(if (adding) R.string.pdf_chip_add_note else R.string.pdf_chip_edit_note)) },
         text = {
             Box(
                 Modifier
@@ -210,7 +213,7 @@ internal fun NoteDialog(request: PdfEditorViewModel.NoteRequest, onCancel: () ->
                     .background(colors.sunken)
                     .padding(horizontal = 12.dp, vertical = 12.dp),
             ) {
-                if (text.isEmpty()) Text("Note", style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
+                if (text.isEmpty()) Text(stringResource(R.string.pdf_note_placeholder), style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
                 BasicTextField(
                     value = text,
                     onValueChange = { text = it },
@@ -222,9 +225,9 @@ internal fun NoteDialog(request: PdfEditorViewModel.NoteRequest, onCancel: () ->
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(text) }, enabled = text.isNotBlank()) {
-                Text(if (adding) "Add" else "Save", color = if (text.isNotBlank()) colors.accent else colors.textDim)
+                Text(stringResource(if (adding) R.string.pdf_note_add else R.string.pdf_note_save), color = if (text.isNotBlank()) colors.accent else colors.textDim)
             }
         },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel", color = colors.textMid) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
     )
 }

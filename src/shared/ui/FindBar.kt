@@ -38,7 +38,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.kern.shared.find.FindQuery
@@ -47,6 +46,9 @@ import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.R
+import androidx.compose.ui.res.stringResource
+import dev.kern.i18n.asString
 
 private val FIELD_TEXT_SIZE = 14.sp
 private val CLEAR_ICON_SIZE = 18.dp
@@ -68,7 +70,7 @@ private val OPTION_CHIP_MIN_WIDTH = 40.dp
 fun FindButton(target: FindTarget) {
     KernIconButton(
         KernIcons.Search,
-        if (target.find.isOpen) "Close find" else "Find in document",
+        stringResource(if (target.find.isOpen) R.string.find_close else R.string.find_open),
         onClick = target.find::toggle,
         active = target.find.isOpen,
     )
@@ -98,8 +100,8 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                 FindField(
                     value = find.query,
                     onValueChange = { find.query = it },
-                    placeholder = "Find",
-                    clearDescription = "Clear search",
+                    placeholder = stringResource(R.string.find_placeholder),
+                    clearDescription = stringResource(R.string.find_clear_search),
                     trailing = countLabel(find.query, count, find.currentIn(count), invalid = target.supportsOptions && find.compiled is FindQuery.Invalid),
                     trailingIsWarning = find.query.isNotEmpty() && count == 0,
                     imeAction = ImeAction.Search,
@@ -107,9 +109,9 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                     modifier = Modifier.weight(1f).focusRequester(focus),
                     enabled = target.unavailableReason == null,
                 )
-                KernIconButton(KernIcons.ArrowUp, "Previous match", onClick = { find.previous(count) }, enabled = count > 0)
-                KernIconButton(KernIcons.ArrowDown, "Next match", onClick = { find.next(count) }, enabled = count > 0)
-                KernIconButton(KernIcons.Close, "Close find", onClick = find::close)
+                KernIconButton(KernIcons.ArrowUp, stringResource(R.string.find_previous), onClick = { find.previous(count) }, enabled = count > 0)
+                KernIconButton(KernIcons.ArrowDown, stringResource(R.string.find_next), onClick = { find.next(count) }, enabled = count > 0)
+                KernIconButton(KernIcons.Close, stringResource(R.string.find_close), onClick = find::close)
             }
             Row(
                 modifier = Modifier.padding(top = 6.dp, end = 8.dp),
@@ -117,28 +119,26 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 val options = target.supportsOptions
-                OptionChip("Aa", "Match case", selected = options && find.matchCase, enabled = options) {
+                OptionChip(stringResource(R.string.find_chip_case), stringResource(R.string.find_chip_case_desc), selected = options && find.matchCase, enabled = options) {
                     find.matchCase = !find.matchCase
                 }
-                OptionChip("Regex", "Regular expression", selected = options && find.regex, enabled = options) {
+                OptionChip(stringResource(R.string.find_chip_regex), stringResource(R.string.find_chip_regex_desc), selected = options && find.regex, enabled = options) {
                     find.regex = !find.regex
                 }
                 val invalid = if (options) find.compiled as? FindQuery.Invalid else null
                 val unavailable = target.unavailableReason
-                val note = unavailable ?: invalid?.message ?: find.message?.text
+                val note = (unavailable ?: invalid?.message ?: find.message?.text)?.asString()
                 val noteIsError = unavailable != null || invalid != null || find.message?.isError == true
-                Text(
+                ScrollingText(
                     text = note.orEmpty(),
                     style = KernType.meta,
                     color = if (noteIsError) colors.danger else colors.textMid,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
                 if (target.canReplace) {
                     OptionChip(
-                        "Replace",
-                        if (find.isReplaceOpen) "Hide replace" else "Show replace",
+                        stringResource(R.string.find_chip_replace),
+                        stringResource(if (find.isReplaceOpen) R.string.find_hide_replace else R.string.find_show_replace),
                         selected = find.isReplaceOpen,
                     ) { find.isReplaceOpen = !find.isReplaceOpen }
                 }
@@ -152,19 +152,19 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                     FindField(
                         value = find.replacement,
                         onValueChange = { find.replacement = it },
-                        placeholder = "Empty: matches are deleted",
-                        clearDescription = "Clear replacement",
+                        placeholder = stringResource(R.string.find_replacement_placeholder),
+                        clearDescription = stringResource(R.string.find_clear_replacement),
                         imeAction = ImeAction.Done,
                         onIme = target::replaceCurrent,
                         modifier = Modifier.weight(1f),
                     )
                     // An empty replacement deletes, so the buttons say so rather than surprise anyone.
                     if (find.deletes) {
-                        ToolbarButton(KernIcons.Trash, "Delete this match", onClick = target::replaceCurrent, label = "Delete", enabled = count > 0)
-                        ToolbarButton(KernIcons.Trash, "Delete all matches", onClick = target::replaceAll, label = "All", enabled = count > 0)
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.find_delete_this), onClick = target::replaceCurrent, label = stringResource(R.string.find_delete_label), enabled = count > 0)
+                        ToolbarButton(KernIcons.Trash, stringResource(R.string.find_delete_all), onClick = target::replaceAll, label = stringResource(R.string.find_all_label), enabled = count > 0)
                     } else {
-                        ToolbarButton(KernIcons.Pen, "Replace this match", onClick = target::replaceCurrent, label = "Replace", enabled = count > 0)
-                        ToolbarButton(KernIcons.Check, "Replace all matches", onClick = target::replaceAll, label = "All", enabled = count > 0)
+                        ToolbarButton(KernIcons.Pen, stringResource(R.string.find_replace_this), onClick = target::replaceCurrent, label = stringResource(R.string.find_replace_label), enabled = count > 0)
+                        ToolbarButton(KernIcons.Check, stringResource(R.string.find_replace_all), onClick = target::replaceAll, label = stringResource(R.string.find_all_label), enabled = count > 0)
                     }
                 }
             }
@@ -268,6 +268,6 @@ private fun OptionChip(
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = KernType.chip.copy(fontFamily = FontFamily.Monospace), color = content, maxLines = 1)
+        ScrollingText(label, style = KernType.chip.copy(fontFamily = FontFamily.Monospace), color = content)
     }
 }
