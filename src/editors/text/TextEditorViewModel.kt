@@ -143,10 +143,12 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
-                    val name = DocumentIo.displayName(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
                     if (bytes.size > MAX_FILE_BYTES) throw UiTextException(uiText(R.string.text_file_too_large), "The file is over 8 MB")
                     Loaded(name, TextDocument.decode(bytes), isMarkdown(format, name))
@@ -165,6 +167,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 loading = false
                 if (markdown) showPreview()
             }.onFailure {
+                fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_file))
                 loading = false
             }

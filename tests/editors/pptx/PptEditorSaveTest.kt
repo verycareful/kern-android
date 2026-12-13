@@ -94,6 +94,16 @@ class PptEditorSaveTest {
         return vm
     }
 
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.pptx").apply { writeBytes("not a document".toByteArray()) }
+        val vm = PptEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.pptx", vm.fileName)
+    }
+
     private fun save(vm: PptEditorViewModel): ByteArray {
         var ok: Boolean? = null
         vm.save { success, _ -> ok = success }

@@ -10,7 +10,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.input.TextFieldValue
 import org.apache.poi.common.usermodel.PictureType
+import org.apache.poi.xwpf.usermodel.XWPFAbstractNum
 import org.apache.poi.xwpf.usermodel.XWPFDocument
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTAbstractNum
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.STNumberFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -18,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.math.BigInteger
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -195,6 +199,85 @@ class WordDocumentTest {
         assertFalse(body(saved), "w:left=" in body(saved))
     }
 
+    // ---- Values the schema does not allow ----------------------------------
+
+    private fun withProperties(properties: String, text: String = "p") =
+        "<w:p><w:pPr>$properties</w:pPr><w:r><w:t>$text</w:t></w:r></w:p>"
+
+    private fun listNumber(value: String) = withProperties("<w:numPr><w:numId w:val=\"$value\"/></w:numPr>")
+
+    @Test
+    fun listNumberThatIsNotANumber_readsAsAPlainParagraph() {
+        for (value in listOf("", "x", "1.5")) {
+            val paragraph = paragraphs(docx(listNumber(value))).single()
+            assertEquals(value, "p", paragraph.text)
+            assertEquals(value, WordDocument.ListType.NONE, paragraph.props.listType)
+        }
+    }
+
+    @Test
+    fun listNumberZero_isNoList() {
+        assertEquals(WordDocument.ListType.NONE, paragraphs(docx(listNumber("0"))).single().props.listType)
+    }
+
+    @Test
+    fun editingBesideAListNumberThatIsNotANumber_leavesItAsWritten() {
+        val original = docx(listNumber("") + para("other"))
+        val saved = retype(original, "changed", block = 1)
+        assertEquals("changed", text(saved, 1))
+        assertTrue(body(saved), body(saved).startsWith(listNumber("")))
+    }
+
+    /** Gives the document list 1, a bullet list at level 0, through abstract list [abstractId]. */
+    private fun XWPFDocument.bulletList(abstractId: String = "0") {
+        val numbering = createNumbering()
+        val abstract = CTAbstractNum.Factory.newInstance()
+        abstract.abstractNumId = BigInteger.ZERO
+        abstract.addNewLvl().apply {
+            ilvl = BigInteger.ZERO
+            addNewNumFmt().`val` = STNumberFormat.BULLET
+        }
+        numbering.addNum(numbering.addAbstractNum(XWPFAbstractNum(abstract)))
+        if (abstractId != "0") {
+            val list = numbering.nums.single().ctNum.abstractNumId.domNode as org.w3c.dom.Element
+            list.setAttributeNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "w:val", abstractId)
+        }
+    }
+
+    private fun listed(level: String?) = withProperties(
+        "<w:numPr>" + (level?.let { "<w:ilvl w:val=\"$it\"/>" } ?: "") + "<w:numId w:val=\"1\"/></w:numPr>",
+    )
+
+    @Test
+    fun bulletList_isReadAsBullets_withOrWithoutALevel() {
+        for (level in listOf("0", null, "")) {
+            val paragraph = paragraphs(docx(listed(level)) { bulletList() }).single()
+            assertEquals("level $level", WordDocument.ListType.BULLET, paragraph.props.listType)
+        }
+    }
+
+    @Test
+    fun listWhoseAbstractListIsNotANumber_opensAsNumbered() {
+        val paragraph = paragraphs(docx(listed("0")) { bulletList(abstractId = "") }).single()
+        assertEquals("p", paragraph.text)
+        assertEquals(WordDocument.ListType.NUMBER, paragraph.props.listType)
+    }
+
+    @Test
+    fun indentWithAUnit_isReadInTwips() {
+        assertEquals(720, paragraphs(docx(withProperties("<w:ind w:left=\"0.5in\"/>"))).single().props.indentTwips)
+        assertEquals(720, paragraphs(docx(withProperties("<w:ind w:start=\"1.27cm\"/>"))).single().props.indentTwips)
+    }
+
+    @Test
+    fun indentAndAlignmentThatAreNotAllowed_stillOpen() {
+        val bytes = docx(withProperties("<w:ind w:left=\"\"/><w:jc w:val=\"sideways\"/>"))
+        val paragraph = paragraphs(bytes).single()
+        assertEquals("p", paragraph.text)
+        assertEquals(0, paragraph.props.indentTwips)
+        assertEquals(WordDocument.Align.START, paragraph.props.align)
+    }
+
     @Test
     fun applyEdits_canEditTableCellAndAddRow() {
         val bytes = tableDocx()
@@ -228,8 +311,8 @@ class WordDocumentTest {
     }
 
     /** A .docx whose body is exactly [body]. */
-    private fun docx(body: String): ByteArray {
-        val parts = entries(ByteArrayOutputStream().also { o -> XWPFDocument().use { it.write(o) } }.toByteArray())
+    private fun docx(body: String, base: XWPFDocument.() -> Unit = {}): ByteArray {
+        val parts = entries(ByteArrayOutputStream().also { o -> XWPFDocument().use { it.base(); it.write(o) } }.toByteArray())
         parts["word/document.xml"] = ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
             "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" " +
             "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">" +

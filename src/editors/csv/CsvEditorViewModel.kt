@@ -119,10 +119,13 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
-                    DocumentIo.displayName(ctx, decoded) to CsvDocument.parse(DocumentIo.readText(ctx, decoded))
+                    name = DocumentIo.displayName(ctx, decoded)
+                    name to CsvDocument.parse(DocumentIo.readText(ctx, decoded))
                 }
             }
             result.onSuccess { (name, grid) ->
@@ -133,6 +136,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
                 selectedCol = 0
                 loading = false
             }.onFailure {
+                fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_file))
                 loading = false
             }

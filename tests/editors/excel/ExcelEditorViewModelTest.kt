@@ -9,6 +9,7 @@ import java.io.File
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -131,6 +132,16 @@ class ExcelEditorViewModelTest {
         vm.find.replacement = "owl"
         vm.replaceAll()
         assertEquals(uiQuantity(R.plurals.find_replaced, 5), vm.find.message!!.text)
+    }
+
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.xlsx").apply { writeBytes("not a document".toByteArray()) }
+        val vm = ExcelEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.xlsx", vm.fileName)
     }
 
     private companion object {

@@ -235,6 +235,13 @@ class TextEditorViewModelTest {
         assertEquals("ab ab", vm.state.text.toString())
     }
 
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val (vm, _) = open("huge.txt", ByteArray(8 * 1024 * 1024 + 1) { 'a'.code.toByte() }, DocumentFormat.TEXT)
+        assertNotNull(vm.error)
+        assertEquals("huge.txt", vm.fileName)
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L

@@ -514,17 +514,28 @@ private fun SlideEditor(
     Box(modifier.background(colors.sunken)) {
         if (landscape) {
             Row(modifier = Modifier.fillMaxSize()) {
-                DocumentGeometry { SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxHeight()) }
+                CanvasWithBadge(vm, viewport, hue, Modifier.weight(1f).fillMaxHeight())
                 PptSideRail(vm, onShowSlides)
             }
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
-                DocumentGeometry { SlideCanvas(vm, viewport, Modifier.weight(1f).fillMaxWidth()) }
+                CanvasWithBadge(vm, viewport, hue, Modifier.weight(1f).fillMaxWidth())
                 PageIndicator(vm)
             }
         }
+    }
+}
+
+/**
+ * The slide canvas with the zoom badge in its top end corner, where the other editors put theirs.
+ * The badge sits outside [DocumentGeometry], so it follows the app's direction, not the slide's.
+ */
+@Composable
+private fun CanvasWithBadge(vm: PptEditorViewModel, viewport: SlideViewport, hue: Color, modifier: Modifier) {
+    Box(modifier) {
+        DocumentGeometry { SlideCanvas(vm, viewport, Modifier.fillMaxSize()) }
         if (viewport.isTransformed) {
-            ZoomBadge(viewport.zoom, hue, Modifier.align(Alignment.TopStart))
+            ZoomBadge(viewport.zoom, hue, Modifier.align(Alignment.TopEnd))
         }
     }
 }

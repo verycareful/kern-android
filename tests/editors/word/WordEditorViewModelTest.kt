@@ -10,6 +10,7 @@ import java.io.File
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -181,6 +182,16 @@ class WordEditorViewModelTest {
         vm.saveTableEditor()
         val table = WordDocument.read(saved(vm)).blocks[1] as WordDocument.TableBlock
         assertEquals(listOf(listOf("dog")), table.rows)
+    }
+
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.docx").apply { writeBytes("not a document".toByteArray()) }
+        val vm = WordEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.docx", vm.fileName)
     }
 
     private companion object {

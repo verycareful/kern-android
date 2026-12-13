@@ -23,6 +23,16 @@ import java.math.BigInteger
  */
 object WordDocument {
 
+    /** Twips in one of each unit a WordprocessingML universal measure may carry (1440 twips to the inch). */
+    private val TWIPS_PER_UNIT = mapOf(
+        "in" to 1440.0,
+        "cm" to 1440.0 / 2.54,
+        "mm" to 144.0 / 2.54,
+        "pt" to 20.0,
+        "pc" to 240.0,
+        "pi" to 240.0,
+    )
+
     /** Paragraph styles, mapped to standard display metrics. */
     enum class Kind { TITLE, HEADING1, HEADING2, BODY }
 
@@ -302,9 +312,62 @@ object WordDocument {
     private fun indentElement(paragraph: XWPFParagraph) =
         WordXml.child(paragraph.ctp.domNode as Element, "pPr")?.let { WordXml.child(it, "ind") }
 
-    /** The leading indent, which a file names `w:start` or, in the older form, `w:left`. */
-    private fun indentOf(paragraph: XWPFParagraph): Int =
-        indentElement(paragraph)?.let { WordXml.attribute(it, "start") }?.toIntOrNull() ?: paragraph.indentationLeft
+    /**
+     * The leading indent in twips, which a file names `w:start` or, in the older form, `w:left`.
+     * A value the schema does not allow counts as no indent.
+     */
+    private fun indentOf(paragraph: XWPFParagraph): Int {
+        val element = indentElement(paragraph) ?: return 0
+        val value = WordXml.attribute(element, "start") ?: WordXml.attribute(element, "left") ?: return 0
+        return twipsOf(value) ?: 0
+    }
+
+    /** A signed twips measure: a whole number of twips, or a number with a unit (`1.27cm`, `0.5in`). */
+    private fun twipsOf(value: String): Int? {
+        value.toIntOrNull()?.let { return it }
+        val unit = TWIPS_PER_UNIT.keys.firstOrNull { value.endsWith(it) } ?: return null
+        val number = value.dropLast(unit.length).toDoubleOrNull() ?: return null
+        return Math.round(number * TWIPS_PER_UNIT.getValue(unit)).toInt()
+    }
+
+    private fun paragraphProperty(paragraph: XWPFParagraph, name: String): Element? =
+        WordXml.child(paragraph.ctp.domNode as Element, "pPr")?.let { WordXml.child(it, name) }
+
+    private fun valueOf(element: Element?, name: String): String? =
+        element?.let { WordXml.child(it, name) }?.let { WordXml.attribute(it, "val") }
+
+    /** `w:jc`, read as the four alignments the editor offers; a value it does not know reads as start. */
+    private fun alignmentOf(paragraph: XWPFParagraph): Align =
+        when (paragraphProperty(paragraph, "jc")?.let { WordXml.attribute(it, "val") }) {
+            "center" -> Align.CENTER
+            "right", "end" -> Align.END
+            "both", "distribute" -> Align.JUSTIFY
+            else -> Align.START
+        }
+
+    /**
+     * The list a paragraph is in, from its `w:numPr`. A list number of 0 takes the paragraph out of
+     * any list, and a number the schema does not allow (`w:val=""`) is read the same way. A missing
+     * or unreadable level is level 0. A list whose level format the file does not give is numbered.
+     */
+    private fun listTypeOf(paragraph: XWPFParagraph): ListType {
+        val numbering = paragraphProperty(paragraph, "numPr")
+        val number = valueOf(numbering, "numId")?.toBigIntegerOrNull()?.takeIf { it.signum() > 0 } ?: return ListType.NONE
+        val level = valueOf(numbering, "ilvl")?.toBigIntegerOrNull() ?: BigInteger.ZERO
+        val format = levelFormat(paragraph.document, number, level)
+        return if (format.equals("bullet", ignoreCase = true)) ListType.BULLET else ListType.NUMBER
+    }
+
+    /** The `w:numFmt` of [level] in the abstract list that list [number] uses, or null where the file has none. */
+    private fun levelFormat(doc: XWPFDocument, number: BigInteger, level: BigInteger): String? {
+        val numbering = doc.numbering ?: return null
+        val list = numbering.getNum(number)?.ctNum?.domNode as? Element ?: return null
+        val abstractId = valueOf(list, "abstractNumId")?.toBigIntegerOrNull() ?: return null
+        val abstract = numbering.getAbstractNum(abstractId)?.ctAbstractNum?.domNode as? Element ?: return null
+        val levelElement = WordXml.children(abstract, "lvl")
+            .firstOrNull { WordXml.attribute(it, "ilvl")?.toBigIntegerOrNull() == level } ?: return null
+        return valueOf(levelElement, "numFmt")
+    }
 
     /** Sets the leading indent under the name or names the paragraph already uses, so the two cannot disagree. */
     private fun setIndent(paragraph: XWPFParagraph, twips: Int) {
@@ -320,23 +383,12 @@ object WordDocument {
     private fun readParagraph(p: XWPFParagraph, direction: WordDirection): ParagraphBlock {
         val runs = WordText.runsOf(p.ctp.domNode as Element).map { Run(WordText.read(it), WordText.styleOf(it)) }
         val merged = collapse(runs).ifEmpty { listOf(Run("")) }
-        val align = when (p.alignment) {
-            ParagraphAlignment.CENTER -> Align.CENTER
-            ParagraphAlignment.RIGHT, ParagraphAlignment.END -> Align.END
-            ParagraphAlignment.BOTH, ParagraphAlignment.DISTRIBUTE -> Align.JUSTIFY
-            else -> Align.START
-        }
-        val listType = when {
-            p.numID == null -> ListType.NONE
-            p.numFmt.equals("bullet", ignoreCase = true) -> ListType.BULLET
-            else -> ListType.NUMBER
-        }
         val indent = indentOf(p).coerceAtLeast(0)
         val props = ParaProps(
             kind = kindOf(p.style),
             styleId = p.style,
-            align = align,
-            listType = listType,
+            align = alignmentOf(p),
+            listType = listTypeOf(p),
             indentTwips = indent,
             rightToLeft = direction.isParagraphRightToLeft(p.ctp.domNode as Element),
         )

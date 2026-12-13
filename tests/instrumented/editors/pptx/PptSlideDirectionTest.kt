@@ -7,7 +7,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -93,6 +98,35 @@ class PptSlideDirectionTest {
         assertTrue("shape went from $before to ${left(LABEL)}", left(LABEL) > before)
     }
 
+    private val zoomBadge = SemanticsMatcher("zoom percentage") { node ->
+        node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { Regex("\\d+%").matches(it.text) }
+    }
+
+    /** After a pinch out, the zoom badge sits in the end half of the screen, as in the other editors. */
+    private fun zoomBadgeSitsAtTheEnd(direction: LayoutDirection) {
+        showThirdSlide(direction)
+        compose.onRoot().performTouchInput {
+            pinch(
+                start0 = Offset(width * 0.4f, centerY),
+                end0 = Offset(width * 0.2f, centerY),
+                start1 = Offset(width * 0.6f, centerY),
+                end1 = Offset(width * 0.8f, centerY),
+                durationMillis = PINCH_MS,
+            )
+        }
+        compose.waitForIdle()
+        val badge = compose.onNode(zoomBadge).fetchSemanticsNode().boundsInRoot
+        val width = compose.onRoot().fetchSemanticsNode().size.width
+        val atEnd = if (direction == LayoutDirection.Ltr) badge.left > width / 2f else badge.right < width / 2f
+        assertTrue("badge at ${badge.left}..${badge.right} of $width, $direction", atEnd)
+    }
+
+    @Test
+    fun left_to_right_the_zoom_badge_sits_at_the_end() = zoomBadgeSitsAtTheEnd(LayoutDirection.Ltr)
+
+    @Test
+    fun right_to_left_the_zoom_badge_sits_at_the_end() = zoomBadgeSitsAtTheEnd(LayoutDirection.Rtl)
+
     @Test
     fun left_to_right_shapes_keep_their_sides() = shapesKeepTheirSides(LayoutDirection.Ltr)
 
@@ -106,6 +140,7 @@ class PptSlideDirectionTest {
     fun right_to_left_the_move_handle_carries_the_shape_with_the_finger() = moveHandleCarriesTheShapeWithTheFinger(LayoutDirection.Rtl)
 
     private companion object {
+        const val PINCH_MS = 400L
         const val LABEL = "One app:"
         const val DESCRIPTION = "Excel, Word, PPT"
         const val WAIT_MS = 20_000L

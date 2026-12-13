@@ -172,11 +172,14 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    Triple(DocumentIo.displayName(ctx, decoded), bytes, ExcelDocument.read(bytes))
+                    Triple(name, bytes, ExcelDocument.read(bytes))
                 }
             }
             result.onSuccess { (name, bytes, parsed) ->
@@ -198,6 +201,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
                 selectedCol = 0
                 loading = false
             }.onFailure {
+                fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_spreadsheet))
                 loading = false
             }

@@ -145,11 +145,14 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
         uri = decoded
         viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    Triple(DocumentIo.displayName(ctx, decoded), bytes, EpubDocument.read(bytes))
+                    Triple(name, bytes, EpubDocument.read(bytes))
                 }
             }
             result.onSuccess { (name, bytes, parsed) ->
@@ -160,6 +163,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 pagesRightToLeft = parsed.pagesRightToLeft
                 loading = false
             }.onFailure {
+                fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_epub))
                 loading = false
             }

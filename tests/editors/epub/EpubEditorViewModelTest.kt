@@ -9,6 +9,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -133,6 +134,16 @@ class EpubEditorViewModelTest {
         vm.find.replacement = "cat"
         vm.replaceCurrent()
         assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun aFileThatFailsToOpen_keepsItsName() {
+        val file = File(dir, "broken.epub").apply { writeBytes("not a document".toByteArray()) }
+        val vm = EpubEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertNotNull(vm.error)
+        assertEquals("broken.epub", vm.fileName)
     }
 
     private companion object {
