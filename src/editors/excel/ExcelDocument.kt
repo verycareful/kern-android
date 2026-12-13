@@ -21,6 +21,9 @@ import java.io.ByteArrayOutputStream
  */
 object ExcelDocument {
 
+    /** Typed text saved as a number: decimal or scientific notation, with spaces around it allowed. */
+    private val DECIMAL_NUMBER = Regex("""\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?\s*""")
+
     /**
      * A parsed workbook: sheet names, one display grid per sheet, merged regions per
      * sheet, and per sheet the (row, column) of every formula cell. Writing a formula
@@ -126,7 +129,7 @@ object ExcelDocument {
     /**
      * Re-opens the original document and writes [edits] (keyed by sheet index, row,
      * col) back into the matching sheets, then returns the serialized bytes. Numeric
-     * where the text parses as a number, else string. Cells/rows created on demand.
+     * where the text is a number a cell can hold, else string. Cells/rows created on demand.
      * [readingOrders] gives the order of the edited cells that state one, so that a cell
      * in an inserted row or column is saved with its neighbour's.
      */
@@ -167,7 +170,10 @@ object ExcelDocument {
                 val sheet = wb.getSheetAt(s)
                 val row = sheet.getRow(r) ?: sheet.createRow(r)
                 val cell = row.getCell(c) ?: row.createCell(c)
-                val number = value.toDoubleOrNull()
+                // POI writes a value beside an inline string, and the inline string is what gets read.
+                // Blanking drops it and keeps the cell's style.
+                if (cell.ctCell.isSetIs) cell.setBlank()
+                val number = numberIn(value)
                 if (number != null) cell.setCellValue(number) else cell.setCellValue(value)
                 val order = readingOrders[key]
                 if (order != null && order != statedOrder(cell)) {
@@ -198,4 +204,8 @@ object ExcelDocument {
             }
         }
     }
+
+    /** Null for text such as 3D or NaN, which Double parsing alone accepts, and for numbers too large to hold. */
+    private fun numberIn(text: String): Double? =
+        text.takeIf(DECIMAL_NUMBER::matches)?.toDouble()?.takeIf(Double::isFinite)
 }

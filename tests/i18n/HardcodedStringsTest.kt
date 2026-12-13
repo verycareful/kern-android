@@ -189,6 +189,7 @@ class HardcodedStringsTest {
             "src/editors/pdf/PdfEditorViewModel.kt|(\\d{1,6})(?:-(\\d{1,6}))?" to "regular expression",
             // Text written into the user's documents, or matched against the document's own names.
             "src/editors/excel/ExcelDocument.kt|Sheet1" to "name of the sheet written into a new workbook",
+            "src/editors/excel/ExcelDocument.kt|\\s*[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?\\s*" to "regular expression",
             "src/editors/pptx/PptDocument.kt|Title" to "text of a placeholder written into a new slide",
             "src/editors/pptx/PptDocument.kt|Subtitle" to "text of a placeholder written into a new slide",
             "src/editors/pptx/PptDocument.kt|Content" to "text of a placeholder written into a new slide",

@@ -1,8 +1,13 @@
 package dev.kern.editors.excel
 
+import org.apache.poi.ss.usermodel.CellType
+import org.apache.poi.xssf.usermodel.XSSFCell
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
+import org.openxmlformats.schemas.spreadsheetml.x2006.main.STCellType
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 class ExcelDocumentTest {
@@ -69,5 +74,72 @@ class ExcelDocumentTest {
         
         assertEquals(150f, newColWidth, 1.0f)
         assertEquals(50f, newRowHeight, 1.0f)
+    }
+
+    /** A1 and B1 hold their text inside the cell (an inline string), not in the shared string table. A1 is bold. */
+    private fun inlineStringWorkbook(): ByteArray {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { wb ->
+            val row = wb.createSheet("Inline").createRow(0)
+            listOf("alpha", "beta").forEachIndexed { index, text ->
+                row.createCell(index).ctCell.apply {
+                    t = STCellType.INLINE_STR
+                    addNewIs().t = text
+                }
+            }
+            row.getCell(0).cellStyle = wb.createCellStyle().apply { setFont(wb.createFont().apply { bold = true }) }
+            wb.write(out)
+        }
+        return out.toByteArray()
+    }
+
+    private fun <T> firstCell(bytes: ByteArray, look: (XSSFCell) -> T): T =
+        XSSFWorkbook(ByteArrayInputStream(bytes)).use { look(it.getSheetAt(0).getRow(0).getCell(0)) }
+
+    private fun editFirstInlineCell(value: String): ByteArray =
+        ExcelDocument.applyEditsAndSerialize(inlineStringWorkbook(), mapOf(Triple(0, 0, 0) to value))
+
+    @Test
+    fun applyEdits_replacesTheTextOfAnInlineStringCell() {
+        val edited = editFirstInlineCell("gamma")
+        assertEquals(listOf("gamma", "beta"), ExcelDocument.read(edited).sheets[0][0])
+        assertFalse(firstCell(edited) { it.ctCell.isSetIs })
+    }
+
+    @Test
+    fun applyEdits_clearsAnInlineStringCell() {
+        val edited = editFirstInlineCell("")
+        assertEquals(listOf("", "beta"), ExcelDocument.read(edited).sheets[0][0])
+    }
+
+    @Test
+    fun applyEdits_leavesNoTextBesideANumberInAnInlineStringCell() {
+        val edited = editFirstInlineCell("42")
+        assertEquals("42", ExcelDocument.read(edited).sheets[0][0][0])
+        assertEquals(CellType.NUMERIC, firstCell(edited) { it.cellType })
+        assertFalse(firstCell(edited) { it.ctCell.isSetIs })
+    }
+
+    @Test
+    fun applyEdits_keepsTheStyleOfAnInlineStringCell() {
+        val edited = editFirstInlineCell("gamma")
+        assertEquals(true, firstCell(edited) { it.cellStyle.font.bold })
+    }
+
+    @Test
+    fun applyEdits_keepsAsTextWhatOnlyProgrammingLanguagesReadAsANumber() {
+        for (typed in listOf("3D", "5f", "NaN", "Infinity", "-Infinity", "1e400", "0x1p3")) {
+            val edited = ExcelDocument.applyEditsAndSerialize(sampleWorkbook(), mapOf(Triple(0, 1, 0) to typed))
+            assertEquals(typed, ExcelDocument.read(edited).sheets[0][1][0])
+        }
+    }
+
+    @Test
+    fun applyEdits_savesDecimalAndScientificTextAsANumber() {
+        for ((typed, number) in listOf("40" to 40.0, "-1.5" to -1.5, "+2" to 2.0, ".5" to 0.5, "7." to 7.0, "1e3" to 1000.0, " 7 " to 7.0)) {
+            val edited = ExcelDocument.applyEditsAndSerialize(sampleWorkbook(), mapOf(Triple(0, 0, 0) to typed))
+            assertEquals(typed, CellType.NUMERIC, firstCell(edited) { it.cellType })
+            assertEquals(typed, number, firstCell(edited) { it.numericCellValue }, 0.0)
+        }
     }
 }
