@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">ແອວຟາ</string>
     <string name="settings_license">ໃບອະນຸຍາດ</string>
     <string name="settings_license_sub">ແຕະເພື່ອອ່ານຂໍ້ຄວາມເຕັມ</string>
-    <string name="settings_notices">ຂໍ້ມູນແຈ້ງ</string>
+    <string name="settings_notices">ໃບອະນຸຍາດ</string>
     <string name="settings_notices_sub">ໃບອະນຸຍາດຂອງຊອບແວແບບເປີດຕົ້ນສະບັບໃນ Kern</string>
     <string name="settings_source">ໂຄດຕົ້ນສະບັບ</string>
     <string name="settings_pdf_engine">ເຄື່ອງຈັກ PDF</string>

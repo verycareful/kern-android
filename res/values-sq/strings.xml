@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licenca</string>
     <string name="settings_license_sub">Prek për të lexuar tekstin e plotë</string>
-    <string name="settings_notices">Njoftimet</string>
+    <string name="settings_notices">Licencat</string>
     <string name="settings_notices_sub">Licencat e softuerit me burim të hapur në Kern</string>
     <string name="settings_source">Kodi burimor</string>
     <string name="settings_pdf_engine">Motori PDF</string>
@@ -449,7 +449,7 @@
     <string name="fmt_strikethrough">E vizuar</string>
     <string name="fmt_font_size_pt">%1$d pt</string>
     <string name="word_default_title">Dokument</string>
-    <string name="word_size_label">Madh.</string>
+    <string name="word_size_label">Madhësia</string>
     <string name="word_kind_title">Titulli</string>
     <string name="word_kind_h1">K1</string>
     <string name="word_kind_h2">K2</string>
@@ -498,11 +498,11 @@
     <string name="word_row_delete_desc">Fshi rreshtin</string>
     <string name="word_row_delete_label">-Rresht</string>
     <string name="word_col_left_desc">Shto kolonë majtas</string>
-    <string name="word_col_left_label">+Kol. majtas</string>
+    <string name="word_col_left_label">+Kolonë majtas</string>
     <string name="word_col_right_desc">Shto kolonë djathtas</string>
-    <string name="word_col_right_label">+Kol. djathtas</string>
+    <string name="word_col_right_label">+Kolonë djathtas</string>
     <string name="word_col_delete_desc">Fshi kolonën</string>
-    <string name="word_col_delete_label">-Kol.</string>
+    <string name="word_col_delete_label">-Kolonë</string>
     <string name="word_table_columns_locked">Kjo tabelë ka qeliza të bashkuara, ndaj kolonat nuk mund të shtohen ose hiqen.</string>
     <string name="word_table_locked">Kjo tabelë ka qeliza të bashkuara, ndaj rreshtat dhe kolonat nuk mund të shtohen ose hiqen.</string>
     <string name="word_table_protected">Pjesë të kësaj tabele janë të mbrojtura në skedar, ndaj disa rreshta dhe kolona nuk mund të shtohen ose hiqen.</string>

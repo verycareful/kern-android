@@ -314,7 +314,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licence</string>
     <string name="settings_license_sub">Klepnutím zobrazíte celý text</string>
-    <string name="settings_notices">Upozornění</string>
+    <string name="settings_notices">Licence</string>
     <string name="settings_notices_sub">Licence open source softwaru v aplikaci Kern</string>
     <string name="settings_source">Zdrojový kód</string>
     <string name="settings_pdf_engine">Modul PDF</string>
@@ -481,7 +481,7 @@
     <string name="fmt_strikethrough">Přeškrtnuté</string>
     <string name="fmt_font_size_pt">%1$d pt</string>
     <string name="word_default_title">Dokument</string>
-    <string name="word_size_label">Velik.</string>
+    <string name="word_size_label">Velikost</string>
     <string name="word_kind_title">Název</string>
     <string name="word_kind_h1">N1</string>
     <string name="word_kind_h2">N2</string>
@@ -542,11 +542,11 @@
     <string name="word_row_delete_desc">Smazat řádek</string>
     <string name="word_row_delete_label">-Řádek</string>
     <string name="word_col_left_desc">Přidat sloupec vlevo</string>
-    <string name="word_col_left_label">+Sl. vlevo</string>
+    <string name="word_col_left_label">+Sloupec vlevo</string>
     <string name="word_col_right_desc">Přidat sloupec vpravo</string>
-    <string name="word_col_right_label">+Sl. vpravo</string>
+    <string name="word_col_right_label">+Sloupec vpravo</string>
     <string name="word_col_delete_desc">Smazat sloupec</string>
-    <string name="word_col_delete_label">-Sl.</string>
+    <string name="word_col_delete_label">-Sloupec</string>
     <string name="word_table_columns_locked">Tato tabulka má sloučené buňky, proto nelze přidávat ani odebírat sloupce.</string>
     <string name="word_table_locked">Tato tabulka má sloučené buňky, proto nelze přidávat ani odebírat řádky a sloupce.</string>
     <string name="word_table_protected">Části této tabulky jsou v souboru chráněné, proto některé řádky a sloupce nelze přidat ani odebrat.</string>

@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">अल्फा</string>
     <string name="settings_license">परवाना</string>
     <string name="settings_license_sub">संपूर्ण मजकूर वाचण्यासाठी टॅप करा</string>
-    <string name="settings_notices">सूचना</string>
+    <string name="settings_notices">परवाने</string>
     <string name="settings_notices_sub">Kern मधील मुक्त स्रोत सॉफ्टवेअरचे परवाने</string>
     <string name="settings_source">स्रोत कोड</string>
     <string name="settings_pdf_engine">PDF इंजिन</string>

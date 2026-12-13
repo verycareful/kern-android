@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">ඇල්ෆා</string>
     <string name="settings_license">බලපත්‍රය</string>
     <string name="settings_license_sub">සම්පූර්ණ පෙළ කියවීමට තට්ටු කරන්න</string>
-    <string name="settings_notices">දැන්වීම්</string>
+    <string name="settings_notices">බලපත්‍ර</string>
     <string name="settings_notices_sub">Kern තුළ ඇති විවෘත මූලාශ්‍ර මෘදුකාංගවල බලපත්‍ර</string>
     <string name="settings_source">මූලාශ්‍ර කේතය</string>
     <string name="settings_pdf_engine">PDF එන්ජිම</string>

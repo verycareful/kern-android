@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licencia</string>
     <string name="settings_license_sub">Taqpach qillqat liytañatakix llamkt\'am</string>
-    <string name="settings_notices">Yatiyäwinaka</string>
+    <string name="settings_notices">Licencianaka</string>
     <string name="settings_notices_sub">Kern ukan jist\'ata código software licencianaka</string>
     <string name="settings_source">Código fuente</string>
     <string name="settings_pdf_engine">PDF máquina</string>

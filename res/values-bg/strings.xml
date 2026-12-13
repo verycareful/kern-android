@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Алфа</string>
     <string name="settings_license">Лиценз</string>
     <string name="settings_license_sub">Докосни, за да прочетеш целия текст</string>
-    <string name="settings_notices">Известия</string>
+    <string name="settings_notices">Лицензи</string>
     <string name="settings_notices_sub">Лицензи на софтуера с отворен код в Kern</string>
     <string name="settings_source">Изходен код</string>
     <string name="settings_pdf_engine">PDF механизъм</string>

@@ -326,7 +326,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Liċenzja</string>
     <string name="settings_license_sub">Agħfas biex taqra t-test sħiħ</string>
-    <string name="settings_notices">Avviżi</string>
+    <string name="settings_notices">Liċenzji</string>
     <string name="settings_notices_sub">Liċenzji tas-software open source f\'Kern</string>
     <string name="settings_source">Kodiċi sors</string>
     <string name="settings_pdf_engine">Magna tal-PDF</string>

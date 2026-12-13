@@ -273,7 +273,7 @@
     <string name="settings_storage_grant">Πατήστε για παραχώρηση πρόσβασης σε όλα τα αρχεία</string>
     <string name="settings_granted">ΕΧΕΙ ΠΑΡΑΧΩΡΗΘΕΙ</string>
     <string name="settings_not_granted">ΔΕΝ ΕΧΕΙ ΠΑΡΑΧΩΡΗΘΕΙ</string>
-    <string name="settings_analytics">Analytics και τηλεμετρία</string>
+    <string name="settings_analytics">Αναλυτικά στοιχεία και τηλεμετρία</string>
     <string name="settings_analytics_sub">Δεν συλλέγεται τίποτα</string>
     <string name="settings_group_about">Πληροφορίες</string>
     <string name="settings_language">Γλώσσα</string>
@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Άλφα</string>
     <string name="settings_license">Άδεια χρήσης</string>
     <string name="settings_license_sub">Πατήστε για να διαβάσετε ολόκληρο το κείμενο</string>
-    <string name="settings_notices">Ειδοποιήσεις</string>
+    <string name="settings_notices">Άδειες</string>
     <string name="settings_notices_sub">Άδειες του λογισμικού ανοικτού κώδικα στο Kern</string>
     <string name="settings_source">Πηγαίος κώδικας</string>
     <string name="settings_pdf_engine">Μηχανή PDF</string>

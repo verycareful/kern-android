@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisans</string>
     <string name="settings_license_sub">Tape pou li tèks konplè a</string>
-    <string name="settings_notices">Avi</string>
+    <string name="settings_notices">Lisans</string>
     <string name="settings_notices_sub">Lisans lojisyèl sous ouvè nan Kern</string>
     <string name="settings_source">Kòd sous</string>
     <string name="settings_pdf_engine">Motè PDF</string>

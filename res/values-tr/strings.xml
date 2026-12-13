@@ -22,7 +22,7 @@
     <string name="unsaved_title">Kaydedilmemiş değişiklikler silinsin mi?</string>
     <string name="unsaved_body">Kaydedilmemiş değişiklikleriniz var. Çıkarsanız silinecekler.</string>
     <string name="unsaved_discard">Değişiklikleri sil</string>
-    <string name="unsaved_stay">Kal</string>
+    <string name="unsaved_stay">Düzenlemeye devam et</string>
     <string name="open_link_none">Bu bağlantıyı açabilecek uygulama yok</string>
     <string name="open_link_title">Bağlantı açılsın mı?</string>
     <string name="open_link_open">Aç</string>
@@ -244,7 +244,7 @@
     <string name="theme_auto">Otomatik</string>
     <string name="settings_density">Yoğunluk</string>
     <string name="settings_density_sub">Satır yüksekliği ve aralık</string>
-    <string name="density_compact">Sıkı</string>
+    <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Rahat</string>
     <string name="settings_group_accent">Vurgu</string>
     <string name="settings_accent_color">Vurgu rengi</string>
@@ -392,7 +392,7 @@
         <item quantity="other">%1$d seçili</item>
     </plurals>
     <string name="organise_select_all">Tümünü seç</string>
-    <string name="organise_clear">Temizle</string>
+    <string name="organise_clear">Seçimi kaldır</string>
     <string name="organise_keep_one">Bir PDF en az bir sayfa içerir, bu yüzden tüm sayfalar silinemez.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">%1$d sayfa silinsin mi?</item>
@@ -453,7 +453,7 @@
     <string name="word_kind_title">Başlık</string>
     <string name="word_kind_h1">B1</string>
     <string name="word_kind_h2">B2</string>
-    <string name="word_kind_body">Gövde</string>
+    <string name="word_kind_body">Metin</string>
     <string name="word_font_size">Yazı tipi boyutu</string>
     <string name="word_text_colour">Metin rengi</string>
     <string name="word_paragraph_style">Paragraf stili</string>
@@ -519,7 +519,7 @@
     <string name="word_align_right">Sağa hizala</string>
     <string name="word_align_justify">İki yana yasla</string>
     <string name="word_color_automatic">Otomatik (varsayılan)</string>
-    <string name="word_color_brand">Marka</string>
+    <string name="word_color_brand">Uygulama renkleri</string>
     <string name="word_color_palette">Palet</string>
     <string name="word_color_recent">Son kullanılanlar</string>
     <string name="word_color_custom">Özel</string>

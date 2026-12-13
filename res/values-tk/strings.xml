@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Ygtyýarnama</string>
     <string name="settings_license_sub">Doly tekst okamak üçin basyň</string>
-    <string name="settings_notices">Bildirişler</string>
+    <string name="settings_notices">Ygtyýarnamalar</string>
     <string name="settings_notices_sub">Kern-däki açyk çeşmeli programma üpjünçiliginiň ygtyýarnamalary</string>
     <string name="settings_source">Çeşme kody</string>
     <string name="settings_pdf_engine">PDF motory</string>

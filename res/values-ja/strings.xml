@@ -22,7 +22,7 @@
     <string name="unsaved_title">未保存の変更を破棄しますか？</string>
     <string name="unsaved_body">保存していない変更があります。移動すると変更は破棄されます。</string>
     <string name="unsaved_discard">破棄</string>
-    <string name="unsaved_stay">とどまる</string>
+    <string name="unsaved_stay">編集を続ける</string>
     <string name="open_link_none">このリンクを開けるアプリがありません</string>
     <string name="open_link_title">リンクを開きますか？</string>
     <string name="open_link_open">開く</string>
@@ -232,7 +232,7 @@
     <string name="theme_auto">自動</string>
     <string name="settings_density">表示密度</string>
     <string name="settings_density_sub">行の高さと間隔</string>
-    <string name="density_compact">詰める</string>
+    <string name="density_compact">コンパクト</string>
     <string name="density_cozy">ゆったり</string>
     <string name="settings_group_accent">アクセント</string>
     <string name="settings_accent_color">アクセントカラー</string>
@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">アルファ版</string>
     <string name="settings_license">ライセンス</string>
     <string name="settings_license_sub">タップして全文を読む</string>
-    <string name="settings_notices">告知</string>
+    <string name="settings_notices">ライセンス情報</string>
     <string name="settings_notices_sub">Kern に含まれるオープンソース ソフトウェアのライセンス</string>
     <string name="settings_source">ソースコード</string>
     <string name="settings_pdf_engine">PDF エンジン</string>

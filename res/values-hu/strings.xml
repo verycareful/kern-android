@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licenc</string>
     <string name="settings_license_sub">Koppintson a teljes szöveg elolvasásához</string>
-    <string name="settings_notices">Közlemények</string>
+    <string name="settings_notices">Licencek</string>
     <string name="settings_notices_sub">A Kernben használt nyílt forráskódú szoftverek licencei</string>
     <string name="settings_source">Forráskód</string>
     <string name="settings_pdf_engine">PDF-motor</string>

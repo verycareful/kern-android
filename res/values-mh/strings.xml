@@ -283,7 +283,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">License</string>
     <string name="settings_license_sub">Takto bwe kwōn kalimjek tekst eo aolep</string>
-    <string name="settings_notices">Notice ko</string>
+    <string name="settings_notices">License ko</string>
     <string name="settings_notices_sub">License ko in open source software ilo Kern</string>
     <string name="settings_source">Source code</string>
     <string name="settings_pdf_engine">PDF engine</string>

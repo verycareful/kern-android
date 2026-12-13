@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licentie</string>
     <string name="settings_license_sub">Tik om de volledige tekst te lezen</string>
-    <string name="settings_notices">Mededelingen</string>
+    <string name="settings_notices">Licenties</string>
     <string name="settings_notices_sub">Licenties van de opensourcesoftware in Kern</string>
     <string name="settings_source">Broncode</string>
     <string name="settings_pdf_engine">PDF-engine</string>
@@ -519,7 +519,7 @@
     <string name="word_align_right">Rechts uitlijnen</string>
     <string name="word_align_justify">Uitvullen</string>
     <string name="word_color_automatic">Automatisch (standaard)</string>
-    <string name="word_color_brand">Merk</string>
+    <string name="word_color_brand">App-kleuren</string>
     <string name="word_color_palette">Palet</string>
     <string name="word_color_recent">Recent</string>
     <string name="word_color_custom">Eigen</string>

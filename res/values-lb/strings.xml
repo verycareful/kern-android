@@ -291,7 +291,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Lizenz</string>
     <string name="settings_license_sub">Tipp, fir de ganzen Text ze liesen</string>
-    <string name="settings_notices">Hiweiser</string>
+    <string name="settings_notices">Lizenzen</string>
     <string name="settings_notices_sub">Lizenze vun der Open-Source-Software a Kern</string>
     <string name="settings_source">Quellcode</string>
     <string name="settings_pdf_engine">PDF-Motor</string>

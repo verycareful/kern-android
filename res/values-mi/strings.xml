@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Ārepa</string>
     <string name="settings_license">Raihana</string>
     <string name="settings_license_sub">Pāwhiri hei pānui i te tuhinga katoa</string>
-    <string name="settings_notices">Ngā pānui</string>
+    <string name="settings_notices">Ngā raihana</string>
     <string name="settings_notices_sub">Ngā raihana o te pūmanawa tuwhera kei roto i a Kern</string>
     <string name="settings_source">Waehere pūtake</string>
     <string name="settings_pdf_engine">Mīhini PDF</string>

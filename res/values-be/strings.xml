@@ -314,7 +314,7 @@
     <string name="settings_version_alpha">Альфа</string>
     <string name="settings_license">Ліцэнзія</string>
     <string name="settings_license_sub">Націсніце, каб прачытаць поўны тэкст</string>
-    <string name="settings_notices">Паведамленні</string>
+    <string name="settings_notices">Ліцэнзіі</string>
     <string name="settings_notices_sub">Ліцэнзіі праграмнага забеспячэння з адкрытым кодам у Kern</string>
     <string name="settings_source">Зыходны код</string>
     <string name="settings_pdf_engine">Модуль PDF</string>

@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Альфа</string>
     <string name="settings_license">Лиценз</string>
     <string name="settings_license_sub">Бүтэн текстийг унших бол товшино уу</string>
-    <string name="settings_notices">Мэдэгдэл</string>
+    <string name="settings_notices">Лиценз</string>
     <string name="settings_notices_sub">Kern доторх нээлттэй эхийн програм хангамжийн лиценз</string>
     <string name="settings_source">Эх код</string>
     <string name="settings_pdf_engine">PDF хөдөлгүүр</string>

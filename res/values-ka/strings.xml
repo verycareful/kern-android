@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">ალფა</string>
     <string name="settings_license">ლიცენზია</string>
     <string name="settings_license_sub">შეეხეთ სრული ტექსტის წასაკითხად</string>
-    <string name="settings_notices">შეტყობინებები</string>
+    <string name="settings_notices">ლიცენზიები</string>
     <string name="settings_notices_sub">Kern-ში შემავალი ღია კოდის პროგრამების ლიცენზიები</string>
     <string name="settings_source">წყარო კოდი</string>
     <string name="settings_pdf_engine">PDF ძრავა</string>

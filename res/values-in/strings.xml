@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisensi</string>
     <string name="settings_license_sub">Ketuk untuk membaca teks lengkap</string>
-    <string name="settings_notices">Pemberitahuan</string>
+    <string name="settings_notices">Lisensi</string>
     <string name="settings_notices_sub">Lisensi perangkat lunak sumber terbuka di Kern</string>
     <string name="settings_source">Kode sumber</string>
     <string name="settings_pdf_engine">Mesin PDF</string>
@@ -377,7 +377,7 @@
         <item quantity="other">%1$d dipilih</item>
     </plurals>
     <string name="organise_select_all">Pilih semua</string>
-    <string name="organise_clear">Kosongkan</string>
+    <string name="organise_clear">Batalkan pilihan</string>
     <string name="organise_keep_one">PDF harus memiliki setidaknya satu halaman, jadi tidak semua halaman dapat dihapus.</string>
     <plurals name="organise_delete_title">
         <item quantity="other">Hapus %1$d halaman?</item>
@@ -497,7 +497,7 @@
     <string name="word_align_right">Rata Kanan</string>
     <string name="word_align_justify">Rata Kiri-Kanan</string>
     <string name="word_color_automatic">Otomatis (default)</string>
-    <string name="word_color_brand">Merek</string>
+    <string name="word_color_brand">Warna aplikasi</string>
     <string name="word_color_palette">Palet</string>
     <string name="word_color_recent">Terbaru</string>
     <string name="word_color_custom">Kustom</string>

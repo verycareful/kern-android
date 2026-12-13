@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">አልፋ</string>
     <string name="settings_license">ፈቃድ</string>
     <string name="settings_license_sub">ሙሉ ጽሑፉን ለማንበብ ይንኩ</string>
-    <string name="settings_notices">ማስታወቂያዎች</string>
+    <string name="settings_notices">ፈቃዶች</string>
     <string name="settings_notices_sub">በKern ውስጥ ያሉ የክፍት ምንጭ ሶፍትዌር ፈቃዶች</string>
     <string name="settings_source">የምንጭ ኮድ</string>
     <string name="settings_pdf_engine">የPDF ሞተር</string>

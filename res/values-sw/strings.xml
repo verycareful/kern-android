@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Leseni</string>
     <string name="settings_license_sub">Gusa ili kusoma maandishi kamili</string>
-    <string name="settings_notices">Ilani</string>
+    <string name="settings_notices">Leseni</string>
     <string name="settings_notices_sub">Leseni za programu huria zilizo ndani ya Kern</string>
     <string name="settings_source">Msimbo wa chanzo</string>
     <string name="settings_pdf_engine">Injini ya PDF</string>

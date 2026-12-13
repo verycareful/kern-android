@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -194,10 +195,7 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp),
             )
         }
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             val any = selected.isNotEmpty() && !busy
             ActionButton(KernIcons.RotateLeft, stringResource(R.string.organise_rotate_left), ROTATE_LEFT_TAG, enabled = any) {
                 vm.requestEdit(PageOrder.rotate(selected, PageOrder.ROTATE_LEFT))
@@ -305,22 +303,24 @@ private fun PageTile(
 }
 
 @Composable
-private fun ActionButton(icon: ImageVector, label: String, tag: String, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
+private fun RowScope.ActionButton(icon: ImageVector, label: String, tag: String, enabled: Boolean, danger: Boolean = false, onClick: () -> Unit) {
     val colors = KernTheme.colors
     val tint: Color = when {
         !enabled -> colors.textDim.copy(alpha = 0.45f)
         danger -> colors.danger
         else -> colors.accent
     }
+    // The three actions share the width equally, so a long label wraps under its own icon.
     Column(
         Modifier
+            .weight(1f)
             .clip(RoundedCornerShape(KernRadius.iconButton))
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 8.dp)
+            .padding(horizontal = 4.dp, vertical = 8.dp)
             .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(22.dp))
-        Text(label, style = KernType.caption, color = tint)
+        Text(label, style = KernType.caption, color = tint, textAlign = TextAlign.Center)
     }
 }

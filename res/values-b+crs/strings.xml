@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisans</string>
     <string name="settings_license_sub">Tous pou lir tou lo teks</string>
-    <string name="settings_notices">Avi</string>
+    <string name="settings_notices">Lisans</string>
     <string name="settings_notices_sub">Lisans bann lojisyel opensours dan Kern</string>
     <string name="settings_source">Kod sours</string>
     <string name="settings_pdf_engine">Motè PDF</string>

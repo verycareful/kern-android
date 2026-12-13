@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisenssi</string>
     <string name="settings_license_sub">Napauta lukeaksesi koko tekstin</string>
-    <string name="settings_notices">Huomautukset</string>
+    <string name="settings_notices">Lisenssit</string>
     <string name="settings_notices_sub">Kernin avoimen lähdekoodin ohjelmistojen lisenssit</string>
     <string name="settings_source">Lähdekoodi</string>
     <string name="settings_pdf_engine">PDF-moottori</string>

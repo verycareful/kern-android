@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Ալֆա</string>
     <string name="settings_license">Արտոնագիր</string>
     <string name="settings_license_sub">Հպեք՝ ամբողջ տեքստը կարդալու համար</string>
-    <string name="settings_notices">Ծանուցումներ</string>
+    <string name="settings_notices">Արտոնագրեր</string>
     <string name="settings_notices_sub">Kern-ում օգտագործվող բաց կոդով ծրագրերի արտոնագրեր</string>
     <string name="settings_source">Սկզբնական կոդ</string>
     <string name="settings_pdf_engine">PDF շարժիչ</string>

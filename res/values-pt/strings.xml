@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licença</string>
     <string name="settings_license_sub">Toque para ler o texto completo</string>
-    <string name="settings_notices">Avisos</string>
+    <string name="settings_notices">Licenças</string>
     <string name="settings_notices_sub">Licenças do software de código aberto no Kern</string>
     <string name="settings_source">Código-fonte</string>
     <string name="settings_pdf_engine">Mecanismo de PDF</string>
@@ -407,7 +407,7 @@
         <item quantity="other">%1$d selecionadas</item>
     </plurals>
     <string name="organise_select_all">Selecionar tudo</string>
-    <string name="organise_clear">Limpar</string>
+    <string name="organise_clear">Limpar seleção</string>
     <string name="organise_keep_one">Um PDF mantém pelo menos uma página, então não é possível excluir todas.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">Excluir %1$d página?</item>
@@ -541,7 +541,7 @@
     <string name="word_align_right">Alinhar à direita</string>
     <string name="word_align_justify">Justificar</string>
     <string name="word_color_automatic">Automático (padrão)</string>
-    <string name="word_color_brand">Marca</string>
+    <string name="word_color_brand">Cores do app</string>
     <string name="word_color_palette">Paleta</string>
     <string name="word_color_recent">Recentes</string>
     <string name="word_color_custom">Personalizada</string>

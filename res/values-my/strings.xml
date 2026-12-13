@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">အယ်လ်ဖာ</string>
     <string name="settings_license">လိုင်စင်</string>
     <string name="settings_license_sub">စာသားအပြည့်အစုံ ဖတ်ရန် ထိပါ</string>
-    <string name="settings_notices">အသိပေးချက်များ</string>
+    <string name="settings_notices">လိုင်စင်များ</string>
     <string name="settings_notices_sub">Kern ရှိ ပွင့်လင်းရင်းမြစ် ဆော့ဖ်ဝဲများ၏ လိုင်စင်များ</string>
     <string name="settings_source">အရင်းအမြစ်ကုဒ်</string>
     <string name="settings_pdf_engine">PDF အင်ဂျင်</string>

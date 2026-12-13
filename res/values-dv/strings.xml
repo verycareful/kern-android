@@ -291,7 +291,7 @@
     <string name="settings_version_alpha">އަލްފާ</string>
     <string name="settings_license">ލައިސަންސް</string>
     <string name="settings_license_sub">ފުރިހަމަ ޓެކްސްޓް ކިޔުމަށް ޓެޕްކުރޭ</string>
-    <string name="settings_notices">ނޯޓިސްތައް</string>
+    <string name="settings_notices">ލައިސަންސްތައް</string>
     <string name="settings_notices_sub">Kern ގައި ހުރި އޯޕަން ސޯސް ސޮފްޓްވެއަރގެ ލައިސަންސްތައް</string>
     <string name="settings_source">ސޯސް ކޯޑް</string>
     <string name="settings_pdf_engine">PDF އިންޖިން</string>

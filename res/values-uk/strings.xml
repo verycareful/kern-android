@@ -314,7 +314,7 @@
     <string name="settings_version_alpha">Альфа</string>
     <string name="settings_license">Ліцензія</string>
     <string name="settings_license_sub">Торкніться, щоб прочитати повний текст</string>
-    <string name="settings_notices">Повідомлення</string>
+    <string name="settings_notices">Ліцензії</string>
     <string name="settings_notices_sub">Ліцензії програмного забезпечення з відкритим кодом у Kern</string>
     <string name="settings_source">Вихідний код</string>
     <string name="settings_pdf_engine">Модуль PDF</string>
@@ -422,7 +422,7 @@
         <item quantity="other">Вибрано %1$d</item>
     </plurals>
     <string name="organise_select_all">Вибрати все</string>
-    <string name="organise_clear">Очистити</string>
+    <string name="organise_clear">Скасувати вибір</string>
     <string name="organise_keep_one">У PDF має лишитися принаймні одна сторінка, тому видалити всі сторінки не можна.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">Видалити %1$d сторінку?</item>

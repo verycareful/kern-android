@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licens</string>
     <string name="settings_license_sub">Tryck för att läsa hela texten</string>
-    <string name="settings_notices">Notiser</string>
+    <string name="settings_notices">Licenser</string>
     <string name="settings_notices_sub">Licenser för programvara med öppen källkod i Kern</string>
     <string name="settings_source">Källkod</string>
     <string name="settings_pdf_engine">PDF-motor</string>

@@ -177,7 +177,7 @@
     <string name="browser_view_only">Lecture seule</string>
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <string name="browser_row_meta">"  ·  %1$s  ·  %2$s"</string>
-    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  lecture"</string>
+    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  lecture seule"</string>
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <string name="browser_empty_no_matches">Aucun résultat</string>
     <string name="browser_empty_none">Aucun document pour l’instant</string>
@@ -292,7 +292,7 @@
     <string name="language_system_default">Langue du système</string>
     <string name="language_system_default_sub">Utiliser la langue du téléphone</string>
     <string name="language_search_hint">Rechercher une langue</string>
-    <string name="language_translation_note">Les traductions sont générées automatiquement. Pour aider sur l\'une d\'elles, ouvrez Paramètres &gt; Code source et prévenez les développeurs.</string>
+    <string name="language_translation_note">Les traductions sont générées automatiquement. Pour aider sur l’une d’elles, ouvrez Paramètres &gt; Code source et prévenez les développeurs.</string>
     <string name="language_low_confidence">Fiabilité faible</string>
     <string name="language_unlisted_sub">Définie en dehors de Kern, absente de cette liste</string>
     <string name="language_no_match">Aucune langue ne correspond</string>
@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Licence</string>
     <string name="settings_license_sub">Touchez pour lire le texte complet</string>
-    <string name="settings_notices">Mentions</string>
+    <string name="settings_notices">Licences</string>
     <string name="settings_notices_sub">Licences des logiciels libres utilisés dans Kern</string>
     <string name="settings_source">Code source</string>
     <string name="settings_pdf_engine">Moteur PDF</string>
@@ -380,7 +380,7 @@
     <string name="pdf_repair_title">Modifier une copie réparée ?</string>
     <string name="pdf_repair_body">Ce PDF est endommagé : Kern a dû reconstruire son index de contenu pour le lire, des modifications ne peuvent donc pas y être ajoutées sans risque pour le fichier. Kern peut enregistrer une copie réparée dans un nouveau fichier et ouvrir cette copie pour la modifier. Ce fichier n’est pas modifié.</string>
     <string name="pdf_repair_save">Enregistrer la copie réparée</string>
-    <string name="pdf_first_edit_title">Modifier change ce fichier</string>
+    <string name="pdf_first_edit_title">Vos modifications changent ce fichier</string>
     <string name="pdf_first_edit_body">Kern écrit vos modifications dans ce PDF. Certaines applications pourraient ensuite l’afficher différemment, et un PDF endommagé ou inhabituel pourrait être modifié de façon inattendue. Enregistrer d’abord une copie intacte à côté ?</string>
     <string name="pdf_first_edit_picker">Kern ne peut pas enregistrer à côté de ce fichier : choisissez où placer la copie.</string>
     <string name="pdf_first_edit_copy_first">Enregistrer une copie d’abord</string>
@@ -407,7 +407,7 @@
         <item quantity="other">%1$d sélectionnées</item>
     </plurals>
     <string name="organise_select_all">Tout sélectionner</string>
-    <string name="organise_clear">Effacer</string>
+    <string name="organise_clear">Tout désélectionner</string>
     <string name="organise_keep_one">Un PDF garde au moins une page : toutes les pages ne peuvent donc pas être supprimées.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">Supprimer %1$d page ?</item>
@@ -453,7 +453,7 @@
     <string name="pdf_annot_foreign">Il s’agit d’une annotation de type %1$s. Kern peut la supprimer, mais pas changer sa couleur ni la déplacer.</string>
     <string name="pdf_annot_text_locked_highlight">Le texte de ce surlignage est verrouillé dans le fichier.</string>
     <string name="pdf_annot_text_locked_underline">Le texte de ce soulignement est verrouillé dans le fichier.</string>
-    <string name="pdf_annot_text_locked_strikeout">Le texte de ce barré est verrouillé dans le fichier.</string>
+    <string name="pdf_annot_text_locked_strikeout">Le texte de ce passage barré est verrouillé dans le fichier.</string>
     <string name="pdf_annot_text_locked_note">Le texte de cette note est verrouillé dans le fichier.</string>
     <string name="pdf_text_handle_move_new">Déplacer le nouveau texte</string>
     <string name="pdf_text_handle_width_new">Largeur du nouveau texte</string>
@@ -541,7 +541,7 @@
     <string name="word_align_right">Aligner à droite</string>
     <string name="word_align_justify">Justifier</string>
     <string name="word_color_automatic">Automatique (par défaut)</string>
-    <string name="word_color_brand">Marque</string>
+    <string name="word_color_brand">Couleurs de l’application</string>
     <string name="word_color_palette">Palette</string>
     <string name="word_color_recent">Récentes</string>
     <string name="word_color_custom">Personnalisées</string>

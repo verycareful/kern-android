@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">अल्फा</string>
     <string name="settings_license">इजाजतपत्र</string>
     <string name="settings_license_sub">पूरा पाठ पढ्न थिच्नुहोस्</string>
-    <string name="settings_notices">सूचनाहरू</string>
+    <string name="settings_notices">इजाजतपत्र</string>
     <string name="settings_notices_sub">Kern भित्रका ओपन सोर्स सफ्टवेयरका इजाजतपत्र</string>
     <string name="settings_source">स्रोत कोड</string>
     <string name="settings_pdf_engine">PDF इन्जिन</string>

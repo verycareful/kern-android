@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Giấy phép</string>
     <string name="settings_license_sub">Chạm để đọc toàn văn</string>
-    <string name="settings_notices">Thông báo</string>
+    <string name="settings_notices">Giấy phép</string>
     <string name="settings_notices_sub">Giấy phép của phần mềm nguồn mở trong Kern</string>
     <string name="settings_source">Mã nguồn</string>
     <string name="settings_pdf_engine">Công cụ PDF</string>

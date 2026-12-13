@@ -171,7 +171,7 @@
     <string name="browser_view_only">ਸਿਰਫ਼ ਦੇਖਣ ਲਈ</string>
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <string name="browser_row_meta">"  ·  %1$s  ·  %2$s"</string>
-    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  ਦੇਖੋ"</string>
+    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  ਸਿਰਫ਼ ਦੇਖਣ ਲਈ"</string>
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <string name="browser_empty_no_matches">ਕੋਈ ਮੇਲ ਨਹੀਂ</string>
     <string name="browser_empty_none">ਹਾਲੇ ਕੋਈ ਦਸਤਾਵੇਜ਼ ਨਹੀਂ</string>

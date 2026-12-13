@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">אלפא</string>
     <string name="settings_license">רישיון</string>
     <string name="settings_license_sub">הקש כדי לקרוא את הטקסט המלא</string>
-    <string name="settings_notices">הודעות</string>
+    <string name="settings_notices">רישיונות</string>
     <string name="settings_notices_sub">רישיונות של תוכנות קוד פתוח ב-Kern</string>
     <string name="settings_source">קוד מקור</string>
     <string name="settings_pdf_engine">מנוע PDF</string>

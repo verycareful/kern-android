@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">ئەلفا</string>
     <string name="settings_license">مۆڵەت</string>
     <string name="settings_license_sub">دەست بدە بۆ خوێندنەوەی دەقی تەواو</string>
-    <string name="settings_notices">ئاگادارییەکان</string>
+    <string name="settings_notices">مۆڵەتەکان</string>
     <string name="settings_notices_sub">مۆڵەتی نەرمەکاڵای کۆدکراوەی کراوە لە Kern</string>
     <string name="settings_source">کۆدی سەرچاوە</string>
     <string name="settings_pdf_engine">بزوێنەری PDF</string>

@@ -291,7 +291,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Rezinesi</string>
     <string name="settings_license_sub">Dzvanyira kuverenga zvinyorwa zvese</string>
-    <string name="settings_notices">Zviziviso</string>
+    <string name="settings_notices">Marezinesi</string>
     <string name="settings_notices_sub">Marezinesi esoftware yakashama mukati meKern</string>
     <string name="settings_source">Source code</string>
     <string name="settings_pdf_engine">Injini yePDF</string>

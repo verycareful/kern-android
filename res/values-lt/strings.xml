@@ -314,7 +314,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licencija</string>
     <string name="settings_license_sub">Palieskite, kad perskaitytumėte visą tekstą</string>
-    <string name="settings_notices">Pranešimai</string>
+    <string name="settings_notices">Licencijos</string>
     <string name="settings_notices_sub">Atvirojo kodo programinės įrangos licencijos programoje Kern</string>
     <string name="settings_source">Šaltinio kodas</string>
     <string name="settings_pdf_engine">PDF variklis</string>

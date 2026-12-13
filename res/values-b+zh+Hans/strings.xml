@@ -22,7 +22,7 @@
     <string name="unsaved_title">放弃未保存的更改？</string>
     <string name="unsaved_body">你有未保存的更改。离开将放弃这些更改。</string>
     <string name="unsaved_discard">放弃</string>
-    <string name="unsaved_stay">留下</string>
+    <string name="unsaved_stay">继续编辑</string>
     <string name="open_link_none">没有应用可以打开此链接</string>
     <string name="open_link_title">打开链接？</string>
     <string name="open_link_open">打开</string>
@@ -377,7 +377,7 @@
         <item quantity="other">已选择 %1$d 项</item>
     </plurals>
     <string name="organise_select_all">全选</string>
-    <string name="organise_clear">清除</string>
+    <string name="organise_clear">取消选择</string>
     <string name="organise_keep_one">PDF 至少要保留一页，因此不能删除所有页面。</string>
     <plurals name="organise_delete_title">
         <item quantity="other">删除 %1$d 页？</item>

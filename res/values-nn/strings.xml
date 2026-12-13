@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisens</string>
     <string name="settings_license_sub">Trykk for å lese heile teksten</string>
-    <string name="settings_notices">Merknader</string>
+    <string name="settings_notices">Lisensar</string>
     <string name="settings_notices_sub">Lisensar for programvara med open kjeldekode i Kern</string>
     <string name="settings_source">Kjeldekode</string>
     <string name="settings_pdf_engine">PDF-motor</string>

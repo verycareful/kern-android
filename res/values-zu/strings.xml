@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">I-alpha</string>
     <string name="settings_license">Ilayisense</string>
     <string name="settings_license_sub">Thinta ukuze ufunde umbhalo ogcwele</string>
-    <string name="settings_notices">Izaziso</string>
+    <string name="settings_notices">Amalayisense</string>
     <string name="settings_notices_sub">Amalayisense esofthiwe evulekile ku-Kern</string>
     <string name="settings_source">Ikhodi yomthombo</string>
     <string name="settings_pdf_engine">Injini ye-PDF</string>

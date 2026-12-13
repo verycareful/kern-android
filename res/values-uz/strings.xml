@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Litsenziya</string>
     <string name="settings_license_sub">Toʻliq matnni oʻqish uchun bosing</string>
-    <string name="settings_notices">Bildirishnomalar</string>
+    <string name="settings_notices">Litsenziyalar</string>
     <string name="settings_notices_sub">Kerndagi ochiq manbali dasturlar litsenziyalari</string>
     <string name="settings_source">Manba kodi</string>
     <string name="settings_pdf_engine">PDF mexanizmi</string>

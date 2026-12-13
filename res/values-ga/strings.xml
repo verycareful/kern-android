@@ -326,7 +326,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Ceadúnas</string>
     <string name="settings_license_sub">Tapáil chun an téacs iomlán a léamh</string>
-    <string name="settings_notices">Fógraí</string>
+    <string name="settings_notices">Ceadúnais</string>
     <string name="settings_notices_sub">Ceadúnais na mbogearraí foinse oscailte i Kern</string>
     <string name="settings_source">Cód foinse</string>
     <string name="settings_pdf_engine">Inneall PDF</string>

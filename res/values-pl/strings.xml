@@ -422,7 +422,7 @@
         <item quantity="other">Wybrano: %1$d</item>
     </plurals>
     <string name="organise_select_all">Wybierz wszystkie</string>
-    <string name="organise_clear">Wyczyść</string>
+    <string name="organise_clear">Odznacz</string>
     <string name="organise_keep_one">Plik PDF musi mieć co najmniej jedną stronę, więc nie można usunąć wszystkich stron.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">Usunąć %1$d stronę?</item>

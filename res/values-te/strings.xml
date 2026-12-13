@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">ఆల్ఫా</string>
     <string name="settings_license">లైసెన్స్</string>
     <string name="settings_license_sub">పూర్తి పాఠాన్ని చదవడానికి నొక్కండి</string>
-    <string name="settings_notices">నోటీసులు</string>
+    <string name="settings_notices">లైసెన్స్‌లు</string>
     <string name="settings_notices_sub">Kern లోని ఓపెన్ సోర్స్ సాఫ్ట్‌వేర్ లైసెన్స్‌లు</string>
     <string name="settings_source">సోర్స్ కోడ్</string>
     <string name="settings_pdf_engine">PDF ఇంజిన్</string>

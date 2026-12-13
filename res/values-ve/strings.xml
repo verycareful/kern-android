@@ -295,7 +295,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Laisentsi</string>
     <string name="settings_license_sub">Kombetshelani u vhala mutalo woṱhe</string>
-    <string name="settings_notices">Zwiḓivhadzo</string>
+    <string name="settings_notices">Dzilaisentsi</string>
     <string name="settings_notices_sub">Dzilaisentsi dza sofuthiwee i re khagala kha Kern</string>
     <string name="settings_source">Khoudu ya mvelaphanda</string>
     <string name="settings_pdf_engine">Injini ya PDF</string>

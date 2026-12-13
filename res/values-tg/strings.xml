@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Алфа</string>
     <string name="settings_license">Литсензия</string>
     <string name="settings_license_sub">Барои хондани матни пурра пахш кунед</string>
-    <string name="settings_notices">Огоҳиҳо</string>
+    <string name="settings_notices">Литсензияҳо</string>
     <string name="settings_notices_sub">Литсензияҳои нармафзори кодаш кушод дар Kern</string>
     <string name="settings_source">Коди сарчашма</string>
     <string name="settings_pdf_engine">Муҳаррики PDF</string>

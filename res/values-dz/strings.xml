@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">ཨཱལ་ཕ།</string>
     <string name="settings_license">ཆོག་ཡིག</string>
     <string name="settings_license_sub">ཡིག་ཚགས་ཧྲིལ་བུ་ཀློག་ནི་ལུ་རྡེབ།</string>
-    <string name="settings_notices">བརྡ་ཁྱབ།</string>
+    <string name="settings_notices">ཆོག་ཡིག</string>
     <string name="settings_notices_sub">Kern ནང་ཡོད་པའི་ཁ་ཕྱེ་འབྱུང་ཁུངས་མཉེན་ཆས་ཀྱི་ཆོག་ཡིག</string>
     <string name="settings_source">འབྱུང་ཁུངས་ཨང་རྟགས།</string>
     <string name="settings_pdf_engine">PDF ཨེན་ཇིན།</string>

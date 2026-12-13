@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Альфа</string>
     <string name="settings_license">Лицензия</string>
     <string name="settings_license_sub">Толық мәтінді оқу үшін түртіңіз</string>
-    <string name="settings_notices">Ескертпелер</string>
+    <string name="settings_notices">Лицензиялар</string>
     <string name="settings_notices_sub">Kern ішіндегі ашық бастапқы кодты бағдарламалардың лицензиялары</string>
     <string name="settings_source">Бастапқы код</string>
     <string name="settings_pdf_engine">PDF қозғалтқышы</string>

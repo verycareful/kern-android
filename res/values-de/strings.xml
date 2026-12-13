@@ -171,7 +171,7 @@
     <string name="browser_view_only">Nur ansehen</string>
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <string name="browser_row_meta">"  ·  %1$s  ·  %2$s"</string>
-    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  nur lesen"</string>
+    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  nur ansehen"</string>
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <string name="browser_empty_no_matches">Keine Treffer</string>
     <string name="browser_empty_none">Noch keine Dokumente</string>
@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Lizenz</string>
     <string name="settings_license_sub">Tippen, um den vollständigen Text zu lesen</string>
-    <string name="settings_notices">Hinweise</string>
+    <string name="settings_notices">Lizenzhinweise</string>
     <string name="settings_notices_sub">Lizenzen der Open-Source-Software in Kern</string>
     <string name="settings_source">Quellcode</string>
     <string name="settings_pdf_engine">PDF-Engine</string>
@@ -392,7 +392,7 @@
         <item quantity="other">%1$d ausgewählt</item>
     </plurals>
     <string name="organise_select_all">Alle auswählen</string>
-    <string name="organise_clear">Aufheben</string>
+    <string name="organise_clear">Auswahl aufheben</string>
     <string name="organise_keep_one">Eine PDF behält mindestens eine Seite, daher können nicht alle Seiten gelöscht werden.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">%1$d Seite löschen?</item>
@@ -519,11 +519,11 @@
     <string name="word_align_right">Rechtsbündig</string>
     <string name="word_align_justify">Blocksatz</string>
     <string name="word_color_automatic">Automatisch (Standard)</string>
-    <string name="word_color_brand">Marke</string>
+    <string name="word_color_brand">App-Farben</string>
     <string name="word_color_palette">Palette</string>
     <string name="word_color_recent">Zuletzt verwendet</string>
     <string name="word_color_custom">Eigene</string>
-    <string name="word_color_set">Setzen</string>
+    <string name="word_color_set">Übernehmen</string>
     <string name="word_color_invalid">Gib einen Hexwert wie 2E68C4 ein</string>
     <string name="ppt_default_title">Präsentation</string>
     <string name="ppt_add_slide">Folie hinzufügen</string>

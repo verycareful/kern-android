@@ -22,7 +22,7 @@
     <string name="unsaved_title">要捨棄未儲存的變更嗎？</string>
     <string name="unsaved_body">你有未儲存的變更。離開後這些變更將被捨棄。</string>
     <string name="unsaved_discard">捨棄</string>
-    <string name="unsaved_stay">留下</string>
+    <string name="unsaved_stay">繼續編輯</string>
     <string name="open_link_none">沒有應用程式可以開啟這個連結</string>
     <string name="open_link_title">要開啟連結嗎？</string>
     <string name="open_link_open">開啟</string>
@@ -377,7 +377,7 @@
         <item quantity="other">已選取 %1$d 個</item>
     </plurals>
     <string name="organise_select_all">全選</string>
-    <string name="organise_clear">清除</string>
+    <string name="organise_clear">取消選取</string>
     <string name="organise_keep_one">PDF 至少須保留一頁，因此無法刪除所有頁面。</string>
     <plurals name="organise_delete_title">
         <item quantity="other">要刪除 %1$d 頁嗎？</item>

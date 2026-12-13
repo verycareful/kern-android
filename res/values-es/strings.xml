@@ -22,7 +22,7 @@
     <string name="unsaved_title">¿Descartar los cambios sin guardar?</string>
     <string name="unsaved_body">Tienes cambios sin guardar. Si sales, se descartarán.</string>
     <string name="unsaved_discard">Descartar</string>
-    <string name="unsaved_stay">Quedarse</string>
+    <string name="unsaved_stay">Seguir editando</string>
     <string name="open_link_none">Ninguna aplicación puede abrir este enlace</string>
     <string name="open_link_title">¿Abrir el enlace?</string>
     <string name="open_link_open">Abrir</string>
@@ -258,8 +258,8 @@
     <string name="settings_density_sub">Altura de fila y espaciado</string>
     <string name="density_compact">Compacta</string>
     <string name="density_cozy">Amplia</string>
-    <string name="settings_group_accent">Acento</string>
-    <string name="settings_accent_color">Color de acento</string>
+    <string name="settings_group_accent">Color de énfasis</string>
+    <string name="settings_accent_color">Color de énfasis</string>
     <string name="accent_slate">Pizarra</string>
     <string name="accent_indigo">Índigo</string>
     <string name="accent_violet">Violeta</string>
@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Licencia</string>
     <string name="settings_license_sub">Toca para leer el texto completo</string>
-    <string name="settings_notices">Avisos</string>
+    <string name="settings_notices">Avisos legales</string>
     <string name="settings_notices_sub">Licencias del software de código abierto de Kern</string>
     <string name="settings_source">Código fuente</string>
     <string name="settings_pdf_engine">Motor de PDF</string>
@@ -407,7 +407,7 @@
         <item quantity="other">%1$d seleccionadas</item>
     </plurals>
     <string name="organise_select_all">Seleccionar todo</string>
-    <string name="organise_clear">Borrar</string>
+    <string name="organise_clear">Quitar selección</string>
     <string name="organise_keep_one">Un PDF conserva al menos una página, así que no se pueden eliminar todas.</string>
     <plurals name="organise_delete_title">
         <item quantity="one">¿Eliminar %1$d página?</item>
@@ -541,7 +541,7 @@
     <string name="word_align_right">Alinear a la derecha</string>
     <string name="word_align_justify">Justificar</string>
     <string name="word_color_automatic">Automático (predeterminado)</string>
-    <string name="word_color_brand">Marca</string>
+    <string name="word_color_brand">Colores de la aplicación</string>
     <string name="word_color_palette">Paleta</string>
     <string name="word_color_recent">Recientes</string>
     <string name="word_color_custom">Personalizado</string>

@@ -377,7 +377,7 @@
         <item quantity="other">%1$d개 선택됨</item>
     </plurals>
     <string name="organise_select_all">모두 선택</string>
-    <string name="organise_clear">지우기</string>
+    <string name="organise_clear">선택 해제</string>
     <string name="organise_keep_one">PDF에는 페이지가 최소 하나 있어야 하므로 모든 페이지를 삭제할 수는 없습니다.</string>
     <plurals name="organise_delete_title">
         <item quantity="other">페이지 %1$d개를 삭제할까요?</item>

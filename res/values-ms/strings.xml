@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lesen</string>
     <string name="settings_license_sub">Ketik untuk membaca teks penuh</string>
-    <string name="settings_notices">Notis</string>
+    <string name="settings_notices">Lesen</string>
     <string name="settings_notices_sub">Lesen perisian sumber terbuka dalam Kern</string>
     <string name="settings_source">Kod sumber</string>
     <string name="settings_pdf_engine">Enjin PDF</string>

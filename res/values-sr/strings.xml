@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">Алфа</string>
     <string name="settings_license">Лиценца</string>
     <string name="settings_license_sub">Додирни за цео текст</string>
-    <string name="settings_notices">Напомене</string>
+    <string name="settings_notices">Лиценце</string>
     <string name="settings_notices_sub">Лиценце софтвера отвореног кода у апликацији Kern</string>
     <string name="settings_source">Изворни кôд</string>
     <string name="settings_pdf_engine">PDF механизам</string>

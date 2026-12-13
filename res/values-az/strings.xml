@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisenziya</string>
     <string name="settings_license_sub">Tam mətni oxumaq üçün toxunun</string>
-    <string name="settings_notices">Bildirişlər</string>
+    <string name="settings_notices">Lisenziyalar</string>
     <string name="settings_notices_sub">Kern-dəki açıq mənbəli proqramların lisenziyaları</string>
     <string name="settings_source">Mənbə kodu</string>
     <string name="settings_pdf_engine">PDF mühərriki</string>

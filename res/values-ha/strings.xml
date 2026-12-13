@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lasisi</string>
     <string name="settings_license_sub">Taɓa don karanta cikakken rubutu</string>
-    <string name="settings_notices">Sanarwa</string>
+    <string name="settings_notices">Lasisi</string>
     <string name="settings_notices_sub">Lasisin manhajojin buɗaɗɗen tushe da ke cikin Kern</string>
     <string name="settings_source">Lambar tushe</string>
     <string name="settings_pdf_engine">Injin PDF</string>
@@ -498,11 +498,11 @@
     <string name="word_row_delete_desc">Goge Layi</string>
     <string name="word_row_delete_label">-Layi</string>
     <string name="word_col_left_desc">Ƙara Ginshiƙi a Hagu</string>
-    <string name="word_col_left_label">+Ginshiƙi H</string>
+    <string name="word_col_left_label">+Ginshiƙi Hagu</string>
     <string name="word_col_right_desc">Ƙara Ginshiƙi a Dama</string>
-    <string name="word_col_right_label">+Ginshiƙi D</string>
+    <string name="word_col_right_label">+Ginshiƙi Dama</string>
     <string name="word_col_delete_desc">Goge Ginshiƙi</string>
-    <string name="word_col_delete_label">-Ginsh.</string>
+    <string name="word_col_delete_label">-Ginshiƙi</string>
     <string name="word_table_columns_locked">Wannan tebur yana da sel da aka haɗa, don haka ba za a iya ƙara ko cire ginshiƙai ba.</string>
     <string name="word_table_locked">Wannan tebur yana da sel da aka haɗa, don haka ba za a iya ƙara ko cire layuka da ginshiƙai ba.</string>
     <string name="word_table_protected">An kare wasu sassan wannan tebur a cikin fayil ɗin, don haka ba za a iya ƙara ko cire wasu layuka da ginshiƙai ba.</string>

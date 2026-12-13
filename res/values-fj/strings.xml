@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">License</string>
     <string name="settings_license_sub">Tap me wilika na ivola taucoko</string>
-    <string name="settings_notices">Notice</string>
+    <string name="settings_notices">Na license</string>
     <string name="settings_notices_sub">Na license ni software open source ena Kern</string>
     <string name="settings_source">Source code</string>
     <string name="settings_pdf_engine">PDF engine</string>

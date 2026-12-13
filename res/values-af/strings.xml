@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisensie</string>
     <string name="settings_license_sub">Tik om die volle teks te lees</string>
-    <string name="settings_notices">Kennisgewings</string>
+    <string name="settings_notices">Lisensies</string>
     <string name="settings_notices_sub">Lisensies van die oopbronsagteware in Kern</string>
     <string name="settings_source">Bronkode</string>
     <string name="settings_pdf_engine">PDF-enjin</string>

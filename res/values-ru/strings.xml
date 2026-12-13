@@ -314,7 +314,7 @@
     <string name="settings_version_alpha">Альфа</string>
     <string name="settings_license">Лицензия</string>
     <string name="settings_license_sub">Нажмите, чтобы прочитать полный текст</string>
-    <string name="settings_notices">Уведомления</string>
+    <string name="settings_notices">Лицензии</string>
     <string name="settings_notices_sub">Лицензии открытого ПО в Kern</string>
     <string name="settings_source">Исходный код</string>
     <string name="settings_pdf_engine">Движок PDF</string>
@@ -540,13 +540,13 @@
     <string name="word_row_below_desc">Добавить строку ниже</string>
     <string name="word_row_below_label">+Строка ниже</string>
     <string name="word_row_delete_desc">Удалить строку</string>
-    <string name="word_row_delete_label">-Стр.</string>
+    <string name="word_row_delete_label">-Строка</string>
     <string name="word_col_left_desc">Добавить столбец слева</string>
-    <string name="word_col_left_label">+Стлб. слева</string>
+    <string name="word_col_left_label">+Столбец слева</string>
     <string name="word_col_right_desc">Добавить столбец справа</string>
-    <string name="word_col_right_label">+Стлб. справа</string>
+    <string name="word_col_right_label">+Столбец справа</string>
     <string name="word_col_delete_desc">Удалить столбец</string>
-    <string name="word_col_delete_label">-Стлб.</string>
+    <string name="word_col_delete_label">-Столбец</string>
     <string name="word_table_columns_locked">В таблице есть объединённые ячейки, поэтому столбцы нельзя добавлять или удалять.</string>
     <string name="word_table_locked">В таблице есть объединённые ячейки, поэтому строки и столбцы нельзя добавлять или удалять.</string>
     <string name="word_table_protected">Части этой таблицы защищены в файле, поэтому некоторые строки и столбцы нельзя добавлять или удалять.</string>

@@ -165,7 +165,7 @@
     <string name="browser_view_only">មើលតែប៉ុណ្ណោះ</string>
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <string name="browser_row_meta">"  ·  %1$s  ·  %2$s"</string>
-    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  មើល"</string>
+    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  មើលតែប៉ុណ្ណោះ"</string>
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <string name="browser_empty_no_matches">គ្មានលទ្ធផល</string>
     <string name="browser_empty_none">មិនទាន់មានឯកសារទេ</string>
@@ -279,7 +279,7 @@
     <string name="settings_version_alpha">អាល់ហ្វា</string>
     <string name="settings_license">អាជ្ញាបណ្ណ</string>
     <string name="settings_license_sub">ប៉ះដើម្បីអានអត្ថបទពេញ</string>
-    <string name="settings_notices">សេចក្ដីជូនដំណឹង</string>
+    <string name="settings_notices">អាជ្ញាបណ្ណ</string>
     <string name="settings_notices_sub">អាជ្ញាបណ្ណនៃកម្មវិធីប្រភពចំហក្នុង Kern</string>
     <string name="settings_source">កូដប្រភព</string>
     <string name="settings_pdf_engine">ម៉ាស៊ីន PDF</string>

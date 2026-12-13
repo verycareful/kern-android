@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">ஆல்ஃபா</string>
     <string name="settings_license">உரிமம்</string>
     <string name="settings_license_sub">முழு உரையைப் படிக்கத் தட்டவும்</string>
-    <string name="settings_notices">அறிவிப்புகள்</string>
+    <string name="settings_notices">உரிமங்கள்</string>
     <string name="settings_notices_sub">Kern-இல் உள்ள திறந்த மூல மென்பொருட்களின் உரிமங்கள்</string>
     <string name="settings_source">மூலக் குறியீடு</string>
     <string name="settings_pdf_engine">PDF இன்ஜின்</string>

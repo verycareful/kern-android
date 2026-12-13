@@ -291,7 +291,7 @@
     <string name="settings_version_alpha">Алфа</string>
     <string name="settings_license">Лицензия</string>
     <string name="settings_license_sub">Тўлиқ матнни ўқиш учун босинг</string>
-    <string name="settings_notices">Билдиришномалар</string>
+    <string name="settings_notices">Лицензиялар</string>
     <string name="settings_notices_sub">Kern-даги очиқ манбали дастурлар лицензиялари</string>
     <string name="settings_source">Манба коди</string>
     <string name="settings_pdf_engine">PDF механизми</string>

@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">الفا</string>
     <string name="settings_license">جواز</string>
     <string name="settings_license_sub">د بشپړ متن د لوستلو لپاره ټک کړئ</string>
-    <string name="settings_notices">یادښتونه</string>
+    <string name="settings_notices">جوازونه</string>
     <string name="settings_notices_sub">په Kern کې د خلاصې سرچینې سافټویر جوازونه</string>
     <string name="settings_source">سرچینې کوډ</string>
     <string name="settings_pdf_engine">د PDF انجن</string>

@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">License</string>
     <string name="settings_license_sub">Tap to read di full text</string>
-    <string name="settings_notices">Notices</string>
+    <string name="settings_notices">Licences</string>
     <string name="settings_notices_sub">Licences of di open source software wey dey inside Kern</string>
     <string name="settings_source">Source code</string>
     <string name="settings_pdf_engine">PDF engine</string>

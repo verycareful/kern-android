@@ -291,7 +291,7 @@
     <string name="settings_version_alpha">ኣልፋ</string>
     <string name="settings_license">ፍቓድ</string>
     <string name="settings_license_sub">ምሉእ ጽሑፍ ንምንባብ ጠውቕ</string>
-    <string name="settings_notices">ሓበሬታታት</string>
+    <string name="settings_notices">ፍቓዳት</string>
     <string name="settings_notices_sub">ናይ ክፉት ምንጪ ሶፍትዌር ፍቓዳት ኣብ Kern</string>
     <string name="settings_source">ምንጪ ኮድ</string>
     <string name="settings_pdf_engine">ሞተር PDF</string>

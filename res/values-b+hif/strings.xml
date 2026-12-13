@@ -278,7 +278,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">License</string>
     <string name="settings_license_sub">Poora text padhne ke liye tap karo</string>
-    <string name="settings_notices">Notice</string>
+    <string name="settings_notices">License</string>
     <string name="settings_notices_sub">Kern me jo open source software hai uske license</string>
     <string name="settings_source">Source code</string>
     <string name="settings_pdf_engine">PDF engine</string>

@@ -295,7 +295,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Lisansa</string>
     <string name="settings_license_sub">Tsindrio hamaky ny lahatsoratra feno</string>
-    <string name="settings_notices">Fampahafantarana</string>
+    <string name="settings_notices">Lisansa</string>
     <string name="settings_notices_sub">Lisansan\'ny rindrambaiko open source ao amin\'i Kern</string>
     <string name="settings_source">Kaody fototra</string>
     <string name="settings_pdf_engine">Motera PDF</string>

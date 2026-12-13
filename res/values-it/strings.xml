@@ -177,7 +177,7 @@
     <string name="browser_view_only">Sola lettura</string>
     <string name="browser_section_count">"%1$s  ·  %2$d"</string>
     <string name="browser_row_meta">"  ·  %1$s  ·  %2$s"</string>
-    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  lettura"</string>
+    <string name="browser_row_meta_view_only">"  ·  %1$s  ·  %2$s  ·  sola lettura"</string>
     <string name="browser_card_meta">"%1$s  ·  %2$s"</string>
     <string name="browser_empty_no_matches">Nessun risultato</string>
     <string name="browser_empty_none">Ancora nessun documento</string>
@@ -302,7 +302,7 @@
     <string name="settings_version_alpha">Alpha</string>
     <string name="settings_license">Licenza</string>
     <string name="settings_license_sub">Tocca per leggere il testo completo</string>
-    <string name="settings_notices">Avvisi</string>
+    <string name="settings_notices">Licenze</string>
     <string name="settings_notices_sub">Licenze del software open source in Kern</string>
     <string name="settings_source">Codice sorgente</string>
     <string name="settings_pdf_engine">Motore PDF</string>
@@ -370,7 +370,7 @@
     <string name="pdf_actions">Azioni</string>
     <string name="pdf_actions_close">Chiudi le azioni</string>
     <string name="pdf_action_find">Cerca</string>
-    <string name="pdf_action_markup">Evidenzia il testo</string>
+    <string name="pdf_action_markup">Contrassegna il testo</string>
     <string name="pdf_action_draw">Disegna</string>
     <string name="pdf_action_notes">Note</string>
     <string name="pdf_action_edit_text">Modifica il testo della pagina</string>
@@ -427,7 +427,7 @@
     <string name="pdf_text_remove">Rimuovi testo</string>
     <string name="pdf_text_apply">Applica</string>
     <string name="pdf_annotate_done">Fine</string>
-    <string name="pdf_markup_apply">Evidenzia</string>
+    <string name="pdf_markup_apply">Applica</string>
     <string name="pdf_markup_hint">Tieni premuto sul testo, poi trascina</string>
     <string name="pdf_ink_thin">Sottile</string>
     <string name="pdf_ink_medium">Medio</string>
@@ -541,7 +541,7 @@
     <string name="word_align_right">Allinea a destra</string>
     <string name="word_align_justify">Giustifica</string>
     <string name="word_color_automatic">Automatico (predefinito)</string>
-    <string name="word_color_brand">Marchio</string>
+    <string name="word_color_brand">Colori dell’app</string>
     <string name="word_color_palette">Tavolozza</string>
     <string name="word_color_recent">Recenti</string>
     <string name="word_color_custom">Personalizzato</string>

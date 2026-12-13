@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">अल्फ़ा</string>
     <string name="settings_license">लाइसेंस</string>
     <string name="settings_license_sub">पूरा टेक्स्ट पढ़ने के लिए टैप करें</string>
-    <string name="settings_notices">सूचनाएँ</string>
+    <string name="settings_notices">लाइसेंस</string>
     <string name="settings_notices_sub">Kern में लगे ओपन सोर्स सॉफ़्टवेयर के लाइसेंस</string>
     <string name="settings_source">सोर्स कोड</string>
     <string name="settings_pdf_engine">PDF इंजन</string>

@@ -290,7 +290,7 @@
     <string name="settings_version_alpha">Alfa</string>
     <string name="settings_license">Litsents</string>
     <string name="settings_license_sub">Puuduta, et lugeda kogu teksti</string>
-    <string name="settings_notices">Teatised</string>
+    <string name="settings_notices">Litsentsid</string>
     <string name="settings_notices_sub">Kernis olevate avatud lähtekoodiga tarkvara litsentsid</string>
     <string name="settings_source">Lähtekood</string>
     <string name="settings_pdf_engine">PDF-mootor</string>

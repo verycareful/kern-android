@@ -22,7 +22,7 @@
     <string name="unsaved_title">تجاهل التغييرات غير المحفوظة؟</string>
     <string name="unsaved_body">لديك تغييرات غير محفوظة. سيؤدي الخروج إلى تجاهلها.</string>
     <string name="unsaved_discard">تجاهل</string>
-    <string name="unsaved_stay">البقاء</string>
+    <string name="unsaved_stay">متابعة التعديل</string>
     <string name="open_link_none">لا يوجد تطبيق يمكنه فتح هذا الرابط</string>
     <string name="open_link_title">فتح الرابط؟</string>
     <string name="open_link_open">فتح</string>
@@ -338,7 +338,7 @@
     <string name="settings_version_alpha">ألفا</string>
     <string name="settings_license">الترخيص</string>
     <string name="settings_license_sub">انقر لقراءة النص الكامل</string>
-    <string name="settings_notices">الإشعارات</string>
+    <string name="settings_notices">التراخيص</string>
     <string name="settings_notices_sub">تراخيص البرامج مفتوحة المصدر في Kern</string>
     <string name="settings_source">الشيفرة المصدرية</string>
     <string name="settings_pdf_engine">محرك PDF</string>
@@ -412,7 +412,7 @@
     <string name="pdf_actions">الإجراءات</string>
     <string name="pdf_actions_close">إغلاق الإجراءات</string>
     <string name="pdf_action_find">بحث</string>
-    <string name="pdf_action_markup">تعليم النص</string>
+    <string name="pdf_action_markup">وضع علامة على النص</string>
     <string name="pdf_action_draw">رسم</string>
     <string name="pdf_action_notes">ملاحظات</string>
     <string name="pdf_action_edit_text">تعديل نص الصفحة</string>
@@ -452,7 +452,7 @@
         <item quantity="other">%1$d محددة</item>
     </plurals>
     <string name="organise_select_all">تحديد الكل</string>
-    <string name="organise_clear">مسح</string>
+    <string name="organise_clear">إلغاء التحديد</string>
     <string name="organise_keep_one">يحتفظ ملف PDF بصفحة واحدة على الأقل، لذا لا يمكن حذف كل الصفحات.</string>
     <plurals name="organise_delete_title">
         <item quantity="zero">حذف %1$d صفحة؟</item>
@@ -475,7 +475,7 @@
     <string name="pdf_text_remove">إزالة النص</string>
     <string name="pdf_text_apply">تطبيق</string>
     <string name="pdf_annotate_done">تم</string>
-    <string name="pdf_markup_apply">تعليم</string>
+    <string name="pdf_markup_apply">وضع علامة</string>
     <string name="pdf_markup_hint">اضغط مطولًا على النص ثم اسحب</string>
     <string name="pdf_ink_thin">رفيع</string>
     <string name="pdf_ink_medium">متوسط</string>
@@ -607,7 +607,7 @@
     <string name="word_align_right">محاذاة لليمين</string>
     <string name="word_align_justify">ضبط</string>
     <string name="word_color_automatic">تلقائي (افتراضي)</string>
-    <string name="word_color_brand">العلامة التجارية</string>
+    <string name="word_color_brand">ألوان التطبيق</string>
     <string name="word_color_palette">لوحة الألوان</string>
     <string name="word_color_recent">الأخيرة</string>
     <string name="word_color_custom">مخصص</string>
