@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Hozir</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d daqiqa oldin</item>
+        <item quantity="other">%1$d daqiqa oldin</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d soat oldin</item>
+        <item quantity="other">%1$d soat oldin</item>
+    </plurals>
+    <string name="time_yesterday">Kecha</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d kun oldin</item>
+        <item quantity="other">%1$d kun oldin</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d daqiqadan keyin</item>
+        <item quantity="other">%1$d daqiqadan keyin</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d soatdan keyin</item>
+        <item quantity="other">%1$d soatdan keyin</item>
+    </plurals>
+    <string name="time_tomorrow">Ertaga</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d kundan keyin</item>
+        <item quantity="other">%1$d kundan keyin</item>
+    </plurals>
     <string name="settings_title">Sozlamalar</string>
     <string name="settings_hero_title">Hech narsa bu qurilmadan chiqmaydi</string>
     <string name="settings_hero_body">Kern hech qanday tarmoq ruxsatiga ega emas. Hisoblar, sinxronlash va analitika yoʻq, hech qachon.</string>

@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">现在</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d分钟前</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d小时前</item>
+    </plurals>
+    <string name="time_yesterday">昨天</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d天前</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d分钟后</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d小时后</item>
+    </plurals>
+    <string name="time_tomorrow">明天</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d天后</item>
+    </plurals>
     <string name="settings_title">设置</string>
     <string name="settings_hero_title">任何内容都不会离开此设备</string>
     <string name="settings_hero_body">Kern 没有任何网络权限。没有账户，没有同步，没有分析，永远不会有。</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">މިހާރު</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d މިނިޓު ކުރިން</item>
+        <item quantity="other">%1$d މިނިޓު ކުރިން</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ގަޑިއިރު ކުރިން</item>
+        <item quantity="other">%1$d ގަޑިއިރު ކުރިން</item>
+    </plurals>
+    <string name="time_yesterday">އިއްޔެ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d ދުވަސް ކުރިން</item>
+        <item quantity="other">%1$d ދުވަސް ކުރިން</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d މިނިޓުން</item>
+        <item quantity="other">%1$d މިނިޓުން</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d ގަޑިއިރުން</item>
+        <item quantity="other">%1$d ގަޑިއިރުން</item>
+    </plurals>
+    <string name="time_tomorrow">މާދަމާ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d ދުވަހުން</item>
+        <item quantity="other">%1$d ދުވަހުން</item>
+    </plurals>
     <string name="settings_title">ސެޓިންގްސް</string>
     <string name="settings_hero_title">މި ޑިވައިސްއިން އެއްވެސް ކަމެއް ބޭރަށް ނުދޭ</string>
     <string name="settings_hero_body">Kern ގައި ނެޓްވޯކް ހުއްދައެއް ނެތް. އެކައުންޓެއް ނެތް، ސިންކެއް ނެތް، އެނަލިޓިކްސެއް ނެތް، ދުވަހަކުވެސް.</string>

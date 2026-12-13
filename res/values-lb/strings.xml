@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Elo</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Virun %1$d Minutt</item>
+        <item quantity="other">Virun %1$d Minutten</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Virun %1$d Stonn</item>
+        <item quantity="other">Virun %1$d Stonnen</item>
+    </plurals>
+    <string name="time_yesterday">Gëschter</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Virun %1$d Dag</item>
+        <item quantity="other">Virun %1$d Deeg</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">An %1$d Minutt</item>
+        <item quantity="other">An %1$d Minutten</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">An %1$d Stonn</item>
+        <item quantity="other">An %1$d Stonnen</item>
+    </plurals>
+    <string name="time_tomorrow">Muer</string>
+    <plurals name="time_in_days">
+        <item quantity="one">An %1$d Dag</item>
+        <item quantity="other">An %1$d Deeg</item>
+    </plurals>
     <string name="settings_title">Astellungen</string>
     <string name="settings_hero_title">Näischt verléisst dësen Apparat</string>
     <string name="settings_hero_body">Kern huet keng Netzwierkberechtegungen. Keng Konten, keng Synchronisatioun, keng Analysen, ni.</string>

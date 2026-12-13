@@ -222,6 +222,51 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Anois</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d nóiméad ó shin</item>
+        <item quantity="two">%1$d nóiméad ó shin</item>
+        <item quantity="few">%1$d nóiméad ó shin</item>
+        <item quantity="many">%1$d nóiméad ó shin</item>
+        <item quantity="other">%1$d nóiméad ó shin</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d uair an chloig ó shin</item>
+        <item quantity="two">%1$d uair an chloig ó shin</item>
+        <item quantity="few">%1$d uair an chloig ó shin</item>
+        <item quantity="many">%1$d uair an chloig ó shin</item>
+        <item quantity="other">%1$d uair an chloig ó shin</item>
+    </plurals>
+    <string name="time_yesterday">Inné</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d lá ó shin</item>
+        <item quantity="two">%1$d lá ó shin</item>
+        <item quantity="few">%1$d lá ó shin</item>
+        <item quantity="many">%1$d lá ó shin</item>
+        <item quantity="other">%1$d lá ó shin</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">I gceann %1$d nóiméad</item>
+        <item quantity="two">I gceann %1$d nóiméad</item>
+        <item quantity="few">I gceann %1$d nóiméad</item>
+        <item quantity="many">I gceann %1$d nóiméad</item>
+        <item quantity="other">I gceann %1$d nóiméad</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">I gceann %1$d uair an chloig</item>
+        <item quantity="two">I gceann %1$d uair an chloig</item>
+        <item quantity="few">I gceann %1$d uair an chloig</item>
+        <item quantity="many">I gceann %1$d uair an chloig</item>
+        <item quantity="other">I gceann %1$d uair an chloig</item>
+    </plurals>
+    <string name="time_tomorrow">Amárach</string>
+    <plurals name="time_in_days">
+        <item quantity="one">I gceann %1$d lá</item>
+        <item quantity="two">I gceann %1$d lá</item>
+        <item quantity="few">I gceann %1$d lá</item>
+        <item quantity="many">I gceann %1$d lá</item>
+        <item quantity="other">I gceann %1$d lá</item>
+    </plurals>
     <string name="settings_title">Socruithe</string>
     <string name="settings_hero_title">Ní fhágann aon rud an fheiste seo</string>
     <string name="settings_hero_body">Níl aon cheadanna líonra ag Kern. Gan cuntais, gan sioncrónú, gan anailísíocht, go deo.</string>

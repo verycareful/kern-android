@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">አሁን</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">ከ%1$d ደቂቃ በፊት</item>
+        <item quantity="other">ከ%1$d ደቂቃ በፊት</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">ከ%1$d ሰዓት በፊት</item>
+        <item quantity="other">ከ%1$d ሰዓት በፊት</item>
+    </plurals>
+    <string name="time_yesterday">ትናንት</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">ከ%1$d ቀን በፊት</item>
+        <item quantity="other">ከ%1$d ቀን በፊት</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">በ%1$d ደቂቃ ውስጥ</item>
+        <item quantity="other">በ%1$d ደቂቃ ውስጥ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">በ%1$d ሰዓት ውስጥ</item>
+        <item quantity="other">በ%1$d ሰዓት ውስጥ</item>
+    </plurals>
+    <string name="time_tomorrow">ነገ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">በ%1$d ቀን ውስጥ</item>
+        <item quantity="other">በ%1$d ቀን ውስጥ</item>
+    </plurals>
     <string name="settings_title">ቅንብሮች</string>
     <string name="settings_hero_title">ምንም ነገር ከዚህ መሣሪያ አይወጣም</string>
     <string name="settings_hero_body">Kern ምንም የአውታረ መረብ ፈቃድ የለውም። መለያ የለም፣ ማመሳሰል የለም፣ ትንታኔ የለም፣ መቼም።</string>

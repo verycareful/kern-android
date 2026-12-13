@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Taimí ni</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Miniti ʻe %1$d kuoʻosi</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Houa ʻe %1$d kuoʻosi</item>
+    </plurals>
+    <string name="time_yesterday">ʻAneafi</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">ʻAho ʻe %1$d kuoʻosi</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">ʻI he miniti ʻe %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">ʻI he houa ʻe %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">ʻApongipongi</string>
+    <plurals name="time_in_days">
+        <item quantity="other">ʻI he ʻaho ʻe %1$d</item>
+    </plurals>
     <string name="settings_title">Ngaahi seti</string>
     <string name="settings_hero_title">ʻIkai ha meʻa ʻoku mavahe mei he telefoni ni</string>
     <string name="settings_hero_body">ʻOku ʻikai ha ngaahi ʻatā ʻa e Kern ki he feituʻu fetuʻutaki. ʻIkai ha ngaahi akauni, fakahoko, pe fakatotolo, ʻo taʻengata.</string>

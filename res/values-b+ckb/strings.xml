@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ئێستا</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d خولەک لەمەوبەر</item>
+        <item quantity="other">%1$d خولەک لەمەوبەر</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d کاتژمێر لەمەوبەر</item>
+        <item quantity="other">%1$d کاتژمێر لەمەوبەر</item>
+    </plurals>
+    <string name="time_yesterday">دوێنێ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d ڕۆژ لەمەوبەر</item>
+        <item quantity="other">%1$d ڕۆژ لەمەوبەر</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">لە %1$d خولەکدا</item>
+        <item quantity="other">لە %1$d خولەکدا</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">لە %1$d کاتژمێردا</item>
+        <item quantity="other">لە %1$d کاتژمێردا</item>
+    </plurals>
+    <string name="time_tomorrow">سبەی</string>
+    <plurals name="time_in_days">
+        <item quantity="one">لە %1$d ڕۆژدا</item>
+        <item quantity="other">لە %1$d ڕۆژدا</item>
+    </plurals>
     <string name="settings_title">ڕێکخستنەکان</string>
     <string name="settings_hero_title">هیچ شتێک لەم ئامێرە دەرناچێت</string>
     <string name="settings_hero_body">Kern هیچ ڕێپێدانێکی تۆڕی نییە. نە هەژمار، نە هاوکاتکردن، نە شیکاری، هەرگیز.</string>

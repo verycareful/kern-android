@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nou</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minuut gelede</item>
+        <item quantity="other">%1$d minute gelede</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d uur gelede</item>
+        <item quantity="other">%1$d uur gelede</item>
+    </plurals>
+    <string name="time_yesterday">Gister</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d dag gelede</item>
+        <item quantity="other">%1$d dae gelede</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Oor %1$d minuut</item>
+        <item quantity="other">Oor %1$d minute</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Oor %1$d uur</item>
+        <item quantity="other">Oor %1$d uur</item>
+    </plurals>
+    <string name="time_tomorrow">Môre</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Oor %1$d dag</item>
+        <item quantity="other">Oor %1$d dae</item>
+    </plurals>
     <string name="settings_title">Instellings</string>
     <string name="settings_hero_title">Niks verlaat hierdie toestel nie</string>
     <string name="settings_hero_body">Kern het geen netwerkmagtigings nie. Geen rekeninge, geen sinkronisering, geen ontleding, nooit nie.</string>

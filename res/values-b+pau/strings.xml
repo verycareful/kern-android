@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Chelechang</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Mla %1$d el minit</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Mla %1$d el klok</item>
+    </plurals>
+    <string name="time_yesterday">Elii</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Mla %1$d el sils</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Er a %1$d el minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Er a %1$d el klok</item>
+    </plurals>
+    <string name="time_tomorrow">Klukuk</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Er a %1$d el sils</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">Ng diak a ngerang el mo er a ngii el mei er tia a phone</string>
     <string name="settings_hero_body">A Kern a diak a network permission. Diak a accounts, diak a sync, diak a analytics, diak el mo er a ngii.</string>

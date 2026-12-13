@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">İndi</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d dəqiqə öncə</item>
+        <item quantity="other">%1$d dəqiqə öncə</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d saat öncə</item>
+        <item quantity="other">%1$d saat öncə</item>
+    </plurals>
+    <string name="time_yesterday">Dünən</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d gün öncə</item>
+        <item quantity="other">%1$d gün öncə</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d dəqiqə ərzində</item>
+        <item quantity="other">%1$d dəqiqə ərzində</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d saat ərzində</item>
+        <item quantity="other">%1$d saat ərzində</item>
+    </plurals>
+    <string name="time_tomorrow">Sabah</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d gün ərzində</item>
+        <item quantity="other">%1$d gün ərzində</item>
+    </plurals>
     <string name="settings_title">Ayarlar</string>
     <string name="settings_hero_title">Heç nə bu cihazı tərk etmir</string>
     <string name="settings_hero_body">Kern-in heç bir şəbəkə icazəsi yoxdur. Hesab yox, sinxronlaşdırma yox, analitika yox, heç vaxt.</string>

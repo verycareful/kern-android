@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ယခု</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">ပြီးခဲ့သည့် %1$d မိနစ်</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">ပြီးခဲ့သည့် %1$d နာရီ</item>
+    </plurals>
+    <string name="time_yesterday">မနေ့က</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">ပြီးခဲ့သည့် %1$d ရက်</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d မိနစ်အတွင်း</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d နာရီအတွင်း</item>
+    </plurals>
+    <string name="time_tomorrow">မနက်ဖြန်</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d ရက်အတွင်း</item>
+    </plurals>
     <string name="settings_title">ဆက်တင်များ</string>
     <string name="settings_hero_title">ဤစက်မှ ဘာမျှ မထွက်ပါ</string>
     <string name="settings_hero_body">Kern တွင် ကွန်ရက်ခွင့်ပြုချက် လုံးဝမရှိပါ။ အကောင့်မရှိ၊ ထပ်တူပြုမှုမရှိ၊ ခွဲခြမ်းစိတ်ဖြာမှုမရှိ၊ ဘယ်တော့မှ မရှိပါ။</string>

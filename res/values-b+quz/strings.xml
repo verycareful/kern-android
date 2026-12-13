@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Kunan</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minutu ñawpaqpi</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d hora ñawpaqpi</item>
+    </plurals>
+    <string name="time_yesterday">Qayna p\'unchaw</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d p\'unchaw ñawpaqpi</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d minutu qhepaman</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d hora qhepaman</item>
+    </plurals>
+    <string name="time_tomorrow">Paqarin</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d p\'unchaw qhepaman</item>
+    </plurals>
     <string name="settings_title">Ruwanakuna</string>
     <string name="settings_hero_title">Manan imapas kay telefonomanta lluqsinchu</string>
     <string name="settings_hero_body">Kernqa manan internet permisokunayoqchu. Manan cuentakuna, manan sincronización, manan análisis, mana hayk\'aqpas.</string>

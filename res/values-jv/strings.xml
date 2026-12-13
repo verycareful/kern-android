@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Saiki</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d menit kepungkur</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d jam kepungkur</item>
+    </plurals>
+    <string name="time_yesterday">Wingi</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d dina kepungkur</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Ing %1$d menit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Ing %1$d jam</item>
+    </plurals>
+    <string name="time_tomorrow">Sesuk</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Ing %1$d dina</item>
+    </plurals>
     <string name="settings_title">Setelan</string>
     <string name="settings_hero_title">Ora ana sing metu saka perangkat iki</string>
     <string name="settings_hero_body">Kern ora duwe ijin jaringan babar pisan. Ora ana akun, ora ana sinkronisasi, ora ana analitik, ora tau.</string>

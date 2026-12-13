@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d kB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">No</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">For %1$d minutt sidan</item>
+        <item quantity="other">For %1$d minutt sidan</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">For %1$d time sidan</item>
+        <item quantity="other">For %1$d timar sidan</item>
+    </plurals>
+    <string name="time_yesterday">I går</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">For %1$d døgn sidan</item>
+        <item quantity="other">For %1$d døgn sidan</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Om %1$d minutt</item>
+        <item quantity="other">Om %1$d minutt</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Om %1$d time</item>
+        <item quantity="other">Om %1$d timar</item>
+    </plurals>
+    <string name="time_tomorrow">I morgon</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Om %1$d døgn</item>
+        <item quantity="other">Om %1$d døgn</item>
+    </plurals>
     <string name="settings_title">Innstillingar</string>
     <string name="settings_hero_title">Ingenting forlèt denne eininga</string>
     <string name="settings_hero_body">Kern har ingen nettverksløyve. Ingen kontoar, inga synkronisering, inga analyse, aldri.</string>

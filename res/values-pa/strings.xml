@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ਹੁਣ</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d ਮਿੰਟ ਪਹਿਲਾਂ</item>
+        <item quantity="other">%1$d ਮਿੰਟ ਪਹਿਲਾਂ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ਘੰਟਾ ਪਹਿਲਾਂ</item>
+        <item quantity="other">%1$d ਘੰਟੇ ਪਹਿਲਾਂ</item>
+    </plurals>
+    <string name="time_yesterday">ਬੀਤਿਆ ਕੱਲ੍ਹ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d ਦਿਨ ਪਹਿਲਾਂ</item>
+        <item quantity="other">%1$d ਦਿਨ ਪਹਿਲਾਂ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d ਮਿੰਟ ਵਿੱਚ</item>
+        <item quantity="other">%1$d ਮਿੰਟ ਵਿੱਚ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d ਘੰਟੇ ਵਿੱਚ</item>
+        <item quantity="other">%1$d ਘੰਟੇ ਵਿੱਚ</item>
+    </plurals>
+    <string name="time_tomorrow">ਭਲਕੇ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d ਦਿਨ ਵਿੱਚ</item>
+        <item quantity="other">%1$d ਦਿਨ ਵਿੱਚ</item>
+    </plurals>
     <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_hero_title">ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਕੁਝ ਵੀ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ</string>
     <string name="settings_hero_body">Kern ਕੋਲ ਕੋਈ ਨੈੱਟਵਰਕ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ। ਕੋਈ ਖਾਤੇ ਨਹੀਂ, ਕੋਈ ਸਿੰਕ ਨਹੀਂ, ਕੋਈ ਵਿਸ਼ਲੇਸ਼ਣ ਨਹੀਂ, ਕਦੇ ਵੀ ਨਹੀਂ।</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Tsopano</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Mphindi %1$d yapitayo</item>
+        <item quantity="other">Mphindi %1$d zapitazo</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Ola %1$d lapitalo</item>
+        <item quantity="other">Maola %1$d apitawo</item>
+    </plurals>
+    <string name="time_yesterday">Dzulo</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Tsiku %1$d lapitalo</item>
+        <item quantity="other">Masiku %1$d apitawo</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Pakadutsa mphindi %1$d</item>
+        <item quantity="other">Pakadutsa mphindi %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Pakadutsa ola %1$d</item>
+        <item quantity="other">Pakadutsa maola %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Mawa</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Pakadutsa tsiku %1$d</item>
+        <item quantity="other">Pakadutsa masiku %1$d</item>
+    </plurals>
     <string name="settings_title">Zikhazikiko</string>
     <string name="settings_hero_title">Palibe chomwe chimachoka pa chipangizo ichi</string>
     <string name="settings_hero_body">Kern ilibe chilolezo chilichonse cha intaneti. Palibe maakaunti, palibe kulunzanitsa, palibe kusanthula, konse.</string>

@@ -222,6 +222,51 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Issa</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minuta ilu</item>
+        <item quantity="two">%1$d minuti ilu</item>
+        <item quantity="few">%1$d minuti ilu</item>
+        <item quantity="many">%1$d-il minuta ilu</item>
+        <item quantity="other">%1$d minuta ilu</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d siegħa ilu</item>
+        <item quantity="two">%1$d sigħat ilu</item>
+        <item quantity="few">%1$d sigħat ilu</item>
+        <item quantity="many">%1$d-il siegħa ilu</item>
+        <item quantity="other">%1$d siegħa ilu</item>
+    </plurals>
+    <string name="time_yesterday">Ilbieraħ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d jum ilu</item>
+        <item quantity="two">%1$d ijiem ilu</item>
+        <item quantity="few">%1$d ijiem ilu</item>
+        <item quantity="many">%1$d-il jum ilu</item>
+        <item quantity="other">%1$d jum ilu</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Fi %1$d minuta</item>
+        <item quantity="two">Fi %1$d minuti</item>
+        <item quantity="few">Fi %1$d minuti</item>
+        <item quantity="many">Fi %1$d-il minuta</item>
+        <item quantity="other">Fi %1$d minuta</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Fi %1$d siegħa</item>
+        <item quantity="two">Fi %1$d sigħat</item>
+        <item quantity="few">Fi %1$d sigħat</item>
+        <item quantity="many">Fi %1$d-il siegħa</item>
+        <item quantity="other">Fi %1$d siegħa</item>
+    </plurals>
+    <string name="time_tomorrow">Għada</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Fi %1$d jum</item>
+        <item quantity="two">Fi %1$d ijiem</item>
+        <item quantity="few">Fi %1$d ijiem</item>
+        <item quantity="many">Fi %1$d-il jum</item>
+        <item quantity="other">Fi %1$d jum</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">Xejn ma jitlaq minn dan l-apparat</string>
     <string name="settings_hero_body">Kern m\'għandu l-ebda permess tan-network. L-ebda kont, l-ebda sinkronizzazzjoni, l-ebda analitika, qatt.</string>

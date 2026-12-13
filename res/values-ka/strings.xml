@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ახლა</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d წუთის წინ</item>
+        <item quantity="other">%1$d წუთის წინ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d საათის წინ</item>
+        <item quantity="other">%1$d საათის წინ</item>
+    </plurals>
+    <string name="time_yesterday">გუშინ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d დღის წინ</item>
+        <item quantity="other">%1$d დღის წინ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d წუთში</item>
+        <item quantity="other">%1$d წუთში</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d საათში</item>
+        <item quantity="other">%1$d საათში</item>
+    </plurals>
+    <string name="time_tomorrow">ხვალ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d დღეში</item>
+        <item quantity="other">%1$d დღეში</item>
+    </plurals>
     <string name="settings_title">პარამეტრები</string>
     <string name="settings_hero_title">ამ მოწყობილობიდან არაფერი გადის</string>
     <string name="settings_hero_body">Kern-ს ქსელის არანაირი ნებართვა არ აქვს. არანაირი ანგარიში, სინქრონიზაცია და ანალიტიკა, არასოდეს.</string>

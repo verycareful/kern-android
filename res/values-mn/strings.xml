@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Одоо</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d минутын өмнө</item>
+        <item quantity="other">%1$d минутын өмнө</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d цагийн өмнө</item>
+        <item quantity="other">%1$d цагийн өмнө</item>
+    </plurals>
+    <string name="time_yesterday">Өчигдөр</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d өдрийн өмнө</item>
+        <item quantity="other">%1$d өдрийн өмнө</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d минутын дараа</item>
+        <item quantity="other">%1$d минутын дараа</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d цагийн дараа</item>
+        <item quantity="other">%1$d цагийн дараа</item>
+    </plurals>
+    <string name="time_tomorrow">Маргааш</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d өдрийн дараа</item>
+        <item quantity="other">%1$d өдрийн дараа</item>
+    </plurals>
     <string name="settings_title">Тохиргоо</string>
     <string name="settings_hero_title">Энэ төхөөрөмжөөс юу ч гардаггүй</string>
     <string name="settings_hero_body">Kern-д сүлжээний ямар ч зөвшөөрөл байхгүй. Бүртгэл, синк, аналитик хэзээ ч байхгүй.</string>

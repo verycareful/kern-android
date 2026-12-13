@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ఇప్పుడు</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d నిమిషం క్రితం</item>
+        <item quantity="other">%1$d నిమిషాల క్రితం</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d గంట క్రితం</item>
+        <item quantity="other">%1$d గంటల క్రితం</item>
+    </plurals>
+    <string name="time_yesterday">నిన్న</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d రోజు క్రితం</item>
+        <item quantity="other">%1$d రోజుల క్రితం</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d నిమిషంలో</item>
+        <item quantity="other">%1$d నిమిషాల్లో</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d గంటలో</item>
+        <item quantity="other">%1$d గంటల్లో</item>
+    </plurals>
+    <string name="time_tomorrow">రేపు</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d రోజులో</item>
+        <item quantity="other">%1$d రోజుల్లో</item>
+    </plurals>
     <string name="settings_title">సెట్టింగ్‌లు</string>
     <string name="settings_hero_title">ఈ పరికరం నుండి ఏదీ బయటకు వెళ్ళదు</string>
     <string name="settings_hero_body">Kern కి ఎలాంటి నెట్‌వర్క్ అనుమతులు లేవు. ఖాతాలు లేవు, సింక్ లేదు, విశ్లేషణలు లేవు, ఎప్పటికీ.</string>

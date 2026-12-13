@@ -216,6 +216,45 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Dabar</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Prieš %1$d minutę</item>
+        <item quantity="few">Prieš %1$d minutes</item>
+        <item quantity="many">Prieš %1$d minutės</item>
+        <item quantity="other">Prieš %1$d minučių</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Prieš %1$d valandą</item>
+        <item quantity="few">Prieš %1$d valandas</item>
+        <item quantity="many">Prieš %1$d valandos</item>
+        <item quantity="other">Prieš %1$d valandų</item>
+    </plurals>
+    <string name="time_yesterday">Vakar</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Prieš %1$d dieną</item>
+        <item quantity="few">Prieš %1$d dienas</item>
+        <item quantity="many">Prieš %1$d dienos</item>
+        <item quantity="other">Prieš %1$d dienų</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Po %1$d minutės</item>
+        <item quantity="few">Po %1$d minučių</item>
+        <item quantity="many">Po %1$d minutės</item>
+        <item quantity="other">Po %1$d minučių</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Po %1$d valandos</item>
+        <item quantity="few">Po %1$d valandų</item>
+        <item quantity="many">Po %1$d valandos</item>
+        <item quantity="other">Po %1$d valandų</item>
+    </plurals>
+    <string name="time_tomorrow">Rytoj</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Po %1$d dienos</item>
+        <item quantity="few">Po %1$d dienų</item>
+        <item quantity="many">Po %1$d dienos</item>
+        <item quantity="other">Po %1$d dienų</item>
+    </plurals>
     <string name="settings_title">Nustatymai</string>
     <string name="settings_hero_title">Niekas nepalieka šio įrenginio</string>
     <string name="settings_hero_body">Kern neturi jokių tinklo leidimų. Jokių paskyrų, jokio sinchronizavimo, jokios analitikos, niekada.</string>

@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ahora</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Hace %1$d minuto</item>
+        <item quantity="many">Hace %1$d minutos</item>
+        <item quantity="other">Hace %1$d minutos</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Hace %1$d hora</item>
+        <item quantity="many">Hace %1$d horas</item>
+        <item quantity="other">Hace %1$d horas</item>
+    </plurals>
+    <string name="time_yesterday">Ayer</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Hace %1$d día</item>
+        <item quantity="many">Hace %1$d días</item>
+        <item quantity="other">Hace %1$d días</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Dentro de %1$d minuto</item>
+        <item quantity="many">Dentro de %1$d minutos</item>
+        <item quantity="other">Dentro de %1$d minutos</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Dentro de %1$d hora</item>
+        <item quantity="many">Dentro de %1$d horas</item>
+        <item quantity="other">Dentro de %1$d horas</item>
+    </plurals>
+    <string name="time_tomorrow">Mañana</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Dentro de %1$d día</item>
+        <item quantity="many">Dentro de %1$d días</item>
+        <item quantity="other">Dentro de %1$d días</item>
+    </plurals>
     <string name="settings_title">Ajustes</string>
     <string name="settings_hero_title">Nada sale de este dispositivo</string>
     <string name="settings_hero_body">Kern no tiene ningún permiso de red. Sin cuentas, sin sincronización, sin analíticas, nunca.</string>

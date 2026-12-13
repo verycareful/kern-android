@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ⴷⵖⵉ</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">ⵜⵣⵔⵉ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵜ</item>
+        <item quantity="few">ⵣⵔⵉⵏⵜ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵉⵏ</item>
+        <item quantity="other">ⵣⵔⵉⵏⵜ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵉⵏ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">ⵜⵣⵔⵉ %1$d ⵏ ⵜⵙⵔⴰⴳⵜ</item>
+        <item quantity="few">ⵣⵔⵉⵏⵜ %1$d ⵏ ⵜⵙⵔⴰⴳⵉⵏ</item>
+        <item quantity="other">ⵣⵔⵉⵏⵜ %1$d ⵏ ⵜⵙⵔⴰⴳⵉⵏ</item>
+    </plurals>
+    <string name="time_yesterday">ⵉⴹⵍⵍⵉ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">ⵉⵣⵔⵉ %1$d ⵏ ⵡⴰⵙⵙ</item>
+        <item quantity="few">ⵣⵔⵉⵏ %1$d ⵏ ⵡⵓⵙⵙⴰⵏ</item>
+        <item quantity="other">ⵣⵔⵉⵏ %1$d ⵏ ⵡⵓⵙⵙⴰⵏ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵜ</item>
+        <item quantity="few">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵉⵏ</item>
+        <item quantity="other">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵓⵙⴷⵉⴷⵉⵏ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵙⵔⴰⴳⵜ</item>
+        <item quantity="few">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵙⵔⴰⴳⵉⵏ</item>
+        <item quantity="other">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵜⵙⵔⴰⴳⵉⵏ</item>
+    </plurals>
+    <string name="time_tomorrow">ⴰⵙⴽⴽⴰ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵡⴰⵙⵙ</item>
+        <item quantity="few">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵡⵓⵙⵙⴰⵏ</item>
+        <item quantity="other">ⴹⴼⴼⵉⵔ %1$d ⵏ ⵡⵓⵙⵙⴰⵏ</item>
+    </plurals>
     <string name="settings_title">ⵉⵖⵡⵡⴰⵔⵏ</string>
     <string name="settings_hero_title">ⵓⵍⴰⵛ ⴰⵢⵏ ⴰⵔⴰ ⵢⴼⴼⵖⵏ ⵙⴳ ⵜⵉⵍⵉⵖⵔⵉ-ⴰⴳⵉ</string>
     <string name="settings_hero_body">Kern ⵓⵍⴰⵛ-ⵉⵜ ⵖⵔ-ⵙ ⵜⵓⵔⴰⴳⵉⵏ ⵏ ⵓⵥⵟⵟⴰ. ⵓⵍⴰⵛ ⵉⵎⵉⴹⴰⵏⵏ, ⵓⵍⴰⵛ ⴰⵎⵜⴰⵡⴰ, ⵓⵍⴰⵛ ⵜⴰⵙⵍⴹⵜ, ⵉ ⵍⴱⴷⴰ.</string>

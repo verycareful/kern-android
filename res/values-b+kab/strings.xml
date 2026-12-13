@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Tura</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d n tesdat aya</item>
+        <item quantity="other">%1$d n tesdatin aya</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d n usrag aya</item>
+        <item quantity="other">%1$d n yisragen aya</item>
+    </plurals>
+    <string name="time_yesterday">Iḍelli</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d n wass aya</item>
+        <item quantity="other">%1$d n wussan aya</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Deg %1$d n tesdat</item>
+        <item quantity="other">Deg %1$d n tesdatin</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Deg %1$d n usrag</item>
+        <item quantity="other">Deg %1$d n yisragen</item>
+    </plurals>
+    <string name="time_tomorrow">Azekka</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Deg %1$d n wass</item>
+        <item quantity="other">Deg %1$d n wussan</item>
+    </plurals>
     <string name="settings_title">Iɣewwaren</string>
     <string name="settings_hero_title">Ulac ayen ara yeffɣen seg tiliɣri-agi</string>
     <string name="settings_hero_body">Kern ulac-it ɣer-s turagin n uẓeṭṭa. Ulac imiḍanen, ulac amtawa, ulac tasleḍt, i lebda.</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Amma</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Daqiiqaa %1$d dura</item>
+        <item quantity="other">Daqiiqaa %1$d dura</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Sa\'aatii %1$d dura</item>
+        <item quantity="other">Sa\'aatii %1$d dura</item>
+    </plurals>
+    <string name="time_yesterday">Kaleessa</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Guyyaa %1$d dura</item>
+        <item quantity="other">Guyyaa %1$d dura</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Daqiiqaa %1$d keessatti</item>
+        <item quantity="other">Daqiiqaa %1$d keessatti</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Sa\'aatii %1$d keessatti</item>
+        <item quantity="other">Sa\'aatii %1$d keessatti</item>
+    </plurals>
+    <string name="time_tomorrow">Boru</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Guyyaa %1$d keessatti</item>
+        <item quantity="other">Guyyaa %1$d keessatti</item>
+    </plurals>
     <string name="settings_title">Qindaa\'ina</string>
     <string name="settings_hero_title">Homtuu meeshaa kana hin dhiisu</string>
     <string name="settings_hero_body">Kern ayyaanni network homaayyuu hin qabu. Herregni hin jiru, wal-simsiisuun hin jiru, xiinxalli hin jiru, gonkumaa.</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Tani</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minutë më parë</item>
+        <item quantity="other">%1$d minuta më parë</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d orë më parë</item>
+        <item quantity="other">%1$d orë më parë</item>
+    </plurals>
+    <string name="time_yesterday">Dje</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d ditë më parë</item>
+        <item quantity="other">%1$d ditë më parë</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Pas %1$d minute</item>
+        <item quantity="other">Pas %1$d minutash</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Pas %1$d ore</item>
+        <item quantity="other">Pas %1$d orësh</item>
+    </plurals>
+    <string name="time_tomorrow">Nesër</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Pas %1$d dite</item>
+        <item quantity="other">Pas %1$d ditësh</item>
+    </plurals>
     <string name="settings_title">Cilësimet</string>
     <string name="settings_hero_title">Asgjë nuk largohet nga kjo pajisje</string>
     <string name="settings_hero_body">Kern nuk ka asnjë leje rrjeti. Pa llogari, pa sinkronizim, pa analitikë, kurrë.</string>

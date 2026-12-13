@@ -216,6 +216,45 @@
     <string name="size_kb">%1$d КБ</string>
     <string name="size_mb">%1$.1f МБ</string>
     <string name="size_gb">%1$.1f ГБ</string>
+    <string name="time_now">Цяпер</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d хвіліну таму</item>
+        <item quantity="few">%1$d хвіліны таму</item>
+        <item quantity="many">%1$d хвілін таму</item>
+        <item quantity="other">%1$d хвіліны таму</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d гадзіну таму</item>
+        <item quantity="few">%1$d гадзіны таму</item>
+        <item quantity="many">%1$d гадзін таму</item>
+        <item quantity="other">%1$d гадзіны таму</item>
+    </plurals>
+    <string name="time_yesterday">Учора</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d дзень таму</item>
+        <item quantity="few">%1$d дні таму</item>
+        <item quantity="many">%1$d дзён таму</item>
+        <item quantity="other">%1$d дня таму</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Праз %1$d хвіліну</item>
+        <item quantity="few">Праз %1$d хвіліны</item>
+        <item quantity="many">Праз %1$d хвілін</item>
+        <item quantity="other">Праз %1$d хвіліны</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Праз %1$d гадзіну</item>
+        <item quantity="few">Праз %1$d гадзіны</item>
+        <item quantity="many">Праз %1$d гадзін</item>
+        <item quantity="other">Праз %1$d гадзіны</item>
+    </plurals>
+    <string name="time_tomorrow">Заўтра</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Праз %1$d дзень</item>
+        <item quantity="few">Праз %1$d дні</item>
+        <item quantity="many">Праз %1$d дзён</item>
+        <item quantity="other">Праз %1$d дня</item>
+    </plurals>
     <string name="settings_title">Налады</string>
     <string name="settings_hero_title">Нішто не пакідае гэтую прыладу</string>
     <string name="settings_hero_body">Kern не мае ніякіх сеткавых дазволаў. Ніякіх уліковых запісаў, сінхранізацыі, аналітыкі — ніколі.</string>

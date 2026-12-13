@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Kounye a</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Sa gen %1$d minit</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Sa gen %1$d èdtan</item>
+    </plurals>
+    <string name="time_yesterday">Yè</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Sa gen %1$d jou</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Nan %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Nan %1$d èdtan</item>
+    </plurals>
+    <string name="time_tomorrow">Demen</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Nan %1$d jou</item>
+    </plurals>
     <string name="settings_title">Paramèt</string>
     <string name="settings_hero_title">Anyen pa kite aparèy sa a</string>
     <string name="settings_hero_body">Kern pa gen okenn pèmisyon rezo. Pa gen kont, pa gen senkwonizasyon, pa gen analiz, janm.</string>

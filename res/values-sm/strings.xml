@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nei</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minute ua mavae</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d itula ua mavae</item>
+    </plurals>
+    <string name="time_yesterday">Ananafi</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d aso ua mavae</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">I le %1$d minute</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">I le %1$d itula</item>
+    </plurals>
+    <string name="time_tomorrow">Taeao</string>
+    <plurals name="time_in_days">
+        <item quantity="other">I le %1$d aso</item>
+    </plurals>
     <string name="settings_title">Faʻatulagaga</string>
     <string name="settings_hero_title">E leai se mea e alu ese mai lenei masini</string>
     <string name="settings_hero_body">E leai ni faʻatagaga a Kern i le initaneti. Leai ni akaunate, leai se faʻamatalaga, leai se iloiloga, e lē o lava.</string>

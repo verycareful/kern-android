@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d КБ</string>
     <string name="size_mb">%1$.1f МБ</string>
     <string name="size_gb">%1$.1f ГБ</string>
+    <string name="time_now">Ҳозир</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d дақиқа пеш</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d соат пеш</item>
+    </plurals>
+    <string name="time_yesterday">Дирӯз</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d рӯз пеш</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Пас аз %1$d дақиқа</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Пас аз %1$d соат</item>
+    </plurals>
+    <string name="time_tomorrow">Фардо</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Пас аз %1$d рӯз</item>
+    </plurals>
     <string name="settings_title">Танзимот</string>
     <string name="settings_hero_title">Ҳеҷ чиз аз ин дастгоҳ берун намеравад</string>
     <string name="settings_hero_body">Kern иҷозати шабака надорад. На ҳисоб, на ҳамоҳангсозӣ, на таҳлил, ҳеҷ гоҳ.</string>

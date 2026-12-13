@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Núna</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Fyrir %1$d mínútu</item>
+        <item quantity="other">Fyrir %1$d mínútum</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Fyrir %1$d klukkustund</item>
+        <item quantity="other">Fyrir %1$d klukkustundum</item>
+    </plurals>
+    <string name="time_yesterday">Í gær</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Fyrir %1$d degi</item>
+        <item quantity="other">Fyrir %1$d dögum</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Eftir %1$d mínútu</item>
+        <item quantity="other">Eftir %1$d mínútur</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Eftir %1$d klukkustund</item>
+        <item quantity="other">Eftir %1$d klukkustundir</item>
+    </plurals>
+    <string name="time_tomorrow">Á morgun</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Eftir %1$d dag</item>
+        <item quantity="other">Eftir %1$d daga</item>
+    </plurals>
     <string name="settings_title">Stillingar</string>
     <string name="settings_hero_title">Ekkert yfirgefur þetta tæki</string>
     <string name="settings_hero_body">Kern hefur engar nettengingarheimildir. Engir reikningar, engin samstilling, engin greining, aldrei.</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Şimdi</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d dakika önce</item>
+        <item quantity="other">%1$d dakika önce</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d saat önce</item>
+        <item quantity="other">%1$d saat önce</item>
+    </plurals>
+    <string name="time_yesterday">Dün</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d dakika sonra</item>
+        <item quantity="other">%1$d dakika sonra</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d saat sonra</item>
+        <item quantity="other">%1$d saat sonra</item>
+    </plurals>
+    <string name="time_tomorrow">Yarın</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d gün sonra</item>
+        <item quantity="other">%1$d gün sonra</item>
+    </plurals>
     <string name="settings_title">Ayarlar</string>
     <string name="settings_hero_title">Hiçbir şey bu cihazdan çıkmaz</string>
     <string name="settings_hero_body">Kern’in hiçbir ağ izni yok. Hesap yok, eşitleme yok, analiz yok, asla.</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Հիմա</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d րոպե առաջ</item>
+        <item quantity="other">%1$d րոպե առաջ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ժամ առաջ</item>
+        <item quantity="other">%1$d ժամ առաջ</item>
+    </plurals>
+    <string name="time_yesterday">Երեկ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d օր առաջ</item>
+        <item quantity="other">%1$d օր առաջ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d րոպեից</item>
+        <item quantity="other">%1$d րոպեից</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d ժամից</item>
+        <item quantity="other">%1$d ժամից</item>
+    </plurals>
+    <string name="time_tomorrow">Վաղը</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d օրից</item>
+        <item quantity="other">%1$d օրից</item>
+    </plurals>
     <string name="settings_title">Կարգավորումներ</string>
     <string name="settings_hero_title">Ոչինչ չի լքում այս սարքը</string>
     <string name="settings_hero_body">Kern-ը ցանցային որևէ թույլտվություն չունի։ Ոչ հաշիվներ, ոչ համաժամեցում, ոչ վերլուծություն՝ երբեք։</string>

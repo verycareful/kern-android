@@ -80,7 +80,7 @@ Kern's own screens and controls follow the direction of the app's language. A do
 
 ## Capitals
 
-Section labels are shown in capitals by the rules of the app's language (`Capitals` in `src/i18n/`): Turkish keeps the dot on its capital i, and Greek drops most accents. Georgian is left as written. Times in the file list ("5 minutes ago", "Yesterday") are worded in the app's language too (`RelativeTime`).
+Section labels are shown in capitals by the rules of the app's language (`Capitals` in `src/i18n/`): Turkish keeps the dot on its capital i, and Greek drops most accents. Georgian is left as written. Times in the file list ("5 minutes ago", "Yesterday") are worded in the app's language too (`RelativeTime`), from the `time_*` strings, since the platform's date data words them for only some languages. A date a week or more away takes its month name from the platform; where the platform has no month names for the language, it is written as an ISO 8601 date (2025-12-05).
 
 ## What stays in English
 

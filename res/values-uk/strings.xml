@@ -216,6 +216,45 @@
     <string name="size_kb">%1$d КБ</string>
     <string name="size_mb">%1$.1f МБ</string>
     <string name="size_gb">%1$.1f ГБ</string>
+    <string name="time_now">Зараз</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d хвилину тому</item>
+        <item quantity="few">%1$d хвилини тому</item>
+        <item quantity="many">%1$d хвилин тому</item>
+        <item quantity="other">%1$d хвилини тому</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d годину тому</item>
+        <item quantity="few">%1$d години тому</item>
+        <item quantity="many">%1$d годин тому</item>
+        <item quantity="other">%1$d години тому</item>
+    </plurals>
+    <string name="time_yesterday">Учора</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d день тому</item>
+        <item quantity="few">%1$d дні тому</item>
+        <item quantity="many">%1$d днів тому</item>
+        <item quantity="other">%1$d дня тому</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Через %1$d хвилину</item>
+        <item quantity="few">Через %1$d хвилини</item>
+        <item quantity="many">Через %1$d хвилин</item>
+        <item quantity="other">Через %1$d хвилини</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Через %1$d годину</item>
+        <item quantity="few">Через %1$d години</item>
+        <item quantity="many">Через %1$d годин</item>
+        <item quantity="other">Через %1$d години</item>
+    </plurals>
+    <string name="time_tomorrow">Завтра</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Через %1$d день</item>
+        <item quantity="few">Через %1$d дні</item>
+        <item quantity="many">Через %1$d днів</item>
+        <item quantity="other">Через %1$d дня</item>
+    </plurals>
     <string name="settings_title">Налаштування</string>
     <string name="settings_hero_title">Нічого не залишає цей пристрій</string>
     <string name="settings_hero_body">Kern не має жодних мережевих дозволів. Ніяких облікових записів, синхронізації чи аналітики, ніколи.</string>

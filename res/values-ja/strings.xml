@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">今</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d 分前</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d 時間前</item>
+    </plurals>
+    <string name="time_yesterday">昨日</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d 日前</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d 分後</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d 時間後</item>
+    </plurals>
+    <string name="time_tomorrow">明日</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d 日後</item>
+    </plurals>
     <string name="settings_title">設定</string>
     <string name="settings_hero_title">この端末から何も外に出ません</string>
     <string name="settings_hero_body">Kern にはネットワーク権限が一切ありません。アカウントも、同期も、分析も、これからもずっとありません。</string>

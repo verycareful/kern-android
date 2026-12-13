@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">இப்போது</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d நிமிடத்திற்கு முன்</item>
+        <item quantity="other">%1$d நிமிடங்களுக்கு முன்</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d மணிநேரத்திற்கு முன்</item>
+        <item quantity="other">%1$d மணிநேரங்களுக்கு முன்</item>
+    </plurals>
+    <string name="time_yesterday">நேற்று</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d நாளுக்கு முன்</item>
+        <item quantity="other">%1$d நாட்களுக்கு முன்</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d நிமிடத்தில்</item>
+        <item quantity="other">%1$d நிமிடங்களில்</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d மணிநேரத்தில்</item>
+        <item quantity="other">%1$d மணிநேரங்களில்</item>
+    </plurals>
+    <string name="time_tomorrow">நாளை</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d நாளில்</item>
+        <item quantity="other">%1$d நாட்களில்</item>
+    </plurals>
     <string name="settings_title">அமைப்புகள்</string>
     <string name="settings_hero_title">எதுவும் இந்தச் சாதனத்தைவிட்டு வெளியேறாது</string>
     <string name="settings_hero_body">Kern-க்கு நெட்வொர்க் அனுமதி எதுவும் இல்லை. கணக்குகள் இல்லை, ஒத்திசைவு இல்லை, பகுப்பாய்வு இல்லை, எப்போதும்.</string>

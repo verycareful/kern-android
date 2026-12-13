@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Dɣi</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Tezri %1$d n tusdidt</item>
+        <item quantity="other">Zrin %1$d n tusdidin</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Tezri %1$d n tsaɛt</item>
+        <item quantity="other">Zrint %1$d n tsaɛtin</item>
+    </plurals>
+    <string name="time_yesterday">Assenaṭ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Izri %1$d n wass</item>
+        <item quantity="other">Zrin %1$d n wussan</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Dffir %1$d n tusdidt</item>
+        <item quantity="other">Dffir %1$d n tusdidin</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Dffir %1$d n tsaɛt</item>
+        <item quantity="other">Dffir %1$d n tsaɛtin</item>
+    </plurals>
+    <string name="time_tomorrow">Askka</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Dffir %1$d n wass</item>
+        <item quantity="other">Dffir %1$d n wussan</item>
+    </plurals>
     <string name="settings_title">Iɣewwaren</string>
     <string name="settings_hero_title">Ulac ayen ara yeffɣen seg tiliɣri-agi</string>
     <string name="settings_hero_body">Kern ulac-it ɣer-s turagin n uẓeṭṭa. Ulac imiḍanen, ulac amtawa, ulac tasleḍt, i lebda.</string>

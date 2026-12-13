@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ሕጂ</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">ቅድሚ %1$d ደቒቕ</item>
+        <item quantity="other">ቅድሚ %1$d ደቒቕ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">ቅድሚ %1$d ሰዓት</item>
+        <item quantity="other">ቅድሚ %1$d ሰዓት</item>
+    </plurals>
+    <string name="time_yesterday">ትማሊ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">ቅድሚ %1$d መዓልቲ</item>
+        <item quantity="other">ቅድሚ %1$d መዓልቲ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">ኣብ %1$d ደቒቕ</item>
+        <item quantity="other">ኣብ %1$d ደቒቕ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">ኣብ %1$d ሰዓት</item>
+        <item quantity="other">ኣብ %1$d ሰዓት</item>
+    </plurals>
+    <string name="time_tomorrow">ጽባሕ</string>
+    <plurals name="time_in_days">
+        <item quantity="one">ኣብ %1$d መዓልቲ</item>
+        <item quantity="other">ኣብ %1$d መዓልቲ</item>
+    </plurals>
     <string name="settings_title">ቅጥዕታት</string>
     <string name="settings_hero_title">ካብዚ መሳርሒ ዝወጽእ ነገር የለን</string>
     <string name="settings_hero_body">Kern ናይ መርበብ ፍቓድ የብሉን። ኣካውንት የለን፣ ምስምምጣን የለን፣ ኣናሊቲክስ የለን፣ ፈጺሙ።</string>

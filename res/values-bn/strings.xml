@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">এখন</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d মিনিট আগে</item>
+        <item quantity="other">%1$d মিনিট আগে</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ঘণ্টা আগে</item>
+        <item quantity="other">%1$d ঘণ্টা আগে</item>
+    </plurals>
+    <string name="time_yesterday">গতকাল</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d দিন আগে</item>
+        <item quantity="other">%1$d দিন আগে</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d মিনিটে</item>
+        <item quantity="other">%1$d মিনিটে</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d ঘণ্টায়</item>
+        <item quantity="other">%1$d ঘণ্টায়</item>
+    </plurals>
+    <string name="time_tomorrow">আগামীকাল</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d দিনের মধ্যে</item>
+        <item quantity="other">%1$d দিনের মধ্যে</item>
+    </plurals>
     <string name="settings_title">সেটিংস</string>
     <string name="settings_hero_title">এই ডিভাইস থেকে কিছুই বাইরে যায় না</string>
     <string name="settings_hero_body">Kern-এর কোনো নেটওয়ার্ক অনুমতি নেই। কোনো অ্যাকাউন্ট নেই, সিঙ্ক নেই, অ্যানালিটিক্স নেই, কখনও না।</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nje</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Imizuzu ema-%1$d edlulileko</item>
+        <item quantity="other">Imizuzu ema-%1$d edlulileko</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Amahora ama-%1$d adlulileko</item>
+        <item quantity="other">Amahora ama-%1$d adlulileko</item>
+    </plurals>
+    <string name="time_yesterday">Izolo</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Amalanga ama-%1$d adlulileko</item>
+        <item quantity="other">Amalanga ama-%1$d adlulileko</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Ngemva kwemizuzu ema-%1$d</item>
+        <item quantity="other">Ngemva kwemizuzu ema-%1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Ngemva kwamahora ama-%1$d</item>
+        <item quantity="other">Ngemva kwamahora ama-%1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Kusasa</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Ngemva kwamalanga ama-%1$d</item>
+        <item quantity="other">Ngemva kwamalanga ama-%1$d</item>
+    </plurals>
     <string name="settings_title">Iisetingi</string>
     <string name="settings_hero_title">Akukho okuphuma kufoyini le</string>
     <string name="settings_hero_body">I-Kern ayinazo iimvumo zenethiwekhi. Akukho ama-akhawunti, akukho ukuvumelanisa, akukho ama-analytics, nanini.</string>

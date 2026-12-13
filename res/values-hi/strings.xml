@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">अभी</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d मिनट पहले</item>
+        <item quantity="other">%1$d मिनट पहले</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d घंटा पहले</item>
+        <item quantity="other">%1$d घंटे पहले</item>
+    </plurals>
+    <string name="time_yesterday">कल</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d मिनट में</item>
+        <item quantity="other">%1$d मिनट में</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d घंटे में</item>
+        <item quantity="other">%1$d घंटे में</item>
+    </plurals>
+    <string name="time_tomorrow">आने वाला कल</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d दिन में</item>
+        <item quantity="other">%1$d दिन में</item>
+    </plurals>
     <string name="settings_title">सेटिंग</string>
     <string name="settings_hero_title">कुछ भी इस डिवाइस से बाहर नहीं जाता</string>
     <string name="settings_hero_body">Kern के पास नेटवर्क की कोई अनुमति नहीं है। न खाते, न सिंक, न एनालिटिक्स, कभी नहीं।</string>

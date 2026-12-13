@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nau</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit i go pinis</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d aua i go pinis</item>
+    </plurals>
+    <string name="time_yesterday">Asde</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d de i go pinis</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Long %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Long %1$d aua</item>
+    </plurals>
+    <string name="time_tomorrow">Tumora</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Long %1$d de</item>
+    </plurals>
     <string name="settings_title">Seting</string>
     <string name="settings_hero_title">Nogat samting i go ausait long dispela fon</string>
     <string name="settings_hero_body">Kern i no gat netwok pasmis. Nogat akaun, nogat sink, nogat analitiks, oltaim.</string>

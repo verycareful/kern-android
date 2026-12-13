@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Hona joale</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Motsotso o %1$d o fetileng</item>
+        <item quantity="other">Metsotso e %1$d e fetileng</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Hora e %1$d e fetileng</item>
+        <item quantity="other">Dihora tse %1$d tse fetileng</item>
+    </plurals>
+    <string name="time_yesterday">Maobane</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Letsatsi le %1$d le fetileng</item>
+        <item quantity="other">Matsatsi a %1$d a fetileng</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Ka mor\'a motsotso o %1$d</item>
+        <item quantity="other">Ka mor\'a metsotso e %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Ka mor\'a hora e %1$d</item>
+        <item quantity="other">Ka mor\'a dihora tse %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Hosane</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Ka mor\'a letsatsi le %1$d</item>
+        <item quantity="other">Ka mor\'a matsatsi a %1$d</item>
+    </plurals>
     <string name="settings_title">Litlhophiso</string>
     <string name="settings_hero_title">Ha ho letho le tsoang sesebelisoeng sena</string>
     <string name="settings_hero_body">Kern ha e na tumello leha e le efe ea marang-rang. Ha ho li-akhaonto, ha ho ho tšoanisa, ha ho li-analytics, le ka mohla.</string>

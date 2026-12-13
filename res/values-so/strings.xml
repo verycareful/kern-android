@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Hadda</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d daqiiqo kahor</item>
+        <item quantity="other">%1$d daqiiqo kahor</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d saac kahor</item>
+        <item quantity="other">%1$d saac kahor</item>
+    </plurals>
+    <string name="time_yesterday">Shalay</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d maalin kahor</item>
+        <item quantity="other">%1$d maalin kahor</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d daqiiqo gudahood</item>
+        <item quantity="other">%1$d daqiiqo gudahood</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d saac gudahood</item>
+        <item quantity="other">%1$d saac gudahood</item>
+    </plurals>
+    <string name="time_tomorrow">Berri</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d maalin gudahood</item>
+        <item quantity="other">%1$d maalin gudahood</item>
+    </plurals>
     <string name="settings_title">Dejinta</string>
     <string name="settings_hero_title">Waxba ma ka baxaan qalabkan</string>
     <string name="settings_hero_body">Kern ma laha ogolaansho shabakad oo kasta. Akoon ma jiro, isku-xidhid ma jiro, falanqayn ma jirto, weligeed.</string>

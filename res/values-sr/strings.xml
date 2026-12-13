@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d КБ</string>
     <string name="size_mb">%1$.1f МБ</string>
     <string name="size_gb">%1$.1f ГБ</string>
+    <string name="time_now">Сада</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Пре %1$d минута</item>
+        <item quantity="few">Пре %1$d минута</item>
+        <item quantity="other">Пре %1$d минута</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Пре %1$d сата</item>
+        <item quantity="few">Пре %1$d сата</item>
+        <item quantity="other">Пре %1$d сати</item>
+    </plurals>
+    <string name="time_yesterday">Јуче</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Пре %1$d дана</item>
+        <item quantity="few">Пре %1$d дана</item>
+        <item quantity="other">Пре %1$d дана</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">За %1$d минут</item>
+        <item quantity="few">За %1$d минута</item>
+        <item quantity="other">За %1$d минута</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">За %1$d сат</item>
+        <item quantity="few">За %1$d сата</item>
+        <item quantity="other">За %1$d сати</item>
+    </plurals>
+    <string name="time_tomorrow">Сутра</string>
+    <plurals name="time_in_days">
+        <item quantity="one">За %1$d дан</item>
+        <item quantity="few">За %1$d дана</item>
+        <item quantity="other">За %1$d дана</item>
+    </plurals>
     <string name="settings_title">Подешавања</string>
     <string name="settings_hero_title">Ништа не напушта овај уређај</string>
     <string name="settings_hero_body">Kern нема никакве дозволе за мрежу. Нема налога, синхронизације ни аналитике, никада.</string>

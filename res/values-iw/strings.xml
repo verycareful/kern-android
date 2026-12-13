@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">עכשיו</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">לפני דקה</item>
+        <item quantity="two">לפני שתי דקות</item>
+        <item quantity="other">לפני %1$d דקות</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">לפני שעה</item>
+        <item quantity="two">לפני שעתיים</item>
+        <item quantity="other">לפני %1$d שעות</item>
+    </plurals>
+    <string name="time_yesterday">אתמול</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">לפני יום</item>
+        <item quantity="two">לפני יומיים</item>
+        <item quantity="other">לפני %1$d ימים</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">בעוד דקה</item>
+        <item quantity="two">בעוד שתי דקות</item>
+        <item quantity="other">בעוד %1$d דקות</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">בעוד שעה</item>
+        <item quantity="two">בעוד שעתיים</item>
+        <item quantity="other">בעוד %1$d שעות</item>
+    </plurals>
+    <string name="time_tomorrow">מחר</string>
+    <plurals name="time_in_days">
+        <item quantity="one">בעוד יום</item>
+        <item quantity="two">בעוד יומיים</item>
+        <item quantity="other">בעוד %1$d ימים</item>
+    </plurals>
     <string name="settings_title">הגדרות</string>
     <string name="settings_hero_title">שום דבר לא עוזב את המכשיר הזה</string>
     <string name="settings_hero_body">ל-Kern אין הרשאות רשת כלל. בלי חשבונות, בלי סנכרון, בלי ניתוח נתונים, לעולם.</string>

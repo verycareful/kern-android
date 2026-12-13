@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ubu</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Hashize iminota %1$d</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Hashize amasaha %1$d</item>
+    </plurals>
+    <string name="time_yesterday">Ejo hashize</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Hashize iminsi %1$d</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Mu minota %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Mu masaha %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Ejo hazaza</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Mu minsi %1$d</item>
+    </plurals>
     <string name="settings_title">Igenamiterere</string>
     <string name="settings_hero_title">Nta kintu gisohoka kuri iki gikoresho</string>
     <string name="settings_hero_body">Kern nta burenganzira bwa interineti ifite. Nta konti, nta guhuza amakuru, nta isesengura, ntanarimwe.</string>

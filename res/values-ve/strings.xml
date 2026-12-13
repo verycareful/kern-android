@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Zwino</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Minithi ya %1$d yo fhiraho</item>
+        <item quantity="other">Minithi dza %1$d dzo fhiraho</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Awara ya %1$d yo fhiraho</item>
+        <item quantity="other">Awara dza %1$d dzo fhiraho</item>
+    </plurals>
+    <string name="time_yesterday">Mulovha</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Ḓuvha ḽa %1$d ḽo fhiraho</item>
+        <item quantity="other">Maḓuvha a %1$d o fhiraho</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Nga murahu ha minithi ya %1$d</item>
+        <item quantity="other">Nga murahu ha minithi dza %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Nga murahu ha awara ya %1$d</item>
+        <item quantity="other">Nga murahu ha awara dza %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Matshelo</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Nga murahu ha ḓuvha ḽa %1$d</item>
+        <item quantity="other">Nga murahu ha maḓuvha a %1$d</item>
+    </plurals>
     <string name="settings_title">Zwiṋetshedzo</string>
     <string name="settings_hero_title">A hu na tshithu tshi bvaho kha foni iyi</string>
     <string name="settings_hero_body">Kern a i na tshiṅwe tshumelo tsha netiwekhi. A hu na akhaunthi, u ṱanganyisa kana u sedzulusa, tshifhinga tshoṱhe.</string>

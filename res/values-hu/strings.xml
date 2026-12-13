@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Most</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d perce</item>
+        <item quantity="other">%1$d perce</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d órája</item>
+        <item quantity="other">%1$d órája</item>
+    </plurals>
+    <string name="time_yesterday">Tegnap</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d napja</item>
+        <item quantity="other">%1$d napja</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d perc múlva</item>
+        <item quantity="other">%1$d perc múlva</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d óra múlva</item>
+        <item quantity="other">%1$d óra múlva</item>
+    </plurals>
+    <string name="time_tomorrow">Holnap</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d nap múlva</item>
+        <item quantity="other">%1$d nap múlva</item>
+    </plurals>
     <string name="settings_title">Beállítások</string>
     <string name="settings_hero_title">Semmi sem hagyja el ezt az eszközt</string>
     <string name="settings_hero_body">A Kernnek nincs hálózati engedélye. Nincsenek fiókok, nincs szinkronizálás, nincs analitika, soha.</string>

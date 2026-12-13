@@ -428,6 +428,42 @@
     <string name="size_mb">%1$.1f MB</string>
     <!-- File size in gigabytes with one decimal, for example 1.2 GB. -->
     <string name="size_gb">%1$.1f GB</string>
+    <!-- When a file last changed, under a minute ago. Shown alone, so it starts with a capital where the language has them. -->
+    <string name="time_now">Now</string>
+    <!-- When a file last changed. %1$d is a number of minutes, 1 to 59. Shown alone, starting with a capital. -->
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
+    </plurals>
+    <!-- When a file last changed. %1$d is a number of hours, 1 to 23. Shown alone, starting with a capital. -->
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <!-- When a file last changed: the calendar day before today. Shown alone, starting with a capital. -->
+    <string name="time_yesterday">Yesterday</string>
+    <!-- When a file last changed. %1$d is a number of calendar days, 2 to 6. Shown alone, starting with a capital. -->
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <!-- A file time ahead of the phone's clock. %1$d is a number of minutes, 1 to 59. Shown alone, starting with a capital. -->
+    <plurals name="time_in_minutes">
+        <item quantity="one">In %1$d minute</item>
+        <item quantity="other">In %1$d minutes</item>
+    </plurals>
+    <!-- A file time ahead of the phone's clock. %1$d is a number of hours, 1 to 23. Shown alone, starting with a capital. -->
+    <plurals name="time_in_hours">
+        <item quantity="one">In %1$d hour</item>
+        <item quantity="other">In %1$d hours</item>
+    </plurals>
+    <!-- A file time ahead of the phone's clock: the calendar day after today. Shown alone, starting with a capital. -->
+    <string name="time_tomorrow">Tomorrow</string>
+    <!-- A file time ahead of the phone's clock. %1$d is a number of calendar days, 2 to 6. Shown alone, starting with a capital. -->
+    <plurals name="time_in_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
 
     <!-- ===== Settings ===== -->
     <!-- Title of the settings screen. -->

@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ara</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Fa %1$d minut</item>
+        <item quantity="many">Fa %1$d minuts</item>
+        <item quantity="other">Fa %1$d minuts</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Fa %1$d hora</item>
+        <item quantity="many">Fa %1$d hores</item>
+        <item quantity="other">Fa %1$d hores</item>
+    </plurals>
+    <string name="time_yesterday">Ahir</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Fa %1$d dia</item>
+        <item quantity="many">Fa %1$d dies</item>
+        <item quantity="other">Fa %1$d dies</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">D\'aquí a %1$d minut</item>
+        <item quantity="many">D\'aquí a %1$d minuts</item>
+        <item quantity="other">D\'aquí a %1$d minuts</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">D\'aquí a %1$d hora</item>
+        <item quantity="many">D\'aquí a %1$d hores</item>
+        <item quantity="other">D\'aquí a %1$d hores</item>
+    </plurals>
+    <string name="time_tomorrow">Demà</string>
+    <plurals name="time_in_days">
+        <item quantity="one">D\'aquí a %1$d dia</item>
+        <item quantity="many">D\'aquí a %1$d dies</item>
+        <item quantity="other">D\'aquí a %1$d dies</item>
+    </plurals>
     <string name="settings_title">Configuració</string>
     <string name="settings_hero_title">Res no surt d\'aquest dispositiu</string>
     <string name="settings_hero_body">Kern no té cap permís de xarxa. Sense comptes, sense sincronització, sense analítiques, mai.</string>

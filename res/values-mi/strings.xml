@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ināianei</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d meneti i mua</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d hāora i mua</item>
+    </plurals>
+    <string name="time_yesterday">Inanahi</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d rā i mua</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Ā muri i te %1$d meneti</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Ā muri i te %1$d hāora</item>
+    </plurals>
+    <string name="time_tomorrow">Āpōpō</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Ā muri i te %1$d rā</item>
+    </plurals>
     <string name="settings_title">Ngā tautuhinga</string>
     <string name="settings_hero_title">Kāore he mea e puta i tēnei pūrere</string>
     <string name="settings_hero_body">Kāore he whakaaetanga whatunga a Kern. Kāore he pūkete, kāore he tukutahi, kāore he tātaritanga, a muri ake nei.</string>

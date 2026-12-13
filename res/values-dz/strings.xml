@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ད་ལྟ་</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">སྐར་མ་ %1$d ཧེ་མ་</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">ཆུ་ཚོད་ %1$d ཧེ་མ་</item>
+    </plurals>
+    <string name="time_yesterday">ཁ་ཙ་</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">ཉིན་ %1$d ཧེ་མ་</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">སྐར་མ་ %1$d ནང་</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">ཆུ་ཚོད་ %1$d ནང་</item>
+    </plurals>
+    <string name="time_tomorrow">ནངས་པ་</string>
+    <plurals name="time_in_days">
+        <item quantity="other">ཉིན་ %1$d ནང་</item>
+    </plurals>
     <string name="settings_title">སྒྲིག་བཀོད</string>
     <string name="settings_hero_title">ཡོ་ཆས་འདི་ལས་ཅི་ཡང་ཕྱིར་མི་འགྱོ།</string>
     <string name="settings_hero_body">Kern ལུ་དྲ་རྒྱའི་ཆོག་ཐམ་མེད། ཐོ་ཚུགས་མེད། མཉམ་བསྒྲིགས་མེད། དབྱེ་ཞིབ་མེད། ནམ་ཡང་མེད།</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Häzir</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minut öň</item>
+        <item quantity="other">%1$d minut öň</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d sagat öň</item>
+        <item quantity="other">%1$d sagat öň</item>
+    </plurals>
+    <string name="time_yesterday">Düýn</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d gün öň</item>
+        <item quantity="other">%1$d gün öň</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d minutdan</item>
+        <item quantity="other">%1$d minutdan</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d sagatdan</item>
+        <item quantity="other">%1$d sagatdan</item>
+    </plurals>
+    <string name="time_tomorrow">Ertir</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d günden</item>
+        <item quantity="other">%1$d günden</item>
+    </plurals>
     <string name="settings_title">Sazlamalar</string>
     <string name="settings_hero_title">Bu enjamdan hiç zat çykmaýar</string>
     <string name="settings_hero_body">Kern-iň hiç hili tor rugsady ýok. Hasaplar, sinhronlaşdyrma ýa-da analitika ýok, hiç haçan.</string>

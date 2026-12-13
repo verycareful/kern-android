@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Jichha</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minutu nayraqata</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d ura nayraqata</item>
+    </plurals>
+    <string name="time_yesterday">Masuru</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d uru nayraqata</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d minutu qhipata</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d ura qhipata</item>
+    </plurals>
+    <string name="time_tomorrow">Qharuru</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d uru qhipata</item>
+    </plurals>
     <string name="settings_title">Ajustes</string>
     <string name="settings_hero_title">Janiw kunas aka aparatot mistkiti</string>
     <string name="settings_hero_body">Kernax janiw red permiso utjkiti. Janiw cuentanakas, sincronización, analítica ukanakas utjkiti, janiw kunapachas.</string>

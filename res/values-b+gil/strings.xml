@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ngkai</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d te miniti are a nako</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d te aoa are a nako</item>
+    </plurals>
+    <string name="time_yesterday">Ngkoananoa</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d te bong are a nako</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Imwiin %1$d te miniti</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Imwiin %1$d te aoa</item>
+    </plurals>
+    <string name="time_tomorrow">Ningabong</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Imwiin %1$d te bong</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">E aki iai bwai ae e nako mai n te device aei</string>
     <string name="settings_hero_body">Kern e aki iai ana network permission. E aki iai account, sync, ke analytics, n tabetai.</string>

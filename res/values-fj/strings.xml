@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Oqo</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d na miniti sa oti</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d na aua sa oti</item>
+    </plurals>
+    <string name="time_yesterday">Nanoa</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d na siga sa oti</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Ena %1$d na miniti</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Ena %1$d na aua</item>
+    </plurals>
+    <string name="time_tomorrow">Nimataka</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Ena %1$d na siga</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">E sega na ka e biuti mai na device oqo</string>
     <string name="settings_hero_body">O Kern e sega ni tiko kina na ivakatagedegede ni network. E sega na account, e sega na sync, e sega na analytics, e sega ga.</string>

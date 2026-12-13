@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Τώρα</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Πριν από %1$d λεπτό</item>
+        <item quantity="other">Πριν από %1$d λεπτά</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Πριν από %1$d ώρα</item>
+        <item quantity="other">Πριν από %1$d ώρες</item>
+    </plurals>
+    <string name="time_yesterday">Χθες</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Πριν από %1$d ημέρα</item>
+        <item quantity="other">Πριν από %1$d ημέρες</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Σε %1$d λεπτό</item>
+        <item quantity="other">Σε %1$d λεπτά</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Σε %1$d ώρα</item>
+        <item quantity="other">Σε %1$d ώρες</item>
+    </plurals>
+    <string name="time_tomorrow">Αύριο</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Σε %1$d ημέρα</item>
+        <item quantity="other">Σε %1$d ημέρες</item>
+    </plurals>
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_hero_title">Τίποτα δεν φεύγει από αυτή τη συσκευή</string>
     <string name="settings_hero_body">Το Kern δεν έχει καμία άδεια δικτύου. Χωρίς λογαριασμούς, χωρίς συγχρονισμό, χωρίς analytics, ποτέ.</string>

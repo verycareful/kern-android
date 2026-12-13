@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Sekarang</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit lalu</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d jam lalu</item>
+    </plurals>
+    <string name="time_yesterday">Semalam</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Dalam %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Dalam %1$d jam</item>
+    </plurals>
+    <string name="time_tomorrow">Esok</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Dalam %1$d hari</item>
+    </plurals>
     <string name="settings_title">Tetapan</string>
     <string name="settings_hero_title">Tiada apa-apa meninggalkan peranti ini</string>
     <string name="settings_hero_body">Kern tidak mempunyai sebarang kebenaran rangkaian. Tiada akaun, tiada penyegerakan, tiada analitik, selama-lamanya.</string>

@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Sasa</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Dakika %1$d zilizopita</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Saa %1$d zilizopita</item>
+    </plurals>
+    <string name="time_yesterday">Jana</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Siku %1$d zilizopita</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Baada ya dakika %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Baada ya saa %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Kesho</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Baada ya siku %1$d</item>
+    </plurals>
     <string name="settings_title">Mipangilio</string>
     <string name="settings_hero_title">Hakuna kinachotoka kwenye kifaa hiki</string>
     <string name="settings_hero_body">Kern haina ruhusa yoyote ya mtandao. Hakuna akaunti, hakuna usawazishaji, hakuna takwimu, kamwe.</string>

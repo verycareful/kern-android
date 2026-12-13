@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Masã</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Minit %1$d sẽn loogã</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Wakat %1$d sẽn loogã</item>
+    </plurals>
+    <string name="time_yesterday">Zaame</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Rasem %1$d sẽn loogã</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Minit %1$d poorẽ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Wakat %1$d poorẽ</item>
+    </plurals>
+    <string name="time_tomorrow">Beoogo</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Rasem %1$d poorẽ</item>
+    </plurals>
     <string name="settings_title">Paramɛtr</string>
     <string name="settings_hero_title">Bõe ka yi telefon kãng pʋgẽ ye</string>
     <string name="settings_hero_body">Kern ka tall reseau yãnga ye. Compte ka be, sync ka be, analytique ka be, ka yaa daar ye.</string>

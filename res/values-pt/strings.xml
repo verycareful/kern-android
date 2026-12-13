@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Agora</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Há %1$d minuto</item>
+        <item quantity="many">Há %1$d minutos</item>
+        <item quantity="other">Há %1$d minutos</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Há %1$d hora</item>
+        <item quantity="many">Há %1$d horas</item>
+        <item quantity="other">Há %1$d horas</item>
+    </plurals>
+    <string name="time_yesterday">Ontem</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Há %1$d dia</item>
+        <item quantity="many">Há %1$d dias</item>
+        <item quantity="other">Há %1$d dias</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Em %1$d minuto</item>
+        <item quantity="many">Em %1$d minutos</item>
+        <item quantity="other">Em %1$d minutos</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Em %1$d hora</item>
+        <item quantity="many">Em %1$d horas</item>
+        <item quantity="other">Em %1$d horas</item>
+    </plurals>
+    <string name="time_tomorrow">Amanhã</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Em %1$d dia</item>
+        <item quantity="many">Em %1$d dias</item>
+        <item quantity="other">Em %1$d dias</item>
+    </plurals>
     <string name="settings_title">Configurações</string>
     <string name="settings_hero_title">Nada sai deste dispositivo</string>
     <string name="settings_hero_body">O Kern não tem nenhuma permissão de rede. Sem contas, sem sincronização, sem análises, nunca.</string>

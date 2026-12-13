@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d kB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nu</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">För %1$d minut sedan</item>
+        <item quantity="other">För %1$d minuter sedan</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">För %1$d timme sedan</item>
+        <item quantity="other">För %1$d timmar sedan</item>
+    </plurals>
+    <string name="time_yesterday">I går</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">För %1$d dag sedan</item>
+        <item quantity="other">För %1$d dagar sedan</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Om %1$d minut</item>
+        <item quantity="other">Om %1$d minuter</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Om %1$d timme</item>
+        <item quantity="other">Om %1$d timmar</item>
+    </plurals>
+    <string name="time_tomorrow">I morgon</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Om %1$d dag</item>
+        <item quantity="other">Om %1$d dagar</item>
+    </plurals>
     <string name="settings_title">Inställningar</string>
     <string name="settings_hero_title">Inget lämnar den här enheten</string>
     <string name="settings_hero_body">Kern har noll nätverksbehörigheter. Inga konton, ingen synkronisering, ingen analys, aldrig.</string>

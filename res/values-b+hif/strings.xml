@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Abhi</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit pahile</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d ghanta pahile</item>
+    </plurals>
+    <string name="time_yesterday">Kal</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d din pahile</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d minit me</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d ghanta me</item>
+    </plurals>
+    <string name="time_tomorrow">Bihaan</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d din me</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">Is device se kuch bahar nai jaata</string>
     <string name="settings_hero_body">Kern ko koi network permission nai hai. Koi account nai, koi sync nai, koi analytics nai, kabhi nai.</string>

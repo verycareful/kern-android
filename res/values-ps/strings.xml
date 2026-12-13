@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">اوس</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d دقیقه مخکې</item>
+        <item quantity="other">%1$d دقیقې مخکې</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ساعت مخکې</item>
+        <item quantity="other">%1$d ساعت مخکې</item>
+    </plurals>
+    <string name="time_yesterday">پرون</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d ورځ مخکې</item>
+        <item quantity="other">%1$d ورځې مخکې</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">په %1$d دقیقه کې</item>
+        <item quantity="other">په %1$d دقیقو کې</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">په %1$d ساعت کې</item>
+        <item quantity="other">په %1$d ساعتونو کې</item>
+    </plurals>
+    <string name="time_tomorrow">سبا</string>
+    <plurals name="time_in_days">
+        <item quantity="one">په %1$d ورځ کې</item>
+        <item quantity="other">په %1$d ورځو کې</item>
+    </plurals>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_hero_title">هېڅ شی له دې وسیلې نه وځي</string>
     <string name="settings_hero_body">Kern د شبکې هېڅ اجازه نه لري. هېڅ حساب نشته، هېڅ همغږي نشته، هېڅ تحلیل نشته، هېڅکله.</string>

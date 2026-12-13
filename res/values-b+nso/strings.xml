@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Bjale</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Motsotso wo %1$d wo o fetilego</item>
+        <item quantity="other">Metsotso ye %1$d ye e fetilego</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Iri ye %1$d ye e fetilego</item>
+        <item quantity="other">Diiri tše %1$d tše di fetilego</item>
+    </plurals>
+    <string name="time_yesterday">Maabane</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Letšatši le %1$d le le fetilego</item>
+        <item quantity="other">Matšatši a %1$d a a fetilego</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Ka morago ga motsotso wo %1$d</item>
+        <item quantity="other">Ka morago ga metsotso ye %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Ka morago ga iri ye %1$d</item>
+        <item quantity="other">Ka morago ga diiri tše %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Gosasa</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Ka morago ga letšatši le %1$d</item>
+        <item quantity="other">Ka morago ga matšatši a %1$d</item>
+    </plurals>
     <string name="settings_title">Dipeakanyo</string>
     <string name="settings_hero_title">Ga go selo seo se tlogelago sedirišwa se</string>
     <string name="settings_hero_body">Kern ga e na dithomelo tša netweke. Ga go diakhaonto, ga go tumelelano ya data, ga go manyaloso, le ka mohla.</string>

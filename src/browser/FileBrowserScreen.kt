@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -710,4 +711,4 @@ private fun prettySize(bytes: Long): String {
 
 @Composable
 private fun prettyDate(ms: Long): String =
-    RelativeTime.format(ms, System.currentTimeMillis(), LocalConfiguration.current.locales[0])
+    RelativeTime.format(ms, System.currentTimeMillis(), LocalResources.current, LocalConfiguration.current.locales[0])

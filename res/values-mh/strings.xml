@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Kiiō</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit ko remootļo̧k</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d awa ko remootļo̧k</item>
+    </plurals>
+    <string name="time_yesterday">Inne</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d raan ko remootļo̧k</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Ilo %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Ilo %1$d awa</item>
+    </plurals>
+    <string name="time_tomorrow">Ilju</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Ilo %1$d raan</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">Ejjeļo̧k men ej ilo̧k jen devais in</string>
     <string name="settings_hero_body">Kern ejjeļo̧k network permission. Ejjeļo̧k account, ejjeļo̧k sync, ejjeļo̧k analytics, ilo ien ekkar.</string>

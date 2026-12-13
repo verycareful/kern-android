@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Сега</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Пред %1$d минута</item>
+        <item quantity="other">Пред %1$d минути</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Пред %1$d час</item>
+        <item quantity="other">Пред %1$d часа</item>
+    </plurals>
+    <string name="time_yesterday">Вчера</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Пред %1$d ден</item>
+        <item quantity="other">Пред %1$d дена</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">За %1$d минута</item>
+        <item quantity="other">За %1$d минути</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">За %1$d час</item>
+        <item quantity="other">За %1$d часа</item>
+    </plurals>
+    <string name="time_tomorrow">Утре</string>
+    <plurals name="time_in_days">
+        <item quantity="one">За %1$d ден</item>
+        <item quantity="other">За %1$d дена</item>
+    </plurals>
     <string name="settings_title">Поставки</string>
     <string name="settings_hero_title">Ништо не го напушта овој уред</string>
     <string name="settings_hero_body">Kern нема никакви мрежни дозволи. Без сметки, без синхронизација, без аналитика, никогаш.</string>

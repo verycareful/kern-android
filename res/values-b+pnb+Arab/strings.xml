@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ہݨ</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d منٹ پہلاں</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d گھنٹے پہلاں</item>
+    </plurals>
+    <string name="time_yesterday">لنگھیا کل</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d دن پہلاں</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d منٹ وچ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d گھنٹیاں وچ</item>
+    </plurals>
+    <string name="time_tomorrow">آؤن والا کل</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d دناں وچ</item>
+    </plurals>
     <string name="settings_title">سیٹنگز</string>
     <string name="settings_hero_title">ایس ڈیوائس توں کجھ باہر نہیں جاندا</string>
     <string name="settings_hero_body">Kern نوں کوئی نیٹ ورک اجازت نہیں۔ کوئی اکاؤنٹ نہیں، کوئی سنک نہیں، کوئی اینالیٹکس نہیں، کدی وی نہیں۔</string>

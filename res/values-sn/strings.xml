@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Iye zvino</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Miniti %1$d yapfuura</item>
+        <item quantity="other">Maminitsi %1$d apfuura</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Awa %1$d rapfuura</item>
+        <item quantity="other">Maawa %1$d apfuura</item>
+    </plurals>
+    <string name="time_yesterday">Nezuro</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Zuva %1$d rapfuura</item>
+        <item quantity="other">Mazuva %1$d apfuura</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Muminiti %1$d</item>
+        <item quantity="other">Mumaminitsi %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Muawa %1$d</item>
+        <item quantity="other">Mumaawa %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Mangwana</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Muzuva %1$d</item>
+        <item quantity="other">Mumazuva %1$d</item>
+    </plurals>
     <string name="settings_title">Masettings</string>
     <string name="settings_hero_title">Hapana chinobuda pafoni iyi</string>
     <string name="settings_hero_body">Kern haina mvumo dzenetwork. Hapana maakaundi, hapana sync, hapana analytics, nekusingaperi.</string>

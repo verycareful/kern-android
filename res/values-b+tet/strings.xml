@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Agora</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minutu liubá</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d oras liubá</item>
+    </plurals>
+    <string name="time_yesterday">Horiseik</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d loron liubá</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Iha minutu %1$d nia laran</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Iha oras %1$d nia laran</item>
+    </plurals>
+    <string name="time_tomorrow">Aban</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Iha loron %1$d nia laran</item>
+    </plurals>
     <string name="settings_title">Konfigurasaun</string>
     <string name="settings_hero_title">Buat ida la sai husi aparelu ne\'e</string>
     <string name="settings_hero_body">Kern la iha lisensa rede. La iha konta, la iha sinkroniza, la iha análize, nunka.</string>

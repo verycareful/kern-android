@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Acum</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Acum %1$d minut</item>
+        <item quantity="few">Acum %1$d minute</item>
+        <item quantity="other">Acum %1$d de minute</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Acum %1$d oră</item>
+        <item quantity="few">Acum %1$d ore</item>
+        <item quantity="other">Acum %1$d de ore</item>
+    </plurals>
+    <string name="time_yesterday">Ieri</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Acum %1$d zi</item>
+        <item quantity="few">Acum %1$d zile</item>
+        <item quantity="other">Acum %1$d de zile</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Peste %1$d minut</item>
+        <item quantity="few">Peste %1$d minute</item>
+        <item quantity="other">Peste %1$d de minute</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Peste %1$d oră</item>
+        <item quantity="few">Peste %1$d ore</item>
+        <item quantity="other">Peste %1$d de ore</item>
+    </plurals>
+    <string name="time_tomorrow">Mâine</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Peste %1$d zi</item>
+        <item quantity="few">Peste %1$d zile</item>
+        <item quantity="other">Peste %1$d de zile</item>
+    </plurals>
     <string name="settings_title">Setări</string>
     <string name="settings_hero_title">Nimic nu părăsește acest dispozitiv</string>
     <string name="settings_hero_body">Kern nu are nicio permisiune de rețea. Fără conturi, fără sincronizare, fără analiză, niciodată.</string>

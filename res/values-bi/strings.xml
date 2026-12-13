@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Naoia</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit i pas</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d aoa i pas</item>
+    </plurals>
+    <string name="time_yesterday">Yestedei</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d dei i pas</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Long %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Long %1$d aoa</item>
+    </plurals>
+    <string name="time_tomorrow">Tumoro</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Long %1$d dei</item>
+    </plurals>
     <string name="settings_title">Seting</string>
     <string name="settings_hero_title">Nating i aot long divaes ia</string>
     <string name="settings_hero_body">Kern i nogat eni pemisen blong netwok. Nogat akaon, nogat sink, nogat analitik, nating.</string>

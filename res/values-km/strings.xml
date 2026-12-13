@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ឥឡូវ</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d នាទីមុន</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d ម៉ោងមុន</item>
+    </plurals>
+    <string name="time_yesterday">ម្សិលមិញ</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d ថ្ងៃមុន</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d នាទីទៀត</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d ម៉ោងទៀត</item>
+    </plurals>
+    <string name="time_tomorrow">ថ្ងៃស្អែក</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d ថ្ងៃទៀត</item>
+    </plurals>
     <string name="settings_title">ការកំណត់</string>
     <string name="settings_hero_title">គ្មានអ្វីចាកចេញពីឧបករណ៍នេះទេ</string>
     <string name="settings_hero_body">Kern គ្មានការអនុញ្ញាតបណ្ដាញអ្វីទាំងអស់។ គ្មានគណនី គ្មានការធ្វើសមកាលកម្ម គ្មានការវិភាគ មិនដែលមាន។</string>

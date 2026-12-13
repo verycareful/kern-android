@@ -228,6 +228,57 @@
     <string name="size_kb">%1$d ك.ب</string>
     <string name="size_mb">%1$.1f م.ب</string>
     <string name="size_gb">%1$.1f غ.ب</string>
+    <string name="time_now">الآن</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="zero">قبل %1$d دقيقة</item>
+        <item quantity="one">قبل دقيقة واحدة</item>
+        <item quantity="two">قبل دقيقتين</item>
+        <item quantity="few">قبل %1$d دقائق</item>
+        <item quantity="many">قبل %1$d دقيقة</item>
+        <item quantity="other">قبل %1$d دقيقة</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="zero">قبل %1$d ساعة</item>
+        <item quantity="one">قبل ساعة واحدة</item>
+        <item quantity="two">قبل ساعتين</item>
+        <item quantity="few">قبل %1$d ساعات</item>
+        <item quantity="many">قبل %1$d ساعة</item>
+        <item quantity="other">قبل %1$d ساعة</item>
+    </plurals>
+    <string name="time_yesterday">أمس</string>
+    <plurals name="time_days_ago">
+        <item quantity="zero">قبل %1$d يوم</item>
+        <item quantity="one">قبل يوم واحد</item>
+        <item quantity="two">قبل يومين</item>
+        <item quantity="few">قبل %1$d أيام</item>
+        <item quantity="many">قبل %1$d يومًا</item>
+        <item quantity="other">قبل %1$d يوم</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="zero">خلال %1$d دقيقة</item>
+        <item quantity="one">خلال دقيقة واحدة</item>
+        <item quantity="two">خلال دقيقتين</item>
+        <item quantity="few">خلال %1$d دقائق</item>
+        <item quantity="many">خلال %1$d دقيقة</item>
+        <item quantity="other">خلال %1$d دقيقة</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="zero">خلال %1$d ساعة</item>
+        <item quantity="one">خلال ساعة واحدة</item>
+        <item quantity="two">خلال ساعتين</item>
+        <item quantity="few">خلال %1$d ساعات</item>
+        <item quantity="many">خلال %1$d ساعة</item>
+        <item quantity="other">خلال %1$d ساعة</item>
+    </plurals>
+    <string name="time_tomorrow">غدًا</string>
+    <plurals name="time_in_days">
+        <item quantity="zero">خلال %1$d يوم</item>
+        <item quantity="one">خلال يوم واحد</item>
+        <item quantity="two">خلال يومين</item>
+        <item quantity="few">خلال %1$d أيام</item>
+        <item quantity="many">خلال %1$d يومًا</item>
+        <item quantity="other">خلال %1$d يوم</item>
+    </plurals>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_hero_title">لا شيء يغادر هذا الجهاز</string>
     <string name="settings_hero_body">ليس لدى Kern أي أذونات للشبكة. لا حسابات، ولا مزامنة، ولا تحليلات، أبدًا.</string>

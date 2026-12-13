@@ -216,6 +216,45 @@
     <string name="size_kb">%1$d kB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Teraz</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Pred %1$d minútou</item>
+        <item quantity="few">Pred %1$d minútami</item>
+        <item quantity="many">Pred %1$d minúty</item>
+        <item quantity="other">Pred %1$d minútami</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Pred %1$d hodinou</item>
+        <item quantity="few">Pred %1$d hodinami</item>
+        <item quantity="many">Pred %1$d hodiny</item>
+        <item quantity="other">Pred %1$d hodinami</item>
+    </plurals>
+    <string name="time_yesterday">Včera</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Pred %1$d dňom</item>
+        <item quantity="few">Pred %1$d dňami</item>
+        <item quantity="many">Pred %1$d dňa</item>
+        <item quantity="other">Pred %1$d dňami</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">O %1$d minútu</item>
+        <item quantity="few">O %1$d minúty</item>
+        <item quantity="many">O %1$d minúty</item>
+        <item quantity="other">O %1$d minút</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">O %1$d hodinu</item>
+        <item quantity="few">O %1$d hodiny</item>
+        <item quantity="many">O %1$d hodiny</item>
+        <item quantity="other">O %1$d hodín</item>
+    </plurals>
+    <string name="time_tomorrow">Zajtra</string>
+    <plurals name="time_in_days">
+        <item quantity="one">O %1$d deň</item>
+        <item quantity="few">O %1$d dni</item>
+        <item quantity="many">O %1$d dňa</item>
+        <item quantity="other">O %1$d dní</item>
+    </plurals>
     <string name="settings_title">Nastavenia</string>
     <string name="settings_hero_title">Nič neopúšťa toto zariadenie</string>
     <string name="settings_hero_body">Kern nemá žiadne sieťové povolenia. Žiadne účty, žiadna synchronizácia, žiadna analytika, nikdy.</string>

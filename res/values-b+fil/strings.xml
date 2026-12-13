@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ngayon</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minuto ang nakalipas</item>
+        <item quantity="other">%1$d minuto ang nakalipas</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d oras ang nakalipas</item>
+        <item quantity="other">%1$d oras ang nakalipas</item>
+    </plurals>
+    <string name="time_yesterday">Kahapon</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d araw ang nakalipas</item>
+        <item quantity="other">%1$d araw ang nakalipas</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Sa loob ng %1$d minuto</item>
+        <item quantity="other">Sa loob ng %1$d minuto</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Sa loob ng %1$d oras</item>
+        <item quantity="other">Sa loob ng %1$d oras</item>
+    </plurals>
+    <string name="time_tomorrow">Bukas</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Sa loob ng %1$d araw</item>
+        <item quantity="other">Sa loob ng %1$d araw</item>
+    </plurals>
     <string name="settings_title">Mga setting</string>
     <string name="settings_hero_title">Walang lumalabas sa device na ito</string>
     <string name="settings_hero_body">Walang pahintulot sa network ang Kern. Walang account, walang sync, walang analytics, kailanman.</string>

@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nu</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">For %1$d minut siden</item>
+        <item quantity="other">For %1$d minutter siden</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">For %1$d time siden</item>
+        <item quantity="other">For %1$d timer siden</item>
+    </plurals>
+    <string name="time_yesterday">I går</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">For %1$d dag siden</item>
+        <item quantity="other">For %1$d dage siden</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Om %1$d minut</item>
+        <item quantity="other">Om %1$d minutter</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Om %1$d time</item>
+        <item quantity="other">Om %1$d timer</item>
+    </plurals>
+    <string name="time_tomorrow">I morgen</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Om %1$d dag</item>
+        <item quantity="other">Om %1$d dage</item>
+    </plurals>
     <string name="settings_title">Indstillinger</string>
     <string name="settings_hero_title">Intet forlader denne enhed</string>
     <string name="settings_hero_body">Kern har ingen netværkstilladelser. Ingen konti, ingen synkronisering, ingen analyse, aldrig.</string>

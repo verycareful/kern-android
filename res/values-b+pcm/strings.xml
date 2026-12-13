@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Naw</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minit wey don pass</item>
+        <item quantity="other">%1$d minit wey don pass</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d hour wey don pass</item>
+        <item quantity="other">%1$d hour wey don pass</item>
+    </plurals>
+    <string name="time_yesterday">Yesterday</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d day wey don pass</item>
+        <item quantity="other">%1$d day wey don pass</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">For %1$d minit time</item>
+        <item quantity="other">For %1$d minit time</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">For %1$d hour time</item>
+        <item quantity="other">For %1$d hour time</item>
+    </plurals>
+    <string name="time_tomorrow">Tumoro</string>
+    <plurals name="time_in_days">
+        <item quantity="one">For %1$d day time</item>
+        <item quantity="other">For %1$d day time</item>
+    </plurals>
     <string name="settings_title">Settings</string>
     <string name="settings_hero_title">Nothing dey comot from dis phone</string>
     <string name="settings_hero_body">Kern no get any network permission. No account, no sync, no analytics, never.</string>

@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">現在</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d 分鐘前</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d 小時前</item>
+    </plurals>
+    <string name="time_yesterday">昨天</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d 天前</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d 分鐘後</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d 小時後</item>
+    </plurals>
+    <string name="time_tomorrow">明天</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d 天後</item>
+    </plurals>
     <string name="settings_title">設定</string>
     <string name="settings_hero_title">任何內容都不會離開這部裝置</string>
     <string name="settings_hero_body">Kern 沒有任何網路權限。沒有帳戶，沒有同步，沒有分析，永遠不會有。</string>

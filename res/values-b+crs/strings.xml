@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Aprezan</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minit pase</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d erdtan pase</item>
+    </plurals>
+    <string name="time_yesterday">Yer</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d zour pase</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Dan %1$d minit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Dan %1$d erdtan</item>
+    </plurals>
+    <string name="time_tomorrow">Demen</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Dan %1$d zour</item>
+    </plurals>
     <string name="settings_title">Paramet</string>
     <string name="settings_hero_title">Nanryen pa kit sa aparey</string>
     <string name="settings_hero_body">Kern napa okenn pèrmisyon rezo. Napa kont, napa sinkronizasyon, napa analiz, zame.</string>

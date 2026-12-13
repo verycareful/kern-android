@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d КБ</string>
     <string name="size_mb">%1$.1f МБ</string>
     <string name="size_gb">%1$.1f ГБ</string>
+    <string name="time_now">Азыр</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d мүнөт мурун</item>
+        <item quantity="other">%1$d мүнөт мурун</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d саат мурун</item>
+        <item quantity="other">%1$d саат мурун</item>
+    </plurals>
+    <string name="time_yesterday">Кечээ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d күн мурун</item>
+        <item quantity="other">%1$d күн мурун</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d мүнөттөн кийин</item>
+        <item quantity="other">%1$d мүнөттөн кийин</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d сааттан кийин</item>
+        <item quantity="other">%1$d сааттан кийин</item>
+    </plurals>
+    <string name="time_tomorrow">Эртең</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d күндөн кийин</item>
+        <item quantity="other">%1$d күндөн кийин</item>
+    </plurals>
     <string name="settings_title">Жөндөөлөр</string>
     <string name="settings_hero_title">Эч нерсе бул түзмөктөн чыкпайт</string>
     <string name="settings_hero_body">Kern колдонмосунда тармакка эч кандай уруксат жок. Аккаунттар жок, синхрондоо жок, аналитика жок, эч качан.</string>

@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ຕອນນີ້</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d ນາທີກ່ອນ</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d ຊົ່ວໂມງກ່ອນ</item>
+    </plurals>
+    <string name="time_yesterday">ມື້ວານ</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d ມື້ກ່ອນ</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">ໃນອີກ %1$d ນາທີ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">ໃນອີກ %1$d ຊົ່ວໂມງ</item>
+    </plurals>
+    <string name="time_tomorrow">ມື້ອື່ນ</string>
+    <plurals name="time_in_days">
+        <item quantity="other">ໃນອີກ %1$d ມື້</item>
+    </plurals>
     <string name="settings_title">ການຕັ້ງຄ່າ</string>
     <string name="settings_hero_title">ບໍ່ມີຫຍັງອອກຈາກອຸປະກອນນີ້</string>
     <string name="settings_hero_body">Kern ບໍ່ມີການອະນຸຍາດເຄືອຂ່າຍເລີຍ. ບໍ່ມີບັນຊີ, ບໍ່ມີການຊິງຄ໌, ບໍ່ມີການວິເຄາະ, ຕະຫຼອດໄປ.</string>

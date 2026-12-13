@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Jaanong</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Motsotso o %1$d o o fetileng</item>
+        <item quantity="other">Metsotso e %1$d e e fetileng</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Ura e %1$d e e fetileng</item>
+        <item quantity="other">Diura di %1$d tse di fetileng</item>
+    </plurals>
+    <string name="time_yesterday">Maabane</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Letsatsi le %1$d le le fetileng</item>
+        <item quantity="other">Malatsi a %1$d a a fetileng</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Morago ga motsotso o %1$d</item>
+        <item quantity="other">Morago ga metsotso e %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Morago ga ura e %1$d</item>
+        <item quantity="other">Morago ga diura di %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Kamoso</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Morago ga letsatsi le %1$d</item>
+        <item quantity="other">Morago ga malatsi a %1$d</item>
+    </plurals>
     <string name="settings_title">Dipeakanyo</string>
     <string name="settings_hero_title">Ga go na sepe se se tswang mo sedirisweng seno</string>
     <string name="settings_hero_body">Kern ga e na ditetla tsa neteweke. Ga go na diakhaonto, go tsamaelanya, kgotsa tshekatsheko, le ka motlha.</string>

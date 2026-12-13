@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ko\'ág̃a</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Ohasa %1$d aravo\'i</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Ohasa %1$d aravo</item>
+    </plurals>
+    <string name="time_yesterday">Kuehe</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Ohasa %1$d ára</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d aravo\'i rire</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d aravo rire</item>
+    </plurals>
+    <string name="time_tomorrow">Ko\'ẽrõ</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d ára rire</item>
+    </plurals>
     <string name="settings_title">Ñemohenda</string>
     <string name="settings_hero_title">Mba\'eve ndosẽi ko aparatogui</string>
     <string name="settings_hero_body">Kern ndorekói permiso ñandutírã. Ndaipóri cuenta, ndaipóri sincronización, ndaipóri análisis, araka\'eve.</string>

@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Sisan</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Miniti %1$d tɛmɛnen</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Lɛrɛ %1$d tɛmɛnen</item>
+    </plurals>
+    <string name="time_yesterday">Kunu</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Tile %1$d tɛmɛnen</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Miniti %1$d kɔfɛ</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Lɛrɛ %1$d kɔfɛ</item>
+    </plurals>
+    <string name="time_tomorrow">Sini</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Tile %1$d kɔfɛ</item>
+    </plurals>
     <string name="settings_title">Labɛnw</string>
     <string name="settings_hero_title">Foyi tɛ bɔ nin telefɔni na</string>
     <string name="settings_hero_body">Kern t\'a la rezo sɛnɛ si. Jate si tɛ, jɛɲɔgɔnya si tɛ, tinɛ si tɛ, abada.</string>

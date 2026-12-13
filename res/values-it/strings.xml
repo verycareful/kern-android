@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Ora</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d minuto fa</item>
+        <item quantity="many">%1$d minuti fa</item>
+        <item quantity="other">%1$d minuti fa</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d ora fa</item>
+        <item quantity="many">%1$d ore fa</item>
+        <item quantity="other">%1$d ore fa</item>
+    </plurals>
+    <string name="time_yesterday">Ieri</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d giorno fa</item>
+        <item quantity="many">%1$d giorni fa</item>
+        <item quantity="other">%1$d giorni fa</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Tra %1$d minuto</item>
+        <item quantity="many">Tra %1$d minuti</item>
+        <item quantity="other">Tra %1$d minuti</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Tra %1$d ora</item>
+        <item quantity="many">Tra %1$d ore</item>
+        <item quantity="other">Tra %1$d ore</item>
+    </plurals>
+    <string name="time_tomorrow">Domani</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Tra %1$d giorno</item>
+        <item quantity="many">Tra %1$d giorni</item>
+        <item quantity="other">Tra %1$d giorni</item>
+    </plurals>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_hero_title">Niente lascia questo dispositivo</string>
     <string name="settings_hero_body">Kern non ha alcun permesso di rete. Nessun account, nessuna sincronizzazione, nessuna analisi, mai.</string>

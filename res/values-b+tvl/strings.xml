@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Nei</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d minute ko oti</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d itula ko oti</item>
+    </plurals>
+    <string name="time_yesterday">Ananafi</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d aso ko oti</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">I te %1$d minute</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">I te %1$d itula</item>
+    </plurals>
+    <string name="time_tomorrow">Taeao</string>
+    <plurals name="time_in_days">
+        <item quantity="other">I te %1$d aso</item>
+    </plurals>
     <string name="settings_title">Seti</string>
     <string name="settings_hero_title">Se mea e alu mai te telefoni tenei</string>
     <string name="settings_hero_body">Kern e se iai ana faataga netiueka. Se akaunu, fakamaopoopo, io fakatotolo, e tumau.</string>

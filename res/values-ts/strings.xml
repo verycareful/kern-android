@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Sweswi</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Minete wa %1$d lowu hundzeke</item>
+        <item quantity="other">Timinete ta %1$d leti hundzeke</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Awara ya %1$d leyi hundzeke</item>
+        <item quantity="other">Tiawara ta %1$d leti hundzeke</item>
+    </plurals>
+    <string name="time_yesterday">Tolo</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Siku ra %1$d leri hundzeke</item>
+        <item quantity="other">Masiku ya %1$d lama hundzeke</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Endzhaku ka minete wa %1$d</item>
+        <item quantity="other">Endzhaku ka timinete ta %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Endzhaku ka awara ya %1$d</item>
+        <item quantity="other">Endzhaku ka tiawara ta %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Mundzuku</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Endzhaku ka siku ra %1$d</item>
+        <item quantity="other">Endzhaku ka masiku ya %1$d</item>
+    </plurals>
     <string name="settings_title">Masetingi</string>
     <string name="settings_hero_title">A ku na nchumu lowu huma eka foni leyi</string>
     <string name="settings_hero_body">Kern a yi na mpfumelelo wa netiweki. A ku na tiakhawunti, ku fambisana, kumbe ku kambisisa, nikatsongo.</string>

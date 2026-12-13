@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ایندی</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d دقیقه اؤنجه</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d ساعات اؤنجه</item>
+    </plurals>
+    <string name="time_yesterday">دونن</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d گون اؤنجه</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">%1$d دقیقه سونرا</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">%1$d ساعات سونرا</item>
+    </plurals>
+    <string name="time_tomorrow">صاباح</string>
+    <plurals name="time_in_days">
+        <item quantity="other">%1$d گون سونرا</item>
+    </plurals>
     <string name="settings_title">تنظیملر</string>
     <string name="settings_hero_title">هئچ نه بو دستگاهدان چیخمیر</string>
     <string name="settings_hero_body">Kern-ین هئچ بیر شبکه ایجازه‌سی یوخدور. حساب یوخ، همگام‌سازی یوخ، آنالیتیک یوخ، هئچ واخت.</string>

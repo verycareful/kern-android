@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Manje</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Emizuzwini engu-%1$d edlule</item>
+        <item quantity="other">Emizuzwini engu-%1$d edlule</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Emahoreni angu-%1$d edlule</item>
+        <item quantity="other">Emahoreni angu-%1$d edlule</item>
+    </plurals>
+    <string name="time_yesterday">Izolo</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Ezinsukwini ezingu-%1$d ezedlule</item>
+        <item quantity="other">Ezinsukwini ezingu-%1$d ezedlule</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Emizuzwini engu-%1$d</item>
+        <item quantity="other">Emizuzwini engu-%1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Emahoreni angu-%1$d</item>
+        <item quantity="other">Emahoreni angu-%1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Kusasa</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Ezinsukwini ezingu-%1$d</item>
+        <item quantity="other">Ezinsukwini ezingu-%1$d</item>
+    </plurals>
     <string name="settings_title">Izilungiselelo</string>
     <string name="settings_hero_title">Akukho okushiya le divayisi</string>
     <string name="settings_hero_body">I-Kern ayinazo izimvume zenethiwekhi. Azikho ama-akhawunti, ukuvumelanisa, noma ukuhlaziya, akusoze kwenzeka.</string>

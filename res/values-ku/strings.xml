@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Niha</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Berî %1$d deqeyê</item>
+        <item quantity="other">Berî %1$d deqeyan</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Berî %1$d saetê</item>
+        <item quantity="other">Berî %1$d saetan</item>
+    </plurals>
+    <string name="time_yesterday">Duh</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">Berî %1$d rojê</item>
+        <item quantity="other">Berî %1$d rojan</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">Piştî %1$d deqeyê</item>
+        <item quantity="other">Piştî %1$d deqeyan</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">Piştî %1$d saetê</item>
+        <item quantity="other">Piştî %1$d saetan</item>
+    </plurals>
+    <string name="time_tomorrow">Sibê</string>
+    <plurals name="time_in_days">
+        <item quantity="one">Piştî %1$d rojê</item>
+        <item quantity="other">Piştî %1$d rojan</item>
+    </plurals>
     <string name="settings_title">Mîheng</string>
     <string name="settings_hero_title">Tu tişt ji vê amûrê dernakeve</string>
     <string name="settings_hero_body">Kern tu destûrên torê nîne. Ne hesab, ne senkronîzasyon, ne analîtîk, tu carî.</string>

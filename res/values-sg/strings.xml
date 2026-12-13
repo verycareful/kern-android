@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Fadeso</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">Miniti %1$d so ahon</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">Ngbonga %1$d so ahon</item>
+    </plurals>
+    <string name="time_yesterday">Bîrï</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">Lâ %1$d so ahon</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Na yâ ti miniti %1$d</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Na yâ ti ngbonga %1$d</item>
+    </plurals>
+    <string name="time_tomorrow">Kêkerêke</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Na yâ ti lâ %1$d</item>
+    </plurals>
     <string name="settings_title">Paramètre</string>
     <string name="settings_hero_title">Yê oko ayeke sö na mashini so pëpe</string>
     <string name="settings_hero_body">Kern ayeke na permission tî réseau pëpe. Compte ayeke pëpe, synchronisation ayeke pëpe, analyse ayeke pëpe, lâ oko pëpe.</string>

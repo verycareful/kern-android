@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">ابھی</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%1$d منٹ پہلے</item>
+        <item quantity="other">%1$d منٹ پہلے</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%1$d گھنٹہ پہلے</item>
+        <item quantity="other">%1$d گھنٹے پہلے</item>
+    </plurals>
+    <string name="time_yesterday">گزشتہ کل</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">%1$d دن پہلے</item>
+        <item quantity="other">%1$d دن پہلے</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">%1$d منٹ میں</item>
+        <item quantity="other">%1$d منٹ میں</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">%1$d گھنٹہ میں</item>
+        <item quantity="other">%1$d گھنٹے میں</item>
+    </plurals>
+    <string name="time_tomorrow">آئندہ کل</string>
+    <plurals name="time_in_days">
+        <item quantity="one">%1$d دن میں</item>
+        <item quantity="other">%1$d دن میں</item>
+    </plurals>
     <string name="settings_title">ترتیبات</string>
     <string name="settings_hero_title">اس آلے سے کچھ باہر نہیں جاتا</string>
     <string name="settings_hero_body">Kern کے پاس نیٹ ورک کی کوئی اجازت نہیں۔ کوئی اکاؤنٹ نہیں، کوئی ہم آہنگی نہیں، کوئی تجزیات نہیں، کبھی نہیں۔</string>

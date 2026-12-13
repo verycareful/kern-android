@@ -210,6 +210,39 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Tagad</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="zero">Pirms %1$d minūtēm</item>
+        <item quantity="one">Pirms %1$d minūtes</item>
+        <item quantity="other">Pirms %1$d minūtēm</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="zero">Pirms %1$d stundām</item>
+        <item quantity="one">Pirms %1$d stundas</item>
+        <item quantity="other">Pirms %1$d stundām</item>
+    </plurals>
+    <string name="time_yesterday">Vakar</string>
+    <plurals name="time_days_ago">
+        <item quantity="zero">Pirms %1$d dienām</item>
+        <item quantity="one">Pirms %1$d dienas</item>
+        <item quantity="other">Pirms %1$d dienām</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="zero">Pēc %1$d minūtēm</item>
+        <item quantity="one">Pēc %1$d minūtes</item>
+        <item quantity="other">Pēc %1$d minūtēm</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="zero">Pēc %1$d stundām</item>
+        <item quantity="one">Pēc %1$d stundas</item>
+        <item quantity="other">Pēc %1$d stundām</item>
+    </plurals>
+    <string name="time_tomorrow">Rīt</string>
+    <plurals name="time_in_days">
+        <item quantity="zero">Pēc %1$d dienām</item>
+        <item quantity="one">Pēc %1$d dienas</item>
+        <item quantity="other">Pēc %1$d dienām</item>
+    </plurals>
     <string name="settings_title">Iestatījumi</string>
     <string name="settings_hero_title">Nekas neizkļūst no šīs ierīces</string>
     <string name="settings_hero_body">Kern nav nevienas tīkla atļaujas. Nekādu kontu, nekādas sinhronizācijas, nekādas analītikas, nekad.</string>

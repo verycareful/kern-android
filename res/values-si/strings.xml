@@ -204,6 +204,33 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">දැන්</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">මිනිත්තු %1$d කට පෙර</item>
+        <item quantity="other">මිනිත්තු %1$d කට පෙර</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">පැය %1$d කට පෙර</item>
+        <item quantity="other">පැය %1$d කට පෙර</item>
+    </plurals>
+    <string name="time_yesterday">ඊයේ</string>
+    <plurals name="time_days_ago">
+        <item quantity="one">දින %1$d කට පෙර</item>
+        <item quantity="other">දින %1$d කට පෙර</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="one">මිනිත්තු %1$d කින්</item>
+        <item quantity="other">මිනිත්තු %1$d කින්</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="one">පැය %1$d කින්</item>
+        <item quantity="other">පැය %1$d කින්</item>
+    </plurals>
+    <string name="time_tomorrow">හෙට</string>
+    <plurals name="time_in_days">
+        <item quantity="one">දින %1$d කින්</item>
+        <item quantity="other">දින %1$d කින්</item>
+    </plurals>
     <string name="settings_title">සැකසීම්</string>
     <string name="settings_hero_title">මෙම උපාංගයෙන් කිසිවක් පිටතට නොයයි</string>
     <string name="settings_hero_body">Kern ට කිසිදු ජාල අවසරයක් නැත. ගිණුම් නැත, සමමුහුර්ත කිරීම නැත, විශ්ලේෂණ නැත, කිසිදා නැත.</string>

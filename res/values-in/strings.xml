@@ -198,6 +198,27 @@
     <string name="size_kb">%1$d KB</string>
     <string name="size_mb">%1$.1f MB</string>
     <string name="size_gb">%1$.1f GB</string>
+    <string name="time_now">Sekarang</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%1$d menit yang lalu</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%1$d jam yang lalu</item>
+    </plurals>
+    <string name="time_yesterday">Kemarin</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%1$d hari yang lalu</item>
+    </plurals>
+    <plurals name="time_in_minutes">
+        <item quantity="other">Dalam %1$d menit</item>
+    </plurals>
+    <plurals name="time_in_hours">
+        <item quantity="other">Dalam %1$d jam</item>
+    </plurals>
+    <string name="time_tomorrow">Besok</string>
+    <plurals name="time_in_days">
+        <item quantity="other">Dalam %1$d hari</item>
+    </plurals>
     <string name="settings_title">Pengaturan</string>
     <string name="settings_hero_title">Tidak ada yang keluar dari perangkat ini</string>
     <string name="settings_hero_body">Kern tidak memiliki izin jaringan sama sekali. Tanpa akun, tanpa sinkronisasi, tanpa analitik, selamanya.</string>
