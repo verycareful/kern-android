@@ -15,6 +15,9 @@ captures/
 *.kotlin_module
 .kotlin/
 
+# Python
+__pycache__/
+
 # NDK / Rust build artifacts
 *.so
 *.a
