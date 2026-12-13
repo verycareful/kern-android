@@ -63,7 +63,7 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.0.2.31"
+internal const val APP_VERSION = "0.2.0.2.32"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
 
@@ -81,7 +81,7 @@ private val HeroTitleSize = 15.5.sp
 @Composable
 fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Modifier = Modifier) {
     val colors = KernTheme.colors
-    val language = AppLocale.current(LocalContext.current)
+    val language = AppLocale.picked(LocalContext.current)
     val uiLocale = LocalConfiguration.current.locales[0]
     val settings = LocalKernSettings.current
     var showLicense by remember { mutableStateOf(false) }

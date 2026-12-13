@@ -29,6 +29,8 @@ Each language's text is in `res/values-<qualifier>/strings.xml`, where the quali
 
 A variant has a folder of its own only for the keys whose text differs from its language; Android falls back to the language's folder for the rest.
 
+A variant whose language code differs from its language's (Tosk `als` under Albanian `sq`) is applied as the language, since Android picks folders by that code. The choice is stored as picked, so the language list ticks the variant, and it is mapped each time it is read (`AppLocale`).
+
 ## What the validator checks
 
 `TranslationValidatorTest` holds every translated folder to the English one, so a translation that Android would build but show wrongly fails a unit test. It refuses:

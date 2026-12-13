@@ -706,6 +706,26 @@ class WordDocumentTest {
     }
 
     @Test
+    fun addedRows_carryNoRangeMarkerOfTheirNeighbour() {
+        // Every marker that opens or closes a range by id: between the cells and inside one.
+        val between = "<w:bookmarkStart w:id=\"1\" w:name=\"a\"/><w:commentRangeStart w:id=\"2\"/><w:permStart w:id=\"3\"/>"
+        val closing = "<w:bookmarkEnd w:id=\"1\"/><w:commentRangeEnd w:id=\"2\"/><w:permEnd w:id=\"3\"/>"
+        val inside = "<w:moveFromRangeStart w:id=\"4\" w:author=\"a\" w:name=\"m\"/>${para("x")}<w:moveFromRangeEnd w:id=\"4\"/>" +
+            "<w:customXmlInsRangeStart w:id=\"5\" w:author=\"a\"/><w:customXmlInsRangeEnd w:id=\"5\"/>"
+        val row = "<w:tr>$between${cell(inside)}$closing${cell(para("y"))}</w:tr>"
+        val original = docx("<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>$row</w:tbl>")
+        val markers = Regex("<w:[A-Za-z]*(?:bookmark|Range|perm)[A-Za-z]* [^>]*>")
+        fun found(bytes: ByteArray) = markers.findAll(body(bytes)).map { it.value }.toList()
+        val before = found(original)
+        assertEquals(10, before.size)
+        for (at in 0..1) {
+            val saved = saveTable(original) { it.insertRow(at).setCell(at, 0, "new") }
+            assertEquals(body(saved), before, found(saved))
+            assertEquals(2, table(saved).rows.size)
+        }
+    }
+
+    @Test
     fun addedRowsAndCells_carryNoTrackedChangeOfTheirNeighbour() {
         val row = "<w:tr><w:trPr><w:del $change/></w:trPr><w:tc><w:tcPr><w:cellDel $change/></w:tcPr>" +
             "<w:p><w:pPr><w:rPr><w:del $change/></w:rPr><w:pPrChange $change><w:pPr/></w:pPrChange></w:pPr>" +

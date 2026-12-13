@@ -29,8 +29,8 @@ class LanguagePickerModelTest {
     private fun settingsName(tag: String) =
         chosenLanguageName(tag, ::likely, countryNames = { region, _ -> countries[region] ?: listOf(region, "") })
 
-    private fun state(query: String = "", current: String = AppLocale.SYSTEM_DEFAULT, toggled: Set<String> = emptySet()) =
-        model().state(query, current, toggled)
+    private fun state(query: String = "", picked: String = AppLocale.SYSTEM_DEFAULT, toggled: Set<String> = emptySet()) =
+        model().state(query, picked, toggled)
 
     private fun LanguagePickerState.entry(tag: String) = entries.single { it.option.tag == tag }
 
@@ -61,7 +61,7 @@ class LanguagePickerModelTest {
 
     @Test
     fun `the chosen language is the only one ticked`() {
-        val state = state(current = "ta")
+        val state = state(picked = "ta")
         assertEquals(listOf("ta"), state.selectedTags())
         assertFalse(state.systemDefaultSelected)
         assertFalse(state.entry("ta").expanded)
@@ -69,14 +69,24 @@ class LanguagePickerModelTest {
 
     @Test
     fun `a chosen variant is ticked and its language opens to show it`() {
-        val state = state(current = "en-GB")
+        val state = state(picked = "en-GB")
         assertEquals(listOf("en-GB"), state.selectedTags())
         assertTrue(state.entry("en").expanded)
     }
 
     @Test
+    fun `a variant applied as its base is the one ticked`() {
+        for ((picked, base) in listOf("als" to "sq", "als-AL" to "sq", "hyw" to "hy")) {
+            val state = state(picked = picked)
+            assertEquals(picked, listOf(picked.substringBefore('-')), state.selectedTags())
+            assertTrue(picked, state.entry(base).expanded)
+            assertEquals(picked, null, state.unlisted)
+        }
+    }
+
+    @Test
     fun `a country picked on the system screen ticks its language`() {
-        val state = state(current = "sq-AL")
+        val state = state(picked = "sq-AL")
         assertEquals(listOf("sq"), state.selectedTags())
         assertNull(state.unlisted)
         assertFalse(state.systemDefaultSelected)
@@ -85,7 +95,7 @@ class LanguagePickerModelTest {
     @Test
     fun `a stored tag no entry stands for is shown as it is and nothing else is ticked`() {
         for (tag in listOf("uz-Arab", "xx")) {
-            val state = state(current = tag)
+            val state = state(picked = tag)
             assertEquals(tag, state.unlisted)
             assertEquals(tag, emptyList<String>(), state.selectedTags())
             assertFalse(state.systemDefaultSelected)
@@ -101,7 +111,7 @@ class LanguagePickerModelTest {
 
     @Test
     fun `an unlisted tag is not part of search results`() {
-        assertNull(state(query = "german", current = "xx").unlisted)
+        assertNull(state(query = "german", picked = "xx").unlisted)
     }
 
     @Test
@@ -124,7 +134,7 @@ class LanguagePickerModelTest {
     @Test
     fun `tapping the arrow opens a closed language and closes an open one`() {
         assertTrue(state(toggled = setOf("de")).entry("de").expanded)
-        assertFalse(state(current = "en-GB", toggled = setOf("en")).entry("en").expanded)
+        assertFalse(state(picked = "en-GB", toggled = setOf("en")).entry("en").expanded)
     }
 
     @Test
@@ -175,6 +185,12 @@ class LanguagePickerModelTest {
         assertEquals("Deutsch", settingsName("de"))
         assertEquals("English (United Kingdom)", settingsName("en-GB"))
         assertEquals("Tok Pisin", settingsName("tpi"))
+    }
+
+    @Test
+    fun `the settings row names a variant applied as its base`() {
+        assertEquals("Albanian (Tosk)", settingsName("als"))
+        assertEquals("Albanian (Tosk) · Shqipëri", settingsName("als-AL"))
     }
 
     @Test

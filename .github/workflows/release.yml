@@ -86,6 +86,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    # One publish at a time: a later one waits and a running one is not cancelled. The group
+    # sits on this job, not on the workflow, because only one run waits per group: a run that
+    # publishes nothing must not take that place from one that does.
+    concurrency:
+      group: release
+      cancel-in-progress: false
     env:
       TAG: ${{ needs.plan.outputs.tag }}
       SINCE: ${{ needs.plan.outputs.since }}

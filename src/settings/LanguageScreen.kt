@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.kern.R
 import dev.kern.i18n.AppLocale
-import dev.kern.i18n.Languages
 import dev.kern.i18n.likelyScript
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
@@ -70,11 +69,11 @@ fun LanguageScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var toggled by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     // Held here because the system does not restart the Activity when the new choice resolves to
     // the locale already in use, and the tick still has to move.
-    var current by remember { mutableStateOf(AppLocale.current(context)) }
-    val state = model.state(query, current, toggled.toSet())
+    var picked by remember { mutableStateOf(AppLocale.picked(context)) }
+    val state = model.state(query, picked, toggled.toSet())
     val choose: (String) -> Unit = { tag ->
         AppLocale.set(context.activity(), tag)
-        current = Languages.find(tag)?.appliedTag(tag) ?: tag
+        picked = tag
     }
 
     Column(modifier.fillMaxSize().background(colors.bg).statusBarsPadding().navigationBarsPadding().imePadding()) {

@@ -205,6 +205,21 @@ class AppLocaleInstrumentedTest {
     }
 
     @Test
+    fun a_variant_applied_as_its_base_is_kept_as_picked() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { AppLocale.set(it, "als") }
+            waitFor("the choice to keep als") { AppLocale.picked(target) == "als" }
+        }
+        assertEquals("sq", AppLocale.current(target))
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity {
+                assertEquals("sq", it.resources.configuration.locales[0].toLanguageTag())
+                assertEquals("sq", Locale.getDefault().toLanguageTag())
+            }
+        }
+    }
+
+    @Test
     fun the_platform_applies_the_language_through_the_path_of_its_version() {
         val perAppApi = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->

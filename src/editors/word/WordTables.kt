@@ -17,6 +17,14 @@ internal object WordTables {
         "trPrChange", "tcPrChange", "pPrChange", "rPrChange",
     )
 
+    /** The elements that open or close a range by id, which a copy would give to a second range. */
+    private val RANGE_MARKERS = listOf(
+        "bookmarkStart", "bookmarkEnd", "commentRangeStart", "commentRangeEnd", "permStart", "permEnd",
+        "moveFromRangeStart", "moveFromRangeEnd", "moveToRangeStart", "moveToRangeEnd",
+        "customXmlInsRangeStart", "customXmlInsRangeEnd", "customXmlDelRangeStart", "customXmlDelRangeEnd",
+        "customXmlMoveFromRangeStart", "customXmlMoveFromRangeEnd", "customXmlMoveToRangeStart", "customXmlMoveToRangeEnd",
+    )
+
     fun read(table: Element, direction: WordDirection): WordDocument.TableBlock {
         val rows = rowsOf(table).map { cellsOf(it) }
         val columns = gridOf(table).size
@@ -148,16 +156,17 @@ internal object WordTables {
         // A copy of a heading row is an ordinary row.
         WordXml.child(row, "trPr")?.let { properties -> WordXml.child(properties, "tblHeader")?.let(WordXml::remove) }
         row.removeAttributeNS(W14, "textId")
-        WordXml.child(row, "trPr")?.let(::removeTrackedChanges)
+        WordXml.child(row, "trPr")?.let { removeAll(it, TRACKED) }
+        removeAll(row, RANGE_MARKERS)
         val own = cellsOf(row)
         replace(row, own, List(width) { blankCell(own[it.coerceAtMost(own.lastIndex)]) })
         return row
     }
 
-    /** A copy takes the formatting, not the record of who changed the original. */
-    private fun removeTrackedChanges(element: Element) {
+    /** Removes every element under [element] that has one of [names]. */
+    private fun removeAll(element: Element, names: List<String>) {
         for (child in WordXml.elements(element)) {
-            if (TRACKED.any { WordXml.isWord(child, it) }) element.removeChild(child) else removeTrackedChanges(child)
+            if (names.any { WordXml.isWord(child, it) }) element.removeChild(child) else removeAll(child, names)
         }
     }
 
@@ -178,7 +187,8 @@ internal object WordTables {
             run.appendChild(properties.cloneNode(true))
             paragraph.appendChild(run)
         }
-        removeTrackedChanges(cell)
+        // A copy takes the formatting, not the record of who changed the original.
+        removeAll(cell, TRACKED)
         return cell
     }
 }

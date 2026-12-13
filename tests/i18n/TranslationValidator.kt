@@ -348,7 +348,6 @@ internal class TranslationValidator(
         private val PERCENT = Regex("%%|%\\d+\\$(\\.\\d+)?[sdf]|%(\\.\\d+)?[sdf]|%")
         private val HEX4 = Regex("[0-9a-fA-F]{4}")
 
-        /** The characters a backslash escapes in an Android string, `u` aside. */
         /** The strings only some languages need: the notices about a translation's confidence. */
         val TIERED_KEYS: Map<String, ReviewTier> = mapOf(
             "language_low_confidence_note" to ReviewTier.LOW_CONFIDENCE,
@@ -358,6 +357,7 @@ internal class TranslationValidator(
             "low_confidence_english" to ReviewTier.LOWEST_CONFIDENCE,
         )
 
+        /** The characters a backslash escapes in an Android string, `u` aside. */
         private const val ESCAPED = "'\"\\@?nt"
 
         /** The only two or three letter qualifier that is not a language. */

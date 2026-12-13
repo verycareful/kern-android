@@ -24,7 +24,8 @@ import java.util.Locale
 /**
  * The first-launch question for a phone set to a language whose translation is the least
  * trustworthy: keep it, or use English. Each text shows in English first and then in the
- * language itself, so a person who reads only one of them is still asked.
+ * language itself, so a person who reads only one of them is still asked. Each calls the language
+ * by the name its reader knows: the English name in the English text, its own name in its own.
  */
 @Composable
 internal fun LowConfidenceDialog(language: Language, onKeep: () -> Unit, onUseEnglish: () -> Unit) {
@@ -38,13 +39,13 @@ internal fun LowConfidenceDialog(language: Language, onKeep: () -> Unit, onUseEn
         containerColor = colors.surface,
         title = {
             Column {
-                Text(english.getString(R.string.low_confidence_title, name))
+                Text(english.getString(R.string.low_confidence_title, language.englishName))
                 Text(stringResource(R.string.low_confidence_title, name), modifier = Modifier.padding(top = 4.dp))
             }
         },
         text = {
             Column {
-                Text(english.getString(R.string.low_confidence_body, name), style = KernType.body, color = colors.text)
+                Text(english.getString(R.string.low_confidence_body, language.englishName), style = KernType.body, color = colors.text)
                 Text(
                     stringResource(R.string.low_confidence_body, name),
                     style = KernType.body,
@@ -57,7 +58,7 @@ internal fun LowConfidenceDialog(language: Language, onKeep: () -> Unit, onUseEn
             Column(Modifier.fillMaxWidth()) {
                 DialogChoice(
                     own = stringResource(R.string.low_confidence_keep, name),
-                    english = english.getString(R.string.low_confidence_keep, name),
+                    english = english.getString(R.string.low_confidence_keep, language.englishName),
                     onClick = onKeep,
                 )
                 DialogChoice(

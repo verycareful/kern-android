@@ -18,6 +18,9 @@ class RegionPickInstrumentedTest {
     fun stored_tags_tick_the_language_they_belong_to() {
         val expected = mapOf(
             "sq-AL" to "sq",
+            "als-AL" to "als",
+            "tl-PH" to "tl",
+            "qwh-PE" to "qwh",
             "de-LU" to "de",
             "af-NA" to "af",
             "zh-Hant-HK" to "zh-Hant",

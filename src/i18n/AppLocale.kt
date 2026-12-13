@@ -20,9 +20,9 @@ import androidx.annotation.RequiresApi
  * the phone's own, so the app would keep reading its default text and its left to right layout.
  * An empty tag means the language of the phone.
  *
- * The system's screen stores whichever listed tag was picked there, including a variant the app
- * has to apply as its base (see [Language.appliedTag]), so the mapping is made every time the
- * choice is read. The stored value itself is left as picked. A tag the app does not list keeps its
+ * What is kept is the tag as picked, here or on the system's screen, including a variant the app
+ * has to apply as its base (see [Language.appliedTag]). The picker ticks that pick, and the
+ * mapping to the applied tag is made every time the choice is read. A tag the app does not list keeps its
  * country when applied, under the base's language code where that differs (see
  * [Languages.underBaseCode]). One can come from the system's screen, which offers countries of its
  * own under a listed language (`sq-AL`), as well as from a tool or an older list.
@@ -39,9 +39,12 @@ object AppLocale {
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
     private fun hasSystemPerAppLocale(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
+    /** The tag as picked, or [SYSTEM_DEFAULT]: a variant stays the variant. */
+    fun picked(context: Context): String = if (hasSystemPerAppLocale()) systemTag(context) else storedTag(context)
+
     /** The applied tag of the language in use, or [SYSTEM_DEFAULT]. */
     fun current(context: Context): String {
-        val stored = if (hasSystemPerAppLocale()) systemTag(context) else storedTag(context)
+        val stored = picked(context)
         return Languages.find(stored)?.appliedTag(stored) ?: Languages.underBaseCode(stored)
     }
 
@@ -52,12 +55,12 @@ object AppLocale {
      * @throws IllegalArgumentException if [chosen] is not in [Languages].
      */
     fun set(activity: Activity, chosen: String) {
-        val tag = applied(chosen)
-        if (tag == current(activity)) return
+        require(chosen == SYSTEM_DEFAULT || Languages.find(chosen) != null) { "Not a language the app offers: $chosen" }
+        if (chosen == picked(activity)) return
         if (hasSystemPerAppLocale()) {
-            localeManager(activity).applicationLocales = LocaleList.forLanguageTags(tag)
+            localeManager(activity).applicationLocales = LocaleList.forLanguageTags(chosen)
         } else {
-            preferences(activity).edit().putString(KEY_TAG, tag).commit()
+            preferences(activity).edit().putString(KEY_TAG, chosen).commit()
             activity.recreate()
         }
     }
@@ -112,12 +115,6 @@ object AppLocale {
             localeManager(context).applicationLocales = LocaleList.forLanguageTags(stored)
         }
         preferences.edit().remove(KEY_TAG).commit()
-    }
-
-    private fun applied(chosen: String): String {
-        if (chosen == SYSTEM_DEFAULT) return SYSTEM_DEFAULT
-        val language = requireNotNull(Languages.find(chosen)) { "Not a language the app offers: $chosen" }
-        return language.appliedTag(chosen)
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)

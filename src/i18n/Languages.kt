@@ -242,7 +242,8 @@ object Languages {
 
     /**
      * The listed language or variant tag that stands for [tag]: the tag itself where it is listed,
-     * otherwise the language with the same language code that is written in the same script, or its
+     * then the variant filed under another language's code (Tosk `als` under `sq`) that shares
+     * the tag's code, otherwise the language with the same language code that is written in the same script, or its
      * variant for the same country. Android's own language screen offers countries the registry
      * does not list, and may add a number or calendar choice, which plays no part here.
      *
@@ -259,6 +260,13 @@ object Languages {
             ?.let { return it }
         val parsed = Locale.forLanguageTag(wanted)
         val code = LanguageTags.languageOf(wanted)
+        val filed = languages.firstNotNullOfOrNull { base ->
+            base.variants.firstOrNull {
+                LanguageTags.languageOf(it.tag) == code && LanguageTags.languageOf(base.tag) != code &&
+                    (parsed.script.isEmpty() || parsed.script == base.script)
+            }
+        }
+        if (filed != null) return filed.tag
         val country = parsed.country
         val script = parsed.script.ifEmpty { likelyScript(listOf(code, country).filter { it.isNotEmpty() }.joinToString("-")) }
         val language = languages.firstOrNull { LanguageTags.languageOf(it.tag) == code && it.script == script }

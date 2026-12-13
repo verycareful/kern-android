@@ -89,7 +89,7 @@ internal fun platformCountryNames(region: String, languageTag: String, uiLocale:
 
 /**
  * The language picker's content: the languages sorted by the name shown first, narrowed by a
- * search over every name and tag, with the language in use ticked.
+ * search over every name and tag, with the pick in use ticked.
  *
  * @param platformName the platform's name for a tag in [uiLocale].
  * @param likelyScript the script the platform assumes for a tag that names none.
@@ -123,18 +123,18 @@ internal class LanguagePickerModel(
 
     /**
      * @param query what is typed in the search field.
-     * @param current the tag in use, as [AppLocale.current] reports it.
+     * @param picked the tag picked, as [AppLocale.picked] reports it.
      * @param toggled the languages whose arrow the person has tapped, which reverses whether their
      *   variants show.
      */
-    fun state(query: String, current: String, toggled: Set<String>): LanguagePickerState {
+    fun state(query: String, picked: String, toggled: Set<String>): LanguagePickerState {
         val searching = LanguageSearch.fold(query).isNotEmpty()
-        val systemDefault = current == AppLocale.SYSTEM_DEFAULT
-        val ticked = Languages.closest(current, likelyScript, languages)
+        val systemDefault = picked == AppLocale.SYSTEM_DEFAULT
+        val ticked = Languages.closest(picked, likelyScript, languages)
         return LanguagePickerState(
             showSystemDefault = !searching,
             systemDefaultSelected = systemDefault,
-            unlisted = current.takeUnless { systemDefault || ticked != null || searching },
+            unlisted = picked.takeUnless { systemDefault || ticked != null || searching },
             interfaceLowConfidence = interfaceLowConfidence,
             entries = LanguageSearch.search(query, sorted, ::localNamesOf).map { entry(it, query, ticked, toggled) },
         )

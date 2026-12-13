@@ -75,9 +75,18 @@ class AppLocaleTest {
     }
 
     @Test
-    fun a_variant_with_another_language_code_is_applied_as_its_base() {
+    fun a_variant_with_another_language_code_is_applied_as_its_base_and_kept_as_picked() {
         AppLocale.set(activity(), "als")
+        assertEquals("als", AppLocale.picked(context))
         assertEquals("sq", AppLocale.current(context))
+        assertEquals(Locale.forLanguageTag("sq"), wrappedLocale())
+    }
+
+    @Test
+    fun the_base_language_can_be_picked_after_its_variant() {
+        AppLocale.set(activity(), "als")
+        AppLocale.set(activity(), "sq")
+        assertEquals("sq", AppLocale.picked(context))
     }
 
     @Test
@@ -161,6 +170,17 @@ class AppLocaleSystemTest {
             assertEquals(picked, base, AppLocale.current(context))
             assertEquals(picked, Locale.forLanguageTag(base), AppLocale.wrap(context).resources.configuration.locales[0])
         }
+    }
+
+    @Test
+    fun a_variant_picked_in_the_app_is_kept_as_picked_and_read_as_its_base() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).create().get()
+        AppLocale.set(activity, "als")
+        assertEquals("als", manager.applicationLocales.toLanguageTags())
+        assertEquals("als", AppLocale.picked(context))
+        assertEquals("sq", AppLocale.current(context))
+        AppLocale.set(activity, "sq")
+        assertEquals("sq", manager.applicationLocales.toLanguageTags())
     }
 
     @Test

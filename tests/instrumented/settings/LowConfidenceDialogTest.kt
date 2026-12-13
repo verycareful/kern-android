@@ -70,9 +70,10 @@ class LowConfidenceDialogTest {
         }
     }
 
+    /** The dialog's texts in the language of [tag]: English calls a language by its English name. */
     private fun texts(language: Language, tag: String): List<String> {
         val context = compose.activity.inLanguage(tag)
-        val name = language.displayName
+        val name = if (tag == "en") language.englishName else language.displayName
         return listOf(
             context.getString(R.string.low_confidence_title, name),
             context.getString(R.string.low_confidence_body, name),
@@ -90,6 +91,18 @@ class LowConfidenceDialogTest {
         assertEquals("Kern in Mooré", inEnglish[0])
         assertEquals("Zĩ Mooré", inMooré[2])
         (inEnglish + inMooré).forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+    }
+
+    @Test
+    fun the_english_lines_call_the_language_by_its_english_name() {
+        val tamazight = requireNotNull(Languages.find("zgh"))
+        show(tamazight, "zgh")
+        compose.onNodeWithText("Kern in Standard Moroccan Tamazight").assertIsDisplayed()
+        compose.onNodeWithText("Keep Standard Moroccan Tamazight").assertIsDisplayed()
+        texts(tamazight, "zgh").forEach {
+            assertTrue("own text without the own name: $it", "Tamazight" !in it)
+            compose.onNodeWithText(it).assertIsDisplayed()
+        }
     }
 
     @Test

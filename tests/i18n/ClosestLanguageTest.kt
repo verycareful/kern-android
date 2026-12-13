@@ -16,6 +16,17 @@ class ClosestLanguageTest {
     private fun closest(tag: String) = Languages.closest(tag, likelyScript = { assumed.getValue(it) })
 
     @Test
+    fun `a country of a variant with another language code stands for that variant`() {
+        // The variant's code names it on its own, so no script has to be assumed.
+        fun variant(tag: String) = Languages.closest(tag, likelyScript = { error("asked about $it") })
+        assertEquals("als", variant("als-AL"))
+        assertEquals("tl", variant("tl-PH"))
+        assertEquals("qwh", variant("qwh-PE"))
+        assertEquals("pbu", variant("pbu-PK-u-nu-latn"))
+        assertEquals("als", variant("als-Latn-AL"))
+    }
+
+    @Test
     fun `a listed tag stands for itself`() {
         assertEquals("de", closest("de"))
         assertEquals("de-AT", closest("de-AT"))
