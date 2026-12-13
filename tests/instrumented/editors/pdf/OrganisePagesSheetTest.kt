@@ -27,17 +27,32 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestName
+import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 import dev.kern.i18n.UiText
+
+private const val SCROLLING_TEST = "a_drag_held_at_the_bottom_edge_scrolls_to_pages_below"
+private const val SCROLL_TO_END_MS = 5_000L
+private const val TEST_LIMIT_SECONDS = 60L
 
 /** The Organise pages sheet driven by touch, on a file whose pages are told apart by their width. */
 @RunWith(AndroidJUnit4::class)
 class OrganisePagesSheetTest {
 
-    @get:Rule
+    // Outside the compose rule: a gesture that scrolls the grid instead of dragging the page never goes idle,
+    // and the limit has to cover the teardown that waits for it.
+    @get:Rule(order = 0)
+    val limit: Timeout = Timeout.seconds(TEST_LIMIT_SECONDS)
+
+    @get:Rule(order = 1)
+    val testName = TestName()
+
+    @get:Rule(order = 2)
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val widths = listOf(200, 210, 220, 230)
+    private val manyWidths = List(30) { 200 + 10 * it }
     private val LONG_PRESS_MS = ViewConfiguration.getLongPressTimeout() + 200L
 
     private lateinit var dir: File
@@ -49,7 +64,8 @@ class OrganisePagesSheetTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val app = instrumentation.targetContext.applicationContext as Application
         dir = File(app.cacheDir, "organise-sheet-test").apply { deleteRecursively(); mkdirs() }
-        pdf = TestPdfs.makeSized(File(dir, "book.pdf"), widths)
+        val pages = if (testName.methodName == SCROLLING_TEST) manyWidths else widths
+        pdf = TestPdfs.makeSized(File(dir, "book.pdf"), pages)
         instrumentation.runOnMainSync {
             vm = PdfEditorViewModel(app)
             vm.start("file://${pdf.absolutePath}")
@@ -171,6 +187,38 @@ class OrganisePagesSheetTest {
         grid.performTouchInput { up() }
         settleAndSave()
         assertEquals(listOf(210, 220, 200, 230), TestPdfs.pageWidths(pdf))
+    }
+
+    @Test
+    fun dragging_a_page_down_to_another_row_moves_it() {
+        val from = centreInGrid(0)
+        val to = centreInGrid(3)
+        val grid = compose.onNodeWithTag("organise-grid")
+        grid.performTouchInput { down(from) }
+        compose.mainClock.advanceTimeBy(LONG_PRESS_MS)
+        for (step in 1..10) grid.performTouchInput { moveTo(from + (to - from) * (step / 10f)) }
+        compose.waitForIdle()
+        grid.performTouchInput { up() }
+        settleAndSave()
+        assertEquals(listOf(210, 220, 230, 200), TestPdfs.pageWidths(pdf))
+    }
+
+    @Test
+    fun a_drag_held_at_the_bottom_edge_scrolls_to_pages_below() {
+        val from = centreInGrid(0)
+        val grid = compose.onNodeWithTag("organise-grid")
+        val size = grid.fetchSemanticsNode().size
+        val edge = Offset(from.x, size.height * 0.93f)
+        grid.performTouchInput { down(from) }
+        compose.mainClock.advanceTimeBy(LONG_PRESS_MS)
+        for (step in 1..10) grid.performTouchInput { moveTo(from + (edge - from) * (step / 10f)) }
+        compose.mainClock.advanceTimeBy(SCROLL_TO_END_MS)
+        compose.waitForIdle()
+        grid.performTouchInput { up() }
+        settleAndSave()
+        // The last row holds pages 28 to 30, so the page let go in the first column becomes page 28.
+        val moved = manyWidths.drop(1).toMutableList().apply { add(27, manyWidths.first()) }
+        assertEquals(moved, TestPdfs.pageWidths(pdf))
     }
 
     @Test

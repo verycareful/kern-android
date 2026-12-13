@@ -158,6 +158,9 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
 
         LazyVerticalGrid(
             state = gridState,
+            // The grid's scrolling takes vertical movement ahead of the drag detector, so it is off while a
+            // page is held. Edge scrolling goes through gridState, which this does not affect.
+            userScrollEnabled = dragFrom == null,
             columns = GridCells.Adaptive(TileMinWidth),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(GridGap),
