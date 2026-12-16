@@ -37,6 +37,55 @@ class ExcelDocumentTest {
     }
 
     @Test
+    fun read_sizesTheGridToTheLastValue_notToRowsOrCellsThatOnlyCarryFormatting() {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { wb ->
+            val sheet = wb.createSheet("Sparse")
+            sheet.createRow(0).createCell(0).setCellValue("top")
+            sheet.createRow(3).createCell(2).setCellValue("far")
+            val bold = wb.createCellStyle().apply { setFont(wb.createFont().apply { bold = true }) }
+            sheet.createRow(1).createCell(9).cellStyle = bold
+            sheet.createRow(1_048_575).also { it.heightInPoints = 30f; it.createCell(0).cellStyle = bold }
+            wb.write(out)
+        }
+        val grid = ExcelDocument.read(out.toByteArray()).sheets[0]
+        assertEquals(4, grid.size)
+        assertEquals(3, grid.columnCount)
+        assertEquals(listOf("top", "", ""), grid[0])
+        assertEquals(listOf("", "", ""), grid[1])
+        assertEquals("far", grid[3][2])
+    }
+
+    @Test
+    fun read_aValueFarDown_reachesItWithoutFillingTheRowsBetween() {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { wb ->
+            val sheet = wb.createSheet("Tall")
+            sheet.createRow(0).createCell(0).setCellValue("first")
+            sheet.createRow(1_048_575).createCell(0).setCellValue("last")
+            wb.write(out)
+        }
+        val grid = ExcelDocument.read(out.toByteArray()).sheets[0]
+        assertEquals(1_048_576, grid.size)
+        assertEquals("last", grid[1_048_575][0])
+        assertEquals("", grid[500_000][0])
+    }
+
+    @Test
+    fun read_aMergePastTheLastValue_staysInTheGrid() {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { wb ->
+            val sheet = wb.createSheet("Merged")
+            sheet.createRow(0).createCell(0).setCellValue("v")
+            sheet.addMergedRegion(CellRangeAddress(4, 6, 1, 3))
+            wb.write(out)
+        }
+        val grid = ExcelDocument.read(out.toByteArray()).sheets[0]
+        assertEquals(7, grid.size)
+        assertEquals(4, grid.columnCount)
+    }
+
+    @Test
     fun read_listsFormulaCellsPerSheet() {
         val out = ByteArrayOutputStream()
         XSSFWorkbook().use { wb ->

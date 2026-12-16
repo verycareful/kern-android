@@ -11,6 +11,7 @@ import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
 import java.io.File
+import java.io.Reader
 
 /**
  * Reads and writes documents directly at their content:// URI. Kern never copies
@@ -84,6 +85,20 @@ object DocumentIo {
 
     /** The word for a document in the app's language, which an editor's Application context does not carry. */
     private fun unnamed(context: Context): String = AppLocale.localized(context).getString(R.string.file_unnamed)
+
+    /**
+     * Opens the document as UTF-8 text to be read as a stream, for a reader that does not need
+     * it all in memory at once. The caller closes it. Throws an IOException if the URI can't be opened.
+     */
+    fun openReader(context: Context, uri: Uri): Reader {
+        val stream = if (uri.scheme == "file") {
+            uri.path?.let { File(it).inputStream() } ?: throw invalidUri(uri)
+        } else {
+            context.contentResolver.openInputStream(uri)
+                ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(uri.toString())))
+        }
+        return stream.bufferedReader(Charsets.UTF_8)
+    }
 
     /**
      * The file on shared storage behind [uri], when one can be named: file:// URIs,

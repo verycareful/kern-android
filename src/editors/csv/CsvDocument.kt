@@ -2,6 +2,8 @@ package dev.kern.editors.csv
 
 import com.opencsv.CSVReader
 import com.opencsv.CSVWriter
+import dev.kern.shared.SheetCells
+import java.io.Reader
 import java.io.StringReader
 import java.io.StringWriter
 
@@ -12,15 +14,26 @@ import java.io.StringWriter
 object CsvDocument {
 
     /**
-     * Parses CSV text into a rectangular grid (all rows padded to the widest row,
-     * with a minimum of one cell) so the editor can render a uniform table.
+     * Reads CSV one record at a time into a grid as wide as its widest row, with a minimum
+     * of one cell, so the editor can render a uniform table. Shorter rows read as "" past
+     * their end without being copied out to the full width.
      */
-    fun parse(text: String): List<List<String>> {
-        val raw: List<Array<String>> = CSVReader(StringReader(text)).use { it.readAll() }
-        if (raw.isEmpty()) return listOf(listOf(""))
-        val width = maxOf(1, raw.maxOf { it.size })
-        return raw.map { row -> List(width) { c -> row.getOrElse(c) { "" } } }
+    fun read(reader: Reader): SheetCells {
+        val cells = SheetCells.Builder()
+        CSVReader(reader).use { csv ->
+            var index = 0
+            while (true) {
+                val record = csv.readNext() ?: break
+                cells.row(index, record)
+                cells.reach(index, 0)
+                index++
+            }
+        }
+        return cells.build()
     }
+
+    /** [read] for text already in memory. */
+    fun parse(text: String): SheetCells = read(StringReader(text))
 
     /**
      * Serializes the grid back to CSV. Quotes are applied only where needed
