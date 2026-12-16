@@ -257,6 +257,8 @@ class HardcodedStringsTest {
             "src/editors/pdf/OrganisePagesModel.kt|Page {} is not one of {} pages." to "programmer error",
             "src/editors/pdf/OrganisePagesModel.kt|Position {} is not one of {} pages." to "programmer error",
             "src/editors/text/TextEditorViewModel.kt|The file is over 8 MB" to "log text of an exception whose explanation is a UiText",
+            "src/shared/io/DocumentIo.kt|limit must not be negative" to "programmer error",
+            "src/shared/io/DocumentIo.kt|The document is over {} bytes" to "log text of an exception each reader turns into its own UiText",
         )
 
         /**
