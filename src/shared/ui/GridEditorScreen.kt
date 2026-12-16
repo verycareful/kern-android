@@ -47,6 +47,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -429,32 +431,8 @@ private fun Grid(
         rowHeights.mapValues { with(density) { (it.value * scale).dp.roundToPx() } }
     }
 
-    val getColOffset = { c: Int ->
-        var off = c * defaultColWPx
-        customColWidthsPx.forEach { (idx, wPx) -> if (idx < c) off += (wPx - defaultColWPx) }
-        off
-    }
-    val getRowOffset = { r: Int ->
-        var off = r * defaultRowHPx
-        customRowHeightsPx.forEach { (idx, hPx) -> if (idx < r) off += (hPx - defaultRowHPx) }
-        off
-    }
-
-    val findFirstVisible = { scroll: Int, max: Int, offsetFn: (Int) -> Int ->
-        var low = 0
-        var high = max - 1
-        var result = 0
-        while (low <= high) {
-            val mid = (low + high) / 2
-            if (offsetFn(mid) <= scroll) {
-                result = mid
-                low = mid + 1
-            } else {
-                high = mid - 1
-            }
-        }
-        result
-    }
+    val colAxis = remember(columns, defaultColWPx, customColWidthsPx) { GridAxis(columns, defaultColWPx, customColWidthsPx) }
+    val rowAxis = remember(numRows, defaultRowHPx, customRowHeightsPx) { GridAxis(numRows, defaultRowHPx, customRowHeightsPx) }
 
     var hScrollPx by remember { mutableIntStateOf(0) }
     var vScrollPx by remember { mutableIntStateOf(0) }
@@ -467,6 +445,12 @@ private fun Grid(
         activeRow = null
         onSelect(r, c)
     }
+
+    // A cell's slot keeps its content lambda while the cell stays on screen, so a scroll frame only
+    // places the cells again. The lambda reads what it shows through this state, and a change to it
+    // recomposes the cells on screen.
+    val cellInputs = rememberUpdatedState(CellInputs(rows, selectedRow, selectedCol, hue, cellFont, markOf, directionOf, handleSelect))
+    val cellSlots = remember(mergedRegions) { CellSlots() }
 
     // Reset scroll when the sheet changes (issue #3).
     LaunchedEffect(currentSheet) {
@@ -481,14 +465,14 @@ private fun Grid(
                 Tile("", gutterW, headerH, headerFont, hue, selected = false)
                 BoxWithConstraints(Modifier.weight(1f).height(headerH).clipToBounds()) {
                     val vpW = constraints.maxWidth
-                    val fc = findFirstVisible(hScrollPx, columns, getColOffset)
-                    val lc = (findFirstVisible(hScrollPx + vpW, columns, getColOffset) + 1).coerceAtMost(columns - 1)
-                    for (c in fc..lc) {
+                    // The scroll is read here only to find which columns show, which changes when a column
+                    // edge passes, and in placement, so a scroll frame moves the tiles without recomposing them.
+                    val shownCols by remember(colAxis, vpW) { derivedStateOf { colAxis.visible(hScrollPx, vpW) } }
+                    for (c in shownCols) {
                         key(c) {
-                            val cWPx = customColWidthsPx[c] ?: defaultColWPx
+                            val cWPx = colAxis.size(c)
                             val cW = if (c in customColWidthsPx) with(density) { cWPx.toDp() } else cellW
-                            val xOff = getColOffset(c) - hScrollPx
-                            Box(Modifier.offset { IntOffset(xOff, 0) }.clickable {
+                            Box(Modifier.offset { IntOffset(colAxis.offset(c) - hScrollPx, 0) }.clickable {
                                 activeCol = c
                                 activeRow = null
                             }) {
@@ -503,7 +487,7 @@ private fun Grid(
                                 Box(
                                     Modifier
                                         .zIndex(1f)
-                                        .offset { IntOffset(xOff + cWPx - dividerWidthPx / 2, 0) }
+                                        .offset { IntOffset(colAxis.offset(c) - hScrollPx + cWPx - dividerWidthPx / 2, 0) }
                                         .size(48.dp, headerH)
                                         .pointerInput(c, "tap") {
                                             awaitPointerEventScope {
@@ -552,19 +536,19 @@ private fun Grid(
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val vpW = constraints.maxWidth - gutterWPx
             val vpH = constraints.maxHeight
-            val maxHScroll = (getColOffset(columns) - vpW).coerceAtLeast(0)
-            val maxVScroll = (getRowOffset(numRows) - vpH).coerceAtLeast(0)
+            val maxHScroll = (colAxis.end - vpW).coerceAtLeast(0)
+            val maxVScroll = (rowAxis.end - vpH).coerceAtLeast(0)
             val currentMaxVScroll by rememberUpdatedState(maxVScroll)
             // Brings the current find match into view; keyed on the sheet too, since
             // switching sheet resets the scroll first.
             LaunchedEffect(revealKey, currentSheet) {
                 val (r, c) = revealCell ?: return@LaunchedEffect
-                val x = getColOffset(c)
-                val y = getRowOffset(r)
-                if (x < hScrollPx || getColOffset(c + 1) > hScrollPx + vpW) {
+                val x = colAxis.offset(c)
+                val y = rowAxis.offset(r)
+                if (x < hScrollPx || colAxis.offset(c + 1) > hScrollPx + vpW) {
                     hScrollPx = (x - (vpW * REVEAL_MARGIN_FRACTION).toInt()).coerceIn(0, maxHScroll)
                 }
-                if (y < vScrollPx || getRowOffset(r + 1) > vScrollPx + vpH) {
+                if (y < vScrollPx || rowAxis.offset(r + 1) > vScrollPx + vpH) {
                     verticalFling?.cancel()
                     vScrollPx = (y - (vpH * REVEAL_MARGIN_FRACTION).toInt()).coerceIn(0, maxVScroll)
                 }
@@ -587,14 +571,13 @@ private fun Grid(
                 Row(Modifier.fillMaxSize()) {
                     // Frozen row-number gutter
                     Box(Modifier.width(gutterW).fillMaxHeight().clipToBounds()) {
-                        val fr = findFirstVisible(vScrollPx, numRows, getRowOffset)
-                        val lr = (findFirstVisible(vScrollPx + vpH, numRows, getRowOffset) + 1).coerceAtMost(numRows - 1)
-                        for (r in fr..lr) {
+                        // Read like the header's columns: which rows show, then the scroll in placement.
+                        val shownRows by remember(rowAxis, vpH) { derivedStateOf { rowAxis.visible(vScrollPx, vpH) } }
+                        for (r in shownRows) {
                             key(r) {
-                                val rHPx = customRowHeightsPx[r] ?: defaultRowHPx
+                                val rHPx = rowAxis.size(r)
                                 val rH = if (r in customRowHeightsPx) with(density) { rHPx.toDp() } else cellH
-                                val yOff = getRowOffset(r) - vScrollPx
-                                Box(Modifier.offset { IntOffset(0, yOff) }.clickable {
+                                Box(Modifier.offset { IntOffset(0, rowAxis.offset(r) - vScrollPx) }.clickable {
                                     activeRow = r
                                     activeCol = null
                                 }) {
@@ -609,7 +592,7 @@ private fun Grid(
                                     Box(
                                         Modifier
                                             .zIndex(1f)
-                                            .offset { IntOffset(0, yOff + rHPx - dividerHeightPx / 2) }
+                                            .offset { IntOffset(0, rowAxis.offset(r) - vScrollPx + rHPx - dividerHeightPx / 2) }
                                             .size(gutterW, 48.dp)
                                             .pointerInput(r, "tap") {
                                                 awaitPointerEventScope {
@@ -697,91 +680,58 @@ private fun Grid(
                                     ) { constraints ->
                                         val vpWPx = constraints.maxWidth
                                         val vpHPx = constraints.maxHeight
+                                        val shownRows = rowAxis.visible(vScrollPx, vpHPx)
+                                        val shownCols = colAxis.visible(hScrollPx, vpWPx)
+                                        val merges = GridMerges(mergedRegions, shownRows, shownCols)
 
-                                        val fr = findFirstVisible(vScrollPx, numRows, getRowOffset)
-                                        val lr = (findFirstVisible(vScrollPx + vpHPx, numRows, getRowOffset) + 1).coerceAtMost(numRows - 1)
-                                        val fc = findFirstVisible(hScrollPx, columns, getColOffset)
-                                        val lc = (findFirstVisible(hScrollPx + vpWPx, columns, getColOffset) + 1).coerceAtMost(columns - 1)
-
+                                        val previous = cellSlots.shown
+                                        val shown = HashMap<Long, @Composable () -> Unit>(previous.size)
                                         val placements = mutableListOf<Pair<Placeable, IntOffset>>()
-                                        val renderedMerges = mutableSetOf<Int>()
+                                        val renderedMerges = HashSet<Int>()
 
-                                        // Subcompose every visible cell. Merge origins consume their full
-                                        // (colSpan * cellW) x (rowSpan * cellH) size; non-origin cells within
-                                        // a merge are skipped entirely - the origin already covers that area.
-                                        for (r in fr..lr) {
-                                            for (c in fc..lc) {
-                                                val mi = mergedRegions.indexOfFirst { it.contains(r, c) }
-                                                val merge = mergedRegions.getOrNull(mi)
-                                                if (merge != null && !merge.isOrigin(r, c)) continue
-                                                if (merge != null && mi in renderedMerges) continue
-                                                if (merge != null) renderedMerges.add(mi)
+                                        fun place(row: Int, col: Int, merge: CellMerge?, width: Int, height: Int) {
+                                            val slot = GridMerges.key(row, col)
+                                            if (slot in shown) return
+                                            val content = previous[slot] ?: cellContent(row, col, merge, cellInputs)
+                                            shown[slot] = content
+                                            val offset = IntOffset(colAxis.offset(col) - hScrollPx, rowAxis.offset(row) - vScrollPx)
+                                            placements.add(subcompose(slot, content).first().measure(Constraints.fixed(width, height)) to offset)
+                                        }
 
-                                                val oR = merge?.firstRow ?: r
-                                                val oC = merge?.firstCol ?: c
-                                                val spanW = (merge?.let { getColOffset(it.lastCol + 1) - getColOffset(it.firstCol) } ?: (getColOffset(oC + 1) - getColOffset(oC)))
-                                                val spanH = (merge?.let { getRowOffset(it.lastRow + 1) - getRowOffset(it.firstRow) } ?: (getRowOffset(oR + 1) - getRowOffset(oR)))
-                                                val xOff = getColOffset(oC) - hScrollPx
-                                                val yOff = getRowOffset(oR) - vScrollPx
-                                                val isSelected = if (merge != null) {
-                                                    selectedRow in merge.firstRow..merge.lastRow &&
-                                                        selectedCol in merge.firstCol..merge.lastCol
-                                                } else {
-                                                    r == selectedRow && c == selectedCol
+                                        fun place(merge: CellMerge) = place(
+                                            merge.firstRow,
+                                            merge.firstCol,
+                                            merge,
+                                            colAxis.offset(merge.lastCol + 1) - colAxis.offset(merge.firstCol),
+                                            rowAxis.offset(merge.lastRow + 1) - rowAxis.offset(merge.firstRow),
+                                        )
+
+                                        // A merge origin takes the size of its whole region; the other cells of a
+                                        // region are skipped, since the origin already covers them.
+                                        for (r in shownRows) {
+                                            for (c in shownCols) {
+                                                val mi = merges.indexAt(r, c)
+                                                if (mi < 0) {
+                                                    place(r, c, null, colAxis.size(c), rowAxis.size(r))
+                                                    continue
                                                 }
-                                                val m = subcompose("c_${oR}_${oC}") {
-                                                    GridCell(
-                                                        value = rows.getOrNull(oR)?.getOrElse(oC) { "" } ?: "",
-                                                        width = with(density) { spanW.toDp() },
-                                                        height = with(density) { spanH.toDp() },
-                                                        fontSize = cellFont,
-                                                        selected = isSelected,
-                                                        mark = markOf(oR, oC),
-                                                        hue = hue,
-                                                        isHeader = oR == 0,
-                                                        direction = directionOf(oR, oC),
-                                                        onClick = { handleSelect(oR, oC) },
-                                                    )
-                                                }
-                                                placements.add(
-                                                    m.first().measure(Constraints.fixed(spanW, spanH)) to IntOffset(xOff, yOff),
-                                                )
+                                                val merge = mergedRegions[mi]
+                                                if (merge.isOrigin(r, c) && renderedMerges.add(mi)) place(merge)
                                             }
                                         }
 
-                                        // A merged origin whose top-left is outside the visible row/col range
-                                        // can still overlap the viewport. Subcompose it here so the visible
-                                        // portion of the spanning cell is not blank.
-                                        mergedRegions.forEachIndexed { mi, merge ->
-                                            if (mi in renderedMerges) return@forEachIndexed
-                                            val xM = getColOffset(merge.firstCol)
-                                            val yM = getRowOffset(merge.firstRow)
-                                            val wM = getColOffset(merge.lastCol + 1) - xM
-                                            val hM = getRowOffset(merge.lastRow + 1) - yM
-                                            if (xM >= hScrollPx + vpWPx || xM + wM <= hScrollPx) return@forEachIndexed
-                                            if (yM >= vScrollPx + vpHPx || yM + hM <= vScrollPx) return@forEachIndexed
-                                            val xOff = xM - hScrollPx
-                                            val yOff = yM - vScrollPx
-                                            val isSelected = selectedRow in merge.firstRow..merge.lastRow &&
-                                                selectedCol in merge.firstCol..merge.lastCol
-                                            val m = subcompose("c_${merge.firstRow}_${merge.firstCol}") {
-                                                GridCell(
-                                                    value = rows.getOrNull(merge.firstRow)?.getOrElse(merge.firstCol) { "" } ?: "",
-                                                    width = with(density) { wM.toDp() },
-                                                    height = with(density) { hM.toDp() },
-                                                    fontSize = cellFont,
-                                                    selected = isSelected,
-                                                    mark = markOf(merge.firstRow, merge.firstCol),
-                                                    hue = hue,
-                                                    isHeader = merge.firstRow == 0,
-                                                    direction = directionOf(merge.firstRow, merge.firstCol),
-                                                    onClick = { handleSelect(merge.firstRow, merge.firstCol) },
-                                                )
-                                            }
-                                            placements.add(
-                                                m.first().measure(Constraints.fixed(wM, hM)) to IntOffset(xOff, yOff),
-                                            )
+                                        // A region whose origin lies outside the rows and columns on screen can still
+                                        // reach into the viewport, so its origin is placed too.
+                                        for (mi in merges.overlapping) {
+                                            if (mi in renderedMerges) continue
+                                            val merge = mergedRegions[mi]
+                                            val xM = colAxis.offset(merge.firstCol)
+                                            val yM = rowAxis.offset(merge.firstRow)
+                                            if (xM >= hScrollPx + vpWPx || colAxis.offset(merge.lastCol + 1) <= hScrollPx) continue
+                                            if (yM >= vScrollPx + vpHPx || rowAxis.offset(merge.lastRow + 1) <= vScrollPx) continue
+                                            place(merge)
                                         }
+                                        cellSlots.shown = shown
 
                                         layout(vpWPx, vpHPx) {
                                             placements.forEach { (placeable, offset) -> placeable.placeRelative(offset) }
@@ -795,6 +745,46 @@ private fun Grid(
             }
         }
     }
+}
+
+/** What every cell on screen reads to draw itself. */
+private class CellInputs(
+    val rows: List<List<String>>,
+    val selectedRow: Int,
+    val selectedCol: Int,
+    val hue: Color,
+    val fontSize: TextUnit,
+    val markOf: (Int, Int) -> FindMark,
+    val directionOf: (Int, Int) -> TextDirection,
+    val onSelect: (Int, Int) -> Unit,
+)
+
+/** The content lambda of every cell placed in the last measure, keyed by [GridMerges.key]. */
+private class CellSlots {
+    var shown = HashMap<Long, @Composable () -> Unit>()
+}
+
+private fun cellContent(row: Int, col: Int, merge: CellMerge?, inputs: State<CellInputs>): @Composable () -> Unit =
+    { GridSlot(row, col, merge, inputs.value) }
+
+/** The cell at [row], [col], covering [merge] when it is that region's origin. */
+@Composable
+private fun GridSlot(row: Int, col: Int, merge: CellMerge?, inputs: CellInputs) {
+    val selected = if (merge != null) {
+        inputs.selectedRow in merge.firstRow..merge.lastRow && inputs.selectedCol in merge.firstCol..merge.lastCol
+    } else {
+        row == inputs.selectedRow && col == inputs.selectedCol
+    }
+    GridCell(
+        value = inputs.rows.getOrNull(row)?.getOrElse(col) { "" } ?: "",
+        fontSize = inputs.fontSize,
+        selected = selected,
+        mark = inputs.markOf(row, col),
+        hue = inputs.hue,
+        isHeader = row == 0,
+        direction = inputs.directionOf(row, col),
+        onClick = { inputs.onSelect(row, col) },
+    )
 }
 
 @Composable
@@ -820,8 +810,6 @@ private fun Tile(text: String, width: Dp, height: Dp, fontSize: TextUnit, hue: C
 @Composable
 private fun GridCell(
     value: String,
-    width: Dp,
-    height: Dp,
     fontSize: TextUnit,
     selected: Boolean,
     hue: Color,
@@ -843,7 +831,7 @@ private fun GridCell(
     }
     Box(
         modifier = Modifier
-            .size(width, height)
+            .fillMaxSize()
             .background(bg)
             .background(findTint)
             .border(width = if (selected) 2.dp else 0.5.dp, color = if (selected) colors.accent else colors.borderSoft)
