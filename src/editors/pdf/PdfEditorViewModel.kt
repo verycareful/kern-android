@@ -41,6 +41,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -77,6 +79,45 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     private var uri: Uri? = null
     @Volatile private var document: PdfDocument? = null
     private var started = false
+
+    /** Pages already drawn, so one that scrolls back into view shows without the engine drawing it again. */
+    private val pageCache = PageCache.forHeap()
+
+    /** Height over width of every page, once all are read; null until then. */
+    private var pageShapes by mutableStateOf<FloatArray?>(null)
+
+    /** Height over width of the first page, which stands in for the others until they are read. */
+    private var firstPageShape by mutableStateOf<Float?>(null)
+
+    private var shapesJob: Job? = null
+
+    /** Height over width of [index], for the space the page takes before its picture is drawn. */
+    fun pageShape(index: Int): Float = PageShapes.of(index, pageShapes, firstPageShape)
+
+    /**
+     * Reads the shape of every page of [doc] in the background, away from the engine's thread: the
+     * first page first, so the list has a likely height for every page at once, then the rest.
+     */
+    private fun readPageShapes(doc: PdfDocument) {
+        shapesJob?.cancel()
+        shapesJob = viewModelScope.launch {
+            val count = doc.pageCount
+            if (count == 0) return@launch
+            val first = withContext(Dispatchers.IO) { runCatching { doc.pageShape(0) }.getOrNull() } ?: return@launch
+            firstPageShape = first
+            val all = withContext(Dispatchers.IO) {
+                runCatching {
+                    FloatArray(count).also { shapes ->
+                        for (i in 0 until count) {
+                            ensureActive()
+                            shapes[i] = doc.pageShape(i)
+                        }
+                    }
+                }.getOrNull()
+            } ?: return@launch
+            pageShapes = all
+        }
+    }
 
     // Find
 
@@ -1013,6 +1054,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val countChanged = step.pageCount != pageCount
         document = doc
         pageCount = step.pageCount
+        if (countChanged) pageShapes = null
+        readPageShapes(doc)
         markupSelection = null
         textRevision++
         annotationCache.keys.retainAll { it !in step.changedPages }
@@ -1031,8 +1074,10 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             linkCache.clear()
             pageVersions.clear()
             leftOutByPage.clear()
+            pageCache.clear()
             documentEpoch++
         } else {
+            pageCache.drop(step.changedPages)
             for (page in step.changedPages) {
                 lineCache.remove(page)
                 linkCache.remove(page)
@@ -1249,6 +1294,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 fileName = name
                 document = doc
                 pageCount = doc.pageCount
+                readPageShapes(doc)
                 loading = false
                 prepareText()
             }.onFailure {
@@ -1265,17 +1311,40 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      * waits for the engine session to open. Only when the engine cannot open the file at all does the
      * framework renderer draw it (the find bar says the engine is unavailable). Null if the doc is closed.
      */
-    suspend fun renderPage(index: Int, widthPx: Int): Bitmap? = withContext(Dispatchers.IO) {
-        snapshotFlow { textLayer != null || textFailure != null }.first { it }
-        val open = session
-        if (open != null) {
-            val render = runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
-                ?: return@withContext null
-            leftOutByPage[index] = render.leftOut
-            return@withContext render.bitmap
+    suspend fun renderPage(index: Int, widthPx: Int): Bitmap? {
+        val key = pageKey(index, widthPx)
+        pageCache[key]?.let { return it }
+        val bitmap = withContext(Dispatchers.IO) {
+            snapshotFlow { textLayer != null || textFailure != null }.first { it }
+            val open = session
+            if (open != null) {
+                val render = runCatching { withContext(sessionDispatcher) { open.render(index, widthPx) } }.getOrNull()
+                    ?: return@withContext null
+                leftOutByPage[index] = render.leftOut
+                return@withContext render.bitmap
+            }
+            renderWithFramework(index, widthPx)
         }
-        renderWithFramework(index, widthPx)
+        bitmap?.let { pageCache.put(key, it) }
+        return bitmap
     }
+
+    /** The picture of [index] at [widthPx] as the page stands now, if it is already drawn. */
+    fun cachedPage(index: Int, widthPx: Int): Bitmap? = pageCache[pageKey(index, widthPx)]
+
+    /**
+     * Draws [pages] at [widthPx] ahead of the reader, one after another, skipping those already drawn
+     * and those past the document's ends. Each waits its turn on the engine's thread behind what is on
+     * screen, so the screen calls this only once the pages it shows are drawn.
+     */
+    suspend fun prefetch(pages: List<Int>, widthPx: Int) {
+        for (page in pages) {
+            currentCoroutineContext().ensureActive()
+            if (page in 0 until pageCount && cachedPage(page, widthPx) == null) renderPage(page, widthPx)
+        }
+    }
+
+    private fun pageKey(index: Int, widthPx: Int) = PageCache.Key(index, widthPx, pageVersion(index), documentEpoch)
 
     private suspend fun renderWithFramework(index: Int, widthPx: Int): Bitmap? {
         val deadline = System.currentTimeMillis() + RENDER_WAIT_MS
@@ -1530,6 +1599,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     }
 
     override fun onCleared() {
+        shapesJob?.cancel()
+        pageCache.clear()
         document?.close()
         document = null
         // The session is closed on its own thread, behind any save or edit still running there: closing

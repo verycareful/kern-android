@@ -52,6 +52,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -112,8 +117,9 @@ import dev.kern.shared.ui.ZoomState
 
 private const val PDF_MIME = "application/pdf"
 
-// A4 portrait aspect for the loading placeholder so the list does not jump.
-private const val A4_PORTRAIT_RATIO = 1.414f
+/** How many pages past the last one on screen are drawn ahead; one before the first is too. */
+private const val PREFETCH_AFTER = 2
+
 private val PageVerticalGap = 12.dp
 
 /**
@@ -367,6 +373,19 @@ private fun PdfPager(
     var goToOpen by remember { mutableStateOf(false) }
     val annotating = vm.annotateMode != PdfEditorViewModel.AnnotateMode.None
     val selecting = vm.selectedAnnotation != null && !annotating
+
+    // Once every page on screen is drawn, the pages just past it are drawn too, so a short scroll
+    // shows them at once. A scroll that changes what is on screen stops what has not started yet.
+    LaunchedEffect(listState, containerWidthPx) {
+        if (containerWidthPx <= 0) return@LaunchedEffect
+        snapshotFlow {
+            val shown = listState.layoutInfo.visibleItemsInfo.map { it.index }
+            shown.takeIf { it.isNotEmpty() && it.all { page -> vm.isShown(page, vm.pageVersion(page)) } }
+        }.filterNotNull().distinctUntilChanged().collectLatest { shown ->
+            val after = shown.max()
+            vm.prefetch((1..PREFETCH_AFTER).map { after + it } + (shown.min() - 1), containerWidthPx)
+        }
+    }
 
     // An internal link was tapped: show the page it points at.
     LaunchedEffect(vm.linkTargetPage) {
@@ -767,9 +786,11 @@ private fun ZoomBadge(zoom: ZoomState, hue: Color, modifier: Modifier) {
 private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zoom: Float, pinchX: () -> Float) {
     val colors = KernTheme.colors
     val version = vm.pageVersion(index)
-    var bitmap by remember(index, baseWidthPx) { mutableStateOf<ImageBitmap?>(null) }
+    // A page drawn before shows at once; the effect then finds it in the same cache.
+    var bitmap by remember(index, baseWidthPx) { mutableStateOf(vm.cachedPage(index, baseWidthPx)?.asImageBitmap()) }
     LaunchedEffect(index, baseWidthPx, version, vm.documentEpoch) {
-        bitmap = vm.renderPage(index, baseWidthPx)?.asImageBitmap()
+        val drawn = vm.renderPage(index, baseWidthPx)
+        bitmap = drawn?.let { picture -> bitmap?.takeIf { it.asAndroidBitmap() === picture } ?: picture.asImageBitmap() }
         vm.pictureShown(index, version)
     }
 
@@ -828,9 +849,9 @@ private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zo
             }
         }
     } else {
-        // Placeholder sized to a portrait page (A4 ratio) so the list does not jump.
+        // The placeholder takes the page's own shape, so the list keeps its place when the picture comes.
         Box(
-            modifier = Modifier.fillMaxWidth().height(widthDp * A4_PORTRAIT_RATIO),
+            modifier = Modifier.fillMaxWidth().height(widthDp * vm.pageShape(index)),
             contentAlignment = Alignment.Center,
         ) {
             CircularProgressIndicator(color = colors.accent)
