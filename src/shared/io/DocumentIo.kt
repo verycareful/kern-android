@@ -10,7 +10,10 @@ import dev.kern.i18n.AppLocale
 import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 import java.io.Reader
 
 /**
@@ -33,16 +36,58 @@ object DocumentIo {
         argument?.takeIf { it.isNotBlank() }?.let(Uri::parse)
 
     /** Reads the whole document as bytes. Throws an IOException if the URI can't be opened. */
-    fun readBytes(context: Context, uri: Uri): ByteArray {
+    fun readBytes(context: Context, uri: Uri): ByteArray = open(context, uri).use { it.readBytes() }
+
+    /**
+     * Reads the whole document as bytes, refusing one larger than [limit] bytes with a
+     * [DocumentTooLargeException] before it is held in memory. The size the file system or
+     * the provider reports is checked first, so a large file is refused without reading it.
+     * A provider may report no size, or a wrong one, so the read itself also stops after
+     * [limit] + 1 bytes.
+     */
+    fun readBytes(context: Context, uri: Uri, limit: Long): ByteArray {
+        require(limit >= 0) { "limit must not be negative" }
+        reportedSize(context, uri)?.let { if (it > limit) throw DocumentTooLargeException(limit) }
+        return open(context, uri).use { it.readAtMost(limit) }
+    }
+
+    private fun open(context: Context, uri: Uri): InputStream {
         // Files from the in-app browser scan arrive as file:// URIs (MANAGE_EXTERNAL_STORAGE);
         // read them directly. SAF content:// URIs go through the resolver.
-        if (uri.scheme == "file") {
-            return uri.path?.let { File(it).readBytes() }
-                ?: throw invalidUri(uri)
-        }
-        return context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        if (uri.scheme == "file") return uri.path?.let { File(it).inputStream() } ?: throw invalidUri(uri)
+        return context.contentResolver.openInputStream(uri)
             ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(uri.toString())))
     }
+
+    /**
+     * The size in bytes of the document at [uri] as the file system or its provider reports it,
+     * or null when neither reports one.
+     */
+    private fun reportedSize(context: Context, uri: Uri): Long? {
+        if (uri.scheme == "file") return uri.path?.let(::File)?.takeIf { it.isFile }?.length()
+        return runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+                val idx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (cursor.moveToFirst() && idx >= 0 && !cursor.isNull(idx)) cursor.getLong(idx) else null
+            }
+        }.getOrNull()?.takeIf { it >= 0 }
+    }
+
+    /** Reads the stream to its end, failing as soon as it has given more than [limit] bytes. */
+    private fun InputStream.readAtMost(limit: Long): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(READ_BUFFER_BYTES)
+        var total = 0L
+        while (true) {
+            val n = read(buffer)
+            if (n < 0) return out.toByteArray()
+            total += n
+            if (total > limit) throw DocumentTooLargeException(limit)
+            out.write(buffer, 0, n)
+        }
+    }
+
+    private const val READ_BUFFER_BYTES = 64 * 1024
 
     /** Reads the whole document as UTF-8 text. */
     fun readText(context: Context, uri: Uri): String =
@@ -90,15 +135,7 @@ object DocumentIo {
      * Opens the document as UTF-8 text to be read as a stream, for a reader that does not need
      * it all in memory at once. The caller closes it. Throws an IOException if the URI can't be opened.
      */
-    fun openReader(context: Context, uri: Uri): Reader {
-        val stream = if (uri.scheme == "file") {
-            uri.path?.let { File(it).inputStream() } ?: throw invalidUri(uri)
-        } else {
-            context.contentResolver.openInputStream(uri)
-                ?: throw UiTextIOException(uiText(R.string.file_open_read_failed, uiVerbatim(uri.toString())))
-        }
-        return stream.bufferedReader(Charsets.UTF_8)
-    }
+    fun openReader(context: Context, uri: Uri): Reader = open(context, uri).bufferedReader(Charsets.UTF_8)
 
     /**
      * The file on shared storage behind [uri], when one can be named: file:// URIs,
@@ -139,3 +176,6 @@ object DocumentIo {
         runCatching { context.contentResolver.takePersistableUriPermission(uri, flags) }
     }
 }
+
+/** A document larger than the [limit] in bytes its reader accepts. */
+class DocumentTooLargeException(val limit: Long) : IOException("The document is over $limit bytes")

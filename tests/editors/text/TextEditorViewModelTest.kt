@@ -242,6 +242,15 @@ class TextEditorViewModelTest {
         assertEquals("huge.txt", vm.fileName)
     }
 
+    @Test
+    fun aFileOverTheLimit_isRefusedAsTooLarge_andOneAtTheLimitOpens() {
+        val (over, _) = open("over.txt", ByteArray(TextEditorViewModel.MAX_FILE_BYTES + 1) { 'a'.code.toByte() }, DocumentFormat.TEXT)
+        assertEquals(uiText(R.string.text_file_too_large), over.error)
+        val (atLimit, _) = open("limit.txt", ByteArray(TextEditorViewModel.MAX_FILE_BYTES) { 'a'.code.toByte() }, DocumentFormat.TEXT)
+        assertEquals(null, atLimit.error)
+        assertEquals(TextEditorViewModel.MAX_FILE_BYTES, atLimit.state.text.length)
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L
