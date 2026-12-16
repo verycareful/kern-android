@@ -103,6 +103,12 @@ import dev.kern.i18n.asString
 import dev.kern.i18n.UiText
 import androidx.compose.ui.platform.LocalContext
 import dev.kern.shared.ui.DocumentGeometry
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.snapshots.Snapshot
+import dev.kern.shared.ui.ZoomState
 
 private const val PDF_MIME = "application/pdf"
 
@@ -346,6 +352,17 @@ private fun PdfPager(
     val colors = KernTheme.colors
     val zoom = rememberZoomState()
     val listState = rememberLazyListState()
+    // A pinch is drawn as a scale of the list while the fingers are down; when it goes into the
+    // page widths, the page under the pinch is kept where the pinch showed it.
+    DisposableEffect(zoom, listState) {
+        zoom.onPinchApplied = { factor, origin ->
+            val info = listState.layoutInfo
+            val laid = info.visibleItemsInfo.map { PinchAnchor.Laid(it.index, it.offset, it.size) }
+            PinchAnchor.listPosition(laid, origin.y + info.viewportStartOffset, factor, info.mainAxisItemSpacing)
+                ?.let { listState.requestScrollToItem(it.index, it.scrollOffset) }
+        }
+        onDispose { zoom.onPinchApplied = null }
+    }
     var containerWidthPx by remember { mutableIntStateOf(0) }
     var goToOpen by remember { mutableStateOf(false) }
     val annotating = vm.annotateMode != PdfEditorViewModel.AnnotateMode.None
@@ -375,19 +392,19 @@ private fun PdfPager(
             .imePadding()
             .background(colors.sunken)
             .onSizeChanged { containerWidthPx = it.width }
-            .pinchZoom(zoom),
+            .pinchZoom(zoom, applyOnRelease = true),
     ) {
         if (vm.pageCount > 0 && containerWidthPx > 0) {
             FastScrollBox(rememberFastScrollTarget(listState), hue, Modifier.fillMaxSize()) {
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
                     contentPadding = PaddingValues(vertical = PageVerticalGap),
                     verticalArrangement = Arrangement.spacedBy(PageVerticalGap),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     items(vm.pageCount) { index ->
-                        DocumentGeometry { PdfPageView(vm, index, baseWidthPx = containerWidthPx, zoom = zoom.scale) }
+                        DocumentGeometry { PdfPageView(vm, index, baseWidthPx = containerWidthPx, zoom = zoom.scale, pinchX = { zoom.pinchOrigin.x }) }
                     }
                 }
             }
@@ -411,18 +428,7 @@ private fun PdfPager(
             }
         }
 
-        if (zoom.scale != 1f) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .background(colors.sunken)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            ) {
-                Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
-            }
-        }
+        ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd))
 
         if (annotating) AnnotateBar(vm, Modifier.align(Alignment.BottomCenter))
         if (selecting) SelectionBar(vm, Modifier.align(Alignment.BottomCenter))
@@ -672,17 +678,20 @@ private fun PdfTextOverlay(lines: List<PdfTextLine>, modifier: Modifier = Modifi
     }
 }
 
-/** One invisible line of page text, scaled to fill the box it is printed in. */
+/**
+ * One invisible line of page text, scaled to fill the box it is printed in. The line is laid out
+ * once at [OverlayTextStyle] and only its layer is scaled to the box, so a page of a new size
+ * costs no text layout.
+ */
 @Composable
 private fun OverlayLine(line: PdfTextLine, pageWidth: Float, pageHeight: Float, measurer: TextMeasurer) {
     val r = line.rect
     val boxWidth = (r.right - r.left) * pageWidth
     val boxHeight = (r.bottom - r.top) * pageHeight
-    val style = TextStyle(color = Color.Transparent, fontSize = with(LocalDensity.current) { boxHeight.toSp() })
-    val measured = remember(line.text, style) { measurer.measure(line.text, style, softWrap = false, maxLines = 1).size }
+    val measured = remember(line.text) { measurer.measure(line.text, OverlayTextStyle, softWrap = false, maxLines = 1).size }
     BasicText(
         text = line.text,
-        style = style,
+        style = OverlayTextStyle,
         softWrap = false,
         maxLines = 1,
         modifier = Modifier.layout { measurable, c ->
@@ -700,8 +709,62 @@ private fun OverlayLine(line: PdfTextLine, pageWidth: Float, pageHeight: Float, 
 
 private const val SELECTION_ALPHA = 0.35f
 
+/** The size the overlay lays its lines out at; each is then scaled to its printed box. */
+private val OverlayTextStyle = TextStyle(color = Color.Transparent, fontSize = 16.sp)
+
+/**
+ * Draws the content scaled by the pinch in progress, about where it started: a pinch costs a
+ * redraw per frame and no layout until it ends.
+ */
+private fun Modifier.pinchPreview(zoom: ZoomState): Modifier = graphicsLayer {
+    val pinch = zoom.pinch
+    scaleX = pinch
+    scaleY = pinch
+    if (pinch != 1f && size.width > 0f && size.height > 0f) {
+        transformOrigin = TransformOrigin(zoom.pinchOrigin.x / size.width, zoom.pinchOrigin.y / size.height)
+    }
+}
+
+/**
+ * Keeps a page row's horizontal scroll where the pinch that brought the page to [zoom] showed it
+ * ([PinchAnchor.rowScroll]). [laidOutZoom] holds the zoom the row was last laid out at; the
+ * scroll is read before the row is measured at the new width, which is when it still describes
+ * the old one.
+ */
+private fun Modifier.keepRowOnPinch(scroll: ScrollState, zoom: Float, pinchX: () -> Float, laidOutZoom: FloatArray): Modifier =
+    layout { measurable, constraints ->
+        val (oldScroll, oldMax) = Snapshot.withoutReadObservation { scroll.value to scroll.maxValue }
+        val placeable = measurable.measure(constraints)
+        val from = laidOutZoom[0]
+        if (from > 0f && from != zoom && oldMax != Int.MAX_VALUE) {
+            Snapshot.withoutReadObservation {
+                val target = PinchAnchor.rowScroll(oldScroll, oldMax, scroll.maxValue, placeable.width, pinchX(), zoom / from)
+                scroll.dispatchRawDelta((target - scroll.value).toFloat())
+            }
+        }
+        laidOutZoom[0] = zoom
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+/** The zoom the reader sees, while it is not 100%, the pinch in progress included. */
 @Composable
-private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zoom: Float) {
+private fun ZoomBadge(zoom: ZoomState, hue: Color, modifier: Modifier) {
+    val shown = zoom.shownScale
+    if (shown == 1f) return
+    val colors = KernTheme.colors
+    Box(
+        modifier = modifier
+            .padding(8.dp)
+            .clip(RoundedCornerShape(KernRadius.innerSmall))
+            .background(colors.sunken)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+    ) {
+        Text(stringResource(R.string.common_zoom_percent, (shown * 100).roundToInt()), style = KernType.meta, color = hue)
+    }
+}
+
+@Composable
+private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zoom: Float, pinchX: () -> Float) {
     val colors = KernTheme.colors
     val version = vm.pageVersion(index)
     var bitmap by remember(index, baseWidthPx) { mutableStateOf<ImageBitmap?>(null) }
@@ -714,8 +777,10 @@ private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zo
     val reach = touchReachPx()
     val bmp = bitmap
     if (bmp != null) {
+        val rowScroll = rememberScrollState()
+        val laidOutZoom = remember { floatArrayOf(0f) }
         Box(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxWidth().keepRowOnPinch(rowScroll, zoom, pinchX, laidOutZoom).horizontalScroll(rowScroll),
             contentAlignment = Alignment.TopCenter,
         ) {
             val matches = vm.pdfMatches.filter { it.page == index }
