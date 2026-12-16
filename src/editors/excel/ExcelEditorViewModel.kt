@@ -2,7 +2,6 @@ package dev.kern.editors.excel
 
 import android.app.Application
 import android.net.Uri
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -17,6 +16,7 @@ import dev.kern.shared.CellMerge
 import dev.kern.shared.find.CellRef
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.FindMessages
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.find.GridSearch
@@ -98,13 +98,15 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     /** Bumped when a sheet grid is replaced wholesale, so matches are searched again. */
     private var gridsVersion by mutableIntStateOf(0)
 
-    private val matches: List<SegmentMatch<CellRef>> by derivedStateOf {
+    /** The matches, searched off the main thread and grouped by cell for painting. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = { ref: CellRef -> ref }) {
         gridsVersion
-        find.activeFinder?.let { GridSearch.matches(it, sheetGrids) } ?: emptyList()
+        GridSearch.cells(sheetGrids)
     }
-    private val matchedCells: Set<CellRef> by derivedStateOf { matches.mapTo(HashSet()) { it.key } }
+    private val matches: List<SegmentMatch<CellRef>> get() = search.matches
 
     override val matchCount: Int get() = matches.size
+    override val matchesCapped: Boolean get() = search.capped
     override val canReplace: Boolean get() = true
     override val currentCell: CellRef? get() = matches.getOrNull(find.currentIn(matches.size))?.key
 
@@ -112,7 +114,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
         val ref = CellRef(sheet, row, col)
         return when {
             ref == currentCell -> FindMark.CURRENT
-            ref in matchedCells -> FindMark.MATCH
+            search.hasGroup(ref) -> FindMark.MATCH
             else -> FindMark.NONE
         }
     }

@@ -56,10 +56,13 @@ sealed interface FindQuery {
  */
 class TextFinder internal constructor(private val pattern: Pattern, private val literal: Boolean) {
 
-    fun findAll(text: CharSequence): List<TextMatch> {
+    fun findAll(text: CharSequence): List<TextMatch> = findAll(text, Int.MAX_VALUE)
+
+    /** The first [limit] matches in [text], in order. */
+    fun findAll(text: CharSequence, limit: Int): List<TextMatch> {
         val matcher = pattern.matcher(text)
         val out = ArrayList<TextMatch>()
-        while (matcher.find()) {
+        while (out.size < limit && matcher.find()) {
             if (matcher.end() > matcher.start()) out += TextMatch(matcher.start(), matcher.end())
         }
         return out
@@ -67,13 +70,16 @@ class TextFinder internal constructor(private val pattern: Pattern, private val 
 
     fun count(text: CharSequence): Int = findAll(text).size
 
-    /** The text that [match], found in [text], is replaced with. */
+    /**
+     * The text that [match], found in [text], is replaced with. Fails with [StaleMatchException]
+     * when [text] no longer holds the match where it was found, since matches can trail an edit.
+     */
     fun expand(text: CharSequence, match: TextMatch, replacement: String): Result<String> = runCatching {
-        if (literal) return@runCatching replacement
         val matcher = pattern.matcher(text)
         val stands = match.end <= text.length && matcher.find(match.start) &&
             matcher.start() == match.start && matcher.end() == match.end
         if (!stands) throw StaleMatchException()
+        if (literal) return@runCatching replacement
         val out = StringBuffer()
         matcher.appendReplacement(out, replacement)
         out.substring(match.start)

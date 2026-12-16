@@ -676,7 +676,7 @@ private fun slideText(
     colors: KernColorScheme,
 ): VisualTransformation {
     val current = vm.currentMatch
-    val ranges = vm.matches.filter { it.key.slide == vm.currentSlide && it.key.shape == index }
+    val ranges = vm.search.inGroup(PptEditorViewModel.ShapeSpot(vm.currentSlide, index))
     val matchStyle = FindHighlight.matchStyle(colors)
     val currentStyle = FindHighlight.currentStyle(colors)
     return VisualTransformation { text ->

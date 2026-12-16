@@ -2,7 +2,6 @@ package dev.kern.editors.pptx
 
 import android.app.Application
 import android.net.Uri
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -19,7 +18,7 @@ import dev.kern.shared.find.FindMessages
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.SegmentMatch
-import dev.kern.shared.find.findIn
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.replaceAll
 import dev.kern.shared.find.replaceAt
 import dev.kern.shared.io.DocumentIo
@@ -315,16 +314,17 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     /** A text shape: [shape] on slide [slide]. */
     data class ShapeSpot(val slide: Int, val shape: Int)
 
-    val matches: List<SegmentMatch<ShapeSpot>> by derivedStateOf {
-        val finder = find.activeFinder ?: return@derivedStateOf emptyList()
-        finder.findIn(
-            slideStates.asSequence().flatMapIndexed { s, slide ->
-                slide.shapes.asSequence().mapIndexed { i, shape -> ShapeSpot(s, i) to shape.textValue.text }
-            },
-        )
+    /** The matches, searched off the main thread and grouped by shape for the slide. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = { spot: ShapeSpot -> spot }) {
+        slideStates.asSequence().flatMapIndexed { s, slide ->
+            slide.shapes.asSequence().mapIndexed { i, shape -> ShapeSpot(s, i) to shape.textValue.text }
+        }
     }
 
+    val matches: List<SegmentMatch<ShapeSpot>> get() = search.matches
+
     override val matchCount: Int get() = matches.size
+    override val matchesCapped: Boolean get() = search.capped
     override val canReplace: Boolean get() = true
 
     val currentMatch: SegmentMatch<ShapeSpot>? get() = matches.getOrNull(find.currentIn(matches.size))

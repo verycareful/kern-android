@@ -17,6 +17,7 @@ import dev.kern.editors.markdown.FileImageResolver
 import dev.kern.editors.markdown.MarkdownRenderer
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.find.FindMessages
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.TextMatch
@@ -65,11 +66,13 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private var savedText by mutableStateOf("")
     val dirty: Boolean by derivedStateOf { !loading && !state.text.contentEquals(savedText) }
 
-    /** Matches in the source while the find bar is open in Edit mode. */
-    val sourceMatches: List<TextMatch> by derivedStateOf {
-        val finder = find.activeFinder
-        if (finder == null || mode != Mode.EDIT) emptyList() else finder.findAll(state.text)
+    /** The source's matches, searched off the main thread while the find bar is open in Edit mode. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = {}) {
+        if (mode == Mode.EDIT) sequenceOf(Unit to state.text) else emptySequence()
     }
+
+    /** Matches in the source while the find bar is open in Edit mode. */
+    val sourceMatches: List<TextMatch> by derivedStateOf { search.matches.map { it.match } }
 
     /** Matches the preview's WebView reports; it searches literally and ignores case. */
     var previewMatchCount by mutableIntStateOf(0)
@@ -87,6 +90,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         previewQuery.isEmpty() -> 0
         else -> previewMatchCount
     }
+    override val matchesCapped: Boolean get() = mode == Mode.EDIT && search.capped
     override val canReplace: Boolean get() = mode == Mode.EDIT
     override val supportsOptions: Boolean get() = mode == Mode.EDIT
 
@@ -108,11 +112,15 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             .onFailure { find.message = FindMessages.failed(it) }
     }
 
-    /** Replaces every match as one undoable edit; nothing changes if any replacement fails. */
+    /**
+     * Replaces every match as one undoable edit; nothing changes if any replacement fails.
+     * It searches the whole text again, since [sourceMatches] stops at [FindSearch.LIMIT].
+     */
     override fun replaceAll() {
         val finder = find.finder ?: return
+        if (mode != Mode.EDIT) return
         val text = state.text
-        val matches = sourceMatches
+        val matches = finder.findAll(text)
         if (matches.isEmpty()) return
         val values = runCatching { matches.map { finder.expand(text, it, find.replacement).getOrThrow() } }
             .getOrElse { find.message = FindMessages.failed(it); return }

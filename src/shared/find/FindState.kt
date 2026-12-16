@@ -127,6 +127,9 @@ interface FindTarget {
     /** How many matches the current query has in the document. */
     val matchCount: Int
 
+    /** True when the search stopped at its limit, so [matchCount] leaves matches out. */
+    val matchesCapped: Boolean get() = false
+
     /** True where the format has a working editor, so the replace row is offered. */
     val canReplace: Boolean get() = false
 
@@ -152,4 +155,7 @@ object FindMessages {
 
     fun failed(error: Throwable) =
         FindMessage(error.uiReason(uiText(R.string.find_replace_failed)), isError = true)
+
+    /** Shown while a search takes long enough to notice. */
+    val searching = FindMessage(uiText(R.string.pdf_find_searching), isError = false)
 }

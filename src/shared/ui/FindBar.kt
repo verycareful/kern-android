@@ -102,7 +102,7 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
                     onValueChange = { find.query = it },
                     placeholder = stringResource(R.string.find_placeholder),
                     clearDescription = stringResource(R.string.find_clear_search),
-                    trailing = countLabel(find.query, count, find.currentIn(count), invalid = target.supportsOptions && find.compiled is FindQuery.Invalid),
+                    trailing = countLabel(find.query, count, find.currentIn(count), target.matchesCapped, invalid = target.supportsOptions && find.compiled is FindQuery.Invalid),
                     trailingIsWarning = find.query.isNotEmpty() && count == 0,
                     imeAction = ImeAction.Search,
                     onIme = { find.next(count) },
@@ -173,9 +173,11 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
     }
 }
 
-private fun countLabel(query: String, count: Int, current: Int, invalid: Boolean): String = when {
+/** "3/12"; a capped count reads "3/10000+", since the search stopped there. */
+private fun countLabel(query: String, count: Int, current: Int, capped: Boolean, invalid: Boolean): String = when {
     query.isEmpty() || invalid -> ""
     count == 0 -> "0/0"
+    capped -> "${current + 1}/$count+"
     else -> "${current + 1}/$count"
 }
 

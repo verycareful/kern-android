@@ -2,7 +2,6 @@ package dev.kern.editors.csv
 
 import android.app.Application
 import android.net.Uri
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -16,6 +15,7 @@ import androidx.lifecycle.viewModelScope
 import dev.kern.shared.find.CellRef
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.FindMessages
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.find.GridSearch
@@ -40,12 +40,12 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
 
     override val find = FindState()
 
-    private val matches: List<SegmentMatch<CellRef>> by derivedStateOf {
-        find.activeFinder?.let { GridSearch.matches(it, listOf(rows)) } ?: emptyList()
-    }
-    private val matchedCells: Set<CellRef> by derivedStateOf { matches.mapTo(HashSet()) { it.key } }
+    /** The matches, searched off the main thread and grouped by cell for painting. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = { ref: CellRef -> ref }) { GridSearch.cells(listOf(rows)) }
+    private val matches: List<SegmentMatch<CellRef>> get() = search.matches
 
     override val matchCount: Int get() = matches.size
+    override val matchesCapped: Boolean get() = search.capped
     override val canReplace: Boolean get() = true
     override val currentCell: CellRef? get() = matches.getOrNull(find.currentIn(matches.size))?.key
 
@@ -53,7 +53,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
         val ref = CellRef(sheet, row, col)
         return when {
             ref == currentCell -> FindMark.CURRENT
-            ref in matchedCells -> FindMark.MATCH
+            search.hasGroup(ref) -> FindMark.MATCH
             else -> FindMark.NONE
         }
     }

@@ -19,7 +19,7 @@ import dev.kern.shared.find.FindMessages
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.SegmentMatch
-import dev.kern.shared.find.findIn
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.replaceAll
 import dev.kern.shared.find.replaceAt
 import dev.kern.shared.io.DocumentIo
@@ -97,12 +97,13 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val isCell: Boolean get() = row >= 0
     }
 
-    val matches: List<SegmentMatch<WordSpot>> by derivedStateOf {
-        val finder = find.activeFinder ?: return@derivedStateOf emptyList()
-        finder.findIn(searchSegments())
-    }
+    /** The matches, searched off the main thread and grouped by block for the page. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = WordSpot::block, segments = ::searchSegments)
+
+    val matches: List<SegmentMatch<WordSpot>> get() = search.matches
 
     override val matchCount: Int get() = matches.size
+    override val matchesCapped: Boolean get() = search.capped
     override val canReplace: Boolean get() = true
 
     /** The current match, for the page to highlight and scroll to. */

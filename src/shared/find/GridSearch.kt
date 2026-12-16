@@ -75,7 +75,8 @@ object GridSearch {
 
     val formulaNotReplaced = FindMessage(uiText(R.string.find_formula_not_replaced), isError = true)
 
-    private fun cells(sheets: List<List<List<String>>>): Sequence<Pair<CellRef, CharSequence>> = sequence {
+    /** Every cell with text, sheet by sheet and row by row: what find searches. */
+    fun cells(sheets: List<List<List<String>>>): Sequence<Pair<CellRef, CharSequence>> = sequence {
         sheets.forEachIndexed { s, rows ->
             rows.forEachIndexed { r, row ->
                 row.forEachIndexed { c, text -> if (text.isNotEmpty()) yield(CellRef(s, r, c) to text) }
