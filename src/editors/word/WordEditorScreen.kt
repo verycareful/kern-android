@@ -255,7 +255,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                             val props = vm.paraProps[index] ?: block.props
                             DocumentGeometry(props.rightToLeft) {
                                 EditableParagraph(
-                                    value = vm.fields[index] ?: TextFieldValue(WordRichText.toAnnotated(block.runs)),
+                                    value = vm.fields[index] ?: remember(block) { TextFieldValue(WordRichText.toAnnotated(block.runs)) },
                                     props = props,
                                     highlights = findHighlights(vm, index, colors),
                                     scale = zoom.scale,
@@ -267,7 +267,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                         is WordDocument.TableBlock -> {
                             TablePreviewCard(
                                 block = block,
-                                table = vm.tableStates[index] ?: WordDocument.TableEdit.of(block.rows),
+                                table = vm.tableStates[index] ?: remember(block) { WordDocument.TableEdit.of(block.rows) },
                                 findMark = tableMark(vm, index),
                                 scale = zoom.scale,
                                 onEditTable = { vm.openTableEditor(index) },

@@ -173,6 +173,7 @@ class WordEditorViewModelTest {
     fun undoneChanges_leaveTheFileAsItWas() {
         val vm = open()
         val original = documentXml(saved(vm))
+        val opened = vm.paraProps.getValue(0).align
         vm.setFocus(0)
         vm.setAlignment(WordDocument.Align.CENTER)
         vm.increaseIndent()
@@ -250,6 +251,93 @@ class WordEditorViewModelTest {
         waitFor { !vm.loading }
         assertNotNull(vm.error)
         assertEquals("broken.docx", vm.fileName)
+    }
+
+    /** Types [text] at the end of paragraph [block], one character per call, [gapMs] apart. */
+    private fun type(vm: WordEditorViewModel, block: Int, text: String, gapMs: Long, clock: LongArray) {
+        for (ch in text) {
+            clock[0] += gapMs
+            val now = vm.fields.getValue(block).text + ch
+            vm.onValueChange(block, TextFieldValue(now))
+        }
+    }
+
+    private fun withClock(vm: WordEditorViewModel): LongArray {
+        val clock = longArrayOf(0L)
+        vm.clock = { clock[0] }
+        return clock
+    }
+
+    @Test
+    fun quickKeystrokesInOneParagraph_undoAsOneStep() {
+        val vm = open()
+        val clock = withClock(vm)
+        type(vm, 2, " dog", gapMs = 200, clock = clock)
+        assertEquals("cat cat dog", vm.fields.getValue(2).text)
+        vm.undo()
+        assertEquals("cat cat", vm.fields.getValue(2).text)
+        assertFalse(vm.canUndo)
+        vm.redo()
+        assertEquals("cat cat dog", vm.fields.getValue(2).text)
+    }
+
+    @Test
+    fun aPauseOrAnotherParagraph_startsANewUndoStep() {
+        val vm = open()
+        val clock = withClock(vm)
+        type(vm, 2, " a", gapMs = 200, clock = clock)
+        type(vm, 2, " b", gapMs = 2_000, clock = clock)
+        type(vm, 0, "!", gapMs = 100, clock = clock)
+        vm.undo()
+        assertEquals("The cat sat", vm.fields.getValue(0).text)
+        assertEquals("cat cat a b", vm.fields.getValue(2).text)
+        vm.undo()
+        assertEquals("cat cat a ", vm.fields.getValue(2).text)
+        vm.undo()
+        assertEquals("cat cat a", vm.fields.getValue(2).text)
+        vm.undo()
+        assertEquals("cat cat", vm.fields.getValue(2).text)
+        assertFalse(vm.canUndo)
+    }
+
+    @Test
+    fun undo_restoresOnlyTheBlocksAChangeTouched() {
+        val vm = open()
+        val clock = withClock(vm)
+        val opened = vm.paraProps.getValue(0).align
+        vm.setFocus(0)
+        vm.setAlignment(WordDocument.Align.CENTER)
+        type(vm, 2, "s", gapMs = 100, clock = clock)
+        vm.undo()
+        assertEquals("cat cat", vm.fields.getValue(2).text)
+        assertEquals(WordDocument.Align.CENTER, vm.paraProps.getValue(0).align)
+        vm.undo()
+        assertEquals(opened, vm.paraProps.getValue(0).align)
+        vm.redo()
+        assertEquals(WordDocument.Align.CENTER, vm.paraProps.getValue(0).align)
+        assertEquals("cat cat", vm.fields.getValue(2).text)
+    }
+
+    @Test
+    fun wordAndCharacterTotals_followEditsAndUndo() {
+        val vm = open()
+        val clock = withClock(vm)
+        // "The cat sat" + table "cat", "dog" + "cat cat"
+        assertEquals(3 + 2 + 2, vm.totalWordCount)
+        assertEquals(11 + 6 + 7, vm.totalCharCount)
+        type(vm, 2, " dog", gapMs = 100, clock = clock)
+        assertEquals(8, vm.totalWordCount)
+        assertEquals(28, vm.totalCharCount)
+        vm.editTableCell(1, 0, 1, "big dog")
+        assertEquals(9, vm.totalWordCount)
+        assertEquals(32, vm.totalCharCount)
+        vm.undo()
+        vm.undo()
+        assertEquals(7, vm.totalWordCount)
+        assertEquals(24, vm.totalCharCount)
+        vm.replaceAll()
+        assertEquals(7, vm.totalWordCount)
+        assertEquals(24 + 4 * 2, vm.totalCharCount)
     }
 
     private companion object {
