@@ -12,6 +12,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import dev.kern.R
+import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.theme.KernType
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
  * Holds a clamped zoom factor that editors multiply into their cell sizes / fonts.
@@ -105,5 +127,67 @@ fun Modifier.pinchZoom(state: ZoomState, applyOnRelease: Boolean = false): Modif
         } finally {
             if (applyOnRelease) state.applyPinch()
         }
+    }
+}
+
+/**
+ * Draws the content scaled by the pinch in progress, about where it started: with
+ * [pinchZoom]'s `applyOnRelease`, a pinch costs a redraw per frame and no layout until it ends.
+ */
+fun Modifier.pinchPreview(zoom: ZoomState): Modifier = graphicsLayer {
+    val pinch = zoom.pinch
+    scaleX = pinch
+    scaleY = pinch
+    if (pinch != 1f && size.width > 0f && size.height > 0f) {
+        transformOrigin = TransformOrigin(zoom.pinchOrigin.x / size.width, zoom.pinchOrigin.y / size.height)
+    }
+}
+
+/**
+ * Keeps the item of [list] under a pinch where the pinch showed it once the pinch goes into the
+ * layout. The list must fill the element [pinchZoom] is on, so the two share coordinates.
+ *
+ * Items are taken to grow with the zoom, which holds for pages. Text that [reflows] at a new size
+ * grows by more, so the item is put in place again once the list has been laid out at it.
+ */
+@Composable
+fun KeepListUnderPinch(zoom: ZoomState, list: LazyListState, reflows: Boolean) {
+    val scope = rememberCoroutineScope()
+    DisposableEffect(zoom, list, reflows) {
+        zoom.onPinchApplied = { factor, origin ->
+            val info = list.layoutInfo
+            val laid = info.visibleItemsInfo.map { PinchAnchor.Laid(it.index, it.offset, it.size) }
+            val anchorY = origin.y + info.viewportStartOffset
+            val gap = info.mainAxisItemSpacing
+            PinchAnchor.listPosition(laid, anchorY, factor, gap)?.let { list.requestScrollToItem(it.index, it.scrollOffset) }
+            val under = if (reflows) PinchAnchor.under(laid, anchorY, gap) else null
+            if (under != null) scope.launch {
+                // The first frame composes at the new size and the second has it laid out.
+                repeat(REFLOW_FRAMES) { withFrameNanos { } }
+                val item = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == under.first.index } ?: return@launch
+                list.scrollBy(item.offset + under.second * item.size - anchorY)
+            }
+        }
+        onDispose { zoom.onPinchApplied = null }
+    }
+}
+
+/** Frames between a pinch going into the zoom and the list standing laid out at it. */
+private const val REFLOW_FRAMES = 2
+
+/** The zoom the reader sees, while it is not 100%, the pinch in progress included. */
+@Composable
+fun ZoomBadge(zoom: ZoomState, hue: Color, modifier: Modifier = Modifier) {
+    val shown = zoom.shownScale
+    if (shown == 1f) return
+    val colors = KernTheme.colors
+    Box(
+        modifier = modifier
+            .padding(8.dp)
+            .clip(RoundedCornerShape(KernRadius.innerSmall))
+            .background(colors.sunken)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+    ) {
+        Text(stringResource(R.string.common_zoom_percent, (shown * 100).roundToInt()), style = KernType.meta, color = hue)
     }
 }
