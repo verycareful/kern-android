@@ -20,7 +20,7 @@ class KernkraftTextLayer(
         withContext(dispatcher) { engine.search(page, query) }.map { PdfTextMatch(page, it.boxes.map(::pageRect)) }
 
     override suspend fun lines(page: Int): List<PdfTextLine> =
-        withContext(dispatcher) { engine.lines(page) }.map { PdfTextLine(it.text, pageRect(it.box), it.glyphs.map(::pageRect)) }
+        withContext(dispatcher) { engine.lines(page) }.map { PdfTextLine(it.text, pageRect(it.box), packed(it.glyphs)) }
 
     override suspend fun links(page: Int): List<PdfLink> =
         withContext(dispatcher) { engine.links(page) }.map {
@@ -31,4 +31,17 @@ class KernkraftTextLayer(
         }
 
     private fun pageRect(box: PdfBox) = PageRect(box.left, box.top, box.right, box.bottom)
+
+    private fun packed(boxes: List<PdfBox>): List<PageRect> {
+        if (boxes.isEmpty()) return emptyList()
+        val coords = FloatArray(boxes.size * PackedRects.FLOATS_PER_RECT)
+        boxes.forEachIndexed { index, box ->
+            val i = index * PackedRects.FLOATS_PER_RECT
+            coords[i] = box.left
+            coords[i + 1] = box.top
+            coords[i + 2] = box.right
+            coords[i + 3] = box.bottom
+        }
+        return PackedRects(coords)
+    }
 }
