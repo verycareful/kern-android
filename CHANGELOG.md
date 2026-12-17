@@ -2,6 +2,16 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.2] - 2026-12-17 13:51 IST
+
+A PDF is copied once when it opens.
+
+### Fixed
+- **Opening a PDF**: the file is copied into the cache once, not twice. The second copy is made at the first edit, so a PDF that is only read takes half the storage and opens sooner
+
+### Results
+- CI on pull request #53: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.1] - 2026-12-17 13:51 IST
 
 A text file that is too large is refused at once.

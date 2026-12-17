@@ -51,7 +51,7 @@ External "Open with" intents bypass FileBrowser and land directly on the correct
 
 Every PDF feature goes through kernkraft, a Rust PDF library, over the JNI bridge in `src/pdf-bridge/`. `KernkraftSession` is a handle-based surface: open, render a page, read its text, links, blocks, fonts and annotations, apply an edit, undo and redo, append the edits to the file, and write a compacted copy. Each call is one JSON request and one JSON answer.
 
-An open PDF is a `PdfEditSession` (`src/editors/pdf/PdfEditSession.kt`): a private copy of the document in the cache that the engine reads, and the working file the page view draws from. Saving appends an incremental update to the user's file, so its original bytes are never rewritten. A session's folder is deleted when it closes; folders that no open session holds, left by a process that ended, are deleted when the next session starts (`SessionFolders`).
+An open PDF is a `PdfEditSession` (`src/editors/pdf/PdfEditSession.kt`): a private copy of the document in the cache that the engine reads, and the working file the page view draws from, which is made at the first edit. Until then the page view draws from the private copy. Saving appends an incremental update to the user's file, so its original bytes are never rewritten. A session's folder is deleted when it closes; folders that no open session holds, left by a process that ended, are deleted when the next session starts (`SessionFolders`).
 
 Android's own PDF renderer supplies the page count at open and page widths, and draws the pages of a file kernkraft cannot open.
 
