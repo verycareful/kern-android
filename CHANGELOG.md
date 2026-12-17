@@ -2,6 +2,26 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.6] - 2026-12-17 13:51 IST
+
+Find no longer slows typing.
+
+### Changed
+- **Match Count**: find stops counting at 10,000 matches and shows `1/10000+`. Replace all still replaces every match
+- **Long Searches**: the find bar says it is searching when a search takes more than a moment, unless it already shows a note
+- **Replace After an Edit**: when the text no longer holds the match, Replace changes nothing and says the text changed, with regex off as well as on
+
+### Fixed
+- **Find in Large Documents**: the Word, EPUB, PowerPoint, Excel, CSV and text editors search in the background, once typing in the find field pauses. The search ran in the way of every keystroke
+- **Regex That Never Ends**: a pattern that would run for minutes no longer freezes the app; a new query replaces it
+
+### Tests
+- `FindSearchTest.kt`: when a search runs, what it keeps meanwhile, the limit, a regex that never ends, and a note in the bar that a slow search leaves alone
+- `FindInLimitTest.kt`, `TextFinderTest.kt`: the limit across segments, stopping a search, and a match the text no longer holds
+
+### Results
+- CI did not run on pull request #63, which was opened against another pull request's branch. The run for 0.2.1.12 covers it
+
 ## [0.2.1.5] - 2026-12-17 13:51 IST
 
 Long EPUB chapters open and scroll quickly.
