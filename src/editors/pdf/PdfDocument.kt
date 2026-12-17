@@ -50,6 +50,11 @@ class PdfDocument private constructor(
         }
     }
 
+    /** The height over width of [index] as displayed. */
+    fun pageShape(index: Int): Float = synchronized(lock) {
+        renderer.openPage(index).use { it.height.toFloat() / it.width.coerceAtLeast(1) }
+    }
+
     /** The width of [index] as displayed, in PDF points (1/72 inch). */
     fun pageWidthPoints(index: Int): Int = synchronized(lock) { renderer.openPage(index).use { it.width } }
 
