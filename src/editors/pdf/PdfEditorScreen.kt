@@ -95,6 +95,10 @@ import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.pinchZoom
+import dev.kern.shared.ui.KeepListUnderPinch
+import dev.kern.shared.ui.PinchAnchor
+import dev.kern.shared.ui.ZoomBadge
+import dev.kern.shared.ui.pinchPreview
 import dev.kern.shared.ui.rememberZoomState
 import kotlin.math.roundToInt
 import dev.kern.R
@@ -103,12 +107,9 @@ import dev.kern.i18n.asString
 import dev.kern.i18n.UiText
 import androidx.compose.ui.platform.LocalContext
 import dev.kern.shared.ui.DocumentGeometry
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.snapshots.Snapshot
-import dev.kern.shared.ui.ZoomState
 
 private const val PDF_MIME = "application/pdf"
 
@@ -354,15 +355,7 @@ private fun PdfPager(
     val listState = rememberLazyListState()
     // A pinch is drawn as a scale of the list while the fingers are down; when it goes into the
     // page widths, the page under the pinch is kept where the pinch showed it.
-    DisposableEffect(zoom, listState) {
-        zoom.onPinchApplied = { factor, origin ->
-            val info = listState.layoutInfo
-            val laid = info.visibleItemsInfo.map { PinchAnchor.Laid(it.index, it.offset, it.size) }
-            PinchAnchor.listPosition(laid, origin.y + info.viewportStartOffset, factor, info.mainAxisItemSpacing)
-                ?.let { listState.requestScrollToItem(it.index, it.scrollOffset) }
-        }
-        onDispose { zoom.onPinchApplied = null }
-    }
+    KeepListUnderPinch(zoom, listState, reflows = false)
     var containerWidthPx by remember { mutableIntStateOf(0) }
     var goToOpen by remember { mutableStateOf(false) }
     val annotating = vm.annotateMode != PdfEditorViewModel.AnnotateMode.None
@@ -713,19 +706,6 @@ private const val SELECTION_ALPHA = 0.35f
 private val OverlayTextStyle = TextStyle(color = Color.Transparent, fontSize = 16.sp)
 
 /**
- * Draws the content scaled by the pinch in progress, about where it started: a pinch costs a
- * redraw per frame and no layout until it ends.
- */
-private fun Modifier.pinchPreview(zoom: ZoomState): Modifier = graphicsLayer {
-    val pinch = zoom.pinch
-    scaleX = pinch
-    scaleY = pinch
-    if (pinch != 1f && size.width > 0f && size.height > 0f) {
-        transformOrigin = TransformOrigin(zoom.pinchOrigin.x / size.width, zoom.pinchOrigin.y / size.height)
-    }
-}
-
-/**
  * Keeps a page row's horizontal scroll where the pinch that brought the page to [zoom] showed it
  * ([PinchAnchor.rowScroll]). [laidOutZoom] holds the zoom the row was last laid out at; the
  * scroll is read before the row is measured at the new width, which is when it still describes
@@ -746,22 +726,6 @@ private fun Modifier.keepRowOnPinch(scroll: ScrollState, zoom: Float, pinchX: ()
         layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
 
-/** The zoom the reader sees, while it is not 100%, the pinch in progress included. */
-@Composable
-private fun ZoomBadge(zoom: ZoomState, hue: Color, modifier: Modifier) {
-    val shown = zoom.shownScale
-    if (shown == 1f) return
-    val colors = KernTheme.colors
-    Box(
-        modifier = modifier
-            .padding(8.dp)
-            .clip(RoundedCornerShape(KernRadius.innerSmall))
-            .background(colors.sunken)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-    ) {
-        Text(stringResource(R.string.common_zoom_percent, (shown * 100).roundToInt()), style = KernType.meta, color = hue)
-    }
-}
 
 @Composable
 private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zoom: Float, pinchX: () -> Float) {

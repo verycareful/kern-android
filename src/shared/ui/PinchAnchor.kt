@@ -1,4 +1,4 @@
-package dev.kern.editors.pdf
+package dev.kern.shared.ui
 
 /**
  * Where to scroll once a pinch, drawn as a scale about its origin while the fingers were down,
@@ -35,9 +35,7 @@ internal object PinchAnchor {
      * is taken to be as tall as the page under the origin.
      */
     fun listPosition(laid: List<Laid>, anchorY: Float, factor: Float, gap: Int): Position? {
-        if (laid.isEmpty()) return null
-        val under = laid.firstOrNull { anchorY < it.offset + it.size + gap } ?: laid.last()
-        val fraction = ((anchorY - under.offset) / under.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+        val (under, fraction) = under(laid, anchorY, gap) ?: return null
         val newSize = under.size * factor
         var top = anchorY - fraction * newSize
         var index = under.index
@@ -47,5 +45,15 @@ internal object PinchAnchor {
             top -= gap + size
         }
         return Position(index, Math.round(-top).coerceAtLeast(0))
+    }
+
+    /**
+     * The page under [anchorY], or the one just above it when the point falls in a gap, with how
+     * far down that page the point is, as a fraction of its height.
+     */
+    fun under(laid: List<Laid>, anchorY: Float, gap: Int): Pair<Laid, Float>? {
+        if (laid.isEmpty()) return null
+        val under = laid.firstOrNull { anchorY < it.offset + it.size + gap } ?: laid.last()
+        return under to ((anchorY - under.offset) / under.size.coerceAtLeast(1)).coerceIn(0f, 1f)
     }
 }

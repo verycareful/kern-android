@@ -1,7 +1,6 @@
 package dev.kern.editors.epub
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,10 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,8 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
@@ -60,8 +55,21 @@ import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.rememberZoomState
 import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.text.style.TextDirection
-import kotlin.math.roundToInt
 import dev.kern.R
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import dev.kern.shared.ui.KeepListUnderPinch
+import dev.kern.shared.ui.ZoomBadge
+import dev.kern.shared.ui.pinchPreview
 import androidx.compose.ui.res.stringResource
 
 private const val EPUB_MIME = "application/epub+zip"
@@ -99,79 +107,92 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
     val chapterLabel = vm.chapterTitles().getOrNull(vm.currentChapter)?.takeIf { it.isNotBlank() }
         ?: stringResource(R.string.epub_chapter_n, vm.currentChapter + 1)
 
-    val scroll = rememberScrollState()
+    val list = rememberLazyListState()
     // Every chapter opens at its beginning, however it was reached.
-    LaunchedEffect(vm.currentChapter) { scroll.scrollTo(0) }
+    LaunchedEffect(vm.currentChapter) { list.scrollToItem(0) }
+    KeepListUnderPinch(zoom, list, reflows = true)
 
-    // Where the reading column and each block sit, so a find match can be scrolled to.
-    var viewport by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    val blockCoordinates = remember { HashMap<Int, LayoutCoordinates>() }
     LaunchedEffect(vm.find.revision) {
         val spot = vm.currentMatch?.key ?: return@LaunchedEffect
-        if (spot.chapter != vm.currentChapter) vm.goToChapter(spot.chapter)
-        // Let the chapter compose and lay out (and its scroll reset) before measuring.
-        repeat(LAYOUT_FRAMES) { withFrameNanos { } }
-        val view = viewport?.takeIf { it.isAttached } ?: return@LaunchedEffect
-        val block = blockCoordinates[spot.position]?.takeIf { it.isAttached } ?: return@LaunchedEffect
-        val top = view.localPositionOf(block, Offset.Zero).y + scroll.value
-        scroll.animateScrollTo((top - view.size.height * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
+        if (spot.chapter != vm.currentChapter) {
+            vm.goToChapter(spot.chapter)
+            // Let the chapter compose and its scroll reset before moving to the match.
+            repeat(LAYOUT_FRAMES) { withFrameNanos { } }
+        }
+        val index = spot.position + BLOCKS_START
+        fun laid() = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }
+        if (laid() == null) list.animateScrollToItem(index)
+        val item = laid() ?: return@LaunchedEffect
+        val info = list.layoutInfo
+        list.animateScrollBy(item.offset - info.viewportStartOffset - info.viewportSize.height * MATCH_VIEWPORT_FRACTION)
     }
-    val current = vm.currentMatch
 
     Column(modifier.background(colors.sunken)) {
-        FastScrollBox(rememberFastScrollTarget(scroll), hue, Modifier.weight(1f).pinchZoom(zoom)) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .onGloballyPositioned { viewport = it }
-                    .verticalScroll(scroll)
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
+        FastScrollBox(rememberFastScrollTarget(list), hue, Modifier.weight(1f).pinchZoom(zoom, applyOnRelease = true)) {
+            val chapter = vm.currentChapter
+            val blocks = vm.currentBlocks
+            val card = ChapterCard(
+                fill = if (colors.dark) colors.raised else colors.surface,
+                line = colors.borderSoft,
+            )
+            LazyColumn(
+                state = list,
+                modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(KernRadius.base))
-                        .background(if (colors.dark) colors.raised else colors.surface)
-                        .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.base))
-                        .padding(horizontal = 26.dp, vertical = 28.dp),
-                ) {
+                item(key = "label-$chapter") {
                     Text(
                         chapterLabel,
                         style = KernType.sectionLabel.copy(textDirection = TextDirection.Content),
                         color = hue,
-                        modifier = Modifier.padding(bottom = 14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .cardSlice(card, first = true, last = false)
+                            .padding(start = CARD_SIDE, end = CARD_SIDE, top = CARD_END, bottom = 14.dp),
                     )
-                    val blocks = vm.currentBlocks
-                    if (blocks.isEmpty()) {
-                        Text(stringResource(R.string.epub_no_text), style = KernType.body, color = colors.textMid)
-                    } else {
-                        blocks.forEachIndexed { position, block ->
-                            val ranges = vm.matches.filter { it.key.chapter == vm.currentChapter && it.key.position == position }
-                            BlockField(
-                                text = vm.blockText(block),
-                                style = block.style,
-                                rightToLeft = block.rightToLeft,
-                                scale = zoom.scale,
-                                onChange = { vm.editBlock(block, it) },
-                                highlights = findHighlights(ranges.map { it.match to (it == current) }, colors),
-                                modifier = Modifier.onGloballyPositioned { blockCoordinates[position] = it },
-                            )
+                }
+                if (blocks.isEmpty()) {
+                    item(key = "empty-$chapter") {
+                        Text(
+                            stringResource(R.string.epub_no_text),
+                            style = KernType.body,
+                            color = colors.textMid,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .cardSlice(card, first = false, last = true)
+                                .padding(start = CARD_SIDE, end = CARD_SIDE, bottom = CARD_END),
+                        )
+                    }
+                } else {
+                    items(blocks.size, key = { position -> blockKey(chapter, position) }) { position ->
+                        val block = blocks[position]
+                        val last = position == blocks.lastIndex
+                        // Each block reads only its own text and matches, so an edit or a new match
+                        // elsewhere leaves it alone.
+                        val text by remember(chapter, block) { derivedStateOf { vm.blockText(block) } }
+                        val ranges by remember(chapter, position) {
+                            derivedStateOf {
+                                val current = vm.currentMatch
+                                vm.matches
+                                    .filter { it.key.chapter == chapter && it.key.position == position }
+                                    .map { it.match to (it == current) }
+                            }
                         }
+                        BlockField(
+                            text = text,
+                            style = block.style,
+                            rightToLeft = block.rightToLeft,
+                            scale = zoom.scale,
+                            onChange = { vm.editBlock(block, it) },
+                            highlights = remember(ranges, colors) { findHighlights(ranges, colors) },
+                            modifier = Modifier
+                                .cardSlice(card, first = false, last = last)
+                                .padding(start = CARD_SIDE, end = CARD_SIDE, bottom = if (last) CARD_END else 0.dp),
+                        )
                     }
                 }
             }
-            if (zoom.scale != 1f) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(8.dp)
-                        .clip(RoundedCornerShape(KernRadius.innerSmall))
-                        .background(colors.sunken)
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                ) {
-                    Text(stringResource(R.string.common_zoom_percent, (zoom.scale * 100).roundToInt()), style = KernType.meta, color = hue)
-                }
-            }
+            ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd))
         }
         val footer = @Composable {
             ChapterFooter(
@@ -305,6 +326,45 @@ private fun BlockField(
 
 /** Frames to wait after switching chapter before block positions are current. */
 private const val LAYOUT_FRAMES = 2
+
+/** The list index of a chapter's first block: the chapter label comes before it. */
+private const val BLOCKS_START = 1
+
+/** The space inside the chapter card at its sides, and at its top and bottom. */
+private val CARD_SIDE = 26.dp
+private val CARD_END = 28.dp
+
+/** A key for the block at [position] in [chapter], unique across chapters and storable in a Bundle. */
+private fun blockKey(chapter: Int, position: Int): Long = (chapter.toLong() shl Int.SIZE_BITS) or position.toLong()
+
+/** The colours of the card the chapter is set on. */
+private class ChapterCard(val fill: Color, val line: Color)
+
+/**
+ * Draws this item's part of the chapter card: the card's top edge and corners on the [first]
+ * item, its bottom on the [last], and its sides on every item, so the items read as one card.
+ * Each part is drawn as a whole card running past the item's shared edges and cut to the item.
+ */
+private fun Modifier.cardSlice(card: ChapterCard, first: Boolean, last: Boolean): Modifier = drawBehind {
+    val radius = KernRadius.base.toPx()
+    val stroke = CARD_LINE.toPx()
+    val past = radius + stroke
+    val top = if (first) 0f else -past
+    val bottom = if (last) size.height else size.height + past
+    clipRect {
+        drawRoundRect(card.fill, topLeft = Offset(0f, top), size = Size(size.width, bottom - top), cornerRadius = CornerRadius(radius))
+        drawRoundRect(
+            card.line,
+            topLeft = Offset(stroke / 2, top + stroke / 2),
+            size = Size(size.width - stroke, bottom - top - stroke),
+            cornerRadius = CornerRadius(radius - stroke / 2),
+            style = Stroke(stroke),
+        )
+    }
+}
+
+/** The width of the chapter card's border. */
+private val CARD_LINE = 1.dp
 
 /** Where a revealed match lands, as a fraction of the viewport height from the top. */
 private const val MATCH_VIEWPORT_FRACTION = 0.25f

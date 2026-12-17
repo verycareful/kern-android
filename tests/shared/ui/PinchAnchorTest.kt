@@ -1,12 +1,12 @@
-package dev.kern.editors.pdf
+package dev.kern.shared.ui
 
-import dev.kern.editors.pdf.PinchAnchor.Laid
-import dev.kern.editors.pdf.PinchAnchor.Position
+import dev.kern.shared.ui.PinchAnchor.Laid
+import dev.kern.shared.ui.PinchAnchor.Position
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Where the PDF page list and its rows scroll to once a pinch goes into the page widths. */
+/** Where a page list and its rows scroll to once a pinch goes into the page widths. */
 class PinchAnchorTest {
 
     @Test
@@ -68,8 +68,18 @@ class PinchAnchorTest {
     }
 
     @Test
+    fun thePointUnderThePinch_isFoundOnItsItem_orTheOneAboveAGap() {
+        val laid = listOf(Laid(2, 0, 400), Laid(3, 410, 200))
+        assertEquals(laid[0] to 0.25f, PinchAnchor.under(laid, anchorY = 100f, gap = 10))
+        assertEquals(laid[1] to 0.5f, PinchAnchor.under(laid, anchorY = 510f, gap = 10))
+        assertEquals(laid[0] to 1f, PinchAnchor.under(laid, anchorY = 405f, gap = 10))
+        assertEquals(laid[1] to 1f, PinchAnchor.under(laid, anchorY = 900f, gap = 10))
+    }
+
+    @Test
     fun anEmptyList_hasNoPosition() {
         assertNull(PinchAnchor.listPosition(emptyList(), 100f, 2f, 10))
+        assertNull(PinchAnchor.under(emptyList(), 100f, 10))
     }
 
     private data class Quad(val page: Float, val scroll: Int, val anchor: Float, val factor: Float)
