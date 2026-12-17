@@ -91,6 +91,9 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     private var shapesJob: Job? = null
 
+    /** True until the shapes of the document as it stands are read to the end. */
+    private var shapesUnread = true
+
     /** Height over width of [index], for the space the page takes before its picture is drawn. */
     fun pageShape(index: Int): Float = PageShapes.of(index, pageShapes, firstPageShape)
 
@@ -100,6 +103,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      */
     private fun readPageShapes(doc: PdfDocument) {
         shapesJob?.cancel()
+        shapesUnread = true
         shapesJob = viewModelScope.launch {
             val count = doc.pageCount
             if (count == 0) return@launch
@@ -116,7 +120,17 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 }.getOrNull()
             } ?: return@launch
             pageShapes = all
+            shapesUnread = false
         }
+    }
+
+    /**
+     * Shows [doc], the same pages opened again after the document was closed under them. Closing it
+     * stops a reading of the shapes that was under way, so that starts over.
+     */
+    private fun reopened(doc: PdfDocument) {
+        document = doc
+        if (shapesUnread) readPageShapes(doc)
     }
 
     // Find
@@ -1107,7 +1121,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         val open = session
         if (document == null && open != null) {
             runCatching { withContext(sessionDispatcher) { PdfDocument.open(open.viewFile) } }
-                .onSuccess { document = it }
+                .onSuccess(::reopened)
         }
         open?.let { dirty = it.step.modified; canUndo = it.step.canUndo; canRedo = it.step.canRedo }
     }
@@ -1127,11 +1141,11 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 }
             }
             outcome.onSuccess { (result, doc) ->
-                if (doc != null) document = doc
+                if (doc != null) reopened(doc)
                 reportSave(result, onResult)
             }.onFailure {
                 runCatching { withContext(sessionDispatcher) { PdfDocument.open(open.viewFile) } }
-                    .onSuccess { document = it }
+                    .onSuccess(::reopened)
                 onResult(false, it.uiReason(uiText(R.string.pdf_save_failed_generic)))
             }
             editBusy = false

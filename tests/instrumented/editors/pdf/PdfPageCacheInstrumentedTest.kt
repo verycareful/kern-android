@@ -34,7 +34,8 @@ class PdfPageCacheInstrumentedTest {
             vm = PdfEditorViewModel(app)
             vm.start("file://${pdf.absolutePath}")
         }
-        await("the PDF to open") { !vm.loading }
+        // Drawing waits for the engine, which no composition is here to announce.
+        await("the PDF to open") { !vm.loading && vm.canSelectText }
     }
 
     @After
@@ -88,8 +89,31 @@ class PdfPageCacheInstrumentedTest {
         assertNotSame(before, runBlocking { vm.renderPage(0, WIDTH_PX) })
     }
 
+    @Test
+    fun a_save_right_after_an_edit_does_not_leave_the_old_shapes() {
+        val last = LONG_PAGES - 1
+        val pdf = TestPdfs.makeSized(File(dir, "long.pdf"), List(LONG_PAGES) { 300 })
+        onMain {
+            vm = PdfEditorViewModel(InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application)
+            vm.start("file://${pdf.absolutePath}")
+        }
+        await("the long PDF to open") { !vm.loading && vm.canSelectText }
+        onMain { vm.requestEdit(PageOrder.rotate(setOf(last), PageOrder.ROTATE_RIGHT)) }
+        onMain { vm.editWithoutCopy() }
+        await("the edit") { vm.dirty && !vm.editBusy }
+        var saved: Boolean? = null
+        onMain { vm.save { ok, _ -> saved = ok } }
+        await("the save") { saved != null }
+        assertEquals(true, saved)
+        // The save closed the document its pages were being read from.
+        await("the turned page to get its new shape") { vm.pageShape(last) < 1f }
+        assertEquals(300f / TestPdfs.HEIGHT, vm.pageShape(last), SHAPE_TOLERANCE)
+    }
+
     private companion object {
         const val WIDTH_PX = 200
+        /** Enough pages that their shapes are still being read when a save follows an edit. */
+        const val LONG_PAGES = 3000
         const val SHAPE_TOLERANCE = 0.01f
     }
 }
