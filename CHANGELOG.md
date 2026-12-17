@@ -2,6 +2,19 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.10] - 2026-12-17 13:51 IST
+
+Pictures no longer stall scrolling.
+
+### Fixed
+- **Pictures in Word and PowerPoint**: pictures are read in the background at about the size they are shown, and kept for when they come back into view. A 12 MP photo was read at full size in the middle of scrolling, took 48 MB, and was read again each time
+
+### Tests
+- `PictureCacheTest.kt`: the size a picture is read at, its size from the header alone, and pictures served from the cache
+
+### Results
+- CI on pull request #57: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.9] - 2026-12-17 13:51 IST
 
 Long Word documents open and type without stalls.
