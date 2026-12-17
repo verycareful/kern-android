@@ -2,6 +2,7 @@ package dev.kern.editors.word
 
 import android.app.Application
 import android.net.Uri
+import android.os.SystemClock
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -73,15 +74,25 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     // ---- Undo / Redo --------------------------------------------------------
 
-    private data class Snapshot(
-        val fields: Map<Int, TextFieldValue>,
-        val paraProps: Map<Int, WordDocument.ParaProps>,
-        val tableStates: Map<Int, WordDocument.TableEdit>,
+    /**
+     * One undo step: for each block a change touched, the value it had before the change
+     * (null where the map had no entry). Blocks the change left alone are not stored.
+     */
+    private class Step(
+        val fields: Map<Int, TextFieldValue?> = emptyMap(),
+        val paraProps: Map<Int, WordDocument.ParaProps?> = emptyMap(),
+        val tables: Map<Int, WordDocument.TableEdit?> = emptyMap(),
     )
 
-    private val undoStack = ArrayDeque<Snapshot>()
-    private val redoStack = ArrayDeque<Snapshot>()
-    private val maxHistory = 30
+    private val undoStack = ArrayDeque<Step>()
+    private val redoStack = ArrayDeque<Step>()
+
+    /** The paragraph whose keystrokes the newest undo step is still taking, or null. */
+    private var typingIn: Int? = null
+    private var lastTypedAt = 0L
+
+    /** Milliseconds since boot; tests replace it to control which keystrokes join one step. */
+    internal var clock: () -> Long = SystemClock::uptimeMillis
 
     var canUndo by mutableStateOf(false)
         private set
@@ -123,41 +134,16 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     // ---- Statistics ---------------------------------------------------------
 
-    val totalWordCount by derivedStateOf {
-        var count = 0
-        blocks.forEachIndexed { i, block ->
-            when (block) {
-                is WordDocument.ParagraphBlock -> {
-                    val t = fields[i]?.text ?: block.text
-                    count += countWords(t)
-                }
-                is WordDocument.TableBlock -> {
-                    val grid = tableStates[i]?.rows ?: block.rows
-                    grid.forEach { row -> row.forEach { cell -> count += countWords(cell) } }
-                }
-                WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
-            }
-        }
-        count
-    }
+    /** Words in the document, kept up to date block by block as the text changes. */
+    var totalWordCount by mutableIntStateOf(0)
+        private set
 
-    val totalCharCount by derivedStateOf {
-        var count = 0
-        blocks.forEachIndexed { i, block ->
-            when (block) {
-                is WordDocument.ParagraphBlock -> {
-                    val t = fields[i]?.text ?: block.text
-                    count += t.length
-                }
-                is WordDocument.TableBlock -> {
-                    val grid = tableStates[i]?.rows ?: block.rows
-                    grid.forEach { row -> row.forEach { cell -> count += cell.length } }
-                }
-                WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
-            }
-        }
-        count
-    }
+    /** Characters in the document, kept up to date like [totalWordCount]. */
+    var totalCharCount by mutableIntStateOf(0)
+        private set
+
+    private var blockWords = IntArray(0)
+    private var blockChars = IntArray(0)
 
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
@@ -182,30 +168,23 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     DocumentIo.tryPersist(ctx, decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
-                    Triple(name, bytes, WordDocument.read(bytes))
+                    Opened(name, bytes, WordDocument.read(bytes).blocks)
                 }
             }
-            result.onSuccess { (name, bytes, parsed) ->
-                fileName = name
-                originalBytes = bytes
-                blocks = parsed.blocks
+            result.onSuccess { opened ->
+                fileName = opened.name
+                originalBytes = opened.bytes
+                blocks = opened.blocks
                 fields.clear()
+                fields.putAll(opened.fields)
                 paraProps.clear()
+                paraProps.putAll(opened.paraProps)
                 tableStates.clear()
-                parsed.blocks.forEachIndexed { i, block ->
-                    when (block) {
-                        is WordDocument.ParagraphBlock -> {
-                            paraProps[i] = block.props
-                            if (block.editable) {
-                                fields[i] = TextFieldValue(WordRichText.toAnnotated(block.runs))
-                            }
-                        }
-                        is WordDocument.TableBlock -> {
-                            tableStates[i] = WordDocument.TableEdit.of(block.rows)
-                        }
-                        WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
-                    }
-                }
+                tableStates.putAll(opened.tables)
+                blockWords = opened.words
+                blockChars = opened.chars
+                totalWordCount = blockWords.sum()
+                totalCharCount = blockChars.sum()
                 loading = false
             }.onFailure {
                 fileName = name
@@ -222,9 +201,9 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun onValueChange(index: Int, value: TextFieldValue) {
         val previous = fields[index] ?: return
         val typed = previous.text != value.text
-        if (typed) pushSnapshot()
+        if (typed) recordTyping(index)
         // The field reports plain text, so the styles are carried over from the previous value.
-        fields[index] = value.copy(annotatedString = WordRichText.mergeEdit(previous.annotatedString, value.text))
+        setField(index, value.copy(annotatedString = WordRichText.mergeEdit(previous.annotatedString, value.text)))
         focusedIndex = index
         if (typed) dirty = true
     }
@@ -291,7 +270,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun setParagraphKind(kind: WordDocument.Kind) {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val updated = current.copy(kind = kind)
         paraProps[idx] = updated
         dirty = true
@@ -300,7 +279,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun setAlignment(align: WordDocument.Align) {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val updated = current.copy(align = align)
         paraProps[idx] = updated
         dirty = true
@@ -309,7 +288,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun toggleBulletList() {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val target = if (current.listType == WordDocument.ListType.BULLET) WordDocument.ListType.NONE else WordDocument.ListType.BULLET
         val updated = current.copy(listType = target)
         paraProps[idx] = updated
@@ -319,7 +298,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun toggleNumberedList() {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val target = if (current.listType == WordDocument.ListType.NUMBER) WordDocument.ListType.NONE else WordDocument.ListType.NUMBER
         val updated = current.copy(listType = target)
         paraProps[idx] = updated
@@ -329,7 +308,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun increaseIndent() {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val newIndent = current.indentTwips + 360 // 0.25 in
         val updated = current.copy(indentTwips = newIndent)
         paraProps[idx] = updated
@@ -339,7 +318,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun decreaseIndent() {
         val idx = focusedIndex ?: return
         val current = paraProps[idx] ?: return
-        pushSnapshot()
+        record(Step(paraProps = mapOf(idx to current)))
         val newIndent = (current.indentTwips - 360).coerceAtLeast(0)
         val updated = current.copy(indentTwips = newIndent)
         paraProps[idx] = updated
@@ -474,8 +453,8 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun saveTableEditor() {
         val blockIndex = activeTableBlockIndex ?: return
         val table = activeTable ?: return
-        pushSnapshot()
-        tableStates[blockIndex] = table
+        record(Step(tables = mapOf(blockIndex to tableStates[blockIndex])))
+        setTable(blockIndex, table)
         dirty = true
         closeTableEditor()
     }
@@ -484,8 +463,8 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val table = tableStates[blockIndex] ?: return
         if (row !in table.rows.indices || col !in table.rows[row].indices) return
         if (table.rows[row][col] == text || isReadOnly(blockIndex, table, row, col)) return
-        pushSnapshot()
-        tableStates[blockIndex] = table.setCell(row, col, text)
+        record(Step(tables = mapOf(blockIndex to table)))
+        setTable(blockIndex, table.setCell(row, col, text))
         dirty = true
     }
 
@@ -517,7 +496,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val field = fields[spot.block] ?: run { find.message = READ_ONLY_PARAGRAPH; return }
         finder.replaceAt(field.annotatedString, match.match, find.replacement)
             .onSuccess { replaced ->
-                pushSnapshot()
+                record(Step(fields = mapOf(spot.block to field)))
                 setParagraph(spot.block, field, replaced)
                 afterReplace()
             }
@@ -570,9 +549,14 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
         val (paragraphs, tables, counts) = outcome.getOrElse { find.message = FindMessages.failed(it); return }
         if (paragraphs.isNotEmpty() || tables.isNotEmpty()) {
-            pushSnapshot()
+            record(
+                Step(
+                    fields = paragraphs.keys.associateWith { fields[it] },
+                    tables = tables.keys.associateWith { tableStates[it] },
+                ),
+            )
             for ((i, text) in paragraphs) setParagraph(i, fields.getValue(i), text)
-            tableStates.putAll(tables)
+            for ((i, table) in tables) setTable(i, table)
             dirty = true
         }
         val (count, readOnly, protectedCells) = counts
@@ -586,7 +570,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     private fun setParagraph(index: Int, field: TextFieldValue, text: AnnotatedString) {
-        fields[index] = field.copy(annotatedString = text, selection = TextRange(field.selection.start.coerceAtMost(text.length)))
+        setField(index, field.copy(annotatedString = text, selection = TextRange(field.selection.start.coerceAtMost(text.length))))
         dirty = true
     }
 
@@ -597,57 +581,100 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     // ---- History Management -------------------------------------------------
 
-    private fun pushSnapshot() {
-        val snap = Snapshot(
-            fields = fields.toMap(),
-            paraProps = paraProps.toMap(),
-            tableStates = tableStates.toMap(),
-        )
-        undoStack.addLast(snap)
-        if (undoStack.size > maxHistory) undoStack.removeFirst()
+    /** Records [step] as the newest undo step, which ends any run of keystrokes. */
+    private fun record(step: Step) {
+        undoStack.addLast(step)
+        if (undoStack.size > MAX_HISTORY) undoStack.removeFirst()
         redoStack.clear()
+        typingIn = null
         updateHistoryState()
+    }
+
+    /**
+     * Keystrokes in one paragraph share an undo step while each comes within
+     * [TYPING_RUN_MS] of the one before; any other change or a pause starts a new step.
+     */
+    private fun recordTyping(index: Int) {
+        val now = clock()
+        val continues = typingIn == index && now - lastTypedAt <= TYPING_RUN_MS && undoStack.isNotEmpty()
+        if (!continues) {
+            record(Step(fields = mapOf(index to fields[index])))
+            typingIn = index
+        }
+        lastTypedAt = now
     }
 
     fun undo() {
-        if (undoStack.isEmpty()) return
-        val currentSnap = Snapshot(
-            fields = fields.toMap(),
-            paraProps = paraProps.toMap(),
-            tableStates = tableStates.toMap(),
-        )
-        redoStack.addLast(currentSnap)
-        val target = undoStack.removeLast()
-        applySnapshot(target)
-        updateHistoryState()
+        val step = undoStack.removeLastOrNull() ?: return
+        redoStack.addLast(currentValues(step))
+        apply(step)
     }
 
     fun redo() {
-        if (redoStack.isEmpty()) return
-        val currentSnap = Snapshot(
-            fields = fields.toMap(),
-            paraProps = paraProps.toMap(),
-            tableStates = tableStates.toMap(),
-        )
-        undoStack.addLast(currentSnap)
-        val target = redoStack.removeLast()
-        applySnapshot(target)
-        updateHistoryState()
+        val step = redoStack.removeLastOrNull() ?: return
+        undoStack.addLast(currentValues(step))
+        apply(step)
     }
 
-    private fun applySnapshot(snap: Snapshot) {
-        fields.clear()
-        fields.putAll(snap.fields)
-        paraProps.clear()
-        paraProps.putAll(snap.paraProps)
-        tableStates.clear()
-        tableStates.putAll(snap.tableStates)
+    /** The step that puts back what the blocks [step] touches hold now. */
+    private fun currentValues(step: Step) = Step(
+        fields = step.fields.keys.associateWith { fields[it] },
+        paraProps = step.paraProps.keys.associateWith { paraProps[it] },
+        tables = step.tables.keys.associateWith { tableStates[it] },
+    )
+
+    private fun apply(step: Step) {
+        for ((i, value) in step.fields) {
+            if (value == null) {
+                fields.remove(i)
+                recount(i)
+            } else {
+                setField(i, value)
+            }
+        }
+        for ((i, value) in step.paraProps) {
+            if (value == null) paraProps.remove(i) else paraProps[i] = value
+        }
+        for ((i, value) in step.tables) {
+            if (value == null) {
+                tableStates.remove(i)
+                recount(i)
+            } else {
+                setTable(i, value)
+            }
+        }
+        typingIn = null
         dirty = true
+        updateHistoryState()
     }
 
     private fun updateHistoryState() {
         canUndo = undoStack.isNotEmpty()
         canRedo = redoStack.isNotEmpty()
+    }
+
+    // ---- Block writes -------------------------------------------------------
+
+    private fun setField(index: Int, value: TextFieldValue) {
+        val textChanged = fields[index]?.text != value.text
+        fields[index] = value
+        if (textChanged) recount(index)
+    }
+
+    private fun setTable(index: Int, table: WordDocument.TableEdit) {
+        val textChanged = tableStates[index]?.rows != table.rows
+        tableStates[index] = table
+        if (textChanged) recount(index)
+    }
+
+    /** Counts block [index] again and moves the document totals by the difference. */
+    private fun recount(index: Int) {
+        if (index !in blockWords.indices) return
+        val text = BlockText(blocks[index], fields[index], tableStates[index])
+        totalWordCount += text.words - blockWords[index]
+        totalCharCount += text.chars - blockChars[index]
+        blockWords[index] = text.words
+        blockChars[index] = text.chars
     }
 
     private fun pushRecent(hex: String) {
@@ -657,16 +684,10 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private fun mutateFocused(block: (TextFieldValue) -> TextFieldValue): Boolean {
         val idx = focusedIndex ?: return false
         val current = fields[idx] ?: return false
-        pushSnapshot()
-        val updated = block(current)
-        fields[idx] = updated
+        record(Step(fields = mapOf(idx to current)))
+        setField(idx, block(current))
         dirty = true
         return true
-    }
-
-    private fun countWords(text: String): Int {
-        if (text.isBlank()) return 0
-        return text.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
     }
 
     // ---- Save & Export ------------------------------------------------------
@@ -733,7 +754,65 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         now != WordDocument.TableEdit.of((blocks[i] as WordDocument.TableBlock).rows)
     }
 
+    /** What [start] reads off the main thread: the parsed blocks and the editor state built from them. */
+    private class Opened(val name: String, val bytes: ByteArray, val blocks: List<WordDocument.Block>) {
+        val fields = HashMap<Int, TextFieldValue>()
+        val paraProps = HashMap<Int, WordDocument.ParaProps>()
+        val tables = HashMap<Int, WordDocument.TableEdit>()
+        val words = IntArray(blocks.size)
+        val chars = IntArray(blocks.size)
+
+        init {
+            blocks.forEachIndexed { i, block ->
+                when (block) {
+                    is WordDocument.ParagraphBlock -> {
+                        paraProps[i] = block.props
+                        if (block.editable) fields[i] = TextFieldValue(WordRichText.toAnnotated(block.runs))
+                    }
+                    is WordDocument.TableBlock -> tables[i] = WordDocument.TableEdit.of(block.rows)
+                    WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
+                }
+                val text = BlockText(block, fields[i], tables[i])
+                words[i] = text.words
+                chars[i] = text.chars
+            }
+        }
+    }
+
+    /** The words and characters of one block, read from its edited value where it has one. */
+    private class BlockText(block: WordDocument.Block, field: TextFieldValue?, table: WordDocument.TableEdit?) {
+        var words = 0
+            private set
+        var chars = 0
+            private set
+
+        init {
+            when (block) {
+                is WordDocument.ParagraphBlock -> add(field?.text ?: block.text)
+                is WordDocument.TableBlock -> (table?.rows ?: block.rows).forEach { row -> row.forEach(::add) }
+                WordDocument.OpaqueBlock, is WordDocument.ImageBlock -> Unit
+            }
+        }
+
+        private fun add(text: String) {
+            words += countWords(text)
+            chars += text.length
+        }
+    }
+
     private companion object {
+        const val MAX_HISTORY = 30
+
+        /** Keystrokes closer together than this, in one paragraph, undo as one step. */
+        const val TYPING_RUN_MS = 1_500L
+
+        val WHITESPACE = Regex("\\s+")
+
+        fun countWords(text: String): Int {
+            if (text.isBlank()) return 0
+            return text.trim().split(WHITESPACE).count { it.isNotEmpty() }
+        }
+
         val PROTECTED_CELL = FindMessage(uiText(R.string.word_cell_protected), isError = true)
         val READ_ONLY_PARAGRAPH = FindMessage(uiText(R.string.word_find_read_only_paragraph), isError = true)
     }
