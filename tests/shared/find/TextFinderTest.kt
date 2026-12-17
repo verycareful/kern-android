@@ -169,4 +169,19 @@ class TextFinderTest {
         assertTrue(f.expand("ca", TextMatch(0, 3), "x").exceptionOrNull() is StaleMatchException)
         assertEquals(uiText(R.string.find_stale_match), (f.expand("dog", TextMatch(0, 3), "x").exceptionOrNull() as StaleMatchException).text)
     }
+
+    @Test
+    fun expand_staleMatchFailsInLiteralModeToo() {
+        val f = finder("cat")
+        assertEquals("x", f.expand("a cat", TextMatch(2, 5), "x").getOrThrow())
+        assertTrue(f.expand("cat", TextMatch(2, 5), "x").exceptionOrNull() is StaleMatchException)
+        assertTrue(f.expand("a dog", TextMatch(2, 5), "x").exceptionOrNull() is StaleMatchException)
+    }
+
+    @Test
+    fun findAll_stopsAtTheLimit() {
+        val f = finder("a")
+        assertEquals(listOf(TextMatch(0, 1), TextMatch(1, 2)), f.findAll("aaaa", limit = 2))
+        assertEquals(4, f.findAll("aaaa", limit = 10).size)
+    }
 }

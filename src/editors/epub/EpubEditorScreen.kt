@@ -173,8 +173,7 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                         val ranges by remember(chapter, position) {
                             derivedStateOf {
                                 val current = vm.currentMatch
-                                vm.matches
-                                    .filter { it.key.chapter == chapter && it.key.position == position }
+                                vm.search.inGroup(EpubEditorViewModel.BlockSpot(chapter, position))
                                     .map { it.match to (it == current) }
                             }
                         }

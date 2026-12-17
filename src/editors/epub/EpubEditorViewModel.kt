@@ -2,7 +2,6 @@ package dev.kern.editors.epub
 
 import android.app.Application
 import android.net.Uri
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,7 +13,7 @@ import dev.kern.shared.find.FindMessages
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.SegmentMatch
-import dev.kern.shared.find.findIn
+import dev.kern.shared.find.FindSearch
 import dev.kern.shared.io.DocumentIo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -83,16 +82,17 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** A block: [position] in the [chapter]'s block list (not the block's own index). */
     data class BlockSpot(val chapter: Int, val position: Int)
 
-    val matches: List<SegmentMatch<BlockSpot>> by derivedStateOf {
-        val finder = find.activeFinder ?: return@derivedStateOf emptyList()
-        finder.findIn(
-            chapters.asSequence().flatMapIndexed { c, chapter ->
-                chapter.blocks.asSequence().mapIndexed { i, block -> BlockSpot(c, i) to blockText(c, block) }
-            },
-        )
+    /** The matches, searched off the main thread and grouped by block for the reader. */
+    internal val search = FindSearch(viewModelScope, find, groupOf = { spot: BlockSpot -> spot }) {
+        chapters.asSequence().flatMapIndexed { c, chapter ->
+            chapter.blocks.asSequence().mapIndexed { i, block -> BlockSpot(c, i) to blockText(c, block) }
+        }
     }
 
+    val matches: List<SegmentMatch<BlockSpot>> get() = search.matches
+
     override val matchCount: Int get() = matches.size
+    override val matchesCapped: Boolean get() = search.capped
     override val canReplace: Boolean get() = true
 
     val currentMatch: SegmentMatch<BlockSpot>? get() = matches.getOrNull(find.currentIn(matches.size))

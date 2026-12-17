@@ -23,6 +23,7 @@ import org.robolectric.annotation.Config
 import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
+import dev.kern.shared.find.settle
 
 /** Find and replace through the Word ViewModel: paragraphs keep their formatting, tables are searched too. */
 @RunWith(RobolectricTestRunner::class)
@@ -74,6 +75,7 @@ class WordEditorViewModelTest {
         vm.find.open()
         vm.find.query = "cat"
         vm.find.replacement = "tiger"
+        vm.search.settle()
         return vm
     }
 
@@ -107,6 +109,7 @@ class WordEditorViewModelTest {
         assertTrue(isBold(vm, 0, 4, 9))
         assertFalse(isBold(vm, 0, 0, 4))
         assertTrue(vm.dirty)
+        vm.search.settle()
         assertEquals(3, vm.matchCount)
     }
 
@@ -137,8 +140,10 @@ class WordEditorViewModelTest {
     fun matchCase_isOnByDefault() {
         val vm = open()
         vm.find.query = "Cat"
+        vm.search.settle()
         assertEquals(0, vm.matchCount)
         vm.find.matchCase = false
+        vm.search.settle()
         assertEquals(4, vm.matchCount)
     }
 

@@ -19,6 +19,7 @@ import org.robolectric.annotation.Config
 import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
+import dev.kern.shared.find.settle
 
 /** Find and replace through the PowerPoint ViewModel: every slide, formatting kept, one undo step. */
 @RunWith(RobolectricTestRunner::class)
@@ -56,6 +57,7 @@ class PptEditorFindTest {
         vm.find.open()
         vm.find.query = "cat"
         vm.find.replacement = "owl"
+        vm.search.settle()
         return vm
     }
 

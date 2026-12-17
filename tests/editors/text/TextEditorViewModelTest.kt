@@ -21,6 +21,7 @@ import org.robolectric.annotation.Config
 import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
+import dev.kern.shared.find.settle
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -155,10 +156,13 @@ class TextEditorViewModelTest {
     fun find_listsSourceMatchesOnlyWhileOpen() {
         val vm = openForFind("cat Cat cat")
         vm.find.query = "cat"
+        vm.search.settle()
         assertEquals(2, vm.matchCount)
         vm.find.matchCase = false
+        vm.search.settle()
         assertEquals(3, vm.matchCount)
         vm.find.close()
+        vm.search.settle()
         assertEquals(0, vm.matchCount)
     }
 
@@ -190,10 +194,12 @@ class TextEditorViewModelTest {
         val vm = openForFind("cat cat cat")
         vm.find.query = "cat"
         vm.find.replacement = "dog"
+        vm.search.settle()
         vm.find.next(vm.matchCount)
         vm.replaceCurrent()
         assertEquals("cat dog cat", vm.state.text.toString())
         assertTrue(vm.dirty)
+        vm.search.settle()
         assertEquals(2, vm.matchCount)
         vm.undo()
         assertEquals("cat cat cat", vm.state.text.toString())
@@ -228,6 +234,7 @@ class TextEditorViewModelTest {
         vm.find.regex = true
         vm.find.query = "(a)b"
         vm.find.replacement = "\$5"
+        vm.search.settle()
         vm.replaceAll()
         assertEquals("ab ab", vm.state.text.toString())
         assertTrue(vm.find.message!!.isError)

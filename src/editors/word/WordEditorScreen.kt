@@ -335,7 +335,7 @@ private const val MATCH_SCROLL_DIVISOR = 4
  */
 private fun findHighlights(vm: WordEditorViewModel, index: Int, colors: KernColorScheme): VisualTransformation {
     val current = vm.currentMatch
-    val ranges = vm.matches.filter { it.key.block == index && !it.key.isCell }
+    val ranges = vm.search.inGroup(index).filter { !it.key.isCell }
     if (ranges.isEmpty()) return VisualTransformation.None
     val matchStyle = FindHighlight.matchStyle(colors)
     val currentStyle = FindHighlight.currentStyle(colors)
@@ -353,7 +353,7 @@ private fun findHighlights(vm: WordEditorViewModel, index: Int, colors: KernColo
 /** A table's whole card is tinted while one of its cells matches; its cells are edited in the table sheet. */
 private fun tableMark(vm: WordEditorViewModel, index: Int): FindMark = when {
     vm.currentMatch?.key?.let { it.block == index && it.isCell } == true -> FindMark.CURRENT
-    vm.matches.any { it.key.block == index && it.key.isCell } -> FindMark.MATCH
+    vm.search.inGroup(index).any { it.key.isCell } -> FindMark.MATCH
     else -> FindMark.NONE
 }
 

@@ -22,6 +22,7 @@ import org.robolectric.annotation.Config
 import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
+import dev.kern.shared.find.settle
 
 /** The spreadsheet ViewModel: find and replace over every sheet, and formula cells left alone. */
 @RunWith(RobolectricTestRunner::class)
@@ -64,6 +65,7 @@ class ExcelEditorViewModelTest {
         vm.find.open()
         vm.find.matchCase = false
         vm.find.query = "cat"
+        vm.search.settle()
         return vm
     }
 
