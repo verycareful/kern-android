@@ -1,7 +1,5 @@
 package dev.kern.editors.pptx
 
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +25,6 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +41,9 @@ import dev.kern.i18n.asString
 import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
 import dev.kern.shared.ui.AppDirection
+import dev.kern.shared.ui.DecodedPicture
+import dev.kern.shared.ui.PictureCache
+import androidx.compose.runtime.key
 
 /** An sRGB hex string, with or without a hash, as a colour; six digits are opaque. */
 internal fun parseHex(hex: String): Color {
@@ -79,47 +79,48 @@ fun SlideDecorationLayer(
     if (decorations.isEmpty()) return
     Box(modifier) {
         decorations.forEach { state ->
-            val decoration = state.decoration
-            val bounds = state.bounds
-            val placed = Modifier
-                .offset(x = bounds.x.dp, y = bounds.y.dp)
-                .size(width = bounds.width.dp, height = bounds.height.dp)
-            when (decoration) {
-                is PptDocument.PictureDecoration -> PictureDecorationView(decoration, placed)
-                is PptDocument.TableDecoration -> TableDecorationView(decoration, placed)
-                is PptDocument.GeometryDecoration -> GeometryDecorationView(decoration, placed)
-                is PptDocument.UnsupportedDecoration -> UnsupportedDecorationView(decoration.label, placed)
+            // Keyed so each decoration keeps its own slot, and a picture its decoded bitmap,
+            // when decorations before it are added or removed.
+            key(state) {
+                val decoration = state.decoration
+                val bounds = state.bounds
+                val placed = Modifier
+                    .offset(x = bounds.x.dp, y = bounds.y.dp)
+                    .size(width = bounds.width.dp, height = bounds.height.dp)
+                when (decoration) {
+                    is PptDocument.PictureDecoration -> PictureDecorationView(decoration, placed)
+                    is PptDocument.TableDecoration -> TableDecorationView(decoration, placed)
+                    is PptDocument.GeometryDecoration -> GeometryDecorationView(decoration, placed)
+                    is PptDocument.UnsupportedDecoration -> UnsupportedDecorationView(decoration.label, placed)
+                }
             }
         }
     }
 }
 
-/**
- * An embedded image. Decoding is remembered against the byte array so a recomposition,
- * of which there is one per keystroke elsewhere on the slide, does not decode it again.
- */
+/** An embedded image, decoded off the main thread at about the size it is shown on the slide. */
 @Composable
 private fun PictureDecorationView(
     picture: PptDocument.PictureDecoration,
     modifier: Modifier,
 ) {
-    val bitmap = remember(picture.bytes) {
-        runCatching { BitmapFactory.decodeByteArray(picture.bytes, 0, picture.bytes.size)?.asImageBitmap() }
-            .getOrNull()
-    }
-    if (bitmap == null) {
-        // A format Android cannot decode, EMF and WMF being the common ones in a deck
-        // authored on Windows. Saying so beats an empty rectangle.
-        UnsupportedDecorationView(uiText(R.string.ppt_unsupported_image), modifier)
+    val size = remember(picture.bytes) { PictureCache.sizeOf(picture.bytes) }
+    // A format Android cannot decode, EMF and WMF being the common ones in a deck
+    // authored on Windows. Saying so beats an empty rectangle.
+    val unsupported = @Composable { UnsupportedDecorationView(uiText(R.string.ppt_unsupported_image), modifier) }
+    if (size == null) {
+        unsupported()
         return
     }
-    Image(
-        bitmap = bitmap,
+    DecodedPicture(
+        bytes = picture.bytes,
+        size = size,
         contentDescription = picture.fileName ?: stringResource(R.string.ppt_slide_image),
         // A fill covers its shape and is cropped; a placed picture is framed to its own
         // proportions and must not be.
         contentScale = if (picture.fillsShape) ContentScale.Crop else ContentScale.Fit,
         modifier = modifier.clipToBounds(),
+        onFailed = unsupported,
     )
 }
 

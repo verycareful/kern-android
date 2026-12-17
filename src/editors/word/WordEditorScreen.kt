@@ -1,7 +1,5 @@
 package dev.kern.editors.word
 
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -76,6 +73,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import kotlin.math.roundToInt
 import dev.kern.R
 import dev.kern.shared.ui.AppDirection
+import dev.kern.shared.ui.DecodedPicture
+import dev.kern.shared.ui.PictureCache
 import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
@@ -710,28 +709,21 @@ private fun TableEditorSheet(
 
 @Composable
 private fun ImageView(block: WordDocument.ImageBlock, scale: Float) {
-    val bitmap = remember(block.bytes) {
-        try {
-            BitmapFactory.decodeByteArray(block.bytes, 0, block.bytes.size)?.asImageBitmap()
-        } catch (_: Exception) {
-            null
-        }
-    }
-    if (bitmap != null) {
-        Box(
+    val size = remember(block.bytes) { PictureCache.sizeOf(block.bytes) } ?: return
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        DecodedPicture(
+            bytes = block.bytes,
+            size = size,
+            contentDescription = block.fileName ?: stringResource(R.string.word_image_fallback),
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = block.fileName ?: stringResource(R.string.word_image_fallback),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .heightIn(max = (260 * scale).dp),
-            )
-        }
+                .clip(RoundedCornerShape(KernRadius.innerSmall))
+                .heightIn(max = (260 * scale).dp),
+        )
     }
 }
 
