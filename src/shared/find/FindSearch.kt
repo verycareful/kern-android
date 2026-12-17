@@ -86,7 +86,8 @@ class FindSearch<K, G>(
         coroutineScope {
             val note = launch {
                 delay((if (newQuery) DEBOUNCE_MS else 0L) + SEARCHING_NOTE_AFTER_MS)
-                find.message = FindMessages.searching
+                // A note already in the bar, such as what a replace all did, stays.
+                if (find.message == null) find.message = FindMessages.searching
             }
             found = withContext(Dispatchers.Default) {
                 if (newQuery) delay(DEBOUNCE_MS)

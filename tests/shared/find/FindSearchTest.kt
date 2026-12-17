@@ -16,6 +16,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import dev.kern.R
+import dev.kern.i18n.uiText
 
 /** The find bar's background search: when it searches, what it keeps meanwhile, and when it reveals. */
 @RunWith(RobolectricTestRunner::class)
@@ -136,6 +138,27 @@ class FindSearchTest {
         assertEquals(null, find.message)
     }
 
+    @Test
+    fun aSlowSearchAfterAReplaceAll_leavesItsNoteInTheBar() {
+        find.open()
+        find.regex = true
+        find.query = RUNAWAY
+        search.settle()
+        val note = FindMessage(uiText(R.string.find_formula_not_replaced), isError = true)
+        // A replace all edits the text and then says what it did; the new text takes long to search.
+        paragraphs.add("a".repeat(RUNAWAY_LENGTH))
+        find.message = note
+        repeat(NOTE_STEPS) {
+            Snapshot.sendApplyNotifications()
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(CLOCK_STEP_MS))
+            Thread.sleep(POLL_MS)
+        }
+        assertEquals(note, find.message)
+        paragraphs.removeAt(paragraphs.lastIndex)
+        search.settle()
+        assertEquals(note, find.message)
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L
@@ -143,5 +166,7 @@ class FindSearchTest {
         const val RUNAWAY = "(.*a){20}b"
         const val RUNAWAY_LENGTH = 60
         const val CLOCK_STEP_MS = 50L
+        /** Enough steps of the clock to pass the time after which a search says it is searching. */
+        const val NOTE_STEPS = 40
     }
 }
