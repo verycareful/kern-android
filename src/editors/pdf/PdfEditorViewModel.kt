@@ -164,7 +164,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     /** Whether page text can be selected here: the engine has opened the document. */
     val canSelectText: Boolean get() = textLayer != null
 
-    private val lineCache = HashMap<Int, List<PdfTextLine>>()
+    private val lineCache = PageWindow<List<PdfTextLine>>(LINE_PAGES)
 
     /** The text lines of [page] for the selectable overlay; empty where there is no text layer. */
     suspend fun pageLines(page: Int): List<PdfTextLine> {
@@ -185,7 +185,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     // Annotations
 
-    private val annotationCache = HashMap<Int, List<PdfAnnotation>>()
+    private val annotationCache = PageWindow<List<PdfAnnotation>>(ANNOTATION_PAGES)
 
     /** What the engine reads of the annotations of [page], in drawing order; empty where it cannot read them. */
     suspend fun annotationsOf(page: Int): List<PdfAnnotation> {
@@ -355,7 +355,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     // Text editing
 
-    private val blockCache = HashMap<Int, PdfPageBlocks>()
+    private val blockCache = PageWindow<PdfPageBlocks>(BLOCK_PAGES)
 
     /**
      * The text blocks of [page] as the document stands, with the revision they were read at; null when
@@ -570,7 +570,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     var linkTargetPage by mutableStateOf<Int?>(null)
         private set
 
-    private val linkCache = HashMap<Int, List<PdfLink>>()
+    private val linkCache = PageWindow<List<PdfLink>>(LINK_PAGES)
 
     /**
      * Handles a tap at [point] on [page] (whose height over width is [pageAspect]): selects the
@@ -1441,6 +1441,15 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         private const val NOTE_PLACEMENT_LIMIT = 0.95f
 
         private const val RENDER_WAIT_MS = 5_000L
+
+        /**
+         * How many pages of each kind of reading are kept. Text lines carry a box for every glyph and are
+         * the heaviest; links and annotations are a few boxes a page, so more of them are kept.
+         */
+        private const val LINE_PAGES = 20
+        private const val BLOCK_PAGES = 20
+        private const val LINK_PAGES = 100
+        private const val ANNOTATION_PAGES = 100
         private const val RENDER_RETRY_MS = 20L
 
         /** How long typing must pause before a PDF search starts. */
