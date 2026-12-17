@@ -1,5 +1,6 @@
 package dev.kern.shared.find
 
+import dev.kern.shared.SparseRow
 import dev.kern.R
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiQuantity
@@ -78,7 +79,10 @@ object GridSearch {
     private fun cells(sheets: List<List<List<String>>>): Sequence<Pair<CellRef, CharSequence>> = sequence {
         sheets.forEachIndexed { s, rows ->
             rows.forEachIndexed { r, row ->
-                row.forEachIndexed { c, text -> if (text.isNotEmpty()) yield(CellRef(s, r, c) to text) }
+                for (c in 0 until ((row as? SparseRow)?.filled ?: row.size)) {
+                    val text = row[c]
+                    if (text.isNotEmpty()) yield(CellRef(s, r, c) to text)
+                }
             }
         }
     }

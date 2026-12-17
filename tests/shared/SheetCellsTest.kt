@@ -2,6 +2,9 @@ package dev.kern.shared
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import dev.kern.shared.find.FindOptions
+import dev.kern.shared.find.FindQuery
+import dev.kern.shared.find.GridSearch
 
 /** The cells as read stay as they are; edits and inserted rows and columns sit on top by display position. */
 class SheetCellsTest {
@@ -65,6 +68,27 @@ class SheetCellsTest {
         assertEquals(listOf("a", "new", "B", ""), sheet[0])
     }
 
+    /** A sheet formatted to the last row and column a file can have, with little in it. */
+    @Test(timeout = FIND_TIMEOUT_MS)
+    fun find_passesOverBlankCells_andStillReachesEditsAndInsertedRows() {
+        val sheet = EditableSheet(
+            SheetCells.Builder().apply {
+                row(0, arrayOf("cat"))
+                row(500_000, arrayOf("", "cat"))
+                reach(1_048_575, 16_383)
+            }.build(),
+        )
+        sheet[10, 16_000] = "cat"
+        sheet.insertRow(5)
+        sheet.insertColumn(1)
+        sheet[5, 3] = "cat"
+        val finder = (FindQuery.compile("cat", FindOptions(matchCase = false, regex = false)) as FindQuery.Ready).finder
+        assertEquals(
+            listOf(0 to 0, 5 to 3, 11 to 16_001, 500_001 to 2),
+            GridSearch.matches(finder, listOf(sheet)).map { it.key.row to it.key.col },
+        )
+    }
+
     @Test
     fun frozen_keepsTheSheetAsItWas() {
         val sheet = EditableSheet(sample())
@@ -73,5 +97,10 @@ class SheetCellsTest {
         sheet[0, 0] = "after"
         sheet.insertRow(0)
         assertEquals(listOf(listOf("before", "b", ""), listOf("", "", ""), listOf("", "", "c")), frozen)
+    }
+
+    private companion object {
+        /** Far more than the search needs, and far less than reading every blank cell would take. */
+        const val FIND_TIMEOUT_MS = 20_000L
     }
 }

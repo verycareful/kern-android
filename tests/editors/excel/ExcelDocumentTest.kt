@@ -37,7 +37,7 @@ class ExcelDocumentTest {
     }
 
     @Test
-    fun read_sizesTheGridToTheLastValue_notToRowsOrCellsThatOnlyCarryFormatting() {
+    fun read_keepsRowsAndCellsThatOnlyCarryFormatting_soTheyCanBeFilledIn() {
         val out = ByteArrayOutputStream()
         XSSFWorkbook().use { wb ->
             val sheet = wb.createSheet("Sparse")
@@ -49,10 +49,11 @@ class ExcelDocumentTest {
             wb.write(out)
         }
         val grid = ExcelDocument.read(out.toByteArray()).sheets[0]
-        assertEquals(4, grid.size)
-        assertEquals(3, grid.columnCount)
-        assertEquals(listOf("top", "", ""), grid[0])
-        assertEquals(listOf("", "", ""), grid[1])
+        assertEquals(1_048_576, grid.size)
+        assertEquals(10, grid.columnCount)
+        assertEquals(listOf("top") + List(9) { "" }, grid[0])
+        assertEquals(List(10) { "" }, grid[1])
+        assertEquals(List(10) { "" }, grid[1_048_575])
         assertEquals("far", grid[3][2])
     }
 

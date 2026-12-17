@@ -73,12 +73,13 @@ object ExcelDocument {
                     sheet.flatMap { row -> row.mapNotNull { cell -> statedOrder(cell as XSSFCell)?.let { (cell.rowIndex to cell.columnIndex) to it } } }
                         .toMap(),
                 )
-                // Only the rows and cells the file lists are visited. The grid reaches the last
-                // cell holding a value, or the end of a merge past it; a row or cell that only
-                // carries formatting does not stretch it, since the grid draws no formatting.
+                // Only the rows and cells the file lists are visited. The grid reaches the last of
+                // them, or the end of a merge past it. One that only carries formatting counts, so
+                // the blank rows of a form can be filled in, but holds no text.
                 val cells = SheetCells.Builder()
                 val rHeights = mutableMapOf<Int, Float>()
                 for (row in sheet) {
+                    cells.reach(row.rowNum, (row.lastCellNum - 1).coerceAtLeast(0))
                     val values = ArrayList<Pair<Int, String>>()
                     for (cell in row) {
                         if (cell.cellType != CellType.BLANK) values.add(cell.columnIndex to formatter.formatCellValue(cell))
@@ -105,7 +106,7 @@ object ExcelDocument {
                 grids.add(grid)
                 allMerges.add(merges)
                 allColWidths.add(cWidths)
-                allRowHeights.add(rHeights.filterKeys { it < grid.size })
+                allRowHeights.add(rHeights)
                 allFormulas.add(
                     sheet.flatMap { row -> row.filter { it.cellType == CellType.FORMULA }.map { it.rowIndex to it.columnIndex } }.toSet(),
                 )

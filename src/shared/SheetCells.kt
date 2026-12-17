@@ -5,6 +5,11 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
+/** A row of a sheet whose cells from [filled] on are all "", so a search can stop there. */
+interface SparseRow {
+    val filled: Int
+}
+
 /**
  * One sheet's cells as read from a file. Each row holds its values up to its last one, and a
  * row with none holds nothing, so a sheet with a value in A1 and another a million rows down
@@ -23,8 +28,12 @@ class SheetCells private constructor(
     /** The text of one cell, "" where the file has none. */
     fun cell(row: Int, col: Int): String = rows.getOrNull(row)?.getOrNull(col) ?: ""
 
-    private inner class Row(private val values: Array<String>?) : AbstractList<String>() {
+    /** The column past the last one row [row] holds a value in. */
+    fun filled(row: Int): Int = rows.getOrNull(row)?.size ?: 0
+
+    private inner class Row(private val values: Array<String>?) : AbstractList<String>(), SparseRow {
         override val size: Int get() = columnCount
+        override val filled: Int get() = values?.size ?: 0
         override fun get(index: Int): String {
             if (index !in 0 until columnCount) throw IndexOutOfBoundsException()
             return values?.getOrNull(index) ?: ""
@@ -69,6 +78,9 @@ class EditableSheet(private val base: SheetCells) : AbstractList<List<String>>()
 
     private val edits = mutableStateMapOf<Long, String>()
 
+    /** For each display row with an edit, the column past its last one. */
+    private val editedTo = mutableStateMapOf<Int, Int>()
+
     /** Display rows and columns that were inserted, ascending. */
     private var insertedRows by mutableStateOf(IntArray(0))
     private var insertedColumns by mutableStateOf(IntArray(0))
@@ -87,6 +99,7 @@ class EditableSheet(private val base: SheetCells) : AbstractList<List<String>>()
 
     operator fun set(row: Int, col: Int, value: String) {
         edits[key(row, col)] = value
+        if (col >= (editedTo[row] ?: 0)) editedTo[row] = col + 1
     }
 
     /** Inserts a blank row at display position [at]; rows from [at] on move down one. */
@@ -94,6 +107,9 @@ class EditableSheet(private val base: SheetCells) : AbstractList<List<String>>()
         val moved = edits.toMap()
         edits.clear()
         moved.forEach { (k, v) -> edits[if (rowOf(k) >= at) key(rowOf(k) + 1, colOf(k)) else k] = v }
+        val ends = editedTo.toMap()
+        editedTo.clear()
+        ends.forEach { (row, end) -> editedTo[if (row >= at) row + 1 else row] = end }
         insertedRows = inserted(insertedRows, at)
     }
 
@@ -102,14 +118,22 @@ class EditableSheet(private val base: SheetCells) : AbstractList<List<String>>()
         val moved = edits.toMap()
         edits.clear()
         moved.forEach { (k, v) -> edits[if (colOf(k) >= at) key(rowOf(k), colOf(k) + 1) else k] = v }
+        editedTo.toMap().forEach { (row, end) -> if (end > at) editedTo[row] = end + 1 }
         insertedColumns = inserted(insertedColumns, at)
     }
 
     /** The sheet as it stands now, which later edits do not change; for writing it out off the main thread. */
     fun frozen(): List<List<String>> = Frozen(base, edits.toMap(), insertedRows, insertedColumns, size, columnCount)
 
-    private inner class Row(private val row: Int) : AbstractList<String>() {
+    private inner class Row(private val row: Int) : AbstractList<String>(), SparseRow {
         override val size: Int get() = columnCount
+
+        /** Inserted columns move the cells as read right by at most their number. */
+        override val filled: Int get() {
+            val read = basePosition(insertedRows, row).let { if (it < 0) 0 else base.filled(it) }
+            val readEnd = if (read == 0) 0 else read + insertedColumns.size
+            return maxOf(readEnd, editedTo[row] ?: 0).coerceAtMost(columnCount)
+        }
         override fun get(index: Int): String {
             if (index !in 0 until columnCount) throw IndexOutOfBoundsException()
             return this@EditableSheet[row, index]
