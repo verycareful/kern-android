@@ -2,6 +2,22 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.7] - 2026-12-17 13:51 IST
+
+PDF pages scrolled back to show at once.
+
+### Fixed
+- **Scrolling Back in a PDF**: pages already drawn are kept, within an eighth of the app's memory, and show at once. They were drawn again behind a spinner each time
+- **Scrolling On in a PDF**: the next two pages and the previous one are drawn ahead once the pages on screen are done
+- **Pages That Are Not A4**: a page waiting to be drawn takes its own shape, so the list no longer jumps at landscape or tall pages. A page turned just before a save keeps its new shape
+
+### Tests
+- `PageCacheTest.kt`: what is kept, what goes first, and the shape a page falls back to
+- `PdfPageCacheInstrumentedTest.kt`: page shapes, pages kept and drawn ahead, an edited page drawn again, and a save that interrupts the reading of the shapes
+
+### Results
+- CI did not run on pull request #60, which was opened against another pull request's branch. The run for 0.2.1.12 covers it
+
 ## [0.2.1.6] - 2026-12-17 13:51 IST
 
 Find no longer slows typing.
