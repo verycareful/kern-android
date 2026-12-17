@@ -82,8 +82,11 @@ class GridEditorScrollTest {
         .mapNotNull { node -> node.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
         .mapNotNull { text -> Regex("r(\\d+)c1").matchEntire(text)?.groupValues?.get(1)?.toInt() }
 
-    private fun drag(text: String, by: Offset) {
-        compose.onNodeWithText(text).performTouchInput { swipe(center, center + by, durationMillis = DRAG_MS) }
+    /** Drags the sheet up by [px], past the distance a finger moves before it counts as a drag. */
+    private fun dragUp(text: String, px: Float) {
+        compose.onNodeWithText(text).performTouchInput {
+            swipe(center, center - Offset(0f, viewConfiguration.touchSlop + px), durationMillis = DRAG_MS)
+        }
         compose.waitForIdle()
     }
 
@@ -93,7 +96,7 @@ class GridEditorScrollTest {
         val onScreen = rowsOnScreen().size
         cellsDrawn = 0
         val before = y("r6c1")
-        drag("r6c1", Offset(0f, -SHORT_DRAG_PX))
+        dragUp("r6c1", SHORT_DRAG_PX)
         assertTrue("the cell went from $before to ${y("r6c1")}", y("r6c1") < before)
         // Only the cells that came into view are drawn; the drag lasts many frames.
         assertTrue("$cellsDrawn cells drawn during the drag, with $onScreen in column B", cellsDrawn < onScreen * COLUMNS_ON_SCREEN)
@@ -102,7 +105,11 @@ class GridEditorScrollTest {
     @Test
     fun rows_numbers_and_merges_stay_lined_up_after_a_long_scroll() {
         show()
-        repeat(LONG_DRAGS) { drag("r6c1", Offset(0f, -LONG_DRAG_PX)) }
+        repeat(LONG_DRAGS) {
+            // The cell dragged last time may have left the screen, so each drag takes one in the middle.
+            val rows = rowsOnScreen().sorted()
+            dragUp("r${rows[rows.size / 2]}c1", LONG_DRAG_PX)
+        }
         val row = rowsOnScreen().minOrNull() ?: error("no cell of column B is on screen")
         assertTrue("still at row $row", row > LONG_DRAGS)
         val shown = row + 2
@@ -112,7 +119,7 @@ class GridEditorScrollTest {
     @Test
     fun a_merge_whose_origin_scrolled_away_still_shows() {
         show()
-        drag("r6c1", Offset(0f, -MERGE_DRAG_PX))
+        dragUp("r6c1", MERGE_DRAG_PX)
         assertTrue(compose.onAllNodesWithText("r0c3").fetchSemanticsNodes().isEmpty())
         assertEquals(1, compose.onAllNodesWithText("r1c3").fetchSemanticsNodes().size)
     }
