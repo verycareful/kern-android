@@ -2,6 +2,27 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.13] - 2026-12-17 19:36 IST
+
+Releases are signed with one key, so Kern can be updated in place.
+
+**Uninstall Kern once before installing this version.** It is signed with a new key, and Android will not install it over an earlier copy. Your documents are not touched: Kern edits them where they are. Its settings, pinned files and recent files are reset.
+
+### Fixed
+- **Updating Kern**: later releases install over this one. Each earlier release was signed with a debug key of its own, so Android refused to install one over another
+
+### Changed
+- **Release APK**: the download is `kern-<version>.apk`, a release build that is minified and not debuggable. It was a debug build
+
+### Security
+- A release is published only when its APK is signed with the release key, certificate SHA-256 `F7:D3:1A:46:35:7D:C8:F8:FB:27:E8:DE:DC:FA:71:02:F5:C3:5E:AC:BF:83:79:A7:AD:FF:F8:EB:86:CE:40:30`
+
+### Results
+- 1025 tests across 88 suites, all passed (local Gradle `testDebugUnitTest`); lint: no errors; debug and release builds pass
+- 276 instrumented tests, all passed (265s, Android 16 (API 36) x86_64 emulator)
+- Release script tests: 18 passed
+- A minified, signed build opened, edited and saved DOCX, XLSX, PPTX, PDF, CSV, EPUB and Markdown files (Android 17 phone, arm64)
+
 ## [0.2.1.12] - 2026-12-17 14:05 IST
 
 Large and sparse spreadsheets open without stalls.
