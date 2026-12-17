@@ -36,8 +36,25 @@ android {
         }
     }
 
+    // The release key comes from the environment. With KERN_KEYSTORE_FILE unset the release
+    // APK is unsigned, which is enough to check that the variant builds. With it set, a
+    // missing password or alias fails the build.
+    val releaseKeystore = providers.environmentVariable("KERN_KEYSTORE_FILE").orNull
+    if (releaseKeystore != null) {
+        fun required(name: String) = requireNotNull(providers.environmentVariable(name).orNull) {
+            "KERN_KEYSTORE_FILE is set but $name is not"
+        }
+        signingConfigs.create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = required("KERN_KEYSTORE_PASSWORD")
+            keyAlias = required("KERN_KEY_ALIAS")
+            keyPassword = required("KERN_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
