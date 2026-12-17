@@ -30,10 +30,12 @@ import java.security.MessageDigest
  * Three files live in [dir]:
  * - `session.pdf` is the copy the engine reads. Nothing writes to it, because the engine reads
  *   from it for as long as the session lives.
- * - `view.pdf` is what the renderer draws: the bytes the document holds on disk ([baseLength]
- *   of them, the same as the target's content when it was last read or saved) followed by the
- *   update that carries the edits made since. Its first [baseLength] bytes are therefore also
- *   the content to put back should a save go wrong.
+ * - `view.pdf` is what the renderer draws once the document has been edited: the bytes the
+ *   document holds on disk ([baseLength] of them, the same as the target's content when it was
+ *   last read or saved) followed by the update that carries the edits made since. Its first
+ *   [baseLength] bytes are therefore also the content to put back should a save go wrong. It is
+ *   made from `session.pdf` at the first edit: until then the two would hold the same bytes, so
+ *   a document that is only read is copied once.
  * - `append.tmp` holds the update on its way to `view.pdf` or to the target.
  *
  * Saves only ever append (7.5.6): the original bytes are never rewritten, except to put them back
@@ -58,7 +60,17 @@ class PdfEditSession private constructor(
     /** Set when `view.pdf` may not hold the disk bytes it should; the next rebuild reads them again. */
     private var viewStale = false
 
-    val viewFile: File = File(dir, VIEW_NAME)
+    private val sessionFile: File = File(dir, SESSION_NAME)
+    private val viewCopy: File = File(dir, VIEW_NAME)
+
+    /** Set once `view.pdf` has been made from `session.pdf`. */
+    private var viewMade = false
+
+    /**
+     * The file the renderer draws: `session.pdf` until the first edit, which no save can come
+     * before, and `view.pdf` from then on.
+     */
+    val viewFile: File get() = if (viewMade) viewCopy else sessionFile
     private val updateFile: File = File(dir, UPDATE_NAME)
 
     /** What the last step of the engine answered. */
@@ -84,9 +96,10 @@ class PdfEditSession private constructor(
     private fun rebuildView(release: () -> Unit) {
         val appended = engine.appendSince(base.length, updateFile, now())
         release()
+        makeView()
         if (viewStale) repairView()
         truncateView(base.length)
-        if (appended.appended > 0) appendTo(viewFile, updateFile)
+        if (appended.appended > 0) appendTo(viewCopy, updateFile)
         updateFile.delete()
     }
 
@@ -147,7 +160,8 @@ class PdfEditSession private constructor(
         if (current != base) return SaveOutcome.ChangedOutside
         // The restore after a failed write copies these bytes back, so they must be what the file holds.
         val kept = try {
-            FileStamp.of(LimitedInput(viewFile.inputStream(), base.length))
+            makeView()
+            FileStamp.of(LimitedInput(viewCopy.inputStream(), base.length))
         } catch (e: IOException) {
             return SaveOutcome.Failed(uiText(R.string.pdf_save_check_copy_failed, e.uiReason(uiText(R.string.io_no_reason))))
         }
@@ -169,7 +183,7 @@ class PdfEditSession private constructor(
         }
 
         val expected = try {
-            FileStamp.of(concatenated(viewFile, base.length, updateFile))
+            FileStamp.of(concatenated(viewCopy, base.length, updateFile))
         } catch (e: IOException) {
             updateFile.delete()
             return SaveOutcome.Failed(e.uiReason(uiText(R.string.pdf_save_update_unreadable)))
@@ -195,7 +209,7 @@ class PdfEditSession private constructor(
                 viewStale = true
                 release()
                 truncateView(before)
-                appendTo(viewFile, updateFile)
+                appendTo(viewCopy, updateFile)
                 viewStale = false
                 SaveOutcome.Saved(expected.length)
             } finally {
@@ -212,7 +226,7 @@ class PdfEditSession private constructor(
     private fun restore(reason: UiText): SaveOutcome {
         val restored = try {
             target.openTruncate().use { out ->
-                viewFile.inputStream().use { it.copyExactly(out, base.length) }
+                viewCopy.inputStream().use { it.copyExactly(out, base.length) }
             }
             FileStamp.of(target.openRead())
         } catch (e: IOException) {
@@ -233,9 +247,20 @@ class PdfEditSession private constructor(
         SessionFolders.close(dir)
     }
 
+    /**
+     * Makes `view.pdf` from `session.pdf` if it has not been made. Only called while `view.pdf`
+     * is still to start as the disk bytes: before the first edit is drawn, and no save can come
+     * earlier, so [base] is still what `session.pdf` holds.
+     */
+    private fun makeView() {
+        if (viewMade) return
+        sessionFile.copyTo(viewCopy, overwrite = true)
+        viewMade = true
+    }
+
     /** Cuts `view.pdf` back to [length] bytes; a file already shorter is an error, never padded. */
     private fun truncateView(length: Long) {
-        RandomAccessFile(viewFile, "rw").use {
+        RandomAccessFile(viewCopy, "rw").use {
             if (it.length() < length) throw UiTextIOException(uiText(R.string.pdf_copy_shorter))
             it.setLength(length)
         }
@@ -243,8 +268,8 @@ class PdfEditSession private constructor(
 
     /** Reads the disk bytes into `view.pdf` again, after a rebuild that did not finish. */
     private fun repairView() {
-        target.openRead().use { input -> viewFile.outputStream().use { input.copyTo(it) } }
-        val kept = FileStamp.of(viewFile.inputStream())
+        target.openRead().use { input -> viewCopy.outputStream().use { input.copyTo(it) } }
+        val kept = FileStamp.of(viewCopy.inputStream())
         if (kept != base) throw UiTextIOException(uiText(R.string.pdf_copy_differs))
         viewStale = false
     }
@@ -260,7 +285,6 @@ class PdfEditSession private constructor(
             try {
                 if (!dir.mkdirs() && !dir.isDirectory) throw UiTextIOException(uiText(R.string.pdf_folder_failed))
                 val stamp = copyStamped(target.openRead(), sessionFile)
-                sessionFile.copyTo(File(dir, VIEW_NAME), overwrite = true)
                 val fontsProblem = SystemFonts.register()
                 return PdfEditSession(dir, KernkraftSession.open(sessionFile), target, stamp, now, fontsProblem, leftovers)
             } catch (e: Throwable) {
