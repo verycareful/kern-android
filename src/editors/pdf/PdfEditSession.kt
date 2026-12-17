@@ -1,5 +1,7 @@
 package dev.kern.editors.pdf
 
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ExecutionException
 import dev.kern.R
 import dev.kern.i18n.UiText
 import dev.kern.i18n.UiTextIOException
@@ -284,14 +286,31 @@ class PdfEditSession private constructor(
             val sessionFile = File(dir, SESSION_NAME)
             try {
                 if (!dir.mkdirs() && !dir.isDirectory) throw UiTextIOException(uiText(R.string.pdf_folder_failed))
-                val stamp = copyStamped(target.openRead(), sessionFile)
-                val fontsProblem = SystemFonts.register()
+                // The system's fonts are handed to the engine while the file is copied: neither waits for the other.
+                val (stamp, fontsProblem) = alongside(side = { SystemFonts.register() }) {
+                    copyStamped(target.openRead(), sessionFile)
+                }
                 return PdfEditSession(dir, KernkraftSession.open(sessionFile), target, stamp, now, fontsProblem, leftovers)
             } catch (e: Throwable) {
                 dir.deleteRecursively()
                 SessionFolders.close(dir)
                 throw e
             }
+        }
+
+        /**
+         * Runs [side] on another thread while [main] runs on this one, and gives both results once both are
+         * done. What either throws is thrown here; when [main] throws, [side] is left to finish on its own.
+         */
+        internal fun <T, S> alongside(side: () -> S, main: () -> T): Pair<T, S> {
+            val other = CompletableFuture.supplyAsync(side)
+            val result = main()
+            val sideResult = try {
+                other.get()
+            } catch (e: ExecutionException) {
+                throw e.cause ?: e
+            }
+            return result to sideResult
         }
 
         private fun copyStamped(input: InputStream, to: File): FileStamp {
