@@ -2,6 +2,19 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.3] - 2026-12-17 13:51 IST
+
+The first PDF opens sooner.
+
+### Fixed
+- **First PDF After Starting Kern**: the phone's fonts are handed to the PDF engine while the file is copied, not after it, so the first page waits for the longer of the two instead of both
+
+### Tests
+- `PdfEditSessionAlongsideTest.kt`: the two run side by side, and a failure of either is reported as it was
+
+### Results
+- CI did not run on pull request #62, which was opened against another pull request's branch. The run for 0.2.1.12 covers it
+
 ## [0.2.1.2] - 2026-12-17 13:51 IST
 
 A PDF is copied once when it opens.
