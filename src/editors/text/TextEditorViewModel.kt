@@ -21,6 +21,7 @@ import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.TextMatch
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.io.DocumentTooLargeException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -149,8 +150,11 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
                     name = DocumentIo.displayName(ctx, decoded)
-                    val bytes = DocumentIo.readBytes(ctx, decoded)
-                    if (bytes.size > MAX_FILE_BYTES) throw UiTextException(uiText(R.string.text_file_too_large), "The file is over 8 MB")
+                    val bytes = try {
+                        DocumentIo.readBytes(ctx, decoded, MAX_FILE_BYTES.toLong())
+                    } catch (_: DocumentTooLargeException) {
+                        throw UiTextException(uiText(R.string.text_file_too_large), "The file is over 8 MB")
+                    }
                     Loaded(name, TextDocument.decode(bytes), isMarkdown(format, name))
                 }
             }
