@@ -42,8 +42,8 @@ jobs:
       # assembleRelease is the only task that runs R8: isMinifyEnabled +
       # isShrinkResources + proguard-rules.pro. Apache POI and OpenCSV are
       # reflection-heavy, so this is where their keep rules are actually proven.
-      # The APK produced here is unsigned (no signingConfig exists yet) and is
-      # never published - it exists only to show the release config builds.
+      # This job gets no signing key, so the APK is unsigned. It is never
+      # published: it exists only to show the release config builds.
       - name: Build release APK (unsigned)
         run: gradle assembleRelease --no-daemon --stacktrace
 

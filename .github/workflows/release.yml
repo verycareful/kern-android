@@ -1,5 +1,5 @@
-# Publishes a GitHub Release for a version tag: the APK built from the tag,
-# with the notes taken from CHANGELOG.md.
+# Publishes a GitHub Release for a version tag: the signed release APK built
+# from the tag, with the notes taken from CHANGELOG.md.
 #
 # Only the newest version tag publishes. Several tags can arrive in one push
 # (a patch series tagged locally and pushed together), and each starts its own
@@ -139,57 +139,59 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      # Android installs an update only over an app signed with the same key, so every release
+      # is signed with the one kept in the repository secrets. Checked before the native build,
+      # which is slow. RELEASE_CERT_SHA256 is a repository variable: the key's certificate
+      # fingerprint, which the built APK must match.
+      - name: Load the release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD CERT_SHA256; do
+            if [ -z "${!name}" ]; then
+              echo "::error::RELEASE_$name is not set, so $TAG cannot be signed and is not published"
+              exit 1
+            fi
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kern-release.jks"
+
       # Produces jniLibs/<abi>/libkernkraft_jni.so so the released APK ships the PDF engine.
       - name: Build PDF native bridge
         uses: ./.github/actions/build-pdf-bridge
 
-      # Kern has no release signingConfig yet, and an unsigned assembleRelease APK
-      # cannot be installed, so a debug build is still what gets published. Say so
-      # loudly instead of letting it pass silently. Do NOT fail the job: that would
-      # block releases outright. See issue #16 for the signing work that removes this.
-      - name: Warn that this release publishes a debug build
-        run: |
-          echo "::warning title=Publishing a debug build::${TAG} ships a debug-signed, debuggable APK. Switching to a signed assembleRelease build needs a keystore in repo secrets - see issue #16."
-          {
-            echo "## Warning: this release publishes a debug build"
-            echo
-            echo "\`kern-${TAG}-debug.apk\` comes from \`assembleDebug\`:"
-            echo
-            echo "- signed with Android's auto-generated debug keystore, not a stable release key"
-            echo "- \`debuggable=true\`"
-            echo "- not minified or resource-shrunk (the \`release\` build type is validated by the Release build check workflow, but cannot be published unsigned)"
-            echo
-            echo "Publishing a signed \`assembleRelease\` build requires a keystore plus passwords in repository secrets and a \`signingConfig\` in \`build.gradle.kts\`. Tracked in issue #16."
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build release APK
+        env:
+          KERN_KEYSTORE_FILE: ${{ runner.temp }}/kern-release.jks
+          KERN_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KERN_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KERN_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Stage APK named for the tag
         run: |
-          cp build/outputs/apk/debug/*.apk "dist/kern-${TAG}-debug.apk"
+          cp build/outputs/apk/release/*.apk "dist/kern-${TAG}.apk"
 
-      # The release notes are the debug-build note followed by the CHANGELOG.md
-      # sections extracted above.
-      - name: Write release notes
+      # apksigner fails on an unsigned APK. The comparison stops a changed or mistaken key
+      # from reaching a release, where it would block every installed copy from updating.
+      - name: Verify the APK is signed with the release key
+        env:
+          CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
         run: |
-          {
-            echo "**Note: this asset is a debug build.**"
-            echo
-            echo "\`kern-${TAG}-debug.apk\` is produced by \`assembleDebug\`. It is signed with"
-            echo "Android's auto-generated debug keystore and is marked \`debuggable\`. Kern does not have a"
-            echo "release signing key yet, and an unsigned release build cannot be installed at all, so the"
-            echo "debug build is what ships for now."
-            echo
-            echo "What that means in practice: the signing identity is not stable between builds, so"
-            echo "installing this over an existing copy of Kern may fail with a signature mismatch"
-            echo "(uninstall the old copy first), and a debuggable build lets any process with adb access"
-            echo "attach to the app. Tracked in #16."
-            echo
-            cat dist/changelog-section.md
-          } > dist/release-notes.md
-          echo "notes that will be published:"
-          cat dist/release-notes.md
+          set -euo pipefail
+          apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          certs=$("$apksigner" verify --print-certs "dist/kern-${TAG}.apk")
+          actual=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          # keytool prints the fingerprint in upper case with colons, apksigner without.
+          expected=$(printf '%s' "$CERT_SHA256" | tr -d ': \n' | tr 'A-F' 'a-f')
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::the APK is signed by ${actual:-nobody}, not by the release key $expected"
+            exit 1
+          fi
 
       # gh ships on the runner, so no third-party action is needed.
       - name: Publish GitHub Release
@@ -198,6 +200,6 @@ jobs:
         run: |
           gh release create "$TAG" \
             --title "Kern $TAG" \
-            --notes-file dist/release-notes.md \
+            --notes-file dist/changelog-section.md \
             --verify-tag \
-            "dist/kern-${TAG}-debug.apk"
+            "dist/kern-${TAG}.apk"

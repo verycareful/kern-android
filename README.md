@@ -126,7 +126,7 @@ This project uses an `A.B.C.D` version scheme. Released versions are tagged in g
 git clone https://github.com/verycareful/kern-android.git
 ```
 
-Open the folder in Android Studio and press Run. Studio provisions the matching Gradle version (8.10.x, pinned in `gradle/wrapper/gradle-wrapper.properties`) automatically. Prebuilt debug APKs are also attached to each [GitHub Release](https://github.com/verycareful/kern-android/releases) and to the CI run artifacts.
+Open the folder in Android Studio and press Run. Studio provisions the matching Gradle version (8.10.x, pinned in `gradle/wrapper/gradle-wrapper.properties`) automatically. Prebuilt APKs are attached to each [GitHub Release](https://github.com/verycareful/kern-android/releases), and debug APKs to the CI run artifacts.
 
 See [docs/architecture.md](docs/architecture.md) for system design and [CONTRIBUTING.md](CONTRIBUTING.md) for contributor guidelines.
 

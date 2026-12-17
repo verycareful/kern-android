@@ -32,8 +32,12 @@ Thumbs.db
 .obsidian/
 .vscode/
 
+# Signing keys: the release key lives in the repository secrets and offline, never here.
+*.jks
+*.keystore
+
 # Dev workflow
-changes_version.md
+CV.md
 
 # Internal / not-for-public-repo: planning docs, ADRs, release roadmap,
 # session handoffs, and the UI design handoff bundle. Kept local only.
