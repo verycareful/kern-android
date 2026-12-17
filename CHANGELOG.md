@@ -2,6 +2,19 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.4] - 2026-12-17 13:51 IST
+
+A pinch in the PDF viewer is smooth.
+
+### Fixed
+- **Pinch in the PDF Viewer**: pages are scaled as drawn while the fingers move and laid out once when they lift, and the place under the pinch stays where it was. Every frame laid out all visible pages and measured their text again, which stuttered on pages with much text
+
+### Tests
+- `ZoomStateTest.kt`, `PinchAnchorTest.kt`: the pinch in progress, its limits, and where pages and rows land when it ends
+
+### Results
+- CI on pull request #54: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.3] - 2026-12-17 13:51 IST
 
 The first PDF opens sooner.
