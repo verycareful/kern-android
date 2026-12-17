@@ -2,6 +2,20 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.1] - 2026-12-17 13:51 IST
+
+A text file that is too large is refused at once.
+
+### Fixed
+- **Large Text Files**: the text editor refuses a file over 8 MB by its size, before reading it. It read the whole file first, which took long for a large log and crashed the app when the file did not fit in memory. Where the size is missing or wrong, reading stops just past 8 MB
+
+### Tests
+- `DocumentIoLimitTest.kt`: files at, over and past the limit, and providers that report no size or a wrong one
+- `TextEditorViewModelTest.kt`: a file one byte over 8 MB is refused and one of exactly 8 MB opens
+
+### Results
+- CI on pull request #52: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.0] - 2026-12-13 22:40 IST
 
 Kern Android speaks 131 languages.
