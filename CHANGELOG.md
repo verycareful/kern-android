@@ -2,6 +2,22 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.9] - 2026-12-17 13:51 IST
+
+Long Word documents open and type without stalls.
+
+### Changed
+- **Undo in Word**: typing in one paragraph is undone as one step until a pause of 1.5 seconds, as in PowerPoint. Each letter was a step of its own, so 30 letters used up the history
+
+### Fixed
+- **Long Word Documents**: the document is prepared in the background when it opens, and a keystroke copies and counts only its own paragraph. Each one copied the whole document and counted all its words
+
+### Tests
+- `WordEditorViewModelTest.kt`: which keystrokes share an undo step, undo of only the changed blocks, and the word and character totals
+
+### Results
+- CI on pull request #56: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.8] - 2026-12-17 13:51 IST
 
 Reading a long PDF no longer fills memory.
