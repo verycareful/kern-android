@@ -3,15 +3,13 @@ package dev.kern.editors.csv
 import android.app.Application
 import android.net.Uri
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.toMutableStateList
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kern.shared.EditableSheet
+import dev.kern.shared.SheetCells
 import dev.kern.shared.find.CellRef
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.FindMessages
@@ -36,7 +34,10 @@ import dev.kern.i18n.uiReasonOrNull
  */
 class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarget {
 
-    val rows = mutableStateListOf<SnapshotStateList<String>>()
+    private var grid by mutableStateOf(EditableSheet(SheetCells.blank()))
+
+    /** The grid by rows, for the screen and find. */
+    val rows: List<List<String>> get() = grid
 
     override val find = FindState()
 
@@ -61,10 +62,11 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
     override fun replaceCurrent() {
         val finder = find.finder ?: return
         val match = matches.getOrNull(find.currentIn(matches.size)) ?: return
-        val row = rows.getOrNull(match.key.row) ?: return
-        finder.replaceAt(row[match.key.col], match.match, find.replacement)
+        val ref = match.key
+        if (ref.row !in grid.indices || ref.col !in 0 until grid.columnCount) return
+        finder.replaceAt(grid[ref.row, ref.col], match.match, find.replacement)
             .onSuccess {
-                row[match.key.col] = it
+                grid[ref.row, ref.col] = it
                 dirty = true
                 find.message = null
                 find.reveal()
@@ -76,7 +78,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
         val finder = find.finder ?: return
         GridSearch.replaceAll(finder, listOf(rows), find.replacement)
             .onSuccess { result ->
-                for ((ref, value) in result.values) rows[ref.row][ref.col] = value
+                for ((ref, value) in result.values) grid[ref.row, ref.col] = value
                 if (result.values.isNotEmpty()) dirty = true
                 find.message = GridSearch.replacedMessage(result, find.deletes)
             }
@@ -104,7 +106,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
     var rowHeights by mutableStateOf<Map<Int, Float>>(emptyMap())
         private set
 
-    val columnCount: Int get() = rows.firstOrNull()?.size ?: 0
+    val columnCount: Int get() = grid.columnCount
 
     /** Loads the document once for the URI in an editor route argument (safe to call on recomposition). */
     fun start(routeArgument: String?) {
@@ -125,13 +127,12 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
                     name = DocumentIo.displayName(ctx, decoded)
-                    name to CsvDocument.parse(DocumentIo.readText(ctx, decoded))
+                    name to EditableSheet(DocumentIo.openReader(ctx, decoded).use(CsvDocument::read))
                 }
             }
-            result.onSuccess { (name, grid) ->
+            result.onSuccess { (name, opened) ->
                 fileName = name
-                rows.clear()
-                grid.forEach { rows.add(it.toMutableStateList()) }
+                grid = opened
                 selectedRow = 0
                 selectedCol = 0
                 loading = false
@@ -151,9 +152,9 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
     fun selectedValue(): String = rows.getOrNull(selectedRow)?.getOrNull(selectedCol) ?: ""
 
     fun editSelected(value: String) {
-        val row = rows.getOrNull(selectedRow) ?: return
-        if (selectedCol in row.indices && row[selectedCol] != value) {
-            row[selectedCol] = value
+        if (selectedRow !in grid.indices || selectedCol !in 0 until grid.columnCount) return
+        if (grid[selectedRow, selectedCol] != value) {
+            grid[selectedRow, selectedCol] = value
             dirty = true
         }
     }
@@ -187,22 +188,13 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
 
     /** Inserts a blank row just below the selected row (appends if nothing useful is selected). */
     fun addRow() {
-        val insertAt = (selectedRow + 1).coerceIn(0, rows.size)
-        rows.add(insertAt, MutableList(columnCount.coerceAtLeast(1)) { "" }.toMutableStateList())
+        grid.insertRow((selectedRow + 1).coerceIn(0, grid.size))
         dirty = true
     }
 
     /** Inserts a blank column just to the right of the selected column. */
     fun addColumn() {
-        if (rows.isEmpty()) {
-            rows.add(mutableStateListOf(""))
-            dirty = true
-            return
-        }
-        rows.forEach { row ->
-            val insertAt = (selectedCol + 1).coerceIn(0, row.size)
-            row.add(insertAt, "")
-        }
+        grid.insertColumn((selectedCol + 1).coerceIn(0, grid.columnCount))
         dirty = true
     }
 
@@ -220,7 +212,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
 
     private fun write(target: Uri, onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val ctx = getApplication<Application>()
-        val snapshot = rows.map { it.toList() }
+        val snapshot = grid.frozen()
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { DocumentIo.writeText(ctx, target, CsvDocument.toCsv(snapshot)) }

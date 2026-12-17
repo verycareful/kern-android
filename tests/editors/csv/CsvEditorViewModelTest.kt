@@ -50,6 +50,24 @@ class CsvEditorViewModelTest {
         assertEquals("folder.csv", vm.fileName)
     }
 
+    @Test
+    fun editsAndInsertedRowsAndColumns_areSaved() {
+        val file = File(dir, "data.csv").apply { writeText("a,b\nc\n") }
+        val vm = CsvEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        waitFor { !vm.loading }
+        assertEquals(listOf(listOf("a", "b"), listOf("c", "")), vm.rows)
+        vm.select(1, 1)
+        vm.editSelected("d")
+        vm.select(0, 0)
+        vm.addRow()
+        vm.addColumn()
+        var saved: Boolean? = null
+        vm.save { ok, _ -> saved = ok }
+        waitFor { saved != null }
+        assertEquals("a,,b\n,,\nc,,d\n", file.readText())
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L

@@ -3,16 +3,13 @@ package dev.kern.editors.excel
 import android.app.Application
 import android.net.Uri
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.toMutableStateList
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.shared.CellMerge
+import dev.kern.shared.EditableSheet
 import dev.kern.shared.find.CellRef
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.FindMessages
@@ -73,7 +70,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
 
     private var uri: Uri? = null
     private var originalBytes: ByteArray? = null
-    private var sheetGrids: List<SnapshotStateList<SnapshotStateList<String>>> = emptyList()
+    private var sheetGrids: List<EditableSheet> = emptyList()
     private var parsedColWidths: List<Map<Int, Float>> = emptyList()
     private var parsedRowHeights: List<Map<Int, Float>> = emptyList()
     private val edits = mutableMapOf<Triple<Int, Int, Int>, String>()
@@ -129,7 +126,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             find.message = GridSearch.formulaNotReplaced
             return
         }
-        val text = sheetGrids[ref.sheet][ref.row][ref.col]
+        val text = sheetGrids[ref.sheet][ref.row, ref.col]
         finder.replaceAt(text, match.match, find.replacement)
             .onSuccess {
                 setCell(ref, it)
@@ -150,16 +147,17 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     }
 
     private fun setCell(ref: CellRef, value: String) {
-        val row = sheetGrids.getOrNull(ref.sheet)?.getOrNull(ref.row) ?: return
-        if (ref.col !in row.indices || row[ref.col] == value || isFormula(ref)) return
-        row[ref.col] = value
+        val grid = sheetGrids.getOrNull(ref.sheet) ?: return
+        if (ref.row !in grid.indices || ref.col !in 0 until grid.columnCount) return
+        if (grid[ref.row, ref.col] == value || isFormula(ref)) return
+        grid[ref.row, ref.col] = value
         edits[Triple(ref.sheet, ref.row, ref.col)] = value
         dirty = true
     }
 
     /** Grid for the currently selected sheet. */
     val rows: List<List<String>> get() = sheetGrids.getOrNull(currentSheet) ?: emptyList()
-    val columnCount: Int get() = rows.firstOrNull()?.size ?: 0
+    val columnCount: Int get() = sheetGrids.getOrNull(currentSheet)?.columnCount ?: 0
 
     fun start(routeArgument: String?) {
         if (started) return
@@ -186,7 +184,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             result.onSuccess { (name, bytes, parsed) ->
                 fileName = name
                 originalBytes = bytes
-                sheetGrids = parsed.sheets.map { grid -> grid.map { it.toMutableStateList() }.toMutableStateList() }
+                sheetGrids = parsed.sheets.map(::EditableSheet)
                 formulaCells = parsed.sheets.indices.map { parsed.formulaCells.getOrNull(it).orEmpty().toMutableSet() }
                 sheetsRightToLeft = parsed.rightToLeft
                 readingOrders = parsed.sheets.indices.map { parsed.readingOrders.getOrNull(it).orEmpty().toMutableMap() }
@@ -272,7 +270,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     fun addRow() {
         val grid = sheetGrids.getOrNull(currentSheet) ?: return
         val at = (selectedRow + 1).coerceIn(0, grid.size)
-        grid.add(at, MutableList(columnCount.coerceAtLeast(1)) { "" }.toMutableStateList())
+        grid.insertRow(at)
         rekeyRowInsert(currentSheet, at)
         structuralOps.add(ExcelDocument.InsertRow(currentSheet, at))
         dirty = true
@@ -281,14 +279,8 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     /** Inserts a blank column after the selection (see [addRow]). */
     fun addColumn() {
         val grid = sheetGrids.getOrNull(currentSheet) ?: return
-        if (grid.isEmpty()) {
-            grid.add(mutableStateListOf(""))
-            structuralOps.add(ExcelDocument.InsertColumn(currentSheet, 0))
-            dirty = true
-            return
-        }
-        val at = (selectedCol + 1).coerceIn(0, grid.first().size)
-        grid.forEach { row -> row.add(at.coerceIn(0, row.size), "") }
+        val at = (selectedCol + 1).coerceIn(0, grid.columnCount)
+        grid.insertColumn(at)
         rekeyColInsert(currentSheet, at)
         structuralOps.add(ExcelDocument.InsertColumn(currentSheet, at))
         dirty = true

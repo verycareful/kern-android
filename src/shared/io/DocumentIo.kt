@@ -14,6 +14,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.io.Reader
 
 /**
  * Reads and writes documents directly at their content:// URI. Kern never copies
@@ -129,6 +130,12 @@ object DocumentIo {
 
     /** The word for a document in the app's language, which an editor's Application context does not carry. */
     private fun unnamed(context: Context): String = AppLocale.localized(context).getString(R.string.file_unnamed)
+
+    /**
+     * Opens the document as UTF-8 text to be read as a stream, for a reader that does not need
+     * it all in memory at once. The caller closes it. Throws an IOException if the URI can't be opened.
+     */
+    fun openReader(context: Context, uri: Uri): Reader = open(context, uri).bufferedReader(Charsets.UTF_8)
 
     /**
      * The file on shared storage behind [uri], when one can be named: file:// URIs,

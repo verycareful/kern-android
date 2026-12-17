@@ -1,6 +1,7 @@
 package dev.kern.editors.excel
 
 import dev.kern.shared.CellMerge
+import dev.kern.shared.SheetCells
 import org.apache.poi.ss.usermodel.CellType
 import org.apache.poi.ss.usermodel.DataFormatter
 import org.apache.poi.ss.usermodel.ReadingOrder
@@ -35,7 +36,7 @@ object ExcelDocument {
      */
     data class Parsed(
         val sheetNames: List<String>,
-        val sheets: List<List<List<String>>>,
+        val sheets: List<SheetCells>,
         val mergedRegions: List<List<CellMerge>>,
         val colWidths: List<Map<Int, Float>> = emptyList(),
         val rowHeights: List<Map<Int, Float>> = emptyList(),
@@ -57,7 +58,7 @@ object ExcelDocument {
         XSSFWorkbook(ByteArrayInputStream(bytes)).use { wb ->
             val formatter = DataFormatter()
             val names = ArrayList<String>(wb.numberOfSheets)
-            val grids = ArrayList<List<List<String>>>(wb.numberOfSheets)
+            val grids = ArrayList<SheetCells>(wb.numberOfSheets)
             val allMerges = ArrayList<List<CellMerge>>(wb.numberOfSheets)
             val allColWidths = ArrayList<Map<Int, Float>>(wb.numberOfSheets)
             val allRowHeights = ArrayList<Map<Int, Float>>(wb.numberOfSheets)
@@ -72,50 +73,45 @@ object ExcelDocument {
                     sheet.flatMap { row -> row.mapNotNull { cell -> statedOrder(cell as XSSFCell)?.let { (cell.rowIndex to cell.columnIndex) to it } } }
                         .toMap(),
                 )
-                val lastRow = sheet.lastRowNum
-                if (lastRow < 0) {
-                    grids.add(listOf(listOf("")))
-                    allMerges.add(emptyList())
-                    allColWidths.add(emptyMap())
-                    allRowHeights.add(emptyMap())
-                    allFormulas.add(emptySet())
-                    continue
-                }
-                var width = 1
+                // Only the rows and cells the file lists are visited. The grid reaches the last of
+                // them, or the end of a merge past it. One that only carries formatting counts, so
+                // the blank rows of a form can be filled in, but holds no text.
+                val cells = SheetCells.Builder()
                 val rHeights = mutableMapOf<Int, Float>()
-                for (r in 0..lastRow) {
-                    val row = sheet.getRow(r)
-                    if (row != null) {
-                        val cells = row.lastCellNum.toInt()
-                        if (cells > width) width = cells
-                        if (row.height.toInt() != -1 && row.height.toInt() != sheet.defaultRowHeight.toInt()) {
-                            rHeights[r] = row.heightInPoints * 2.66f
-                        }
+                for (row in sheet) {
+                    cells.reach(row.rowNum, (row.lastCellNum - 1).coerceAtLeast(0))
+                    val values = ArrayList<Pair<Int, String>>()
+                    for (cell in row) {
+                        if (cell.cellType != CellType.BLANK) values.add(cell.columnIndex to formatter.formatCellValue(cell))
+                    }
+                    if (values.isNotEmpty()) {
+                        val line = Array(values.maxOf { it.first } + 1) { "" }
+                        for ((c, text) in values) line[c] = text
+                        cells.row(row.rowNum, line)
+                    }
+                    if (row.height.toInt() != -1 && row.height.toInt() != sheet.defaultRowHeight.toInt()) {
+                        rHeights[row.rowNum] = row.heightInPoints * 2.66f
                     }
                 }
+                val merges = sheet.mergedRegions.map { m -> CellMerge(m.firstRow, m.lastRow, m.firstColumn, m.lastColumn) }
+                merges.forEach { cells.reach(it.lastRow, it.lastCol) }
+                val grid = cells.build()
                 val cWidths = mutableMapOf<Int, Float>()
-                for (c in 0 until width) {
+                for (c in 0 until grid.columnCount) {
                     val w = sheet.getColumnWidth(c)
                     if (w != sheet.defaultColumnWidth) {
                         cWidths[c] = w * 0.05f
                     }
                 }
-                grids.add(
-                    (0..lastRow).map { r ->
-                        val row = sheet.getRow(r)
-                        (0 until width).map { c -> row?.getCell(c)?.let { formatter.formatCellValue(it) } ?: "" }
-                    },
-                )
-                allMerges.add(sheet.mergedRegions.map { m ->
-                    CellMerge(m.firstRow, m.lastRow, m.firstColumn, m.lastColumn)
-                })
+                grids.add(grid)
+                allMerges.add(merges)
                 allColWidths.add(cWidths)
                 allRowHeights.add(rHeights)
                 allFormulas.add(
                     sheet.flatMap { row -> row.filter { it.cellType == CellType.FORMULA }.map { it.rowIndex to it.columnIndex } }.toSet(),
                 )
             }
-            if (names.isEmpty()) return Parsed(listOf("Sheet1"), listOf(listOf(listOf(""))), listOf(emptyList()), listOf(emptyMap()), listOf(emptyMap()))
+            if (names.isEmpty()) return Parsed(listOf("Sheet1"), listOf(SheetCells.blank()), listOf(emptyList()), listOf(emptyMap()), listOf(emptyMap()))
             return Parsed(names, grids, allMerges, allColWidths, allRowHeights, allFormulas, rightToLeft, allOrders)
         }
     }
