@@ -2,6 +2,19 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.8] - 2026-12-17 13:51 IST
+
+Reading a long PDF no longer fills memory.
+
+### Fixed
+- **Memory in Long PDFs**: the text of the last 20 pages and the links and annotations of the last 100 are kept, and read again when needed. They were kept for every page ever shown, on the order of 100 MB for a manual of 1,000 pages
+
+### Tests
+- `PageWindowTest.kt`: which pages are kept, and glyph boxes read back as they were
+
+### Results
+- CI did not run on pull request #61, which was opened against another pull request's branch. The run for 0.2.1.12 covers it
+
 ## [0.2.1.7] - 2026-12-17 13:51 IST
 
 PDF pages scrolled back to show at once.
