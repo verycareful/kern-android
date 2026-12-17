@@ -2,6 +2,26 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.12] - 2026-12-17 14:05 IST
+
+Large and sparse spreadsheets open without stalls.
+
+### Fixed
+- **Opening Large Spreadsheets**: an Excel sheet with a value or formatting far down or far to the right opens without stalling or running out of memory. Only the cells that hold something are kept, and blank formatted rows still show and can be filled in
+- **Opening Large CSV Files**: a CSV file is read one record at a time, and nothing is prepared for each row in the way of the screen
+- **Find in Sparse Sheets**: find passes over the blank cells at the end of a row
+
+### Tests
+- `SheetCellsTest.kt`: edits, inserted rows and columns over the cells as read, a saved view that later edits do not change, and find in a sheet formatted to its last row and column
+- `ExcelDocumentTest.kt`: blank formatted rows and cells, a value in the last row, and a merge past the last value
+- `CsvEditorViewModelTest.kt`: an edit, an inserted row and an inserted column are saved
+- `GridEditorScrollTest.kt`: the drags are long enough to scroll and start from a cell on screen
+
+### Results
+- 1025 tests across 88 suites, all passed (38s, local Gradle `testDebugUnitTest`); lint: no errors; debug and release builds pass
+- 276 instrumented tests across 47 classes, all passed (266s, Android 16 (API 36) x86_64 emulator)
+- CI on pull request #58, before the blank rows were kept: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.11] - 2026-12-17 13:51 IST
 
 Sheets with many row heights or merged cells scroll smoothly.
