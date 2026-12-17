@@ -2,6 +2,20 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.11] - 2026-12-17 13:51 IST
+
+Sheets with many row heights or merged cells scroll smoothly.
+
+### Fixed
+- **Scrolling Spreadsheets**: a sheet with many custom column widths, row heights or merged cells scrolls smoothly. Every visible cell went through all of them on every frame
+
+### Tests
+- `GridGeometryTest.kt`: column and row positions, the visible range, and the merged cells in it
+- `GridEditorScrollTest.kt`: cells, row numbers and merged cells after a scroll
+
+### Results
+- CI on pull request #59: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.10] - 2026-12-17 13:51 IST
 
 Pictures no longer stall scrolling.
