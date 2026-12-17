@@ -2,6 +2,20 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.2.1.5] - 2026-12-17 13:51 IST
+
+Long EPUB chapters open and scroll quickly.
+
+### Fixed
+- **Long EPUB Chapters**: only the paragraphs near the screen are built. A chapter built every paragraph at once and went through all of them again at each keystroke
+- **Pinch in the EPUB Reader**: the chapter is scaled as drawn while the fingers move, and the text takes its new size once when they lift
+
+### Tests
+- `PinchAnchorTest.kt`: the item under a pinch, also between two items and past the last
+
+### Results
+- CI did not run on pull request #55, which was opened against another pull request's branch. The run for 0.2.1.12 covers it
+
 ## [0.2.1.4] - 2026-12-17 13:51 IST
 
 A pinch in the PDF viewer is smooth.
