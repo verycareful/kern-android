@@ -569,6 +569,15 @@
     <string name="md_image_offline">Imaj la pa disponib offline</string>
     <string name="md_preview_engine_missing">Motè Markdown la pa enkli nan vèsyon sa a.</string>
     <string name="md_preview_failed">Motè Markdown la echwe: %1$s</string>
+    <string name="md_problem_line">Liy %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Imaj la pa jwenn</string>
+    <string name="md_problem_image_type">Se pa yon kalite imaj apèsi a montre</string>
+    <string name="md_problem_image_too_large">Imaj la twò gwo pou apèsi a</string>
+    <string name="md_problem_link_missing_file">Lyen sou yon fichye ki pa egziste</string>
+    <string name="md_problem_link_missing_heading">Lyen sou yon tit dokiman an pa genyen</string>
+    <string name="md_problem_front_matter">Antèt la pa YAML valab: %1$s</string>
+    <string name="md_problem_math">Pa t kapab montre matematik la: %1$s</string>
+    <string name="md_problem_diagram">Pa t kapab desine dyagram nan: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Polis default</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

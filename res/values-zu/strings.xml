@@ -591,6 +591,15 @@
     <string name="md_image_offline">Isithombe asitholakali ngaphandle kwenethiwekhi</string>
     <string name="md_preview_engine_missing">Injini ye-Markdown ayifakiwe kule nguqulo.</string>
     <string name="md_preview_failed">Injini ye-Markdown ihlulekile: %1$s</string>
+    <string name="md_problem_line">Umugqa %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Isithombe asitholakalanga</string>
+    <string name="md_problem_image_type">Akulona uhlobo lwesithombe olukhonjiswa wukubuka kuqala</string>
+    <string name="md_problem_image_too_large">Isithombe sikhulu kakhulu ukubuka kuqala</string>
+    <string name="md_problem_link_missing_file">Isixhumanisi esiya efayeleni elingekho</string>
+    <string name="md_problem_link_missing_heading">Isixhumanisi esiya esihlokweni esingekho embhalweni</string>
+    <string name="md_problem_front_matter">Ulwazi lwangaphambili akuyona i-YAML evumelekile: %1$s</string>
+    <string name="md_problem_math">Izibalo azikwazanga ukukhonjiswa: %1$s</string>
+    <string name="md_problem_diagram">Umdwebo awukwazanga ukudwetshwa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ifonti ejwayelekile</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

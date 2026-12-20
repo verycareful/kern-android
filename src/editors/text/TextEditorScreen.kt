@@ -69,6 +69,16 @@ import dev.kern.editors.text.MarkdownFormatting.Inline
 import dev.kern.editors.text.MarkdownFormatting.LineMark
 import androidx.compose.ui.res.stringResource
 import dev.kern.R
+import dev.kern.shared.theme.KernType
+import dev.kern.i18n.asString
+import dev.kern.markdownbridge.KernkraftMarkdown
+import dev.kern.editors.markdown.MarkdownProblems
+import androidx.compose.material3.Text
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
 
 private const val MARKDOWN_MIME = "text/markdown"
 private const val TEXT_MIME = "text/plain"
@@ -164,6 +174,13 @@ private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Un
         val lineTop = result.getLineTop(result.getLineForOffset(match.start))
         scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
     }
+    LaunchedEffect(vm.jumpRevision) {
+        if (vm.jumpRevision == 0) return@LaunchedEffect
+        val result = layout?.invoke() ?: return@LaunchedEffect
+        if (vm.jumpOffset > result.layoutInput.text.length) return@LaunchedEffect
+        val lineTop = result.getLineTop(result.getLineForOffset(vm.jumpOffset))
+        scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
+    }
     val currentOnScroll by rememberUpdatedState(onScroll)
     LaunchedEffect(scroll) {
         snapshotFlow { scroll.value }.drop(1).collect { currentOnScroll() }
@@ -197,18 +214,54 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
             CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
         }
     } else {
-        MarkdownPreview(
-            rendered,
-            KernTheme.colors,
-            hue,
-            Modifier.fillMaxSize(),
-            onScroll = onScroll,
-            findQuery = vm.previewQuery,
-            findCurrent = vm.find.currentIn(vm.matchCount),
-            onFindResult = { _, total -> vm.onPreviewFindResult(total) },
-        )
+        Column(Modifier.fillMaxSize()) {
+            vm.problems.takeIf { it.isNotEmpty() }?.let { ProblemNotice(it, onTap = vm::goToLine) }
+            MarkdownPreview(
+                rendered,
+                KernTheme.colors,
+                hue,
+                Modifier.weight(1f).fillMaxWidth(),
+                onScroll = onScroll,
+                findQuery = vm.previewQuery,
+                findCurrent = vm.find.currentIn(vm.matchCount),
+                onFindResult = { _, total -> vm.onPreviewFindResult(total) },
+                onPageProblems = vm::onPageProblems,
+            )
+        }
     }
 }
+
+/**
+ * The problems of the document, above the preview, one line each, as the PDF view's
+ * notice of left-out text looks. A long list scrolls; tapping a line opens the editor
+ * at it.
+ */
+@Composable
+private fun ProblemNotice(problems: List<KernkraftMarkdown.Problem>, onTap: (line: Int) -> Unit) {
+    val colors = KernTheme.colors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.surface)
+            .heightIn(max = PROBLEM_NOTICE_MAX_HEIGHT)
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 4.dp),
+    ) {
+        for (problem in problems) {
+            Text(
+                text = MarkdownProblems.line(problem).asString(),
+                style = KernType.meta,
+                color = colors.textMid,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onTap(problem.lines.first) }
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
+    }
+}
+
+private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

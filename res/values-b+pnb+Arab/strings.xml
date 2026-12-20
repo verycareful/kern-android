@@ -569,6 +569,15 @@
     <string name="md_image_offline">تصویر آف لائن دستیاب نہیں</string>
     <string name="md_preview_engine_missing">ایس بلڈ وچ Markdown انجن شامل نہیں۔</string>
     <string name="md_preview_failed">Markdown انجن ناکام ہو گیا: %1$s</string>
+    <string name="md_problem_line">سطر %1$d: %2$s</string>
+    <string name="md_problem_image_missing">تصویر نئیں لبھی</string>
+    <string name="md_problem_image_type">ایہ تصویر دی اوہ قسم نئیں جیہڑی پیش نظارہ وکھاندا اے</string>
+    <string name="md_problem_image_too_large">تصویر پیش نظارے لئی بہت وڈی اے</string>
+    <string name="md_problem_link_missing_file">اجیہی فائل دا لنک جیہڑی موجود نئیں</string>
+    <string name="md_problem_link_missing_heading">اجیہے سرخی دا لنک جیہڑا دستاویز وچ نئیں</string>
+    <string name="md_problem_front_matter">فرنٹ میٹر درست YAML نئیں: %1$s</string>
+    <string name="md_problem_math">ریاضی وکھائی نئیں جا سکی: %1$s</string>
+    <string name="md_problem_diagram">خاکہ بنایا نئیں جا سکیا: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ڈیفالٹ فونٹ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

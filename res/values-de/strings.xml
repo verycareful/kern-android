@@ -591,6 +591,15 @@
     <string name="md_image_offline">Bild offline nicht verfügbar</string>
     <string name="md_preview_engine_missing">Die Markdown-Engine ist in diesem Build nicht enthalten.</string>
     <string name="md_preview_failed">Die Markdown-Engine ist fehlgeschlagen: %1$s</string>
+    <string name="md_problem_line">Zeile %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Bild nicht gefunden</string>
+    <string name="md_problem_image_type">Kein Bildtyp, den die Vorschau zeigt</string>
+    <string name="md_problem_image_too_large">Bild zu groß für die Vorschau</string>
+    <string name="md_problem_link_missing_file">Link zu einer Datei, die es nicht gibt</string>
+    <string name="md_problem_link_missing_heading">Link zu einer Überschrift, die das Dokument nicht hat</string>
+    <string name="md_problem_front_matter">Der Vorspann ist kein gültiges YAML: %1$s</string>
+    <string name="md_problem_math">Formel konnte nicht angezeigt werden: %1$s</string>
+    <string name="md_problem_diagram">Diagramm konnte nicht gezeichnet werden: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardschrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

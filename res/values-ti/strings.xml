@@ -592,6 +592,15 @@
     <string name="md_image_offline">ስእሊ ብዘይ መርበብ ኣይርከብን</string>
     <string name="md_preview_engine_missing">ሞተር Markdown ኣብዚ ሕታም ኣይተሓዘን።</string>
     <string name="md_preview_failed">ሞተር Markdown ፈሺሉ: %1$s</string>
+    <string name="md_problem_line">መስመር %1$d፦ %2$s</string>
+    <string name="md_problem_image_missing">ስእሊ ኣይተረኽበን</string>
+    <string name="md_problem_image_type">ቅድመ ርእይቶ ዘርእዮ ዓይነት ስእሊ ኣይኮነን</string>
+    <string name="md_problem_image_too_large">ስእሊ ንቅድመ ርእይቶ ኣዝዩ ዓቢ እዩ</string>
+    <string name="md_problem_link_missing_file">ናብ ዘይብሉ ፋይል ዝወስድ መላግቦ</string>
+    <string name="md_problem_link_missing_heading">ሰነድ ናብ ዘይብሉ ኣርእስቲ ዝወስድ መላግቦ</string>
+    <string name="md_problem_front_matter">ናይ ቅድሚት ሓበሬታ ቅኑዕ YAML ኣይኮነን፦ %1$s</string>
+    <string name="md_problem_math">ሕሳብ ክርአ ኣይከኣለን፦ %1$s</string>
+    <string name="md_problem_diagram">ንድፊ ክስኣል ኣይከኣለን፦ %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ነባሪ ፎንት</string>
     <string name="pdf_font_and_size">%1$s፣ %2$s</string>

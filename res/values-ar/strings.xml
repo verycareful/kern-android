@@ -679,6 +679,15 @@
     <string name="md_image_offline">الصورة غير متاحة دون اتصال</string>
     <string name="md_preview_engine_missing">محرك Markdown غير مضمَّن في هذا الإصدار.</string>
     <string name="md_preview_failed">فشل محرك Markdown: %1$s</string>
+    <string name="md_problem_line">السطر %1$d: %2$s</string>
+    <string name="md_problem_image_missing">لم يُعثر على الصورة</string>
+    <string name="md_problem_image_type">ليست نوع صورة تعرضه المعاينة</string>
+    <string name="md_problem_image_too_large">الصورة أكبر من أن تعرضها المعاينة</string>
+    <string name="md_problem_link_missing_file">رابط إلى ملف غير موجود</string>
+    <string name="md_problem_link_missing_heading">رابط إلى عنوان ليس في المستند</string>
+    <string name="md_problem_front_matter">الواجهة الأمامية ليست YAML صالحًا: %1$s</string>
+    <string name="md_problem_math">تعذّر عرض الصيغة الرياضية: %1$s</string>
+    <string name="md_problem_diagram">تعذّر رسم المخطط: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f نقطة</string>
     <string name="pdf_default_font">الخط الافتراضي</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

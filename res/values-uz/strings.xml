@@ -591,6 +591,15 @@
     <string name="md_image_offline">Rasm oflayn rejimda mavjud emas</string>
     <string name="md_preview_engine_missing">Markdown mexanizmi ushbu versiyaga kiritilmagan.</string>
     <string name="md_preview_failed">Markdown mexanizmi ishlamay qoldi: %1$s</string>
+    <string name="md_problem_line">%1$d-qator: %2$s</string>
+    <string name="md_problem_image_missing">Rasm topilmadi</string>
+    <string name="md_problem_image_type">Oldindan ko‘rish ko‘rsatadigan rasm turi emas</string>
+    <string name="md_problem_image_too_large">Rasm oldindan ko‘rish uchun juda katta</string>
+    <string name="md_problem_link_missing_file">Mavjud bo‘lmagan faylga havola</string>
+    <string name="md_problem_link_missing_heading">Hujjatda bo‘lmagan sarlavhaga havola</string>
+    <string name="md_problem_front_matter">Bosh ma’lumot to‘g‘ri YAML emas: %1$s</string>
+    <string name="md_problem_math">Matematikani ko‘rsatib bo‘lmadi: %1$s</string>
+    <string name="md_problem_diagram">Diagrammani chizib bo‘lmadi: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standart shrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

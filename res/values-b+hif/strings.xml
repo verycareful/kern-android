@@ -569,6 +569,15 @@
     <string name="md_image_offline">Picture offline nai mil sakti</string>
     <string name="md_preview_engine_missing">Markdown engine is build me nai hai.</string>
     <string name="md_preview_failed">Markdown engine fail ho gaya: %1$s</string>
+    <string name="md_problem_line">Line %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Photo nai mila</string>
+    <string name="md_problem_image_type">Ii photo ke kisim preview nai dikhata</string>
+    <string name="md_problem_image_too_large">Photo preview khatir bahut bada hai</string>
+    <string name="md_problem_link_missing_file">Aisan file ke link jon nai hai</string>
+    <string name="md_problem_link_missing_heading">Aisan heading ke link jon document me nai hai</string>
+    <string name="md_problem_front_matter">Front matter sahi YAML nai hai: %1$s</string>
+    <string name="md_problem_math">Maths nai dikhai sakta: %1$s</string>
+    <string name="md_problem_diagram">Diagram nai banai sakta: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

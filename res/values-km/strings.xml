@@ -570,6 +570,15 @@
     <string name="md_image_offline">រូបភាពមិនអាចប្រើបានក្រៅបណ្ដាញទេ</string>
     <string name="md_preview_engine_missing">ម៉ាស៊ីន Markdown មិនត្រូវបានដាក់បញ្ចូលក្នុងកំណែនេះទេ។</string>
     <string name="md_preview_failed">ម៉ាស៊ីន Markdown បរាជ័យ៖ %1$s</string>
+    <string name="md_problem_line">បន្ទាត់ %1$d៖ %2$s</string>
+    <string name="md_problem_image_missing">រកមិនឃើញរូបភាព</string>
+    <string name="md_problem_image_type">មិនមែនជាប្រភេទរូបភាពដែលការមើលជាមុនបង្ហាញ</string>
+    <string name="md_problem_image_too_large">រូបភាពធំពេកសម្រាប់ការមើលជាមុន</string>
+    <string name="md_problem_link_missing_file">តំណទៅឯកសារដែលមិនមាន</string>
+    <string name="md_problem_link_missing_heading">តំណទៅចំណងជើងដែលឯកសារមិនមាន</string>
+    <string name="md_problem_front_matter">ព័ត៌មានខាងមុខមិនមែនជា YAML ត្រឹមត្រូវ៖ %1$s</string>
+    <string name="md_problem_math">មិនអាចបង្ហាញគណិតវិទ្យាបាន៖ %1$s</string>
+    <string name="md_problem_diagram">មិនអាចគូរដ្យាក្រាមបាន៖ %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ពុម្ពអក្សរលំនាំដើម</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

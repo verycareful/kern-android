@@ -569,6 +569,15 @@
     <string name="md_image_offline">ပုံကို အော့ဖ်လိုင်းတွင် မရနိုင်ပါ</string>
     <string name="md_preview_engine_missing">ဤဗားရှင်းတွင် Markdown အင်ဂျင် မပါဝင်ပါ။</string>
     <string name="md_preview_failed">Markdown အင်ဂျင် မအောင်မြင်ပါ: %1$s</string>
+    <string name="md_problem_line">စာကြောင်း %1$d: %2$s</string>
+    <string name="md_problem_image_missing">ပုံ မတွေ့ပါ</string>
+    <string name="md_problem_image_type">အစမ်းကြည့်ရှုမှုက ပြသသော ပုံအမျိုးအစား မဟုတ်ပါ</string>
+    <string name="md_problem_image_too_large">ပုံသည် အစမ်းကြည့်ရှုရန် အလွန်ကြီးသည်</string>
+    <string name="md_problem_link_missing_file">မရှိသော ဖိုင်သို့ လင့်ခ်</string>
+    <string name="md_problem_link_missing_heading">စာရွက်စာတမ်းတွင် မရှိသော ခေါင်းစဉ်သို့ လင့်ခ်</string>
+    <string name="md_problem_front_matter">ရှေ့ပိုင်းအချက်အလက်သည် မှန်ကန်သော YAML မဟုတ်ပါ: %1$s</string>
+    <string name="md_problem_math">သင်္ချာကို ပြသ၍ မရပါ: %1$s</string>
+    <string name="md_problem_diagram">ပုံကြမ်းကို ဆွဲ၍ မရပါ: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">မူလဖောင့်</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -569,6 +569,15 @@
     <string name="md_image_offline">Imajen la disponivel offline</string>
     <string name="md_preview_engine_missing">Motór Markdown la inklui iha versaun ne\'e.</string>
     <string name="md_preview_failed">Motór Markdown falla: %1$s</string>
+    <string name="md_problem_line">Liña %1$d: %2$s</string>
+    <string name="md_problem_image_missing">La hetan imajen</string>
+    <string name="md_problem_image_type">La’ós tipu imajen ne’ebé prevista hatudu</string>
+    <string name="md_problem_image_too_large">Imajen boot liu ba prevista</string>
+    <string name="md_problem_link_missing_file">Ligasaun ba arkivu ne’ebé la eziste</string>
+    <string name="md_problem_link_missing_heading">Ligasaun ba títulu ne’ebé dokumentu la iha</string>
+    <string name="md_problem_front_matter">Front matter la’ós YAML válidu: %1$s</string>
+    <string name="md_problem_math">La bele hatudu matemátika: %1$s</string>
+    <string name="md_problem_diagram">La bele dezeña diagrama: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Letra padraun</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

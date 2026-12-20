@@ -591,6 +591,15 @@
     <string name="md_image_offline">Figura nuk është e disponueshme offline</string>
     <string name="md_preview_engine_missing">Motori Markdown nuk është i përfshirë në këtë version.</string>
     <string name="md_preview_failed">Motori Markdown dështoi: %1$s</string>
+    <string name="md_problem_line">Rreshti %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Imazhi nuk u gjet</string>
+    <string name="md_problem_image_type">Nuk është lloj imazhi që shfaq parapamja</string>
+    <string name="md_problem_image_too_large">Imazhi është shumë i madh për parapamjen</string>
+    <string name="md_problem_link_missing_file">Lidhje me një skedar që nuk ekziston</string>
+    <string name="md_problem_link_missing_heading">Lidhje me një titull që dokumenti nuk e ka</string>
+    <string name="md_problem_front_matter">Të dhënat hyrëse nuk janë YAML i vlefshëm: %1$s</string>
+    <string name="md_problem_math">Matematika nuk mund të shfaqej: %1$s</string>
+    <string name="md_problem_diagram">Diagrami nuk mund të vizatohej: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti i parazgjedhur</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

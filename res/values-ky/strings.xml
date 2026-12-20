@@ -591,6 +591,15 @@
     <string name="md_image_offline">Сүрөт оффлайн жеткиликсиз</string>
     <string name="md_preview_engine_missing">Markdown кыймылдаткычы бул нускага кошулган эмес.</string>
     <string name="md_preview_failed">Markdown кыймылдаткычы иштебей калды: %1$s</string>
+    <string name="md_problem_line">%1$d-сап: %2$s</string>
+    <string name="md_problem_image_missing">Сүрөт табылган жок</string>
+    <string name="md_problem_image_type">Алдын ала көрүү көрсөтө турган сүрөт түрү эмес</string>
+    <string name="md_problem_image_too_large">Сүрөт алдын ала көрүү үчүн өтө чоң</string>
+    <string name="md_problem_link_missing_file">Жок файлга шилтеме</string>
+    <string name="md_problem_link_missing_heading">Документте жок аталышка шилтеме</string>
+    <string name="md_problem_front_matter">Алгачкы маалымат туура YAML эмес: %1$s</string>
+    <string name="md_problem_math">Математиканы көрсөтүү мүмкүн болгон жок: %1$s</string>
+    <string name="md_problem_diagram">Диаграмманы тартуу мүмкүн болгон жок: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Демейки шрифт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

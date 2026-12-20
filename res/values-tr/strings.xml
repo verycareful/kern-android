@@ -591,6 +591,15 @@
     <string name="md_image_offline">Resim çevrimdışı kullanılamıyor</string>
     <string name="md_preview_engine_missing">Markdown motoru bu sürüme dahil değil.</string>
     <string name="md_preview_failed">Markdown motoru başarısız oldu: %1$s</string>
+    <string name="md_problem_line">Satır %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Görsel bulunamadı</string>
+    <string name="md_problem_image_type">Önizlemenin gösterdiği bir görsel türü değil</string>
+    <string name="md_problem_image_too_large">Görsel önizleme için çok büyük</string>
+    <string name="md_problem_link_missing_file">Var olmayan bir dosyaya bağlantı</string>
+    <string name="md_problem_link_missing_heading">Belgede olmayan bir başlığa bağlantı</string>
+    <string name="md_problem_front_matter">Ön bilgi geçerli YAML değil: %1$s</string>
+    <string name="md_problem_math">Matematik gösterilemedi: %1$s</string>
+    <string name="md_problem_diagram">Diyagram çizilemedi: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Varsayılan yazı tipi</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

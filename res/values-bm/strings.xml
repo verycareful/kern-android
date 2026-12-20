@@ -570,6 +570,15 @@
     <string name="md_image_offline">Jakɛ tɛ offline</string>
     <string name="md_preview_engine_missing">Markdown mɔni t\'a la nin versiyɔn in na.</string>
     <string name="md_preview_failed">Markdown mɔni ma ɲɛ: %1$s</string>
+    <string name="md_problem_line">Sira %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ja ma sɔrɔ</string>
+    <string name="md_problem_image_type">A tɛ ja suguya ye min bɛ yira</string>
+    <string name="md_problem_image_too_large">Ja ka bon kojugu yira kama</string>
+    <string name="md_problem_link_missing_file">Jɛɲɔgɔnya ka taa fisiye la min tɛ yen</string>
+    <string name="md_problem_link_missing_heading">Jɛɲɔgɔnya ka taa kuntilenna la min tɛ sɛbɛn kɔnɔ</string>
+    <string name="md_problem_front_matter">Front matter tɛ YAML ɲuman ye: %1$s</string>
+    <string name="md_problem_math">Jateko ma se ka yira: %1$s</string>
+    <string name="md_problem_diagram">Diyagaramu ma se ka ja: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Sɛbɛnnisira fɔlɔ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

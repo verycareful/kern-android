@@ -569,6 +569,15 @@
     <string name="md_image_offline">Kāore e wātea ana te pikitia i te tuimotu</string>
     <string name="md_preview_engine_missing">Kāore te mīhini Markdown i roto i tēnei putanga.</string>
     <string name="md_preview_failed">I rahua te mīhini Markdown: %1$s</string>
+    <string name="md_problem_line">Rārangi %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Kāore i kitea te whakaahua</string>
+    <string name="md_problem_image_type">Ehara i te momo whakaahua e whakaaturia ana e te arokite</string>
+    <string name="md_problem_image_too_large">He nui rawa te whakaahua mō te arokite</string>
+    <string name="md_problem_link_missing_file">Hono ki tētahi kōnae kāore i te tīari</string>
+    <string name="md_problem_link_missing_heading">Hono ki tētahi pane kāore i te tuhinga</string>
+    <string name="md_problem_front_matter">Ehara te kōrero tīmatanga i te YAML tika: %1$s</string>
+    <string name="md_problem_math">Kāore i taea te whakaatu i te pāngarau: %1$s</string>
+    <string name="md_problem_diagram">Kāore i taea te tuhi i te hoahoa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Momotuhi taunoa</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -569,6 +569,15 @@
     <string name="md_image_offline">離線時用唔到圖片</string>
     <string name="md_preview_engine_missing">呢個版本冇包含 Markdown 引擎。</string>
     <string name="md_preview_failed">Markdown 引擎失敗：%1$s</string>
+    <string name="md_problem_line">第 %1$d 行：%2$s</string>
+    <string name="md_problem_image_missing">搵唔到圖片</string>
+    <string name="md_problem_image_type">唔係預覽顯示到嘅圖片類型</string>
+    <string name="md_problem_image_too_large">圖片太大，預覽顯示唔到</string>
+    <string name="md_problem_link_missing_file">連去唔存在嘅檔案</string>
+    <string name="md_problem_link_missing_heading">連去文件冇嘅標題</string>
+    <string name="md_problem_front_matter">前置資料唔係有效嘅 YAML：%1$s</string>
+    <string name="md_problem_math">數學式顯示唔到：%1$s</string>
+    <string name="md_problem_diagram">圖表畫唔到：%1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">預設字型</string>
     <string name="pdf_font_and_size">%1$s，%2$s</string>

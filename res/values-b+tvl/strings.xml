@@ -574,6 +574,15 @@
     <string name="md_image_offline">Te ata e se maua i fafo o te initaneti</string>
     <string name="md_preview_engine_missing">Te masini Markdown e se ia i te faiga tenei.</string>
     <string name="md_preview_failed">Te masini Markdown ne se mafai: %1$s</string>
+    <string name="md_problem_line">Laina %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ne seai ne maua te ata</string>
+    <string name="md_problem_image_type">E se se ituaiga ata e fakaasi mai ne te preview</string>
+    <string name="md_problem_image_too_large">E lasi ‵ki te ata mō te preview</string>
+    <string name="md_problem_link_missing_file">Se fesokotakiga ki se faila e seai</string>
+    <string name="md_problem_link_missing_heading">Se fesokotakiga ki se ulutala e seai i te pepa</string>
+    <string name="md_problem_front_matter">A te front matter e se se YAML tonu: %1$s</string>
+    <string name="md_problem_math">Ne seai ne mafai o fakaasi a numela: %1$s</string>
+    <string name="md_problem_diagram">Ne seai ne mafai o tusi te ata fakatusa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Foni masani</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -591,6 +591,15 @@
     <string name="md_image_offline">Mynd ekki tiltæk án nettengingar</string>
     <string name="md_preview_engine_missing">Markdown-vélin fylgir ekki með þessari útgáfu.</string>
     <string name="md_preview_failed">Markdown-vélin bilaði: %1$s</string>
+    <string name="md_problem_line">Lína %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Mynd fannst ekki</string>
+    <string name="md_problem_image_type">Ekki myndgerð sem forskoðunin sýnir</string>
+    <string name="md_problem_image_too_large">Myndin er of stór fyrir forskoðunina</string>
+    <string name="md_problem_link_missing_file">Tengill á skrá sem er ekki til</string>
+    <string name="md_problem_link_missing_heading">Tengill á fyrirsögn sem skjalið hefur ekki</string>
+    <string name="md_problem_front_matter">Forsíðugögnin eru ekki gilt YAML: %1$s</string>
+    <string name="md_problem_math">Ekki tókst að sýna stærðfræðina: %1$s</string>
+    <string name="md_problem_diagram">Ekki tókst að teikna skýringarmyndina: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Sjálfgefin leturgerð</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

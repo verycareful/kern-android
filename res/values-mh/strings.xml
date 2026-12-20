@@ -574,6 +574,15 @@
     <string name="md_image_offline">Image ejjab bar ilo offline</string>
     <string name="md_preview_engine_missing">Markdown engine eo ejjab ilo build in.</string>
     <string name="md_preview_failed">Markdown engine eo ejjab maron: %1$s</string>
+    <string name="md_problem_line">Laajrak %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ejjab loe pija eo</string>
+    <string name="md_problem_image_type">Ejjab juon kain pija eo preview ej kwaļo̧k</string>
+    <string name="md_problem_image_too_large">Pija eo elap an kilep ñan preview</string>
+    <string name="md_problem_link_missing_file">Link ñan juon faeļ eo ejjeļo̧k</string>
+    <string name="md_problem_link_missing_heading">Link ñan juon ataaj eo ejjeļo̧k ilo peba eo</string>
+    <string name="md_problem_front_matter">Front matter eo ejjab YAML ejejjet: %1$s</string>
+    <string name="md_problem_math">Ejjab maron̄ kwaļo̧k bōnbōn: %1$s</string>
+    <string name="md_problem_diagram">Ejjab maron̄ kōmman pija eo: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

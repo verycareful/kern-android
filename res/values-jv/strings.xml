@@ -569,6 +569,15 @@
     <string name="md_image_offline">Gambar ora kasedhiya nalika offline</string>
     <string name="md_preview_engine_missing">Mesin Markdown ora kalebu ing build iki.</string>
     <string name="md_preview_failed">Mesin Markdown gagal: %1$s</string>
+    <string name="md_problem_line">Baris %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Gambar ora ditemokake</string>
+    <string name="md_problem_image_type">Dudu jinis gambar sing ditampilake pratinjau</string>
+    <string name="md_problem_image_too_large">Gambar kegedhen kanggo pratinjau</string>
+    <string name="md_problem_link_missing_file">Tautan menyang file sing ora ana</string>
+    <string name="md_problem_link_missing_heading">Tautan menyang irah-irahan sing ora ana ing dokumen</string>
+    <string name="md_problem_front_matter">Front matter dudu YAML sing sah: %1$s</string>
+    <string name="md_problem_math">Matématika ora bisa ditampilake: %1$s</string>
+    <string name="md_problem_diagram">Diagram ora bisa digambar: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font bawaan</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -591,6 +591,15 @@
     <string name="md_image_offline">படம் ஆஃப்லைனில் கிடைக்காது</string>
     <string name="md_preview_engine_missing">இந்தப் பதிப்பில் Markdown இன்ஜின் சேர்க்கப்படவில்லை.</string>
     <string name="md_preview_failed">Markdown இன்ஜின் தோல்வியடைந்தது: %1$s</string>
+    <string name="md_problem_line">வரி %1$d: %2$s</string>
+    <string name="md_problem_image_missing">படம் கிடைக்கவில்லை</string>
+    <string name="md_problem_image_type">முன்னோட்டம் காட்டும் பட வகை அல்ல</string>
+    <string name="md_problem_image_too_large">முன்னோட்டத்திற்குப் படம் மிகப் பெரியது</string>
+    <string name="md_problem_link_missing_file">இல்லாத கோப்புக்கான இணைப்பு</string>
+    <string name="md_problem_link_missing_heading">ஆவணத்தில் இல்லாத தலைப்புக்கான இணைப்பு</string>
+    <string name="md_problem_front_matter">முன்பகுதி சரியான YAML அல்ல: %1$s</string>
+    <string name="md_problem_math">கணிதத்தைக் காட்ட முடியவில்லை: %1$s</string>
+    <string name="md_problem_diagram">வரைபடத்தை வரைய முடியவில்லை: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">இயல்பு எழுத்துரு</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

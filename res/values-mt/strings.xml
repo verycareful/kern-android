@@ -657,6 +657,15 @@
     <string name="md_image_offline">L-immaġni mhijiex disponibbli offline</string>
     <string name="md_preview_engine_missing">Il-magna tal-Markdown mhijiex inkluża f\'dan il-bini.</string>
     <string name="md_preview_failed">Il-magna tal-Markdown falliet: %1$s</string>
+    <string name="md_problem_line">Linja %1$d: %2$s</string>
+    <string name="md_problem_image_missing">L-immaġni ma nstabitx</string>
+    <string name="md_problem_image_type">Mhux tip ta’ immaġni li l-previżjoni turi</string>
+    <string name="md_problem_image_too_large">L-immaġni kbira wisq għall-previżjoni</string>
+    <string name="md_problem_link_missing_file">Link għal fajl li ma jeżistix</string>
+    <string name="md_problem_link_missing_heading">Link għal intestatura li d-dokument m’għandux</string>
+    <string name="md_problem_front_matter">Id-data ta’ quddiem mhix YAML validu: %1$s</string>
+    <string name="md_problem_math">Il-matematika ma setgħetx tintwera: %1$s</string>
+    <string name="md_problem_diagram">Id-dijagramma ma setgħetx titpinġa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font default</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

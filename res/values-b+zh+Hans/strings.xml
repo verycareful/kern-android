@@ -569,6 +569,15 @@
     <string name="md_image_offline">图片离线不可用</string>
     <string name="md_preview_engine_missing">此版本未包含 Markdown 引擎。</string>
     <string name="md_preview_failed">Markdown 引擎出错：%1$s</string>
+    <string name="md_problem_line">第 %1$d 行：%2$s</string>
+    <string name="md_problem_image_missing">找不到图片</string>
+    <string name="md_problem_image_type">不是预览可显示的图片类型</string>
+    <string name="md_problem_image_too_large">图片太大，预览无法显示</string>
+    <string name="md_problem_link_missing_file">链接到不存在的文件</string>
+    <string name="md_problem_link_missing_heading">链接到文档中没有的标题</string>
+    <string name="md_problem_front_matter">前置元数据不是有效的 YAML：%1$s</string>
+    <string name="md_problem_math">无法显示数学公式：%1$s</string>
+    <string name="md_problem_diagram">无法绘制图表：%1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f 磅</string>
     <string name="pdf_default_font">默认字体</string>
     <string name="pdf_font_and_size">%1$s，%2$s</string>

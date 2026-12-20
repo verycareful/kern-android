@@ -591,6 +591,15 @@
     <string name="md_image_offline">انځور آفلاین شتون نه لري</string>
     <string name="md_preview_engine_missing">د Markdown انجن په دې جوړښت کې نه دی شامل.</string>
     <string name="md_preview_failed">د Markdown انجن ناکام شو: %1$s</string>
+    <string name="md_problem_line">کرښه %1$d: %2$s</string>
+    <string name="md_problem_image_missing">انځور ونه موندل شو</string>
+    <string name="md_problem_image_type">د انځور هغه ډول نه دی چې مخکتنه یې ښيي</string>
+    <string name="md_problem_image_too_large">انځور د مخکتنې لپاره ډېر لوی دی</string>
+    <string name="md_problem_link_missing_file">داسې دوتنې ته لینک چې شتون نه لري</string>
+    <string name="md_problem_link_missing_heading">داسې سرلیک ته لینک چې په سند کې نشته</string>
+    <string name="md_problem_front_matter">مخکنی مالومات سم YAML نه دی: %1$s</string>
+    <string name="md_problem_math">ریاضي ونه ښودل شوه: %1$s</string>
+    <string name="md_problem_diagram">ډیاګرام ونه کښل شو: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ډیفالټ فونټ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

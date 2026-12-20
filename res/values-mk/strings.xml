@@ -591,6 +591,15 @@
     <string name="md_image_offline">Сликата не е достапна офлајн</string>
     <string name="md_preview_engine_missing">Markdown-механизмот не е вклучен во оваа верзија.</string>
     <string name="md_preview_failed">Markdown-механизмот не успеа: %1$s</string>
+    <string name="md_problem_line">Ред %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Сликата не е пронајдена</string>
+    <string name="md_problem_image_type">Не е вид слика што прегледот ја прикажува</string>
+    <string name="md_problem_image_too_large">Сликата е преголема за прегледот</string>
+    <string name="md_problem_link_missing_file">Врска до датотека што не постои</string>
+    <string name="md_problem_link_missing_heading">Врска до наслов што документот го нема</string>
+    <string name="md_problem_front_matter">Воведните податоци не се важечки YAML: %1$s</string>
+    <string name="md_problem_math">Математиката не можеше да се прикаже: %1$s</string>
+    <string name="md_problem_diagram">Дијаграмот не можеше да се нацрта: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Стандарден фонт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -635,6 +635,15 @@
     <string name="md_image_offline">Зображення недоступне офлайн</string>
     <string name="md_preview_engine_missing">Модуль Markdown не входить до цієї збірки.</string>
     <string name="md_preview_failed">Збій модуля Markdown: %1$s</string>
+    <string name="md_problem_line">Рядок %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Зображення не знайдено</string>
+    <string name="md_problem_image_type">Це не той тип зображення, який показує попередній перегляд</string>
+    <string name="md_problem_image_too_large">Зображення завелике для попереднього перегляду</string>
+    <string name="md_problem_link_missing_file">Посилання на файл, якого немає</string>
+    <string name="md_problem_link_missing_heading">Посилання на заголовок, якого немає в документі</string>
+    <string name="md_problem_front_matter">Вступні дані не є дійсним YAML: %1$s</string>
+    <string name="md_problem_math">Не вдалося показати формулу: %1$s</string>
+    <string name="md_problem_diagram">Не вдалося намалювати діаграму: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Шрифт за замовчуванням</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -635,6 +635,15 @@
     <string name="md_image_offline">Paveikslėlis neprieinamas neprisijungus</string>
     <string name="md_preview_engine_missing">Markdown variklis šioje versijoje neįtrauktas.</string>
     <string name="md_preview_failed">Markdown variklis sutriko: %1$s</string>
+    <string name="md_problem_line">%1$d eilutė: %2$s</string>
+    <string name="md_problem_image_missing">Paveikslėlis nerastas</string>
+    <string name="md_problem_image_type">Tai ne paveikslėlio tipas, kurį rodo peržiūra</string>
+    <string name="md_problem_image_too_large">Paveikslėlis per didelis peržiūrai</string>
+    <string name="md_problem_link_missing_file">Nuoroda į failą, kurio nėra</string>
+    <string name="md_problem_link_missing_heading">Nuoroda į antraštę, kurios dokumente nėra</string>
+    <string name="md_problem_front_matter">Įžanginiai duomenys nėra tinkamas YAML: %1$s</string>
+    <string name="md_problem_math">Nepavyko parodyti matematikos: %1$s</string>
+    <string name="md_problem_diagram">Nepavyko nupiešti diagramos: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Numatytasis šriftas</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

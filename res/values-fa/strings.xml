@@ -591,6 +591,15 @@
     <string name="md_image_offline">تصویر به‌صورت آفلاین در دسترس نیست</string>
     <string name="md_preview_engine_missing">موتور Markdown در این ساخت گنجانده نشده است.</string>
     <string name="md_preview_failed">موتور Markdown با شکست مواجه شد: %1$s</string>
+    <string name="md_problem_line">خط %1$d: %2$s</string>
+    <string name="md_problem_image_missing">تصویر پیدا نشد</string>
+    <string name="md_problem_image_type">نوع تصویری نیست که پیش‌نمایش نشان دهد</string>
+    <string name="md_problem_image_too_large">تصویر برای پیش‌نمایش خیلی بزرگ است</string>
+    <string name="md_problem_link_missing_file">پیوند به پرونده‌ای که وجود ندارد</string>
+    <string name="md_problem_link_missing_heading">پیوند به عنوانی که سند ندارد</string>
+    <string name="md_problem_front_matter">سرآغاز YAML معتبر نیست: %1$s</string>
+    <string name="md_problem_math">ریاضی نمایش داده نشد: %1$s</string>
+    <string name="md_problem_diagram">نمودار کشیده نشد: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">قلم پیش‌فرض</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

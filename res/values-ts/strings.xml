@@ -592,6 +592,15 @@
     <string name="md_image_offline">Xifaniso a xi kumeki handle ka inthanete</string>
     <string name="md_preview_engine_missing">Enjini ya Markdown a yi nghenisiwanga eka vuxokoxoko lebyi.</string>
     <string name="md_preview_failed">Enjini ya Markdown yi hlulekile: %1$s</string>
+    <string name="md_problem_line">Ntila %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Xifaniso a xi kumekanga</string>
+    <string name="md_problem_image_type">A hi muxaka wa xifaniso lowu nkombiso wu wu kombisaka</string>
+    <string name="md_problem_image_too_large">Xifaniso xi kulu ngopfu eka nkombiso</string>
+    <string name="md_problem_link_missing_file">Xihlanganisi xa fayili leyi nga riki kona</string>
+    <string name="md_problem_link_missing_heading">Xihlanganisi xa nhloko leyi tsalwa ri nga riki na yona</string>
+    <string name="md_problem_front_matter">Rungula ra le mahlweni a hi YAML leyi faneleke: %1$s</string>
+    <string name="md_problem_math">Tinhlayo a ti swikotanga ku kombisiwa: %1$s</string>
+    <string name="md_problem_diagram">Dayagramu a yi swikotanga ku dirowiwa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti ya ntolovelo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

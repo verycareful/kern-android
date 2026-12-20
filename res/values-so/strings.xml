@@ -591,6 +591,15 @@
     <string name="md_image_offline">Sawirku looma heli karo offline</string>
     <string name="md_preview_engine_missing">Makiinadda Markdown kuma jirto nooca barnaamijkan.</string>
     <string name="md_preview_failed">Makiinadda Markdown way fashilantay: %1$s</string>
+    <string name="md_problem_line">Sadarka %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Sawirka lama helin</string>
+    <string name="md_problem_image_type">Ma aha nooc sawir oo horudhaca muujiyo</string>
+    <string name="md_problem_image_too_large">Sawirku aad buu ugu weyn yahay horudhaca</string>
+    <string name="md_problem_link_missing_file">Xiriir loo diray fayl aan jirin</string>
+    <string name="md_problem_link_missing_heading">Xiriir loo diray cinwaan aan dukumentiga ku jirin</string>
+    <string name="md_problem_front_matter">Xogta hore ma aha YAML sax ah: %1$s</string>
+    <string name="md_problem_math">Xisaabta lama muujin karin: %1$s</string>
+    <string name="md_problem_diagram">Jaantuska lama sawiri karin: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Nooca xarfaha caadiga ah</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

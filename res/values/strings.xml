@@ -1186,6 +1186,24 @@
     <string name="md_preview_engine_missing">The Markdown engine is not bundled in this build.</string>
     <!-- Shown in the Markdown preview in place of the document when the Markdown engine could not make it. %1$s is the engine's reason, often an English message. -->
     <string name="md_preview_failed">The Markdown engine failed: %1$s</string>
+    <!-- A line of the notice above the Markdown preview that lists the problems in the document. %1$d is the line of the document, %2$s what is wrong there (one of the md_problem_ texts). Tapping the line opens the editor there. -->
+    <string name="md_problem_line">Line %1$d: %2$s</string>
+    <!-- Problem in the notice above the Markdown preview: an image the document names is not in its folder. -->
+    <string name="md_problem_image_missing">Image not found</string>
+    <!-- Problem in the notice above the Markdown preview: an image file of a type the preview does not show. -->
+    <string name="md_problem_image_type">Not an image type the preview shows</string>
+    <!-- Problem in the notice above the Markdown preview: an image file larger than the preview shows. -->
+    <string name="md_problem_image_too_large">Image too large for the preview</string>
+    <!-- Problem in the notice above the Markdown preview: a link to a file that is not there. -->
+    <string name="md_problem_link_missing_file">Link to a file that does not exist</string>
+    <!-- Problem in the notice above the Markdown preview: a link to a heading the document does not have. -->
+    <string name="md_problem_link_missing_heading">Link to a heading the document does not have</string>
+    <!-- Problem in the notice above the Markdown preview: the block of settings at the top of the document cannot be read. %1$s is the reason, an English message. -->
+    <string name="md_problem_front_matter">The front matter is not valid YAML: %1$s</string>
+    <!-- Problem in the notice above the Markdown preview: a formula could not be drawn. %1$s is the reason, an English message from the maths library. -->
+    <string name="md_problem_math">Maths that could not be shown: %1$s</string>
+    <!-- Problem in the notice above the Markdown preview: a diagram could not be drawn. %1$s is the reason, an English message from the diagram library. -->
+    <string name="md_problem_diagram">Diagram that could not be drawn: %1$s</string>
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->

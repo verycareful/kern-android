@@ -591,6 +591,15 @@
     <string name="md_image_offline">تصویر آف لائن دستیاب نہیں</string>
     <string name="md_preview_engine_missing">اس بلڈ میں Markdown انجن شامل نہیں۔</string>
     <string name="md_preview_failed">Markdown انجن ناکام رہا: %1$s</string>
+    <string name="md_problem_line">سطر %1$d: %2$s</string>
+    <string name="md_problem_image_missing">تصویر نہیں ملی</string>
+    <string name="md_problem_image_type">یہ تصویر کی وہ قسم نہیں جو پیش منظر دکھاتا ہے</string>
+    <string name="md_problem_image_too_large">تصویر پیش منظر کے لیے بہت بڑی ہے</string>
+    <string name="md_problem_link_missing_file">ایسی فائل کا لنک جو موجود نہیں</string>
+    <string name="md_problem_link_missing_heading">ایسی سرخی کا لنک جو دستاویز میں نہیں</string>
+    <string name="md_problem_front_matter">فرنٹ میٹر درست YAML نہیں: %1$s</string>
+    <string name="md_problem_math">ریاضی نہیں دکھائی جا سکی: %1$s</string>
+    <string name="md_problem_diagram">خاکہ نہیں بنایا جا سکا: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ڈیفالٹ فونٹ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

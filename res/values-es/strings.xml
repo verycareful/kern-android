@@ -613,6 +613,15 @@
     <string name="md_image_offline">Imagen no disponible sin conexión</string>
     <string name="md_preview_engine_missing">Esta versión no incluye el motor de Markdown.</string>
     <string name="md_preview_failed">El motor de Markdown falló: %1$s</string>
+    <string name="md_problem_line">Línea %1$d: %2$s</string>
+    <string name="md_problem_image_missing">No se encontró la imagen</string>
+    <string name="md_problem_image_type">No es un tipo de imagen que muestre la vista previa</string>
+    <string name="md_problem_image_too_large">La imagen es demasiado grande para la vista previa</string>
+    <string name="md_problem_link_missing_file">Enlace a un archivo que no existe</string>
+    <string name="md_problem_link_missing_heading">Enlace a un encabezado que el documento no tiene</string>
+    <string name="md_problem_front_matter">Los metadatos iniciales no son YAML válido: %1$s</string>
+    <string name="md_problem_math">No se pudieron mostrar las matemáticas: %1$s</string>
+    <string name="md_problem_diagram">No se pudo dibujar el diagrama: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fuente predeterminada</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

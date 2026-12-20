@@ -574,6 +574,15 @@
     <string name="md_image_offline">ⵜⵓⴳⵏⴰ ⵓⵍⴰⵛ-ⵉⵜ ⵡⴰⵔ ⴰⵥⵟⵟⴰ</string>
     <string name="md_preview_engine_missing">ⴰⵎⵙⴷⴷⴰⵢ ⵏ Markdown ⵓⵍⴰⵛ-ⵉⵜ ⴷⴳ ⵍⵇⵎ-ⴰⴳⵉ.</string>
     <string name="md_preview_failed">ⴰⵎⵙⴷⴷⴰⵢ ⵏ Markdown ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ: %1$s</string>
+    <string name="md_problem_line">ⵉⵣⵉⵔⵉⴳ %1$d: %2$s</string>
+    <string name="md_problem_image_missing">ⵓⵔ ⵜⵜⵓⴼⴰ ⵜⵡⵍⴰⴼⵜ</string>
+    <string name="md_problem_image_type">ⵓⵔ ⴷ ⴰⵏⴰⵡ ⵏ ⵜⵡⵍⴰⴼⵜ ⴰⴷ ⵉⵜⵜⵓⵙⴽⴰⵏ</string>
+    <string name="md_problem_image_too_large">ⵜⴰⵡⵍⴰⴼⵜ ⵜⵎⵇⵇⵓⵔ ⴱⵣⵣⴰⴼ ⵉ ⵓⵙⴽⴰⵏ</string>
+    <string name="md_problem_link_missing_file">ⴰⵙⵖⵏ ⵖⵔ ⵓⴼⴰⵢⵍⵓ ⵓⵔ ⵉⵍⵍⵉⵏ</string>
+    <string name="md_problem_link_missing_heading">ⴰⵙⵖⵏ ⵖⵔ ⵓⵣⵡⵍ ⵓⵔ ⵉⵍⵍⵉⵏ ⴳ ⵓⵙⵎⵉⵍ</string>
+    <string name="md_problem_front_matter">ⵉⵙⴼⴽⴰ ⵏ ⵜⵣⵡⵓⵔⵜ ⵓⵔ ⴷ YAML ⵉⵚⵃⴰⵏ: %1$s</string>
+    <string name="md_problem_math">ⵓⵔ ⵜⵜⵓⵙⴽⴰⵏ ⵜⵓⵙⵏⴰⴽⵜ: %1$s</string>
+    <string name="md_problem_diagram">ⵓⵔ ⵉⵜⵜⵓⵙⵓⵏⵖ ⵓⴷⵍⵉⴼ: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ⵜⴰⵙⴼⵙⵉⵜ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

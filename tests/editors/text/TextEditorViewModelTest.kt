@@ -141,6 +141,39 @@ class TextEditorViewModelTest {
     }
 
     @Test
+    fun problems_fromTheRender_andThePage_comeByLine_untilTheNextRender() {
+        val (vm, _) = open("doc.md", "a\nb\n![x](gone.png)\n".toByteArray(), DocumentFormat.MARKDOWN)
+        val image = KernkraftMarkdown.Problem(3..3, "image_missing", "Image not found: gone.png")
+        vm.render = { text, _ ->
+            KernkraftMarkdown.Result.Ok(KernkraftMarkdown.Rendered("<p>$text</p>", false, false, false, listOf(image)))
+        }
+        vm.showEditor()
+        vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
+        vm.showPreview()
+        waitFor { vm.problems.isNotEmpty() }
+        val diagram = KernkraftMarkdown.Problem(1..2, "diagram", "Parse error")
+        vm.onPageProblems(listOf(diagram))
+        assertEquals(listOf(diagram, image), vm.problems)
+        vm.showEditor()
+        vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
+        vm.showPreview()
+        waitFor { vm.problems == listOf(image) }
+    }
+
+    @Test
+    fun aProblemsLine_opensTheEditor_withTheCaretAtThatLine() {
+        val (vm, _) = open("doc.md", "one\ntwo\nthree\n".toByteArray(), DocumentFormat.MARKDOWN)
+        assertEquals(TextEditorViewModel.Mode.PREVIEW, vm.mode)
+        vm.goToLine(3)
+        assertEquals(TextEditorViewModel.Mode.EDIT, vm.mode)
+        assertEquals(8, vm.state.selection.start)
+        assertEquals(8, vm.jumpOffset)
+        assertEquals(1, vm.jumpRevision)
+        vm.goToLine(99)
+        assertEquals(14, vm.jumpOffset)
+    }
+
+    @Test
     fun missingFile_reportsAnError() {
         val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
         vm.start(Uri.fromFile(File(dir, "absent.md").absoluteFile).toString(), DocumentFormat.MARKDOWN)

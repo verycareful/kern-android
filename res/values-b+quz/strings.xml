@@ -570,6 +570,15 @@
     <string name="md_image_offline">Rikch\'ayqa manan offlinepi kanchu</string>
     <string name="md_preview_engine_missing">Markdown motorqa kay versionpi manan kanchu.</string>
     <string name="md_preview_failed">Markdown motorqa pantarqan: %1$s</string>
+    <string name="md_problem_line">Siq’i %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Mana rikchaqa tarikunchu</string>
+    <string name="md_problem_image_type">Manan qhawarichiqpa rikuchisqan rikcha kasqachu</string>
+    <string name="md_problem_image_too_large">Rikchaqa nisyu hatunmi qhawarichinapaq</string>
+    <string name="md_problem_link_missing_file">Mana kaq archivoman link</string>
+    <string name="md_problem_link_missing_heading">Qillqapi mana kaq umachaman link</string>
+    <string name="md_problem_front_matter">Ñawpaq willakuyqa manan allin YAMLchu: %1$s</string>
+    <string name="md_problem_math">Yupanaqa mana rikuchikunchu: %1$s</string>
+    <string name="md_problem_diagram">Siq’iqa mana siq’ikunchu: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ñawpaq fuente</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

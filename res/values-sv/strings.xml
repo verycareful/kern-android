@@ -591,6 +591,15 @@
     <string name="md_image_offline">Bilden är inte tillgänglig offline</string>
     <string name="md_preview_engine_missing">Markdown-motorn ingår inte i den här versionen.</string>
     <string name="md_preview_failed">Markdown-motorn misslyckades: %1$s</string>
+    <string name="md_problem_line">Rad %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Bilden hittades inte</string>
+    <string name="md_problem_image_type">Inte en bildtyp som förhandsvisningen visar</string>
+    <string name="md_problem_image_too_large">Bilden är för stor för förhandsvisningen</string>
+    <string name="md_problem_link_missing_file">Länk till en fil som inte finns</string>
+    <string name="md_problem_link_missing_heading">Länk till en rubrik som dokumentet inte har</string>
+    <string name="md_problem_front_matter">Inledningsdata är inte giltig YAML: %1$s</string>
+    <string name="md_problem_math">Matematiken kunde inte visas: %1$s</string>
+    <string name="md_problem_diagram">Diagrammet kunde inte ritas: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardtypsnitt</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -592,6 +592,15 @@
     <string name="md_image_offline">Bild offline net disponibel</string>
     <string name="md_preview_engine_missing">De Markdown-Motor ass an dëser Versioun net abegraff.</string>
     <string name="md_preview_failed">De Markdown-Motor ass feelgeschloen: %1$s</string>
+    <string name="md_problem_line">Linn %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Bild net fonnt</string>
+    <string name="md_problem_image_type">Keen Bildtyp, deen d’Virschau weist</string>
+    <string name="md_problem_image_too_large">Bild ze grouss fir d’Virschau</string>
+    <string name="md_problem_link_missing_file">Link op e Fichier, deen et net gëtt</string>
+    <string name="md_problem_link_missing_heading">Link op eng Iwwerschrëft, déi d’Dokument net huet</string>
+    <string name="md_problem_front_matter">De Virspann ass kee gültegt YAML: %1$s</string>
+    <string name="md_problem_math">D’Formel konnt net gewise ginn: %1$s</string>
+    <string name="md_problem_diagram">Den Diagramm konnt net gezeechent ginn: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardschrëft</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

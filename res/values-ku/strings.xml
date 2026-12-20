@@ -591,6 +591,15 @@
     <string name="md_image_offline">Wêne bi offline peyda nabe</string>
     <string name="md_preview_engine_missing">Motora Markdown di vê guhertoyê de nehatiye cih kirin.</string>
     <string name="md_preview_failed">Motora Markdown têk çû: %1$s</string>
+    <string name="md_problem_line">Rêz %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Wêne nehat dîtin</string>
+    <string name="md_problem_image_type">Ne cureyê wêneyê ye ku pêşdîtin nîşan dide</string>
+    <string name="md_problem_image_too_large">Wêne ji bo pêşdîtinê pir mezin e</string>
+    <string name="md_problem_link_missing_file">Girêdan bo pelekî ku tune ye</string>
+    <string name="md_problem_link_missing_heading">Girêdan bo sernavekî ku di belgeyê de tune ye</string>
+    <string name="md_problem_front_matter">Pêşagahî ne YAML-a derbasdar e: %1$s</string>
+    <string name="md_problem_math">Matematîk nehat nîşandan: %1$s</string>
+    <string name="md_problem_diagram">Diyagram nehat xêzkirin: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonta standard</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

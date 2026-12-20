@@ -635,6 +635,15 @@
     <string name="md_image_offline">Відарыс недаступны без сеткі</string>
     <string name="md_preview_engine_missing">Модуль Markdown не ўключаны ў гэту зборку.</string>
     <string name="md_preview_failed">Модуль Markdown даў збой: %1$s</string>
+    <string name="md_problem_line">Радок %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Выяву не знойдзена</string>
+    <string name="md_problem_image_type">Гэта не тып выявы, які паказвае папярэдні прагляд</string>
+    <string name="md_problem_image_too_large">Выява завялікая для папярэдняга прагляду</string>
+    <string name="md_problem_link_missing_file">Спасылка на файл, якога няма</string>
+    <string name="md_problem_link_missing_heading">Спасылка на загаловак, якога няма ў дакуменце</string>
+    <string name="md_problem_front_matter">Уступныя даныя не з’яўляюцца сапраўдным YAML: %1$s</string>
+    <string name="md_problem_math">Не ўдалося паказаць матэматыку: %1$s</string>
+    <string name="md_problem_diagram">Не ўдалося намаляваць дыяграму: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Шрыфт па змаўчанні</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

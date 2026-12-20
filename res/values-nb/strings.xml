@@ -591,6 +591,15 @@
     <string name="md_image_offline">Bildet er ikke tilgjengelig frakoblet</string>
     <string name="md_preview_engine_missing">Markdown-motoren er ikke med i denne versjonen.</string>
     <string name="md_preview_failed">Markdown-motoren feilet: %1$s</string>
+    <string name="md_problem_line">Linje %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Fant ikke bildet</string>
+    <string name="md_problem_image_type">Ikke en bildetype forhåndsvisningen viser</string>
+    <string name="md_problem_image_too_large">Bildet er for stort for forhåndsvisningen</string>
+    <string name="md_problem_link_missing_file">Lenke til en fil som ikke finnes</string>
+    <string name="md_problem_link_missing_heading">Lenke til en overskrift dokumentet ikke har</string>
+    <string name="md_problem_front_matter">Innledningsdataene er ikke gyldig YAML: %1$s</string>
+    <string name="md_problem_math">Kunne ikke vise matematikken: %1$s</string>
+    <string name="md_problem_diagram">Kunne ikke tegne diagrammet: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardskrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

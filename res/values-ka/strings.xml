@@ -591,6 +591,15 @@
     <string name="md_image_offline">გამოსახულება ოფლაინ მიუწვდომელია</string>
     <string name="md_preview_engine_missing">Markdown ძრავა ამ ვერსიაში არ შედის.</string>
     <string name="md_preview_failed">Markdown ძრავა მწყობრიდან გამოვიდა: %1$s</string>
+    <string name="md_problem_line">ხაზი %1$d: %2$s</string>
+    <string name="md_problem_image_missing">სურათი ვერ მოიძებნა</string>
+    <string name="md_problem_image_type">ეს არ არის სურათის ტიპი, რომელსაც გადახედვა აჩვენებს</string>
+    <string name="md_problem_image_too_large">სურათი ძალიან დიდია გადახედვისთვის</string>
+    <string name="md_problem_link_missing_file">ბმული ფაილზე, რომელიც არ არსებობს</string>
+    <string name="md_problem_link_missing_heading">ბმული სათაურზე, რომელიც დოკუმენტში არ არის</string>
+    <string name="md_problem_front_matter">წინა ნაწილი არ არის სწორი YAML: %1$s</string>
+    <string name="md_problem_math">მათემატიკის ჩვენება ვერ მოხერხდა: %1$s</string>
+    <string name="md_problem_diagram">დიაგრამის დახატვა ვერ მოხერხდა: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f პტ</string>
     <string name="pdf_default_font">ნაგულისხმევი შრიფტი</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

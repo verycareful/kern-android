@@ -613,6 +613,15 @@
     <string name="md_image_offline">Imaginea nu este disponibilă offline</string>
     <string name="md_preview_engine_missing">Motorul Markdown nu este inclus în această versiune.</string>
     <string name="md_preview_failed">Motorul Markdown a eșuat: %1$s</string>
+    <string name="md_problem_line">Linia %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Imaginea nu a fost găsită</string>
+    <string name="md_problem_image_type">Nu este un tip de imagine pe care îl arată previzualizarea</string>
+    <string name="md_problem_image_too_large">Imaginea este prea mare pentru previzualizare</string>
+    <string name="md_problem_link_missing_file">Link către un fișier care nu există</string>
+    <string name="md_problem_link_missing_heading">Link către un titlu pe care documentul nu îl are</string>
+    <string name="md_problem_front_matter">Antetul nu este YAML valid: %1$s</string>
+    <string name="md_problem_math">Matematica nu a putut fi afișată: %1$s</string>
+    <string name="md_problem_diagram">Diagrama nu a putut fi desenată: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font implicit</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

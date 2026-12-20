@@ -591,6 +591,15 @@
     <string name="md_image_offline">तस्वीर ऑफ़लाइन उपलब्ध नहीं है</string>
     <string name="md_preview_engine_missing">इस बिल्ड में Markdown इंजन शामिल नहीं है।</string>
     <string name="md_preview_failed">Markdown इंजन विफल रहा: %1$s</string>
+    <string name="md_problem_line">पंक्ति %1$d: %2$s</string>
+    <string name="md_problem_image_missing">छवि नहीं मिली</string>
+    <string name="md_problem_image_type">यह ऐसी छवि नहीं है जिसे पूर्वावलोकन दिखाता है</string>
+    <string name="md_problem_image_too_large">छवि पूर्वावलोकन के लिए बहुत बड़ी है</string>
+    <string name="md_problem_link_missing_file">ऐसी फ़ाइल का लिंक जो मौजूद नहीं है</string>
+    <string name="md_problem_link_missing_heading">ऐसे शीर्षक का लिंक जो दस्तावेज़ में नहीं है</string>
+    <string name="md_problem_front_matter">फ्रंट मैटर मान्य YAML नहीं है: %1$s</string>
+    <string name="md_problem_math">गणित नहीं दिखाया जा सका: %1$s</string>
+    <string name="md_problem_diagram">आरेख नहीं बनाया जा सका: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">डिफ़ॉल्ट फ़ॉन्ट</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

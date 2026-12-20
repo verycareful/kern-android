@@ -635,6 +635,15 @@
     <string name="md_image_offline">Изображение недоступно офлайн</string>
     <string name="md_preview_engine_missing">В эту сборку не входит движок Markdown.</string>
     <string name="md_preview_failed">Сбой движка Markdown: %1$s</string>
+    <string name="md_problem_line">Строка %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Изображение не найдено</string>
+    <string name="md_problem_image_type">Это не тот тип изображения, который показывает предпросмотр</string>
+    <string name="md_problem_image_too_large">Изображение слишком большое для предпросмотра</string>
+    <string name="md_problem_link_missing_file">Ссылка на файл, которого нет</string>
+    <string name="md_problem_link_missing_heading">Ссылка на заголовок, которого нет в документе</string>
+    <string name="md_problem_front_matter">Вводные данные не являются допустимым YAML: %1$s</string>
+    <string name="md_problem_math">Не удалось показать формулу: %1$s</string>
+    <string name="md_problem_diagram">Не удалось нарисовать диаграмму: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Шрифт по умолчанию</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

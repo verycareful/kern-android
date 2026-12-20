@@ -596,6 +596,15 @@
     <string name="md_image_offline">Tugna ulac-it war aẓeṭṭa</string>
     <string name="md_preview_engine_missing">Amsedday n Markdown ulac-it deg lqem-agi.</string>
     <string name="md_preview_failed">Amsedday n Markdown ur yeddi ara: %1$s</string>
+    <string name="md_problem_line">Izirig %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ur tettwaf tugna</string>
+    <string name="md_problem_image_type">Ur d anaw n tugna ad yettwasken</string>
+    <string name="md_problem_image_too_large">Tugna temqqer aṭas i usken</string>
+    <string name="md_problem_link_missing_file">Aseɣwen ɣer ufaylu ur illin</string>
+    <string name="md_problem_link_missing_heading">Aseɣwen ɣer uzwel ur illin deg warratn</string>
+    <string name="md_problem_front_matter">Isefka n tazwara ur d YAML iṣeḥḥan: %1$s</string>
+    <string name="md_problem_math">Ur tettwasken tusnakt: %1$s</string>
+    <string name="md_problem_diagram">Ur yettwasuneɣ udlif: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tasefsit tamezwarut</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

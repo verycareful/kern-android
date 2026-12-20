@@ -635,6 +635,15 @@
     <string name="md_image_offline">Obraz niedostępny offline</string>
     <string name="md_preview_engine_missing">Silnik Markdown nie jest dołączony do tej wersji.</string>
     <string name="md_preview_failed">Silnik Markdown zawiódł: %1$s</string>
+    <string name="md_problem_line">Wiersz %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Nie znaleziono obrazu</string>
+    <string name="md_problem_image_type">To nie jest typ obrazu, który pokazuje podgląd</string>
+    <string name="md_problem_image_too_large">Obraz jest za duży dla podglądu</string>
+    <string name="md_problem_link_missing_file">Link do pliku, który nie istnieje</string>
+    <string name="md_problem_link_missing_heading">Link do nagłówka, którego dokument nie ma</string>
+    <string name="md_problem_front_matter">Nagłówek dokumentu nie jest poprawnym YAML: %1$s</string>
+    <string name="md_problem_math">Nie udało się pokazać wzoru: %1$s</string>
+    <string name="md_problem_diagram">Nie udało się narysować diagramu: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Czcionka domyślna</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

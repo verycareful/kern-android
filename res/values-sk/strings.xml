@@ -635,6 +635,15 @@
     <string name="md_image_offline">Obrázok nie je k dispozícii offline</string>
     <string name="md_preview_engine_missing">Modul Markdown nie je súčasťou tejto zostavy.</string>
     <string name="md_preview_failed">Modul Markdown zlyhal: %1$s</string>
+    <string name="md_problem_line">Riadok %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Obrázok sa nenašiel</string>
+    <string name="md_problem_image_type">Nie je to typ obrázka, ktorý ukážka zobrazí</string>
+    <string name="md_problem_image_too_large">Obrázok je pre ukážku príliš veľký</string>
+    <string name="md_problem_link_missing_file">Odkaz na súbor, ktorý neexistuje</string>
+    <string name="md_problem_link_missing_heading">Odkaz na nadpis, ktorý dokument nemá</string>
+    <string name="md_problem_front_matter">Úvodné údaje nie sú platný YAML: %1$s</string>
+    <string name="md_problem_math">Matematiku sa nepodarilo zobraziť: %1$s</string>
+    <string name="md_problem_diagram">Diagram sa nepodarilo nakresliť: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Predvolené písmo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

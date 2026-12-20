@@ -32,6 +32,7 @@ import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiReasonOrNull
 import dev.kern.markdownbridge.KernkraftMarkdown
 import java.io.File
+import dev.kern.editors.markdown.MarkdownProblems
 
 /**
  * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
@@ -62,6 +63,42 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var preview by mutableStateOf<KernkraftMarkdown.Result?>(null)
         private set
+
+    /** The maths and diagrams the page could not draw in the body it shows now. */
+    private var pageProblems by mutableStateOf<List<KernkraftMarkdown.Problem>>(emptyList())
+
+    /** The problems of the document as last rendered, for the notice above the preview, by line. */
+    val problems: List<KernkraftMarkdown.Problem> by derivedStateOf {
+        val renderer = (preview as? KernkraftMarkdown.Result.Ok)?.rendered?.problems.orEmpty()
+        MarkdownProblems.merge(renderer, pageProblems)
+    }
+
+    /** The source offset the editor last moved to for a problem; [jumpRevision] changes on each move. */
+    var jumpOffset by mutableIntStateOf(0)
+        private set
+    var jumpRevision by mutableIntStateOf(0)
+        private set
+
+    fun onPageProblems(problems: List<KernkraftMarkdown.Problem>) {
+        pageProblems = problems
+    }
+
+    /** Opens the editor with the caret at the start of [line] (counted from 1), scrolled into view. */
+    fun goToLine(line: Int) {
+        val text = state.text
+        var offset = 0
+        var at = 1
+        while (at < line && offset < text.length) {
+            val next = text.indexOf('\n', offset)
+            if (next < 0) break
+            offset = next + 1
+            at++
+        }
+        showEditor()
+        state.edit { selection = TextRange(offset) }
+        jumpOffset = offset
+        jumpRevision++
+    }
 
     private var savedText by mutableStateOf("")
     val dirty: Boolean by derivedStateOf { !loading && !state.text.contentEquals(savedText) }
@@ -205,6 +242,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             // Local images are read from the document's folder, so off the main thread.
             val rendered = withContext(Dispatchers.IO) { render(text, folder) }
             renderedText = text
+            pageProblems = emptyList()
             preview = rendered
         }
     }

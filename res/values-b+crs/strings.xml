@@ -570,6 +570,15 @@
     <string name="md_image_offline">Zimaz pa disponib ofline</string>
     <string name="md_preview_engine_missing">Motè Markdown pa inkli dan sa vèrsyon.</string>
     <string name="md_preview_failed">Motè Markdown in echwe: %1$s</string>
+    <string name="md_problem_line">Lign %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Pa’n trouv limaz</string>
+    <string name="md_problem_image_type">Pa en tip limaz ki laperson i montre</string>
+    <string name="md_problem_image_too_large">Limaz i tro gro pour laperson</string>
+    <string name="md_problem_link_missing_file">Lyen ver en fisye ki pa egziste</string>
+    <string name="md_problem_link_missing_heading">Lyen ver en tit ki dokiman pa annan</string>
+    <string name="md_problem_front_matter">Front matter pa en YAML valab: %1$s</string>
+    <string name="md_problem_math">Pa’n kapab montre lamatematik: %1$s</string>
+    <string name="md_problem_diagram">Pa’n kapab desinn dyagram: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Polis defo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

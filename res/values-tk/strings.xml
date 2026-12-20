@@ -591,6 +591,15 @@
     <string name="md_image_offline">Surat oflaýn elýeterli däl</string>
     <string name="md_preview_engine_missing">Markdown motory bu gurnama goşulmady.</string>
     <string name="md_preview_failed">Markdown motory işlemedi: %1$s</string>
+    <string name="md_problem_line">%1$d-nji setir: %2$s</string>
+    <string name="md_problem_image_missing">Surat tapylmady</string>
+    <string name="md_problem_image_type">Deslapky görnüşiň görkezýän surat görnüşi däl</string>
+    <string name="md_problem_image_too_large">Surat deslapky görnüş üçin gaty uly</string>
+    <string name="md_problem_link_missing_file">Ýok faýla salgylanma</string>
+    <string name="md_problem_link_missing_heading">Resminamada ýok sözbaşa salgylanma</string>
+    <string name="md_problem_front_matter">Öňki maglumat dogry YAML däl: %1$s</string>
+    <string name="md_problem_math">Matematikany görkezip bolmady: %1$s</string>
+    <string name="md_problem_diagram">Diagrammany çyzyp bolmady: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Adaty şrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

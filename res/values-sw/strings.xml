@@ -591,6 +591,15 @@
     <string name="md_image_offline">Picha haipatikani nje ya mtandao</string>
     <string name="md_preview_engine_missing">Injini ya Markdown haijajumuishwa katika toleo hili.</string>
     <string name="md_preview_failed">Injini ya Markdown imeshindwa: %1$s</string>
+    <string name="md_problem_line">Mstari %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Picha haikupatikana</string>
+    <string name="md_problem_image_type">Si aina ya picha ambayo onyesho la kukagua linaonyesha</string>
+    <string name="md_problem_image_too_large">Picha ni kubwa mno kwa onyesho la kukagua</string>
+    <string name="md_problem_link_missing_file">Kiungo cha faili ambayo haipo</string>
+    <string name="md_problem_link_missing_heading">Kiungo cha kichwa ambacho hati haina</string>
+    <string name="md_problem_front_matter">Data ya mwanzo si YAML sahihi: %1$s</string>
+    <string name="md_problem_math">Hesabu haikuweza kuonyeshwa: %1$s</string>
+    <string name="md_problem_diagram">Mchoro haukuweza kuchorwa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti chaguo-msingi</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

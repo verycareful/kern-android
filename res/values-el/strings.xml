@@ -591,6 +591,15 @@
     <string name="md_image_offline">Η εικόνα δεν είναι διαθέσιμη εκτός σύνδεσης</string>
     <string name="md_preview_engine_missing">Η μηχανή Markdown δεν περιλαμβάνεται σε αυτή την έκδοση.</string>
     <string name="md_preview_failed">Η μηχανή Markdown απέτυχε: %1$s</string>
+    <string name="md_problem_line">Γραμμή %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Η εικόνα δεν βρέθηκε</string>
+    <string name="md_problem_image_type">Δεν είναι τύπος εικόνας που δείχνει η προεπισκόπηση</string>
+    <string name="md_problem_image_too_large">Η εικόνα είναι πολύ μεγάλη για την προεπισκόπηση</string>
+    <string name="md_problem_link_missing_file">Σύνδεσμος σε αρχείο που δεν υπάρχει</string>
+    <string name="md_problem_link_missing_heading">Σύνδεσμος σε επικεφαλίδα που δεν έχει το έγγραφο</string>
+    <string name="md_problem_front_matter">Τα εισαγωγικά στοιχεία δεν είναι έγκυρο YAML: %1$s</string>
+    <string name="md_problem_math">Δεν ήταν δυνατή η εμφάνιση των μαθηματικών: %1$s</string>
+    <string name="md_problem_diagram">Δεν ήταν δυνατή η σχεδίαση του διαγράμματος: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Προεπιλεγμένη γραμματοσειρά</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

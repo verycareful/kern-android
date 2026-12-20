@@ -591,6 +591,15 @@
     <string name="md_image_offline">చిత్రం ఆఫ్‌లైన్‌లో అందుబాటులో లేదు</string>
     <string name="md_preview_engine_missing">ఈ బిల్డ్‌లో Markdown ఇంజిన్ లేదు.</string>
     <string name="md_preview_failed">Markdown ఇంజిన్ విఫలమైంది: %1$s</string>
+    <string name="md_problem_line">పంక్తి %1$d: %2$s</string>
+    <string name="md_problem_image_missing">చిత్రం కనుగొనబడలేదు</string>
+    <string name="md_problem_image_type">ప్రివ్యూ చూపే చిత్ర రకం కాదు</string>
+    <string name="md_problem_image_too_large">ప్రివ్యూకు చిత్రం చాలా పెద్దది</string>
+    <string name="md_problem_link_missing_file">లేని ఫైల్‌కు లింక్</string>
+    <string name="md_problem_link_missing_heading">పత్రంలో లేని శీర్షికకు లింక్</string>
+    <string name="md_problem_front_matter">ఫ్రంట్ మ్యాటర్ చెల్లుబాటు అయ్యే YAML కాదు: %1$s</string>
+    <string name="md_problem_math">గణితాన్ని చూపలేకపోయాము: %1$s</string>
+    <string name="md_problem_diagram">రేఖాచిత్రాన్ని గీయలేకపోయాము: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">డిఫాల్ట్ ఫాంట్</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

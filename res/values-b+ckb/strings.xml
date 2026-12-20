@@ -591,6 +591,15 @@
     <string name="md_image_offline">وێنەکە بە ئۆفلاین بەردەست نییە</string>
     <string name="md_preview_engine_missing">بزوێنەری Markdown لەم وەشانەدا نییە.</string>
     <string name="md_preview_failed">بزوێنەری Markdown شکستی هێنا: %1$s</string>
+    <string name="md_problem_line">دێڕی %1$d: %2$s</string>
+    <string name="md_problem_image_missing">وێنەکە نەدۆزرایەوە</string>
+    <string name="md_problem_image_type">جۆرە وێنەیەک نییە کە پێشبینین پیشانی بدات</string>
+    <string name="md_problem_image_too_large">وێنەکە زۆر گەورەیە بۆ پێشبینین</string>
+    <string name="md_problem_link_missing_file">بەستەر بۆ فایلێک کە بوونی نییە</string>
+    <string name="md_problem_link_missing_heading">بەستەر بۆ سەردێڕێک کە لە بەڵگەنامەکەدا نییە</string>
+    <string name="md_problem_front_matter">پێشەکی YAML ی دروست نییە: %1$s</string>
+    <string name="md_problem_math">بیرکارییەکە نەتوانرا پیشان بدرێت: %1$s</string>
+    <string name="md_problem_diagram">هێڵکارییەکە نەتوانرا بکێشرێت: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">فۆنتی بنەڕەتی</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

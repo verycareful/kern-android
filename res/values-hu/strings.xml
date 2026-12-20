@@ -591,6 +591,15 @@
     <string name="md_image_offline">A kép offline nem érhető el</string>
     <string name="md_preview_engine_missing">A Markdown-motor nincs benne ebben a buildben.</string>
     <string name="md_preview_failed">A Markdown-motor hibát jelzett: %1$s</string>
+    <string name="md_problem_line">%1$d. sor: %2$s</string>
+    <string name="md_problem_image_missing">A kép nem található</string>
+    <string name="md_problem_image_type">Nem olyan képtípus, amelyet az előnézet megjelenít</string>
+    <string name="md_problem_image_too_large">A kép túl nagy az előnézethez</string>
+    <string name="md_problem_link_missing_file">Hivatkozás nem létező fájlra</string>
+    <string name="md_problem_link_missing_heading">Hivatkozás a dokumentumban nem létező címsorra</string>
+    <string name="md_problem_front_matter">Az előtét nem érvényes YAML: %1$s</string>
+    <string name="md_problem_math">A képlet nem jeleníthető meg: %1$s</string>
+    <string name="md_problem_diagram">A diagram nem rajzolható meg: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Alapértelmezett betűtípus</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -591,6 +591,15 @@
     <string name="md_image_offline">Зураг офлайнаар байхгүй</string>
     <string name="md_preview_engine_missing">Markdown хөдөлгүүр энэ хувилбарт ороогүй байна.</string>
     <string name="md_preview_failed">Markdown хөдөлгүүр амжилтгүй болов: %1$s</string>
+    <string name="md_problem_line">Мөр %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Зураг олдсонгүй</string>
+    <string name="md_problem_image_type">Урьдчилан харахад харуулах зургийн төрөл биш</string>
+    <string name="md_problem_image_too_large">Зураг урьдчилан харахад хэт том байна</string>
+    <string name="md_problem_link_missing_file">Байхгүй файл руу холбоос</string>
+    <string name="md_problem_link_missing_heading">Баримтад байхгүй гарчиг руу холбоос</string>
+    <string name="md_problem_front_matter">Эхлэлийн мэдээлэл зөв YAML биш: %1$s</string>
+    <string name="md_problem_math">Математикийг харуулж чадсангүй: %1$s</string>
+    <string name="md_problem_diagram">Диаграмыг зурж чадсангүй: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Анхдагч фонт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -613,6 +613,15 @@
     <string name="md_image_offline">Attēls nav pieejams bezsaistē</string>
     <string name="md_preview_engine_missing">Markdown dzinējs šajā būvējumā nav iekļauts.</string>
     <string name="md_preview_failed">Markdown dzinējs cieta neveiksmi: %1$s</string>
+    <string name="md_problem_line">%1$d. rinda: %2$s</string>
+    <string name="md_problem_image_missing">Attēls nav atrasts</string>
+    <string name="md_problem_image_type">Tas nav attēla veids, ko priekšskatījums rāda</string>
+    <string name="md_problem_image_too_large">Attēls ir pārāk liels priekšskatījumam</string>
+    <string name="md_problem_link_missing_file">Saite uz failu, kas neeksistē</string>
+    <string name="md_problem_link_missing_heading">Saite uz virsrakstu, kura dokumentā nav</string>
+    <string name="md_problem_front_matter">Ievaddati nav derīgs YAML: %1$s</string>
+    <string name="md_problem_math">Matemātiku nevarēja parādīt: %1$s</string>
+    <string name="md_problem_diagram">Diagrammu nevarēja uzzīmēt: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Noklusējuma fonts</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -591,6 +591,15 @@
     <string name="md_image_offline">ਤਸਵੀਰ ਆਫ਼ਲਾਈਨ ਉਪਲਬਧ ਨਹੀਂ</string>
     <string name="md_preview_engine_missing">ਇਸ ਬਿਲਡ ਵਿੱਚ Markdown ਇੰਜਣ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ।</string>
     <string name="md_preview_failed">Markdown ਇੰਜਣ ਨਾਕਾਮ ਹੋ ਗਿਆ: %1$s</string>
+    <string name="md_problem_line">ਲਾਈਨ %1$d: %2$s</string>
+    <string name="md_problem_image_missing">ਚਿੱਤਰ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="md_problem_image_type">ਇਹ ਉਸ ਕਿਸਮ ਦਾ ਚਿੱਤਰ ਨਹੀਂ ਜੋ ਪੂਰਵਦਰਸ਼ਨ ਦਿਖਾਉਂਦਾ ਹੈ</string>
+    <string name="md_problem_image_too_large">ਚਿੱਤਰ ਪੂਰਵਦਰਸ਼ਨ ਲਈ ਬਹੁਤ ਵੱਡਾ ਹੈ</string>
+    <string name="md_problem_link_missing_file">ਅਜਿਹੀ ਫ਼ਾਈਲ ਦਾ ਲਿੰਕ ਜੋ ਮੌਜੂਦ ਨਹੀਂ</string>
+    <string name="md_problem_link_missing_heading">ਅਜਿਹੇ ਸਿਰਲੇਖ ਦਾ ਲਿੰਕ ਜੋ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਨਹੀਂ</string>
+    <string name="md_problem_front_matter">ਫਰੰਟ ਮੈਟਰ ਵੈਧ YAML ਨਹੀਂ ਹੈ: %1$s</string>
+    <string name="md_problem_math">ਗਣਿਤ ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: %1$s</string>
+    <string name="md_problem_diagram">ਚਿੱਤਰ-ਰੇਖਾ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ਡਿਫ਼ਾਲਟ ਫੌਂਟ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

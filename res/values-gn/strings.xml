@@ -574,6 +574,15 @@
     <string name="md_image_offline">Ta\'anga ndaikatúi ojehecha ñanduti\'ỹre</string>
     <string name="md_preview_engine_missing">Motor Markdown ndaipóri ko versiónpe.</string>
     <string name="md_preview_failed">Motor Markdown ojavy: %1$s</string>
+    <string name="md_problem_line">Tysýi %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ndojejuhúi ta’anga</string>
+    <string name="md_problem_image_type">Ndaha’éi ta’anga ojehechaukáva</string>
+    <string name="md_problem_image_too_large">Ta’anga tuichaiterei jehechaukarã</string>
+    <string name="md_problem_link_missing_file">Joaju marandurendápe ndaipóriva</string>
+    <string name="md_problem_link_missing_heading">Joaju akãme ndaipóriva kuatiápe</string>
+    <string name="md_problem_front_matter">Front matter ndaha’éi YAML hekopete: %1$s</string>
+    <string name="md_problem_math">Ndaikatúi ojehechauka papapy: %1$s</string>
+    <string name="md_problem_diagram">Ndaikatúi ojehai ta’angarai: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tai ñepyrũgua</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

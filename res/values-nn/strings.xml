@@ -591,6 +591,15 @@
     <string name="md_image_offline">Biletet er ikkje tilgjengeleg fråkopla</string>
     <string name="md_preview_engine_missing">Markdown-motoren er ikkje med i denne versjonen.</string>
     <string name="md_preview_failed">Markdown-motoren svikta: %1$s</string>
+    <string name="md_problem_line">Linje %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Fann ikkje biletet</string>
+    <string name="md_problem_image_type">Ikkje ein biletype førehandsvisinga viser</string>
+    <string name="md_problem_image_too_large">Biletet er for stort for førehandsvisinga</string>
+    <string name="md_problem_link_missing_file">Lenkje til ei fil som ikkje finst</string>
+    <string name="md_problem_link_missing_heading">Lenkje til ei overskrift dokumentet ikkje har</string>
+    <string name="md_problem_front_matter">Innleiingsdataa er ikkje gyldig YAML: %1$s</string>
+    <string name="md_problem_math">Kunne ikkje vise matematikken: %1$s</string>
+    <string name="md_problem_diagram">Kunne ikkje teikne diagrammet: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardskrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -570,6 +570,15 @@
     <string name="md_image_offline">ຮູບບໍ່ມີໃຫ້ໃຊ້ແບບອອບໄລນ໌</string>
     <string name="md_preview_engine_missing">ເຄື່ອງຈັກ Markdown ບໍ່ໄດ້ຮວມຢູ່ໃນເວີຊັນນີ້.</string>
     <string name="md_preview_failed">ເຄື່ອງຈັກ Markdown ລົ້ມເຫຼວ: %1$s</string>
+    <string name="md_problem_line">ແຖວ %1$d: %2$s</string>
+    <string name="md_problem_image_missing">ບໍ່ພົບຮູບພາບ</string>
+    <string name="md_problem_image_type">ບໍ່ແມ່ນປະເພດຮູບພາບທີ່ການສະແດງຕົວຢ່າງສະແດງ</string>
+    <string name="md_problem_image_too_large">ຮູບພາບໃຫຍ່ເກີນໄປສຳລັບການສະແດງຕົວຢ່າງ</string>
+    <string name="md_problem_link_missing_file">ລິ້ງໄປຫາໄຟລ໌ທີ່ບໍ່ມີຢູ່</string>
+    <string name="md_problem_link_missing_heading">ລິ້ງໄປຫາຫົວຂໍ້ທີ່ເອກະສານບໍ່ມີ</string>
+    <string name="md_problem_front_matter">ສ່ວນໜ້າບໍ່ແມ່ນ YAML ທີ່ຖືກຕ້ອງ: %1$s</string>
+    <string name="md_problem_math">ບໍ່ສາມາດສະແດງຄະນິດສາດໄດ້: %1$s</string>
+    <string name="md_problem_diagram">ບໍ່ສາມາດແຕ້ມແຜນພາບໄດ້: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ຟອນເລີ່ມຕົ້ນ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

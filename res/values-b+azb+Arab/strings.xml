@@ -570,6 +570,15 @@
     <string name="md_image_offline">شکیل آفلاین اله گئچمیر</string>
     <string name="md_preview_engine_missing">Markdown موتورو بو نسخه‌یه داخیل ائدیلمیب.</string>
     <string name="md_preview_failed">Markdown موتورو خطا وئردی: %1$s</string>
+    <string name="md_problem_line">سطیر %1$d: %2$s</string>
+    <string name="md_problem_image_missing">شکیل تاپیلمادی</string>
+    <string name="md_problem_image_type">اؤن‌گؤرونتونون گؤستردیگی شکیل نؤوعو دئییل</string>
+    <string name="md_problem_image_too_large">شکیل اؤن‌گؤرونتو اۆچون چوخ بؤیوکدور</string>
+    <string name="md_problem_link_missing_file">اولمایان فایلا باغلانتی</string>
+    <string name="md_problem_link_missing_heading">سندده اولمایان باشلیغا باغلانتی</string>
+    <string name="md_problem_front_matter">اؤن بیلگی دوز YAML دئییل: %1$s</string>
+    <string name="md_problem_math">ریاضی گؤستریله بیلمه‌دی: %1$s</string>
+    <string name="md_problem_diagram">دیاقرام چکیله بیلمه‌دی: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">پیش‌فرض فونت</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

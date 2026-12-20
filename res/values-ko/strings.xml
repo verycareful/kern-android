@@ -569,6 +569,15 @@
     <string name="md_image_offline">오프라인에서는 이미지를 사용할 수 없습니다</string>
     <string name="md_preview_engine_missing">이 빌드에는 Markdown 엔진이 포함되어 있지 않습니다.</string>
     <string name="md_preview_failed">Markdown 엔진이 실패했습니다: %1$s</string>
+    <string name="md_problem_line">%1$d번째 줄: %2$s</string>
+    <string name="md_problem_image_missing">이미지를 찾을 수 없습니다</string>
+    <string name="md_problem_image_type">미리 보기에서 표시하는 이미지 형식이 아닙니다</string>
+    <string name="md_problem_image_too_large">이미지가 너무 커서 미리 보기에 표시할 수 없습니다</string>
+    <string name="md_problem_link_missing_file">존재하지 않는 파일로의 링크</string>
+    <string name="md_problem_link_missing_heading">문서에 없는 제목으로의 링크</string>
+    <string name="md_problem_front_matter">머리말이 올바른 YAML이 아닙니다: %1$s</string>
+    <string name="md_problem_math">수식을 표시할 수 없습니다: %1$s</string>
+    <string name="md_problem_diagram">다이어그램을 그릴 수 없습니다: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">기본 글꼴</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

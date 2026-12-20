@@ -635,6 +635,15 @@
     <string name="md_image_offline">Slika ni na voljo brez povezave</string>
     <string name="md_preview_engine_missing">Pogon Markdown ni vključen v to različico.</string>
     <string name="md_preview_failed">Pogon Markdown je odpovedal: %1$s</string>
+    <string name="md_problem_line">Vrstica %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Slike ni mogoče najti</string>
+    <string name="md_problem_image_type">Ni vrsta slike, ki jo predogled prikaže</string>
+    <string name="md_problem_image_too_large">Slika je prevelika za predogled</string>
+    <string name="md_problem_link_missing_file">Povezava do datoteke, ki ne obstaja</string>
+    <string name="md_problem_link_missing_heading">Povezava do naslova, ki ga dokument nima</string>
+    <string name="md_problem_front_matter">Uvodni podatki niso veljaven YAML: %1$s</string>
+    <string name="md_problem_math">Matematike ni bilo mogoče prikazati: %1$s</string>
+    <string name="md_problem_diagram">Diagrama ni bilo mogoče narisati: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Privzeta pisava</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

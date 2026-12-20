@@ -591,6 +591,15 @@
     <string name="md_image_offline">පින්තූරය නොබැඳිව ලබාගත නොහැක</string>
     <string name="md_preview_engine_missing">මෙම අනුවාදයේ Markdown එන්ජිම ඇතුළත් කර නැත.</string>
     <string name="md_preview_failed">Markdown එන්ජිම අසාර්ථක විය: %1$s</string>
+    <string name="md_problem_line">පේළිය %1$d: %2$s</string>
+    <string name="md_problem_image_missing">රූපය හමු නොවිණි</string>
+    <string name="md_problem_image_type">පෙරදසුන පෙන්වන රූප වර්ගයක් නොවේ</string>
+    <string name="md_problem_image_too_large">පෙරදසුනට රූපය ඉතා විශාලයි</string>
+    <string name="md_problem_link_missing_file">නොපවතින ගොනුවකට සබැඳියක්</string>
+    <string name="md_problem_link_missing_heading">ලේඛනයේ නැති ශීර්ෂයකට සබැඳියක්</string>
+    <string name="md_problem_front_matter">ඉදිරි කොටස වලංගු YAML නොවේ: %1$s</string>
+    <string name="md_problem_math">ගණිතය පෙන්විය නොහැකි විය: %1$s</string>
+    <string name="md_problem_diagram">රූප සටහන ඇඳිය නොහැකි විය: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">පෙරනිමි අකුරු වර්ගය</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

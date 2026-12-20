@@ -569,6 +569,15 @@
     <string name="md_image_offline">Тасвир офлайн дастрас нест</string>
     <string name="md_preview_engine_missing">Муҳаррики Markdown дар ин нусха дохил нест.</string>
     <string name="md_preview_failed">Муҳаррики Markdown ноком шуд: %1$s</string>
+    <string name="md_problem_line">Сатри %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Тасвир ёфт нашуд</string>
+    <string name="md_problem_image_type">Ин навъи тасвире нест, ки пешнамоиш нишон медиҳад</string>
+    <string name="md_problem_image_too_large">Тасвир барои пешнамоиш хеле калон аст</string>
+    <string name="md_problem_link_missing_file">Пайванд ба файле, ки вуҷуд надорад</string>
+    <string name="md_problem_link_missing_heading">Пайванд ба сарлавҳае, ки дар ҳуҷҷат нест</string>
+    <string name="md_problem_front_matter">Маълумоти аввал YAML-и дуруст нест: %1$s</string>
+    <string name="md_problem_math">Математикаро нишон додан муяссар нашуд: %1$s</string>
+    <string name="md_problem_diagram">Диаграммаро кашидан муяссар нашуд: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Шрифти пешфарз</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

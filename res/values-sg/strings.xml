@@ -574,6 +574,15 @@
     <string name="md_image_offline">Image ayeke na offline pëpe</string>
     <string name="md_preview_engine_missing">Moteur Markdown ayeke na yâ tî version so pëpe.</string>
     <string name="md_preview_failed">Moteur Markdown asara kua pëpe: %1$s</string>
+    <string name="md_problem_line">Linye %1$d: %2$s</string>
+    <string name="md_problem_image_missing">A wara foto ni pëpe</string>
+    <string name="md_problem_image_type">A yeke marä ti foto so tënë ni afa ni pëpe</string>
+    <string name="md_problem_image_too_large">Foto ni akono ngangu ndali ti tënë</string>
+    <string name="md_problem_link_missing_file">Link na mbeni fichier so ayeke pëpe</string>
+    <string name="md_problem_link_missing_heading">Link na mbeni li ti tënë so mbëti ni ayeke na ni pëpe</string>
+    <string name="md_problem_front_matter">Front matter ni ayeke YAML so alïngbi pëpe: %1$s</string>
+    <string name="md_problem_math">A lingbi ti fa mathématique ni pëpe: %1$s</string>
+    <string name="md_problem_diagram">A lingbi ti sûru diagramme ni pëpe: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Police tî kozo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -570,6 +570,15 @@
     <string name="md_image_offline">Ishusho ntiboneka nta interineti</string>
     <string name="md_preview_engine_missing">Moteri ya Markdown ntiri muri iyi verisiyo.</string>
     <string name="md_preview_failed">Moteri ya Markdown yanze: %1$s</string>
+    <string name="md_problem_line">Umurongo %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ifoto ntiyabonetse</string>
+    <string name="md_problem_image_type">Si ubwoko bw’ifoto igaragazwa n’ibanziriza</string>
+    <string name="md_problem_image_too_large">Ifoto ni nini cyane ku ibanziriza</string>
+    <string name="md_problem_link_missing_file">Ihuza rijya kuri dosiye itabaho</string>
+    <string name="md_problem_link_missing_heading">Ihuza rijya ku mutwe udahari mu nyandiko</string>
+    <string name="md_problem_front_matter">Amakuru y’imbere si YAML yemewe: %1$s</string>
+    <string name="md_problem_math">Imibare ntiyashoboye kugaragazwa: %1$s</string>
+    <string name="md_problem_diagram">Igishushanyo ntigishoboye gushushanywa: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Imyandikire isanzwe</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

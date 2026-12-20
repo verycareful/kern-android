@@ -591,6 +591,15 @@
     <string name="md_image_offline">Hoton ba ya samuwa ba tare da intanet ba</string>
     <string name="md_preview_engine_missing">Ba a haɗa injin Markdown a cikin wannan ginin ba.</string>
     <string name="md_preview_failed">Injin Markdown ya kasa: %1$s</string>
+    <string name="md_problem_line">Layi %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Ba a sami hoton ba</string>
+    <string name="md_problem_image_type">Ba nau’in hoto ne da samfoti ke nunawa ba</string>
+    <string name="md_problem_image_too_large">Hoton ya yi girma ga samfoti</string>
+    <string name="md_problem_link_missing_file">Haɗi zuwa fayil da babu shi</string>
+    <string name="md_problem_link_missing_heading">Haɗi zuwa taken da takardar ba ta da shi</string>
+    <string name="md_problem_front_matter">Bayanan farko ba ingantaccen YAML ba ne: %1$s</string>
+    <string name="md_problem_math">Ba a iya nuna lissafi ba: %1$s</string>
+    <string name="md_problem_diagram">Ba a iya zana zane ba: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tsohon rubutun haruffa</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

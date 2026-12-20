@@ -591,6 +591,15 @@
     <string name="md_image_offline">Afbeelding offline niet beschikbaar</string>
     <string name="md_preview_engine_missing">De Markdown-engine is niet meegeleverd in deze build.</string>
     <string name="md_preview_failed">De Markdown-engine is mislukt: %1$s</string>
+    <string name="md_problem_line">Regel %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Afbeelding niet gevonden</string>
+    <string name="md_problem_image_type">Geen afbeeldingstype dat het voorbeeld toont</string>
+    <string name="md_problem_image_too_large">Afbeelding te groot voor het voorbeeld</string>
+    <string name="md_problem_link_missing_file">Link naar een bestand dat niet bestaat</string>
+    <string name="md_problem_link_missing_heading">Link naar een kop die het document niet heeft</string>
+    <string name="md_problem_front_matter">De voorwerkgegevens zijn geen geldige YAML: %1$s</string>
+    <string name="md_problem_math">Wiskunde kon niet worden getoond: %1$s</string>
+    <string name="md_problem_diagram">Diagram kon niet worden getekend: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standaardlettertype</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

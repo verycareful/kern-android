@@ -569,6 +569,15 @@
     <string name="md_image_offline">画像はオフラインでは表示できません</string>
     <string name="md_preview_engine_missing">このビルドには Markdown エンジンが含まれていません。</string>
     <string name="md_preview_failed">Markdown エンジンでエラーが発生しました: %1$s</string>
+    <string name="md_problem_line">%1$d 行目：%2$s</string>
+    <string name="md_problem_image_missing">画像が見つかりません</string>
+    <string name="md_problem_image_type">プレビューで表示できる画像の種類ではありません</string>
+    <string name="md_problem_image_too_large">画像が大きすぎてプレビューで表示できません</string>
+    <string name="md_problem_link_missing_file">存在しないファイルへのリンク</string>
+    <string name="md_problem_link_missing_heading">文書にない見出しへのリンク</string>
+    <string name="md_problem_front_matter">フロントマターが有効な YAML ではありません：%1$s</string>
+    <string name="md_problem_math">数式を表示できませんでした：%1$s</string>
+    <string name="md_problem_diagram">図を描画できませんでした：%1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">既定のフォント</string>
     <string name="pdf_font_and_size">%1$s、%2$s</string>

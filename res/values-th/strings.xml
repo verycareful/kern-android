@@ -569,6 +569,15 @@
     <string name="md_image_offline">ใช้รูปภาพไม่ได้เมื่อออฟไลน์</string>
     <string name="md_preview_engine_missing">บิลด์นี้ไม่มีเอนจิน Markdown</string>
     <string name="md_preview_failed">เอนจิน Markdown ล้มเหลว: %1$s</string>
+    <string name="md_problem_line">บรรทัด %1$d: %2$s</string>
+    <string name="md_problem_image_missing">ไม่พบรูปภาพ</string>
+    <string name="md_problem_image_type">ไม่ใช่ประเภทรูปภาพที่ตัวอย่างแสดงได้</string>
+    <string name="md_problem_image_too_large">รูปภาพใหญ่เกินไปสำหรับตัวอย่าง</string>
+    <string name="md_problem_link_missing_file">ลิงก์ไปยังไฟล์ที่ไม่มีอยู่</string>
+    <string name="md_problem_link_missing_heading">ลิงก์ไปยังหัวข้อที่เอกสารไม่มี</string>
+    <string name="md_problem_front_matter">ส่วนหน้าไม่ใช่ YAML ที่ถูกต้อง: %1$s</string>
+    <string name="md_problem_math">ไม่สามารถแสดงคณิตศาสตร์ได้: %1$s</string>
+    <string name="md_problem_diagram">ไม่สามารถวาดแผนภาพได้: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ฟอนต์เริ่มต้น</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

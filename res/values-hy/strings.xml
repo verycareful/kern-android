@@ -591,6 +591,15 @@
     <string name="md_image_offline">Պատկերը հասանելի չէ անցանց</string>
     <string name="md_preview_engine_missing">Markdown շարժիչը ներառված չէ այս կառուցվածքում։</string>
     <string name="md_preview_failed">Markdown շարժիչը ձախողվեց. %1$s</string>
+    <string name="md_problem_line">Տող %1$d. %2$s</string>
+    <string name="md_problem_image_missing">Պատկերը չի գտնվել</string>
+    <string name="md_problem_image_type">Նախադիտման ցուցադրվող պատկերի տեսակ չէ</string>
+    <string name="md_problem_image_too_large">Պատկերը չափազանց մեծ է նախադիտման համար</string>
+    <string name="md_problem_link_missing_file">Հղում գոյություն չունեցող ֆայլի</string>
+    <string name="md_problem_link_missing_heading">Հղում վերնագրի, որը փաստաթղթում չկա</string>
+    <string name="md_problem_front_matter">Նախաբանը վավեր YAML չէ. %1$s</string>
+    <string name="md_problem_math">Մաթեմատիկան չհաջողվեց ցուցադրել. %1$s</string>
+    <string name="md_problem_diagram">Գծապատկերը չհաջողվեց գծել. %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Լռելյայն տառատեսակ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

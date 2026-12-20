@@ -570,6 +570,15 @@
     <string name="md_image_offline">པར་འདི་དྲ་རྒྱ་མེད་པར་མེད།</string>
     <string name="md_preview_engine_missing">Markdown ཨེན་ཇིན་འདི་བཟོ་བསྐྲུན་འདི་ནང་མ་བཙུགས།</string>
     <string name="md_preview_failed">Markdown ཨེན་ཇིན་འཐུས་ཤོར་སོང་། %1$s</string>
+    <string name="md_problem_line">གྲལ་ཐིག་ %1$d: %2$s</string>
+    <string name="md_problem_image_missing">པར་མ་ཐོབ།</string>
+    <string name="md_problem_image_type">སྔོན་ལྟ་གིས་སྟོན་པའི་པར་གྱི་དབྱེ་བ་མེན།</string>
+    <string name="md_problem_image_too_large">པར་འདི་སྔོན་ལྟ་གི་དོན་ལུ་ཧ་ཅང་ཆེ།</string>
+    <string name="md_problem_link_missing_file">མེད་པའི་ཡིག་སྣོད་ལུ་འབྲེལ་ལམ།</string>
+    <string name="md_problem_link_missing_heading">ཡིག་ཆ་ནང་མེད་པའི་མགོ་མིང་ལུ་འབྲེལ་ལམ།</string>
+    <string name="md_problem_front_matter">མདུན་གྱི་ཆ་ཤས་འདི་ YAML ངོ་མ་མེན: %1$s</string>
+    <string name="md_problem_math">རྩིས་སྟོན་མ་ཚུགས: %1$s</string>
+    <string name="md_problem_diagram">པར་རིས་བྲི་མ་ཚུགས: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">སྔོན་སྒྲིག་ཡིག་གཟུགས།</string>
     <string name="pdf_font_and_size">%1$s། %2$s</string>

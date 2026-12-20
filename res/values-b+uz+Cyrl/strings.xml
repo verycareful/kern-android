@@ -592,6 +592,15 @@
     <string name="md_image_offline">Расм офлайн режимда мавжуд эмас</string>
     <string name="md_preview_engine_missing">Markdown механизми ушбу версияга киритилмаган.</string>
     <string name="md_preview_failed">Markdown механизми ишламай қолди: %1$s</string>
+    <string name="md_problem_line">%1$d-қатор: %2$s</string>
+    <string name="md_problem_image_missing">Расм топилмади</string>
+    <string name="md_problem_image_type">Олдиндан кўриш кўрсатадиган расм тури эмас</string>
+    <string name="md_problem_image_too_large">Расм олдиндан кўриш учун жуда катта</string>
+    <string name="md_problem_link_missing_file">Мавжуд бўлмаган файлга ҳавола</string>
+    <string name="md_problem_link_missing_heading">Ҳужжатда бўлмаган сарлавҳага ҳавола</string>
+    <string name="md_problem_front_matter">Бош маълумот тўғри YAML эмас: %1$s</string>
+    <string name="md_problem_math">Математикани кўрсатиб бўлмади: %1$s</string>
+    <string name="md_problem_diagram">Диаграммани чизиб бўлмади: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Стандарт шрифт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

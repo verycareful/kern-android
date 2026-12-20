@@ -596,6 +596,15 @@
     <string name="md_image_offline">Tsy hita offline ny sary</string>
     <string name="md_preview_engine_missing">Tsy ao anatin\'ity version ity ny motera Markdown.</string>
     <string name="md_preview_failed">Tsy nahomby ny motera Markdown: %1$s</string>
+    <string name="md_problem_line">Andalana %1$d: %2$s</string>
+    <string name="md_problem_image_missing">Tsy hita ny sary</string>
+    <string name="md_problem_image_type">Tsy karazan-tsary asehon’ny topi-maso</string>
+    <string name="md_problem_image_too_large">Lehibe loatra ho an’ny topi-maso ny sary</string>
+    <string name="md_problem_link_missing_file">Rohy mankany amin’ny rakitra tsy misy</string>
+    <string name="md_problem_link_missing_heading">Rohy mankany amin’ny lohateny tsy ao amin’ny antontan-taratasy</string>
+    <string name="md_problem_front_matter">Tsy YAML manan-kery ny fampidirana: %1$s</string>
+    <string name="md_problem_math">Tsy afaka naseho ny matematika: %1$s</string>
+    <string name="md_problem_diagram">Tsy afaka nosoritana ny kisary: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Endrika soratra mahazatra</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>
