@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -29,6 +30,8 @@ import dev.kern.shared.ui.FastScrollMath
 import dev.kern.shared.ui.FastScrollTarget
 import dev.kern.shared.ui.OpenLinkDialog
 import java.io.ByteArrayInputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.markdownbridge.KernkraftMarkdown
 import androidx.compose.ui.res.stringResource
@@ -77,6 +80,11 @@ fun MarkdownPreview(
     val content = remember(result, engineMissing, failedFormat) {
         MarkdownPage.content(result, engineMissing) { failedFormat.format(it) }
     }
+    // The call that shows it is built off the main thread; until it is ready the page
+    // keeps what it shows.
+    val prepared by produceState<MarkdownPage.Prepared?>(null, content) {
+        value = withContext(Dispatchers.Default) { MarkdownPage.prepare(content) }
+    }
     val background = colors.bg.toArgb()
     val scrollTarget = remember { WebViewScrollTarget() }
     FastScrollBox(scrollTarget, hue, modifier) {
@@ -111,7 +119,7 @@ fun MarkdownPreview(
                 },
                 update = { view ->
                     view.setBackgroundColor(background)
-                    view.present(content, theme, imageMissingLabel)
+                    view.present(prepared, theme, imageMissingLabel)
                     view.find(findQuery, findCurrent)
                 },
                 onRelease = {
@@ -145,10 +153,10 @@ private class PreviewWebView(context: Context) : WebView(context) {
     var onEvent: (MarkdownPage.Event) -> Unit = {}
 
     private var ready = false
-    private var shown: MarkdownPage.Content? = null
+    private var shown: MarkdownPage.Prepared? = null
     private var shownTheme: MarkdownPage.Theme? = null
     private var shownLabel: String? = null
-    private var wanted: Triple<MarkdownPage.Content, MarkdownPage.Theme, String>? = null
+    private var wanted: Triple<MarkdownPage.Prepared?, MarkdownPage.Theme, String>? = null
 
     init {
         // The page's own script posts its events here; no script the Markdown
@@ -173,12 +181,15 @@ private class PreviewWebView(context: Context) : WebView(context) {
     fun onPageReady() {
         ready = true
         evaluateJavascript(MarkdownPage.LISTEN, null)
-        wanted?.let { (content, theme, label) -> present(content, theme, label) }
+        wanted?.let { (prepared, theme, label) -> present(prepared, theme, label) }
     }
 
-    /** Shows [content] in [theme], sending the page only what changed since the last call. */
-    fun present(content: MarkdownPage.Content, theme: MarkdownPage.Theme, imageMissingLabel: String) {
-        wanted = Triple(content, theme, imageMissingLabel)
+    /**
+     * Shows [prepared] (none yet: the page keeps its body) in [theme], sending the page
+     * only what changed since the last call.
+     */
+    fun present(prepared: MarkdownPage.Prepared?, theme: MarkdownPage.Theme, imageMissingLabel: String) {
+        wanted = Triple(prepared, theme, imageMissingLabel)
         if (!ready) return
         if (imageMissingLabel != shownLabel) {
             shownLabel = imageMissingLabel
@@ -188,9 +199,9 @@ private class PreviewWebView(context: Context) : WebView(context) {
             shownTheme = theme
             evaluateJavascript(MarkdownPage.setTheme(theme), null)
         }
-        if (content != shown) {
-            shown = content
-            evaluateJavascript(MarkdownPage.show(content), null)
+        if (prepared != null && prepared !== shown) {
+            shown = prepared
+            evaluateJavascript(prepared.script, null)
         }
     }
 

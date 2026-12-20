@@ -152,4 +152,10 @@ class MarkdownPageTest {
         assertTrue(urls.isNotEmpty())
         for (url in urls) assertTrue(url, File("assets/preview/$url").isFile)
     }
+
+    @Test
+    fun aPreparedCall_isTheShowCall() {
+        val content = MarkdownPage.Content("<p>a</p>", hasMath = true, hasCode = false, hasMermaid = false)
+        assertEquals(MarkdownPage.show(content), MarkdownPage.prepare(content).script)
+    }
 }

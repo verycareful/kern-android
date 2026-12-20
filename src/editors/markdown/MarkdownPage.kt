@@ -102,6 +102,15 @@ object MarkdownPage {
             .put("accent", theme.accent),
     )
 
+    /**
+     * The page's call to show a body, built once and off the main thread: a body with
+     * inlined images can run to tens of megabytes, and building the call copies it.
+     * Calls are told apart by identity, so a body is never compared on the main thread.
+     */
+    class Prepared(val script: String)
+
+    fun prepare(content: Content): Prepared = Prepared(show(content))
+
     fun show(content: Content): String = call(
         "show",
         JSONObject()
