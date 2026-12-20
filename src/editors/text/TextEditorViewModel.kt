@@ -104,6 +104,24 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
     }
 
+    /** The Markdown syntax of the text as last read, for the editor's colours; empty for other text. */
+    var sourceSpans by mutableStateOf<List<KernkraftMarkdown.SourceSpan>>(emptyList())
+        private set
+
+    /** Reads the syntax again after each change, off the main thread; a file too large is left plain. */
+    private fun watchSpans() {
+        viewModelScope.launch {
+            snapshotFlow { state.text.toString() }
+                .collectLatest { text ->
+                    sourceSpans = if (text.length > MAX_COLOURED_CHARS) emptyList()
+                    else withContext(Dispatchers.Default) { spans(text) }
+                }
+        }
+    }
+
+    /** Finds the Markdown syntax of a source; kernkraft's, replaced in tests on the JVM. */
+    internal var spans: (String) -> List<KernkraftMarkdown.SourceSpan> = KernkraftMarkdown::sourceSpans
+
     /** Checks text against a format; kernkraft's, replaced in tests on the JVM, where the library is absent. */
     internal var check: (format: String, text: String) -> KernkraftMarkdown.Check = KernkraftMarkdown::check
 
@@ -248,7 +266,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 }
                 state.undoState.clearHistory()
                 loading = false
-                if (markdown) showPreview()
+                if (markdown) {
+                    showPreview()
+                    watchSpans()
+                }
                 syntaxFormat = if (markdown) null else syntaxFormatOf(loaded.name)
                 syntaxFormat?.let(::watchSyntax)
             }.onFailure {
@@ -322,6 +343,9 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     companion object {
+        /** Beyond this the editor shows plain text: reading a very large file on every change would lag typing. */
+        const val MAX_COLOURED_CHARS = 200_000
+
         /** How long typing pauses before the text is checked again. */
         private const val SYNTAX_PAUSE_MS = 600L
 

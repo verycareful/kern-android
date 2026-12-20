@@ -273,7 +273,6 @@ class HardcodedStringsTest {
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",
             "src/editors/markdown/MarkdownPage.kt" to "HTML and CSS of the preview page",
             "src/editors/text/MarkdownFormatting.kt" to "Markdown syntax and the placeholder text written into the document",
-            "src/editors/text/MarkdownHighlighter.kt" to "regular expressions",
             "src/editors/pdf/SystemFonts.kt" to "system font folders",
             "src/shared/ui/EditorScaffold.kt" to "unused design stub, shown only in its preview",
             "src/settings/Notices.kt" to "regular expressions",

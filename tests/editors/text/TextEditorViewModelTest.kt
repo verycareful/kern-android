@@ -25,6 +25,8 @@ import dev.kern.shared.find.settle
 import dev.kern.markdownbridge.KernkraftMarkdown
 import java.time.Duration
 import androidx.compose.runtime.snapshots.Snapshot
+import kotlinx.coroutines.cancel
+import androidx.lifecycle.viewModelScope
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -41,12 +43,19 @@ class TextEditorViewModelTest {
 
     @After
     fun removeDir() {
+        // The view models watch the text for as long as they live; ending them here keeps
+        // that work out of the tests that run after these in the same process.
+        created.forEach { it.viewModelScope.cancel() }
         dir.deleteRecursively()
     }
 
+    private val created = mutableListOf<TextEditorViewModel>()
+
+    private fun newViewModel() = TextEditorViewModel(RuntimeEnvironment.getApplication()).also { created += it }
+
     private fun open(name: String, bytes: ByteArray, format: DocumentFormat): Pair<TextEditorViewModel, File> {
         val file = File(dir, name).apply { writeBytes(bytes) }
-        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        val vm = newViewModel()
         vm.render = { text, folder ->
             rendered += text to folder
             KernkraftMarkdown.Result.Ok(KernkraftMarkdown.Rendered("<p>$text</p>", false, false, false, emptyList()))
@@ -180,7 +189,7 @@ class TextEditorViewModelTest {
     fun aJsonFile_isChecked_whenTypingPauses_andMarkdownAndTextAreNot() {
         val asked = mutableListOf<Pair<String, String>>()
         val file = File(dir, "data.json").apply { writeText("{\"a\": }") }
-        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        val vm = newViewModel()
         vm.check = { format, text ->
             asked += format to text
             val error = text.indexOf('}')
@@ -200,6 +209,22 @@ class TextEditorViewModelTest {
     }
 
     @Test
+    fun markdownSource_isColouredFromItsSpans_readAgainAfterAnEdit_andPlainTextIsNot() {
+        val file = File(dir, "doc.md").apply { writeText("# T\n") }
+        val vm = newViewModel()
+        vm.render = { _, _ -> KernkraftMarkdown.Result.EngineMissing }
+        vm.spans = { text -> listOf(KernkraftMarkdown.SourceSpan(0, text.length, "heading")) }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.MARKDOWN)
+        waitFor { vm.sourceSpans.isNotEmpty() }
+        assertEquals(listOf(KernkraftMarkdown.SourceSpan(0, 4, "heading")), vm.sourceSpans)
+        vm.state.edit { replace(3, 3, "itle") }
+        Snapshot.sendApplyNotifications()
+        waitFor { vm.sourceSpans.single().end == 8 }
+        val (plain, _) = open("notes.txt", "# T\n".toByteArray(), DocumentFormat.TEXT)
+        assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), plain.sourceSpans)
+    }
+
+    @Test
     fun formats_comeFromTheFileName() {
         assertEquals("json", TextEditorViewModel.syntaxFormatOf("a.JSON"))
         assertEquals("toml", TextEditorViewModel.syntaxFormatOf("Cargo.toml"))
@@ -212,7 +237,7 @@ class TextEditorViewModelTest {
 
     @Test
     fun missingFile_reportsAnError() {
-        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        val vm = newViewModel()
         vm.start(Uri.fromFile(File(dir, "absent.md").absoluteFile).toString(), DocumentFormat.MARKDOWN)
         waitFor { !vm.loading }
         assertNotNull(vm.error)

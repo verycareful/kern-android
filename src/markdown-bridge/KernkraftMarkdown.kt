@@ -10,7 +10,8 @@ import java.io.File
  * Kotlin side of kernkraft's Markdown, in the same `libkernkraft_jni.so` as the PDF engine
  * (see README.md in this folder). [render] turns a document into the body of the preview page
  * that kernkraft's bundle shows, Kern Desktop's page too, so both apps show one rendering.
- * [check] finds the syntax errors of JSON, TOML, YAML and XML text, as Kern Desktop does.
+ * [check] finds the syntax errors of JSON, TOML, YAML and XML text, as Kern Desktop does, and
+ * [sourceSpans] finds the Markdown syntax the editor colours, with the preview's own parser.
  *
  * Each `nativeXxx` declaration is bound by name to the
  * `Java_dev_kern_markdownbridge_KernkraftMarkdown_nativeXxx` export: one JSON request in, one
@@ -137,6 +138,35 @@ object KernkraftMarkdown {
         )
     }.getOrElse { Check.Failed(UNREADABLE, it.message ?: it.javaClass.simpleName) }
 
+    /**
+     * A stretch of Markdown syntax in a source, chars [start] to [end] (UTF-16, as a String
+     * counts), for the editor's colours: [kind] is `heading`, `strong`, `emphasis`,
+     * `strikethrough`, `code`, `code_block`, `quote`, `list_marker`, `link`, `image`, `url`,
+     * `rule`, `math`, `html` or `front_matter`, or another name a later kernkraft adds.
+     */
+    data class SourceSpan(val start: Int, val end: Int, val kind: String)
+
+    /**
+     * The syntax of [source] as the preview's own parser reads it, in source order; none when
+     * the library is missing or the answer cannot be read, which leaves the text uncoloured.
+     */
+    fun sourceSpans(source: String): List<SourceSpan> {
+        if (!available) return emptyList()
+        val request = JSONObject().put("source", source)
+        val answer = runCatching { nativeSourceSpans(request.toString()) }.getOrElse { return emptyList() }
+        return parseSpans(answer)
+    }
+
+    internal fun parseSpans(answer: String): List<SourceSpan> = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) return emptyList()
+        val list = json.getJSONArray("spans")
+        (0 until list.length()).map { i ->
+            val span = list.getJSONObject(i)
+            SourceSpan(span.getInt("start"), span.getInt("end"), span.getString("kind"))
+        }
+    }.getOrElse { emptyList() }
+
     /** The kind of a failure that is the answer's own: it could not be read. */
     internal const val UNREADABLE = "unreadable"
 
@@ -145,4 +175,6 @@ object KernkraftMarkdown {
     @JvmStatic private external fun nativeRender(request: String): String
 
     @JvmStatic private external fun nativeSyntaxCheck(request: String): String
+
+    @JvmStatic private external fun nativeSourceSpans(request: String): String
 }

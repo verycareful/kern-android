@@ -91,4 +91,22 @@ class KernkraftMarkdownTest {
     fun a_check_without_the_engine_says_so() {
         assertEquals(KernkraftMarkdown.Check.EngineMissing, KernkraftMarkdown.check("json", "{"))
     }
+
+    @Test
+    fun a_spans_answer_gives_each_stretch_of_syntax() {
+        assertEquals(
+            listOf(KernkraftMarkdown.SourceSpan(0, 3, "heading"), KernkraftMarkdown.SourceSpan(4, 9, "strong")),
+            KernkraftMarkdown.parseSpans(
+                """{"ok":true,"spans":[{"start":0,"end":3,"kind":"heading"},{"start":4,"end":9,"kind":"strong"}]}""",
+            ),
+        )
+    }
+
+    @Test
+    fun a_spans_failure_or_a_malformed_answer_leaves_the_text_plain() {
+        for (answer in listOf("not json", """{"ok":false,"kind":"Panic"}""", """{"ok":true,"spans":[{"start":1}]}""")) {
+            assertEquals(answer, emptyList<KernkraftMarkdown.SourceSpan>(), KernkraftMarkdown.parseSpans(answer))
+        }
+        assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), KernkraftMarkdown.sourceSpans("# T"))
+    }
 }

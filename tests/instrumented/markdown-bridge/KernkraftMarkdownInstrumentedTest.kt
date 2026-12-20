@@ -59,4 +59,11 @@ class KernkraftMarkdownInstrumentedTest {
         assertTrue(errors.single().message.isNotEmpty())
         assertEquals(KernkraftMarkdown.Check.Ok(emptyList()), KernkraftMarkdown.check("toml", "a = 1\n"))
     }
+
+    @Test
+    fun spans_come_from_the_previews_parser() {
+        val spans = KernkraftMarkdown.sourceSpans("# Title\n\n**bold**\n")
+        assertTrue(spans.toString(), spans.any { it.kind == "heading" && it.start == 0 })
+        assertTrue(spans.toString(), spans.any { it.kind == "strong" && it.start == 9 && it.end == 17 })
+    }
 }

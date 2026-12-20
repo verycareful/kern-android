@@ -319,18 +319,22 @@ private fun SourceToolbar(vm: TextEditorViewModel) {
 private const val MATCH_VIEWPORT_FRACTION = 0.3f
 
 /**
- * Colours the Markdown syntax in the source (see [MarkdownHighlighter]) and paints the
+ * Colours the Markdown syntax in the source (found by kernkraft, see [SourceColours]) and paints the
  * find matches over it.
  */
 private fun sourceHighlighting(vm: TextEditorViewModel, colors: KernColorScheme): OutputTransformation {
-    val styles = MarkdownHighlighter.Kind.entries.associateWith { it.style(colors) }
+    val styles = SourceColours(colors)
     val matchStyle = FindHighlight.matchStyle(colors)
     val currentStyle = FindHighlight.currentStyle(colors)
     val errorStyle = SpanStyle(textDecoration = TextDecoration.Underline, background = colors.danger.copy(alpha = ERROR_MARK_ALPHA))
     return OutputTransformation {
         if (vm.markdown) {
-            for (span in MarkdownHighlighter.spans(asCharSequence())) {
-                addStyle(styles.getValue(span.kind), span.start, span.end)
+            // Read off the main thread, so for a moment after a change they may be for the
+            // text before it: each is kept inside the text as it is now.
+            for (span in vm.sourceSpans) {
+                val style = styles.of(span.kind) ?: continue
+                val end = span.end.coerceAtMost(length)
+                if (span.start < end) addStyle(style, span.start, end)
             }
         }
         for (error in vm.syntaxErrors) {
@@ -347,17 +351,30 @@ private fun sourceHighlighting(vm: TextEditorViewModel, colors: KernColorScheme)
     }
 }
 
-private fun MarkdownHighlighter.Kind.style(colors: KernColorScheme): SpanStyle = when (this) {
-    MarkdownHighlighter.Kind.HEADING -> SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)
-    MarkdownHighlighter.Kind.STRONG -> SpanStyle(fontWeight = FontWeight.Bold)
-    MarkdownHighlighter.Kind.EMPHASIS -> SpanStyle(fontStyle = FontStyle.Italic)
-    MarkdownHighlighter.Kind.STRIKE -> SpanStyle(textDecoration = TextDecoration.LineThrough)
-    MarkdownHighlighter.Kind.CODE, MarkdownHighlighter.Kind.CODE_BLOCK -> SpanStyle(color = colors.textMid, background = colors.sunken)
-    MarkdownHighlighter.Kind.QUOTE -> SpanStyle(color = colors.textMid, fontStyle = FontStyle.Italic)
-    MarkdownHighlighter.Kind.LIST_MARKER, MarkdownHighlighter.Kind.RULE -> SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
-    MarkdownHighlighter.Kind.LINK, MarkdownHighlighter.Kind.URL -> SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
-    MarkdownHighlighter.Kind.MATH -> SpanStyle(color = colors.textMid)
-    MarkdownHighlighter.Kind.HTML -> SpanStyle(color = colors.textDim)
+/** The editor's colour for each kind of Markdown syntax kernkraft finds; none for a kind this version does not know. */
+private class SourceColours(colors: KernColorScheme) {
+    private val code = SpanStyle(color = colors.textMid, background = colors.sunken)
+    private val marker = SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
+    private val link = SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
+    private val byKind = mapOf(
+        "heading" to SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold),
+        "strong" to SpanStyle(fontWeight = FontWeight.Bold),
+        "emphasis" to SpanStyle(fontStyle = FontStyle.Italic),
+        "strikethrough" to SpanStyle(textDecoration = TextDecoration.LineThrough),
+        "code" to code,
+        "code_block" to code,
+        "front_matter" to code,
+        "quote" to SpanStyle(color = colors.textMid, fontStyle = FontStyle.Italic),
+        "list_marker" to marker,
+        "rule" to marker,
+        "link" to link,
+        "image" to link,
+        "url" to link,
+        "math" to SpanStyle(color = colors.textMid),
+        "html" to SpanStyle(color = colors.textDim),
+    )
+
+    fun of(kind: String): SpanStyle? = byKind[kind]
 }
 
 /**
