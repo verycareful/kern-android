@@ -68,8 +68,14 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      # tests/editors and tests/shared are plain JVM tests, so the native PDF
-      # bridge is deliberately not built here - it would only slow the job down.
+      # The tests read the preview bundle, which comes from kernkraft. The
+      # native library is deliberately not built here: the JVM tests do not
+      # load it, and it would only slow the job down.
+      - name: Copy the Markdown preview bundle
+        uses: ./.github/actions/build-pdf-bridge
+        with:
+          native: 'false'
+
       - name: Run JVM unit tests
         run: gradle testDebugUnitTest --no-daemon --stacktrace
 
@@ -102,6 +108,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+
+      # The build reads the preview bundle and its licence texts.
+      - name: Copy the Markdown preview bundle
+        uses: ./.github/actions/build-pdf-bridge
+        with:
+          native: 'false'
 
       # Applies config/lint.xml, which treats any network API use as an error.
       - name: Run Android Lint

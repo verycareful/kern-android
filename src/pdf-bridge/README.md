@@ -41,6 +41,28 @@ cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o /path/to/kern-android/jniLibs
     build --release -p kernkraft-jni --locked
 ```
 
+The same action copies kernkraft's Markdown preview bundle
+(`crates/kernkraft-markdown/preview/`) into `assets/preview/`, and the licence texts of
+KaTeX, Mermaid and highlight.js into `licenses/preview/` (the fonts' and elkjs's are in
+`licenses/fonts/` and `licenses/common/`). Both folders are gitignored, and every build
+needs them, since the notices read the licence texts. Jobs that only test or lint run the
+action with `native: 'false'`, which copies the bundle and builds nothing. Locally, from
+the same kernkraft checkout:
+
+```
+src=crates/kernkraft-markdown/preview
+dest=/path/to/kern-android
+for entry in "$src"/*; do
+  case "$(basename "$entry")" in
+    node_modules|package.json|package-lock.json|preview.test.mjs|README.md|LICENSES) ;;
+    *) cp -R "$entry" "$dest/assets/preview/" ;;
+  esac
+done
+for text in KaTeX-MIT.txt Mermaid-MIT.txt Mermaid-bundle-NOTICES.txt highlight.js-BSD-3-Clause.txt; do
+  cp "$src/LICENSES/$text" "$dest/licenses/preview/"
+done
+```
+
 `-o .../jniLibs` writes `jniLibs/<abi>/libkernkraft_jni.so`, the layout Gradle reads
 (`jniLibs.srcDirs` in `build.gradle.kts`, with matching `abiFilters`). The 64-bit
 libraries are aligned to 16 KB pages. When the file is absent,
