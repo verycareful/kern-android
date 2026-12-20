@@ -25,8 +25,10 @@ to show the pages of a file kernkraft cannot open.
 ## Building the .so
 
 `libkernkraft_jni.so` is not checked in (`jniLibs/` is gitignored). CI builds it with
-`.github/actions/build-pdf-bridge`, from the kernkraft release tag pinned in that action's
-`kernkraft-ref` input (fetched as a tag, so a branch of the same name is never built). To build it locally you need Rust with the Android targets,
+`.github/actions/build-pdf-bridge`, from the kernkraft release tag or commit pinned in that
+action's `kernkraft-ref` input (a full commit hash is fetched as that commit, anything else as
+a tag, so a branch of the same name is never built). To build it locally you need Rust with
+the Android targets,
 `cargo-ndk` and an Android NDK:
 
 ```
@@ -34,7 +36,7 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 export ANDROID_NDK_HOME=/path/to/Android/Sdk/ndk/<version>
 
-# from a kernkraft checkout at the tag the action pins
+# from a kernkraft checkout at the tag or commit the action pins
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o /path/to/kern-android/jniLibs \
     build --release -p kernkraft-jni --locked
 ```
