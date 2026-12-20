@@ -633,6 +633,8 @@
     <string name="epub_next_chapter">Naslednje poglavje</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Slika ni na voljo brez povezave</string>
+    <string name="md_preview_engine_missing">Pogon Markdown ni vključen v to različico.</string>
+    <string name="md_preview_failed">Pogon Markdown je odpovedal: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Privzeta pisava</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

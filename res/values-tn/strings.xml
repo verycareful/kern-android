@@ -590,6 +590,8 @@
     <string name="epub_next_chapter">Kgaolo e e latelang</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Seswantsho ga se yo ntle le inthanete</string>
+    <string name="md_preview_engine_missing">Enjene ya Markdown ga e a tsenngwa mo kakgelong eno.</string>
+    <string name="md_preview_failed">Enjene ya Markdown e paletswe: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonto e e tlwaelegileng</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

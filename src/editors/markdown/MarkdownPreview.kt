@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.view.ContextThemeWrapper
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -29,18 +30,24 @@ import dev.kern.shared.ui.FastScrollTarget
 import dev.kern.shared.ui.OpenLinkDialog
 import java.io.ByteArrayInputStream
 import dev.kern.R
+import dev.kern.markdownbridge.KernkraftMarkdown
 import androidx.compose.ui.res.stringResource
 
 /**
- * Shows a rendered Markdown page in a WebView.
+ * Shows a Markdown render in kernkraft's preview page, in a WebView.
  *
- * The WebView may run JavaScript (the bundled KaTeX, highlight.js and Mermaid),
- * but it has no file or content access, so it can load only the page Kern hands
- * it and the bundled assets. Requests for anything outside the asset folder get
- * an empty answer here, before reaching the network. Tapping a web, mail or phone
- * link asks first, showing the whole address, then opens it in the app the system
- * picks; links inside the page are handled by the page itself. [onScroll] is called as the page scrolls, and the
- * end edge carries a fast scroll bar in [hue].
+ * The page is loaded once and each new [result] is handed to it, so typing and
+ * switching back to the preview does not reload KaTeX, highlight.js or Mermaid. A
+ * build without the native library, or a render that failed, shows a note in place
+ * of the document. The WebView may run JavaScript (the bundled scripts), but it has
+ * no file or content access, so it can load only the page Kern hands it and the
+ * bundled assets. Requests for anything outside the asset folder get an empty
+ * answer here, before reaching the network. The page never follows a link: a tapped
+ * web, mail or phone link asks first, showing the whole address, then opens it in
+ * the app the system picks; a link to a heading is scrolled to by the page.
+ * [onPageProblems] gets the maths and diagrams that failed in each body shown.
+ * [onScroll] is called as the page scrolls, and the end edge carries a fast scroll
+ * bar in [hue].
  *
  * Find uses the WebView's own search, which is literal and ignores case: [findQuery]
  * is searched (empty clears it), [findCurrent] is the match to show, and
@@ -48,7 +55,7 @@ import androidx.compose.ui.res.stringResource
  */
 @Composable
 fun MarkdownPreview(
-    rendered: MarkdownRenderer.Rendered,
+    result: KernkraftMarkdown.Result,
     colors: KernColorScheme,
     hue: Color,
     modifier: Modifier = Modifier,
@@ -56,14 +63,20 @@ fun MarkdownPreview(
     findQuery: String = "",
     findCurrent: Int = 0,
     onFindResult: (current: Int, total: Int) -> Unit = { _, _ -> },
+    onPageProblems: (List<KernkraftMarkdown.Problem>) -> Unit = {},
 ) {
     val currentOnFindResult by rememberUpdatedState(onFindResult)
+    val currentOnPageProblems by rememberUpdatedState(onPageProblems)
     var pendingLink by remember { mutableStateOf<String?>(null) }
     pendingLink?.let { OpenLinkDialog(it, onDismiss = { pendingLink = null }) }
     val currentOnScroll by rememberUpdatedState(onScroll)
     val theme = remember(colors) { colors.toPreviewTheme() }
     val imageMissingLabel = stringResource(R.string.md_image_offline)
-    val page = remember(rendered, theme, imageMissingLabel) { MarkdownPage.build(rendered, theme, imageMissingLabel) }
+    val engineMissing = stringResource(R.string.md_preview_engine_missing)
+    val failedFormat = stringResource(R.string.md_preview_failed)
+    val content = remember(result, engineMissing, failedFormat) {
+        MarkdownPage.content(result, engineMissing) { failedFormat.format(it) }
+    }
     val background = colors.bg.toArgb()
     val scrollTarget = remember { WebViewScrollTarget() }
     FastScrollBox(scrollTarget, hue, modifier) {
@@ -81,15 +94,24 @@ fun MarkdownPreview(
                             currentOnScroll()
                         }
                         this.onFindResult = { current, total -> currentOnFindResult(current, total) }
-                        onExternalLink = { pendingLink = it }
+                        onEvent = { event ->
+                            when (event) {
+                                is MarkdownPage.Event.Link ->
+                                    if (ExternalLinks.isOpenable(event.href)) pendingLink = event.href
+                                is MarkdownPage.Event.Problems -> {
+                                    refind()
+                                    currentOnPageProblems(event.problems)
+                                }
+                            }
+                        }
+                        // Every build copies the bundle in (its licence texts are read
+                        // for the notices); an empty page is all a build without it gets.
+                        load(runCatching { context.assets.open(MarkdownPage.TEMPLATE_ASSET).bufferedReader().use { it.readText() } }.getOrDefault(""))
                     }
                 },
                 update = { view ->
                     view.setBackgroundColor(background)
-                    if (view.tag != page) {
-                        view.tag = page
-                        view.loadDataWithBaseURL(MarkdownPage.BASE_URL, page, "text/html", "utf-8", null)
-                    }
+                    view.present(content, theme, imageMissingLabel)
                     view.find(findQuery, findCurrent)
                 },
                 onRelease = {
@@ -119,8 +141,58 @@ private class PreviewWebView(context: Context) : WebView(context) {
         webViewClient = PreviewClient()
     }
 
-    /** Called with a web, mail or phone link the reader tapped; the host confirms before opening it. */
-    var onExternalLink: (String) -> Unit = {}
+    /** Called on the main thread with each event of the page. */
+    var onEvent: (MarkdownPage.Event) -> Unit = {}
+
+    private var ready = false
+    private var shown: MarkdownPage.Content? = null
+    private var shownTheme: MarkdownPage.Theme? = null
+    private var shownLabel: String? = null
+    private var wanted: Triple<MarkdownPage.Content, MarkdownPage.Theme, String>? = null
+
+    init {
+        // The page's own script posts its events here; no script the Markdown
+        // carries can run, by the page's content policy.
+        addJavascriptInterface(
+            object {
+                @JavascriptInterface
+                fun post(json: String) {
+                    val event = MarkdownPage.parseEvent(json) ?: return
+                    this@PreviewWebView.post { onEvent(event) }
+                }
+            },
+            MarkdownPage.HOST_NAME,
+        )
+    }
+
+    fun load(template: String) {
+        loadDataWithBaseURL(MarkdownPage.BASE_URL, MarkdownPage.document(template), "text/html", "utf-8", null)
+    }
+
+    /** Called when the page has loaded: it listens, and shows what was asked for meanwhile. */
+    fun onPageReady() {
+        ready = true
+        evaluateJavascript(MarkdownPage.LISTEN, null)
+        wanted?.let { (content, theme, label) -> present(content, theme, label) }
+    }
+
+    /** Shows [content] in [theme], sending the page only what changed since the last call. */
+    fun present(content: MarkdownPage.Content, theme: MarkdownPage.Theme, imageMissingLabel: String) {
+        wanted = Triple(content, theme, imageMissingLabel)
+        if (!ready) return
+        if (imageMissingLabel != shownLabel) {
+            shownLabel = imageMissingLabel
+            evaluateJavascript(MarkdownPage.setStrings(imageMissingLabel), null)
+        }
+        if (theme != shownTheme) {
+            shownTheme = theme
+            evaluateJavascript(MarkdownPage.setTheme(theme), null)
+        }
+        if (content != shown) {
+            shown = content
+            evaluateJavascript(MarkdownPage.show(content), null)
+        }
+    }
 
     /** Pixels the page can scroll: its full height less the part on screen. */
     val maxScrollY: Int get() = (computeVerticalScrollRange() - computeVerticalScrollExtent()).coerceAtLeast(0)
@@ -164,7 +236,7 @@ private class PreviewWebView(context: Context) : WebView(context) {
         active = current
     }
 
-    /** A reloaded page has lost its matches; search it again once it has loaded. */
+    /** A new body has lost the matches; search it again once it is shown. */
     fun refind() {
         if (query.isNotEmpty()) findAllAsync(query)
     }
@@ -202,14 +274,11 @@ private class WebViewScrollTarget : FastScrollTarget {
 
 private class PreviewClient : WebViewClient() {
 
-    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-        val url = request.url.toString()
-        if (ExternalLinks.isOpenable(url)) (view as? PreviewWebView)?.onExternalLink?.invoke(url)
-        return true
-    }
+    // The page follows no link itself; whatever navigation is left stays put.
+    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
     override fun onPageFinished(view: WebView, url: String?) {
-        (view as? PreviewWebView)?.refind()
+        (view as? PreviewWebView)?.onPageReady()
     }
 
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {

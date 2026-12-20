@@ -589,6 +589,8 @@
     <string name="epub_next_chapter">Следваща глава</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Изображението не е налично офлайн</string>
+    <string name="md_preview_engine_missing">Markdown механизмът не е включен в тази версия.</string>
+    <string name="md_preview_failed">Markdown механизмът даде грешка: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Шрифт по подразбиране</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -12,9 +12,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import dev.kern.editors.markdown.EmojiTable
-import dev.kern.editors.markdown.FileImageResolver
-import dev.kern.editors.markdown.MarkdownRenderer
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.find.FindMessages
 import dev.kern.shared.find.FindSearch
@@ -33,6 +30,8 @@ import dev.kern.i18n.uiText
 import dev.kern.i18n.UiTextException
 import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiReasonOrNull
+import dev.kern.markdownbridge.KernkraftMarkdown
+import java.io.File
 
 /**
  * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
@@ -61,7 +60,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var mode by mutableStateOf(Mode.EDIT)
         private set
-    var preview by mutableStateOf<MarkdownRenderer.Rendered?>(null)
+    var preview by mutableStateOf<KernkraftMarkdown.Result?>(null)
         private set
 
     private var savedText by mutableStateOf("")
@@ -134,9 +133,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private var document: TextDocument? = null
     private var uri: Uri? = null
     private var started = false
-    private var renderer: MarkdownRenderer? = null
-    private var imageResolver: MarkdownRenderer.ImageResolver? = null
     private var renderJob: Job? = null
+
+    /** Renders Markdown beside its folder; kernkraft's, replaced in tests on the JVM, where the library is absent. */
+    internal var render: (text: String, folder: File?) -> KernkraftMarkdown.Result = KernkraftMarkdown::render
     private var renderedText: String? = null
 
     /** Loads the document once for the URI in an editor route argument (safe to call on recomposition). */
@@ -200,13 +200,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val text = state.text.toString()
         if (text == renderedText && preview != null) return
         renderJob?.cancel()
-        val ctx = getApplication<Application>()
+        val folder = uri?.let(DocumentIo::localFile)?.parentFile
         renderJob = viewModelScope.launch {
-            val rendered = withContext(Dispatchers.Default) {
-                val r = renderer ?: MarkdownRenderer(loadEmoji(ctx)).also { renderer = it }
-                val images = imageResolver ?: resolverFor(uri).also { imageResolver = it }
-                r.render(text, images)
-            }
+            // Local images are read from the document's folder, so off the main thread.
+            val rendered = withContext(Dispatchers.IO) { render(text, folder) }
             renderedText = text
             preview = rendered
         }
@@ -253,15 +250,6 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     companion object {
         /** Large enough for any hand-written document; beyond it a phone text field becomes unusable. */
         const val MAX_FILE_BYTES = 8 * 1024 * 1024
-
-        @Volatile private var emojiCache: Map<String, String>? = null
-
-        private fun loadEmoji(app: Application): Map<String, String> = emojiCache ?: runCatching {
-            app.assets.open(EmojiTable.ASSET_PATH).use(EmojiTable::parse)
-        }.getOrDefault(emptyMap()).also { emojiCache = it }
-
-        private fun resolverFor(uri: Uri?): MarkdownRenderer.ImageResolver? =
-            uri?.let(DocumentIo::localFile)?.parentFile?.let(::FileImageResolver)
 
         /**
          * A file opened as plain text still gets the Markdown preview when its name

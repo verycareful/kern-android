@@ -22,6 +22,7 @@ import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
 import dev.kern.shared.find.settle
+import dev.kern.markdownbridge.KernkraftMarkdown
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -44,10 +45,20 @@ class TextEditorViewModelTest {
     private fun open(name: String, bytes: ByteArray, format: DocumentFormat): Pair<TextEditorViewModel, File> {
         val file = File(dir, name).apply { writeBytes(bytes) }
         val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.render = { text, folder ->
+            rendered += text to folder
+            KernkraftMarkdown.Result.Ok(KernkraftMarkdown.Rendered("<p>$text</p>", false, false, false, emptyList()))
+        }
         vm.start(Uri.fromFile(file.absoluteFile).toString(), format)
         waitFor { !vm.loading }
         return vm to file
     }
+
+    /** What each render was asked for: the text and the folder images are read from. */
+    private val rendered = mutableListOf<Pair<String, File?>>()
+
+    private val TextEditorViewModel.body: String?
+        get() = (preview as? KernkraftMarkdown.Result.Ok)?.rendered?.body
 
     /** Runs the main looper until [done] holds; the ViewModel's file work runs on background threads. */
     private fun waitFor(done: () -> Boolean) {
@@ -75,7 +86,9 @@ class TextEditorViewModelTest {
         assertEquals("# Title\n\nBody\n", vm.state.text.toString())
         assertFalse(vm.dirty)
         waitFor { vm.preview != null }
-        assertTrue(vm.preview!!.body.contains("<h1 id=\"title\">Title</h1>"))
+        assertEquals("<p># Title\n\nBody\n</p>", vm.body)
+        assertEquals(listOf("# Title\n\nBody\n"), rendered.map { it.first })
+        assertEquals(dir.canonicalFile, rendered.single().second?.canonicalFile)
     }
 
     @Test
@@ -123,8 +136,8 @@ class TextEditorViewModelTest {
         vm.showEditor()
         vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
         vm.showPreview()
-        waitFor { vm.preview?.body?.contains("<h1") == true }
-        assertNotNull(vm.preview)
+        waitFor { vm.body == "<p># first</p>" }
+        assertEquals(listOf("first", "# first"), rendered.map { it.first })
     }
 
     @Test

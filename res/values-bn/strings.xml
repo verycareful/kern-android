@@ -589,6 +589,8 @@
     <string name="epub_next_chapter">পরের অধ্যায়</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">ছবিটি অফলাইনে পাওয়া যাবে না</string>
+    <string name="md_preview_engine_missing">এই বিল্ডে Markdown ইঞ্জিন নেই।</string>
+    <string name="md_preview_failed">Markdown ইঞ্জিন ব্যর্থ হয়েছে: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ডিফল্ট ফন্ট</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

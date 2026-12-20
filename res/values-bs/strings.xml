@@ -611,6 +611,8 @@
     <string name="epub_next_chapter">Sljedeće poglavlje</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Slika nije dostupna izvan mreže</string>
+    <string name="md_preview_engine_missing">Markdown mehanizam nije uključen u ovu verziju.</string>
+    <string name="md_preview_failed">Markdown mehanizam nije uspio: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Zadani font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

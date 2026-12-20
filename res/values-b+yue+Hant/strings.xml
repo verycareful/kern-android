@@ -567,6 +567,8 @@
     <string name="epub_next_chapter">下一章</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">離線時用唔到圖片</string>
+    <string name="md_preview_engine_missing">呢個版本冇包含 Markdown 引擎。</string>
+    <string name="md_preview_failed">Markdown 引擎失敗：%1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">預設字型</string>
     <string name="pdf_font_and_size">%1$s，%2$s</string>

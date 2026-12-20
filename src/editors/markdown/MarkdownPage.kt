@@ -1,19 +1,34 @@
 package dev.kern.editors.markdown
 
+import dev.kern.markdownbridge.KernkraftMarkdown
+import org.json.JSONArray
+import org.json.JSONObject
+
 /**
- * Wraps a rendered Markdown body in the full preview document.
+ * The preview page: kernkraft's `preview.html`, its script and stylesheet, KaTeX,
+ * highlight.js and Mermaid, copied into `assets/preview/` from kernkraft (see
+ * `src/pdf-bridge/README.md`). The page is loaded once with [BASE_URL] as its base,
+ * then driven through `window.kernPreview` with the calls built here.
  *
- * The page is loaded with [BASE_URL] as its base, so the bundled stylesheet and
- * scripts under `assets/preview/` resolve as plain relative paths. Its content
- * security policy allows scripts only from `file:` URLs; the WebView cannot read
- * the file system, which leaves the bundled assets as the only scripts that run.
- * Inline `<script>` blocks, `on*=` handlers and `javascript:` links written in the
- * Markdown are refused by the policy. Images are limited to `data:` URIs, which is
- * how [FileImageResolver] delivers local pictures; anything else shows the page's
- * placeholder, so the preview makes no network requests.
+ * [document] adds Kern's content security policy to the template: scripts only from
+ * `file:` URLs, which the WebView cannot read beyond the bundled assets, so a
+ * `<script>`, an `on*=` handler or a `javascript:` link written in the Markdown never
+ * runs. Images are limited to `data:` URIs, which is how kernkraft delivers local
+ * pictures; anything else gets the page's labelled placeholder, so the preview makes
+ * no network requests.
  */
 object MarkdownPage {
     const val BASE_URL = "file:///android_asset/preview/"
+
+    /** The template's path inside the app's assets. */
+    const val TEMPLATE_ASSET = "preview/preview.html"
+
+    /** The name the page's events are posted to. */
+    const val HOST_NAME = "KernPreviewHost"
+
+    /** Hands every event of the page to [HOST_NAME]. */
+    const val LISTEN =
+        "window.kernPreview.onEvent(function (e) { window.$HOST_NAME.post(JSON.stringify(e)); });"
 
     private const val CONTENT_POLICY =
         "default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; " +
@@ -30,35 +45,88 @@ object MarkdownPage {
         val accent: String,
     )
 
-    fun build(rendered: MarkdownRenderer.Rendered, theme: Theme, imageMissingLabel: String): String = buildString {
-        append("<!DOCTYPE html>\n<html data-theme=\"")
-        append(if (theme.dark) "dark" else "light")
-        append("\" data-image-missing=\"").append(escapeAttribute(imageMissingLabel))
-        append("\"><head><meta charset=\"utf-8\">")
-        append("<meta http-equiv=\"Content-Security-Policy\" content=\"").append(CONTENT_POLICY).append("\">")
-        append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
-        append("<link rel=\"stylesheet\" href=\"preview.css\">")
-        if (rendered.hasMath) append("<link rel=\"stylesheet\" href=\"katex/katex.min.css\">")
-        if (rendered.hasCode) {
-            val sheet = if (theme.dark) "github-dark.min.css" else "github.min.css"
-            append("<link rel=\"stylesheet\" href=\"highlight/").append(sheet).append("\">")
-        }
-        append("<style>:root{")
-        append("--bg:").append(theme.background).append(';')
-        append("--text:").append(theme.text).append(';')
-        append("--muted:").append(theme.muted).append(';')
-        append("--border:").append(theme.border).append(';')
-        append("--surface:").append(theme.surface).append(';')
-        append("--accent:").append(theme.accent).append(';')
-        append("}</style></head><body><article class=\"markdown-body\">\n")
-        append(rendered.body)
-        append("\n</article>")
-        if (rendered.hasMath) append("<script src=\"katex/katex.min.js\"></script>")
-        if (rendered.hasCode) append("<script src=\"highlight/highlight.min.js\"></script>")
-        if (rendered.hasMermaid) append("<script src=\"mermaid/mermaid.min.js\"></script>")
-        append("<script src=\"preview.js\"></script></body></html>")
+    /** What the page shows: a body from kernkraft and the libraries it needs. */
+    data class Content(val body: String, val hasMath: Boolean, val hasCode: Boolean, val hasMermaid: Boolean)
+
+    /** An event the page sent: a tapped link, or the maths and diagrams that failed in the body just shown. */
+    sealed interface Event {
+        data class Link(val href: String) : Event
+        data class Problems(val problems: List<KernkraftMarkdown.Problem>) : Event
     }
 
-    private fun escapeAttribute(text: String): String =
+    /** [template] with the content policy as the first thing in its head. */
+    fun document(template: String): String {
+        val meta = "<meta http-equiv=\"Content-Security-Policy\" content=\"$CONTENT_POLICY\">"
+        val head = Regex("<head(\\s[^>]*)?>", RegexOption.IGNORE_CASE).find(template)
+            ?: return "<!DOCTYPE html><html><head>$meta</head><body></body></html>"
+        val at = head.range.last + 1
+        return template.substring(0, at) + meta + template.substring(at)
+    }
+
+    /**
+     * What to show for a render: its body, or for a build without the library or a
+     * render that failed, a note in place of the document. The caller words the notes
+     * in the app's language.
+     */
+    fun content(result: KernkraftMarkdown.Result, engineMissing: String, failed: (message: String) -> String): Content =
+        when (result) {
+            is KernkraftMarkdown.Result.Ok ->
+                result.rendered.let { Content(it.body, it.hasMath, it.hasCode, it.hasMermaid) }
+            KernkraftMarkdown.Result.EngineMissing -> note(engineMissing)
+            is KernkraftMarkdown.Result.Failed -> note(failed(result.message))
+        }
+
+    private fun note(text: String) =
+        Content("<p class=\"kern-note\">${escape(text)}</p>", hasMath = false, hasCode = false, hasMermaid = false)
+
+    fun setStrings(imageMissing: String): String =
+        call("setStrings", JSONObject().put("imageMissing", imageMissing))
+
+    fun setTheme(theme: Theme): String = call(
+        "setTheme",
+        JSONObject()
+            .put("dark", theme.dark)
+            .put("background", theme.background)
+            .put("text", theme.text)
+            .put("muted", theme.muted)
+            .put("border", theme.border)
+            .put("surface", theme.surface)
+            .put("accent", theme.accent),
+    )
+
+    fun show(content: Content): String = call(
+        "show",
+        JSONObject()
+            .put("body", content.body)
+            .put("hasMath", content.hasMath)
+            .put("hasCode", content.hasCode)
+            .put("hasMermaid", content.hasMermaid),
+    )
+
+    /** One event the page posted, or null for one Kern does not use or cannot read. */
+    fun parseEvent(json: String): Event? = runCatching {
+        val event = JSONObject(json)
+        when (event.optString("type")) {
+            "link" -> Event.Link(event.optString("href"))
+            "problems" -> Event.Problems(problems(event.optJSONArray("problems") ?: JSONArray()))
+            else -> null
+        }
+    }.getOrNull()
+
+    private fun problems(list: JSONArray): List<KernkraftMarkdown.Problem> = (0 until list.length()).mapNotNull { i ->
+        val entry = list.optJSONObject(i) ?: return@mapNotNull null
+        val lines = entry.optJSONArray("lines")
+        val first = lines?.optInt(0, 0) ?: 0
+        val last = lines?.optInt(1, first) ?: first
+        if (first < 1 || last < first) return@mapNotNull null
+        KernkraftMarkdown.Problem(first..last, entry.optString("kind"), entry.optString("message"))
+    }
+
+    /** A call of the page's [method] with [argument], as a script for `evaluateJavascript`. */
+    private fun call(method: String, argument: JSONObject): String =
+        // JSONObject writes `/` as `\/`, so a `</script>` in a value stays text.
+        "window.kernPreview.$method($argument);"
+
+    private fun escape(text: String): String =
         text.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 }

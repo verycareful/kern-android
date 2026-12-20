@@ -572,6 +572,8 @@
     <string name="epub_next_chapter">Next chapter</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">A image a diak el ngar offline</string>
+    <string name="md_preview_engine_missing">A Markdown engine a diak el ngar er tia a build.</string>
+    <string name="md_preview_failed">A Markdown engine a diak el mla: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

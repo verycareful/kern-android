@@ -589,6 +589,8 @@
     <string name="epub_next_chapter">შემდეგი თავი</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">გამოსახულება ოფლაინ მიუწვდომელია</string>
+    <string name="md_preview_engine_missing">Markdown ძრავა ამ ვერსიაში არ შედის.</string>
+    <string name="md_preview_failed">Markdown ძრავა მწყობრიდან გამოვიდა: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f პტ</string>
     <string name="pdf_default_font">ნაგულისხმევი შრიფტი</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

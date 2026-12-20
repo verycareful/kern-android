@@ -655,6 +655,8 @@
     <string name="epub_next_chapter">An chéad chaibidil eile</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Níl an íomhá ar fáil as líne</string>
+    <string name="md_preview_engine_missing">Níl an t-inneall Markdown san áireamh sa tógáil seo.</string>
+    <string name="md_preview_failed">Theip ar an inneall Markdown: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Cló réamhshocraithe</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

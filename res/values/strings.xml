@@ -1182,6 +1182,10 @@
     <string name="epub_counter">%1$d / %2$d</string>
     <!-- Shown in the Markdown preview in place of a picture that is a web address, because the app never goes online. The picture description may follow after a colon. -->
     <string name="md_image_offline">Image not available offline</string>
+    <!-- Shown in the Markdown preview in place of the document when this build of the app has no Markdown engine. -->
+    <string name="md_preview_engine_missing">The Markdown engine is not bundled in this build.</string>
+    <!-- Shown in the Markdown preview in place of the document when the Markdown engine could not make it. %1$s is the engine's reason, often an English message. -->
+    <string name="md_preview_failed">The Markdown engine failed: %1$s</string>
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->

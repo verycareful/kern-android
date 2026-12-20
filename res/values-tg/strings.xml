@@ -567,6 +567,8 @@
     <string name="epub_next_chapter">Боби навбатӣ</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">Тасвир офлайн дастрас нест</string>
+    <string name="md_preview_engine_missing">Муҳаррики Markdown дар ин нусха дохил нест.</string>
+    <string name="md_preview_failed">Муҳаррики Markdown ноком шуд: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Шрифти пешфарз</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

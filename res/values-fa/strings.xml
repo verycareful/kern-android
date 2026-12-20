@@ -589,6 +589,8 @@
     <string name="epub_next_chapter">فصل بعدی</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">تصویر به‌صورت آفلاین در دسترس نیست</string>
+    <string name="md_preview_engine_missing">موتور Markdown در این ساخت گنجانده نشده است.</string>
+    <string name="md_preview_failed">موتور Markdown با شکست مواجه شد: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">قلم پیش‌فرض</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

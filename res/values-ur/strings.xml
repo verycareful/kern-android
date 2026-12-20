@@ -589,6 +589,8 @@
     <string name="epub_next_chapter">اگلا باب</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">تصویر آف لائن دستیاب نہیں</string>
+    <string name="md_preview_engine_missing">اس بلڈ میں Markdown انجن شامل نہیں۔</string>
+    <string name="md_preview_failed">Markdown انجن ناکام رہا: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ڈیفالٹ فونٹ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

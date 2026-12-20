@@ -590,6 +590,8 @@
     <string name="epub_next_chapter">ዝቕጽል ምዕራፍ</string>
     <string name="epub_counter">%1$d / %2$d</string>
     <string name="md_image_offline">ስእሊ ብዘይ መርበብ ኣይርከብን</string>
+    <string name="md_preview_engine_missing">ሞተር Markdown ኣብዚ ሕታም ኣይተሓዘን።</string>
+    <string name="md_preview_failed">ሞተር Markdown ፈሺሉ: %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ነባሪ ፎንት</string>
     <string name="pdf_font_and_size">%1$s፣ %2$s</string>
