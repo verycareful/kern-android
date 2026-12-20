@@ -122,10 +122,9 @@ fun TextEditorScreen(
                 Column(Modifier.fillMaxSize()) {
                     val format = vm.syntaxFormat
                     if (format != null && vm.syntaxErrors.isNotEmpty()) {
-                        val text = vm.state.text
                         ProblemNotice(
-                            vm.syntaxErrors.map { error ->
-                                SyntaxProblems.line(format, error, text) to { vm.goToOffset(error.from) }
+                            vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
+                                SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
                             },
                         )
                     }

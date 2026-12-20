@@ -12,7 +12,8 @@ class SyntaxProblemsTest {
     @Test
     fun anError_namesItsLine_theFormat_andTheMessage() {
         val text = "{\n  \"a\": ,\n}\n"
-        val line = SyntaxProblems.line("json", KernkraftMarkdown.SyntaxError(9, 10, "expected a value"), text)
+        val error = KernkraftMarkdown.SyntaxError(9, 10, "expected a value")
+        val line = SyntaxProblems.line("json", error, SyntaxProblems.lineOf(text, error.from))
         assertEquals(
             UiText.Res(
                 R.string.md_problem_line,
@@ -27,5 +28,12 @@ class SyntaxProblemsTest {
         assertEquals(1, SyntaxProblems.lineOf("abc", 0))
         assertEquals(2, SyntaxProblems.lineOf("a\nb", 2))
         assertEquals(3, SyntaxProblems.lineOf("a\nb\n", 99))
+    }
+
+    @Test
+    fun linesOfSeveralOffsets_matchEachOnItsOwn_inAnyOrder() {
+        val text = "a\nbb\n\nccc\n"
+        val offsets = listOf(9, 0, 3, 99, 5, 2)
+        assertEquals(offsets.map { SyntaxProblems.lineOf(text, it) }, SyntaxProblems.linesOf(text, offsets))
     }
 }

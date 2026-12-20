@@ -186,6 +186,40 @@ class TextEditorViewModelTest {
     }
 
     @Test
+    fun aSyntaxErrorsLine_isWorkedOutAgainstTheCheckedText() {
+        val file = File(dir, "data.json").apply { writeText("{\n\n  \"a\": \n}") }
+        val vm = newViewModel()
+        vm.check = { _, text ->
+            val error = text.indexOf('}')
+            KernkraftMarkdown.Check.Ok(listOf(KernkraftMarkdown.SyntaxError(error, error + 1, "expected a value")))
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.syntaxErrorLines.isNotEmpty() }
+        assertEquals(listOf(4), vm.syntaxErrorLines)
+    }
+
+    @Test
+    fun aCaretMove_aloneIsNotCheckedAgain() {
+        val file = File(dir, "data.json").apply { writeText("{\"a\": 1}") }
+        val vm = newViewModel()
+        var checks = 0
+        vm.check = { _, _ ->
+            checks++
+            KernkraftMarkdown.Check.Ok(emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { checks == 1 }
+        vm.state.edit { selection = androidx.compose.ui.text.TextRange(3) }
+        Snapshot.sendApplyNotifications()
+        val until = System.currentTimeMillis() + 1_500
+        while (System.currentTimeMillis() < until) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(POLL_MS))
+            Thread.sleep(POLL_MS)
+        }
+        assertEquals(1, checks)
+    }
+
+    @Test
     fun aJsonFile_isChecked_whenTypingPauses_andMarkdownAndTextAreNot() {
         val asked = mutableListOf<Pair<String, String>>()
         val file = File(dir, "data.json").apply { writeText("{\"a\": }") }
@@ -199,6 +233,7 @@ class TextEditorViewModelTest {
         waitFor { vm.syntaxErrors.isNotEmpty() }
         assertEquals("json", vm.syntaxFormat)
         assertEquals(listOf(KernkraftMarkdown.SyntaxError(6, 7, "expected a value")), vm.syntaxErrors)
+        assertEquals(listOf(1), vm.syntaxErrorLines)
         vm.state.edit { replace(6, 6, "1") }
         // Compose sends this as it draws; the test has no screen.
         Snapshot.sendApplyNotifications()

@@ -16,12 +16,29 @@ import dev.kern.markdownbridge.KernkraftMarkdown
  */
 object SyntaxProblems {
 
-    fun line(format: String, error: KernkraftMarkdown.SyntaxError, text: CharSequence): UiText =
+    /** [error], on [line] (counted from 1) of the text that was checked. */
+    fun line(format: String, error: KernkraftMarkdown.SyntaxError, line: Int): UiText =
         uiText(
             R.string.md_problem_line,
-            lineOf(text, error.from),
+            line,
             uiText(R.string.text_syntax_error, format.uppercase(), uiVerbatim(error.message)),
         )
+
+    /** The line (counted from 1) of each of [offsets] in [text], in one pass over it. */
+    fun linesOf(text: CharSequence, offsets: List<Int>): List<Int> {
+        val lines = IntArray(offsets.size)
+        var at = 0
+        var line = 1
+        for (i in offsets.indices.sortedBy { offsets[it] }) {
+            val end = offsets[i].coerceIn(0, text.length)
+            while (at < end) {
+                if (text[at] == '\n') line++
+                at++
+            }
+            lines[i] = line
+        }
+        return lines.toList()
+    }
 
     /** The line (counted from 1) that char [offset] of [text] is on. */
     fun lineOf(text: CharSequence, offset: Int): Int {

@@ -37,6 +37,8 @@ import java.io.File
 import dev.kern.editors.markdown.MarkdownProblems
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.snapshotFlow
 
 /**
@@ -95,14 +97,26 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** Checks the text as [format] now and again each time typing pauses. */
     private fun watchSyntax(format: String) {
         viewModelScope.launch {
-            snapshotFlow { state.text.toString() }
+            // The text is copied only once typing pauses, and off the main thread: the
+            // field's own value is immutable, so taking it here costs nothing.
+            snapshotFlow { state.text }
                 .debounce(SYNTAX_PAUSE_MS)
+                .map { text -> withContext(Dispatchers.Default) { text.toString() } }
+                .distinctUntilChanged()
                 .collectLatest { text ->
-                    val result = withContext(Dispatchers.Default) { check(format, text) }
-                    syntaxErrors = (result as? KernkraftMarkdown.Check.Ok)?.errors.orEmpty()
+                    val (errors, lines) = withContext(Dispatchers.Default) {
+                        val found = (check(format, text) as? KernkraftMarkdown.Check.Ok)?.errors.orEmpty()
+                        found to SyntaxProblems.linesOf(text, found.map { it.from })
+                    }
+                    syntaxErrors = errors
+                    syntaxErrorLines = lines
                 }
         }
     }
+
+    /** The line (counted from 1) of each of [syntaxErrors], in the text that was checked. */
+    var syntaxErrorLines by mutableStateOf<List<Int>>(emptyList())
+        private set
 
     /** The Markdown syntax of the text as last read, for the editor's colours; empty for other text. */
     var sourceSpans by mutableStateOf<List<KernkraftMarkdown.SourceSpan>>(emptyList())
@@ -111,9 +125,17 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** Reads the syntax again after each change, off the main thread; a file too large is left plain. */
     private fun watchSpans() {
         viewModelScope.launch {
-            snapshotFlow { state.text.toString() }
+            // A short pause lets fast typing skip parses that would be stale at once; a text
+            // too large is never copied.
+            snapshotFlow { state.text }
+                .debounce(SPANS_PAUSE_MS)
+                .map { text ->
+                    if (text.length > MAX_COLOURED_CHARS) null
+                    else withContext(Dispatchers.Default) { text.toString() }
+                }
+                .distinctUntilChanged()
                 .collectLatest { text ->
-                    sourceSpans = if (text.length > MAX_COLOURED_CHARS) emptyList()
+                    sourceSpans = if (text == null) emptyList()
                     else withContext(Dispatchers.Default) { spans(text) }
                 }
         }
@@ -348,6 +370,9 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
         /** How long typing pauses before the text is checked again. */
         private const val SYNTAX_PAUSE_MS = 600L
+
+        /** How long typing must pause before the Markdown colours are read again. */
+        private const val SPANS_PAUSE_MS = 75L
 
         /** The format a file is checked as, from the extension of [fileName]. */
         internal fun syntaxFormatOf(fileName: String): String? =
