@@ -17,7 +17,7 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | PDF editor | `src/editors/pdf/` | Compose PDF viewer and editor: pages, annotations, text |
 | EPUB reader | `src/editors/epub/` | jsoup-backed chapter text editing |
 | Text and Markdown editor | `src/editors/text/` | Raw source editor for `.md`, `.txt`, `.rst`, `.org`; Markdown toolbar and syntax colouring |
-| Markdown preview | `src/editors/markdown/` | commonmark-java renderer and the offline WebView preview |
+| Markdown preview | `src/editors/markdown/` | the offline WebView preview of kernkraft's page |
 | PDF bridge | `src/pdf-bridge/` | JNI bridge to the kernkraft PDF engine |
 | Languages | `src/i18n/` | Language registry, the app language, `UiText`, capitals and relative times |
 | Settings | `src/settings/` | Settings screen, language screen and its first-launch question, open source notices |
@@ -59,8 +59,8 @@ Android's own PDF renderer supplies the page count at open and page widths, and 
 
 The editor always works on the raw Markdown. Preview renders it in two steps:
 
-1. `MarkdownRenderer` parses the text with commonmark-java (CommonMark plus the GitHub extensions: tables, task lists, strikethrough, autolinks, footnotes, alerts, heading anchors, YAML front matter) and adds `$...$` / `$$...$$` maths, `math` and `mermaid` fences, and `:shortcode:` emoji. Images next to the file are inlined as `data:` URIs.
-2. `MarkdownPage` wraps the body in a page whose scripts and styles come from `assets/preview/` (KaTeX, Mermaid, highlight.js, `preview.js`, `preview.css`), loaded in a WebView with no file or content access.
+1. `KernkraftMarkdown` (`src/markdown-bridge/`) renders the text through kernkraft's native library: CommonMark plus the GitHub extensions (tables, task lists, strikethrough, autolinks, footnotes, alerts, heading anchors, YAML front matter), `$...$` / `$$...$$` maths, `math` and `mermaid` fences, and `:shortcode:` emoji. Images next to the file, in Markdown or in an HTML `img` tag, are inlined as `data:` URIs, and missing images, broken links and bad front matter come back as problems.
+2. `MarkdownPreview` loads kernkraft's `preview.html` once from `assets/preview/` (with KaTeX, Mermaid, highlight.js, `preview.js` and `preview.css`, copied from kernkraft at build time) in a WebView with no file or content access, and hands it each body through `window.kernPreview`. The page's own maths and diagram errors come back as problems too, and all of them are listed above the preview.
 
 The page's content security policy runs only the bundled scripts: script tags, event handlers and `javascript:` links written in a document are refused, and images other than `data:` URIs are not loaded, so the preview never reaches the network. Web, mail and phone links open in the app the system picks.
 
@@ -106,12 +106,10 @@ Settings > Notices shows the licence of everything in the app. A build task (`ge
 |---------|---------|---------|
 | Apache POI | xlsx, docx, pptx | Apache 2.0 |
 | OpenCSV | CSV parsing | Apache 2.0 |
-| jsoup | EPUB XHTML, Markdown image inlining | MIT |
-| commonmark-java | Markdown parsing and HTML rendering | BSD-2-Clause |
+| jsoup | EPUB XHTML | MIT |
 | KaTeX (bundled asset) | Maths in the Markdown preview | MIT |
 | Mermaid (bundled asset, built by `scripts/mermaid/build.mjs`) | Diagrams in the Markdown preview | MIT |
 | elkjs (inside the Mermaid bundle) | ELK diagram layout | GPL-3.0-or-later (offered with EPL-2.0) |
 | highlight.js (bundled asset) | Code colouring in the Markdown preview | BSD-3-Clause |
-| gemoji (bundled data) | Emoji shortcode list | MIT |
 | Jetpack Compose | UI | Apache 2.0 |
 | Kotlin Coroutines | Async file ops | Apache 2.0 |

@@ -272,8 +272,6 @@ class HardcodedStringsTest {
             "src/editors/epub/EpubText.kt" to "XHTML syntax, element names and regular expressions",
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",
             "src/editors/markdown/MarkdownPage.kt" to "HTML and CSS of the preview page",
-            "src/editors/markdown/MarkdownRenderer.kt" to "HTML produced for the preview",
-            "src/editors/markdown/MarkdownAssets.kt" to "asset names and encodings",
             "src/editors/text/MarkdownFormatting.kt" to "Markdown syntax and the placeholder text written into the document",
             "src/editors/text/MarkdownHighlighter.kt" to "regular expressions",
             "src/editors/pdf/SystemFonts.kt" to "system font folders",

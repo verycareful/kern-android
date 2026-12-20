@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 53
-        versionName = "0.2.1.13.6"
+        versionName = "0.2.1.13.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -128,7 +128,6 @@ dependencies {
     implementation(libs.poi.ooxml)
     implementation(libs.opencsv)
     implementation(libs.jsoup)
-    implementation(libs.bundles.commonmark)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     testImplementation(libs.junit)

@@ -61,9 +61,6 @@ test-results/
 
 # The Markdown preview bundle and its licence texts come from kernkraft
 # (crates/kernkraft-markdown/preview/), copied by .github/actions/build-pdf-bridge;
-# see src/pdf-bridge/README.md. emoji.tsv and the gemoji notice are this app's
-# until the Kotlin renderer goes.
-/assets/preview/*
-!/assets/preview/emoji.tsv
-/licenses/preview/*
-!/licenses/preview/gemoji-MIT.txt
+# see src/pdf-bridge/README.md.
+/assets/preview/
+/licenses/preview/

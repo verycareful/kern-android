@@ -14,7 +14,6 @@
 [![Apache POI](https://img.shields.io/badge/Apache%20POI-5.5.1-D22128?style=flat-square&logo=apache&logoColor=white)](https://poi.apache.org/)
 [![OpenCSV](https://img.shields.io/badge/OpenCSV-5.12.0-08427B?style=flat-square)](https://opencsv.sourceforge.net/)
 [![jsoup](https://img.shields.io/badge/jsoup-1.23.2-1D9BF0?style=flat-square)](https://jsoup.org/)
-[![commonmark-java](https://img.shields.io/badge/commonmark--java-0.30.1-000000?style=flat-square&logo=markdown&logoColor=white)](https://github.com/commonmark/commonmark-java)
 [![KaTeX](https://img.shields.io/badge/KaTeX-0.19.0-329894?style=flat-square)](https://katex.org/)
 [![Mermaid](https://img.shields.io/badge/Mermaid-12.2.0-FF3670?style=flat-square&logo=mermaid&logoColor=white)](https://mermaid.js.org/)
 [![elkjs](https://img.shields.io/badge/elkjs-0.12.1-2C5F8A?style=flat-square)](https://github.com/kieler/elkjs)
@@ -73,11 +72,12 @@ To correct a translation, or to review your language, open an issue with the [Tr
 
 - **Language:** Kotlin + Jetpack Compose
 - **Office formats:** Apache POI (xlsx, docx, pptx) + OpenCSV
-- **Markdown:** commonmark-java with the GitHub extensions; the preview bundles KaTeX (maths), Mermaid (diagrams) and highlight.js (code), all running offline
+- **Markdown:** rendered by kernkraft through the native bridge (CommonMark with the GitHub extensions); the preview bundles KaTeX (maths), Mermaid (diagrams) and highlight.js (code), all running offline
 - **Markdown preview:** [KaTeX](https://katex.org/) (MIT), [Mermaid](https://mermaid.js.org/) (MIT),
-[highlight.js](https://highlightjs.org/) (BSD-3-Clause) and the [gemoji](https://github.com/wooorm/gemoji)
-shortcode list (MIT) ship inside the app under `assets/preview/`; their licence texts are in
-`licenses/preview/`. Mermaid is built by `scripts/mermaid/build.mjs` with
+and [highlight.js](https://highlightjs.org/) (BSD-3-Clause) ship inside the app under
+`assets/preview/`, copied from kernkraft's preview bundle at build time; their licence texts go
+to `licenses/preview/`. The [gemoji](https://github.com/wooorm/gemoji) shortcode list (MIT) is
+inside kernkraft, and its notice is in kernkraft's. Mermaid is built by `scripts/mermaid/build.mjs` with
 [elkjs](https://github.com/kieler/elkjs) 0.12.1, used under GPL-3.0-or-later (it is also offered
 under EPL-2.0); the licences of everything in that bundle are in
 `licenses/preview/Mermaid-bundle-NOTICES.txt`.
@@ -147,9 +147,10 @@ in normal use. It applies to anyone who forks Kern Android and adds networking.
 See the [LICENSE](LICENSE) file for the full license text.
 
 **Markdown preview:** [KaTeX](https://katex.org/) (MIT), [Mermaid](https://mermaid.js.org/) (MIT),
-[highlight.js](https://highlightjs.org/) (BSD-3-Clause) and the [gemoji](https://github.com/wooorm/gemoji)
-shortcode list (MIT) ship inside the app under `assets/preview/`; their licence texts are in
-`licenses/preview/`. Mermaid is built by `scripts/mermaid/build.mjs` with
+and [highlight.js](https://highlightjs.org/) (BSD-3-Clause) ship inside the app under
+`assets/preview/`, copied from kernkraft's preview bundle at build time; their licence texts go
+to `licenses/preview/`. The [gemoji](https://github.com/wooorm/gemoji) shortcode list (MIT) is
+inside kernkraft, and its notice is in kernkraft's. Mermaid is built by `scripts/mermaid/build.mjs` with
 [elkjs](https://github.com/kieler/elkjs) 0.12.1, used under GPL-3.0-or-later (it is also offered
 under EPL-2.0); the licences of everything in that bundle are in
 `licenses/preview/Mermaid-bundle-NOTICES.txt`.
