@@ -20,6 +20,9 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import dev.kern.shared.theme.KernRadius
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -191,7 +194,11 @@ private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Un
     }
     LaunchedEffect(vm.jumpRevision) {
         if (vm.jumpRevision == 0) return@LaunchedEffect
-        val result = layout?.invoke() ?: return@LaunchedEffect
+        // A jump from the preview composes the editor afresh: wait for its first layout,
+        // which has not happened yet when this starts.
+        val result = withTimeoutOrNull(JUMP_LAYOUT_WAIT_MS) {
+            snapshotFlow { layout?.invoke()?.takeIf { scroll.viewportSize > 0 } }.filterNotNull().first()
+        } ?: return@LaunchedEffect
         if (vm.jumpOffset > result.layoutInput.text.length) return@LaunchedEffect
         val lineTop = result.getLineTop(result.getLineForOffset(vm.jumpOffset))
         scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
@@ -317,6 +324,9 @@ private fun SourceToolbar(vm: TextEditorViewModel) {
 
 /** Where a revealed match sits in the viewport, as a fraction of its height from the top. */
 private const val MATCH_VIEWPORT_FRACTION = 0.3f
+
+/** How long a jump waits for a freshly composed editor to be laid out before giving up. */
+private const val JUMP_LAYOUT_WAIT_MS = 5_000L
 
 /**
  * Colours the Markdown syntax in the source (found by kernkraft, see [SourceColours]) and paints the
