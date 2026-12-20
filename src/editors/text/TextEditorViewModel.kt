@@ -42,12 +42,13 @@ import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.snapshotFlow
 
 /**
- * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
- * which also keeps the undo history), the byte-level details needed to save it as
- * it came ([TextDocument]), and for Markdown the rendered preview.
+ * Holds one plain text or Markdown file: the text (a [TextFieldState], changed only
+ * through [edit] so each change goes into [history]), the byte-level details needed
+ * to save it as it came ([TextDocument]), and for Markdown the rendered preview.
  *
- * The file counts as changed while its text differs from what was last loaded or
- * saved, so undoing back to the saved text clears the unsaved mark.
+ * The file counts as changed while the history is at another step than the one it
+ * was last loaded or saved at, so undoing back to the saved text clears the unsaved
+ * mark, and no keystroke compares the whole text.
  */
 @OptIn(ExperimentalFoundationApi::class)
 class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
@@ -55,6 +56,33 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     enum class Mode { EDIT, PREVIEW }
 
     val state = TextFieldState()
+
+    /** The undo history of [state]: each step keeps only the text it changed. */
+    val history = EditHistory()
+
+    val canUndo: Boolean get() = history.canUndo
+    val canRedo: Boolean get() = history.canRedo
+
+    /**
+     * Replaces [start] to [end] of the text with [replacement] and leaves [selection],
+     * as one step of the history; [typed] lets typing in one word join one step.
+     */
+    fun edit(start: Int, end: Int, replacement: String, selection: TextRange, typed: Boolean = false) {
+        val before = state.selection
+        val removed = state.text.subSequence(start, end).toString()
+        state.edit {
+            replace(start, end, replacement)
+            this.selection = selection
+        }
+        history.record(EditHistory.Edit(start, removed, replacement, before, selection, typed))
+    }
+
+    /** Moves the caret or the selection, which is no step of the history. */
+    fun select(start: Int, end: Int) {
+        val length = state.text.length
+        val range = TextRange(start.coerceIn(0, length), end.coerceIn(0, length))
+        if (range != state.selection) state.edit { selection = range }
+    }
 
     override val find = FindState()
 
@@ -151,7 +179,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun goToOffset(offset: Int) {
         val at = offset.coerceIn(0, state.text.length)
         showEditor()
-        state.edit { selection = TextRange(at) }
+        select(at, at)
         jumpOffset = at
         jumpRevision++
     }
@@ -174,8 +202,9 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         goToOffset(offset)
     }
 
-    private var savedText by mutableStateOf("")
-    val dirty: Boolean by derivedStateOf { !loading && !state.text.contentEquals(savedText) }
+    /** The history's position when the file was last loaded or saved. */
+    private var savedAt by mutableIntStateOf(0)
+    val dirty: Boolean by derivedStateOf { !loading && history.position != savedAt }
 
     /** The source's matches, searched off the main thread while the find bar is open in Edit mode. */
     internal val search = FindSearch(viewModelScope, find, groupOf = {}) {
@@ -213,10 +242,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val match = matches[find.currentIn(matches.size)]
         finder.expand(state.text, match, find.replacement)
             .onSuccess { value ->
-                state.edit {
-                    replace(match.start, match.end, value)
-                    selection = TextRange(match.start + value.length)
-                }
+                edit(match.start, match.end, value, TextRange(match.start + value.length))
                 find.message = null
                 find.reveal()
             }
@@ -235,9 +261,16 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         if (matches.isEmpty()) return
         val values = runCatching { matches.map { finder.expand(text, it, find.replacement).getOrThrow() } }
             .getOrElse { find.message = FindMessages.failed(it); return }
-        state.edit {
-            for (i in matches.indices.reversed()) replace(matches[i].start, matches[i].end, values[i])
+        // One step from the first match to the last, with the text between kept.
+        val from = matches.first().start
+        val to = matches.last().end
+        val replaced = StringBuilder()
+        var copied = from
+        for (i in matches.indices) {
+            replaced.append(text, copied, matches[i].start).append(values[i])
+            copied = matches[i].end
         }
+        edit(from, to, replaced.toString(), TextRange(from + replaced.length))
         find.message = FindMessages.replaced(matches.size, find.deletes)
     }
 
@@ -281,12 +314,13 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 fileName = loaded.name
                 document = loaded.document
                 markdown = loaded.markdown
-                savedText = loaded.document.text
                 state.edit {
                     replace(0, length, loaded.document.text)
                     selection = TextRange.Zero
                 }
                 state.undoState.clearHistory()
+                history.clear()
+                savedAt = history.position
                 loading = false
                 if (markdown) {
                     showPreview()
@@ -330,21 +364,32 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun apply(edit: (text: String, selStart: Int, selEnd: Int) -> MarkdownFormatting.TextEdit) {
         val current = state.selection
         val change = edit(state.text.toString(), current.start, current.end)
+        this.edit(change.start, change.end, change.replacement, TextRange(change.selectionStart, change.selectionEnd))
+    }
+
+    fun undo() {
+        val step = history.undo() ?: return
         state.edit {
-            replace(change.start, change.end, change.replacement)
-            selection = TextRange(change.selectionStart, change.selectionEnd)
+            replace(step.start, step.start + step.inserted.length, step.removed)
+            selection = step.selectionBefore
         }
     }
 
-    fun undo() = state.undoState.undo()
-    fun redo() = state.undoState.redo()
+    fun redo() {
+        val step = history.redo() ?: return
+        state.edit {
+            replace(step.start, step.start + step.removed.length, step.inserted)
+            selection = step.selectionAfter
+        }
+    }
 
     /** Writes back to the original URI. */
     fun save(onResult: (ok: Boolean, message: UiText?) -> Unit) {
         val target = uri ?: run { onResult(false, uiText(R.string.save_nothing)); return }
         val text = state.text.toString()
+        val position = history.position
         write(target, text) { ok, msg ->
-            if (ok) savedText = text
+            if (ok) savedAt = position
             onResult(ok, msg)
         }
     }

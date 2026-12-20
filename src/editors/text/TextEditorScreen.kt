@@ -9,57 +9,32 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import dev.kern.shared.theme.KernRadius
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.editors.markdown.MarkdownPreview
 import dev.kern.shared.DocumentFormat
-import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernTheme
-import dev.kern.shared.theme.PlexMonoFamily
 import dev.kern.shared.ui.AutoHide
 import dev.kern.shared.ui.EditorChrome
-import dev.kern.shared.ui.FastScrollBox
-import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSegmented
@@ -67,7 +42,6 @@ import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.ToolbarButton
 import dev.kern.shared.ui.ToolbarSeparator
 import dev.kern.shared.ui.rememberAutoHide
-import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.editors.text.MarkdownFormatting.Inline
 import dev.kern.editors.text.MarkdownFormatting.LineMark
 import androidx.compose.ui.res.stringResource
@@ -178,54 +152,7 @@ private fun Modifier.revealOnTouch(autoHide: AutoHide): Modifier = pointerInput(
 }
 
 @Composable
-private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
-    val colors = KernTheme.colors
-    val highlight = remember(colors, vm.markdown) { sourceHighlighting(vm, colors) }
-    val scroll = rememberScrollState()
-    var layout by remember { mutableStateOf<(() -> TextLayoutResult?)?>(null) }
-    LaunchedEffect(vm.find.revision) {
-        val matches = vm.sourceMatches
-        val match = matches.getOrNull(vm.find.currentIn(matches.size)) ?: return@LaunchedEffect
-        val result = layout?.invoke() ?: return@LaunchedEffect
-        if (match.start > result.layoutInput.text.length) return@LaunchedEffect
-        val lineTop = result.getLineTop(result.getLineForOffset(match.start))
-        scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
-    }
-    LaunchedEffect(vm.jumpRevision) {
-        if (vm.jumpRevision == 0) return@LaunchedEffect
-        // A jump from the preview composes the editor afresh: wait for its first layout,
-        // which has not happened yet when this starts.
-        val result = withTimeoutOrNull(JUMP_LAYOUT_WAIT_MS) {
-            snapshotFlow { layout?.invoke()?.takeIf { scroll.viewportSize > 0 } }.filterNotNull().first()
-        } ?: return@LaunchedEffect
-        if (vm.jumpOffset > result.layoutInput.text.length) return@LaunchedEffect
-        val lineTop = result.getLineTop(result.getLineForOffset(vm.jumpOffset))
-        scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
-    }
-    val currentOnScroll by rememberUpdatedState(onScroll)
-    LaunchedEffect(scroll) {
-        snapshotFlow { scroll.value }.drop(1).collect { currentOnScroll() }
-    }
-    FastScrollBox(rememberFastScrollTarget(scroll), hue, Modifier.fillMaxSize()) {
-        BasicTextField(
-            state = vm.state,
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
-            scrollState = scroll,
-            textStyle = TextStyle(
-                fontFamily = PlexMonoFamily,
-                fontSize = 14.sp,
-                lineHeight = 21.sp,
-                color = colors.text,
-                // A text file states no direction: each line goes by its first letter.
-                textDirection = TextDirection.ContentOrLtr,
-            ),
-            cursorBrush = SolidColor(colors.accent),
-            lineLimits = TextFieldLineLimits.MultiLine(),
-            outputTransformation = highlight,
-            onTextLayout = { layout = it },
-        )
-    }
-}
+private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) = SourceTextBox(vm, hue, onScroll)
 
 @Composable
 private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
@@ -286,16 +213,12 @@ private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
 
 private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
 
-/** How strongly a syntax error is tinted in the editor. */
-private const val ERROR_MARK_ALPHA = 0.25f
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SourceToolbar(vm: TextEditorViewModel) {
-    val undo = vm.state.undoState
     EditorToolbar(Modifier.imePadding()) {
-        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = undo.canUndo)
-        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = undo.canRedo)
+        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo)
+        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo)
         if (!vm.markdown) return@EditorToolbar
         ToolbarSeparator()
         ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.BOLD) } })
@@ -321,70 +244,6 @@ private fun SourceToolbar(vm: TextEditorViewModel) {
     }
 }
 
-/** Where a revealed match sits in the viewport, as a fraction of its height from the top. */
-private const val MATCH_VIEWPORT_FRACTION = 0.3f
-
-/** How long a jump waits for a freshly composed editor to be laid out before giving up. */
-private const val JUMP_LAYOUT_WAIT_MS = 5_000L
-
-/**
- * Colours the Markdown syntax in the source (found by kernkraft, see [SourceColours]) and paints the
- * find matches over it.
- */
-private fun sourceHighlighting(vm: TextEditorViewModel, colors: KernColorScheme): OutputTransformation {
-    val styles = SourceColours(colors)
-    val matchStyle = FindHighlight.matchStyle(colors)
-    val currentStyle = FindHighlight.currentStyle(colors)
-    val errorStyle = SpanStyle(textDecoration = TextDecoration.Underline, background = colors.danger.copy(alpha = ERROR_MARK_ALPHA))
-    return OutputTransformation {
-        if (vm.markdown) {
-            // Read off the main thread, so for a moment after a change they may be for the
-            // text before it: each is kept inside the text as it is now.
-            for (span in vm.sourceSpans) {
-                val style = styles.of(span.kind) ?: continue
-                val end = span.end.coerceAtMost(length)
-                if (span.start < end) addStyle(style, span.start, end)
-            }
-        }
-        for (error in vm.syntaxErrors) {
-            // An error at the end of the text, or one the latest typing moved past, marks what is left of its line.
-            val from = error.from.coerceIn(0, length)
-            val to = maxOf(error.to, from + 1).coerceAtMost(length)
-            if (from < to) addStyle(errorStyle, from, to)
-        }
-        val matches = vm.sourceMatches
-        val current = vm.find.currentIn(matches.size)
-        matches.forEachIndexed { i, match ->
-            if (match.end <= length) addStyle(if (i == current) currentStyle else matchStyle, match.start, match.end)
-        }
-    }
-}
-
-/** The editor's colour for each kind of Markdown syntax kernkraft finds; none for a kind this version does not know. */
-private class SourceColours(colors: KernColorScheme) {
-    private val code = SpanStyle(color = colors.textMid, background = colors.sunken)
-    private val marker = SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
-    private val link = SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
-    private val byKind = mapOf(
-        "heading" to SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold),
-        "strong" to SpanStyle(fontWeight = FontWeight.Bold),
-        "emphasis" to SpanStyle(fontStyle = FontStyle.Italic),
-        "strikethrough" to SpanStyle(textDecoration = TextDecoration.LineThrough),
-        "code" to code,
-        "code_block" to code,
-        "front_matter" to code,
-        "quote" to SpanStyle(color = colors.textMid, fontStyle = FontStyle.Italic),
-        "list_marker" to marker,
-        "rule" to marker,
-        "link" to link,
-        "image" to link,
-        "url" to link,
-        "math" to SpanStyle(color = colors.textMid),
-        "html" to SpanStyle(color = colors.textDim),
-    )
-
-    fun of(kind: String): SpanStyle? = byKind[kind]
-}
 
 /**
  * Resizes the window for the keyboard while this editor is open, so the toolbar

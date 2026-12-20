@@ -128,17 +128,32 @@ class TextEditorViewModelTest {
         val (vm, _) = open("doc.md", "word".toByteArray(), DocumentFormat.MARKDOWN)
         vm.apply { t, _, _ -> MarkdownFormatting.inline(t, 0, 4, MarkdownFormatting.Inline.ITALIC) }
         assertTrue(vm.dirty)
-        assertTrue(vm.state.undoState.canUndo)
+        assertTrue(vm.canUndo)
         vm.undo()
         assertEquals("word", vm.state.text.toString())
         assertFalse(vm.dirty)
-        assertTrue(vm.state.undoState.canRedo)
+        assertTrue(vm.canRedo)
+    }
+
+    @Test
+    fun typingAWord_isOneUndoStep_andUndoingToTheSavedTextIsClean() {
+        val (vm, _) = open("a.txt", "x".toByteArray(), DocumentFormat.TEXT)
+        "word".forEachIndexed { i, c -> vm.edit(1 + i, 1 + i, c.toString(), androidx.compose.ui.text.TextRange(2 + i), typed = true) }
+        assertEquals("xword", vm.state.text.toString())
+        assertTrue(vm.dirty)
+        vm.undo()
+        assertEquals("x", vm.state.text.toString())
+        assertFalse(vm.dirty)
+        assertFalse(vm.canUndo)
+        vm.redo()
+        assertEquals("xword", vm.state.text.toString())
+        assertTrue(vm.dirty)
     }
 
     @Test
     fun freshlyLoadedFile_hasNothingToUndo() {
         val (vm, _) = open("a.txt", "text".toByteArray(), DocumentFormat.TEXT)
-        assertFalse(vm.state.undoState.canUndo)
+        assertFalse(vm.canUndo)
     }
 
     @Test
@@ -209,7 +224,7 @@ class TextEditorViewModelTest {
         }
         vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
         waitFor { checks == 1 }
-        vm.state.edit { selection = androidx.compose.ui.text.TextRange(3) }
+        vm.select(3, 3)
         Snapshot.sendApplyNotifications()
         val until = System.currentTimeMillis() + 1_500
         while (System.currentTimeMillis() < until) {
@@ -234,7 +249,7 @@ class TextEditorViewModelTest {
         assertEquals("json", vm.syntaxFormat)
         assertEquals(listOf(KernkraftMarkdown.SyntaxError(6, 7, "expected a value")), vm.syntaxErrors)
         assertEquals(listOf(1), vm.syntaxErrorLines)
-        vm.state.edit { replace(6, 6, "1") }
+        vm.edit(6, 6, "1", androidx.compose.ui.text.TextRange(7), typed = true)
         // Compose sends this as it draws; the test has no screen.
         Snapshot.sendApplyNotifications()
         waitFor { vm.syntaxErrors.isEmpty() }
@@ -252,7 +267,7 @@ class TextEditorViewModelTest {
         vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.MARKDOWN)
         waitFor { vm.sourceSpans.isNotEmpty() }
         assertEquals(listOf(KernkraftMarkdown.SourceSpan(0, 4, "heading")), vm.sourceSpans)
-        vm.state.edit { replace(3, 3, "itle") }
+        vm.edit(3, 3, "itle", androidx.compose.ui.text.TextRange(7), typed = true)
         Snapshot.sendApplyNotifications()
         waitFor { vm.sourceSpans.single().end == 8 }
         val (plain, _) = open("notes.txt", "# T\n".toByteArray(), DocumentFormat.TEXT)
