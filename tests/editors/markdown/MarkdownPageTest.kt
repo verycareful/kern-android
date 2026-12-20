@@ -44,13 +44,37 @@ class MarkdownPageTest {
     @Test
     fun theDocument_putsThePolicyFirstInTheHead_andAllowsOnlyBundledScripts_andDataImages() {
         val html = MarkdownPage.document(template)
-        val head = html.indexOf("<head>")
-        assertEquals(head + "<head>".length, html.indexOf("<meta http-equiv=\"Content-Security-Policy\""))
+        val meta = html.indexOf("<meta http-equiv=\"Content-Security-Policy\"")
+        assertTrue(html.substring(0, meta).endsWith("<head>"))
+        assertOutsideComments(html, meta)
         assertTrue(html.contains("script-src file:;"))
         assertTrue(html.contains("img-src data:;"))
         assertTrue(html.contains("default-src 'none'"))
         assertFalse(html.contains("unsafe-eval"))
         assertFalse(Regex("script-src[^;]*unsafe-inline").containsMatchIn(html))
+    }
+
+    @Test
+    fun aHeadTagInsideAComment_isPassedOver() {
+        val template = "<!DOCTYPE html>\n<!-- the <head> below loads preview.css -->\n" +
+            "<html><head><link rel=\"stylesheet\" href=\"preview.css\"></head><body></body></html>"
+        val html = MarkdownPage.document(template)
+        val meta = html.indexOf("<meta http-equiv=\"Content-Security-Policy\"")
+        assertOutsideComments(html, meta)
+        assertTrue(html.substring(0, meta).endsWith("<html><head>"))
+    }
+
+    @Test
+    fun aHeadOnlyInsideAnUnclosedComment_givesAPageOfItsOwnWithThePolicy() {
+        val html = MarkdownPage.document("<html><!-- <head> never closed")
+        assertTrue(html.startsWith("<!DOCTYPE html><html><head><meta http-equiv=\"Content-Security-Policy\""))
+    }
+
+    private fun assertOutsideComments(html: String, at: Int) {
+        assertTrue(at >= 0)
+        for (comment in Regex("<!--[\\s\\S]*?(?:-->|$)").findAll(html)) {
+            assertFalse("policy inside ${comment.value}", at in comment.range)
+        }
     }
 
     @Test

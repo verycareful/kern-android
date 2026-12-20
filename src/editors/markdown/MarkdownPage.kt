@@ -30,6 +30,10 @@ object MarkdownPage {
     const val LISTEN =
         "window.kernPreview.onEvent(function (e) { window.$HOST_NAME.post(JSON.stringify(e)); });"
 
+    /** A comment, which may hold anything and runs to the end when unclosed, or a head tag. */
+    private val HEAD_OR_COMMENT =
+        Regex("<!--[\\s\\S]*?(?:-->|$)|<head(?:\\s[^>]*)?>", RegexOption.IGNORE_CASE)
+
     private const val CONTENT_POLICY =
         "default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; " +
             "img-src data:; font-src file: data:; base-uri 'none'; form-action 'none'"
@@ -54,10 +58,14 @@ object MarkdownPage {
         data class Problems(val problems: List<KernkraftMarkdown.Problem>) : Event
     }
 
-    /** [template] with the content policy as the first thing in its head. */
+    /**
+     * [template] with the content policy as the first thing in its head. The head tag is
+     * looked for outside comments: a policy put inside a comment would leave the page with
+     * none.
+     */
     fun document(template: String): String {
         val meta = "<meta http-equiv=\"Content-Security-Policy\" content=\"$CONTENT_POLICY\">"
-        val head = Regex("<head(\\s[^>]*)?>", RegexOption.IGNORE_CASE).find(template)
+        val head = HEAD_OR_COMMENT.findAll(template).firstOrNull { !it.value.startsWith("<!--") }
             ?: return "<!DOCTYPE html><html><head>$meta</head><body></body></html>"
         val at = head.range.last + 1
         return template.substring(0, at) + meta + template.substring(at)
