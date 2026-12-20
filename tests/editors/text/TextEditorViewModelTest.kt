@@ -23,6 +23,8 @@ import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
 import dev.kern.shared.find.settle
 import dev.kern.markdownbridge.KernkraftMarkdown
+import java.time.Duration
+import androidx.compose.runtime.snapshots.Snapshot
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -65,7 +67,8 @@ class TextEditorViewModelTest {
         val deadline = System.currentTimeMillis() + TIMEOUT_MS
         while (!done()) {
             check(System.currentTimeMillis() < deadline) { "timed out" }
-            shadowOf(Looper.getMainLooper()).idle()
+            // Moves the main thread's clock too, so a pause in typing passes.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(POLL_MS))
             Thread.sleep(POLL_MS)
         }
     }
@@ -171,6 +174,40 @@ class TextEditorViewModelTest {
         assertEquals(1, vm.jumpRevision)
         vm.goToLine(99)
         assertEquals(14, vm.jumpOffset)
+    }
+
+    @Test
+    fun aJsonFile_isChecked_whenTypingPauses_andMarkdownAndTextAreNot() {
+        val asked = mutableListOf<Pair<String, String>>()
+        val file = File(dir, "data.json").apply { writeText("{\"a\": }") }
+        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        vm.check = { format, text ->
+            asked += format to text
+            val error = text.indexOf('}')
+            KernkraftMarkdown.Check.Ok(if (error >= 0 && !text.contains("1")) listOf(KernkraftMarkdown.SyntaxError(error, error + 1, "expected a value")) else emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.syntaxErrors.isNotEmpty() }
+        assertEquals("json", vm.syntaxFormat)
+        assertEquals(listOf(KernkraftMarkdown.SyntaxError(6, 7, "expected a value")), vm.syntaxErrors)
+        vm.state.edit { replace(6, 6, "1") }
+        // Compose sends this as it draws; the test has no screen.
+        Snapshot.sendApplyNotifications()
+        waitFor { vm.syntaxErrors.isEmpty() }
+        assertEquals(listOf("json"), asked.map { it.first }.distinct())
+        assertEquals(null, open("notes.txt", "x".toByteArray(), DocumentFormat.TEXT).first.syntaxFormat)
+        assertEquals(null, open("notes.md", "x".toByteArray(), DocumentFormat.MARKDOWN).first.syntaxFormat)
+    }
+
+    @Test
+    fun formats_comeFromTheFileName() {
+        assertEquals("json", TextEditorViewModel.syntaxFormatOf("a.JSON"))
+        assertEquals("toml", TextEditorViewModel.syntaxFormatOf("Cargo.toml"))
+        assertEquals("yaml", TextEditorViewModel.syntaxFormatOf("ci.yml"))
+        assertEquals("yaml", TextEditorViewModel.syntaxFormatOf("ci.yaml"))
+        assertEquals("xml", TextEditorViewModel.syntaxFormatOf("layout.xml"))
+        assertEquals(null, TextEditorViewModel.syntaxFormatOf("notes.txt"))
+        assertEquals(null, TextEditorViewModel.syntaxFormatOf("json"))
     }
 
     @Test

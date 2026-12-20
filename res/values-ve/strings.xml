@@ -605,6 +605,7 @@
     <string name="md_problem_front_matter">Mafhungo a phanḓa a si YAML yo teaho: %1$s</string>
     <string name="md_problem_math">Mbalo a dzo ngo kona u sumbedzwa: %1$s</string>
     <string name="md_problem_diagram">Tshifanyiso tsha ṱalutshedzo a tsho ngo kona u olwa: %1$s</string>
+    <string name="text_syntax_error">A si %1$s yo teaho: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti ya ṋḓowelo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

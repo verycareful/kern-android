@@ -601,6 +601,7 @@
     <string name="md_problem_front_matter">Front matter ga se YAML ye e nepagetšego: %1$s</string>
     <string name="md_problem_math">Dipalo di paletšwe ke go bontšhwa: %1$s</string>
     <string name="md_problem_diagram">Seswantšho sa tlhalošo se paletšwe ke go thalwa: %1$s</string>
+    <string name="text_syntax_error">Ga se %1$s ye e nepagetšego: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonto ya mathomo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

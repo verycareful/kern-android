@@ -601,6 +601,7 @@
     <string name="md_problem_front_matter">Odeeffannoon duraa YAML sirrii miti: %1$s</string>
     <string name="md_problem_math">Herregni agarsiifamuu hin dandeenye: %1$s</string>
     <string name="md_problem_diagram">Fakkiin kaafamuu hin dandeenye: %1$s</string>
+    <string name="text_syntax_error">%1$s sirrii miti: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fontii duraan</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

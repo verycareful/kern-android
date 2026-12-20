@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">پێشەکی YAML ی دروست نییە: %1$s</string>
     <string name="md_problem_math">بیرکارییەکە نەتوانرا پیشان بدرێت: %1$s</string>
     <string name="md_problem_diagram">هێڵکارییەکە نەتوانرا بکێشرێت: %1$s</string>
+    <string name="text_syntax_error">%1$s ی دروست نییە: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">فۆنتی بنەڕەتی</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

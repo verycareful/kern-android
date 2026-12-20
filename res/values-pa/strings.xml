@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">ਫਰੰਟ ਮੈਟਰ ਵੈਧ YAML ਨਹੀਂ ਹੈ: %1$s</string>
     <string name="md_problem_math">ਗਣਿਤ ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: %1$s</string>
     <string name="md_problem_diagram">ਚਿੱਤਰ-ਰੇਖਾ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ: %1$s</string>
+    <string name="text_syntax_error">ਵੈਧ %1$s ਨਹੀਂ ਹੈ: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ਡਿਫ਼ਾਲਟ ਫੌਂਟ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

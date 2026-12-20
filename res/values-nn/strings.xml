@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Innleiingsdataa er ikkje gyldig YAML: %1$s</string>
     <string name="md_problem_math">Kunne ikkje vise matematikken: %1$s</string>
     <string name="md_problem_diagram">Kunne ikkje teikne diagrammet: %1$s</string>
+    <string name="text_syntax_error">Ikkje gyldig %1$s: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardskrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

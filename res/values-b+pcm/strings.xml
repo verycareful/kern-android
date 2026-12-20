@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Di front matter no be correct YAML: %1$s</string>
     <string name="md_problem_math">Di maths no fit show: %1$s</string>
     <string name="md_problem_diagram">Di diagram no fit draw: %1$s</string>
+    <string name="text_syntax_error">No be correct %1$s: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

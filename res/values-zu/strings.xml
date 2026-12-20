@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Ulwazi lwangaphambili akuyona i-YAML evumelekile: %1$s</string>
     <string name="md_problem_math">Izibalo azikwazanga ukukhonjiswa: %1$s</string>
     <string name="md_problem_diagram">Umdwebo awukwazanga ukudwetshwa: %1$s</string>
+    <string name="text_syntax_error">Akuyona i-%1$s evumelekile: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ifonti ejwayelekile</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

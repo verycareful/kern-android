@@ -71,7 +71,6 @@ import androidx.compose.ui.res.stringResource
 import dev.kern.R
 import dev.kern.shared.theme.KernType
 import dev.kern.i18n.asString
-import dev.kern.markdownbridge.KernkraftMarkdown
 import dev.kern.editors.markdown.MarkdownProblems
 import androidx.compose.material3.Text
 import androidx.compose.foundation.verticalScroll
@@ -79,6 +78,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
+import dev.kern.i18n.UiText
 
 private const val MARKDOWN_MIME = "text/markdown"
 private const val TEXT_MIME = "text/plain"
@@ -115,7 +115,22 @@ fun TextEditorScreen(
     ) { modifier ->
         val switch = rememberAutoHide(SWITCH_HIDE_DELAY_MS)
         Box(modifier.background(KernTheme.colors.bg).revealOnTouch(switch)) {
-            if (editing) SourceEditor(vm, hue, onScroll = switch::reveal) else PreviewPane(vm, hue, onScroll = switch::reveal)
+            if (editing) {
+                Column(Modifier.fillMaxSize()) {
+                    val format = vm.syntaxFormat
+                    if (format != null && vm.syntaxErrors.isNotEmpty()) {
+                        val text = vm.state.text
+                        ProblemNotice(
+                            vm.syntaxErrors.map { error ->
+                                SyntaxProblems.line(format, error, text) to { vm.goToOffset(error.from) }
+                            },
+                        )
+                    }
+                    Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
+                }
+            } else {
+                PreviewPane(vm, hue, onScroll = switch::reveal)
+            }
             if (vm.markdown) {
                 AnimatedVisibility(
                     visible = switch.visible,
@@ -215,7 +230,9 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
         }
     } else {
         Column(Modifier.fillMaxSize()) {
-            vm.problems.takeIf { it.isNotEmpty() }?.let { ProblemNotice(it, onTap = vm::goToLine) }
+            if (vm.problems.isNotEmpty()) {
+                ProblemNotice(vm.problems.map { problem -> MarkdownProblems.line(problem) to { vm.goToLine(problem.lines.first) } })
+            }
             MarkdownPreview(
                 rendered,
                 KernTheme.colors,
@@ -232,12 +249,12 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
 }
 
 /**
- * The problems of the document, above the preview, one line each, as the PDF view's
- * notice of left-out text looks. A long list scrolls; tapping a line opens the editor
- * at it.
+ * The problems of the document, above the preview or the editor, one line each, as the
+ * PDF view's notice of left-out text looks. A long list scrolls; tapping a line runs its
+ * action, which opens the editor at the problem.
  */
 @Composable
-private fun ProblemNotice(problems: List<KernkraftMarkdown.Problem>, onTap: (line: Int) -> Unit) {
+private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
     val colors = KernTheme.colors
     Column(
         Modifier
@@ -247,14 +264,14 @@ private fun ProblemNotice(problems: List<KernkraftMarkdown.Problem>, onTap: (lin
             .verticalScroll(rememberScrollState())
             .padding(vertical = 4.dp),
     ) {
-        for (problem in problems) {
+        for ((line, onTap) in lines) {
             Text(
-                text = MarkdownProblems.line(problem).asString(),
+                text = line.asString(),
                 style = KernType.meta,
                 color = colors.textMid,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onTap(problem.lines.first) }
+                    .clickable(onClick = onTap)
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
@@ -262,6 +279,9 @@ private fun ProblemNotice(problems: List<KernkraftMarkdown.Problem>, onTap: (lin
 }
 
 private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
+
+/** How strongly a syntax error is tinted in the editor. */
+private const val ERROR_MARK_ALPHA = 0.25f
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -306,11 +326,18 @@ private fun sourceHighlighting(vm: TextEditorViewModel, colors: KernColorScheme)
     val styles = MarkdownHighlighter.Kind.entries.associateWith { it.style(colors) }
     val matchStyle = FindHighlight.matchStyle(colors)
     val currentStyle = FindHighlight.currentStyle(colors)
+    val errorStyle = SpanStyle(textDecoration = TextDecoration.Underline, background = colors.danger.copy(alpha = ERROR_MARK_ALPHA))
     return OutputTransformation {
         if (vm.markdown) {
             for (span in MarkdownHighlighter.spans(asCharSequence())) {
                 addStyle(styles.getValue(span.kind), span.start, span.end)
             }
+        }
+        for (error in vm.syntaxErrors) {
+            // An error at the end of the text, or one the latest typing moved past, marks what is left of its line.
+            val from = error.from.coerceIn(0, length)
+            val to = maxOf(error.to, from + 1).coerceAtMost(length)
+            if (from < to) addStyle(errorStyle, from, to)
         }
         val matches = vm.sourceMatches
         val current = vm.find.currentIn(matches.size)

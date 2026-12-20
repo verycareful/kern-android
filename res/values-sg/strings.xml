@@ -583,6 +583,7 @@
     <string name="md_problem_front_matter">Front matter ni ayeke YAML so alïngbi pëpe: %1$s</string>
     <string name="md_problem_math">A lingbi ti fa mathématique ni pëpe: %1$s</string>
     <string name="md_problem_diagram">A lingbi ti sûru diagramme ni pëpe: %1$s</string>
+    <string name="text_syntax_error">A yeke %1$s so alïngbi pëpe: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Police tî kozo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

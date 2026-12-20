@@ -578,6 +578,7 @@
     <string name="md_problem_front_matter">Front matter bukan YAML yang valid: %1$s</string>
     <string name="md_problem_math">Matematika tidak dapat ditampilkan: %1$s</string>
     <string name="md_problem_diagram">Diagram tidak dapat digambar: %1$s</string>
+    <string name="text_syntax_error">Bukan %1$s yang valid: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font default</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

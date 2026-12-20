@@ -622,6 +622,7 @@
     <string name="md_problem_front_matter">Уводни подаци нису исправан YAML: %1$s</string>
     <string name="md_problem_math">Математика није могла да се прикаже: %1$s</string>
     <string name="md_problem_diagram">Дијаграм није могао да се нацрта: %1$s</string>
+    <string name="text_syntax_error">Није исправан %1$s: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Подразумевани фонт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

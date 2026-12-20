@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">ফ্রন্ট ম্যাটার বৈধ YAML নয়: %1$s</string>
     <string name="md_problem_math">গণিত দেখানো যায়নি: %1$s</string>
     <string name="md_problem_diagram">ডায়াগ্রাম আঁকা যায়নি: %1$s</string>
+    <string name="text_syntax_error">বৈধ %1$s নয়: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ডিফল্ট ফন্ট</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Bosh ma’lumot to‘g‘ri YAML emas: %1$s</string>
     <string name="md_problem_math">Matematikani ko‘rsatib bo‘lmadi: %1$s</string>
     <string name="md_problem_diagram">Diagrammani chizib bo‘lmadi: %1$s</string>
+    <string name="text_syntax_error">To‘g‘ri %1$s emas: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standart shrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

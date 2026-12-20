@@ -578,6 +578,7 @@
     <string name="md_problem_front_matter">ရှေ့ပိုင်းအချက်အလက်သည် မှန်ကန်သော YAML မဟုတ်ပါ: %1$s</string>
     <string name="md_problem_math">သင်္ချာကို ပြသ၍ မရပါ: %1$s</string>
     <string name="md_problem_diagram">ပုံကြမ်းကို ဆွဲ၍ မရပါ: %1$s</string>
+    <string name="text_syntax_error">မှန်ကန်သော %1$s မဟုတ်ပါ: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">မူလဖောင့်</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

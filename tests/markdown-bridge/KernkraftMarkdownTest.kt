@@ -65,4 +65,30 @@ class KernkraftMarkdownTest {
         assertEquals(KernkraftMarkdown.Result.EngineMissing, KernkraftMarkdown.render("# T\n", File("/tmp")))
         assertEquals(KernkraftMarkdown.Result.EngineMissing, KernkraftMarkdown.render("# T\n", null))
     }
+
+    @Test
+    fun a_check_answer_gives_each_error_with_its_place() {
+        assertEquals(
+            KernkraftMarkdown.Check.Ok(listOf(KernkraftMarkdown.SyntaxError(7, 8, "expected a value"))),
+            KernkraftMarkdown.parseCheck("""{"ok":true,"diagnostics":[{"from":7,"to":8,"message":"expected a value"}]}"""),
+        )
+        assertEquals(KernkraftMarkdown.Check.Ok(emptyList()), KernkraftMarkdown.parseCheck("""{"ok":true,"diagnostics":[]}"""))
+    }
+
+    @Test
+    fun a_check_failure_or_a_malformed_answer_is_failed_and_never_thrown() {
+        assertEquals(
+            KernkraftMarkdown.Check.Failed("BadRequest", "format is not json"),
+            KernkraftMarkdown.parseCheck("""{"ok":false,"kind":"BadRequest","message":"format is not json"}"""),
+        )
+        for (answer in listOf("not json", """{"ok":true}""", """{"ok":true,"diagnostics":[{"from":1}]}""")) {
+            val result = KernkraftMarkdown.parseCheck(answer)
+            assertTrue(answer, result is KernkraftMarkdown.Check.Failed && result.kind == KernkraftMarkdown.UNREADABLE)
+        }
+    }
+
+    @Test
+    fun a_check_without_the_engine_says_so() {
+        assertEquals(KernkraftMarkdown.Check.EngineMissing, KernkraftMarkdown.check("json", "{"))
+    }
 }

@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Të dhënat hyrëse nuk janë YAML i vlefshëm: %1$s</string>
     <string name="md_problem_math">Matematika nuk mund të shfaqej: %1$s</string>
     <string name="md_problem_diagram">Diagrami nuk mund të vizatohej: %1$s</string>
+    <string name="text_syntax_error">Nuk është %1$s i vlefshëm: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti i parazgjedhur</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

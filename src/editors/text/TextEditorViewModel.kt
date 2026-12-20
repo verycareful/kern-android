@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.FlowPreview::class)
+
 package dev.kern.editors.text
 
 import android.app.Application
@@ -33,6 +35,9 @@ import dev.kern.i18n.uiReasonOrNull
 import dev.kern.markdownbridge.KernkraftMarkdown
 import java.io.File
 import dev.kern.editors.markdown.MarkdownProblems
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
+import androidx.compose.runtime.snapshotFlow
 
 /**
  * Holds one plain text or Markdown file: the editable text (a [TextFieldState],
@@ -79,6 +84,38 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     var jumpRevision by mutableIntStateOf(0)
         private set
 
+    /** The format the text is checked as (`json`, `toml`, `yaml` or `xml`), from the file's name; null when it is not checked. */
+    var syntaxFormat by mutableStateOf<String?>(null)
+        private set
+
+    /** The syntax errors of the text as last checked, a moment after typing stops. */
+    var syntaxErrors by mutableStateOf<List<KernkraftMarkdown.SyntaxError>>(emptyList())
+        private set
+
+    /** Checks the text as [format] now and again each time typing pauses. */
+    private fun watchSyntax(format: String) {
+        viewModelScope.launch {
+            snapshotFlow { state.text.toString() }
+                .debounce(SYNTAX_PAUSE_MS)
+                .collectLatest { text ->
+                    val result = withContext(Dispatchers.Default) { check(format, text) }
+                    syntaxErrors = (result as? KernkraftMarkdown.Check.Ok)?.errors.orEmpty()
+                }
+        }
+    }
+
+    /** Checks text against a format; kernkraft's, replaced in tests on the JVM, where the library is absent. */
+    internal var check: (format: String, text: String) -> KernkraftMarkdown.Check = KernkraftMarkdown::check
+
+    /** Opens the editor with the caret at [offset] of the text, scrolled into view. */
+    fun goToOffset(offset: Int) {
+        val at = offset.coerceIn(0, state.text.length)
+        showEditor()
+        state.edit { selection = TextRange(at) }
+        jumpOffset = at
+        jumpRevision++
+    }
+
     fun onPageProblems(problems: List<KernkraftMarkdown.Problem>) {
         pageProblems = problems
     }
@@ -94,10 +131,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             offset = next + 1
             at++
         }
-        showEditor()
-        state.edit { selection = TextRange(offset) }
-        jumpOffset = offset
-        jumpRevision++
+        goToOffset(offset)
     }
 
     private var savedText by mutableStateOf("")
@@ -215,6 +249,8 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 state.undoState.clearHistory()
                 loading = false
                 if (markdown) showPreview()
+                syntaxFormat = if (markdown) null else syntaxFormatOf(loaded.name)
+                syntaxFormat?.let(::watchSyntax)
             }.onFailure {
                 fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_file))
@@ -286,6 +322,19 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     companion object {
+        /** How long typing pauses before the text is checked again. */
+        private const val SYNTAX_PAUSE_MS = 600L
+
+        /** The format a file is checked as, from the extension of [fileName]. */
+        internal fun syntaxFormatOf(fileName: String): String? =
+            when (fileName.substringAfterLast('.', "").lowercase()) {
+                "json" -> "json"
+                "toml" -> "toml"
+                "yaml", "yml" -> "yaml"
+                "xml" -> "xml"
+                else -> null
+            }
+
         /** Large enough for any hand-written document; beyond it a phone text field becomes unusable. */
         const val MAX_FILE_BYTES = 8 * 1024 * 1024
 

@@ -578,6 +578,7 @@
     <string name="md_problem_front_matter">머리말이 올바른 YAML이 아닙니다: %1$s</string>
     <string name="md_problem_math">수식을 표시할 수 없습니다: %1$s</string>
     <string name="md_problem_diagram">다이어그램을 그릴 수 없습니다: %1$s</string>
+    <string name="text_syntax_error">올바른 %1$s이(가) 아닙니다: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">기본 글꼴</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

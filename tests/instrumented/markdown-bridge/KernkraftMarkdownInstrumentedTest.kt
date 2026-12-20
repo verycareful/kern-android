@@ -48,4 +48,15 @@ class KernkraftMarkdownInstrumentedTest {
         val result = KernkraftMarkdown.render("text\n", File(dir, "gone"))
         assertEquals("Io", (result as KernkraftMarkdown.Result.Failed).kind)
     }
+
+    @Test
+    fun broken_json_gives_its_error_where_it_is() {
+        // The second comma, after an emoji (two chars in a String) and an accented letter.
+        val text = "[\"\uD83D\uDE04\u00E9\",,1]"
+        val errors = (KernkraftMarkdown.check("json", text) as KernkraftMarkdown.Check.Ok).errors
+        assertEquals(1, errors.size)
+        assertEquals(7 to 8, errors.single().from to errors.single().to)
+        assertTrue(errors.single().message.isNotEmpty())
+        assertEquals(KernkraftMarkdown.Check.Ok(emptyList()), KernkraftMarkdown.check("toml", "a = 1\n"))
+    }
 }

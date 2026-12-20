@@ -10,6 +10,7 @@ import java.io.File
  * Kotlin side of kernkraft's Markdown, in the same `libkernkraft_jni.so` as the PDF engine
  * (see README.md in this folder). [render] turns a document into the body of the preview page
  * that kernkraft's bundle shows, Kern Desktop's page too, so both apps show one rendering.
+ * [check] finds the syntax errors of JSON, TOML, YAML and XML text, as Kern Desktop does.
  *
  * Each `nativeXxx` declaration is bound by name to the
  * `Java_dev_kern_markdownbridge_KernkraftMarkdown_nativeXxx` export: one JSON request in, one
@@ -96,10 +97,52 @@ object KernkraftMarkdown {
         return Result.Failed(kind, json.optString("message").ifEmpty { kind })
     }
 
+    /** What [check] gives. */
+    sealed interface Check {
+        /** The text was read; no [errors] means it is valid. */
+        data class Ok(val errors: List<SyntaxError>) : Check
+
+        /** The engine refused: [kind] is its error name, [message] in English. */
+        data class Failed(val kind: String, val message: String) : Check
+
+        /** The build has no native library, or one without this call. */
+        object EngineMissing : Check
+    }
+
+    /** Where the text is not valid: chars [from] to [to] (UTF-16, as a String counts), with an English [message]. */
+    data class SyntaxError(val from: Int, val to: Int, val message: String)
+
+    /** The formats [check] reads, by the name kernkraft takes. */
+    val syntaxFormats = setOf("json", "toml", "yaml", "xml")
+
+    /** Checks [text] as [format], one of [syntaxFormats]. */
+    fun check(format: String, text: String): Check {
+        if (!available) return Check.EngineMissing
+        val request = JSONObject().put("format", format).put("text", text)
+        val answer = runCatching { nativeSyntaxCheck(request.toString()) }
+            .getOrElse { return Check.EngineMissing }
+        return parseCheck(answer)
+    }
+
+    /** The result of a check answer; an answer that cannot be read is [Check.Failed]. */
+    internal fun parseCheck(answer: String): Check = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) return failure(json).let { Check.Failed(it.kind, it.message) }
+        val list = json.getJSONArray("diagnostics")
+        Check.Ok(
+            (0 until list.length()).map { i ->
+                val d = list.getJSONObject(i)
+                SyntaxError(d.getInt("from"), d.getInt("to"), d.getString("message"))
+            },
+        )
+    }.getOrElse { Check.Failed(UNREADABLE, it.message ?: it.javaClass.simpleName) }
+
     /** The kind of a failure that is the answer's own: it could not be read. */
     internal const val UNREADABLE = "unreadable"
 
     private const val LIBRARY = "kernkraft_jni"
 
     @JvmStatic private external fun nativeRender(request: String): String
+
+    @JvmStatic private external fun nativeSyntaxCheck(request: String): String
 }

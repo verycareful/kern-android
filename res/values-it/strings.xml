@@ -622,6 +622,7 @@
     <string name="md_problem_front_matter">L’intestazione non è YAML valido: %1$s</string>
     <string name="md_problem_math">Impossibile mostrare la formula: %1$s</string>
     <string name="md_problem_diagram">Impossibile disegnare il diagramma: %1$s</string>
+    <string name="text_syntax_error">%1$s non valido: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Carattere predefinito</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

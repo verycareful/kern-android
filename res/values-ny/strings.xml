@@ -601,6 +601,7 @@
     <string name="md_problem_front_matter">Front matter si YAML yovomerezeka: %1$s</string>
     <string name="md_problem_math">Masamu sanathe kusonyezedwa: %1$s</string>
     <string name="md_problem_diagram">Chithunzi chojambula sichinathe kujambulidwa: %1$s</string>
+    <string name="text_syntax_error">Si %1$s yovomerezeka: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti yosasintha</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

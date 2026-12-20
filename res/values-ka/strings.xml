@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">წინა ნაწილი არ არის სწორი YAML: %1$s</string>
     <string name="md_problem_math">მათემატიკის ჩვენება ვერ მოხერხდა: %1$s</string>
     <string name="md_problem_diagram">დიაგრამის დახატვა ვერ მოხერხდა: %1$s</string>
+    <string name="text_syntax_error">არასწორი %1$s: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f პტ</string>
     <string name="pdf_default_font">ნაგულისხმევი შრიფტი</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

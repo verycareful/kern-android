@@ -644,6 +644,7 @@
     <string name="md_problem_front_matter">Вступні дані не є дійсним YAML: %1$s</string>
     <string name="md_problem_math">Не вдалося показати формулу: %1$s</string>
     <string name="md_problem_diagram">Не вдалося намалювати діаграму: %1$s</string>
+    <string name="text_syntax_error">Недійсний %1$s: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Шрифт за замовчуванням</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

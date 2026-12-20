@@ -579,6 +579,7 @@
     <string name="md_problem_front_matter">ສ່ວນໜ້າບໍ່ແມ່ນ YAML ທີ່ຖືກຕ້ອງ: %1$s</string>
     <string name="md_problem_math">ບໍ່ສາມາດສະແດງຄະນິດສາດໄດ້: %1$s</string>
     <string name="md_problem_diagram">ບໍ່ສາມາດແຕ້ມແຜນພາບໄດ້: %1$s</string>
+    <string name="text_syntax_error">ບໍ່ແມ່ນ %1$s ທີ່ຖືກຕ້ອງ: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ຟອນເລີ່ມຕົ້ນ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

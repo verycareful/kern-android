@@ -601,6 +601,7 @@
     <string name="md_problem_front_matter">Front matter ga se YAML e e siameng: %1$s</string>
     <string name="md_problem_math">Dipalo ga di a kgona go bontshiwa: %1$s</string>
     <string name="md_problem_diagram">Setshwantsho sa tlhaloso ga se a kgona go thalwa: %1$s</string>
+    <string name="text_syntax_error">Ga se %1$s e e siameng: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonto e e tlwaelegileng</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">مخکنی مالومات سم YAML نه دی: %1$s</string>
     <string name="md_problem_math">ریاضي ونه ښودل شوه: %1$s</string>
     <string name="md_problem_diagram">ډیاګرام ونه کښل شو: %1$s</string>
+    <string name="text_syntax_error">سم %1$s نه دی: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ډیفالټ فونټ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

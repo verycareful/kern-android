@@ -600,6 +600,7 @@
     <string name="md_problem_front_matter">Ön bilgi geçerli YAML değil: %1$s</string>
     <string name="md_problem_math">Matematik gösterilemedi: %1$s</string>
     <string name="md_problem_diagram">Diyagram çizilemedi: %1$s</string>
+    <string name="text_syntax_error">Geçerli %1$s değil: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Varsayılan yazı tipi</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

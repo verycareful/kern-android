@@ -666,6 +666,7 @@
     <string name="md_problem_front_matter">Id-data ta’ quddiem mhix YAML validu: %1$s</string>
     <string name="md_problem_math">Il-matematika ma setgħetx tintwera: %1$s</string>
     <string name="md_problem_diagram">Id-dijagramma ma setgħetx titpinġa: %1$s</string>
+    <string name="text_syntax_error">Mhux %1$s validu: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font default</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

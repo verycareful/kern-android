@@ -627,6 +627,7 @@
     <string name="md_problem_front_matter">Tamatart n uzwar ur tgi YAML iṣḥan: %1$s</string>
     <string name="md_problem_math">Ur tufa ad tbayn tusnakt: %1$s</string>
     <string name="md_problem_diagram">Ur ifulki ad ittwasuneɣ udlif: %1$s</string>
+    <string name="text_syntax_error">Ur igi %1$s iṣḥan: %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ⵜⴰⵙⴼⵙⵉⵜ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

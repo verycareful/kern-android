@@ -579,6 +579,7 @@
     <string name="md_problem_front_matter">ព័ត៌មានខាងមុខមិនមែនជា YAML ត្រឹមត្រូវ៖ %1$s</string>
     <string name="md_problem_math">មិនអាចបង្ហាញគណិតវិទ្យាបាន៖ %1$s</string>
     <string name="md_problem_diagram">មិនអាចគូរដ្យាក្រាមបាន៖ %1$s</string>
+    <string name="text_syntax_error">មិនមែនជា %1$s ត្រឹមត្រូវ៖ %2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ពុម្ពអក្សរលំនាំដើម</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

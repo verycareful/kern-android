@@ -578,6 +578,7 @@
     <string name="md_problem_front_matter">前置資料不是有效的 YAML：%1$s</string>
     <string name="md_problem_math">無法顯示數學公式：%1$s</string>
     <string name="md_problem_diagram">無法繪製圖表：%1$s</string>
+    <string name="text_syntax_error">不是有效的 %1$s：%2$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">預設字型</string>
     <string name="pdf_font_and_size">%1$s，%2$s</string>
