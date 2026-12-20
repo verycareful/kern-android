@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.markdownbridge
+
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * Kotlin side of kernkraft's Markdown, in the same `libkernkraft_jni.so` as the PDF engine
+ * (see README.md in this folder). [render] turns a document into the body of the preview page
+ * that kernkraft's bundle shows, Kern Desktop's page too, so both apps show one rendering.
+ *
+ * Each `nativeXxx` declaration is bound by name to the
+ * `Java_dev_kern_markdownbridge_KernkraftMarkdown_nativeXxx` export: one JSON request in, one
+ * JSON answer out, with `"ok":true` and the answer's fields or `"ok":false`, `kind` and
+ * `message`. Nothing here throws: a missing library, a library too old for a call, and an
+ * answer that cannot be read are each a result of their own.
+ */
+object KernkraftMarkdown {
+
+    /** What [render] gives. */
+    sealed interface Result {
+        data class Ok(val rendered: Rendered) : Result
+
+        /** The engine refused: [kind] is its error name (for example `Io`), [message] in English. */
+        data class Failed(val kind: String, val message: String) : Result
+
+        /** The build has no native library, or one without this call. */
+        object EngineMissing : Result
+    }
+
+    /**
+     * A rendered document: the HTML [body] of the preview page, which of the page's scripts it
+     * needs, and what in it cannot be shown as written.
+     */
+    data class Rendered(
+        val body: String,
+        val hasMath: Boolean,
+        val hasCode: Boolean,
+        val hasMermaid: Boolean,
+        val problems: List<Problem>,
+    )
+
+    /**
+     * Something the preview cannot show as written: on source [lines] (1-based, inclusive), of
+     * [kind] (`image_missing`, `image_too_large`, `image_type`, `image_remote`,
+     * `link_missing_file`, `link_missing_heading`, `front_matter`, or `other` for one this app
+     * does not know), with an English [message].
+     */
+    data class Problem(val lines: IntRange, val kind: String, val message: String)
+
+    /** Whether the native library is bundled and loads. */
+    val available: Boolean by lazy {
+        runCatching { System.loadLibrary(LIBRARY) }.isSuccess
+    }
+
+    /**
+     * Renders [source]. Relative images and links are read from [baseDir], the folder the
+     * document is in; with none (a document shared from another app), they are reported
+     * missing.
+     */
+    fun render(source: String, baseDir: File?): Result {
+        if (!available) return Result.EngineMissing
+        val request = JSONObject()
+            .put("source", source)
+            .put("baseDir", baseDir?.absolutePath ?: JSONObject.NULL)
+        val answer = runCatching { nativeRender(request.toString()) }
+            .getOrElse { return Result.EngineMissing }
+        return parseRender(answer)
+    }
+
+    /** The result of a render answer; an answer that cannot be read is [Result.Failed]. */
+    internal fun parseRender(answer: String): Result = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) return failure(json)
+        val list = json.getJSONArray("problems")
+        val problems = (0 until list.length()).map { i ->
+            val p = list.getJSONObject(i)
+            val lines = p.getJSONArray("lines")
+            Problem(lines.getInt(0)..lines.getInt(1), p.getString("kind"), p.getString("message"))
+        }
+        Result.Ok(
+            Rendered(
+                body = json.getString("body"),
+                hasMath = json.getBoolean("hasMath"),
+                hasCode = json.getBoolean("hasCode"),
+                hasMermaid = json.getBoolean("hasMermaid"),
+                problems = problems,
+            ),
+        )
+    }.getOrElse { Result.Failed(UNREADABLE, it.message ?: it.javaClass.simpleName) }
+
+    private fun failure(json: JSONObject): Result.Failed {
+        val kind = json.optString("kind").ifEmpty { UNREADABLE }
+        return Result.Failed(kind, json.optString("message").ifEmpty { kind })
+    }
+
+    /** The kind of a failure that is the answer's own: it could not be read. */
+    internal const val UNREADABLE = "unreadable"
+
+    private const val LIBRARY = "kernkraft_jni"
+
+    @JvmStatic private external fun nativeRender(request: String): String
+}

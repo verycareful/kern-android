@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.markdownbridge
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/** How kernkraft's Markdown answers become [KernkraftMarkdown.Result]. Robolectric supplies org.json. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class KernkraftMarkdownTest {
+
+    @Test
+    fun an_ok_answer_gives_the_body_the_flags_and_the_problems() {
+        val result = KernkraftMarkdown.parseRender(
+            """{"ok":true,"body":"<h1>T</h1>","hasMath":true,"hasCode":false,"hasMermaid":true,
+               "problems":[{"lines":[3,4],"kind":"image_missing","message":"x.png was not found"}]}""",
+        )
+        assertEquals(
+            KernkraftMarkdown.Result.Ok(
+                KernkraftMarkdown.Rendered(
+                    body = "<h1>T</h1>",
+                    hasMath = true,
+                    hasCode = false,
+                    hasMermaid = true,
+                    problems = listOf(KernkraftMarkdown.Problem(3..4, "image_missing", "x.png was not found")),
+                ),
+            ),
+            result,
+        )
+    }
+
+    @Test
+    fun a_failure_answer_gives_its_kind_and_message() {
+        val result = KernkraftMarkdown.parseRender("""{"ok":false,"kind":"Io","message":"no such folder"}""")
+        assertEquals(KernkraftMarkdown.Result.Failed("Io", "no such folder"), result)
+    }
+
+    @Test
+    fun a_failure_without_a_message_falls_back_to_its_kind() {
+        assertEquals(
+            KernkraftMarkdown.Result.Failed("Panic", "Panic"),
+            KernkraftMarkdown.parseRender("""{"ok":false,"kind":"Panic"}"""),
+        )
+    }
+
+    @Test
+    fun a_malformed_answer_is_failed_and_never_thrown() {
+        for (answer in listOf("not json", "{}", """{"ok":true}""", """{"ok":true,"body":"b","problems":[{}]}""")) {
+            val result = KernkraftMarkdown.parseRender(answer)
+            assertTrue(answer, result is KernkraftMarkdown.Result.Failed)
+        }
+    }
+
+    @Test
+    fun missing_engine_is_said() {
+        // The JVM has no libkernkraft_jni.so: rendering says so instead of throwing.
+        assertEquals(false, KernkraftMarkdown.available)
+        assertEquals(KernkraftMarkdown.Result.EngineMissing, KernkraftMarkdown.render("# T\n", File("/tmp")))
+        assertEquals(KernkraftMarkdown.Result.EngineMissing, KernkraftMarkdown.render("# T\n", null))
+    }
+}
