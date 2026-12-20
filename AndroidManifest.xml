@@ -72,6 +72,34 @@
                 <data android:mimeType="text/prs.fallenstein.rst" />
                 <data android:mimeType="text/org" />
                 <data android:mimeType="text/x-org" />
+                <!-- Source and configuration files, opened as text (DocumentFormat.TEXT). -->
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+                <data android:mimeType="application/toml" />
+                <data android:mimeType="application/yaml" />
+                <data android:mimeType="application/x-yaml" />
+                <data android:mimeType="text/yaml" />
+                <data android:mimeType="text/x-yaml" />
+                <data android:mimeType="text/x-python" />
+                <data android:mimeType="text/x-java" />
+                <data android:mimeType="text/x-java-source" />
+                <data android:mimeType="text/x-c" />
+                <data android:mimeType="text/x-csrc" />
+                <data android:mimeType="text/x-chdr" />
+                <data android:mimeType="text/x-c++src" />
+                <data android:mimeType="text/x-c++hdr" />
+                <data android:mimeType="text/javascript" />
+                <data android:mimeType="application/javascript" />
+                <data android:mimeType="text/css" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="text/x-shellscript" />
+                <data android:mimeType="application/x-sh" />
+                <data android:mimeType="application/sql" />
+                <data android:mimeType="text/x-sql" />
+                <data android:mimeType="text/x-kotlin" />
+                <data android:mimeType="text/x-rust" />
+                <data android:mimeType="text/x-go" />
             </intent-filter>
         </activity>
 

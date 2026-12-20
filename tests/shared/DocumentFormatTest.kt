@@ -26,6 +26,28 @@ class DocumentFormatTest {
     }
 
     @Test
+    fun codeAndConfigFiles_openAsText_byNameOrByType() {
+        for (ext in listOf("json", "toml", "yaml", "yml", "xml", "py", "kt", "rs", "js", "ts", "sh", "html", "c", "go")) {
+            assertEquals(ext, DocumentFormat.TEXT, DocumentFormat.fromExtension(ext))
+        }
+        for (mime in listOf("application/json", "application/xml", "text/xml", "application/yaml", "text/x-python")) {
+            assertEquals(mime, DocumentFormat.TEXT, DocumentFormat.fromMimeType(mime))
+        }
+        // A file manager that knows no type for a source file still names it.
+        assertEquals(DocumentFormat.TEXT, DocumentFormat.resolve("application/octet-stream", "main.rs"))
+        assertEquals(DocumentFormat.TEXT, DocumentFormat.resolve(null, "data.json"))
+        // A known format keeps its own editor.
+        assertEquals(DocumentFormat.CSV, DocumentFormat.resolve("text/plain", "table.csv"))
+        assertEquals(DocumentFormat.MARKDOWN, DocumentFormat.resolve("text/plain", "notes.md"))
+    }
+
+    @Test
+    fun noExtension_belongsToTwoFormats() {
+        val all = DocumentFormat.entries.flatMap { it.extensions }
+        assertEquals(all.size, all.toSet().size)
+    }
+
+    @Test
     fun fromExtension_ignores_case_and_leading_dot() {
         assertEquals(DocumentFormat.PDF, DocumentFormat.fromExtension("PDF"))
         assertEquals(DocumentFormat.PDF, DocumentFormat.fromExtension(".pdf"))
