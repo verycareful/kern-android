@@ -109,4 +109,58 @@ class KernkraftMarkdownTest {
         }
         assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), KernkraftMarkdown.sourceSpans("# T"))
     }
+
+    @Test
+    fun a_language_answer_gives_the_id_the_name_and_the_check_format() {
+        assertEquals(
+            KernkraftMarkdown.CodeLanguage("rust", "Rust", null),
+            KernkraftMarkdown.parseLanguage(
+                """{"ok":true,"language":{"id":"rust","name":"Rust","syntax_format":null}}""",
+            ),
+        )
+        assertEquals(
+            KernkraftMarkdown.CodeLanguage("toml", "TOML", "toml"),
+            KernkraftMarkdown.parseLanguage(
+                """{"ok":true,"language":{"id":"toml","name":"TOML","syntax_format":"toml"}}""",
+            ),
+        )
+        for (answer in listOf("""{"ok":true,"language":null}""", """{"ok":false}""", "not json")) {
+            assertEquals(answer, null, KernkraftMarkdown.parseLanguage(answer))
+        }
+        assertEquals(null, KernkraftMarkdown.codeLanguage("main.rs"))
+    }
+
+    @Test
+    fun a_highlight_answer_gives_each_coloured_stretch() {
+        assertEquals(
+            listOf(KernkraftMarkdown.CodeSpan(0, 2, "keyword"), KernkraftMarkdown.CodeSpan(3, 4, "function")),
+            KernkraftMarkdown.parseCodeSpans(
+                """{"ok":true,"spans":[{"start":0,"end":2,"class":"keyword"},{"start":3,"end":4,"class":"function"}]}""",
+            ),
+        )
+        assertEquals(emptyList<KernkraftMarkdown.CodeSpan>(), KernkraftMarkdown.parseCodeSpans("""{"ok":false}"""))
+        assertEquals(emptyList<KernkraftMarkdown.CodeSpan>(), KernkraftMarkdown.codeHighlight("rust", "fn a", 0, 4))
+    }
+
+    @Test
+    fun a_code_check_answer_gives_each_error_with_its_kind_and_symbol() {
+        assertEquals(
+            KernkraftMarkdown.CodeCheck.Ok(
+                listOf(
+                    KernkraftMarkdown.CodeError(21, 21, missing = true, symbol = ";"),
+                    KernkraftMarkdown.CodeError(30, 33, missing = false, symbol = "let"),
+                ),
+            ),
+            KernkraftMarkdown.parseCodeCheck(
+                """{"ok":true,"errors":[{"from":21,"to":21,"kind":"missing","symbol":";"},
+                   {"from":30,"to":33,"kind":"unexpected","symbol":"let"}]}""",
+            ),
+        )
+        assertEquals(
+            KernkraftMarkdown.CodeCheck.Failed("BadRequest", "not a code language: x"),
+            KernkraftMarkdown.parseCodeCheck("""{"ok":false,"kind":"BadRequest","message":"not a code language: x"}"""),
+        )
+        assertTrue(KernkraftMarkdown.parseCodeCheck("not json") is KernkraftMarkdown.CodeCheck.Failed)
+        assertEquals(KernkraftMarkdown.CodeCheck.EngineMissing, KernkraftMarkdown.codeCheck("rust", "fn"))
+    }
 }

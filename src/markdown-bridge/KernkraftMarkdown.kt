@@ -12,6 +12,8 @@ import java.io.File
  * that kernkraft's bundle shows, Kern Desktop's page too, so both apps show one rendering.
  * [check] finds the syntax errors of JSON, TOML, YAML and XML text, as Kern Desktop does, and
  * [sourceSpans] finds the Markdown syntax the editor colours, with the preview's own parser.
+ * [codeLanguage], [codeHighlight] and [codeCheck] name a code file's language, colour its text
+ * and find its syntax errors, the same answers Kern Desktop gets.
  *
  * Each `nativeXxx` declaration is bound by name to the
  * `Java_dev_kern_markdownbridge_KernkraftMarkdown_nativeXxx` export: one JSON request in, one
@@ -167,6 +169,111 @@ object KernkraftMarkdown {
         }
     }.getOrElse { emptyList() }
 
+    /**
+     * A code file's language as kernkraft names it: the stable [id] the code calls take, the
+     * [name] people know it by, and the [syntaxFormat] [check] takes for it (one of
+     * [syntaxFormats]), or null when [codeCheck] is the check to use.
+     */
+    data class CodeLanguage(val id: String, val name: String, val syntaxFormat: String?)
+
+    /**
+     * The language of the file named [name] (a display name or a path; only the name is read),
+     * else by its [mime] type; null for a file with none, or when the library is missing.
+     */
+    fun codeLanguage(name: String, mime: String? = null): CodeLanguage? {
+        if (!available) return null
+        val request = JSONObject().put("path", name).put("mime", mime ?: JSONObject.NULL)
+        val answer = runCatching { nativeCodeLanguage(request.toString()) }.getOrElse { return null }
+        return parseLanguage(answer)
+    }
+
+    internal fun parseLanguage(answer: String): CodeLanguage? = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) return null
+        val language = json.optJSONObject("language") ?: return null
+        CodeLanguage(
+            language.getString("id"),
+            language.getString("name"),
+            language.optString("syntax_format").takeUnless { language.isNull("syntax_format") || it.isEmpty() },
+        )
+    }.getOrElse { null }
+
+    /**
+     * A coloured stretch of code, chars [start] to [end] (UTF-16, as a String counts), in one of
+     * kernkraft's classes: `keyword`, `string`, `comment`, `number`, `constant`, `function`,
+     * `type`, `variable`, `property`, `attribute`, `tag`, `operator`, `punctuation`, `escape`,
+     * `regex`, `heading`, `link`, `emphasis`, `strong` or `invalid`.
+     */
+    data class CodeSpan(val start: Int, val end: Int, val kind: String)
+
+    /**
+     * The colours of [text] in kernkraft's language [language] that touch chars [from] to [to],
+     * each cut to that range, in order; none when the library is missing or the answer cannot be
+     * read, which leaves the text uncoloured.
+     */
+    fun codeHighlight(language: String, text: String, from: Int, to: Int): List<CodeSpan> {
+        if (!available) return emptyList()
+        val request = JSONObject()
+            .put("language", language)
+            .put("text", text)
+            .put("from", from)
+            .put("to", to)
+        val answer = runCatching { nativeCodeHighlight(request.toString()) }.getOrElse { return emptyList() }
+        return parseCodeSpans(answer)
+    }
+
+    internal fun parseCodeSpans(answer: String): List<CodeSpan> = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) return emptyList()
+        val list = json.getJSONArray("spans")
+        (0 until list.length()).map { i ->
+            val span = list.getJSONObject(i)
+            CodeSpan(span.getInt("start"), span.getInt("end"), span.getString("class"))
+        }
+    }.getOrElse { emptyList() }
+
+    /**
+     * A syntax error kernkraft found in code, chars [from] to [to] (UTF-16; equal where a symbol
+     * is missing): [missing] says whether [symbol] is missing there or unexpected. The app words
+     * the message.
+     */
+    data class CodeError(val from: Int, val to: Int, val missing: Boolean, val symbol: String)
+
+    /** What [codeCheck] gives. */
+    sealed interface CodeCheck {
+        /** The text was read; no [errors] means none were found. */
+        data class Ok(val errors: List<CodeError>) : CodeCheck
+
+        /** The engine refused: [kind] is its error name, [message] in English. */
+        data class Failed(val kind: String, val message: String) : CodeCheck
+
+        /** The build has no native library, or one without this call. */
+        object EngineMissing : CodeCheck
+    }
+
+    /** The syntax errors of [text] in kernkraft's language [language]. */
+    fun codeCheck(language: String, text: String): CodeCheck {
+        if (!available) return CodeCheck.EngineMissing
+        val request = JSONObject().put("language", language).put("text", text)
+        val answer = runCatching { nativeCodeCheck(request.toString()) }
+            .getOrElse { return CodeCheck.EngineMissing }
+        return parseCodeCheck(answer)
+    }
+
+    internal fun parseCodeCheck(answer: String): CodeCheck = runCatching {
+        val json = JSONObject(answer)
+        if (!json.optBoolean("ok", false)) {
+            return failure(json).let { CodeCheck.Failed(it.kind, it.message) }
+        }
+        val list = json.getJSONArray("errors")
+        CodeCheck.Ok(
+            (0 until list.length()).map { i ->
+                val e = list.getJSONObject(i)
+                CodeError(e.getInt("from"), e.getInt("to"), e.getString("kind") == "missing", e.getString("symbol"))
+            },
+        )
+    }.getOrElse { CodeCheck.Failed(UNREADABLE, it.message ?: it.javaClass.simpleName) }
+
     /** The kind of a failure that is the answer's own: it could not be read. */
     internal const val UNREADABLE = "unreadable"
 
@@ -177,4 +284,10 @@ object KernkraftMarkdown {
     @JvmStatic private external fun nativeSyntaxCheck(request: String): String
 
     @JvmStatic private external fun nativeSourceSpans(request: String): String
+
+    @JvmStatic private external fun nativeCodeLanguage(request: String): String
+
+    @JvmStatic private external fun nativeCodeHighlight(request: String): String
+
+    @JvmStatic private external fun nativeCodeCheck(request: String): String
 }
