@@ -18,7 +18,7 @@
 [![Mermaid](https://img.shields.io/badge/Mermaid-12.2.0-FF3670?style=flat-square&logo=mermaid&logoColor=white)](https://mermaid.js.org/)
 [![elkjs](https://img.shields.io/badge/elkjs-0.12.1-2C5F8A?style=flat-square)](https://github.com/kieler/elkjs)
 [![highlight.js](https://img.shields.io/badge/highlight.js-11.12.0-2F3337?style=flat-square)](https://highlightjs.org/)
-[![kernkraft](https://img.shields.io/badge/kernkraft-0.2.13.0.36-DEA584?style=flat-square&logo=rust&logoColor=white)](https://github.com/verycareful/kernkraft)
+[![kernkraft](https://img.shields.io/badge/kernkraft-0.2.13.0.54-DEA584?style=flat-square&logo=rust&logoColor=white)](https://github.com/verycareful/kernkraft)
 [![Version](https://img.shields.io/github/v/tag/verycareful/kern-android?style=flat-square&label=version&color=3F5B8B&sort=date)](https://github.com/verycareful/kern-android/tags)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-A42E2B?style=flat-square)](LICENSE)
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)](.)
@@ -45,6 +45,7 @@ Kern Android works with common document types:
 - EPUB - `.epub`
 - Markdown - `.md`, `.markdown` (and `.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdx`), with a rendered preview
 - Plain text - `.txt`, `.rst`, `.org`
+- Code - source and config files (`.kt`, `.rs`, `.py`, `.json`, `.toml` and many more), coloured by their language, with syntax errors underlined and listed above the text for about 20 common languages and for JSON, TOML, YAML and XML
 
 ## Languages
 
@@ -73,6 +74,7 @@ To correct a translation, or to review your language, open an issue with the [Tr
 - **Language:** Kotlin + Jetpack Compose
 - **Office formats:** Apache POI (xlsx, docx, pptx) + OpenCSV
 - **Markdown:** rendered by kernkraft through the native bridge (CommonMark with the GitHub extensions); the preview bundles KaTeX (maths), Mermaid (diagrams) and highlight.js (code), all running offline
+- **Code colours and syntax errors:** kernkraft, through the native bridge: tree-sitter grammars, bat's colour rules and ports of CodeMirror's modes; files over 200 000 characters stay uncoloured
 - **Markdown preview:** [KaTeX](https://katex.org/) (MIT), [Mermaid](https://mermaid.js.org/) (MIT),
 and [highlight.js](https://highlightjs.org/) (BSD-3-Clause) ship inside the app under
 `assets/preview/`, copied from kernkraft's preview bundle at build time; their licence texts go
