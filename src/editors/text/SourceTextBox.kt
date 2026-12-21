@@ -241,6 +241,15 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     private var paintedTo = -1
     var onScrolled: (Int) -> Unit = {}
 
+    /**
+     * True from a repaint of the styles until the next keystroke, caret move or change
+     * from the view model. A bold or italic style lays its paragraph out again, and after
+     * any new layout the text box scrolls its caret back into view, which would pull the
+     * text back from where the scroll bar or a fling took it.
+     */
+    internal var keepsScroll = false
+        private set
+
     init {
         background = null
         gravity = Gravity.TOP or Gravity.START
@@ -265,6 +274,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 if (applying) return
+                keepsScroll = false
                 // A keystroke reaches the view model as the change it is, never as the whole text.
                 vm.edit(start, start + before, s.subSequence(start, start + count).toString(), TextRange(start + count), typed = true)
                 mirrored = vm.state.text
@@ -300,6 +310,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
                 applying = false
             }
             mirrored = text
+            keepsScroll = false
             restyle(force = true)
         }
         val length = editableText.length
@@ -322,6 +333,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         super.onSelectionChanged(selStart, selEnd)
         val model = ready ?: return
         if (applying || selStart < 0) return
+        keepsScroll = false
         model.select(selStart, selEnd)
     }
 
@@ -345,6 +357,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
      * either side. Scrolling repaints only once it leaves the painted part.
      */
     fun restyle(force: Boolean) {
+        keepsScroll = true
         val styles = styles ?: return
         val layout = layout ?: return
         if (height == 0) return
@@ -376,6 +389,11 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         paintedFrom = from
         paintedTo = to
     }
+
+    override fun bringPointIntoView(offset: Int): Boolean = !keepsScroll && super.bringPointIntoView(offset)
+
+    override fun bringPointIntoView(offset: Int, requestRectWithoutFocus: Boolean): Boolean =
+        !keepsScroll && super.bringPointIntoView(offset, requestRectWithoutFocus)
 
     /** Scrolls [offset] into view, once the text has been laid out. */
     fun reveal(offset: Int) {

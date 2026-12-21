@@ -23,6 +23,7 @@ import java.io.File
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -102,6 +103,18 @@ class SourceTextBoxTest {
         vm.undo()
         vm.undo()
         assertEquals("abc", vm.state.text.toString())
+    }
+
+    @Test
+    fun aRepaintOfTheStyles_leavesTheScrollWhereItIs_untilTheNextKeystroke() {
+        val vm = opened("abc")
+        val box = SourceEditText(RuntimeEnvironment.getApplication(), vm)
+        box.mirror(vm.state.text, vm.state.selection)
+        box.restyle(force = true)
+        assertTrue(box.keepsScroll)
+        assertFalse(box.bringPointIntoView(0))
+        box.editableText.insert(3, "d")
+        assertFalse(box.keepsScroll)
     }
 
     @Test
