@@ -601,6 +601,8 @@
     <string name="md_problem_math">A képlet nem jeleníthető meg: %1$s</string>
     <string name="md_problem_diagram">A diagram nem rajzolható meg: %1$s</string>
     <string name="text_syntax_error">Nem érvényes %1$s: %2$s</string>
+    <string name="text_code_missing">Hiányzik: %1$s</string>
+    <string name="text_code_unexpected">Váratlan %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Alapértelmezett betűtípus</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

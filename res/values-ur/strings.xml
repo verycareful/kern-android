@@ -601,6 +601,8 @@
     <string name="md_problem_math">ریاضی نہیں دکھائی جا سکی: %1$s</string>
     <string name="md_problem_diagram">خاکہ نہیں بنایا جا سکا: %1$s</string>
     <string name="text_syntax_error">درست %1$s نہیں: %2$s</string>
+    <string name="text_code_missing">‏%1$s موجود نہیں</string>
+    <string name="text_code_unexpected">‏غیر متوقع %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ڈیفالٹ فونٹ</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

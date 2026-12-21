@@ -114,8 +114,15 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     var jumpRevision by mutableIntStateOf(0)
         private set
 
-    /** The format the text is checked as (`json`, `toml`, `yaml` or `xml`), from the file's name; null when it is not checked. */
-    var syntaxFormat by mutableStateOf<String?>(null)
+    /** The file's language as kernkraft names it from the file's name; null for Markdown and plain text. */
+    var codeLanguage by mutableStateOf<KernkraftMarkdown.CodeLanguage?>(null)
+        private set
+
+    /** The format the text is checked as (`json`, `toml`, `yaml` or `xml`), as kernkraft gives it; null when it is not. */
+    val syntaxFormat: String? get() = codeLanguage?.syntaxFormat
+
+    /** The syntax errors kernkraft found in code, worded in the notice; empty for the four formats. */
+    var codeErrors by mutableStateOf<List<KernkraftMarkdown.CodeError>>(emptyList())
         private set
 
     /** The syntax errors of the text as last checked, a moment after typing stops. */
@@ -142,16 +149,39 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
     }
 
+    /** Checks the text as kernkraft's code language [language] now and again each time typing pauses. */
+    private fun watchCode(language: String) {
+        viewModelScope.launch {
+            snapshotFlow { state.text }
+                .debounce(SYNTAX_PAUSE_MS)
+                .map { text -> withContext(Dispatchers.Default) { text.toString() } }
+                .distinctUntilChanged()
+                .collectLatest { text ->
+                    val (errors, lines) = withContext(Dispatchers.Default) {
+                        val found = (codeCheck(language, text) as? KernkraftMarkdown.CodeCheck.Ok)?.errors.orEmpty()
+                        found to SyntaxProblems.linesOf(text, found.map { it.from })
+                    }
+                    codeErrors = errors
+                    // The marks in the text: where each error is; its words are the notice's.
+                    syntaxErrors = errors.map { KernkraftMarkdown.SyntaxError(it.from, it.to, it.symbol) }
+                    syntaxErrorLines = lines
+                }
+        }
+    }
+
     /** The line (counted from 1) of each of [syntaxErrors], in the text that was checked. */
     var syntaxErrorLines by mutableStateOf<List<Int>>(emptyList())
         private set
 
-    /** The Markdown syntax of the text as last read, for the editor's colours; empty for other text. */
+    /**
+     * The colours of the text as last read: Markdown syntax for a Markdown file, kernkraft's code
+     * classes for a code file; empty for plain text.
+     */
     var sourceSpans by mutableStateOf<List<KernkraftMarkdown.SourceSpan>>(emptyList())
         private set
 
-    /** Reads the syntax again after each change, off the main thread; a file too large is left plain. */
-    private fun watchSpans() {
+    /** Reads the colours with [read] again after each change, off the main thread; a file too large is left plain. */
+    private fun watchSpans(read: (String) -> List<KernkraftMarkdown.SourceSpan>) {
         viewModelScope.launch {
             // A short pause lets fast typing skip parses that would be stale at once; a text
             // too large is never copied.
@@ -164,7 +194,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 .distinctUntilChanged()
                 .collectLatest { text ->
                     sourceSpans = if (text == null) emptyList()
-                    else withContext(Dispatchers.Default) { spans(text) }
+                    else withContext(Dispatchers.Default) { read(text) }
                 }
         }
     }
@@ -174,6 +204,16 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     /** Checks text against a format; kernkraft's, replaced in tests on the JVM, where the library is absent. */
     internal var check: (format: String, text: String) -> KernkraftMarkdown.Check = KernkraftMarkdown::check
+
+    /** Names a file's code language; kernkraft's, replaced in tests on the JVM. */
+    internal var language: (name: String) -> KernkraftMarkdown.CodeLanguage? = { KernkraftMarkdown.codeLanguage(it) }
+
+    /** Colours a code file's text; kernkraft's, replaced in tests on the JVM. */
+    internal var highlight: (language: String, text: String) -> List<KernkraftMarkdown.CodeSpan> =
+        { language, text -> KernkraftMarkdown.codeHighlight(language, text, 0, text.length) }
+
+    /** Checks a code file's text; kernkraft's, replaced in tests on the JVM. */
+    internal var codeCheck: (language: String, text: String) -> KernkraftMarkdown.CodeCheck = KernkraftMarkdown::codeCheck
 
     /** Opens the editor with the caret at [offset] of the text, scrolled into view. */
     fun goToOffset(offset: Int) {
@@ -324,10 +364,18 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 loading = false
                 if (markdown) {
                     showPreview()
-                    watchSpans()
+                    watchSpans(spans)
+                } else {
+                    val found = withContext(Dispatchers.Default) { language(loaded.name) }
+                    codeLanguage = found
+                    if (found != null) {
+                        watchSpans { text ->
+                            highlight(found.id, text).map { KernkraftMarkdown.SourceSpan(it.start, it.end, it.kind) }
+                        }
+                        val format = found.syntaxFormat
+                        if (format != null) watchSyntax(format) else watchCode(found.id)
+                    }
                 }
-                syntaxFormat = if (markdown) null else syntaxFormatOf(loaded.name)
-                syntaxFormat?.let(::watchSyntax)
             }.onFailure {
                 fileName = name
                 error = it.uiReason(uiText(R.string.open_failed_file))
@@ -416,18 +464,8 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         /** How long typing pauses before the text is checked again. */
         private const val SYNTAX_PAUSE_MS = 600L
 
-        /** How long typing must pause before the Markdown colours are read again. */
+        /** How long typing must pause before the colours are read again. */
         private const val SPANS_PAUSE_MS = 75L
-
-        /** The format a file is checked as, from the extension of [fileName]. */
-        internal fun syntaxFormatOf(fileName: String): String? =
-            when (fileName.substringAfterLast('.', "").lowercase()) {
-                "json" -> "json"
-                "toml" -> "toml"
-                "yaml", "yml" -> "yaml"
-                "xml" -> "xml"
-                else -> null
-            }
 
         /** Large enough for any hand-written document; beyond it a phone text field becomes unusable. */
         const val MAX_FILE_BYTES = 8 * 1024 * 1024

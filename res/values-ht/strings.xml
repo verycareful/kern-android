@@ -579,6 +579,8 @@
     <string name="md_problem_math">Pa t kapab montre matematik la: %1$s</string>
     <string name="md_problem_diagram">Pa t kapab desine dyagram nan: %1$s</string>
     <string name="text_syntax_error">Pa %1$s valab: %2$s</string>
+    <string name="text_code_missing">%1$s manke</string>
+    <string name="text_code_unexpected">%1$s ou pa t ap tann</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Polis default</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

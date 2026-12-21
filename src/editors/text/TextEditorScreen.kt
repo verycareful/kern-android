@@ -101,6 +101,12 @@ fun TextEditorScreen(
                                 SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
                             },
                         )
+                    } else if (format == null && vm.codeErrors.isNotEmpty()) {
+                        ProblemNotice(
+                            vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
+                                SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
+                            },
+                        )
                     }
                     Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
                 }

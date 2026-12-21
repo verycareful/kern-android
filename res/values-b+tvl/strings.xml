@@ -584,6 +584,8 @@
     <string name="md_problem_math">Ne seai ne mafai o fakaasi a numela: %1$s</string>
     <string name="md_problem_diagram">Ne seai ne mafai o tusi te ata fakatusa: %1$s</string>
     <string name="text_syntax_error">E se se %1$s tonu: %2$s</string>
+    <string name="text_code_missing">Se ma ne %1$s</string>
+    <string name="text_code_unexpected">%1$s e se fakatalitali</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Foni masani</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

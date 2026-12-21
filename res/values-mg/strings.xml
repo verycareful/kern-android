@@ -606,6 +606,8 @@
     <string name="md_problem_math">Tsy afaka naseho ny matematika: %1$s</string>
     <string name="md_problem_diagram">Tsy afaka nosoritana ny kisary: %1$s</string>
     <string name="text_syntax_error">Tsy %1$s manan-kery: %2$s</string>
+    <string name="text_code_missing">Tsy misy %1$s</string>
+    <string name="text_code_unexpected">%1$s tsy nampoizina</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Endrika soratra mahazatra</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

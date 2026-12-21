@@ -645,6 +645,8 @@
     <string name="md_problem_math">Matematiku sa nepodarilo zobraziť: %1$s</string>
     <string name="md_problem_diagram">Diagram sa nepodarilo nakresliť: %1$s</string>
     <string name="text_syntax_error">Neplatný %1$s: %2$s</string>
+    <string name="text_code_missing">Chýba %1$s</string>
+    <string name="text_code_unexpected">Neočakávané %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Predvolené písmo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

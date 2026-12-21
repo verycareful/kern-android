@@ -601,6 +601,8 @@
     <string name="md_problem_math">Matematikany görkezip bolmady: %1$s</string>
     <string name="md_problem_diagram">Diagrammany çyzyp bolmady: %1$s</string>
     <string name="text_syntax_error">Dogry %1$s däl: %2$s</string>
+    <string name="text_code_missing">%1$s ýok</string>
+    <string name="text_code_unexpected">Garaşylmadyk %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Adaty şrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

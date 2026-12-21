@@ -10,9 +10,9 @@ import dev.kern.i18n.uiVerbatim
 import dev.kern.markdownbridge.KernkraftMarkdown
 
 /**
- * A syntax error of a JSON, TOML, YAML or XML file as the notice above the editor lists
- * it: its line and kernkraft's message, inside a sentence in the app's language that
- * names the format.
+ * A syntax error as the notice above the editor lists it: for a JSON, TOML, YAML or XML file,
+ * its line and kernkraft's message inside a sentence in the app's language that names the
+ * format; for code, its line and what is missing or unexpected there.
  */
 object SyntaxProblems {
 
@@ -22,6 +22,17 @@ object SyntaxProblems {
             R.string.md_problem_line,
             line,
             uiText(R.string.text_syntax_error, format.uppercase(), uiVerbatim(error.message)),
+        )
+
+    /** A syntax error kernkraft found in code, on [line] (counted from 1), worded in the app's language. */
+    fun codeLine(error: KernkraftMarkdown.CodeError, line: Int): UiText =
+        uiText(
+            R.string.md_problem_line,
+            line,
+            uiText(
+                if (error.missing) R.string.text_code_missing else R.string.text_code_unexpected,
+                uiVerbatim(error.symbol),
+            ),
         )
 
     /** The line (counted from 1) of each of [offsets] in [text], in one pass over it. */

@@ -584,6 +584,8 @@
     <string name="md_problem_math">Maths pa tõe n wilg ye: %1$s</string>
     <string name="md_problem_diagram">Diagramme pa tõe n gʋls ye: %1$s</string>
     <string name="text_syntax_error">Pa %1$s sẽn zemse ye: %2$s</string>
+    <string name="text_code_missing">%1$s ka be ye</string>
+    <string name="text_code_unexpected">%1$s pa sẽn da gũud ye</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Police sẽn da be</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

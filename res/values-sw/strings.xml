@@ -601,6 +601,8 @@
     <string name="md_problem_math">Hesabu haikuweza kuonyeshwa: %1$s</string>
     <string name="md_problem_diagram">Mchoro haukuweza kuchorwa: %1$s</string>
     <string name="text_syntax_error">Si %1$s sahihi: %2$s</string>
+    <string name="text_code_missing">%1$s haipo</string>
+    <string name="text_code_unexpected">%1$s isiyotarajiwa</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti chaguo-msingi</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -579,6 +579,8 @@
     <string name="md_problem_math">Kāore i taea te whakaatu i te pāngarau: %1$s</string>
     <string name="md_problem_diagram">Kāore i taea te tuhi i te hoahoa: %1$s</string>
     <string name="text_syntax_error">Ehara i te %1$s tika: %2$s</string>
+    <string name="text_code_missing">Kei te ngaro te %1$s</string>
+    <string name="text_code_unexpected">%1$s ohorere</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Momotuhi taunoa</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

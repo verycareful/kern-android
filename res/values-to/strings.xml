@@ -580,6 +580,8 @@
     <string name="md_problem_math">Na’e ’ikai lava ke fakahaa’i ’a e fika: %1$s</string>
     <string name="md_problem_diagram">Na’e ’ikai lava ke tohi ’a e fakatātā: %1$s</string>
     <string name="text_syntax_error">’Oku ’ikai ko ha %1$s totonu: %2$s</string>
+    <string name="text_code_missing">ʻOku ʻikai ha %1$s</string>
+    <string name="text_code_unexpected">%1$s naʻe ʻikai ʻamanaki ki ai</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonite masani</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

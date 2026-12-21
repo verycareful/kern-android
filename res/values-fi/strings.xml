@@ -601,6 +601,8 @@
     <string name="md_problem_math">Matematiikkaa ei voitu näyttää: %1$s</string>
     <string name="md_problem_diagram">Kaaviota ei voitu piirtää: %1$s</string>
     <string name="text_syntax_error">Ei kelvollista %1$s: %2$s</string>
+    <string name="text_code_missing">Puuttuu %1$s</string>
+    <string name="text_code_unexpected">Odottamaton %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Oletusfontti</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

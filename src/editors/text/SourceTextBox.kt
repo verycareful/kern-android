@@ -95,7 +95,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
         snapshotFlow { vm.state.text to vm.state.selection }.collect { view.mirror(vm.state.text, vm.state.selection) }
     }
     LaunchedEffect(view) {
-        snapshotFlow { Triple(if (vm.markdown) vm.sourceSpans else emptyList(), vm.syntaxErrors, vm.sourceMatches to vm.find.currentIn(vm.sourceMatches.size)) }
+        snapshotFlow { Triple(vm.sourceSpans, vm.syntaxErrors, vm.sourceMatches to vm.find.currentIn(vm.sourceMatches.size)) }
             .collect { view.restyle(force = true) }
     }
     LaunchedEffect(view, vm.find.revision) {
@@ -116,11 +116,16 @@ internal class SourceStyles(colors: KernColorScheme) {
     val current = FindHighlight.currentStyle(colors)
 }
 
-/** The editor's colour for each kind of Markdown syntax kernkraft finds; none for a kind this version does not know. */
+/**
+ * The editor's colour for each kind of Markdown syntax and each class of code kernkraft finds;
+ * none for a kind this version does not know, and none for the classes left plain.
+ */
 internal class SourceColours(colors: KernColorScheme) {
     private val code = SpanStyle(color = colors.textMid, background = colors.sunken)
     private val marker = SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
     private val link = SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
+    private val string = SpanStyle(color = colors.accent.copy(alpha = STRING_ALPHA))
+    private val literal = SpanStyle(color = colors.textMid)
     private val byKind = mapOf(
         "heading" to SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold),
         "strong" to SpanStyle(fontWeight = FontWeight.Bold),
@@ -137,10 +142,25 @@ internal class SourceColours(colors: KernColorScheme) {
         "url" to link,
         "math" to SpanStyle(color = colors.textMid),
         "html" to SpanStyle(color = colors.textDim),
+        // Code (heading, strong, emphasis and link above serve code too).
+        "keyword" to SpanStyle(color = colors.accent),
+        "tag" to SpanStyle(color = colors.accent),
+        "string" to string,
+        "regex" to string,
+        "escape" to string,
+        "number" to literal,
+        "constant" to literal,
+        "type" to literal,
+        "attribute" to literal,
+        "comment" to SpanStyle(color = colors.textDim, fontStyle = FontStyle.Italic),
+        "invalid" to SpanStyle(color = colors.danger),
     )
 
     fun of(kind: String): SpanStyle? = byKind[kind]
 }
+
+/** How strongly a string's accent colour shows, to tell it from a keyword. */
+private const val STRING_ALPHA = 0.7f
 
 /** How strongly a syntax error is tinted in the editor. */
 private const val ERROR_MARK_ALPHA = 0.25f
@@ -374,7 +394,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         val matches = vm.sourceMatches
         val ranges = SourceText.stylesIn(
             from, to, editable.length,
-            if (vm.markdown) vm.sourceSpans else emptyList(),
+            vm.sourceSpans,
             vm.syntaxErrors,
             matches,
             vm.find.currentIn(matches.size),

@@ -51,7 +51,11 @@ class TextEditorViewModelTest {
 
     private val created = mutableListOf<TextEditorViewModel>()
 
-    private fun newViewModel() = TextEditorViewModel(RuntimeEnvironment.getApplication()).also { created += it }
+    private fun newViewModel() = TextEditorViewModel(RuntimeEnvironment.getApplication()).also {
+        // kernkraft's names for the files these tests open; the library is absent on the JVM.
+        it.language = { name -> LANGUAGES[name.substringAfterLast('.', "")] }
+        created += it
+    }
 
     private fun open(name: String, bytes: ByteArray, format: DocumentFormat): Pair<TextEditorViewModel, File> {
         val file = File(dir, name).apply { writeBytes(bytes) }
@@ -275,14 +279,25 @@ class TextEditorViewModelTest {
     }
 
     @Test
-    fun formats_comeFromTheFileName() {
-        assertEquals("json", TextEditorViewModel.syntaxFormatOf("a.JSON"))
-        assertEquals("toml", TextEditorViewModel.syntaxFormatOf("Cargo.toml"))
-        assertEquals("yaml", TextEditorViewModel.syntaxFormatOf("ci.yml"))
-        assertEquals("yaml", TextEditorViewModel.syntaxFormatOf("ci.yaml"))
-        assertEquals("xml", TextEditorViewModel.syntaxFormatOf("layout.xml"))
-        assertEquals(null, TextEditorViewModel.syntaxFormatOf("notes.txt"))
-        assertEquals(null, TextEditorViewModel.syntaxFormatOf("json"))
+    fun aCodeFile_isColouredAndChecked_byItsLanguage_andPlainTextIsNot() {
+        val file = File(dir, "main.rs").apply { writeText("fn main() { let x = 1 }\n") }
+        val vm = newViewModel()
+        vm.highlight = { language, _ -> listOf(KernkraftMarkdown.CodeSpan(0, 2, if (language == "rust") "keyword" else "?")) }
+        vm.codeCheck = { language, text ->
+            val at = text.indexOf('}')
+            KernkraftMarkdown.CodeCheck.Ok(if (language == "rust" && at > 0) listOf(KernkraftMarkdown.CodeError(at - 1, at - 1, missing = true, symbol = ";")) else emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.codeErrors.isNotEmpty() && vm.sourceSpans.isNotEmpty() }
+        assertEquals("rust", vm.codeLanguage?.id)
+        assertEquals(null, vm.syntaxFormat)
+        assertEquals(listOf(KernkraftMarkdown.SourceSpan(0, 2, "keyword")), vm.sourceSpans)
+        assertEquals(listOf(KernkraftMarkdown.CodeError(21, 21, missing = true, symbol = ";")), vm.codeErrors)
+        assertEquals(listOf(KernkraftMarkdown.SyntaxError(21, 21, ";")), vm.syntaxErrors)
+        assertEquals(listOf(1), vm.syntaxErrorLines)
+        val (plain, _) = open("notes.txt", "fn".toByteArray(), DocumentFormat.TEXT)
+        assertEquals(null, plain.codeLanguage)
+        assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), plain.sourceSpans)
     }
 
     @Test
@@ -417,6 +432,10 @@ class TextEditorViewModelTest {
     }
 
     private companion object {
+        val LANGUAGES = mapOf(
+            "json" to KernkraftMarkdown.CodeLanguage("json", "JSON", "json"),
+            "rs" to KernkraftMarkdown.CodeLanguage("rust", "Rust", null),
+        )
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L
     }

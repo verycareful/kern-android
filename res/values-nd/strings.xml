@@ -602,6 +602,8 @@
     <string name="md_problem_math">Izibalo azikwanga ukutshengiswa: %1$s</string>
     <string name="md_problem_diagram">Umdwebo awukwanga ukudwetshwa: %1$s</string>
     <string name="text_syntax_error">Akusiyo i-%1$s eqondileyo: %2$s</string>
+    <string name="text_code_missing">Kuswela %1$s</string>
+    <string name="text_code_unexpected">%1$s okungalindelwanga</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ifonti ezenzakalelayo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

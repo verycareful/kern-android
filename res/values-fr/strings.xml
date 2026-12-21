@@ -623,6 +623,8 @@
     <string name="md_problem_math">Impossible d’afficher les mathématiques : %1$s</string>
     <string name="md_problem_diagram">Impossible de dessiner le diagramme : %1$s</string>
     <string name="text_syntax_error">%1$s non valide : %2$s</string>
+    <string name="text_code_missing">%1$s manquant</string>
+    <string name="text_code_unexpected">%1$s inattendu</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Police par défaut</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

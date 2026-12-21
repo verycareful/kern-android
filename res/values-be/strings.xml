@@ -645,6 +645,8 @@
     <string name="md_problem_math">Не ўдалося паказаць матэматыку: %1$s</string>
     <string name="md_problem_diagram">Не ўдалося намаляваць дыяграму: %1$s</string>
     <string name="text_syntax_error">Несапраўдны %1$s: %2$s</string>
+    <string name="text_code_missing">Не хапае %1$s</string>
+    <string name="text_code_unexpected">Нечаканае %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Шрыфт па змаўчанні</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

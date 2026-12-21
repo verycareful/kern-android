@@ -584,6 +584,8 @@
     <string name="md_problem_math">E aki kona ni kaotaki te maths: %1$s</string>
     <string name="md_problem_diagram">E aki kona n tiaaki te diagram: %1$s</string>
     <string name="text_syntax_error">Tiaki te %1$s ae eti: %2$s</string>
+    <string name="text_code_missing">E bua %1$s</string>
+    <string name="text_code_unexpected">E aki tauraoaki %1$s</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

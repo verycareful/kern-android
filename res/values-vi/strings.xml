@@ -579,6 +579,8 @@
     <string name="md_problem_math">Không thể hiển thị công thức: %1$s</string>
     <string name="md_problem_diagram">Không thể vẽ sơ đồ: %1$s</string>
     <string name="text_syntax_error">Không phải %1$s hợp lệ: %2$s</string>
+    <string name="text_code_missing">Thiếu %1$s</string>
+    <string name="text_code_unexpected">%1$s không mong đợi</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Phông mặc định</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

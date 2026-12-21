@@ -1206,6 +1206,8 @@
     <string name="md_problem_diagram">Diagram that could not be drawn: %1$s</string>
     <!-- Problem in the notice above the text editor: the file is not valid in its format. %1$s is the format (JSON, TOML, YAML or XML), %2$s the reason, an English message. -->
     <string name="text_syntax_error">Not valid %1$s: %2$s</string>
+    <string name="text_code_missing">Missing %1$s</string>
+    <string name="text_code_unexpected">Unexpected %1$s</string>
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->
