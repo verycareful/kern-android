@@ -10,8 +10,10 @@ preview/Mermaid-MIT.txt	Mermaid	Diagrams in the Markdown preview (12.2.0)	MIT	ht
 preview/Mermaid-bundle-NOTICES.txt	Mermaid bundle	Every package inside the Mermaid build, each with its licence	Various (see text)	https://github.com/mermaid-js/mermaid
 common/GPL-3.0-or-later.txt	elkjs	ELK diagram layout inside the Mermaid build (0.12.1), used under GPL-3.0-or-later; also offered under EPL-2.0	GPL-3.0-or-later	https://github.com/kieler/elkjs
 preview/highlight.js-BSD-3-Clause.txt	highlight.js	Code colouring in the Markdown preview (11.12.0)	BSD-3-Clause	https://highlightjs.org
-common/AGPL-3.0-or-later.txt	kernkraft	Native engine for PDF, Markdown, code colours and syntax checks (libkernkraft_jni.so, built from 0.2.13.0.54, commit d36a49f)	AGPL-3.0-or-later	https://github.com/verycareful/kernkraft
+common/AGPL-3.0-or-later.txt	kernkraft	Native engine for PDF, Markdown, code colours and syntax checks (libkernkraft_jni.so, built from 0.2.13.0.60, commit 6fdbbe2)	AGPL-3.0-or-later	https://github.com/verycareful/kernkraft
 kernkraft/NOTICE.txt	kernkraft bundled material	Data inside the native engine: Unicode tables, gemoji shortcodes, FOGRA39L CMYK profile, TeX glyph names, Adobe Glyph List, core font metrics, code grammars and colour rules	Various (see text)	https://github.com/verycareful/kernkraft
 kernkraft/crates-NOTICES.txt	kernkraft crates	Every Rust crate linked into the native engine, each with its licence	Various (see text)	https://github.com/verycareful/kernkraft
 kernkraft/two-face-acknowledgements.txt	bat's syntax and theme definitions	Colour rules for code inside the native engine, through two-face	Various (see text)	https://codeberg.org/CosmicHarper/two-face
 kernkraft/codemirror-legacy-modes-MIT.txt	CodeMirror legacy modes	Ported into the native engine's code colours	MIT	https://github.com/codemirror/legacy-modes
+kernkraft/codemirror-language-data-MIT.txt	CodeMirror language data	File names, extensions and MIME types the native engine uses to name a file's language	MIT	https://github.com/codemirror/language-data
+kernkraft/tree-sitter-grammars-MIT.txt	tree-sitter grammars	Licence texts of seven code grammars inside the native engine (C++, HTML, Java, Kotlin, Lua, Ruby, TypeScript)	MIT	https://github.com/tree-sitter

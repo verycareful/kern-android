@@ -1,5 +1,5 @@
 Rust crates linked into libkernkraft_jni.so, the native engine (kernkraft) for
-PDF, Markdown and syntax checks.
+PDF, Markdown, code colours and syntax checks.
 Each entry gives the crate, its licence expression, its repository and the
 licence files shipped in its source.
 
@@ -5977,7 +5977,8 @@ Licence: MIT
 Authors: Max Brunsfeld <maxbrunsfeld@gmail.com>, Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter/tree-sitter-cpp
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-css 0.25.0
@@ -6012,7 +6013,8 @@ Licence: MIT
 Authors: Max Brunsfeld <maxbrunsfeld@gmail.com>, Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter/tree-sitter-html
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-java 0.23.5
@@ -6020,7 +6022,8 @@ Licence: MIT
 Authors: Ayman Nadeem <aymannadeem@github.com>, Max Brunsfeld <maxbrunsfeld@gmail.com>, Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter/tree-sitter-java
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-javascript 0.25.0
@@ -6037,7 +6040,8 @@ Licence: MIT
 Authors: Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter-grammars/tree-sitter-kotlin
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-language 0.1.9
@@ -6054,7 +6058,8 @@ Licence: MIT
 Authors: Munif Tanjim <hello@muniftanjim.dev>
 Repository: https://github.com/tree-sitter-grammars/tree-sitter-lua
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-php 0.25.2
@@ -6121,7 +6126,8 @@ Licence: MIT
 Authors: Max Brunsfeld <maxbrunsfeld@gmail.com>, Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter/tree-sitter-ruby
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 tree-sitter-rust 0.24.2
@@ -6216,7 +6222,8 @@ Licence: MIT
 Authors: Max Brunsfeld <maxbrunsfeld@gmail.com>, Amaan Qureshi <amaanq12@gmail.com>
 Repository: https://github.com/tree-sitter/tree-sitter-typescript
 
-The crate ships no licence file; its licence is the expression above.
+The crate ships no licence file. Its licence text, taken from the grammar's
+own release, is in tree-sitter-grammars-MIT.txt beside this file.
 
 ==============================================================================
 two-face 0.5.3+bat-0.27.0
