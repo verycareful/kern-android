@@ -11,9 +11,9 @@ import java.util.Locale
  * English names and endonyms are CLDR names. An endonym is null where CLDR has no name for the
  * language in the language itself, and the picker then shows the English name. A variant is
  * listed so a person can pick it, and shows the base language's text unless it has a folder of
- * its own. Languages written in two scripts are two entries (`sr` and `sr-Latn`). A tag carries
+ * its own; one in another language than its text says so in its name. Languages written in two scripts are two entries (`sr` and `sr-Latn`). A tag carries
  * its script where the platform's data for the bare language assumes another script or none
- * (`swb-Latn`, `pnb-Arab`, `azb-Arab`), which would give the wrong layout direction on some
+ * (`pnb-Arab`, `azb-Arab`), which would give the wrong layout direction on some
  * versions of Android.
  */
 object Languages {
@@ -91,7 +91,8 @@ object Languages {
         language("sw", "Latn", MACHINE, "Swahili", "Kiswahili",
             variant("sw-TZ", "Swahili (Tanzania)", "Kiswahili (Tanzania)"),
             variant("sw-KE", "Swahili (Kenya)", "Kiswahili (Kenya)"),
-            variant("sw-CD", "Swahili (Congo - Kinshasa)", "Kiswahili (Jamhuri ya Kidemokrasia ya Kongo)")),
+            variant("sw-CD", "Swahili (Congo - Kinshasa)", "Kiswahili (Jamhuri ya Kidemokrasia ya Kongo)"),
+            variant("swb-Latn", "Comorian (in Swahili)", null)),
         language("ha", "Latn", MACHINE, "Hausa", "Hausa"),
         language("tr", "Latn", MACHINE, "Turkish", "Türkçe",
             variant("tr-TR", "Turkish (Türkiye)", "Türkçe (Türkiye)"),
@@ -138,7 +139,6 @@ object Languages {
         language("my", "Mymr", MACHINE, "Burmese", "မြန်မာ"),
         language("ca", "Latn", MACHINE, "Catalan", "català"),
         language("ny", "Latn", LOW_CONFIDENCE, "Chewa", null),
-        language("swb-Latn", "Latn", LOWEST_CONFIDENCE, "Comorian", null),
         language("hr", "Latn", MACHINE, "Croatian", "hrvatski"),
         language("cs", "Latn", MACHINE, "Czech", "čeština"),
         language("da", "Latn", MACHINE, "Danish", "dansk"),

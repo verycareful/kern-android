@@ -68,7 +68,7 @@ class LanguagesTest {
     }
 
     private val lowestConfidence = setOf(
-        "swb-Latn", "mh", "sg", "pau", "gil", "ve", "tvl", "nr", "zgh", "shi", "tzm", "mg", "gn", "mos",
+        "mh", "sg", "pau", "gil", "ve", "tvl", "nr", "zgh", "shi", "tzm", "mg", "gn", "mos",
     )
 
     private val lowConfidence = setOf(
@@ -77,7 +77,7 @@ class LanguagesTest {
     )
 
     @Test
-    fun the_languages_with_the_lowest_confidence_are_these_fourteen() {
+    fun the_languages_with_the_lowest_confidence_are_these_thirteen() {
         val tags = all.filter { it.review == ReviewTier.LOWEST_CONFIDENCE }.map { it.tag }.toSet()
         assertEquals(lowestConfidence, tags)
     }
@@ -100,6 +100,7 @@ class LanguagesTest {
     fun find_returns_the_language_for_a_base_tag_or_a_variant() {
         assertEquals("de", Languages.find("de-CH")?.tag)
         assertEquals("sq", Languages.find("aln")?.tag)
+        assertEquals("sw", Languages.find("swb-Latn")?.tag)
         assertEquals("sr-Latn", Languages.find("sr-Latn")?.tag)
         assertEquals("sr", Languages.find("sr")?.tag)
         assertNotNull(Languages.find("pcm"))
