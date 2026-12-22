@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Density</string>
     <string name="settings_density_sub">Row height &amp; space</string>
+    <string name="settings_text_size">Font size</string>
     <string name="density_compact">Tight</string>
     <string name="density_cozy">Free</string>
     <string name="settings_group_accent">Accent</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Зичлик</string>
     <string name="settings_density_sub">Қатор баландлиги ва оралиқлар</string>
+    <string name="settings_text_size">Шрифт ўлчами</string>
     <string name="density_compact">Зич</string>
     <string name="density_cozy">Оддий</string>
     <string name="settings_group_accent">Урғу ранги</string>

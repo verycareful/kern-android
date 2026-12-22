@@ -245,6 +245,7 @@
     <string name="theme_auto">ස්වයං</string>
     <string name="settings_density">ඝනත්වය</string>
     <string name="settings_density_sub">පේළි උස සහ පරතරය</string>
+    <string name="settings_text_size">අකුරු ප්‍රමාණය</string>
     <string name="density_compact">සංයුක්ත</string>
     <string name="density_cozy">සුවපහසු</string>
     <string name="settings_group_accent">වර්ණය</string>

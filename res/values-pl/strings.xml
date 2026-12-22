@@ -269,6 +269,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Gęstość</string>
     <string name="settings_density_sub">Wysokość wierszy i odstępy</string>
+    <string name="settings_text_size">Rozmiar czcionki</string>
     <string name="density_compact">Zwarta</string>
     <string name="density_cozy">Wygodna</string>
     <string name="settings_group_accent">Akcent</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Sjálfvirkt</string>
     <string name="settings_density">Þéttleiki</string>
     <string name="settings_density_sub">Línuhæð og bil</string>
+    <string name="settings_text_size">Leturstærð</string>
     <string name="density_compact">Þétt</string>
     <string name="density_cozy">Rúmt</string>
     <string name="settings_group_accent">Áhersla</string>

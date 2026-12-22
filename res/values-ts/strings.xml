@@ -245,6 +245,7 @@
     <string name="theme_auto">Hi yoxe</string>
     <string name="settings_density">Ku tshama swin’we</string>
     <string name="settings_density_sub">Ntlhanu wa mulongo na swikhala</string>
+    <string name="settings_text_size">Ntshamiso wa fonti</string>
     <string name="density_compact">Leswi tshameke</string>
     <string name="density_cozy">Ntolovelo</string>
     <string name="settings_group_accent">Muvala lowukulu</string>

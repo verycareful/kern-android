@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Density</string>
     <string name="settings_density_sub">Ļap in row im space</string>
+    <string name="settings_text_size">Size in font</string>
     <string name="density_compact">Compact</string>
     <string name="density_cozy">Cozy</string>
     <string name="settings_group_accent">Accent</string>

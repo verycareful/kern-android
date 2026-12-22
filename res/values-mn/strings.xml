@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Нягтрал</string>
     <string name="settings_density_sub">Мөрийн өндөр ба зай</string>
+    <string name="settings_text_size">Фонтын хэмжээ</string>
     <string name="density_compact">Нягт</string>
     <string name="density_cozy">Тохилог</string>
     <string name="settings_group_accent">Тодотгол</string>

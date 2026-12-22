@@ -245,6 +245,7 @@
     <string name="theme_auto">Zokha</string>
     <string name="settings_density">Kuchulukana</string>
     <string name="settings_density_sub">Kutalika kwa mizere ndi mipata</string>
+    <string name="settings_text_size">Kukula kwa fonti</string>
     <string name="density_compact">Kolimba</string>
     <string name="density_cozy">Womasuka</string>
     <string name="settings_group_accent">Mtundu wapadera</string>

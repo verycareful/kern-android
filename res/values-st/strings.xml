@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Botenya</string>
     <string name="settings_density_sub">Bophahamo ba mela le sebaka</string>
+    <string name="settings_text_size">Boholo ba font</string>
     <string name="density_compact">E hatelletsoeng</string>
     <string name="density_cozy">E phutholohileng</string>
     <string name="settings_group_accent">Mmala</string>

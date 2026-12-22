@@ -245,6 +245,7 @@
     <string name="theme_auto">Xweser</string>
     <string name="settings_density">Tîrbûn</string>
     <string name="settings_density_sub">Bilindahiya rêzê û valahî</string>
+    <string name="settings_text_size">Mezinahiya fontê</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Rehet</string>
     <string name="settings_group_accent">Axent</string>

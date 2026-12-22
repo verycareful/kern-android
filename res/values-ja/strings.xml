@@ -233,6 +233,7 @@
     <string name="theme_auto">自動</string>
     <string name="settings_density">表示密度</string>
     <string name="settings_density_sub">行の高さと間隔</string>
+    <string name="settings_text_size">フォント サイズ</string>
     <string name="density_compact">コンパクト</string>
     <string name="density_cozy">ゆったり</string>
     <string name="settings_group_accent">アクセント</string>

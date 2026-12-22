@@ -233,6 +233,7 @@
     <string name="theme_auto">Otomatis</string>
     <string name="settings_density">Kerapetan</string>
     <string name="settings_density_sub">Dhuwur larik lan jarak</string>
+    <string name="settings_text_size">Ukuran font</string>
     <string name="density_compact">Rapet</string>
     <string name="density_cozy">Longgar</string>
     <string name="settings_group_accent">Aksen</string>

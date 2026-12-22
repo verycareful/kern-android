@@ -245,6 +245,7 @@
     <string name="theme_auto">خودکار</string>
     <string name="settings_density">تراکم</string>
     <string name="settings_density_sub">ارتفاع سطر و فاصله</string>
+    <string name="settings_text_size">اندازهٔ قلم</string>
     <string name="density_compact">فشرده</string>
     <string name="density_cozy">راحت</string>
     <string name="settings_group_accent">رنگ تأکید</string>

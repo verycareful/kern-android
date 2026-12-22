@@ -245,6 +245,7 @@
     <string name="theme_auto">Outo</string>
     <string name="settings_density">Digtheid</string>
     <string name="settings_density_sub">Ryhoogte en spasiëring</string>
+    <string name="settings_text_size">Lettergrootte</string>
     <string name="density_compact">Kompak</string>
     <string name="density_cozy">Gerieflik</string>
     <string name="settings_group_accent">Aksent</string>

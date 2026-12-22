@@ -233,6 +233,7 @@
     <string name="theme_auto">Худкор</string>
     <string name="settings_density">Зичӣ</string>
     <string name="settings_density_sub">Баландии сатр ва фосила</string>
+    <string name="settings_text_size">Андозаи шрифт</string>
     <string name="density_compact">Фишурда</string>
     <string name="density_cozy">Озод</string>
     <string name="settings_group_accent">Ранг</string>

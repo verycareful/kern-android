@@ -269,6 +269,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Tankis</string>
     <string name="settings_density_sub">Eilučių aukštis ir tarpai</string>
+    <string name="settings_text_size">Šrifto dydis</string>
     <string name="density_compact">Kompaktiškas</string>
     <string name="density_cozy">Erdvus</string>
     <string name="settings_group_accent">Akcentas</string>

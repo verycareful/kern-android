@@ -494,6 +494,8 @@
     <string name="settings_density">Density</string>
     <!-- Line under the Density row. -->
     <string name="settings_density_sub">Row height &amp; spacing</string>
+    <!-- Settings row: how large the text of Markdown and plain text files is shown. Its value is a percentage. -->
+    <string name="settings_text_size">Text size</string>
     <!-- Density option in a segmented control. Short. -->
     <string name="density_compact">Compact</string>
     <!-- Density option in a segmented control. Short. -->

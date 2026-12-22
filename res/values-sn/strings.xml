@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Kuchinjana</string>
     <string name="settings_density_sub">Kureba kwemitsara nenzvimbo</string>
+    <string name="settings_text_size">Saizi yefont</string>
     <string name="density_compact">Zvakadzvinyirirwa</string>
     <string name="density_cozy">Zvakasununguka</string>
     <string name="settings_group_accent">Ruvara</string>

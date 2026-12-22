@@ -109,6 +109,18 @@ class SourceTextBoxTest {
     }
 
     @Test
+    fun theTextSize_scalesTheTextTheLinesAndTheGutter_andComesBack() {
+        val box = SourceEditText(RuntimeEnvironment.getApplication(), opened("one\n"))
+        val (size, line, gutter) = Triple(box.textSize, box.lineHeight, box.paddingLeft)
+        box.setTextScale(2f)
+        assertEquals(size * 2, box.textSize, 0.5f)
+        assertEquals((line * 2).toFloat(), box.lineHeight.toFloat(), 1f)
+        assertTrue(box.paddingLeft > gutter)
+        box.setTextScale(1f)
+        assertEquals(Triple(size, line, gutter), Triple(box.textSize, box.lineHeight, box.paddingLeft))
+    }
+
+    @Test
     fun theViewModelsOwnChanges_comeBackToTheBox_withTheCaret() {
         val vm = opened("abc")
         val box = SourceEditText(RuntimeEnvironment.getApplication(), vm)

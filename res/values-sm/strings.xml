@@ -233,6 +233,7 @@
     <string name="theme_auto">Otometi</string>
     <string name="settings_density">Mafiafia</string>
     <string name="settings_density_sub">Maualuga o laina ma avanoa</string>
+    <string name="settings_text_size">Lapopoa o le fonitusi</string>
     <string name="density_compact">Vavalalata</string>
     <string name="density_cozy">Lautele</string>
     <string name="settings_group_accent">Lanu autu</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Αυτόματο</string>
     <string name="settings_density">Πυκνότητα</string>
     <string name="settings_density_sub">Ύψος γραμμής και απόσταση</string>
+    <string name="settings_text_size">Μέγεθος γραμματοσειράς</string>
     <string name="density_compact">Συμπαγής</string>
     <string name="density_cozy">Άνετη</string>
     <string name="settings_group_accent">Τόνος</string>

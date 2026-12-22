@@ -245,6 +245,7 @@
     <string name="theme_auto">Ka boyona</string>
     <string name="settings_density">Go kgokagana</string>
     <string name="settings_density_sub">Bophagamo bja mothaladi le sekgoba</string>
+    <string name="settings_text_size">Bogolo bja fonto</string>
     <string name="density_compact">Go kgokagane</string>
     <string name="density_cozy">Go bulegile</string>
     <string name="settings_group_accent">Mmala wa go gatelela</string>

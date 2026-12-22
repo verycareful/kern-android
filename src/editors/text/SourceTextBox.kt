@@ -51,6 +51,7 @@ import dev.kern.shared.theme.CodeHue
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FastScrollMath
 import dev.kern.shared.ui.FastScrollTarget
@@ -73,6 +74,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
     var box by remember { mutableStateOf<SourceEditText?>(null) }
     val target = remember { EditTextScrollTarget() }
     val code = vm.codeLanguage != null
+    val textScale = LocalKernSettings.current.textScale
     val cutoutPx = with(LocalDensity.current) { cutoutSide().roundToPx() }
 
     FastScrollBox(target, hue, Modifier.fillMaxSize()) {
@@ -91,6 +93,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
             },
             update = {
                 it.setCode(code)
+                it.setTextScale(textScale)
                 it.setCutout(cutoutPx)
                 it.setColours(colors, styles)
             },
@@ -358,6 +361,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     private var numbersFor: Triple<Layout, Int, Int>? = null
     private var gutterDigits = 0
     private var cutout = 0
+    private var textScale = 0f
 
     init {
         background = null
@@ -370,15 +374,8 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         // A text file states no direction: each paragraph goes by its first letter.
         textDirection = View.TEXT_DIRECTION_FIRST_STRONG_LTR
         typeface = resources.getFont(R.font.ibm_plex_mono_regular)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP)
         gutterDigits = MIN_GUTTER_DIGITS
-        pad()
-        val lineHeightPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LINE_HEIGHT_SP, resources.displayMetrics)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            lineHeight = lineHeightPx.toInt()
-        } else {
-            setLineSpacing(lineHeightPx - paint.getFontMetricsInt(null), 1f)
-        }
+        setTextScale(1f)
         addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -391,6 +388,20 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
             }
             override fun afterTextChanged(s: Editable) = Unit
         })
+    }
+
+    /** Shows the text, its lines and the line numbers at [scale] times their normal size. */
+    fun setTextScale(scale: Float) {
+        if (scale == textScale) return
+        textScale = scale
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP * scale)
+        val lineHeightPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LINE_HEIGHT_SP * scale, resources.displayMetrics)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            lineHeight = lineHeightPx.toInt()
+        } else {
+            setLineSpacing(lineHeightPx - paint.getFontMetricsInt(null), 1f)
+        }
+        pad()
     }
 
     /**

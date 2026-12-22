@@ -293,6 +293,7 @@
     <string name="theme_auto">تلقائي</string>
     <string name="settings_density">الكثافة</string>
     <string name="settings_density_sub">ارتفاع الصف والتباعد</string>
+    <string name="settings_text_size">حجم الخط</string>
     <string name="density_compact">مضغوط</string>
     <string name="density_cozy">مريح</string>
     <string name="settings_group_accent">لون التمييز</string>

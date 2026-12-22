@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densidade</string>
     <string name="settings_density_sub">Altura das linhas e espaçamento</string>
+    <string name="settings_text_size">Tamanho da fonte</string>
     <string name="density_compact">Compacta</string>
     <string name="density_cozy">Confortável</string>
     <string name="settings_group_accent">Destaque</string>

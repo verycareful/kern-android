@@ -233,6 +233,7 @@
     <string name="theme_auto">Tonu pē</string>
     <string name="settings_density">Kātoanga</string>
     <string name="settings_density_sub">Mā lahi ʻo e laine mo e ngaahi mā</string>
+    <string name="settings_text_size">Lahi ʻo e fonite</string>
     <string name="density_compact">Ofi</string>
     <string name="density_cozy">Masani</string>
     <string name="settings_group_accent">Lanu mahuʻinga</string>

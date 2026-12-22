@@ -245,6 +245,7 @@
     <string name="theme_auto">ఆటో</string>
     <string name="settings_density">సాంద్రత</string>
     <string name="settings_density_sub">వరుస ఎత్తు &amp; అంతరం</string>
+    <string name="settings_text_size">ఫాంట్ పరిమాణం</string>
     <string name="density_compact">దగ్గరగా</string>
     <string name="density_cozy">విశాలంగా</string>
     <string name="settings_group_accent">యాస రంగు</string>

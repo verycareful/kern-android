@@ -245,6 +245,7 @@
     <string name="theme_auto">अपने-आप</string>
     <string name="settings_density">घनत्व</string>
     <string name="settings_density_sub">पंक्ति की ऊँचाई और दूरी</string>
+    <string name="settings_text_size">फ़ॉन्ट आकार</string>
     <string name="density_compact">सघन</string>
     <string name="density_cozy">खुला</string>
     <string name="settings_group_accent">एक्सेंट</string>

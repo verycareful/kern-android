@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Kepadatan</string>
     <string name="settings_density_sub">Ketinggian baris &amp; jarak</string>
+    <string name="settings_text_size">Saiz fon</string>
     <string name="density_compact">Padat</string>
     <string name="density_cozy">Selesa</string>
     <string name="settings_group_accent">Aksen</string>

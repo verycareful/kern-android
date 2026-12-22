@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Плътност</string>
     <string name="settings_density_sub">Височина на редовете и разстояния</string>
+    <string name="settings_text_size">Размер на шрифта</string>
     <string name="density_compact">Компактна</string>
     <string name="density_cozy">Удобна</string>
     <string name="settings_group_accent">Акцент</string>

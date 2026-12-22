@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Hatevina</string>
     <string name="settings_density_sub">Haavon\'ny andalana sy elanelana</string>
+    <string name="settings_text_size">Habeny endrika soratra</string>
     <string name="density_compact">Voafatotra</string>
     <string name="density_cozy">Malalaka</string>
     <string name="settings_group_accent">Lokon\'ny fanamafisana</string>

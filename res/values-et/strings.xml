@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Tihedus</string>
     <string name="settings_density_sub">Rea kõrgus ja vahed</string>
+    <string name="settings_text_size">Fondi suurus</string>
     <string name="density_compact">Kompaktne</string>
     <string name="density_cozy">Avar</string>
     <string name="settings_group_accent">Rõhuvärv</string>

@@ -98,6 +98,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Mod
                 onThemeMode = settings::updateThemeMode,
                 density = settings.density,
                 onDensity = settings::updateDensity,
+                textPercent = settings.textPercent,
+                onTextPercent = settings::updateTextPercent,
                 language = if (language == AppLocale.SYSTEM_DEFAULT) {
                     stringResource(R.string.language_system_default)
                 } else {

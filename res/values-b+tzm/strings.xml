@@ -245,6 +245,7 @@
     <string name="theme_auto">Awurman</string>
     <string name="settings_density">Taẓẓayt</string>
     <string name="settings_density_sub">Teɣzi n yizirigen d tallunt</string>
+    <string name="settings_text_size">Teɣzi n tsefsit</string>
     <string name="density_compact">Yeqqen</string>
     <string name="density_cozy">Yelsa</string>
     <string name="settings_group_accent">Ini</string>

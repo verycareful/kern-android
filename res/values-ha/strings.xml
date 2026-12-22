@@ -245,6 +245,7 @@
     <string name="theme_auto">Kai tsaye</string>
     <string name="settings_density">Cunkoso</string>
     <string name="settings_density_sub">Tsayin layi da tazara</string>
+    <string name="settings_text_size">Girman rubutu</string>
     <string name="density_compact">Matse</string>
     <string name="density_cozy">Faɗi</string>
     <string name="settings_group_accent">Launin fice</string>

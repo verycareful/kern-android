@@ -39,7 +39,10 @@ object MarkdownPage {
         "default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; " +
             "img-src data:; font-src file: data:; base-uri 'none'; form-action 'none'"
 
-    /** Colours from the app theme, as CSS colour strings. */
+    /** The body's normal text size in CSS pixels, the page's own default. */
+    const val FONT_SIZE = 16f
+
+    /** Colours from the app theme, as CSS colour strings, and the text size. */
     data class Theme(
         val dark: Boolean,
         val background: String,
@@ -48,6 +51,8 @@ object MarkdownPage {
         val border: String,
         val surface: String,
         val accent: String,
+        /** The body's text size in CSS pixels; headings and code scale with it. */
+        val fontSize: Float = FONT_SIZE,
     )
 
     /** What the page shows: a body from kernkraft and the libraries it needs. */
@@ -104,7 +109,8 @@ object MarkdownPage {
             .put("muted", theme.muted)
             .put("border", theme.border)
             .put("surface", theme.surface)
-            .put("accent", theme.accent),
+            .put("accent", theme.accent)
+            .put("fontSize", theme.fontSize.toDouble()),
     )
 
     /**

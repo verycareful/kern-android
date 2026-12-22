@@ -245,6 +245,7 @@
     <string name="theme_auto">Ինքնաշխատ</string>
     <string name="settings_density">Խտություն</string>
     <string name="settings_density_sub">Տողի բարձրություն և միջակայք</string>
+    <string name="settings_text_size">Տառաչափ</string>
     <string name="density_compact">Խիտ</string>
     <string name="density_cozy">Հարմարավետ</string>
     <string name="settings_group_accent">Շեշտադրում</string>

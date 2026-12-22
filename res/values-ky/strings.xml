@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Тыгыздык</string>
     <string name="settings_density_sub">Саптын бийиктиги жана аралык</string>
+    <string name="settings_text_size">Шрифттин өлчөмү</string>
     <string name="density_compact">Тыгыз</string>
     <string name="density_cozy">Жайлуу</string>
     <string name="settings_group_accent">Акцент</string>

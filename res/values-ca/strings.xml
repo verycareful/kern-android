@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densitat</string>
     <string name="settings_density_sub">Alçada de les files i espaiat</string>
+    <string name="settings_text_size">Mida del tipus de lletra</string>
     <string name="density_compact">Compacta</string>
     <string name="density_cozy">Còmoda</string>
     <string name="settings_group_accent">Accent</string>

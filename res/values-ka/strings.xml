@@ -245,6 +245,7 @@
     <string name="theme_auto">ავტო</string>
     <string name="settings_density">სიმჭიდროვე</string>
     <string name="settings_density_sub">რიგის სიმაღლე და დაშორება</string>
+    <string name="settings_text_size">შრიფტის ზომა</string>
     <string name="density_compact">კომპაქტური</string>
     <string name="density_cozy">თავისუფალი</string>
     <string name="settings_group_accent">აქცენტი</string>

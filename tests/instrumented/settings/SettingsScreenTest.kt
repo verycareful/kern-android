@@ -42,6 +42,17 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun text_size_is_picked_from_a_list_and_kept() {
+        showSettings()
+        compose.onNodeWithText("Text size").performScrollTo().performClick()
+        compose.onNodeWithText("150 %").performScrollTo().performClick()
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        compose.waitUntil { KernSettings.create(context).textPercent == 150 }
+        compose.onNodeWithText("150 %").assertIsDisplayed()
+        KernSettings.create(context).updateTextPercent(KernSettings.TEXT_PERCENT_DEFAULT)
+    }
+
+    @Test
     fun license_row_opens_full_text() {
         showSettings()
         compose.onNodeWithText("Licence").performScrollTo().performClick()

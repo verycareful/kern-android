@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Sűrűség</string>
     <string name="settings_density_sub">Sormagasság és térközök</string>
+    <string name="settings_text_size">Betűméret</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Kényelmes</string>
     <string name="settings_group_accent">Kiemelés</string>

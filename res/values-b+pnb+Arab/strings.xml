@@ -233,6 +233,7 @@
     <string name="theme_auto">آٹو</string>
     <string name="settings_density">گھنیائی</string>
     <string name="settings_density_sub">قطار دی اُچائی تے وقفہ</string>
+    <string name="settings_text_size">فونٹ سائز</string>
     <string name="density_compact">تنگ</string>
     <string name="density_cozy">کھُلی</string>
     <string name="settings_group_accent">ابھار</string>

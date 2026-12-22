@@ -245,6 +245,7 @@
     <string name="theme_auto">خودکار</string>
     <string name="settings_density">کثافت</string>
     <string name="settings_density_sub">د قطار لوړوالی او واټن</string>
+    <string name="settings_text_size">د فونټ اندازه</string>
     <string name="density_compact">فشرده</string>
     <string name="density_cozy">آرامه</string>
     <string name="settings_group_accent">رنګ</string>

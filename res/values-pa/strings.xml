@@ -245,6 +245,7 @@
     <string name="theme_auto">ਆਟੋ</string>
     <string name="settings_density">ਘਣਤਾ</string>
     <string name="settings_density_sub">ਕਤਾਰ ਦੀ ਉਚਾਈ ਅਤੇ ਵਿੱਥ</string>
+    <string name="settings_text_size">ਫੌਂਟ ਦਾ ਆਕਾਰ</string>
     <string name="density_compact">ਤੰਗ</string>
     <string name="density_cozy">ਖੁੱਲ੍ਹੀ</string>
     <string name="settings_group_accent">ਉਭਾਰ</string>

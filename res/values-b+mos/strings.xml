@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densité</string>
     <string name="settings_density_sub">Ligne kɩtga la zĩiga</string>
+    <string name="settings_text_size">Lɛtr kɩtga</string>
     <string name="density_compact">Compact</string>
     <string name="density_cozy">Confortable</string>
     <string name="settings_group_accent">Couleur</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Täthet</string>
     <string name="settings_density_sub">Radhöjd och avstånd</string>
+    <string name="settings_text_size">Teckenstorlek</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Luftig</string>
     <string name="settings_group_accent">Accent</string>

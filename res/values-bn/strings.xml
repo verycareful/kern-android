@@ -245,6 +245,7 @@
     <string name="theme_auto">অটো</string>
     <string name="settings_density">ঘনত্ব</string>
     <string name="settings_density_sub">সারির উচ্চতা ও ফাঁক</string>
+    <string name="settings_text_size">ফন্টের আকার</string>
     <string name="density_compact">ঘন</string>
     <string name="density_cozy">খোলামেলা</string>
     <string name="settings_group_accent">অ্যাকসেন্ট</string>

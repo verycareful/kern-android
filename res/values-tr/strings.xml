@@ -245,6 +245,7 @@
     <string name="theme_auto">Otomatik</string>
     <string name="settings_density">Yoğunluk</string>
     <string name="settings_density_sub">Satır yüksekliği ve aralık</string>
+    <string name="settings_text_size">Yazı tipi boyutu</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Rahat</string>
     <string name="settings_group_accent">Vurgu</string>

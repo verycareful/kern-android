@@ -233,6 +233,7 @@
     <string name="theme_auto">ស្វ័យប្រវត្តិ</string>
     <string name="settings_density">ដង់ស៊ីតេ</string>
     <string name="settings_density_sub">កម្ពស់ជួរដេក និងគម្លាត</string>
+    <string name="settings_text_size">ទំហំពុម្ពអក្សរ</string>
     <string name="density_compact">បង្រួម</string>
     <string name="density_cozy">ទូលាយ</string>
     <string name="settings_group_accent">ពណ៌សង្កត់</string>

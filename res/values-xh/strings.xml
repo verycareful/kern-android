@@ -245,6 +245,7 @@
     <string name="theme_auto">Ngokuzenzekelayo</string>
     <string name="settings_density">Ukuxinana</string>
     <string name="settings_density_sub">Ubude bomgca nezithuba</string>
+    <string name="settings_text_size">Isayizi yefonti</string>
     <string name="density_compact">Okuxinene</string>
     <string name="density_cozy">Okuqhelekileyo</string>
     <string name="settings_group_accent">Umbala ophambili</string>

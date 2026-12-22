@@ -245,6 +245,7 @@
     <string name="theme_auto">Avto</string>
     <string name="settings_density">Zichlik</string>
     <string name="settings_density_sub">Qator balandligi va oraliqlar</string>
+    <string name="settings_text_size">Shrift oʻlchami</string>
     <string name="density_compact">Zich</string>
     <string name="density_cozy">Oddiy</string>
     <string name="settings_group_accent">Urgʻu rangi</string>

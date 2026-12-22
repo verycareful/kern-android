@@ -245,6 +245,7 @@
     <string name="theme_auto">Otomatiki</string>
     <string name="settings_density">Msongamano</string>
     <string name="settings_density_sub">Urefu wa safu na nafasi</string>
+    <string name="settings_text_size">Ukubwa wa fonti</string>
     <string name="density_compact">Iliyobanwa</string>
     <string name="density_cozy">Yenye nafasi</string>
     <string name="settings_group_accent">Rangi ya msisitizo</string>

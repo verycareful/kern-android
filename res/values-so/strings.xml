@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Cufnaanta</string>
     <string name="settings_density_sub">Dhererka safafka iyo meelaha bannaan</string>
+    <string name="settings_text_size">Cabbirka xarfaha</string>
     <string name="density_compact">Cufan</string>
     <string name="density_cozy">Raaxo</string>
     <string name="settings_group_accent">Midabka</string>

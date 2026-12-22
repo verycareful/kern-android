@@ -35,6 +35,7 @@ import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.AutoHide
+import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.cutoutSide
 import dev.kern.shared.ui.marginPastCutout
@@ -183,6 +184,7 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
                     .weight(1f)
                     .fillMaxWidth()
                     .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
+                textScale = LocalKernSettings.current.textScale,
                 onScroll = onScroll,
                 findQuery = vm.previewQuery,
                 findCurrent = vm.find.currentIn(vm.matchCount),

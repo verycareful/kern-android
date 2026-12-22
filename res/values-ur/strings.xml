@@ -245,6 +245,7 @@
     <string name="theme_auto">خودکار</string>
     <string name="settings_density">گنجائش</string>
     <string name="settings_density_sub">قطار کی اونچائی اور فاصلہ</string>
+    <string name="settings_text_size">فونٹ کا سائز</string>
     <string name="density_compact">گھنا</string>
     <string name="density_cozy">کھلا</string>
     <string name="settings_group_accent">نمایاں رنگ</string>

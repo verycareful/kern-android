@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Pasin bilong pasim</string>
     <string name="settings_density_sub">Longpela bilong lain na spes</string>
+    <string name="settings_text_size">Saiz bilong leta</string>
     <string name="density_compact">Pas</string>
     <string name="density_cozy">Isi</string>
     <string name="settings_group_accent">Kala</string>

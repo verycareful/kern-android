@@ -269,6 +269,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Щільність</string>
     <string name="settings_density_sub">Висота рядків і відступи</string>
+    <string name="settings_text_size">Розмір шрифту</string>
     <string name="density_compact">Компактна</string>
     <string name="density_cozy">Звичайна</string>
     <string name="settings_group_accent">Акцент</string>

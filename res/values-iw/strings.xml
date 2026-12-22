@@ -257,6 +257,7 @@
     <string name="theme_auto">אוטומטי</string>
     <string name="settings_density">צפיפות</string>
     <string name="settings_density_sub">גובה שורה ומרווחים</string>
+    <string name="settings_text_size">גודל גופן</string>
     <string name="density_compact">קומפקטי</string>
     <string name="density_cozy">מרווח</string>
     <string name="settings_group_accent">הדגשה</string>

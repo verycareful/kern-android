@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Тығыздық</string>
     <string name="settings_density_sub">Жол биіктігі және аралықтар</string>
+    <string name="settings_text_size">Қаріп өлшемі</string>
     <string name="density_compact">Ықшам</string>
     <string name="density_cozy">Кең</string>
     <string name="settings_group_accent">Екпін</string>

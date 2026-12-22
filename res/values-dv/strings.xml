@@ -245,6 +245,7 @@
     <string name="theme_auto">އޮޓޯ</string>
     <string name="settings_density">ޑެންސިޓީ</string>
     <string name="settings_density_sub">ކަތާރުގެ އުސްމިނާއި ދުރުމިން</string>
+    <string name="settings_text_size">ފޮންޓްގެ ސައިޒް</string>
     <string name="density_compact">ކޮމްޕެކްޓް</string>
     <string name="density_cozy">ފުޅާ</string>
     <string name="settings_group_accent">އެކްސެންޓް</string>

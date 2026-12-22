@@ -233,6 +233,7 @@
     <string name="theme_auto">Otomatik</string>
     <string name="settings_density">Tait</string>
     <string name="settings_density_sub">Hae blong rao mo spes</string>
+    <string name="settings_text_size">Saes blong fon</string>
     <string name="density_compact">Smol</string>
     <string name="density_cozy">Isi</string>
     <string name="settings_group_accent">Akseni</string>

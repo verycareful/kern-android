@@ -245,6 +245,7 @@
     <string name="theme_auto">Okuzenzakalelayo</string>
     <string name="settings_density">Ukuminyana</string>
     <string name="settings_density_sub">Ukuphakama komugqa nezikhala</string>
+    <string name="settings_text_size">Usayizi wefonti</string>
     <string name="density_compact">Okuminyene</string>
     <string name="density_cozy">Okuvamile</string>
     <string name="settings_group_accent">Umbala oyinhloko</string>

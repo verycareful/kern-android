@@ -34,6 +34,7 @@ class KernSettingsTest {
         assertTrue(settings.scanDocuments)
         assertTrue(settings.scanDownloads)
         assertFalse(settings.gridLayout)
+        assertEquals(100, settings.textPercent)
     }
 
     @Test
@@ -56,8 +57,10 @@ class KernSettingsTest {
             updateAccent(AccentColor.CRIMSON)
             updateScanDownloads(false)
             updateGridLayout(true)
+            updateTextPercent(150)
         }
         val reloaded = KernSettings.create(context)
+        assertEquals(1.5f, reloaded.textScale)
         assertEquals(ThemeMode.LIGHT, reloaded.themeMode)
         assertEquals(AccentColor.CRIMSON, reloaded.accent)
         assertFalse(reloaded.scanDownloads)

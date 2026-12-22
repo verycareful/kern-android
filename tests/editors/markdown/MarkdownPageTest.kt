@@ -116,6 +116,8 @@ class MarkdownPageTest {
         assertTrue(colours.getBoolean("dark"))
         assertEquals("#3D5AFE", colours.getString("accent"))
         assertEquals("#222222", colours.getString("surface"))
+        assertEquals(16.0, colours.getDouble("fontSize"), 0.0)
+        assertEquals(24.0, argument(MarkdownPage.setTheme(theme.copy(fontSize = 24f)), "setTheme").getDouble("fontSize"), 0.0)
     }
 
     @Test

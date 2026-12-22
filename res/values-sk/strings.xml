@@ -269,6 +269,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Hustota</string>
     <string name="settings_density_sub">Výška riadkov a medzery</string>
+    <string name="settings_text_size">Veľkosť písma</string>
     <string name="density_compact">Kompaktná</string>
     <string name="density_cozy">Pohodlná</string>
     <string name="settings_group_accent">Zvýraznenie</string>

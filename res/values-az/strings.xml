@@ -245,6 +245,7 @@
     <string name="theme_auto">Avto</string>
     <string name="settings_density">Sıxlıq</string>
     <string name="settings_density_sub">Sətir hündürlüyü və aralıq</string>
+    <string name="settings_text_size">Şrift ölçüsü</string>
     <string name="density_compact">Yığcam</string>
     <string name="density_cozy">Rahat</string>
     <string name="settings_group_accent">Vurğu</string>

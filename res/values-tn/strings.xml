@@ -245,6 +245,7 @@
     <string name="theme_auto">Ka bo yone</string>
     <string name="settings_density">Go kgaphana</string>
     <string name="settings_density_sub">Bophara jwa mola le dikgala</string>
+    <string name="settings_text_size">Bogolo jwa fonto</string>
     <string name="density_compact">Go kgaphane</string>
     <string name="density_cozy">Go tlwaelegile</string>
     <string name="settings_group_accent">Mmala o mogolo</string>

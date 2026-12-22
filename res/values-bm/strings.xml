@@ -233,6 +233,7 @@
     <string name="theme_auto">Otomatiki</string>
     <string name="settings_density">Surunya</string>
     <string name="settings_density_sub">Ligni jan ni yɔrɔ</string>
+    <string name="settings_text_size">Sɛbɛnnisira belebeleya</string>
     <string name="density_compact">Surunnen</string>
     <string name="density_cozy">Nafa</string>
     <string name="settings_group_accent">Jɔlen</string>

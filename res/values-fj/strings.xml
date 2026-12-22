@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Voleka</string>
     <string name="settings_density_sub">Na ligavuka ni ilawa kei na vakaduri</string>
+    <string name="settings_text_size">Levu ni font</string>
     <string name="density_compact">Voleka</string>
     <string name="density_cozy">Raraba</string>
     <string name="settings_group_accent">Accent</string>

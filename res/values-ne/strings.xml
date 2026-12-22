@@ -245,6 +245,7 @@
     <string name="theme_auto">स्वचालित</string>
     <string name="settings_density">घनत्व</string>
     <string name="settings_density_sub">पङ्क्तिको उचाइ र खाली ठाउँ</string>
+    <string name="settings_text_size">फन्टको आकार</string>
     <string name="density_compact">कम्प्याक्ट</string>
     <string name="density_cozy">खुला</string>
     <string name="settings_group_accent">एक्सेन्ट</string>

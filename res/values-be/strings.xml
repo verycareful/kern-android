@@ -269,6 +269,7 @@
     <string name="theme_auto">Аўта</string>
     <string name="settings_density">Шчыльнасць</string>
     <string name="settings_density_sub">Вышыня радкоў і прамежкі</string>
+    <string name="settings_text_size">Памер шрыфту</string>
     <string name="density_compact">Кампактная</string>
     <string name="density_cozy">Зручная</string>
     <string name="settings_group_accent">Акцэнт</string>

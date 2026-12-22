@@ -52,6 +52,7 @@ import androidx.compose.ui.res.stringResource
  * [onPageProblems] gets the maths and diagrams that failed in each body shown.
  * [place] is how far down its height the page opens, in [PlaceKeeper.PARTS]ths, and [onPlace]
  * hears where the reader goes from there.
+ * [textScale] is the size of its text against the page's normal size.
  * [onScroll] is called as the page scrolls, and the end edge carries a fast scroll
  * bar in [hue].
  *
@@ -65,6 +66,7 @@ fun MarkdownPreview(
     colors: KernColorScheme,
     hue: Color,
     modifier: Modifier = Modifier,
+    textScale: Float = 1f,
     onScroll: () -> Unit = {},
     findQuery: String = "",
     findCurrent: Int = 0,
@@ -80,7 +82,7 @@ fun MarkdownPreview(
     var pendingLink by remember { mutableStateOf<String?>(null) }
     pendingLink?.let { OpenLinkDialog(it, onDismiss = { pendingLink = null }) }
     val currentOnScroll by rememberUpdatedState(onScroll)
-    val theme = remember(colors) { colors.toPreviewTheme() }
+    val theme = remember(colors, textScale) { colors.toPreviewTheme(textScale) }
     val imageMissingLabel = stringResource(R.string.md_image_offline)
     val engineMissing = stringResource(R.string.md_preview_engine_missing)
     val failedFormat = stringResource(R.string.md_preview_failed)
@@ -316,7 +318,7 @@ private class PreviewClient : WebViewClient() {
     }
 }
 
-private fun KernColorScheme.toPreviewTheme() = MarkdownPage.Theme(
+private fun KernColorScheme.toPreviewTheme(textScale: Float) = MarkdownPage.Theme(
     dark = dark,
     background = bg.css(),
     text = text.css(),
@@ -324,6 +326,7 @@ private fun KernColorScheme.toPreviewTheme() = MarkdownPage.Theme(
     border = border.css(),
     surface = sunken.css(),
     accent = accent.css(),
+    fontSize = MarkdownPage.FONT_SIZE * textScale,
 )
 
 private fun Color.css(): String = "#%06X".format(toArgb() and 0xFFFFFF)

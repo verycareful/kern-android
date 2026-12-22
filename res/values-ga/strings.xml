@@ -281,6 +281,7 @@
     <string name="theme_auto">Uathoibríoch</string>
     <string name="settings_density">Dlús</string>
     <string name="settings_density_sub">Airde sraithe agus spásáil</string>
+    <string name="settings_text_size">Méid cló</string>
     <string name="density_compact">Dlúth</string>
     <string name="density_cozy">Scaoilte</string>
     <string name="settings_group_accent">Aiceann</string>

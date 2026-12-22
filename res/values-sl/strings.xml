@@ -269,6 +269,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Gostota</string>
     <string name="settings_density_sub">Višina vrstic in razmiki</string>
+    <string name="settings_text_size">Velikost pisave</string>
     <string name="density_compact">Zbito</string>
     <string name="density_cozy">Udobno</string>
     <string name="settings_group_accent">Poudarek</string>

@@ -30,6 +30,13 @@ class KernSettings(private val prefs: SharedPreferences) {
     var density by mutableStateOf(Density.fromName(prefs.getString(KEY_DENSITY, null)))
         private set
 
+    /** The size of Markdown and plain text, in the editor and the preview, as a percentage of its normal size. */
+    var textPercent by mutableStateOf(prefs.getInt(KEY_TEXT_PERCENT, TEXT_PERCENT_DEFAULT).coerceIn(TEXT_PERCENTS.first, TEXT_PERCENTS.last))
+        private set
+
+    /** [textPercent] as a factor. */
+    val textScale: Float get() = textPercent / 100f
+
     /** Browser default layout: true = grid, false = list. */
     var gridLayout by mutableStateOf(prefs.getBoolean(KEY_GRID, false))
         private set
@@ -41,6 +48,7 @@ class KernSettings(private val prefs: SharedPreferences) {
     fun updateThemeMode(value: ThemeMode) { themeMode = value; edit { putString(KEY_THEME, value.name) } }
     fun updateAccent(value: AccentColor) { accent = value; edit { putString(KEY_ACCENT, value.name) } }
     fun updateDensity(value: Density) { density = value; edit { putString(KEY_DENSITY, value.name) } }
+    fun updateTextPercent(value: Int) { textPercent = value; edit { putInt(KEY_TEXT_PERCENT, value) } }
     fun updateGridLayout(value: Boolean) { gridLayout = value; edit { putBoolean(KEY_GRID, value) } }
     fun updateScanDocuments(value: Boolean) { scanDocuments = value; edit { putBoolean(KEY_SCAN_DOCS, value) } }
     fun updateScanDownloads(value: Boolean) { scanDownloads = value; edit { putBoolean(KEY_SCAN_DOWNLOADS, value) } }
@@ -57,9 +65,15 @@ class KernSettings(private val prefs: SharedPreferences) {
         private const val KEY_THEME = "theme_mode"
         private const val KEY_ACCENT = "accent"
         private const val KEY_DENSITY = "density"
+        private const val KEY_TEXT_PERCENT = "text_percent"
         private const val KEY_GRID = "grid_layout"
         private const val KEY_SCAN_DOCS = "scan_documents"
         private const val KEY_SCAN_DOWNLOADS = "scan_downloads"
+
+        const val TEXT_PERCENT_DEFAULT = 100
+
+        /** The sizes to pick from, in the steps Kern Desktop uses. */
+        val TEXT_PERCENTS = 50..300 step 25
 
         fun create(context: Context): KernSettings =
             KernSettings(context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE))

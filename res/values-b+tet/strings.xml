@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densidade</string>
     <string name="settings_density_sub">Aas liña no espasu</string>
+    <string name="settings_text_size">Tamanu letra</string>
     <string name="density_compact">Kompaktu</string>
     <string name="density_cozy">Luan</string>
     <string name="settings_group_accent">Kór</string>

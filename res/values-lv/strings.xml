@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Blīvums</string>
     <string name="settings_density_sub">Rindu augstums un atstarpes</string>
+    <string name="settings_text_size">Fonta izmērs</string>
     <string name="density_compact">Kompakts</string>
     <string name="density_cozy">Brīvs</string>
     <string name="settings_group_accent">Akcents</string>

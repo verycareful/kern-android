@@ -245,6 +245,7 @@
     <string name="theme_auto">ራስ-ሰር</string>
     <string name="settings_density">መጠጋጋት</string>
     <string name="settings_density_sub">የረድፍ ቁመት እና ክፍተት</string>
+    <string name="settings_text_size">የቅርጸ ቁምፊ መጠን</string>
     <string name="density_compact">የታመቀ</string>
     <string name="density_cozy">ምቹ</string>
     <string name="settings_group_accent">ማድመቂያ</string>

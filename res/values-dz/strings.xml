@@ -233,6 +233,7 @@
     <string name="theme_auto">རང་འགུལ།</string>
     <string name="settings_density">ཌེན་སི་ཊི།</string>
     <string name="settings_density_sub">གྲལ་གྱི་མཐོ་ཚད་དང་བར་སྟོང་།</string>
+    <string name="settings_text_size">ཡིག་གཟུགས་ཀྱི་ཆེ་ཆུང་།</string>
     <string name="density_compact">སྡུད།</string>
     <string name="density_cozy">ཁྱབ་པ།</string>
     <string name="settings_group_accent">ཨེག་སེནཊ།</string>

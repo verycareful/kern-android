@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Dendësia</string>
     <string name="settings_density_sub">Lartësia dhe hapësira e rreshtave</string>
+    <string name="settings_text_size">Madhësia e shkronjave</string>
     <string name="density_compact">E ngjeshur</string>
     <string name="density_cozy">E rehatshme</string>
     <string name="settings_group_accent">Theksi</string>

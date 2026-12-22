@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Gustoća</string>
     <string name="settings_density_sub">Visina redaka i razmaci</string>
+    <string name="settings_text_size">Veličina fonta</string>
     <string name="density_compact">Kompaktno</string>
     <string name="density_cozy">Udobno</string>
     <string name="settings_group_accent">Naglasak</string>

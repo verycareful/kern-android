@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Tiheys</string>
     <string name="settings_density_sub">Rivin korkeus ja välit</string>
+    <string name="settings_text_size">Fonttikoko</string>
     <string name="density_compact">Tiivis</string>
     <string name="density_cozy">Väljä</string>
     <string name="settings_group_accent">Korostus</string>

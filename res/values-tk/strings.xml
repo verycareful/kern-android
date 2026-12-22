@@ -245,6 +245,7 @@
     <string name="theme_auto">Awto</string>
     <string name="settings_density">Dykyzlyk</string>
     <string name="settings_density_sub">Setir beýikligi we aralyklar</string>
+    <string name="settings_text_size">Şriftiň ölçegi</string>
     <string name="density_compact">Dykyz</string>
     <string name="density_cozy">Adaty</string>
     <string name="settings_group_accent">Esasy reňk</string>

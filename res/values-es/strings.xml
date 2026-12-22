@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densidad</string>
     <string name="settings_density_sub">Altura de fila y espaciado</string>
+    <string name="settings_text_size">Tamaño de fuente</string>
     <string name="density_compact">Compacta</string>
     <string name="density_cozy">Amplia</string>
     <string name="settings_group_accent">Color de énfasis</string>

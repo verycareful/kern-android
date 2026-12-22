@@ -245,6 +245,7 @@
     <string name="theme_auto">خۆکار</string>
     <string name="settings_density">چڕی</string>
     <string name="settings_density_sub">بەرزی ڕیز و بۆشایی</string>
+    <string name="settings_text_size">قەبارەی فۆنت</string>
     <string name="density_compact">پێکەوەنراو</string>
     <string name="density_cozy">ئاسوودە</string>
     <string name="settings_group_accent">ئەکسێنت</string>

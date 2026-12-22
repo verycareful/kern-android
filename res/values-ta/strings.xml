@@ -245,6 +245,7 @@
     <string name="theme_auto">தானியங்கி</string>
     <string name="settings_density">அடர்த்தி</string>
     <string name="settings_density_sub">வரிசை உயரம் &amp; இடைவெளி</string>
+    <string name="settings_text_size">எழுத்துரு அளவு</string>
     <string name="density_compact">நெருக்கம்</string>
     <string name="density_cozy">விசாலம்</string>
     <string name="settings_group_accent">உச்சரிப்பு நிறம்</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Авто</string>
     <string name="settings_density">Густина</string>
     <string name="settings_density_sub">Висина на редовите и растојание</string>
+    <string name="settings_text_size">Големина на фонтот</string>
     <string name="density_compact">Збиена</string>
     <string name="density_cozy">Простран</string>
     <string name="settings_group_accent">Акцент</string>

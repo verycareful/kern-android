@@ -281,6 +281,7 @@
     <string name="theme_auto">Awto</string>
     <string name="settings_density">Densità</string>
     <string name="settings_density_sub">Għoli tar-ringieli u spazju</string>
+    <string name="settings_text_size">Daqs tal-font</string>
     <string name="density_compact">Kompatt</string>
     <string name="density_cozy">Komdu</string>
     <string name="settings_group_accent">Aċċent</string>

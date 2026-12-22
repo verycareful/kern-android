@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Dichtheid</string>
     <string name="settings_density_sub">Rijhoogte en afstand</string>
+    <string name="settings_text_size">Lettergrootte</string>
     <string name="density_compact">Compact</string>
     <string name="density_cozy">Ruim</string>
     <string name="settings_group_accent">Accent</string>

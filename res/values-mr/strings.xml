@@ -245,6 +245,7 @@
     <string name="theme_auto">आपोआप</string>
     <string name="settings_density">घनता</string>
     <string name="settings_density_sub">ओळीची उंची आणि अंतर</string>
+    <string name="settings_text_size">फॉन्ट आकार</string>
     <string name="density_compact">दाट</string>
     <string name="density_cozy">मोकळे</string>
     <string name="settings_group_accent">ठळक रंग</string>

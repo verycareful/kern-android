@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Ukuminyana</string>
     <string name="settings_density_sub">Bukhulu bemgca nendzawo</string>
+    <string name="settings_text_size">Sayizi yefonti</string>
     <string name="density_compact">Lokuminyene</string>
     <string name="density_cozy">Lokunethezekile</string>
     <string name="settings_group_accent">Kugcizelela</string>

@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Dicht</string>
     <string name="settings_density_sub">Zeilenhéicht &amp; Ofstänn</string>
+    <string name="settings_text_size">Schrëftgréisst</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Luftig</string>
     <string name="settings_group_accent">Akzent</string>

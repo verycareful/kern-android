@@ -233,6 +233,7 @@
     <string name="theme_auto">Tự động</string>
     <string name="settings_density">Mật độ</string>
     <string name="settings_density_sub">Chiều cao hàng &amp; khoảng cách</string>
+    <string name="settings_text_size">Cỡ chữ</string>
     <string name="density_compact">Gọn</string>
     <string name="density_cozy">Thoáng</string>
     <string name="settings_group_accent">Màu nhấn</string>

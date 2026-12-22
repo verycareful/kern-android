@@ -245,6 +245,7 @@
     <string name="theme_auto">ባዕሉ</string>
     <string name="settings_density">ጥቅጥቅ</string>
     <string name="settings_density_sub">ቁመት ረድፊን ክፍተትን</string>
+    <string name="settings_text_size">ዓቐን ፎንት</string>
     <string name="density_compact">ዝተጸቐጠ</string>
     <string name="density_cozy">ዝሰፍሐ</string>
     <string name="settings_group_accent">ሕብሪ</string>

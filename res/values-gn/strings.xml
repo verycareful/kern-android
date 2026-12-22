@@ -233,6 +233,7 @@
     <string name="theme_auto">Ijehegui</string>
     <string name="settings_density">Hetave</string>
     <string name="settings_density_sub">Fila yvate ha mbytepa</string>
+    <string name="settings_text_size">Tai tuichakue</string>
     <string name="density_compact">Mbyky</string>
     <string name="density_cozy">Hapo</string>
     <string name="settings_group_accent">Sa\'y</string>

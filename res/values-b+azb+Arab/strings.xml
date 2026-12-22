@@ -233,6 +233,7 @@
     <string name="theme_auto">اتوماتیک</string>
     <string name="settings_density">سیخلیق</string>
     <string name="settings_density_sub">ساتیر هوندورلوگو و آرالیق</string>
+    <string name="settings_text_size">فونت اؤلچوسو</string>
     <string name="density_compact">یغچام</string>
     <string name="density_cozy">راحات</string>
     <string name="settings_group_accent">وورغو</string>

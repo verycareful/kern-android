@@ -233,6 +233,7 @@
     <string name="theme_auto">အော်တို</string>
     <string name="settings_density">သိပ်သည်းမှု</string>
     <string name="settings_density_sub">အတန်းအမြင့်နှင့် နေရာလွတ်</string>
+    <string name="settings_text_size">ဖောင့်အရွယ်အစား</string>
     <string name="density_compact">ကျစ်လစ်</string>
     <string name="density_cozy">သက်တောင့်သက်သာ</string>
     <string name="settings_group_accent">အလေးပေးအရောင်</string>

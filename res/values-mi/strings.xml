@@ -233,6 +233,7 @@
     <string name="theme_auto">Aunoa</string>
     <string name="settings_density">Te kikii</string>
     <string name="settings_density_sub">Te teitei o te rārangi me te takiwā</string>
+    <string name="settings_text_size">Rahi momotuhi</string>
     <string name="density_compact">Kiato</string>
     <string name="density_cozy">Whānui</string>
     <string name="settings_group_accent">Tohu</string>

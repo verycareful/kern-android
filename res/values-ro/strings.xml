@@ -257,6 +257,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Densitate</string>
     <string name="settings_density_sub">Înălțimea rândurilor și spațierea</string>
+    <string name="settings_text_size">Dimensiunea fontului</string>
     <string name="density_compact">Compactă</string>
     <string name="density_cozy">Aerisită</string>
     <string name="settings_group_accent">Accent</string>

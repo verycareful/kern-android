@@ -233,6 +233,7 @@
     <string name="theme_auto">自動</string>
     <string name="settings_density">密度</string>
     <string name="settings_density_sub">列高和間距</string>
+    <string name="settings_text_size">字型大小</string>
     <string name="density_compact">緊湊</string>
     <string name="density_cozy">寬鬆</string>
     <string name="settings_group_accent">強調色</string>

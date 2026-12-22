@@ -245,6 +245,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Tæthed</string>
     <string name="settings_density_sub">Rækkehøjde og afstand</string>
+    <string name="settings_text_size">Skriftstørrelse</string>
     <string name="density_compact">Kompakt</string>
     <string name="density_cozy">Komfortabel</string>
     <string name="settings_group_accent">Accent</string>

@@ -233,6 +233,7 @@
     <string name="theme_auto">Auto</string>
     <string name="settings_density">Ghana-pan</string>
     <string name="settings_density_sub">Row ki unchai aur jagah</string>
+    <string name="settings_text_size">Font size</string>
     <string name="density_compact">Chhota</string>
     <string name="density_cozy">Khula</string>
     <string name="settings_group_accent">Accent</string>

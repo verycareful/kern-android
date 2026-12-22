@@ -233,6 +233,7 @@
     <string name="theme_auto">ອັດຕະໂນມັດ</string>
     <string name="settings_density">ຄວາມໜາແໜ້ນ</string>
     <string name="settings_density_sub">ຄວາມສູງແຖວ ແລະ ໄລຍະຫ່າງ</string>
+    <string name="settings_text_size">ຂະໜາດຟອນ</string>
     <string name="density_compact">ກະທັດຮັດ</string>
     <string name="density_cozy">ສະບາຍ</string>
     <string name="settings_group_accent">ສີເນັ້ນ</string>

@@ -257,6 +257,7 @@
     <string name="theme_auto">Ауто</string>
     <string name="settings_density">Густина</string>
     <string name="settings_density_sub">Висина редова и размаци</string>
+    <string name="settings_text_size">Величина фонта</string>
     <string name="density_compact">Компактно</string>
     <string name="density_cozy">Удобно</string>
     <string name="settings_group_accent">Акценат</string>
