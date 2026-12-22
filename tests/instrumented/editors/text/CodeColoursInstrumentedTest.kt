@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.place.PlaceStore
 import dev.kern.shared.settings.KernSettings
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernTheme
@@ -49,6 +50,8 @@ class CodeColoursInstrumentedTest {
 
     private fun open(name: String, text: String): TextEditorViewModel {
         val file = File(dir, name).apply { writeText(text) }
+        // The app opens a file where an earlier run left it.
+        PlaceStore.of(app).forget(Uri.fromFile(file))
         lateinit var vm: TextEditorViewModel
         instrumentation.runOnMainSync {
             vm = TextEditorViewModel(app)
