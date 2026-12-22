@@ -112,7 +112,7 @@ val KernAccent: Color = AccentColor.Default.color
 
 /**
  * The text editor's colours for the kinds of code kernkraft finds, one tone for light and one
- * for dark, each at least 4.5:1 on the editor's background (comments a little under, on purpose).
+ * for dark, each at least 4.5:1 on the editor's background; comments are the quietest of them.
  * They do not follow the accent, so the kinds stay apart whatever the accent is.
  */
 enum class CodeHue(val light: Color, val dark: Color) {
