@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
 package dev.kern.editors.text
 
 import dev.kern.R
@@ -11,9 +14,8 @@ class SyntaxProblemsTest {
 
     @Test
     fun anError_namesItsLine_theFormat_andTheMessage() {
-        val text = "{\n  \"a\": ,\n}\n"
         val error = KernkraftMarkdown.SyntaxError(9, 10, "expected a value")
-        val line = SyntaxProblems.line("json", error, SyntaxProblems.lineOf(text, error.from))
+        val line = SyntaxProblems.line("json", error, 2)
         assertEquals(
             UiText.Res(
                 R.string.md_problem_line,
@@ -36,16 +38,7 @@ class SyntaxProblemsTest {
     }
 
     @Test
-    fun lines_countFromOne_andAnOffsetPastTheEndIsOnTheLastLine() {
-        assertEquals(1, SyntaxProblems.lineOf("abc", 0))
-        assertEquals(2, SyntaxProblems.lineOf("a\nb", 2))
-        assertEquals(3, SyntaxProblems.lineOf("a\nb\n", 99))
-    }
-
-    @Test
-    fun linesOfSeveralOffsets_matchEachOnItsOwn_inAnyOrder() {
-        val text = "a\nbb\n\nccc\n"
-        val offsets = listOf(9, 0, 3, 99, 5, 2)
-        assertEquals(offsets.map { SyntaxProblems.lineOf(text, it) }, SyntaxProblems.linesOf(text, offsets))
+    fun lines_countFromOne_inAnyOrder_andAnOffsetPastTheEndIsOnTheLastLine() {
+        assertEquals(listOf(4, 1, 2, 5, 3, 2), SyntaxProblems.linesOf("a\nbb\n\nccc\n", listOf(9, 0, 3, 99, 5, 2)))
     }
 }

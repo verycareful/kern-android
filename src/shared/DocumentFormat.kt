@@ -92,8 +92,8 @@ enum class DocumentFormat(
 }
 
 /**
- * Source and configuration files, opened as plain text: JSON, TOML, YAML and XML are
- * also checked for syntax errors, the rest are edited without checks or colours.
+ * Source and configuration files, opened as plain text. The editor asks kernkraft for the
+ * language of each, by which it is coloured and checked for syntax errors where kernkraft can.
  */
 private val CODE_EXTENSIONS = listOf(
     "json", "jsonc", "toml", "yaml", "yml", "xml",

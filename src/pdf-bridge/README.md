@@ -17,7 +17,10 @@ The natives are bound by name. R8 keeps them through the native-methods rule of
 JSON object in and one JSON object out; `crates/kernkraft-pdf-engine/src/` in kernkraft
 holds the request types, and requests with unknown fields are refused.
 
-The native code is the only one in the app: every other format is pure Kotlin/JVM.
+`libkernkraft_jni.so` is the only native code in the app. Markdown, code colours and syntax
+checks use the same library through [../markdown-bridge/](../markdown-bridge/README.md); Word,
+Excel, PowerPoint, CSV and EPUB are pure Kotlin/JVM.
+
 kernkraft draws every PDF page Kern shows, and reads its text, links and annotations.
 Android's own PDF renderer is used only for the page count at open, for page widths, and
 to show the pages of a file kernkraft cannot open.

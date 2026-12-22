@@ -54,12 +54,4 @@ object SyntaxProblems {
         }
         return lines.toList()
     }
-
-    /** The line (counted from 1) that char [offset] of [text] is on. */
-    fun lineOf(text: CharSequence, offset: Int): Int {
-        val end = offset.coerceIn(0, text.length)
-        var line = 1
-        for (i in 0 until end) if (text[i] == '\n') line++
-        return line
-    }
 }

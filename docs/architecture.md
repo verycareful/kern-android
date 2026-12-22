@@ -16,9 +16,10 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | PowerPoint editor | `src/editors/pptx/` | Apache POI pptx |
 | PDF editor | `src/editors/pdf/` | Compose PDF viewer and editor: pages, annotations, text |
 | EPUB reader | `src/editors/epub/` | jsoup-backed chapter text editing |
-| Text and Markdown editor | `src/editors/text/` | Raw source editor for `.md`, `.txt`, `.rst`, `.org`; Markdown toolbar and syntax colouring |
+| Text and Markdown editor | `src/editors/text/` | Raw source editor for Markdown, plain text and code; Markdown toolbar, colours, line numbers and syntax errors |
 | Markdown preview | `src/editors/markdown/` | the offline WebView preview of kernkraft's page |
 | PDF bridge | `src/pdf-bridge/` | JNI bridge to the kernkraft PDF engine |
+| Markdown bridge | `src/markdown-bridge/` | JNI bridge to kernkraft's Markdown, code colours and syntax checks |
 | Languages | `src/i18n/` | Language registry, the app language, `UiText`, capitals and relative times |
 | Settings | `src/settings/` | Settings screen, language screen and its first-launch question, open source notices |
 | Shared | `src/shared/` | Compose theme, common components, file utilities |

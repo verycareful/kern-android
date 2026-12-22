@@ -130,7 +130,7 @@ git clone https://github.com/verycareful/kern-android.git
 
 Open the folder in Android Studio and press Run. Studio provisions the matching Gradle version (8.10.x, pinned in `gradle/wrapper/gradle-wrapper.properties`) automatically. Prebuilt APKs are attached to each [GitHub Release](https://github.com/verycareful/kern-android/releases), and debug APKs to the CI run artifacts.
 
-Each release has two APKs. `kern-<version>.apk` is the full app. `kern-<version>-lite.apk` is a much smaller download without the tree-sitter grammars: code files in about 20 common languages (Rust, Python, Java, C++ and so on) open without colours or error marks, and everything else is the same. Both are the same app to Android, so either installs over the other and keeps the settings.
+Each release has two APKs. `kern-<version>.apk` is the full app. `kern-<version>-lite.apk` is a smaller download without the tree-sitter grammars: code files in about 20 common languages (Rust, Python, Java, C++ and so on) open without colours or error marks, and everything else is the same. Both are the same app to Android, so either installs over the other and keeps the settings.
 
 See [docs/architecture.md](docs/architecture.md) for system design and [CONTRIBUTING.md](CONTRIBUTING.md) for contributor guidelines.
 
