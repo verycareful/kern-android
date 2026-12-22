@@ -8,6 +8,8 @@ import android.os.Environment
 import androidx.core.content.ContextCompat
 import dev.kern.shared.DocumentFormat
 import java.io.File
+import java.io.IOException
+import java.io.RandomAccessFile
 
 /** A supported document found on disk by [FileScanner]. */
 data class ScannedDoc(
@@ -28,6 +30,13 @@ data class ScannedDoc(
 object FileScanner {
 
     private const val MAX_DEPTH = 12
+
+    /** An MPEG transport stream is packets of this many bytes, each starting with [PACKET_START]. */
+    private const val PACKET_BYTES = 188L
+    private const val PACKET_START = 0x47
+
+    /** Packets looked at: text does not have the start byte at every one of these places by chance. */
+    private const val PACKETS_READ = 3
 
     /** Whether Kern currently has permission to read external storage. */
     fun hasAccess(context: Context): Boolean =
@@ -54,6 +63,22 @@ object FileScanner {
         return out
     }
 
+    /** Whether [file] is a video: `.ts` names both TypeScript and MPEG transport streams. */
+    private fun isVideoStream(file: File): Boolean {
+        if (!file.extension.equals("ts", ignoreCase = true) || file.length() < PACKET_BYTES * PACKETS_READ) return false
+        return try {
+            RandomAccessFile(file, "r").use { stream ->
+                (0 until PACKETS_READ).all { packet ->
+                    stream.seek(packet * PACKET_BYTES)
+                    stream.read() == PACKET_START
+                }
+            }
+        } catch (_: IOException) {
+            // Listed as any other file: opening it tells the reader what is wrong with it.
+            false
+        }
+    }
+
     private fun publicDir(name: String): File? =
         Environment.getExternalStoragePublicDirectory(name)?.takeIf { it.isDirectory }
 
@@ -66,6 +91,7 @@ object FileScanner {
                 continue
             }
             val format = DocumentFormat.fromExtension(f.extension) ?: continue
+            if (isVideoStream(f)) continue
             val path = f.absolutePath
             if (!seen.add(path)) continue // Documents and Downloads can overlap on some devices
             out.add(ScannedDoc(path, f.name, format, f.length(), f.lastModified()))

@@ -86,6 +86,15 @@ class FileBrowserViewModelTest {
     }
 
     @Test
+    fun aVideoNamedTs_isLeftOut_andTypeScriptIsListed() {
+        File(downloads, "clip.ts").writeBytes(ByteArray(188 * 4) { if (it % 188 == 0) 0x47 else 0 })
+        File(downloads, "main.ts").writeText("Get(); // ".repeat(100))
+        File(downloads, "empty.ts").writeText("")
+        scan()
+        assertEquals(listOf("empty.ts", "main.ts"), names())
+    }
+
+    @Test
     fun theListStaysOnScreen_whileTheSameFoldersAreReadAgain() {
         File(downloads, "a.txt").writeText("a")
         scan()
