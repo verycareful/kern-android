@@ -25,6 +25,8 @@ import dev.kern.shared.io.DocumentTooLargeException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import dev.kern.R
 import dev.kern.i18n.UiText
@@ -193,11 +195,15 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 }
                 .distinctUntilChanged()
                 .collectLatest { text ->
+                    // A native pass is not stopped by cancelling its coroutine, so only one runs
+                    // at a time; newer text waits for it, and only the newest of what waits runs.
                     sourceSpans = if (text == null) emptyList()
-                    else withContext(Dispatchers.Default) { read(text) }
+                    else withContext(Dispatchers.Default) { spansLock.withLock { read(text) } }
                 }
         }
     }
+
+    private val spansLock = Mutex()
 
     /** Finds the Markdown syntax of a source; kernkraft's, replaced in tests on the JVM. */
     internal var spans: (String) -> List<KernkraftMarkdown.SourceSpan> = KernkraftMarkdown::sourceSpans
@@ -205,8 +211,9 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** Checks text against a format; kernkraft's, replaced in tests on the JVM, where the library is absent. */
     internal var check: (format: String, text: String) -> KernkraftMarkdown.Check = KernkraftMarkdown::check
 
-    /** Names a file's code language; kernkraft's, replaced in tests on the JVM. */
-    internal var language: (name: String) -> KernkraftMarkdown.CodeLanguage? = { KernkraftMarkdown.codeLanguage(it) }
+    /** Names a file's code language by its name, else its MIME type; kernkraft's, replaced in tests on the JVM. */
+    internal var language: (name: String, mime: String?) -> KernkraftMarkdown.CodeLanguage? =
+        { name, mime -> KernkraftMarkdown.codeLanguage(name, mime) }
 
     /** Colours a code file's text; kernkraft's, replaced in tests on the JVM. */
     internal var highlight: (language: String, text: String) -> List<KernkraftMarkdown.CodeSpan> =
@@ -347,7 +354,8 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     } catch (_: DocumentTooLargeException) {
                         throw UiTextException(uiText(R.string.text_file_too_large), "The file is over 8 MB")
                     }
-                    Loaded(name, TextDocument.decode(bytes), isMarkdown(format, name))
+                    val mime = runCatching { ctx.contentResolver.getType(decoded) }.getOrNull()
+                    Loaded(name, mime, TextDocument.decode(bytes), isMarkdown(format, name))
                 }
             }
             result.onSuccess { loaded ->
@@ -366,7 +374,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     showPreview()
                     watchSpans(spans)
                 } else {
-                    val found = withContext(Dispatchers.Default) { language(loaded.name) }
+                    val found = withContext(Dispatchers.Default) { language(loaded.name, loaded.mime) }
                     codeLanguage = found
                     if (found != null) {
                         watchSpans { text ->
@@ -384,7 +392,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
     }
 
-    private data class Loaded(val name: String, val document: TextDocument, val markdown: Boolean)
+    private data class Loaded(val name: String, val mime: String?, val document: TextDocument, val markdown: Boolean)
 
     fun showEditor() {
         mode = Mode.EDIT

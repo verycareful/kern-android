@@ -53,7 +53,7 @@ class TextEditorViewModelTest {
 
     private fun newViewModel() = TextEditorViewModel(RuntimeEnvironment.getApplication()).also {
         // kernkraft's names for the files these tests open; the library is absent on the JVM.
-        it.language = { name -> LANGUAGES[name.substringAfterLast('.', "")] }
+        it.language = { name, _ -> LANGUAGES[name.substringAfterLast('.', "")] }
         created += it
     }
 
