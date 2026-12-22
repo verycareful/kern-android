@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">சரிசெய்த நகலைச் சேமிக்க முடியவில்லை.</string>
     <string name="pdf_compacted_saved">சுருக்கிய நகல் சேமிக்கப்பட்டது</string>
     <string name="pdf_compacted_not_saved">சுருக்கிய நகலைச் சேமிக்க முடியவில்லை.</string>
+    <string name="pdf_compacted_sizes">அசல்: %1$s\nநகல்: %2$s</string>
+    <string name="pdf_compacted_not_smaller">இந்த நகல் அசலை விடச் சிறியதாக இல்லை.</string>
     <string name="pdf_tool_saved">சேமிக்கப்பட்டது</string>
     <string name="pdf_tool_save_failed">சேமிக்க முடியவில்லை: %1$s</string>
     <string name="pdf_tool_no_output">இந்தச் செயல் எந்த வெளியீட்டையும் தரவில்லை.</string>

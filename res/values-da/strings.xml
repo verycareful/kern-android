@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Den reparerede kopi kunne ikke gemmes.</string>
     <string name="pdf_compacted_saved">Gemte en komprimeret kopi</string>
     <string name="pdf_compacted_not_saved">Den komprimerede kopi kunne ikke gemmes.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Denne kopi er ikke mindre end originalen.</string>
     <string name="pdf_tool_saved">Gemt</string>
     <string name="pdf_tool_save_failed">Kunne ikke gemme: %1$s</string>
     <string name="pdf_tool_no_output">Handlingen gav intet resultat.</string>

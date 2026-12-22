@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Theek kiya hua copy save nai ho paya.</string>
     <string name="pdf_compacted_saved">Chhota kiya hua copy save hua</string>
     <string name="pdf_compacted_not_saved">Chhota kiya hua copy save nai ho paya.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ii copy original se chhota nai hai.</string>
     <string name="pdf_tool_saved">Save hua</string>
     <string name="pdf_tool_save_failed">Save nai hua: %1$s</string>
     <string name="pdf_tool_no_output">Is kaam se koi result nai nikla.</string>

@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Тузатилган нусхани сақлаб бўлмади.</string>
     <string name="pdf_compacted_saved">Ихчамланган нусха сақланди</string>
     <string name="pdf_compacted_not_saved">Ихчамланган нусхани сақлаб бўлмади.</string>
+    <string name="pdf_compacted_sizes">Асл нусха: %1$s\nНусха: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Бу нусха асл нусхадан кичик эмас.</string>
     <string name="pdf_tool_saved">Сақланди</string>
     <string name="pdf_tool_save_failed">Сақлаб бўлмади: %1$s</string>
     <string name="pdf_tool_no_output">Амал ҳеч қандай натижа бермади.</string>

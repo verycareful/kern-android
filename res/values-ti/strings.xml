@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">እቲ ዝተጠገነ ቅጂ ክዕቀብ ኣይከኣለን።</string>
     <string name="pdf_compacted_saved">ዝተጸቐጠ ቅጂ ተዓቂቡ</string>
     <string name="pdf_compacted_not_saved">እቲ ዝተጸቐጠ ቅጂ ክዕቀብ ኣይከኣለን።</string>
+    <string name="pdf_compacted_sizes">መበቆላዊ: %1$s\nቅጂ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">እዚ ቅጂ ካብቲ መበቆላዊ ኣይንእስን።</string>
     <string name="pdf_tool_saved">ተዓቂቡ</string>
     <string name="pdf_tool_save_failed">ምዕቃብ ኣይተኻእለን: %1$s</string>
     <string name="pdf_tool_no_output">እቲ ተግባር ውጽኢት ኣይፈጠረን።</string>

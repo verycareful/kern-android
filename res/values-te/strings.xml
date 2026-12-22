@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">మరమ్మతు చేసిన కాపీని సేవ్ చేయలేకపోయింది.</string>
     <string name="pdf_compacted_saved">కుదించిన కాపీ సేవ్ అయింది</string>
     <string name="pdf_compacted_not_saved">కుదించిన కాపీని సేవ్ చేయలేకపోయింది.</string>
+    <string name="pdf_compacted_sizes">అసలు: %1$s\nకాపీ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ఈ కాపీ అసలు కంటే చిన్నది కాదు.</string>
     <string name="pdf_tool_saved">సేవ్ అయింది</string>
     <string name="pdf_tool_save_failed">సేవ్ విఫలమైంది: %1$s</string>
     <string name="pdf_tool_no_output">ఈ చర్య ఏమీ ఉత్పత్తి చేయలేదు.</string>

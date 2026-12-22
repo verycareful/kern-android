@@ -331,6 +331,8 @@
     <string name="pdf_repaired_not_saved">Ukugcina ikopi elungisiweko kuhlulekile.</string>
     <string name="pdf_compacted_saved">Ikopi eminyene igciniwe</string>
     <string name="pdf_compacted_not_saved">Ukugcina ikopi eminyene kuhlulekile.</string>
+    <string name="pdf_compacted_sizes">Yokuthoma: %1$s\nIkopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ikopi le ayisiyincani kuneyokuthoma.</string>
     <string name="pdf_tool_saved">Kugciniwe</string>
     <string name="pdf_tool_save_failed">Ukugcina kuhlulekile: %1$s</string>
     <string name="pdf_tool_no_output">Umsebenzi awukhiqizanga lutho.</string>

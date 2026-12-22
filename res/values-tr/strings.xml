@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Onarılmış kopya kaydedilemedi.</string>
     <string name="pdf_compacted_saved">Sıkıştırılmış kopya kaydedildi</string>
     <string name="pdf_compacted_not_saved">Sıkıştırılmış kopya kaydedilemedi.</string>
+    <string name="pdf_compacted_sizes">Orijinal: %1$s\nKopya: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Bu kopya orijinalden daha küçük değil.</string>
     <string name="pdf_tool_saved">Kaydedildi</string>
     <string name="pdf_tool_save_failed">Kaydetme başarısız: %1$s</string>
     <string name="pdf_tool_no_output">İşlem çıktı üretmedi.</string>

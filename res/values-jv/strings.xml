@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Salinan sing wis didandani ora bisa disimpen.</string>
     <string name="pdf_compacted_saved">Salinan sing dipadatake wis disimpen</string>
     <string name="pdf_compacted_not_saved">Salinan sing dipadatake ora bisa disimpen.</string>
+    <string name="pdf_compacted_sizes">Asli: %1$s\nSalinan: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Salinan iki ora luwih cilik tinimbang asline.</string>
     <string name="pdf_tool_saved">Wis disimpen</string>
     <string name="pdf_tool_save_failed">Gagal disimpen: %1$s</string>
     <string name="pdf_tool_no_output">Operasi ora ngasilake output.</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">შეკეთებული ასლის შენახვა ვერ მოხერხდა.</string>
     <string name="pdf_compacted_saved">შეკუმშული ასლი შეინახა</string>
     <string name="pdf_compacted_not_saved">შეკუმშული ასლის შენახვა ვერ მოხერხდა.</string>
+    <string name="pdf_compacted_sizes">ორიგინალი: %1$s\nასლი: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ეს ასლი ორიგინალზე პატარა არ არის.</string>
     <string name="pdf_tool_saved">შენახულია</string>
     <string name="pdf_tool_save_failed">შენახვა ვერ მოხერხდა: %1$s</string>
     <string name="pdf_tool_no_output">ოპერაციამ შედეგი არ მოგვცა.</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">لەبەرگیراوە چاککراوەکە پاشەکەوت نەکرا.</string>
     <string name="pdf_compacted_saved">لەبەرگیراوەیەکی فشردە پاشەکەوتکرا</string>
     <string name="pdf_compacted_not_saved">لەبەرگیراوە فشردەکە پاشەکەوت نەکرا.</string>
+    <string name="pdf_compacted_sizes">ڕەسەن: %1$s\nلەبەرگیراوە: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ئەم لەبەرگیراوەیە لە ڕەسەنەکە بچووکتر نییە.</string>
     <string name="pdf_tool_saved">پاشەکەوتکرا</string>
     <string name="pdf_tool_save_failed">پاشەکەوتکردن شکستی هێنا: %1$s</string>
     <string name="pdf_tool_no_output">کردارەکە هیچ ئەنجامێکی نەدا.</string>

@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Copia reparată nu a putut fi salvată.</string>
     <string name="pdf_compacted_saved">S-a salvat o copie compactată</string>
     <string name="pdf_compacted_not_saved">Copia compactată nu a putut fi salvată.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Această copie nu este mai mică decât originalul.</string>
     <string name="pdf_tool_saved">Salvat</string>
     <string name="pdf_tool_save_failed">Salvarea a eșuat: %1$s</string>
     <string name="pdf_tool_no_output">Operația nu a produs niciun rezultat.</string>

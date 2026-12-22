@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Tuzatilgan nusxani saqlab boʻlmadi.</string>
     <string name="pdf_compacted_saved">Ixchamlangan nusxa saqlandi</string>
     <string name="pdf_compacted_not_saved">Ixchamlangan nusxani saqlab boʻlmadi.</string>
+    <string name="pdf_compacted_sizes">Asl nusxa: %1$s\nNusxa: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Bu nusxa asl nusxadan kichik emas.</string>
     <string name="pdf_tool_saved">Saqlandi</string>
     <string name="pdf_tool_save_failed">Saqlab boʻlmadi: %1$s</string>
     <string name="pdf_tool_no_output">Amal hech qanday natija bermadi.</string>

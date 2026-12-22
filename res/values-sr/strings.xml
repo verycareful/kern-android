@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Поправљену копију није било могуће сачувати.</string>
     <string name="pdf_compacted_saved">Сачувана је сажета копија</string>
     <string name="pdf_compacted_not_saved">Сажету копију није било могуће сачувати.</string>
+    <string name="pdf_compacted_sizes">Оригинал: %1$s\nКопија: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ова копија није мања од оригинала.</string>
     <string name="pdf_tool_saved">Сачувано</string>
     <string name="pdf_tool_save_failed">Чување није успело: %1$s</string>
     <string name="pdf_tool_no_output">Радња није дала никакав резултат.</string>

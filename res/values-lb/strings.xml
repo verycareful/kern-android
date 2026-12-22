@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Déi reparéiert Kopie konnt net gespäichert ginn.</string>
     <string name="pdf_compacted_saved">Kompriméiert Kopie gespäichert</string>
     <string name="pdf_compacted_not_saved">Déi kompriméiert Kopie konnt net gespäichert ginn.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Dës Kopie ass net méi kleng wéi den Original.</string>
     <string name="pdf_tool_saved">Gespäichert</string>
     <string name="pdf_tool_save_failed">Späicheren feelgeschloen: %1$s</string>
     <string name="pdf_tool_no_output">D\'Operatioun huet näischt erginn.</string>

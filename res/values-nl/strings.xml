@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">De herstelde kopie kon niet worden opgeslagen.</string>
     <string name="pdf_compacted_saved">Een gecomprimeerde kopie opgeslagen</string>
     <string name="pdf_compacted_not_saved">De gecomprimeerde kopie kon niet worden opgeslagen.</string>
+    <string name="pdf_compacted_sizes">Origineel: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Deze kopie is niet kleiner dan het origineel.</string>
     <string name="pdf_tool_saved">Opgeslagen</string>
     <string name="pdf_tool_save_failed">Opslaan mislukt: %1$s</string>
     <string name="pdf_tool_no_output">De bewerking leverde geen uitvoer op.</string>

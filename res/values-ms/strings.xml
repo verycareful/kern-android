@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Salinan yang dibaiki tidak dapat disimpan.</string>
     <string name="pdf_compacted_saved">Salinan yang dipadatkan telah disimpan</string>
     <string name="pdf_compacted_not_saved">Salinan yang dipadatkan tidak dapat disimpan.</string>
+    <string name="pdf_compacted_sizes">Asal: %1$s\nSalinan: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Salinan ini tidak lebih kecil daripada yang asal.</string>
     <string name="pdf_tool_saved">Disimpan</string>
     <string name="pdf_tool_save_failed">Gagal menyimpan: %1$s</string>
     <string name="pdf_tool_no_output">Operasi tidak menghasilkan output.</string>

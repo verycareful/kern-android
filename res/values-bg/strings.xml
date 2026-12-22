@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Поправеното копие не можа да се запази.</string>
     <string name="pdf_compacted_saved">Запазено е компактно копие</string>
     <string name="pdf_compacted_not_saved">Компактното копие не можа да се запази.</string>
+    <string name="pdf_compacted_sizes">Оригинал: %1$s\nКопие: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Това копие не е по-малко от оригинала.</string>
     <string name="pdf_tool_saved">Запазено</string>
     <string name="pdf_tool_save_failed">Запазването не успя: %1$s</string>
     <string name="pdf_tool_no_output">Операцията не даде резултат.</string>

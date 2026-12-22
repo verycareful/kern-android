@@ -670,6 +670,10 @@
     <string name="pdf_compacted_saved">Saved a compacted copy</string>
     <!-- Error dialog when saving the compacted copy failed. -->
     <string name="pdf_compacted_not_saved">The compacted copy could not be saved.</string>
+    <!-- Dialog shown before a compacted copy is saved: the size of the original and of the copy, on two lines. Each placeholder is a file size, for example 3.4 MB. Keep the \n between the lines. -->
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <!-- In the same dialog, under the sizes, when compacting did not make the file smaller. The copy can still be saved. -->
+    <string name="pdf_compacted_not_smaller">This copy is no smaller than the original.</string>
     <!-- Snackbar after the result of a PDF tool (merge, extract) was saved. -->
     <string name="pdf_tool_saved">Saved</string>
     <!-- Error dialog. %1$s is the reason, often an English message from the system. -->

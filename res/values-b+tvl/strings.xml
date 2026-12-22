@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">Te kopi ne teuteu ne se mafai o teu.</string>
     <string name="pdf_compacted_saved">Ko teuina se kopi ne fakamuamua</string>
     <string name="pdf_compacted_not_saved">Te kopi ne fakamuamua ne se mafai o teu.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">E se foliki atu te kopi tenei i te original.</string>
     <string name="pdf_tool_saved">Ko teuina</string>
     <string name="pdf_tool_save_failed">Ne se mafai o teu: %1$s</string>
     <string name="pdf_tool_no_output">Te galuega ne se tuku mai se fua.</string>

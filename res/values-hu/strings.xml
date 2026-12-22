@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">A javított másolatot nem sikerült menteni.</string>
     <string name="pdf_compacted_saved">Tömörített másolat mentve</string>
     <string name="pdf_compacted_not_saved">A tömörített másolatot nem sikerült menteni.</string>
+    <string name="pdf_compacted_sizes">Eredeti: %1$s\nMásolat: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ez a másolat nem kisebb az eredetinél.</string>
     <string name="pdf_tool_saved">Mentve</string>
     <string name="pdf_tool_save_failed">A mentés sikertelen: %1$s</string>
     <string name="pdf_tool_no_output">A művelet nem hozott létre kimenetet.</string>

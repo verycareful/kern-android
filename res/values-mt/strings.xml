@@ -362,6 +362,8 @@
     <string name="pdf_repaired_not_saved">Il-kopja rranġata ma setgħetx tiġi salvata.</string>
     <string name="pdf_compacted_saved">Salvajt kopja kompatta</string>
     <string name="pdf_compacted_not_saved">Il-kopja kompatta ma setgħetx tiġi salvata.</string>
+    <string name="pdf_compacted_sizes">Oriġinal: %1$s\nKopja: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Din il-kopja mhijiex iżgħar mill-oriġinal.</string>
     <string name="pdf_tool_saved">Salvat</string>
     <string name="pdf_tool_save_failed">Is-salvataġġ falla: %1$s</string>
     <string name="pdf_tool_no_output">L-operazzjoni ma pproduċiet l-ebda riżultat.</string>

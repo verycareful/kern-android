@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Janiw wakichata copia imañ atiskänti.</string>
     <string name="pdf_compacted_saved">Mä sinti copiaw imata</string>
     <string name="pdf_compacted_not_saved">Janiw sinti copia imañ atiskänti.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Aka copiax janiw originalat sipan juk\'akïkiti.</string>
     <string name="pdf_tool_saved">Imata</string>
     <string name="pdf_tool_save_failed">Imañax pantjawayi: %1$s</string>
     <string name="pdf_tool_no_output">Luräwix janiw kunas luräkänti.</string>

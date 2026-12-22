@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Ikhophi lelungisiwe ayikhonanga kulondvolotwa.</string>
     <string name="pdf_compacted_saved">Kulondvolotiwe ikhophi lecindzetelwe</string>
     <string name="pdf_compacted_not_saved">Ikhophi lecindzetelwe ayikhonanga kulondvolotwa.</string>
+    <string name="pdf_compacted_sizes">Yekucala: %1$s\nIkhophi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Lekhophi ayisiyincane kunaleyo yekucala.</string>
     <string name="pdf_tool_saved">Kulondvolotiwe</string>
     <string name="pdf_tool_save_failed">Kuhlulekile kulondvolota: %1$s</string>
     <string name="pdf_tool_no_output">Lomsebenti awukhiphanga lutfo.</string>

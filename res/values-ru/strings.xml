@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Не удалось сохранить исправленную копию.</string>
     <string name="pdf_compacted_saved">Сжатая копия сохранена</string>
     <string name="pdf_compacted_not_saved">Не удалось сохранить сжатую копию.</string>
+    <string name="pdf_compacted_sizes">Оригинал: %1$s\nКопия: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Эта копия не меньше оригинала.</string>
     <string name="pdf_tool_saved">Сохранено</string>
     <string name="pdf_tool_save_failed">Не удалось сохранить: %1$s</string>
     <string name="pdf_tool_no_output">Операция ничего не создала.</string>

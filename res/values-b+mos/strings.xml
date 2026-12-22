@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">B pa tõog n ning kopi sẽn sãag ye.</string>
     <string name="pdf_compacted_saved">B ning kopi sẽn kɩtga sãam</string>
     <string name="pdf_compacted_not_saved">B pa tõog n ning kopi sẽn kɩtga sãam ye.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi kãngã pa paoog n yɩɩd originalã ye.</string>
     <string name="pdf_tool_saved">Ninga</string>
     <string name="pdf_tool_save_failed">Ninga pa tõog ye: %1$s</string>
     <string name="pdf_tool_no_output">Tʋʋma pa kõ bõe ye.</string>

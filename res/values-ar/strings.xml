@@ -374,6 +374,8 @@
     <string name="pdf_repaired_not_saved">تعذّر حفظ النسخة المُصلَحة.</string>
     <string name="pdf_compacted_saved">تم حفظ نسخة مضغوطة</string>
     <string name="pdf_compacted_not_saved">تعذّر حفظ النسخة المضغوطة.</string>
+    <string name="pdf_compacted_sizes">الأصل: %1$s\nالنسخة: %2$s</string>
+    <string name="pdf_compacted_not_smaller">هذه النسخة ليست أصغر من الأصل.</string>
     <string name="pdf_tool_saved">تم الحفظ</string>
     <string name="pdf_tool_save_failed">تعذّر الحفظ: %1$s</string>
     <string name="pdf_tool_no_output">لم تُنتج العملية أي ناتج.</string>

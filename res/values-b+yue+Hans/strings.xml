@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">保存唔到修复咗嘅副本。</string>
     <string name="pdf_compacted_saved">已保存精简副本</string>
     <string name="pdf_compacted_not_saved">保存唔到精简副本。</string>
+    <string name="pdf_compacted_sizes">原档：%1$s\n副本：%2$s</string>
+    <string name="pdf_compacted_not_smaller">呢个副本冇细过原档。</string>
     <string name="pdf_tool_saved">已保存</string>
     <string name="pdf_tool_save_failed">保存失败：%1$s</string>
     <string name="pdf_tool_no_output">操作冇产生任何输出。</string>

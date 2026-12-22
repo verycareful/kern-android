@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">مرمت کیتی کاپی محفوظ نہیں ہو سکی۔</string>
     <string name="pdf_compacted_saved">سکڑی ہوئی کاپی محفوظ کر دتی گئی</string>
     <string name="pdf_compacted_not_saved">سکڑی ہوئی کاپی محفوظ نہیں ہو سکی۔</string>
+    <string name="pdf_compacted_sizes">اصل: %1$s\nکاپی: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ایہ کاپی اصل توں چھوٹی نہیں۔</string>
     <string name="pdf_tool_saved">محفوظ ہو گیا</string>
     <string name="pdf_tool_save_failed">محفوظ نہیں ہو سکیا: %1$s</string>
     <string name="pdf_tool_no_output">عمل نے کوئی نتیجہ نہیں دتا۔</string>

@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Ha ho a khoneha ho boloka kopi e lokisitsoeng.</string>
     <string name="pdf_compacted_saved">Kopi e hatelletsoeng e bolokiloe</string>
     <string name="pdf_compacted_not_saved">Ha ho a khoneha ho boloka kopi e hatelletsoeng.</string>
+    <string name="pdf_compacted_sizes">Ya pele: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi ena ha e nyane ho feta ya pele.</string>
     <string name="pdf_tool_saved">E bolokiloe</string>
     <string name="pdf_tool_save_failed">Ho boloka ho hlolehile: %1$s</string>
     <string name="pdf_tool_no_output">Ts\'ebetso ha e a hlahisa letho.</string>

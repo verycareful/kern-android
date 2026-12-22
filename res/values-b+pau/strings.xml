@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">A repaired copy a diak el mla save.</string>
     <string name="pdf_compacted_saved">Ng mla save a compacted copy</string>
     <string name="pdf_compacted_not_saved">A compacted copy a diak el mla save.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <string name="pdf_compacted_not_smaller">This copy is no smaller than the original.</string>
     <string name="pdf_tool_saved">Ng mla save</string>
     <string name="pdf_tool_save_failed">A save a diak el mla: %1$s</string>
     <string name="pdf_tool_no_output">A operation a diak el mla omeklii a output.</string>

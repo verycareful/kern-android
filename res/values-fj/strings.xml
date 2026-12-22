@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">E sega ni rawa ni maroroi na kopi sa vakavinakataki.</string>
     <string name="pdf_compacted_saved">Sa maroroi e dua na kopi lailai</string>
     <string name="pdf_compacted_not_saved">E sega ni rawa ni maroroi na kopi lailai.</string>
+    <string name="pdf_compacted_sizes">Taumada: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">E sega ni lailai cake na kopi oqo mai na taumada.</string>
     <string name="pdf_tool_saved">Sa maroroi</string>
     <string name="pdf_tool_save_failed">E sega ni rawa ni maroroi: %1$s</string>
     <string name="pdf_tool_no_output">Na cakacaka oqo e sega na ka e tubu mai.</string>

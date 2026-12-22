@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Impossibile salvare la copia riparata.</string>
     <string name="pdf_compacted_saved">Copia compattata salvata</string>
     <string name="pdf_compacted_not_saved">Impossibile salvare la copia compattata.</string>
+    <string name="pdf_compacted_sizes">Originale: %1$s\nCopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Questa copia non è più piccola dell\'originale.</string>
     <string name="pdf_tool_saved">Salvato</string>
     <string name="pdf_tool_save_failed">Salvataggio non riuscito: %1$s</string>
     <string name="pdf_tool_no_output">L\'operazione non ha prodotto alcun risultato.</string>

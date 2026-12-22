@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">نسخهٔ ترمیم‌شده ذخیره نشد.</string>
     <string name="pdf_compacted_saved">نسخهٔ فشرده ذخیره شد</string>
     <string name="pdf_compacted_not_saved">نسخهٔ فشرده ذخیره نشد.</string>
+    <string name="pdf_compacted_sizes">اصلی: %1$s\nنسخه: %2$s</string>
+    <string name="pdf_compacted_not_smaller">این نسخه از فایل اصلی کوچک‌تر نیست.</string>
     <string name="pdf_tool_saved">ذخیره شد</string>
     <string name="pdf_tool_save_failed">ذخیره ناموفق بود: %1$s</string>
     <string name="pdf_tool_no_output">عملیات خروجی‌ای تولید نکرد.</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">ਮੁਰੰਮਤ ਕੀਤੀ ਕਾਪੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
     <string name="pdf_compacted_saved">ਸੁੰਗੜੀ ਹੋਈ ਕਾਪੀ ਸੰਭਾਲ ਲਈ ਗਈ</string>
     <string name="pdf_compacted_not_saved">ਸੁੰਗੜੀ ਹੋਈ ਕਾਪੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="pdf_compacted_sizes">ਮੂਲ: %1$s\nਕਾਪੀ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ਇਹ ਕਾਪੀ ਮੂਲ ਤੋਂ ਛੋਟੀ ਨਹੀਂ ਹੈ।</string>
     <string name="pdf_tool_saved">ਸੰਭਾਲਿਆ ਗਿਆ</string>
     <string name="pdf_tool_save_failed">ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: %1$s</string>
     <string name="pdf_tool_no_output">ਕਾਰਵਾਈ ਨੇ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਦਿੱਤਾ।</string>

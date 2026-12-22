@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Die herstelde kopie kon nie gestoor word nie.</string>
     <string name="pdf_compacted_saved">\'n Saamgeperste kopie is gestoor</string>
     <string name="pdf_compacted_not_saved">Die saamgeperste kopie kon nie gestoor word nie.</string>
+    <string name="pdf_compacted_sizes">Oorspronklik: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Hierdie kopie is nie kleiner as die oorspronklike nie.</string>
     <string name="pdf_tool_saved">Gestoor</string>
     <string name="pdf_tool_save_failed">Stoor het misluk: %1$s</string>
     <string name="pdf_tool_no_output">Die bewerking het geen uitset gelewer nie.</string>

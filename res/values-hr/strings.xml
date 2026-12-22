@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Popravljenu kopiju nije bilo moguće spremiti.</string>
     <string name="pdf_compacted_saved">Spremljena je sažeta kopija</string>
     <string name="pdf_compacted_not_saved">Sažetu kopiju nije bilo moguće spremiti.</string>
+    <string name="pdf_compacted_sizes">Izvornik: %1$s\nKopija: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ova kopija nije manja od izvornika.</string>
     <string name="pdf_tool_saved">Spremljeno</string>
     <string name="pdf_tool_save_failed">Spremanje nije uspjelo: %1$s</string>
     <string name="pdf_tool_no_output">Radnja nije dala nikakav rezultat.</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Жөнделген көшірмені сақтау мүмкін болмады.</string>
     <string name="pdf_compacted_saved">Қысылған көшірме сақталды</string>
     <string name="pdf_compacted_not_saved">Қысылған көшірмені сақтау мүмкін болмады.</string>
+    <string name="pdf_compacted_sizes">Түпнұсқа: %1$s\nКөшірме: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Бұл көшірме түпнұсқадан кіші емес.</string>
     <string name="pdf_tool_saved">Сақталды</string>
     <string name="pdf_tool_save_failed">Сақтау сәтсіз аяқталды: %1$s</string>
     <string name="pdf_tool_no_output">Операция нәтиже бермеді.</string>

@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">Nakala iliyorekebishwa haikuweza kuhifadhiwa.</string>
     <string name="pdf_compacted_saved">Nakala iliyobanwa imehifadhiwa</string>
     <string name="pdf_compacted_not_saved">Nakala iliyobanwa haikuweza kuhifadhiwa.</string>
+    <string name="pdf_compacted_sizes">Asili: %1$s\nNakala: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Nakala ini si ndogo kuliko ya asili.</string>
     <string name="pdf_tool_saved">Imehifadhiwa</string>
     <string name="pdf_tool_save_failed">Imeshindwa kuhifadhi: %1$s</string>
     <string name="pdf_tool_no_output">Operesheni haikutoa chochote.</string>

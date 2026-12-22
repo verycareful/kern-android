@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Ba a iya ajiye kwafin da aka gyara ba.</string>
     <string name="pdf_compacted_saved">An ajiye ƙaramin kwafi</string>
     <string name="pdf_compacted_not_saved">Ba a iya ajiye ƙaramin kwafin ba.</string>
+    <string name="pdf_compacted_sizes">Na asali: %1$s\nKwafi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Wannan kwafin bai fi na asali ƙanƙanta ba.</string>
     <string name="pdf_tool_saved">An ajiye</string>
     <string name="pdf_tool_save_failed">Ajiyewa ta kasa: %1$s</string>
     <string name="pdf_tool_no_output">Aikin bai samar da komai ba.</string>

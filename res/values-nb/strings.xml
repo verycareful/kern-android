@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Den reparerte kopien kunne ikke lagres.</string>
     <string name="pdf_compacted_saved">Lagret en komprimert kopi</string>
     <string name="pdf_compacted_not_saved">Den komprimerte kopien kunne ikke lagres.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Denne kopien er ikke mindre enn originalen.</string>
     <string name="pdf_tool_saved">Lagret</string>
     <string name="pdf_tool_save_failed">Lagring mislyktes: %1$s</string>
     <string name="pdf_tool_no_output">Operasjonen ga ingen utdata.</string>

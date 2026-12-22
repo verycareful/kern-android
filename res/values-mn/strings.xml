@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Засварласан хуулбарыг хадгалж чадсангүй.</string>
     <string name="pdf_compacted_saved">Шахсан хуулбарыг хадгаллаа</string>
     <string name="pdf_compacted_not_saved">Шахсан хуулбарыг хадгалж чадсангүй.</string>
+    <string name="pdf_compacted_sizes">Эх файл: %1$s\nХуулбар: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Энэ хуулбар эх файлаас бага биш байна.</string>
     <string name="pdf_tool_saved">Хадгаллаа</string>
     <string name="pdf_tool_save_failed">Хадгалж чадсангүй: %1$s</string>
     <string name="pdf_tool_no_output">Үйлдэл ямар ч үр дүн гаргасангүй.</string>

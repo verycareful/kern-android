@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">A ma se ka kɔpi labɛnnen mara.</string>
     <string name="pdf_compacted_saved">Kɔpi surunnen mara kɛra</string>
     <string name="pdf_compacted_not_saved">A ma se ka kɔpi surunnen mara.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKɔpi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Nin kɔpi in man dɔgɔ ni original ye.</string>
     <string name="pdf_tool_saved">Mara kɛra</string>
     <string name="pdf_tool_save_failed">Maraliw ma ɲɛ: %1$s</string>
     <string name="pdf_tool_no_output">Baara ma bɔ foyi la.</string>

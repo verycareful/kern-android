@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">修復したコピーを保存できませんでした。</string>
     <string name="pdf_compacted_saved">圧縮したコピーを保存しました</string>
     <string name="pdf_compacted_not_saved">圧縮したコピーを保存できませんでした。</string>
+    <string name="pdf_compacted_sizes">元のファイル：%1$s\nコピー：%2$s</string>
+    <string name="pdf_compacted_not_smaller">このコピーは元のファイルより小さくなっていません。</string>
     <string name="pdf_tool_saved">保存しました</string>
     <string name="pdf_tool_save_failed">保存に失敗しました: %1$s</string>
     <string name="pdf_tool_no_output">操作の結果、何も作成されませんでした。</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Den reparerade kopian kunde inte sparas.</string>
     <string name="pdf_compacted_saved">Sparade en komprimerad kopia</string>
     <string name="pdf_compacted_not_saved">Den komprimerade kopian kunde inte sparas.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Den här kopian är inte mindre än originalet.</string>
     <string name="pdf_tool_saved">Sparad</string>
     <string name="pdf_tool_save_failed">Det gick inte att spara: %1$s</string>
     <string name="pdf_tool_no_output">Åtgärden gav inget resultat.</string>

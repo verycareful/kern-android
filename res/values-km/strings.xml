@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">មិនអាចរក្សាទុកច្បាប់ចម្លងដែលបានជួសជុលបានទេ។</string>
     <string name="pdf_compacted_saved">បានរក្សាទុកច្បាប់ចម្លងបង្រួម</string>
     <string name="pdf_compacted_not_saved">មិនអាចរក្សាទុកច្បាប់ចម្លងបង្រួមបានទេ។</string>
+    <string name="pdf_compacted_sizes">ច្បាប់ដើម: %1$s\nច្បាប់ចម្លង: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ច្បាប់ចម្លងនេះមិនតូចជាងច្បាប់ដើមទេ។</string>
     <string name="pdf_tool_saved">បានរក្សាទុក</string>
     <string name="pdf_tool_save_failed">ការរក្សាទុកបរាជ័យ៖ %1$s</string>
     <string name="pdf_tool_no_output">ប្រតិបត្តិការមិនបានបង្កើតលទ្ធផលទេ។</string>

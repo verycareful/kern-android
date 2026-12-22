@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Parandatud koopiat ei saanud salvestada.</string>
     <string name="pdf_compacted_saved">Tihendatud koopia salvestatud</string>
     <string name="pdf_compacted_not_saved">Tihendatud koopiat ei saanud salvestada.</string>
+    <string name="pdf_compacted_sizes">Originaal: %1$s\nKoopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">See koopia ei ole originaalist väiksem.</string>
     <string name="pdf_tool_saved">Salvestatud</string>
     <string name="pdf_tool_save_failed">Salvestamine ebaõnnestus: %1$s</string>
     <string name="pdf_tool_no_output">Toiming ei andnud tulemust.</string>

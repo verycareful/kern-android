@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">दुरुस्त केलेली प्रत जतन करता आली नाही.</string>
     <string name="pdf_compacted_saved">संक्षिप्त प्रत जतन केली</string>
     <string name="pdf_compacted_not_saved">संक्षिप्त प्रत जतन करता आली नाही.</string>
+    <string name="pdf_compacted_sizes">मूळ: %1$s\nप्रत: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ही प्रत मूळपेक्षा लहान नाही.</string>
     <string name="pdf_tool_saved">जतन केले</string>
     <string name="pdf_tool_save_failed">जतन करणे अयशस्वी: %1$s</string>
     <string name="pdf_tool_no_output">या क्रियेतून काहीही तयार झाले नाही.</string>

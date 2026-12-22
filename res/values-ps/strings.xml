@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">سمه شوې کاپي خوندي نه شوه.</string>
     <string name="pdf_compacted_saved">یوه فشرده کاپي خوندي شوه</string>
     <string name="pdf_compacted_not_saved">فشرده کاپي خوندي نه شوه.</string>
+    <string name="pdf_compacted_sizes">اصلي: %1$s\nکاپي: %2$s</string>
+    <string name="pdf_compacted_not_smaller">دا کاپي له اصلي څخه کوچنۍ نه ده.</string>
     <string name="pdf_tool_saved">خوندي شو</string>
     <string name="pdf_tool_save_failed">خوندي کول ناکام شول: %1$s</string>
     <string name="pdf_tool_no_output">عملیات هېڅ پایله نه ورکړه.</string>

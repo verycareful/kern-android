@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Kopiya rastkirî nehat tomarkirin.</string>
     <string name="pdf_compacted_saved">Kopiyeke teng hat tomarkirin</string>
     <string name="pdf_compacted_not_saved">Kopiya teng nehat tomarkirin.</string>
+    <string name="pdf_compacted_sizes">Orîjînal: %1$s\nKopî: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ev kopî ji orîjînalê ne biçûktir e.</string>
     <string name="pdf_tool_saved">Hat tomarkirin</string>
     <string name="pdf_tool_save_failed">Tomarkirin têk çû: %1$s</string>
     <string name="pdf_tool_no_output">Operasyonê tu encam neda.</string>

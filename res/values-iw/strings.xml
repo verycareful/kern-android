@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">לא ניתן היה לשמור את העותק המתוקן.</string>
     <string name="pdf_compacted_saved">נשמר עותק מכווץ</string>
     <string name="pdf_compacted_not_saved">לא ניתן היה לשמור את העותק המכווץ.</string>
+    <string name="pdf_compacted_sizes">מקור: %1$s\nעותק: %2$s</string>
+    <string name="pdf_compacted_not_smaller">העותק הזה אינו קטן מהמקור.</string>
     <string name="pdf_tool_saved">נשמר</string>
     <string name="pdf_tool_save_failed">השמירה נכשלה: %1$s</string>
     <string name="pdf_tool_no_output">הפעולה לא יצרה פלט.</string>

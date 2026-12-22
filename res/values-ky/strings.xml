@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Оңдолгон көчүрмөнү сактоо мүмкүн болгон жок.</string>
     <string name="pdf_compacted_saved">Кысылган көчүрмө сакталды</string>
     <string name="pdf_compacted_not_saved">Кысылган көчүрмөнү сактоо мүмкүн болгон жок.</string>
+    <string name="pdf_compacted_sizes">Түпнуска: %1$s\nКөчүрмө: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Бул көчүрмө түпнускадан кичине эмес.</string>
     <string name="pdf_tool_saved">Сакталды</string>
     <string name="pdf_tool_save_failed">Сактоо ишке ашкан жок: %1$s</string>
     <string name="pdf_tool_no_output">Операция натыйжа берген жок.</string>

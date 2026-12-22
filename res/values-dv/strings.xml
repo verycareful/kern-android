@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">ރަނގަޅުކުރި ކޮޕީ ސޭވްކުރެވޭކަށް ނުކުރެވުނު.</string>
     <string name="pdf_compacted_saved">ކުޑަކުރި ކޮޕީއެއް ސޭވްކުރެވުނު</string>
     <string name="pdf_compacted_not_saved">ކުޑަކުރި ކޮޕީ ސޭވްކުރެވޭކަށް ނުކުރެވުނު.</string>
+    <string name="pdf_compacted_sizes">އަސްލު: %1$s\nކޮޕީ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">މި ކޮޕީ އަސްލަށްވުރެ ކުޑައެއް ނޫނެވެ.</string>
     <string name="pdf_tool_saved">ސޭވްކުރެވުނު</string>
     <string name="pdf_tool_save_failed">ސޭވް ނުކުރެވުނު: %1$s</string>
     <string name="pdf_tool_no_output">މި އަމަލުން އެއްވެސް ނަތީޖާއެއް ނުލިބުނު.</string>

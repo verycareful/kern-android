@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">ပြုပြင်ထားသော မိတ္တူကို မသိမ်းနိုင်ခဲ့ပါ။</string>
     <string name="pdf_compacted_saved">ချုံ့ထားသော မိတ္တူကို သိမ်းပြီးပါပြီ</string>
     <string name="pdf_compacted_not_saved">ချုံ့ထားသော မိတ္တူကို မသိမ်းနိုင်ခဲ့ပါ။</string>
+    <string name="pdf_compacted_sizes">မူရင်း: %1$s\nမိတ္တူ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ဤမိတ္တူသည် မူရင်းထက် မသေးပါ။</string>
     <string name="pdf_tool_saved">သိမ်းပြီးပါပြီ</string>
     <string name="pdf_tool_save_failed">သိမ်း၍ မရပါ: %1$s</string>
     <string name="pdf_tool_no_output">လုပ်ဆောင်ချက်က ရလဒ် မထုတ်ပေးပါ။</string>

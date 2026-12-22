@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Anɣal yettwaseggem ur yezmir ara ad yettwasekles.</string>
     <string name="pdf_compacted_saved">Yettwasekles unɣal ameẓẓyan</string>
     <string name="pdf_compacted_not_saved">Anɣal ameẓẓyan ur yezmir ara ad yettwasekles.</string>
+    <string name="pdf_compacted_sizes">Aneṣli: %1$s\nAnɣal: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Anɣal-a mačči d ameẓẓyan ɣef uneṣli.</string>
     <string name="pdf_tool_saved">Yettwasekles</string>
     <string name="pdf_tool_save_failed">Asekles ur yeddi ara: %1$s</string>
     <string name="pdf_tool_no_output">Ulac ayen i d-yeffɣen seg tamahilt.</string>

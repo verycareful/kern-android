@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">सुधारी गई कॉपी सहेजी नहीं जा सकी।</string>
     <string name="pdf_compacted_saved">छोटी की गई कॉपी सहेजी गई</string>
     <string name="pdf_compacted_not_saved">छोटी की गई कॉपी सहेजी नहीं जा सकी।</string>
+    <string name="pdf_compacted_sizes">मूल: %1$s\nकॉपी: %2$s</string>
+    <string name="pdf_compacted_not_smaller">यह कॉपी मूल से छोटी नहीं है।</string>
     <string name="pdf_tool_saved">सहेजा गया</string>
     <string name="pdf_tool_save_failed">सहेजा नहीं जा सका: %1$s</string>
     <string name="pdf_tool_no_output">इस काम से कोई परिणाम नहीं बना।</string>

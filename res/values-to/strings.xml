@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Naʻe ʻikai lava ʻo tauhi ʻa e kōpiʻi kuo fakaleleiʻi.</string>
     <string name="pdf_compacted_saved">Kuo tauhi ha kōpiʻi kuo fakanounou</string>
     <string name="pdf_compacted_not_saved">Naʻe ʻikai lava ʻo tauhi ʻa e kōpiʻi kuo fakanounou.</string>
+    <string name="pdf_compacted_sizes">Muʻaki: %1$s\nTatau: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ʻOku ʻikai siʻi ange ʻa e tatau ko ʻeni ʻi he muʻaki.</string>
     <string name="pdf_tool_saved">Kuo tauhi</string>
     <string name="pdf_tool_save_failed">Naʻe ʻikai lava ʻo tauhi: %1$s</string>
     <string name="pdf_tool_no_output">Naʻe ʻikai ʻi ai ha ola ʻo e ngāue.</string>

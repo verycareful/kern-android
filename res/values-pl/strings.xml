@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Nie udało się zapisać naprawionej kopii.</string>
     <string name="pdf_compacted_saved">Zapisano skompaktowaną kopię</string>
     <string name="pdf_compacted_not_saved">Nie udało się zapisać skompaktowanej kopii.</string>
+    <string name="pdf_compacted_sizes">Oryginał: %1$s\nKopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ta kopia nie jest mniejsza od oryginału.</string>
     <string name="pdf_tool_saved">Zapisano</string>
     <string name="pdf_tool_save_failed">Zapis się nie powiódł: %1$s</string>
     <string name="pdf_tool_no_output">Operacja nie dała żadnego wyniku.</string>

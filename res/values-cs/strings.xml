@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Opravenou kopii se nepodařilo uložit.</string>
     <string name="pdf_compacted_saved">Uložena zmenšená kopie</string>
     <string name="pdf_compacted_not_saved">Zmenšenou kopii se nepodařilo uložit.</string>
+    <string name="pdf_compacted_sizes">Originál: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Tato kopie není menší než originál.</string>
     <string name="pdf_tool_saved">Uloženo</string>
     <string name="pdf_tool_save_failed">Uložení se nezdařilo: %1$s</string>
     <string name="pdf_tool_no_output">Operace nevytvořila žádný výstup.</string>

@@ -362,6 +362,8 @@
     <string name="pdf_repaired_not_saved">Níorbh fhéidir an chóip dheisithe a shábháil.</string>
     <string name="pdf_compacted_saved">Cóip chomhdhlúite sábháilte</string>
     <string name="pdf_compacted_not_saved">Níorbh fhéidir an chóip chomhdhlúite a shábháil.</string>
+    <string name="pdf_compacted_sizes">Bunleagan: %1$s\nCóip: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Níl an chóip seo níos lú ná an bunleagan.</string>
     <string name="pdf_tool_saved">Sábháilte</string>
     <string name="pdf_tool_save_failed">Theip ar an sábháil: %1$s</string>
     <string name="pdf_tool_no_output">Níor tháirg an oibríocht aon aschur.</string>

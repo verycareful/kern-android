@@ -92,11 +92,11 @@ import dev.kern.shared.ui.SectionLabel
 import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.SheetActionRow
+import dev.kern.shared.ui.fileSizeText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
-import kotlin.math.roundToInt
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
 
@@ -513,7 +513,7 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
                 ScrollingText(
                     stringResource(
                         if (doc.viewOnly) R.string.browser_row_meta_view_only else R.string.browser_row_meta,
-                        prettySize(doc.size),
+                        fileSizeText(doc.size),
                         prettyDate(doc.modified),
                     ),
                     style = KernType.meta,
@@ -573,7 +573,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
             Column(Modifier.weight(1f).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)) {
                 ScrollingText(doc.name, style = KernType.body.copy(fontSize = 13.sp), color = colors.text)
                 ScrollingText(
-                    stringResource(R.string.browser_card_meta, prettySize(doc.size), prettyDate(doc.modified)),
+                    stringResource(R.string.browser_card_meta, fileSizeText(doc.size), prettyDate(doc.modified)),
                     style = KernType.caption,
                     color = colors.textMid,
                     modifier = Modifier.padding(top = 2.dp),
@@ -718,7 +718,7 @@ private fun FileInfoDialog(doc: ScannedDoc, onClose: () -> Unit) {
         text = {
             Column {
                 InfoLine(stringResource(R.string.info_type), stringResource(doc.format.labelRes))
-                InfoLine(stringResource(R.string.info_size), prettySize(doc.size))
+                InfoLine(stringResource(R.string.info_size), fileSizeText(doc.size))
                 InfoLine(stringResource(R.string.info_modified), prettyDate(doc.modified))
                 InfoLine(stringResource(R.string.info_location), File(doc.path).parent ?: doc.path)
             }
@@ -745,15 +745,6 @@ private fun shareDoc(context: android.content.Context, doc: ScannedDoc) {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, context.getString(R.string.browser_action_share)))
-}
-
-@Composable
-private fun prettySize(bytes: Long): String {
-    if (bytes < 1024) return stringResource(R.string.size_bytes, bytes)
-    val kb = bytes / 1024.0
-    if (kb < 1024) return stringResource(R.string.size_kb, kb.roundToInt())
-    val mb = kb / 1024.0
-    return if (mb < 1024) stringResource(R.string.size_mb, mb) else stringResource(R.string.size_gb, mb / 1024.0)
 }
 
 @Composable

@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Impossible d’enregistrer la copie réparée.</string>
     <string name="pdf_compacted_saved">Copie compactée enregistrée</string>
     <string name="pdf_compacted_not_saved">Impossible d’enregistrer la copie compactée.</string>
+    <string name="pdf_compacted_sizes">Original : %1$s\nCopie : %2$s</string>
+    <string name="pdf_compacted_not_smaller">Cette copie n’est pas plus petite que l’original.</string>
     <string name="pdf_tool_saved">Enregistré</string>
     <string name="pdf_tool_save_failed">Échec de l’enregistrement : %1$s</string>
     <string name="pdf_tool_no_output">L’opération n’a rien produit.</string>

@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Pa ti kapab sovgard kopi repare la.</string>
     <string name="pdf_compacted_saved">Enn kopi konpakte in ganny sovgarde</string>
     <string name="pdf_compacted_not_saved">Pa ti kapab sovgard kopi konpakte la.</string>
+    <string name="pdf_compacted_sizes">Orizinal: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Sa kopi pa pli pti ki orizinal.</string>
     <string name="pdf_tool_saved">Sovgarde</string>
     <string name="pdf_tool_save_failed">Sovgard in echwe: %1$s</string>
     <string name="pdf_tool_no_output">Operasyon la pa\'n prodwir okenn rezilta.</string>

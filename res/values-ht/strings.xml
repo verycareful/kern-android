@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Pa t ka anrejistre kopi repare a.</string>
     <string name="pdf_compacted_saved">Kopi konprese anrejistre</string>
     <string name="pdf_compacted_not_saved">Pa t ka anrejistre kopi konprese a.</string>
+    <string name="pdf_compacted_sizes">Orijinal: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi sa a pa pi piti pase orijinal la.</string>
     <string name="pdf_tool_saved">Anrejistre</string>
     <string name="pdf_tool_save_failed">Anrejistreman an echwe: %1$s</string>
     <string name="pdf_tool_no_output">Operasyon an pa bay okenn rezilta.</string>

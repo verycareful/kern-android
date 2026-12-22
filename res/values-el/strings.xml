@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Δεν ήταν δυνατή η αποθήκευση του επισκευασμένου αντιγράφου.</string>
     <string name="pdf_compacted_saved">Αποθηκεύτηκε συμπιεσμένο αντίγραφο</string>
     <string name="pdf_compacted_not_saved">Δεν ήταν δυνατή η αποθήκευση του συμπιεσμένου αντιγράφου.</string>
+    <string name="pdf_compacted_sizes">Πρωτότυπο: %1$s\nΑντίγραφο: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Αυτό το αντίγραφο δεν είναι μικρότερο από το πρωτότυπο.</string>
     <string name="pdf_tool_saved">Αποθηκεύτηκε</string>
     <string name="pdf_tool_save_failed">Η αποθήκευση απέτυχε: %1$s</string>
     <string name="pdf_tool_no_output">Η λειτουργία δεν παρήγαγε αποτέλεσμα.</string>

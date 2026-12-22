@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">የተጠገነው ቅጂ ሊቀመጥ አልቻለም።</string>
     <string name="pdf_compacted_saved">የታመቀ ቅጂ ተቀምጧል</string>
     <string name="pdf_compacted_not_saved">የታመቀው ቅጂ ሊቀመጥ አልቻለም።</string>
+    <string name="pdf_compacted_sizes">ዋናው: %1$s\nቅጂ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ይህ ቅጂ ከዋናው አያንስም።</string>
     <string name="pdf_tool_saved">ተቀምጧል</string>
     <string name="pdf_tool_save_failed">ማስቀመጥ አልተሳካም፦ %1$s</string>
     <string name="pdf_tool_no_output">ክዋኔው ምንም ውጤት አላመጣም።</string>

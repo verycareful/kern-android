@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Kopi yokonzedwa sinathe kusungidwa.</string>
     <string name="pdf_compacted_saved">Kopi yocheperako yasungidwa</string>
     <string name="pdf_compacted_not_saved">Kopi yocheperako sinathe kusungidwa.</string>
+    <string name="pdf_compacted_sizes">Yoyambirira: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopiyi si yocheperapo kuposa yoyambirira.</string>
     <string name="pdf_tool_saved">Zasungidwa</string>
     <string name="pdf_tool_save_failed">Kusunga kwalephera: %1$s</string>
     <string name="pdf_tool_no_output">Ntchitoyo siinapange chilichonse.</string>

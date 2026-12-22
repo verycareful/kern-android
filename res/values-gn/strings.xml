@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">Ndaikatúi ojeñongatu kopia oñemoĩporãva.</string>
     <string name="pdf_compacted_saved">Ojeñongatu kopia mbykyvéva</string>
     <string name="pdf_compacted_not_saved">Ndaikatúi ojeñongatu kopia mbykyvéva.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ko kopia ndaha\'éi michĩvéva pe original-gui.</string>
     <string name="pdf_tool_saved">Ojeñongatu</string>
     <string name="pdf_tool_save_failed">Ñongatu ojavy: %1$s</string>
     <string name="pdf_tool_no_output">Tembiapo ndome\'ẽi mba\'eve.</string>

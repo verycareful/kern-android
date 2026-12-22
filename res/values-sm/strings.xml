@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Na lē mafai ona faʻasaoina le kopi ua toe faʻaleleia.</string>
     <string name="pdf_compacted_saved">Ua faʻasaoina se kopi ua faʻapuʻupuʻu</string>
     <string name="pdf_compacted_not_saved">Na lē mafai ona faʻasaoina le kopi ua faʻapuʻupuʻu.</string>
+    <string name="pdf_compacted_sizes">Uluai faila: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">E lē laʻititi atu lenei kopi i le uluai faila.</string>
     <string name="pdf_tool_saved">Ua faʻasaoina</string>
     <string name="pdf_tool_save_failed">Le manuia le faʻasaoina: %1$s</string>
     <string name="pdf_tool_no_output">E leʻi maua se taunuʻuga mai le galuega.</string>

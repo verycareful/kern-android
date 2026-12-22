@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">A bata copie so a sara nzoni ni pëpe.</string>
     <string name="pdf_compacted_saved">A bata copie kete</string>
     <string name="pdf_compacted_not_saved">A bata copie kete pëpe.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopie so ayeke kete ahon original ni pëpe.</string>
     <string name="pdf_tool_saved">A bata</string>
     <string name="pdf_tool_save_failed">Bata alingbi pëpe: %1$s</string>
     <string name="pdf_tool_no_output">Kua ni amû yê pëpe.</string>

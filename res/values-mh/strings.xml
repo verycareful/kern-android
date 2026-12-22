@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">Ejjab maron kōjparok kopi eo erepair.</string>
     <string name="pdf_compacted_saved">Ekōjparok kopi ekompak</string>
     <string name="pdf_compacted_not_saved">Ejjab maron kōjparok kopi ekompak.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <string name="pdf_compacted_not_smaller">This copy is no smaller than the original.</string>
     <string name="pdf_tool_saved">Kōjparok</string>
     <string name="pdf_tool_save_failed">Kōjparok ejjab maron: %1$s</string>
     <string name="pdf_tool_no_output">Jerbal eo ejjab kōmmane men.</string>

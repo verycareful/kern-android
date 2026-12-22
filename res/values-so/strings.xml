@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Nuqulka la dayactiray lama kaydin karin.</string>
     <string name="pdf_compacted_saved">Nuqul la cufay ayaa la kaydiyay</string>
     <string name="pdf_compacted_not_saved">Nuqulka la cufay lama kaydin karin.</string>
+    <string name="pdf_compacted_sizes">Asalka: %1$s\nNuqul: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Nuqulkan kama yara asalka.</string>
     <string name="pdf_tool_saved">La kaydiyay</string>
     <string name="pdf_tool_save_failed">Kaydintu way fashilantay: %1$s</string>
     <string name="pdf_tool_no_output">Hawshu wax natiijo ah ma soo saarin.</string>

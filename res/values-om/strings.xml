@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Koopiin fooyya\'e olkaa\'amuu hin dandeenye.</string>
     <string name="pdf_compacted_saved">Koopiin xiqqeeffame olkaa\'ameera</string>
     <string name="pdf_compacted_not_saved">Koopiin xiqqeeffame olkaa\'amuu hin dandeenye.</string>
+    <string name="pdf_compacted_sizes">Jalqabaa: %1$s\nKoopii: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Koopiin kun isa jalqabaa irra hin xiqqaatu.</string>
     <string name="pdf_tool_saved">Olkaa\'ameera</string>
     <string name="pdf_tool_save_failed">Olkaa\'uun hin milkoofne: %1$s</string>
     <string name="pdf_tool_no_output">Hojiin kun bu\'aa homaa hin kennine.</string>

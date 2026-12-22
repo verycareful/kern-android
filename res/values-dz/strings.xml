@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">ཐབས་བཅོས་འབད་པའི་འདྲ་བཤུས་སྲུང་མ་ཐུབ།</string>
     <string name="pdf_compacted_saved">བསྡུས་པའི་འདྲ་བཤུས་ཅིག་སྲུངས་ཡི།</string>
     <string name="pdf_compacted_not_saved">བསྡུས་པའི་འདྲ་བཤུས་སྲུང་མ་ཐུབ།</string>
+    <string name="pdf_compacted_sizes">ངོ་མ: %1$s\nའདྲ་བཤུས: %2$s</string>
+    <string name="pdf_compacted_not_smaller">འདྲ་བཤུས་འདི་ ངོ་མ་ལས་ཆུང་བ་མིན་འདུག།</string>
     <string name="pdf_tool_saved">སྲུངས་ཡི།</string>
     <string name="pdf_tool_save_failed">སྲུང་མ་ཐུབ། %1$s</string>
     <string name="pdf_tool_no_output">ལས་ཀ་འདི་གིས་འབྲས་བུ་ཅི་ཡང་མ་བྱིན།</string>

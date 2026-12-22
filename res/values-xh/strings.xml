@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Ikopi elungisiweyo ayikwazanga ukugcinwa.</string>
     <string name="pdf_compacted_saved">Kugciniwe ikopi ecinezelweyo</string>
     <string name="pdf_compacted_not_saved">Ikopi ecinezelweyo ayikwazanga ukugcinwa.</string>
+    <string name="pdf_compacted_sizes">Eyokuqala: %1$s\nIkopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Le kopi ayincinanga kuneyokuqala.</string>
     <string name="pdf_tool_saved">Kugciniwe</string>
     <string name="pdf_tool_save_failed">Ukugcina akuphumelelanga: %1$s</string>
     <string name="pdf_tool_no_output">Umsebenzi awuveliselanga nto.</string>

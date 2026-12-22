@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">La konsege salva kópia ne\'ebé hadi\'a ona.</string>
     <string name="pdf_compacted_saved">Salva kópia ne\'ebé kompaktu ona</string>
     <string name="pdf_compacted_not_saved">La konsege salva kópia kompaktu.</string>
+    <string name="pdf_compacted_sizes">Orijinál: %1$s\nKópia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kópia ida-ne\'e la ki\'ik liu orijinál.</string>
     <string name="pdf_tool_saved">Salva ona</string>
     <string name="pdf_tool_save_failed">Salva la konsege: %1$s</string>
     <string name="pdf_tool_no_output">Operasaun la produz rezultadu.</string>

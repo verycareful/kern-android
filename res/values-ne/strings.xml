@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">मर्मत गरिएको प्रतिलिपि सेभ गर्न सकिएन।</string>
     <string name="pdf_compacted_saved">सङ्क्षिप्त प्रतिलिपि सेभ गरियो</string>
     <string name="pdf_compacted_not_saved">सङ्क्षिप्त प्रतिलिपि सेभ गर्न सकिएन।</string>
+    <string name="pdf_compacted_sizes">मूल: %1$s\nप्रतिलिपि: %2$s</string>
+    <string name="pdf_compacted_not_smaller">यो प्रतिलिपि मूलभन्दा सानो छैन।</string>
     <string name="pdf_tool_saved">सेभ गरियो</string>
     <string name="pdf_tool_save_failed">सेभ गर्न सकिएन: %1$s</string>
     <string name="pdf_tool_no_output">सञ्चालनले कुनै नतिजा दिएन।</string>

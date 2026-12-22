@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">We no fit save di copy wey we repair.</string>
     <string name="pdf_compacted_saved">We don save di smaller copy</string>
     <string name="pdf_compacted_not_saved">We no fit save di smaller copy.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Dis copy no small pass di original.</string>
     <string name="pdf_tool_saved">E don save</string>
     <string name="pdf_tool_save_failed">Save no work: %1$s</string>
     <string name="pdf_tool_no_output">Di work no produce anything.</string>

@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">تعمیر اولونموش کوپینی ذخیره ائده بیلمدی.</string>
     <string name="pdf_compacted_saved">سیخیشدیریلمیش کوپی ذخیره اولوندو</string>
     <string name="pdf_compacted_not_saved">سیخیشدیریلمیش کوپینی ذخیره ائده بیلمدی.</string>
+    <string name="pdf_compacted_sizes">اصلی: %1$s\nکوپی: %2$s</string>
+    <string name="pdf_compacted_not_smaller">بو کوپی اصلیندن کیچیک دئییل.</string>
     <string name="pdf_tool_saved">ذخیره اولوندو</string>
     <string name="pdf_tool_save_failed">ذخیره ائتمک اوْلمادی: %1$s</string>
     <string name="pdf_tool_no_output">عملیات نتیجه وئرمدی.</string>

@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Kopi yeo e filwego tokiso e paletšwe go bolokwa.</string>
     <string name="pdf_compacted_saved">Go bolokilwe kopi ye e kgapeditšwego</string>
     <string name="pdf_compacted_not_saved">Kopi ye e kgapeditšwego e paletšwe go bolokwa.</string>
+    <string name="pdf_compacted_sizes">Ya mathomo: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi ye ga e ye nnyane go ya mathomo.</string>
     <string name="pdf_tool_saved">Go bolokilwe</string>
     <string name="pdf_tool_save_failed">Go boloka go paletšwe: %1$s</string>
     <string name="pdf_tool_no_output">Mošomo ga se wa tšweletša selo.</string>

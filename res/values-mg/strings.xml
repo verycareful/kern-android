@@ -331,6 +331,8 @@
     <string name="pdf_repaired_not_saved">Tsy voatahiry ny kopia voavoatra.</string>
     <string name="pdf_compacted_saved">Voatahiry ny kopia voafatotra</string>
     <string name="pdf_compacted_not_saved">Tsy voatahiry ny kopia voafatotra.</string>
+    <string name="pdf_compacted_sizes">Tany am-boalohany: %1$s\nKopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Tsy kely kokoa noho ny tany am-boalohany ity kopia ity.</string>
     <string name="pdf_tool_saved">Voatahiry</string>
     <string name="pdf_tool_save_failed">Tsy nahomby ny fitehirizana: %1$s</string>
     <string name="pdf_tool_no_output">Tsy nahavita vokatra ny asa.</string>

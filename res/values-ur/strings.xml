@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">مرمت شدہ نقل محفوظ نہیں ہو سکی۔</string>
     <string name="pdf_compacted_saved">مختصر نقل محفوظ ہو گئی</string>
     <string name="pdf_compacted_not_saved">مختصر نقل محفوظ نہیں ہو سکی۔</string>
+    <string name="pdf_compacted_sizes">اصل: %1$s\nنقل: %2$s</string>
+    <string name="pdf_compacted_not_smaller">یہ نقل اصل سے چھوٹی نہیں ہے۔</string>
     <string name="pdf_tool_saved">محفوظ ہو گیا</string>
     <string name="pdf_tool_save_failed">محفوظ کرنا ناکام: %1$s</string>
     <string name="pdf_tool_no_output">اس عمل سے کچھ نہیں بنا۔</string>

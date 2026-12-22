@@ -98,10 +98,31 @@ class PdfEditorRepairedCopyInstrumentedTest {
     fun save_compacted_copy_works_on_a_file_the_engine_will_not_edit() {
         val vm = viewModelOn(pdf)
         val target = File(dir, "damaged (compacted).pdf").apply { createNewFile() }
+        onMain { vm.makeCompactedCopy() }
+        await("the offer") { (vm.compactedCopy != null || vm.toolError != null) && !vm.editBusy }
+        assertNull(vm.toolError)
+        assertEquals(pdf.length(), vm.compactedCopy!!.originalSize)
+        assertEquals("nothing is written before a place is picked", 0L, target.length())
+        val size = vm.compactedCopy!!.size
         onMain { vm.saveCompactedTo(Uri.fromFile(target)) }
         await("the copy") { (vm.toolMessage != null || vm.toolError != null) && !vm.editBusy }
         assertNull(vm.toolError)
         assertEquals(uiText(R.string.pdf_compacted_saved), vm.toolMessage)
-        assertTrue(target.length() > 0)
+        assertEquals(size, target.length())
+        assertNull(vm.compactedCopy)
+    }
+
+    @Test
+    fun a_compacted_copy_that_cannot_be_written_stays_on_offer_until_dismissed() {
+        val vm = viewModelOn(pdf)
+        onMain { vm.makeCompactedCopy() }
+        await("the offer") { vm.compactedCopy != null && !vm.editBusy }
+        onMain { vm.saveCompactedTo(Uri.fromFile(File(dir, "missing folder/copy.pdf"))) }
+        await("the failure") { vm.toolError != null && !vm.editBusy }
+        val copy = vm.compactedCopy!!
+        assertTrue(copy.file.exists())
+        onMain { vm.dismissCompactedCopy() }
+        assertNull(vm.compactedCopy)
+        await("the cached copy to go") { !copy.file.exists() }
     }
 }

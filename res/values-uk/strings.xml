@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Не вдалося зберегти виправлену копію.</string>
     <string name="pdf_compacted_saved">Збережено стиснуту копію</string>
     <string name="pdf_compacted_not_saved">Не вдалося зберегти стиснуту копію.</string>
+    <string name="pdf_compacted_sizes">Оригінал: %1$s\nКопія: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ця копія не менша за оригінал.</string>
     <string name="pdf_tool_saved">Збережено</string>
     <string name="pdf_tool_save_failed">Не вдалося зберегти: %1$s</string>
     <string name="pdf_tool_no_output">Операція не створила жодного результату.</string>

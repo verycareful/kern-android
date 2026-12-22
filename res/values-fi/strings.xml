@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Korjattua kopiota ei voitu tallentaa.</string>
     <string name="pdf_compacted_saved">Tiivistetty kopio tallennettu</string>
     <string name="pdf_compacted_not_saved">Tiivistettyä kopiota ei voitu tallentaa.</string>
+    <string name="pdf_compacted_sizes">Alkuperäinen: %1$s\nKopio: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Tämä kopio ei ole alkuperäistä pienempi.</string>
     <string name="pdf_tool_saved">Tallennettu</string>
     <string name="pdf_tool_save_failed">Tallennus epäonnistui: %1$s</string>
     <string name="pdf_tool_no_output">Toiminto ei tuottanut tulosta.</string>

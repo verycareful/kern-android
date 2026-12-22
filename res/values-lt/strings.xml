@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Nepavyko išsaugoti pataisytos kopijos.</string>
     <string name="pdf_compacted_saved">Išsaugota sumažinta kopija</string>
     <string name="pdf_compacted_not_saved">Nepavyko išsaugoti sumažintos kopijos.</string>
+    <string name="pdf_compacted_sizes">Originalas: %1$s\nKopija: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ši kopija nėra mažesnė už originalą.</string>
     <string name="pdf_tool_saved">Išsaugota</string>
     <string name="pdf_tool_save_failed">Išsaugoti nepavyko: %1$s</string>
     <string name="pdf_tool_no_output">Operacija nesukūrė rezultato.</string>

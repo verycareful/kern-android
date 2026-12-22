@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Kopi yakagadziriswa haina kukwanisa kuchengetwa.</string>
     <string name="pdf_compacted_saved">Kopi yakadzvinyirirwa yachengetwa</string>
     <string name="pdf_compacted_not_saved">Kopi yakadzvinyirirwa haina kukwanisa kuchengetwa.</string>
+    <string name="pdf_compacted_sizes">Yekutanga: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi iyi haisi diki pane yekutanga.</string>
     <string name="pdf_tool_saved">Zvachengetwa</string>
     <string name="pdf_tool_save_failed">Kuchengeta kwatadza: %1$s</string>
     <string name="pdf_tool_no_output">Basa harina kupa chinhu.</string>

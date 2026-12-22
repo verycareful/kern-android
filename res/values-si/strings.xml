@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">අලුත්වැඩියා කළ පිටපත සුරැකිය නොහැකි විය.</string>
     <string name="pdf_compacted_saved">සංයුක්ත පිටපතක් සුරකින ලදී</string>
     <string name="pdf_compacted_not_saved">සංයුක්ත පිටපත සුරැකිය නොහැකි විය.</string>
+    <string name="pdf_compacted_sizes">මුල් පිටපත: %1$s\nපිටපත: %2$s</string>
+    <string name="pdf_compacted_not_smaller">මෙම පිටපත මුල් පිටපතට වඩා කුඩා නැත.</string>
     <string name="pdf_tool_saved">සුරකින ලදී</string>
     <string name="pdf_tool_save_failed">සුරැකීම අසාර්ථක විය: %1$s</string>
     <string name="pdf_tool_no_output">මෙහෙයුම මගින් ප්‍රතිදානයක් නිපදවූයේ නැත.</string>

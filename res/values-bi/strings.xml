@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Mi no save sevem kopi we mi fikstap.</string>
     <string name="pdf_compacted_saved">Mi sevem wan kopi we i smol</string>
     <string name="pdf_compacted_not_saved">Mi no save sevem kopi we i smol.</string>
+    <string name="pdf_compacted_sizes">Orijinal: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi ya i no smol moa long orijinal.</string>
     <string name="pdf_tool_saved">I sev</string>
     <string name="pdf_tool_save_failed">Sev i fail: %1$s</string>
     <string name="pdf_tool_no_output">Wok ia i no givim eniting.</string>

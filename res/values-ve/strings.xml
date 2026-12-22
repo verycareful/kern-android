@@ -331,6 +331,8 @@
     <string name="pdf_repaired_not_saved">Khopi yo lugiswaho yo kundelwa u vhulungwa.</string>
     <string name="pdf_compacted_saved">Zwo vhulungwa khopi yo fhungudzwaho</string>
     <string name="pdf_compacted_not_saved">Khopi yo fhungudzwaho yo kundelwa u vhulungwa.</string>
+    <string name="pdf_compacted_sizes">Ya u thoma: %1$s\nKhopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Iyi khopi a si ṱhukhu kha ya u thoma.</string>
     <string name="pdf_tool_saved">Zwo vhulungwa</string>
     <string name="pdf_tool_save_failed">U vhulunga zwo kundelwa: %1$s</string>
     <string name="pdf_tool_no_output">Mushumo a wo ngo bveledza tshithu.</string>

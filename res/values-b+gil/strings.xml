@@ -319,6 +319,8 @@
     <string name="pdf_repaired_not_saved">E aki kona ni kawakina te copy ae e a kamaiuaki.</string>
     <string name="pdf_compacted_saved">E a kawakinaki te compacted copy</string>
     <string name="pdf_compacted_not_saved">E aki kona ni kawakina te compacted copy.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <string name="pdf_compacted_not_smaller">This copy is no smaller than the original.</string>
     <string name="pdf_tool_saved">E a kawakinaki</string>
     <string name="pdf_tool_save_failed">E aki kona ni kawakinaki: %1$s</string>
     <string name="pdf_tool_no_output">Te mwakuri e aki anga bwai.</string>

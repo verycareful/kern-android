@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">I no inap long sevim kopi i stretim pinis.</string>
     <string name="pdf_compacted_saved">Sevim wanpela kopi i liklik</string>
     <string name="pdf_compacted_not_saved">I no inap long sevim kopi i liklik.</string>
+    <string name="pdf_compacted_sizes">Orijinal: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Dispela kopi i no liklik moa long orijinal.</string>
     <string name="pdf_tool_saved">Sev pinis</string>
     <string name="pdf_tool_save_failed">Sev i no kamap: %1$s</string>
     <string name="pdf_tool_no_output">Wok i no givim wanpela rizalt.</string>

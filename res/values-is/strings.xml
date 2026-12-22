@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Ekki tókst að vista lagfærða afritið.</string>
     <string name="pdf_compacted_saved">Þjappað afrit vistað</string>
     <string name="pdf_compacted_not_saved">Ekki tókst að vista þjappaða afritið.</string>
+    <string name="pdf_compacted_sizes">Frumrit: %1$s\nAfrit: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Þetta afrit er ekki minna en frumritið.</string>
     <string name="pdf_tool_saved">Vistað</string>
     <string name="pdf_tool_save_failed">Vistun mistókst: %1$s</string>
     <string name="pdf_tool_no_output">Aðgerðin skilaði engu.</string>

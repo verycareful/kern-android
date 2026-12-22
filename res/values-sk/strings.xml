@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Opravenú kópiu sa nepodarilo uložiť.</string>
     <string name="pdf_compacted_saved">Zhutnená kópia bola uložená</string>
     <string name="pdf_compacted_not_saved">Zhutnenú kópiu sa nepodarilo uložiť.</string>
+    <string name="pdf_compacted_sizes">Originál: %1$s\nKópia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Táto kópia nie je menšia ako originál.</string>
     <string name="pdf_tool_saved">Uložené</string>
     <string name="pdf_tool_save_failed">Uloženie zlyhalo: %1$s</string>
     <string name="pdf_tool_no_output">Operácia nevytvorila žiadny výstup.</string>

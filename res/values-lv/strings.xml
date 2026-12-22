@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">Salaboto kopiju nevarēja saglabāt.</string>
     <string name="pdf_compacted_saved">Saglabāta saspiesta kopija</string>
     <string name="pdf_compacted_not_saved">Saspiesto kopiju nevarēja saglabāt.</string>
+    <string name="pdf_compacted_sizes">Oriģināls: %1$s\nKopija: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Šī kopija nav mazāka par oriģinālu.</string>
     <string name="pdf_tool_saved">Saglabāts</string>
     <string name="pdf_tool_save_failed">Saglabāšana neizdevās: %1$s</string>
     <string name="pdf_tool_no_output">Darbība neradīja rezultātu.</string>

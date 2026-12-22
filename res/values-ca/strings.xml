@@ -338,6 +338,8 @@
     <string name="pdf_repaired_not_saved">No s\'ha pogut desar la còpia reparada.</string>
     <string name="pdf_compacted_saved">S\'ha desat una còpia compactada</string>
     <string name="pdf_compacted_not_saved">No s\'ha pogut desar la còpia compactada.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCòpia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Aquesta còpia no és més petita que l\'original.</string>
     <string name="pdf_tool_saved">Desat</string>
     <string name="pdf_tool_save_failed">No s\'ha pogut desar: %1$s</string>
     <string name="pdf_tool_no_output">L\'operació no ha produït cap resultat.</string>

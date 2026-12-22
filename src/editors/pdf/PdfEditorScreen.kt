@@ -101,6 +101,7 @@ import dev.kern.shared.ui.GoToPageDialog
 import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.fileSizeText
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
@@ -169,6 +170,15 @@ fun PdfEditorScreen(
         )
     }
 
+    vm.compactedCopy?.let { copy ->
+        CompactedCopyDialog(
+            copy = copy,
+            busy = vm.editBusy,
+            onSave = { compactLauncher.launch(compactedCopyName(vm.fileName)) },
+            onCancel = vm::dismissCompactedCopy,
+        )
+    }
+
     vm.editWarning?.let { warning ->
         FirstEditDialog(
             warning = warning,
@@ -198,7 +208,7 @@ fun PdfEditorScreen(
             PdfActionsMenu(
                 vm = vm,
                 onTools = { toolsSheetOpen = true },
-                onSaveCompactedCopy = { compactLauncher.launch(compactedCopyName(vm.fileName)) },
+                onSaveCompactedCopy = vm::makeCompactedCopy,
                 onEditRepairedCopy = { repairLauncher.launch(repairedCopyName(vm.fileName)) },
             )
         },
@@ -321,6 +331,25 @@ private fun RepairedCopyDialog(onSave: () -> Unit, onCancel: () -> Unit) {
         text = { Text(stringResource(R.string.pdf_repair_body)) },
         confirmButton = { TextButton(onClick = onSave) { Text(stringResource(R.string.pdf_repair_save), color = colors.accent) } },
         dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
+    )
+}
+
+/** The size of a compacted copy beside the original's, before the reader picks where to save it. */
+@Composable
+private fun CompactedCopyDialog(copy: PdfEditorViewModel.CompactedCopy, busy: Boolean, onSave: () -> Unit, onCancel: () -> Unit) {
+    val colors = KernTheme.colors
+    AlertDialog(
+        onDismissRequest = { if (!busy) onCancel() },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.pdf_action_save_compacted)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.pdf_compacted_sizes, fileSizeText(copy.originalSize), fileSizeText(copy.size)))
+                if (!copy.isSmaller) Text(stringResource(R.string.pdf_compacted_not_smaller), Modifier.padding(top = 8.dp))
+            }
+        },
+        confirmButton = { TextButton(onClick = onSave, enabled = !busy) { Text(stringResource(R.string.editor_save), color = colors.accent) } },
+        dismissButton = { TextButton(onClick = onCancel, enabled = !busy) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
     )
 }
 

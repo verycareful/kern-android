@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Ntivyashobotse kubika kopi yakosowe.</string>
     <string name="pdf_compacted_saved">Kopi ntoya yabitswe</string>
     <string name="pdf_compacted_not_saved">Ntivyashobotse kubika kopi ntoya.</string>
+    <string name="pdf_compacted_sizes">Iy\'umwimerere: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Iyi kopi si ntoya kuruta iy\'umwimerere.</string>
     <string name="pdf_tool_saved">Vyabitswe</string>
     <string name="pdf_tool_save_failed">Kubika byanze: %1$s</string>
     <string name="pdf_tool_no_output">Igikorwa nticyatanze ivyavuyemwo.</string>

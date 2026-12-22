@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">মেরামত করা কপিটি সেভ করা যায়নি।</string>
     <string name="pdf_compacted_saved">ছোট করা কপি সেভ হয়েছে</string>
     <string name="pdf_compacted_not_saved">ছোট করা কপিটি সেভ করা যায়নি।</string>
+    <string name="pdf_compacted_sizes">মূল: %1$s\nকপি: %2$s</string>
+    <string name="pdf_compacted_not_smaller">এই কপিটি মূলটির চেয়ে ছোট নয়।</string>
     <string name="pdf_tool_saved">সেভ হয়েছে</string>
     <string name="pdf_tool_save_failed">সেভ করা যায়নি: %1$s</string>
     <string name="pdf_tool_no_output">কাজটি কোনো ফল দেয়নি।</string>

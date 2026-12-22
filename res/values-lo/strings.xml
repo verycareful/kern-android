@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">ບັນທຶກສຳເນົາທີ່ສ້ອມແປງແລ້ວບໍ່ໄດ້.</string>
     <string name="pdf_compacted_saved">ບັນທຶກສຳເນົາທີ່ບີບອັດແລ້ວ</string>
     <string name="pdf_compacted_not_saved">ບັນທຶກສຳເນົາທີ່ບີບອັດບໍ່ໄດ້.</string>
+    <string name="pdf_compacted_sizes">ຕົ້ນສະບັບ: %1$s\nສຳເນົາ: %2$s</string>
+    <string name="pdf_compacted_not_smaller">ສຳເນົານີ້ບໍ່ໄດ້ນ້ອຍກວ່າຕົ້ນສະບັບ.</string>
     <string name="pdf_tool_saved">ບັນທຶກແລ້ວ</string>
     <string name="pdf_tool_save_failed">ບັນທຶກບໍ່ສຳເລັດ: %1$s</string>
     <string name="pdf_tool_no_output">ການດຳເນີນງານບໍ່ໄດ້ສ້າງຜົນລັບ.</string>

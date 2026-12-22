@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">บันทึกสำเนาที่ซ่อมแล้วไม่ได้</string>
     <string name="pdf_compacted_saved">บันทึกสำเนาที่บีบอัดแล้ว</string>
     <string name="pdf_compacted_not_saved">บันทึกสำเนาที่บีบอัดไม่ได้</string>
+    <string name="pdf_compacted_sizes">ต้นฉบับ: %1$s\nสำเนา: %2$s</string>
+    <string name="pdf_compacted_not_smaller">สำเนานี้ไม่ได้เล็กกว่าต้นฉบับ</string>
     <string name="pdf_tool_saved">บันทึกแล้ว</string>
     <string name="pdf_tool_save_failed">บันทึกไม่สำเร็จ: %1$s</string>
     <string name="pdf_tool_no_output">การดำเนินการไม่ได้สร้างผลลัพธ์</string>

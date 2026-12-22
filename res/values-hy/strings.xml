@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Չհաջողվեց պահել վերականգնված պատճենը։</string>
     <string name="pdf_compacted_saved">Սեղմված պատճենը պահվեց</string>
     <string name="pdf_compacted_not_saved">Չհաջողվեց պահել սեղմված պատճենը։</string>
+    <string name="pdf_compacted_sizes">Բնօրինակ: %1$s\nՊատճեն: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Այս պատճենը բնօրինակից փոքր չէ։</string>
     <string name="pdf_tool_saved">Պահվեց</string>
     <string name="pdf_tool_save_failed">Պահումը ձախողվեց. %1$s</string>
     <string name="pdf_tool_no_output">Գործողությունը արդյունք չտվեց։</string>

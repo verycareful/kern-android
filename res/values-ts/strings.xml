@@ -327,6 +327,8 @@
     <string name="pdf_repaired_not_saved">Kopi leyi lulamisiweke a yi hlayisiwanga.</string>
     <string name="pdf_compacted_saved">Ku hlayisiwile kopi leyi tshikiweke</string>
     <string name="pdf_compacted_not_saved">Kopi leyi tshikiweke a yi hlayisiwanga.</string>
+    <string name="pdf_compacted_sizes">Yo sungula: %1$s\nKopi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kopi leyi a yi yitsongo ku tlula yo sungula.</string>
     <string name="pdf_tool_saved">Ku hlayisiwile</string>
     <string name="pdf_tool_save_failed">Ku hlayisa ku hlulekile: %1$s</string>
     <string name="pdf_tool_no_output">Ntirho a wu humesanga nchumu.</string>

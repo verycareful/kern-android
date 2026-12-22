@@ -350,6 +350,8 @@
     <string name="pdf_repaired_not_saved">Popravljene kopije ni bilo mogoče shraniti.</string>
     <string name="pdf_compacted_saved">Shranjena je strnjena kopija</string>
     <string name="pdf_compacted_not_saved">Strnjene kopije ni bilo mogoče shraniti.</string>
+    <string name="pdf_compacted_sizes">Izvirnik: %1$s\nKopija: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ta kopija ni manjša od izvirnika.</string>
     <string name="pdf_tool_saved">Shranjeno</string>
     <string name="pdf_tool_save_failed">Shranjevanje ni uspelo: %1$s</string>
     <string name="pdf_tool_no_output">Operacija ni ustvarila nobenega izhoda.</string>

@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Hindi na-save ang naayos na kopya.</string>
     <string name="pdf_compacted_saved">Nag-save ng pinaliit na kopya</string>
     <string name="pdf_compacted_not_saved">Hindi na-save ang pinaliit na kopya.</string>
+    <string name="pdf_compacted_sizes">Orihinal: %1$s\nKopya: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Hindi mas maliit ang kopyang ito kaysa sa orihinal.</string>
     <string name="pdf_tool_saved">Na-save</string>
     <string name="pdf_tool_save_failed">Hindi na-save: %1$s</string>
     <string name="pdf_tool_no_output">Walang resulta ang operasyon.</string>

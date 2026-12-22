@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Kopja e riparuar nuk u ruajt dot.</string>
     <string name="pdf_compacted_saved">U ruajt një kopje e ngjeshur</string>
     <string name="pdf_compacted_not_saved">Kopja e ngjeshur nuk u ruajt dot.</string>
+    <string name="pdf_compacted_sizes">Origjinali: %1$s\nKopja: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kjo kopje nuk është më e vogël se origjinali.</string>
     <string name="pdf_tool_saved">U ruajt</string>
     <string name="pdf_tool_save_failed">Ruajtja dështoi: %1$s</string>
     <string name="pdf_tool_no_output">Veprimi nuk dha asnjë rezultat.</string>

@@ -1203,48 +1203,100 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      */
     fun saveRepairedCopy(target: Uri) {
         repairOffer = false
-        writeCompacted(target, onSaved = { openCopy = target }, failed = uiText(R.string.pdf_repaired_not_saved))
+        withCompacted(
+            failed = uiText(R.string.pdf_repaired_not_saved),
+            use = { copy ->
+                try {
+                    writeTo(target, copy.file)
+                } finally {
+                    copy.file.delete()
+                }
+            },
+            onDone = { openCopy = target },
+        )
     }
 
-    /** The document as it stands, compacted, as a new file at [target]; the original is not touched. */
-    fun saveCompactedTo(target: Uri) =
-        writeCompacted(target, onSaved = { toolMessage = uiText(R.string.pdf_compacted_saved) }, failed = uiText(R.string.pdf_compacted_not_saved))
+    /** A compacted copy waiting in the cache for the reader to look at its size and say where it goes. */
+    class CompactedCopy internal constructor(internal val file: File, val originalSize: Long) {
+        val size: Long = file.length()
+        val isSmaller: Boolean get() = size < originalSize
+    }
 
-    private fun writeCompacted(target: Uri, onSaved: () -> Unit, failed: UiText) {
+    /** The compacted copy the screen should show the size of; null when there is none. */
+    var compactedCopy by mutableStateOf<CompactedCopy?>(null)
+        private set
+
+    /** Makes a compacted copy of the document as it stands and offers it in [compactedCopy]. */
+    fun makeCompactedCopy() = withCompacted(
+        failed = uiText(R.string.pdf_compacted_not_saved),
+        use = { it },
+        onDone = { compactedCopy = it },
+    )
+
+    /**
+     * Writes the offered [compactedCopy] to the new file [target]. The original is not touched. A copy that
+     * could not be written stays on offer, so another place can be picked.
+     */
+    fun saveCompactedTo(target: Uri) {
+        if (editBusy) return
+        val copy = compactedCopy ?: run {
+            // The system ended Kern while the picker was open, and the copy went with it.
+            toolError = uiText(R.string.pdf_compacted_not_saved)
+            return
+        }
+        editBusy = true
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    writeTo(target, copy.file)
+                    copy.file.delete()
+                }
+            }
+            result.onSuccess {
+                compactedCopy = null
+                toolMessage = uiText(R.string.pdf_compacted_saved)
+            }.onFailure { toolError = it.uiReason(uiText(R.string.pdf_compacted_not_saved)) }
+            editBusy = false
+        }
+    }
+
+    fun dismissCompactedCopy() {
+        val copy = compactedCopy ?: return
+        compactedCopy = null
+        viewModelScope.launch(Dispatchers.IO) { copy.file.delete() }
+    }
+
+    /** Compacts the document, hands the copy to [use] off the main thread, then its answer to [onDone]. */
+    private fun <T> withCompacted(failed: UiText, use: (CompactedCopy) -> T, onDone: (T) -> Unit) {
         if (uri == null || editBusy) return
         if (!KernkraftPdf.available) {
             toolError = uiText(R.string.pdf_engine_missing)
             return
         }
-        val ctx = getApplication<Application>()
         editBusy = true
         viewModelScope.launch {
-            val result = withContext(sessionDispatcher) {
-                runCatching {
-                    val compacted = compactedCopy()
-                    try {
-                        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
-                            .use { out -> compacted.inputStream().use { it.copyTo(out) } }
-                    } finally {
-                        compacted.delete()
-                    }
-                }
-            }
+            val result = withContext(sessionDispatcher) { runCatching { use(compact()) } }
             publishText()
-            result.onSuccess { onSaved() }
-                .onFailure { toolError = it.uiReason(failed) }
+            result.onSuccess(onDone).onFailure { toolError = it.uiReason(failed) }
             editBusy = false
         }
+    }
+
+    private fun writeTo(target: Uri, file: File) {
+        val ctx = getApplication<Application>()
+        (ctx.contentResolver.openOutputStream(target, "wt") ?: throw UiTextIOException(uiText(R.string.file_open_write_failed, uiVerbatim(target.toString()))))
+            .use { out -> file.inputStream().use { it.copyTo(out) } }
     }
 
     /**
      * The document as it stands, compacted, in a new cache file. A file the engine cannot open for editing is
      * compacted from a copy of it as it is on disk. Runs on [sessionDispatcher].
      */
-    private fun compactedCopy(): File {
+    private fun compact(): CompactedCopy {
         if (!needsRepairedCopy) {
             try {
-                return sessionOrOpen().compact()
+                val open = sessionOrOpen()
+                return CompactedCopy(open.compact(), open.fileLength)
             } catch (e: PdfEngineException) {
                 if (!e.needsCompactedCopy) throw e
                 needsRepairedCopy = true
@@ -1255,7 +1307,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         try {
             val out = File(dir, uniqueName("repaired"))
             return when (val result = KernkraftPdf.compactFile(source.path, out.path)) {
-                is KernkraftPdf.Result.Success -> out
+                is KernkraftPdf.Result.Success -> CompactedCopy(out, source.length())
                 is KernkraftPdf.Result.Failure -> {
                     out.delete()
                     throw UiTextIOException(result.message)

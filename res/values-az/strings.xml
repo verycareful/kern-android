@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Təmir edilmiş surəti yadda saxlamaq mümkün olmadı.</string>
     <string name="pdf_compacted_saved">Sıxılmış surət yadda saxlanıldı</string>
     <string name="pdf_compacted_not_saved">Sıxılmış surəti yadda saxlamaq mümkün olmadı.</string>
+    <string name="pdf_compacted_sizes">Orijinal: %1$s\nSurət: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Bu surət orijinaldan kiçik deyil.</string>
     <string name="pdf_tool_saved">Yadda saxlanıldı</string>
     <string name="pdf_tool_save_failed">Yadda saxlama alınmadı: %1$s</string>
     <string name="pdf_tool_no_output">Əməliyyat nəticə vermədi.</string>

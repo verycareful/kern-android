@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Ikhophi elungisiwe alikwazanga ukulondolozwa.</string>
     <string name="pdf_compacted_saved">Kulondolozwe ikhophi encishisiwe</string>
     <string name="pdf_compacted_not_saved">Ikhophi encishisiwe ayikwazanga ukulondolozwa.</string>
+    <string name="pdf_compacted_sizes">Okwangempela: %1$s\nIkhophi: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Le khophi ayincane kunokwangempela.</string>
     <string name="pdf_tool_saved">Kulondoloziwe</string>
     <string name="pdf_tool_save_failed">Ukulondoloza kuhlulekile: %1$s</string>
     <string name="pdf_tool_no_output">Umsebenzi awukhiqizanga lutho.</string>

@@ -315,6 +315,8 @@
     <string name="pdf_repaired_not_saved">Allichasqa copiata waqaychayta mana atirqanchu.</string>
     <string name="pdf_compacted_saved">Pisichasqa copia waqaychasqa</string>
     <string name="pdf_compacted_not_saved">Pisichasqa copiata waqaychayta mana atirqanchu.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopia: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kay copiaqa manan originalmanta aswan huch\'uychu.</string>
     <string name="pdf_tool_saved">Waqaychasqa</string>
     <string name="pdf_tool_save_failed">Mana atirqanchu waqaychayta: %1$s</string>
     <string name="pdf_tool_no_output">Ruwayqa manan imatapas rurachirqanchu.</string>

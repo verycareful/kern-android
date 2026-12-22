@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Die reparierte Kopie konnte nicht gespeichert werden.</string>
     <string name="pdf_compacted_saved">Verkleinerte Kopie gespeichert</string>
     <string name="pdf_compacted_not_saved">Die verkleinerte Kopie konnte nicht gespeichert werden.</string>
+    <string name="pdf_compacted_sizes">Original: %1$s\nKopie: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Diese Kopie ist nicht kleiner als das Original.</string>
     <string name="pdf_tool_saved">Gespeichert</string>
     <string name="pdf_tool_save_failed">Speichern fehlgeschlagen: %1$s</string>
     <string name="pdf_tool_no_output">Der Vorgang hat nichts erzeugt.</string>

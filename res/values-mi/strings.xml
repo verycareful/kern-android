@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Kāore i taea te tiaki i te kape kua whakatikaina.</string>
     <string name="pdf_compacted_saved">Kua tiakina he kape kua whakakiatohia</string>
     <string name="pdf_compacted_not_saved">Kāore i taea te tiaki i te kape kua whakakiatohia.</string>
+    <string name="pdf_compacted_sizes">Taketake: %1$s\nKape: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Kāore tēnei kape i iti iho i te taketake.</string>
     <string name="pdf_tool_saved">Kua tiakina</string>
     <string name="pdf_tool_save_failed">I rahua te tiaki: %1$s</string>
     <string name="pdf_tool_no_output">Kāore he putanga o te mahi.</string>

@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Không lưu được bản sao đã sửa chữa.</string>
     <string name="pdf_compacted_saved">Đã lưu bản sao thu gọn</string>
     <string name="pdf_compacted_not_saved">Không lưu được bản sao thu gọn.</string>
+    <string name="pdf_compacted_sizes">Bản gốc: %1$s\nBản sao: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Bản sao này không nhỏ hơn bản gốc.</string>
     <string name="pdf_tool_saved">Đã lưu</string>
     <string name="pdf_tool_save_failed">Lưu không thành công: %1$s</string>
     <string name="pdf_tool_no_output">Thao tác không tạo ra kết quả nào.</string>

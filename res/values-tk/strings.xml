@@ -326,6 +326,8 @@
     <string name="pdf_repaired_not_saved">Abatlanan nusgany saklap bolmady.</string>
     <string name="pdf_compacted_saved">Gysylan nusga saklanyldy</string>
     <string name="pdf_compacted_not_saved">Gysylan nusgany saklap bolmady.</string>
+    <string name="pdf_compacted_sizes">Asyl nusga: %1$s\nNusga: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Bu nusga asyl nusgadan kiçi däl.</string>
     <string name="pdf_tool_saved">Saklanyldy</string>
     <string name="pdf_tool_save_failed">Saklamak şowsuz boldy: %1$s</string>
     <string name="pdf_tool_no_output">Amal hiç hili netije bermedi.</string>

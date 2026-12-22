@@ -314,6 +314,8 @@
     <string name="pdf_repaired_not_saved">Нусхаи ислоҳшуда захира нашуд.</string>
     <string name="pdf_compacted_saved">Нусхаи фишурда захира шуд</string>
     <string name="pdf_compacted_not_saved">Нусхаи фишурда захира нашуд.</string>
+    <string name="pdf_compacted_sizes">Асл: %1$s\nНусха: %2$s</string>
+    <string name="pdf_compacted_not_smaller">Ин нусха аз асл хурдтар нест.</string>
     <string name="pdf_tool_saved">Захира шуд</string>
     <string name="pdf_tool_save_failed">Захира кардан ноком шуд: %1$s</string>
     <string name="pdf_tool_no_output">Амал натиҷа надод.</string>
