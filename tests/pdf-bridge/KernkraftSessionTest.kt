@@ -116,16 +116,16 @@ class KernkraftSessionTest {
         val leftOut = KernkraftSession.parseLeftOut(
             JSONObject(
                 """{"ok":true,"width":10,"height":10,"bytes":400,"left_out":[
-                    {"kind":"font_unavailable","font":"F1"},
-                    {"kind":"glyph_missing","font":"F2"},
-                    {"kind":"something_new","font":"F3"}]}""",
+                    {"kind":"font_unavailable","resource":"F1","base_font":"Helvetica-Bold"},
+                    {"kind":"glyph_missing","resource":"F2","base_font":null},
+                    {"kind":"something_new","resource":"F3","base_font":"Courier"}]}""",
             ),
         )
         assertEquals(
             listOf(
-                PdfLeftOut(PdfLeftOutKind.FontUnavailable, "F1"),
+                PdfLeftOut(PdfLeftOutKind.FontUnavailable, "Helvetica-Bold"),
                 PdfLeftOut(PdfLeftOutKind.GlyphMissing, "F2"),
-                PdfLeftOut(PdfLeftOutKind.Other("something_new"), "F3"),
+                PdfLeftOut(PdfLeftOutKind.Other("something_new"), "Courier"),
             ),
             leftOut,
         )

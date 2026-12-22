@@ -41,6 +41,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.cancel
 
@@ -109,6 +110,8 @@ class SourceTextBoxTest {
         assertEquals(start, box.paddingLeft)
     }
 
+    // The gutter goes by the width of its digits, which only the real font metrics give.
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     @Test
     fun theTextSize_scalesTheTextTheLinesAndTheGutter_andComesBack() {
         val box = SourceEditText(RuntimeEnvironment.getApplication(), opened("one\n"))
@@ -259,6 +262,25 @@ class SourceTextBoxTest {
         val moved = spans()
         assertTrue(moved.none { it in first })
         assertEquals(listOf(4 to 7), moved.map { box.editableText.getSpanStart(it) to box.editableText.getSpanEnd(it) })
+    }
+
+    @Test
+    fun aBoxLaidOutBeforeItsText_asksForTheColoursOfTheText() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val file = File(dir, "main.rs").apply { writeText("one two three\n") }
+        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication()).also { created += it }
+        val engine = FakeCodeEngine()
+        vm.language = { _, _ -> KernkraftMarkdown.CodeLanguage("rust", "Rust", null) }
+        vm.codeEngine = engine
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { !vm.loading }
+        val box = SourceEditText(activity, vm)
+        activity.setContentView(box)
+        box.setColours(lightKernColors(AccentColor.SLATE), SourceStyles(lightKernColors(AccentColor.SLATE)))
+        box.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(800, View.MeasureSpec.EXACTLY))
+        box.layout(0, 0, 1080, 800)
+        box.mirror(vm.state.text, vm.state.selection)
+        waitFor { Snapshot.sendApplyNotifications(); engine.asked.lastOrNull() == 0 to 14 }
     }
 
     @Test

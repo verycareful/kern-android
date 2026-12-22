@@ -210,6 +210,8 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 .distinctUntilChanged()
             texts.combine(snapshotFlow { paintedPart }.filterNotNull()) { text, part -> text to part }
                 .collectLatest { (text, part) ->
+                    // The part moves with each keystroke, before the pause that brings the new text.
+                    if (text != null && text.length != state.text.length) return@collectLatest
                     sourceSpans = if (text == null) emptyList()
                     else code.highlight(text, part.first, part.second).map { KernkraftMarkdown.SourceSpan(it.start, it.end, it.kind) }
                 }

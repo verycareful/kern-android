@@ -386,7 +386,10 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
                 vm.edit(start, start + before, s.subSequence(start, start + count).toString(), TextRange(start + count), typed = true)
                 mirrored = vm.state.text
             }
-            override fun afterTextChanged(s: Editable) = Unit
+            override fun afterTextChanged(s: Editable) {
+                // Once this change is laid out: other text is on screen now, though no style may change.
+                post { paintable()?.let { vm.onPaintedPart(it.first, it.second) } }
+            }
         })
     }
 
@@ -557,11 +560,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         keepsScroll = true
         val styles = styles ?: return
         val layout = layout ?: return
-        if (height == 0) return
-        val top = (scrollY - height).coerceAtLeast(0)
-        val bottom = scrollY + 2 * height
-        val from = layout.getLineStart(layout.getLineForVertical(top))
-        val to = layout.getLineEnd(layout.getLineForVertical(bottom))
+        val (from, to) = paintable() ?: return
         val visibleFrom = layout.getLineStart(layout.getLineForVertical(scrollY))
         val visibleTo = layout.getLineEnd(layout.getLineForVertical(scrollY + height))
         if (!force && visibleFrom >= paintedFrom && visibleTo <= paintedTo) return
@@ -599,6 +598,15 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         paintedFrom = from
         paintedTo = to
         vm.onPaintedPart(from, to)
+    }
+
+    /** The text on screen and a screen either side, as its first and last offset; null before the first layout. */
+    private fun paintable(): Pair<Int, Int>? {
+        val layout = layout ?: return null
+        if (height == 0) return null
+        val top = (scrollY - height).coerceAtLeast(0)
+        val bottom = scrollY + 2 * height
+        return layout.getLineStart(layout.getLineForVertical(top)) to layout.getLineEnd(layout.getLineForVertical(bottom))
     }
 
     override fun bringPointIntoView(offset: Int): Boolean = !keepsScroll && super.bringPointIntoView(offset)

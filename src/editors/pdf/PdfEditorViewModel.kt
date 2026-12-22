@@ -453,6 +453,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val block = TextEditModel.blockAt(read.blocks, point)
             when {
                 block == null -> openNewText(page, point, read)
+                needsRepairedCopy -> repairOffer = true
                 !block.editable -> toolMessage = TextEditModel.refusal(block.reason)
                 else -> {
                     textDraft = block.text
@@ -698,6 +699,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         PdfDate::now,
     ).also {
         session = it
+        if (!it.editable) needsRepairedCopy = true
         if (it.leftovers.isNotEmpty()) toolMessage = SessionFolders.leftoverMessage(it.leftovers)
     }
 
@@ -1179,7 +1181,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     // Repaired copy
 
     /**
-     * Whether the engine refused to open this file for editing because its cross-reference had to be rebuilt to
+     * Whether the engine opened this file for reading only, because its cross-reference had to be rebuilt to
      * read it (or a later revision cannot be added to): only a compacted copy of it can be edited.
      */
     var needsRepairedCopy by mutableStateOf(false)

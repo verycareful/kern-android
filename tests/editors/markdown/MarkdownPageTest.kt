@@ -155,8 +155,8 @@ class MarkdownPageTest {
     @Test
     fun previewStylesheet_usesKernFonts_andBundlesThem() {
         val css = File("assets/preview/preview.css").readText()
-        assertTrue(css.contains("font: 16px/1.6 \"Outfit\""))
-        assertTrue(css.contains("font-family: \"IBM Plex Mono\""))
+        assertTrue(css.contains("font-family: var(--text-font, \"Outfit\""))
+        assertTrue(css.contains("font-family: var(--code-font, \"IBM Plex Mono\""))
         val urls = Regex("url\\(([^)]+)\\)").findAll(css).map { it.groupValues[1] }.toList()
         assertTrue(urls.isNotEmpty())
         for (url in urls) assertTrue(url, File("assets/preview/$url").isFile)

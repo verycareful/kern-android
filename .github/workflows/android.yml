@@ -51,9 +51,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # The same app with the smaller native library, written over the APK above.
+      # The same app with the smaller native library. The APK above is removed first: changed
+      # in place, it would keep the room of the larger library empty in the file.
       - name: Build lite debug APK
-        run: gradle assembleDebug -Pkern.lite=true --no-daemon --stacktrace
+        run: |
+          rm -r build/outputs/apk/debug
+          gradle assembleDebug -Pkern.lite=true --no-daemon --stacktrace
 
       - name: Upload lite debug APK
         uses: actions/upload-artifact@v4

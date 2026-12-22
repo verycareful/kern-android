@@ -178,6 +178,9 @@ jobs:
           set -euo pipefail
           gradle assembleRelease --no-daemon --stacktrace
           cp build/outputs/apk/release/*.apk "dist/kern-${TAG}.apk"
+          # With the full APK in place the build would change it where it is, which leaves
+          # the room of the larger library empty in the file.
+          rm -r build/outputs/apk/release
           gradle assembleRelease -Pkern.lite=true --no-daemon --stacktrace
           cp build/outputs/apk/release/*.apk "dist/kern-${TAG}-lite.apk"
 
@@ -185,6 +188,7 @@ jobs:
       - name: Verify each APK holds its own native library
         run: |
           set -euo pipefail
+          saved=0
           for abi in arm64-v8a armeabi-v7a x86_64; do
             size() { unzip -lv "$1" "lib/$abi/libkernkraft_jni.so" | awk '$NF ~ /libkernkraft_jni.so$/ {print $1}'; }
             full=$(size "dist/kern-${TAG}.apk")
@@ -194,7 +198,15 @@ jobs:
               echo "::error::the $abi library is missing, or the lite one is no smaller"
               exit 1
             fi
+            saved=$((saved + full - lite))
           done
+          # The libraries are stored uncompressed, so the file is smaller by what they save.
+          difference=$(($(stat -c %s "dist/kern-${TAG}.apk") - $(stat -c %s "dist/kern-${TAG}-lite.apk")))
+          echo "libraries smaller by $saved, APK by $difference"
+          if [ "$difference" -lt $((saved * 9 / 10)) ]; then
+            echo "::error::the lite APK is not smaller by what its libraries save"
+            exit 1
+          fi
 
       # apksigner fails on an unsigned APK. The comparison stops a changed or mistaken key
       # from reaching a release, where it would block every installed copy from updating.
