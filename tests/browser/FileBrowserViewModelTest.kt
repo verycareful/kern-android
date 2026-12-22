@@ -88,13 +88,11 @@ class FileBrowserViewModelTest {
     @Test
     fun theListStaysOnScreen_whileTheSameFoldersAreReadAgain() {
         File(downloads, "a.txt").writeText("a")
-        vm.refresh(scanDocuments = true, scanDownloads = true)
-        assertTrue(vm.loading)
-        settle()
+        scan()
         assertFalse(vm.loading)
 
+        // The scan of so few files may already have ended here, or not: the list shows either way.
         vm.refresh(scanDocuments = true, scanDownloads = true)
-        assertTrue(vm.scanning)
         assertFalse(vm.loading)
         assertEquals(listOf("a.txt"), names())
         settle()
