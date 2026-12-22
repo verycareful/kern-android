@@ -67,9 +67,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
 import dev.kern.i18n.UiText
 
-private const val MARKDOWN_MIME = "text/markdown"
-private const val TEXT_MIME = "text/plain"
-
 /**
  * Editor for Markdown and plain text files. Both edit the raw source; Markdown
  * also has a Preview mode that shows the rendered document, and a toolbar of
@@ -85,6 +82,7 @@ fun TextEditorScreen(
     LaunchedEffect(filePath) { vm.start(filePath, format) }
     ResizeForKeyboard()
     val hue = KernTheme.formatColor(if (vm.markdown) DocumentFormat.MARKDOWN else format)
+    val exportName = vm.fileName.ifBlank { if (vm.markdown) "export.md" else "export.txt" }
     val editing = vm.mode == TextEditorViewModel.Mode.EDIT
 
     EditorChrome(
@@ -94,8 +92,8 @@ fun TextEditorScreen(
         error = vm.error,
         hue = hue,
         onSave = vm::save,
-        exportMimeType = if (vm.markdown) MARKDOWN_MIME else TEXT_MIME,
-        exportFileName = vm.fileName.ifBlank { if (vm.markdown) "export.md" else "export.txt" },
+        exportMimeType = SaveAsType.of(exportName),
+        exportFileName = exportName,
         onExportToUri = vm::exportTo,
         toolbar = if (editing) ({ SourceToolbar(vm) }) else null,
         find = vm,
