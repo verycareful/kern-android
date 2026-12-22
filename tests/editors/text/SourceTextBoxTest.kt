@@ -17,6 +17,7 @@ import android.text.style.UnderlineSpan
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import dev.kern.markdownbridge.KernkraftMarkdown
@@ -230,8 +231,9 @@ class SourceTextBoxTest {
         val vm = TextEditorViewModel(RuntimeEnvironment.getApplication()).also { created += it }
         var keyword = 0
         vm.language = { _, _ -> KernkraftMarkdown.CodeLanguage("rust", "Rust", null) }
-        vm.highlight = { _, _ -> listOf(KernkraftMarkdown.CodeSpan(keyword, keyword + 3, "keyword")) }
-        vm.codeCheck = { _, _ -> KernkraftMarkdown.CodeCheck.Ok(emptyList()) }
+        val engine = FakeCodeEngine(colours = { _, _, _ -> listOf(KernkraftMarkdown.CodeSpan(keyword, keyword + 3, "keyword")) })
+        vm.codeEngine = engine
+        vm.onPaintedPart(0, 3)
         vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
         waitFor { vm.sourceSpans.isNotEmpty() }
         val box = SourceEditText(activity, vm)
@@ -241,6 +243,8 @@ class SourceTextBoxTest {
         box.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(800, View.MeasureSpec.EXACTLY))
         box.layout(0, 0, 1080, 800)
         box.restyle(force = true)
+        Snapshot.sendApplyNotifications()
+        waitFor { engine.asked.last() == 0 to box.editableText.length }
         val spans = { box.editableText.getSpans(0, box.editableText.length, CharacterStyle::class.java).toSet() }
         val first = spans()
         assertEquals(1, first.size)
@@ -248,7 +252,7 @@ class SourceTextBoxTest {
         assertEquals(first, spans())
         keyword = 4
         vm.edit(13, 13, "!", TextRange(14))
-        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+        Snapshot.sendApplyNotifications()
         waitFor { vm.sourceSpans.firstOrNull()?.start == 4 }
         box.mirror(vm.state.text, vm.state.selection)
         box.restyle(force = true)

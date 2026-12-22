@@ -5,8 +5,10 @@ Kern Android's Markdown preview gets its page from kernkraft, the shared Rust li
 Desktop does through Tauri: both apps show one rendering and one preview page. The text
 editor gets its Markdown colours (`nativeSourceSpans`), its JSON, TOML, YAML and XML
 errors (`nativeSyntaxCheck`), and a code file's language, colours and syntax errors
-(`nativeCodeLanguage`, `nativeCodeHighlight`, `nativeCodeCheck`) the same way. kernkraft is
-AGPL-3.0, like Kern Android, so the bridge files carry the AGPL-3.0 header only.
+(`nativeCodeLanguage`, `nativeCodeOpen`, `nativeCodeEdit`, `nativeCodeHighlight`,
+`nativeCodeCheck`, `nativeCodeClose`) the same way. A code file stays open in kernkraft while
+it is edited: `src/editors/text/CodeDocument.kt` sends each change and asks only for the part
+around the screen. kernkraft is AGPL-3.0, like Kern Android, so the bridge files carry the AGPL-3.0 header only.
 
 ## The two halves
 
@@ -31,5 +33,6 @@ uncoloured.
 The editor finds a file's check format through `nativeCodeLanguage`. A library built before
 the code calls (kernkraft before 0.2.13.0.54, such as a stale `jniLibs/` in a local build)
 lacks it, so the language lookup answers nothing and the JSON, TOML, YAML and XML check is
-skipped too, though that library could run it. CI and release builds use the pinned kernkraft,
+skipped too, though that library could run it. One from before 0.2.13.0.72 has no open files,
+so code is left uncoloured and unchecked. CI and release builds use the pinned kernkraft,
 so only such local builds are affected; rebuilding the library fixes it.

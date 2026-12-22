@@ -282,11 +282,11 @@ class TextEditorViewModelTest {
     fun aCodeFile_isColouredAndChecked_byItsLanguage_andPlainTextIsNot() {
         val file = File(dir, "main.rs").apply { writeText("fn main() { let x = 1 }\n") }
         val vm = newViewModel()
-        vm.highlight = { language, _ -> listOf(KernkraftMarkdown.CodeSpan(0, 2, if (language == "rust") "keyword" else "?")) }
-        vm.codeCheck = { language, text ->
-            val at = text.indexOf('}')
-            KernkraftMarkdown.CodeCheck.Ok(if (language == "rust" && at > 0) listOf(KernkraftMarkdown.CodeError(at - 1, at - 1, missing = true, symbol = ";")) else emptyList())
-        }
+        vm.codeEngine = FakeCodeEngine(
+            colours = { text, from, to -> listOf(KernkraftMarkdown.CodeSpan(from, minOf(to, text.indexOf(' ')), "keyword")) },
+            errors = { text -> listOf(text.indexOf('}').let { KernkraftMarkdown.CodeError(it - 1, it - 1, missing = true, symbol = ";") }) },
+        )
+        vm.onPaintedPart(0, 24)
         vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
         waitFor { vm.codeErrors.isNotEmpty() && vm.sourceSpans.isNotEmpty() }
         assertEquals("rust", vm.codeLanguage?.id)

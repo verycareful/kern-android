@@ -598,6 +598,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         painted.putAll(now)
         paintedFrom = from
         paintedTo = to
+        vm.onPaintedPart(from, to)
     }
 
     override fun bringPointIntoView(offset: Int): Boolean = !keepsScroll && super.bringPointIntoView(offset)

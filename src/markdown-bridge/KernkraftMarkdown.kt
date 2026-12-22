@@ -3,6 +3,7 @@
 
 package dev.kern.markdownbridge
 
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
@@ -12,8 +13,9 @@ import java.io.File
  * that kernkraft's bundle shows, Kern Desktop's page too, so both apps show one rendering.
  * [check] finds the syntax errors of JSON, TOML, YAML and XML text, as Kern Desktop does, and
  * [sourceSpans] finds the Markdown syntax the editor colours, with the preview's own parser.
- * [codeLanguage], [codeHighlight] and [codeCheck] name a code file's language, colour its text
- * and find its syntax errors, the same answers Kern Desktop gets.
+ * [codeLanguage] names a code file's language. [codeOpen] keeps such a file open in kernkraft,
+ * [codeEdit] passes on each change to it, and [codeHighlight] and [codeCheck] give the colours of
+ * a part of it and its syntax errors, the same answers Kern Desktop gets.
  *
  * Each `nativeXxx` declaration is bound by name to the
  * `Java_dev_kern_markdownbridge_KernkraftMarkdown_nativeXxx` export: one JSON request in, one
@@ -207,30 +209,58 @@ object KernkraftMarkdown {
     data class CodeSpan(val start: Int, val end: Int, val kind: String)
 
     /**
-     * The colours of [text] in kernkraft's language [language] that touch chars [from] to [to],
-     * each cut to that range, in order; none when the library is missing or the answer cannot be
-     * read, which leaves the text uncoloured.
+     * Opens [text], a file in kernkraft's language [language], and gives the handle the calls
+     * below take, at revision 0; null when the library is missing or refuses. It stays open, and
+     * in memory, until [codeClose].
      */
-    fun codeHighlight(language: String, text: String, from: Int, to: Int): List<CodeSpan> {
-        if (!available) return emptyList()
-        val request = JSONObject()
-            .put("language", language)
-            .put("text", text)
-            .put("from", from)
-            .put("to", to)
-        val answer = runCatching { nativeCodeHighlight(request.toString()) }.getOrElse { return emptyList() }
-        return parseCodeSpans(answer)
+    fun codeOpen(language: String, text: String): Long? {
+        if (!available) return null
+        val request = JSONObject().put("language", language).put("text", text)
+        return answered { nativeCodeOpen(request.toString()) }?.let { parseNumber(it, "handle") }
     }
 
-    internal fun parseCodeSpans(answer: String): List<CodeSpan> = runCatching {
+    /**
+     * Replaces chars [from] to [to] of the file [handle], as it is at [revision], with [text],
+     * and gives the new revision; null when refused, which leaves the file as it was.
+     */
+    fun codeEdit(handle: Long, revision: Long, from: Int, to: Int, text: String): Long? {
+        if (!available) return null
+        val change = JSONObject().put("from", from).put("to", to).put("text", text)
+        val request = JSONObject().put("handle", handle).put("revision", revision).put("changes", JSONArray().put(change))
+        return answered { nativeCodeEdit(request.toString()) }?.let { parseNumber(it, "revision") }
+    }
+
+    /**
+     * The colours of the file [handle] at [revision] that touch chars [from] to [to], each cut
+     * to that range, in order; null when refused or the answer cannot be read.
+     */
+    fun codeHighlight(handle: Long, revision: Long, from: Int, to: Int): List<CodeSpan>? {
+        if (!available) return null
+        val request = JSONObject().put("handle", handle).put("revision", revision).put("from", from).put("to", to)
+        return answered { nativeCodeHighlight(request.toString()) }?.let(::parseCodeSpans)
+    }
+
+    /** Closes the file [handle]. */
+    fun codeClose(handle: Long) {
+        if (available) answered { nativeCodeClose(JSONObject().put("handle", handle).toString()) }
+    }
+
+    /** The answer of a call, or null when the library has no such call. */
+    private fun answered(call: () -> String): String? = runCatching(call).getOrNull()
+
+    internal fun parseNumber(answer: String, field: String): Long? = runCatching {
+        JSONObject(answer).takeIf { it.optBoolean("ok", false) }?.getLong(field)
+    }.getOrNull()
+
+    internal fun parseCodeSpans(answer: String): List<CodeSpan>? = runCatching {
         val json = JSONObject(answer)
-        if (!json.optBoolean("ok", false)) return emptyList()
+        if (!json.optBoolean("ok", false)) return null
         val list = json.getJSONArray("spans")
         (0 until list.length()).map { i ->
             val span = list.getJSONObject(i)
             CodeSpan(span.getInt("start"), span.getInt("end"), span.getString("class"))
         }
-    }.getOrElse { emptyList() }
+    }.getOrNull()
 
     /**
      * A syntax error kernkraft found in code, chars [from] to [to] (UTF-16; equal where a symbol
@@ -251,12 +281,11 @@ object KernkraftMarkdown {
         object EngineMissing : CodeCheck
     }
 
-    /** The syntax errors of [text] in kernkraft's language [language]. */
-    fun codeCheck(language: String, text: String): CodeCheck {
+    /** The syntax errors of the file [handle] at [revision]. */
+    fun codeCheck(handle: Long, revision: Long): CodeCheck {
         if (!available) return CodeCheck.EngineMissing
-        val request = JSONObject().put("language", language).put("text", text)
-        val answer = runCatching { nativeCodeCheck(request.toString()) }
-            .getOrElse { return CodeCheck.EngineMissing }
+        val request = JSONObject().put("handle", handle).put("revision", revision)
+        val answer = answered { nativeCodeCheck(request.toString()) } ?: return CodeCheck.EngineMissing
         return parseCodeCheck(answer)
     }
 
@@ -286,6 +315,12 @@ object KernkraftMarkdown {
     @JvmStatic private external fun nativeSourceSpans(request: String): String
 
     @JvmStatic private external fun nativeCodeLanguage(request: String): String
+
+    @JvmStatic private external fun nativeCodeOpen(request: String): String
+
+    @JvmStatic private external fun nativeCodeEdit(request: String): String
+
+    @JvmStatic private external fun nativeCodeClose(request: String): String
 
     @JvmStatic private external fun nativeCodeHighlight(request: String): String
 

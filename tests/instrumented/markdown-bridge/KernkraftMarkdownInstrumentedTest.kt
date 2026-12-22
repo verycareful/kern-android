@@ -66,4 +66,20 @@ class KernkraftMarkdownInstrumentedTest {
         assertTrue(spans.toString(), spans.any { it.kind == "heading" && it.start == 0 })
         assertTrue(spans.toString(), spans.any { it.kind == "strong" && it.start == 9 && it.end == 17 })
     }
+
+    @Test
+    fun an_open_code_file_is_coloured_and_checked_as_it_is_edited() {
+        val handle = KernkraftMarkdown.codeOpen("rust", "fn main() {}\n")!!
+        val spans = KernkraftMarkdown.codeHighlight(handle, 0, 0, 13)!!
+        assertTrue(spans.toString(), spans.any { it.start == 0 && it.end == 2 && it.kind == "keyword" })
+        // An emoji is two chars in a String, and the text after it is still found.
+        val revision = KernkraftMarkdown.codeEdit(handle, 0, 0, 0, "// \uD83D\uDE04\n")!!
+        assertEquals(1L, revision)
+        val moved = KernkraftMarkdown.codeHighlight(handle, revision, 6, 19)!!
+        assertTrue(moved.toString(), moved.any { it.start == 6 && it.end == 8 && it.kind == "keyword" })
+        assertEquals(KernkraftMarkdown.CodeCheck.Ok(emptyList()), KernkraftMarkdown.codeCheck(handle, revision))
+        assertEquals("a revision the file is not at is refused", null, KernkraftMarkdown.codeHighlight(handle, 0, 0, 5))
+        KernkraftMarkdown.codeClose(handle)
+        assertEquals(null, KernkraftMarkdown.codeHighlight(handle, revision, 0, 5))
+    }
 }

@@ -138,8 +138,19 @@ class KernkraftMarkdownTest {
                 """{"ok":true,"spans":[{"start":0,"end":2,"class":"keyword"},{"start":3,"end":4,"class":"function"}]}""",
             ),
         )
-        assertEquals(emptyList<KernkraftMarkdown.CodeSpan>(), KernkraftMarkdown.parseCodeSpans("""{"ok":false}"""))
-        assertEquals(emptyList<KernkraftMarkdown.CodeSpan>(), KernkraftMarkdown.codeHighlight("rust", "fn a", 0, 4))
+        assertEquals(null, KernkraftMarkdown.parseCodeSpans("""{"ok":false,"kind":"WrongRevision","message":"x"}"""))
+        assertEquals(null, KernkraftMarkdown.codeHighlight(1, 0, 0, 4))
+    }
+
+    @Test
+    fun an_open_and_an_edit_answer_give_their_number_and_a_refusal_gives_none() {
+        assertEquals(7L, KernkraftMarkdown.parseNumber("""{"ok":true,"handle":7,"revision":0}""", "handle"))
+        assertEquals(3L, KernkraftMarkdown.parseNumber("""{"ok":true,"revision":3}""", "revision"))
+        for (answer in listOf("""{"ok":false,"kind":"BadChange","message":"x"}""", """{"ok":true}""", "not json")) {
+            assertEquals(answer, null, KernkraftMarkdown.parseNumber(answer, "revision"))
+        }
+        assertEquals(null, KernkraftMarkdown.codeOpen("rust", "fn"))
+        assertEquals(null, KernkraftMarkdown.codeEdit(1, 0, 0, 0, "a"))
     }
 
     @Test
@@ -161,6 +172,6 @@ class KernkraftMarkdownTest {
             KernkraftMarkdown.parseCodeCheck("""{"ok":false,"kind":"BadRequest","message":"not a code language: x"}"""),
         )
         assertTrue(KernkraftMarkdown.parseCodeCheck("not json") is KernkraftMarkdown.CodeCheck.Failed)
-        assertEquals(KernkraftMarkdown.CodeCheck.EngineMissing, KernkraftMarkdown.codeCheck("rust", "fn"))
+        assertEquals(KernkraftMarkdown.CodeCheck.EngineMissing, KernkraftMarkdown.codeCheck(1, 0))
     }
 }

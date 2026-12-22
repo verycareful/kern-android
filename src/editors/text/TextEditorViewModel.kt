@@ -39,6 +39,8 @@ import dev.kern.markdownbridge.KernkraftMarkdown
 import java.io.File
 import dev.kern.editors.markdown.MarkdownProblems
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -152,16 +154,17 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         }
     }
 
-    /** Checks the text as kernkraft's code language [language] now and again each time typing pauses. */
-    private fun watchCode(language: String) {
+    /** Checks the text of [code] now and again each time typing pauses. */
+    private fun watchCode(code: CodeDocument) {
         viewModelScope.launch {
             snapshotFlow { state.text }
                 .debounce(SYNTAX_PAUSE_MS)
                 .map { text -> withContext(Dispatchers.Default) { text.toString() } }
                 .distinctUntilChanged()
                 .collectLatest { text ->
+                    val answer = code.check(text)
                     val (errors, lines) = withContext(Dispatchers.Default) {
-                        val found = (codeCheck(language, text) as? KernkraftMarkdown.CodeCheck.Ok)?.errors.orEmpty()
+                        val found = (answer as? KernkraftMarkdown.CodeCheck.Ok)?.errors.orEmpty()
                         found to SyntaxProblems.linesOf(text, found.map { it.from })
                     }
                     codeErrors = errors
@@ -178,10 +181,40 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     /**
      * The colours of the text as last read: Markdown syntax for a Markdown file, kernkraft's code
-     * classes for a code file; empty for plain text.
+     * classes for the part of a code file around the screen; empty for plain text.
      */
     var sourceSpans by mutableStateOf<List<KernkraftMarkdown.SourceSpan>>(emptyList())
         private set
+
+    /** The part of the text the editor paints, which is what a code file is coloured for; null before its first layout. */
+    private var paintedPart by mutableStateOf<Pair<Int, Int>?>(null)
+
+    /** Tells which part of the text, chars [from] to [to], the editor paints from now on. */
+    fun onPaintedPart(from: Int, to: Int) {
+        paintedPart = from to to
+    }
+
+    /**
+     * Reads the colours of the painted part of [code] again after each change of the text or of
+     * the part; a file too large is left plain. Only typing is waited out, so a scroll gets its
+     * colours at once.
+     */
+    private fun watchCodeSpans(code: CodeDocument) {
+        viewModelScope.launch {
+            val texts = snapshotFlow { state.text }
+                .debounce(SPANS_PAUSE_MS)
+                .map { text ->
+                    if (text.length > MAX_COLOURED_CHARS) null
+                    else withContext(Dispatchers.Default) { text.toString() }
+                }
+                .distinctUntilChanged()
+            texts.combine(snapshotFlow { paintedPart }.filterNotNull()) { text, part -> text to part }
+                .collectLatest { (text, part) ->
+                    sourceSpans = if (text == null) emptyList()
+                    else code.highlight(text, part.first, part.second).map { KernkraftMarkdown.SourceSpan(it.start, it.end, it.kind) }
+                }
+        }
+    }
 
     /** Reads the colours with [read] again after each change, off the main thread; a file too large is left plain. */
     private fun watchSpans(read: (String) -> List<KernkraftMarkdown.SourceSpan>) {
@@ -216,12 +249,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     internal var language: (name: String, mime: String?) -> KernkraftMarkdown.CodeLanguage? =
         { name, mime -> KernkraftMarkdown.codeLanguage(name, mime) }
 
-    /** Colours a code file's text; kernkraft's, replaced in tests on the JVM. */
-    internal var highlight: (language: String, text: String) -> List<KernkraftMarkdown.CodeSpan> =
-        { language, text -> KernkraftMarkdown.codeHighlight(language, text, 0, text.length) }
+    /** Keeps a code file open, coloured and checked; kernkraft's, replaced in tests on the JVM. */
+    internal var codeEngine: CodeEngine = KernkraftCodeEngine
 
-    /** Checks a code file's text; kernkraft's, replaced in tests on the JVM. */
-    internal var codeCheck: (language: String, text: String) -> KernkraftMarkdown.CodeCheck = KernkraftMarkdown::codeCheck
+    private var codeDocument: CodeDocument? = null
 
     /** The [jumpRevision] the editor has moved to, so showing the editor again does not repeat the move. */
     internal var jumpShown = 0
@@ -337,7 +368,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** Where the reader is in the document. */
     val places = PlaceKeeper(app, viewModelScope)
 
-    override fun onCleared() = places.close()
+    override fun onCleared() {
+        places.close()
+        codeDocument?.close()
+    }
 
     /** Loads the document once for the URI in an editor route argument (safe to call on recomposition). */
     fun start(routeArgument: String?, format: DocumentFormat) {
@@ -387,11 +421,11 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                     val found = withContext(Dispatchers.Default) { language(loaded.name, loaded.mime) }
                     codeLanguage = found
                     if (found != null) {
-                        watchSpans { text ->
-                            highlight(found.id, text).map { KernkraftMarkdown.SourceSpan(it.start, it.end, it.kind) }
-                        }
+                        val code = CodeDocument(found.id, codeEngine)
+                        codeDocument = code
+                        watchCodeSpans(code)
                         val format = found.syntaxFormat
-                        if (format != null) watchSyntax(format) else watchCode(found.id)
+                        if (format != null) watchSyntax(format) else watchCode(code)
                     }
                 }
             }.onFailure {
