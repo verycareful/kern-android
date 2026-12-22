@@ -594,6 +594,7 @@
     <string name="md_image_offline">Surat oflaýn elýeterli däl</string>
     <string name="md_preview_engine_missing">Markdown motory bu gurnama goşulmady.</string>
     <string name="md_preview_failed">Markdown motory işlemedi: %1$s</string>
+    <string name="md_preview_reloaded">Deslapky syn saklandy we täzeden ýüklendi.</string>
     <string name="md_problem_line">%1$d-nji setir: %2$s</string>
     <string name="md_problem_image_missing">Surat tapylmady</string>
     <string name="md_problem_image_type">Deslapky görnüşiň görkezýän surat görnüşi däl</string>

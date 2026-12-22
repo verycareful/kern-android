@@ -594,6 +594,7 @@
     <string name="md_image_offline">Rasm oflayn rejimda mavjud emas</string>
     <string name="md_preview_engine_missing">Markdown mexanizmi ushbu versiyaga kiritilmagan.</string>
     <string name="md_preview_failed">Markdown mexanizmi ishlamay qoldi: %1$s</string>
+    <string name="md_preview_reloaded">Oldindan koʻrish toʻxtadi va qayta yuklandi.</string>
     <string name="md_problem_line">%1$d-qator: %2$s</string>
     <string name="md_problem_image_missing">Rasm topilmadi</string>
     <string name="md_problem_image_type">Oldindan ko‘rish ko‘rsatadigan rasm turi emas</string>

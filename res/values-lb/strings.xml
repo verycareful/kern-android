@@ -595,6 +595,7 @@
     <string name="md_image_offline">Bild offline net disponibel</string>
     <string name="md_preview_engine_missing">De Markdown-Motor ass an dëser Versioun net abegraff.</string>
     <string name="md_preview_failed">De Markdown-Motor ass feelgeschloen: %1$s</string>
+    <string name="md_preview_reloaded">D\'Virschau gouf gestoppt an nei gelueden.</string>
     <string name="md_problem_line">Linn %1$d: %2$s</string>
     <string name="md_problem_image_missing">Bild net fonnt</string>
     <string name="md_problem_image_type">Keen Bildtyp, deen d’Virschau weist</string>

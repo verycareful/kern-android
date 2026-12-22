@@ -599,6 +599,7 @@
     <string name="md_image_offline">Tsy hita offline ny sary</string>
     <string name="md_preview_engine_missing">Tsy ao anatin\'ity version ity ny motera Markdown.</string>
     <string name="md_preview_failed">Tsy nahomby ny motera Markdown: %1$s</string>
+    <string name="md_preview_reloaded">Nijanona ny topi-maso ary nakarina indray.</string>
     <string name="md_problem_line">Andalana %1$d: %2$s</string>
     <string name="md_problem_image_missing">Tsy hita ny sary</string>
     <string name="md_problem_image_type">Tsy karazan-tsary asehon’ny topi-maso</string>

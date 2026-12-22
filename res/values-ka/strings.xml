@@ -594,6 +594,7 @@
     <string name="md_image_offline">გამოსახულება ოფლაინ მიუწვდომელია</string>
     <string name="md_preview_engine_missing">Markdown ძრავა ამ ვერსიაში არ შედის.</string>
     <string name="md_preview_failed">Markdown ძრავა მწყობრიდან გამოვიდა: %1$s</string>
+    <string name="md_preview_reloaded">გადახედვა შეჩერდა და ხელახლა ჩაიტვირთა.</string>
     <string name="md_problem_line">ხაზი %1$d: %2$s</string>
     <string name="md_problem_image_missing">სურათი ვერ მოიძებნა</string>
     <string name="md_problem_image_type">ეს არ არის სურათის ტიპი, რომელსაც გადახედვა აჩვენებს</string>

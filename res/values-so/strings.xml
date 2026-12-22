@@ -594,6 +594,7 @@
     <string name="md_image_offline">Sawirku looma heli karo offline</string>
     <string name="md_preview_engine_missing">Makiinadda Markdown kuma jirto nooca barnaamijkan.</string>
     <string name="md_preview_failed">Makiinadda Markdown way fashilantay: %1$s</string>
+    <string name="md_preview_reloaded">Horu-eegistu way istaagtay oo dib ayaa loo soo raray.</string>
     <string name="md_problem_line">Sadarka %1$d: %2$s</string>
     <string name="md_problem_image_missing">Sawirka lama helin</string>
     <string name="md_problem_image_type">Ma aha nooc sawir oo horudhaca muujiyo</string>

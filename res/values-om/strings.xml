@@ -595,6 +595,7 @@
     <string name="md_image_offline">Fakkiin offline hin argamu</string>
     <string name="md_preview_engine_missing">Injiiniin Markdown gosa kana keessa hin jiru.</string>
     <string name="md_preview_failed">Injiiniin Markdown hin milkoofne: %1$s</string>
+    <string name="md_preview_reloaded">Durargiin dhaabbatee irra deebiin fe\'ame.</string>
     <string name="md_problem_line">Sarara %1$d: %2$s</string>
     <string name="md_problem_image_missing">Suuraan hin argamne</string>
     <string name="md_problem_image_type">Gosa suuraa duraargiin agarsiisu miti</string>

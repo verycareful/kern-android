@@ -572,6 +572,7 @@
     <string name="md_image_offline">Hình ảnh không xem được khi ngoại tuyến</string>
     <string name="md_preview_engine_missing">Bản dựng này không kèm công cụ Markdown.</string>
     <string name="md_preview_failed">Công cụ Markdown bị lỗi: %1$s</string>
+    <string name="md_preview_reloaded">Bản xem trước đã dừng và được tải lại.</string>
     <string name="md_problem_line">Dòng %1$d: %2$s</string>
     <string name="md_problem_image_missing">Không tìm thấy hình ảnh</string>
     <string name="md_problem_image_type">Không phải loại hình ảnh mà bản xem trước hiển thị</string>

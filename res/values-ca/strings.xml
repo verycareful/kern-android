@@ -616,6 +616,7 @@
     <string name="md_image_offline">Imatge no disponible sense connexió</string>
     <string name="md_preview_engine_missing">El motor de Markdown no s\'inclou en aquesta compilació.</string>
     <string name="md_preview_failed">El motor de Markdown ha fallat: %1$s</string>
+    <string name="md_preview_reloaded">La previsualització s\'ha aturat i s\'ha tornat a carregar.</string>
     <string name="md_problem_line">Línia %1$d: %2$s</string>
     <string name="md_problem_image_missing">No s’ha trobat la imatge</string>
     <string name="md_problem_image_type">No és un tipus d’imatge que mostri la previsualització</string>

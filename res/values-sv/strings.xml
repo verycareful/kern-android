@@ -594,6 +594,7 @@
     <string name="md_image_offline">Bilden är inte tillgänglig offline</string>
     <string name="md_preview_engine_missing">Markdown-motorn ingår inte i den här versionen.</string>
     <string name="md_preview_failed">Markdown-motorn misslyckades: %1$s</string>
+    <string name="md_preview_reloaded">Förhandsvisningen stoppades och lästes in igen.</string>
     <string name="md_problem_line">Rad %1$d: %2$s</string>
     <string name="md_problem_image_missing">Bilden hittades inte</string>
     <string name="md_problem_image_type">Inte en bildtyp som förhandsvisningen visar</string>

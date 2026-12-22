@@ -573,6 +573,7 @@
     <string name="md_image_offline">Na yaloyalo e sega ni rawa ke offline</string>
     <string name="md_preview_engine_missing">Na Markdown engine e sega ni tiko ena build oqo.</string>
     <string name="md_preview_failed">Na Markdown engine e sega ni cakacaka: %1$s</string>
+    <string name="md_preview_reloaded">E a tu na preview ka sa lodi tale.</string>
     <string name="md_problem_line">Laini %1$d: %2$s</string>
     <string name="md_problem_image_missing">E sega ni kunei na itaba</string>
     <string name="md_problem_image_type">E sega ni mataqali itaba e vakaraitaka na preview</string>

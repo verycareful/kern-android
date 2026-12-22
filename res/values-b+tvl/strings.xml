@@ -577,6 +577,7 @@
     <string name="md_image_offline">Te ata e se maua i fafo o te initaneti</string>
     <string name="md_preview_engine_missing">Te masini Markdown e se ia i te faiga tenei.</string>
     <string name="md_preview_failed">Te masini Markdown ne se mafai: %1$s</string>
+    <string name="md_preview_reloaded">Ne fakagata te preview kae toe fakafeagai.</string>
     <string name="md_problem_line">Laina %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ne seai ne maua te ata</string>
     <string name="md_problem_image_type">E se se ituaiga ata e fakaasi mai ne te preview</string>

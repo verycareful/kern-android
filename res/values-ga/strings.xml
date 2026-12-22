@@ -660,6 +660,7 @@
     <string name="md_image_offline">Níl an íomhá ar fáil as líne</string>
     <string name="md_preview_engine_missing">Níl an t-inneall Markdown san áireamh sa tógáil seo.</string>
     <string name="md_preview_failed">Theip ar an inneall Markdown: %1$s</string>
+    <string name="md_preview_reloaded">Stop an réamhamharc agus lódáladh arís é.</string>
     <string name="md_problem_line">Líne %1$d: %2$s</string>
     <string name="md_problem_image_missing">Níor aimsíodh an íomhá</string>
     <string name="md_problem_image_type">Ní cineál íomhá é a thaispeánann an réamhamharc</string>

@@ -572,6 +572,7 @@
     <string name="md_image_offline">離線時無法顯示圖片</string>
     <string name="md_preview_engine_missing">這個版本未包含 Markdown 引擎。</string>
     <string name="md_preview_failed">Markdown 引擎發生錯誤：%1$s</string>
+    <string name="md_preview_reloaded">預覽已停止並重新載入。</string>
     <string name="md_problem_line">第 %1$d 行：%2$s</string>
     <string name="md_problem_image_missing">找不到圖片</string>
     <string name="md_problem_image_type">不是預覽可顯示的圖片類型</string>

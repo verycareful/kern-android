@@ -1192,6 +1192,8 @@
     <string name="md_preview_engine_missing">The Markdown engine is not bundled in this build.</string>
     <!-- Shown in the Markdown preview in place of the document when the Markdown engine could not make it. %1$s is the engine's reason, often an English message. -->
     <string name="md_preview_failed">The Markdown engine failed: %1$s</string>
+    <!-- Shown for a few seconds over the Markdown preview after the system closed it and the app opened it again. -->
+    <string name="md_preview_reloaded">The preview stopped and was loaded again.</string>
     <!-- A line of the notice above the Markdown preview that lists the problems in the document. %1$d is the line of the document, %2$s what is wrong there (one of the md_problem_ texts). Tapping the line opens the editor there. -->
     <string name="md_problem_line">Line %1$d: %2$s</string>
     <!-- Problem in the notice above the Markdown preview: an image the document names is not in its folder. -->

@@ -599,6 +599,7 @@
     <string name="md_image_offline">Umfanekiso awutholakali ngaphandle kwenethiwekhi</string>
     <string name="md_preview_engine_missing">Injini ye-Markdown ayikho kuphethulo le.</string>
     <string name="md_preview_failed">Injini ye-Markdown ihlulekile: %1$s</string>
+    <string name="md_preview_reloaded">Ukubona ngaphambili kujamile begodu kulayitjhwe godu.</string>
     <string name="md_problem_line">Umugqa %1$d: %2$s</string>
     <string name="md_problem_image_missing">Isithombe asifumaneki</string>
     <string name="md_problem_image_type">Akusiwo umhlobo wesithombe otjengiswa kuqaliswa</string>

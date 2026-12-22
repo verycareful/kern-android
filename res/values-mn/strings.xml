@@ -594,6 +594,7 @@
     <string name="md_image_offline">Зураг офлайнаар байхгүй</string>
     <string name="md_preview_engine_missing">Markdown хөдөлгүүр энэ хувилбарт ороогүй байна.</string>
     <string name="md_preview_failed">Markdown хөдөлгүүр амжилтгүй болов: %1$s</string>
+    <string name="md_preview_reloaded">Урьдчилан харах зогсож, дахин ачаалагдлаа.</string>
     <string name="md_problem_line">Мөр %1$d: %2$s</string>
     <string name="md_problem_image_missing">Зураг олдсонгүй</string>
     <string name="md_problem_image_type">Урьдчилан харахад харуулах зургийн төрөл биш</string>

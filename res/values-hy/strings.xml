@@ -594,6 +594,7 @@
     <string name="md_image_offline">Պատկերը հասանելի չէ անցանց</string>
     <string name="md_preview_engine_missing">Markdown շարժիչը ներառված չէ այս կառուցվածքում։</string>
     <string name="md_preview_failed">Markdown շարժիչը ձախողվեց. %1$s</string>
+    <string name="md_preview_reloaded">Նախադիտումը կանգնեց և նորից բեռնվեց։</string>
     <string name="md_problem_line">Տող %1$d. %2$s</string>
     <string name="md_problem_image_missing">Պատկերը չի գտնվել</string>
     <string name="md_problem_image_type">Նախադիտման ցուցադրվող պատկերի տեսակ չէ</string>

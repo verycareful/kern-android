@@ -577,6 +577,7 @@
     <string name="md_image_offline">Foto pa tõe n yaa reseau ka be ye</string>
     <string name="md_preview_engine_missing">Markdown moteur pa be ne applikasyõ kãng.</string>
     <string name="md_preview_failed">Markdown moteur pa tõog ye : %1$s</string>
+    <string name="md_preview_reloaded">Preview wã yalsame n lebg n loade.</string>
     <string name="md_problem_line">Sor %1$d: %2$s</string>
     <string name="md_problem_image_missing">Foto pa yi ye</string>
     <string name="md_problem_image_type">Pa foto buud preview wẽnemd ye</string>

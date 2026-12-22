@@ -572,6 +572,7 @@
     <string name="md_image_offline">Kāore e wātea ana te pikitia i te tuimotu</string>
     <string name="md_preview_engine_missing">Kāore te mīhini Markdown i roto i tēnei putanga.</string>
     <string name="md_preview_failed">I rahua te mīhini Markdown: %1$s</string>
+    <string name="md_preview_reloaded">I mutu te arokite, ā, kua utaina anō.</string>
     <string name="md_problem_line">Rārangi %1$d: %2$s</string>
     <string name="md_problem_image_missing">Kāore i kitea te whakaahua</string>
     <string name="md_problem_image_type">Ehara i te momo whakaahua e whakaaturia ana e te arokite</string>

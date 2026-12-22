@@ -616,6 +616,7 @@
     <string name="md_image_offline">Imagen no disponible sin conexión</string>
     <string name="md_preview_engine_missing">Esta versión no incluye el motor de Markdown.</string>
     <string name="md_preview_failed">El motor de Markdown falló: %1$s</string>
+    <string name="md_preview_reloaded">La vista previa se detuvo y se volvió a cargar.</string>
     <string name="md_problem_line">Línea %1$d: %2$s</string>
     <string name="md_problem_image_missing">No se encontró la imagen</string>
     <string name="md_problem_image_type">No es un tipo de imagen que muestre la vista previa</string>

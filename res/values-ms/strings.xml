@@ -572,6 +572,7 @@
     <string name="md_image_offline">Imej tidak tersedia secara luar talian</string>
     <string name="md_preview_engine_missing">Enjin Markdown tidak disertakan dalam binaan ini.</string>
     <string name="md_preview_failed">Enjin Markdown gagal: %1$s</string>
+    <string name="md_preview_reloaded">Pratonton terhenti dan dimuatkan semula.</string>
     <string name="md_problem_line">Baris %1$d: %2$s</string>
     <string name="md_problem_image_missing">Imej tidak ditemui</string>
     <string name="md_problem_image_type">Bukan jenis imej yang dipaparkan pratonton</string>

@@ -594,6 +594,7 @@
     <string name="md_image_offline">படம் ஆஃப்லைனில் கிடைக்காது</string>
     <string name="md_preview_engine_missing">இந்தப் பதிப்பில் Markdown இன்ஜின் சேர்க்கப்படவில்லை.</string>
     <string name="md_preview_failed">Markdown இன்ஜின் தோல்வியடைந்தது: %1$s</string>
+    <string name="md_preview_reloaded">முன்னோட்டம் நின்றுவிட்டது, மீண்டும் ஏற்றப்பட்டது.</string>
     <string name="md_problem_line">வரி %1$d: %2$s</string>
     <string name="md_problem_image_missing">படம் கிடைக்கவில்லை</string>
     <string name="md_problem_image_type">முன்னோட்டம் காட்டும் பட வகை அல்ல</string>

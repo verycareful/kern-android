@@ -594,6 +594,7 @@
     <string name="md_image_offline">अफलाइन छवि उपलब्ध छैन</string>
     <string name="md_preview_engine_missing">यो बिल्डमा Markdown इन्जिन समावेश गरिएको छैन।</string>
     <string name="md_preview_failed">Markdown इन्जिन असफल भयो: %1$s</string>
+    <string name="md_preview_reloaded">पूर्वावलोकन रोकियो र फेरि लोड गरियो।</string>
     <string name="md_problem_line">लाइन %1$d: %2$s</string>
     <string name="md_problem_image_missing">छवि फेला परेन</string>
     <string name="md_problem_image_type">पूर्वावलोकनले देखाउने छविको प्रकार होइन</string>

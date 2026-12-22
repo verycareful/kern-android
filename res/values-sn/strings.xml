@@ -595,6 +595,7 @@
     <string name="md_image_offline">Mufananidzo hauwanikwi pasina network</string>
     <string name="md_preview_engine_missing">Injini yeMarkdown haisi mushanduro iyi.</string>
     <string name="md_preview_failed">Injini yeMarkdown yatadza: %1$s</string>
+    <string name="md_preview_reloaded">Kuona kwekutanga kwakamira ndokutakurwa zvakare.</string>
     <string name="md_problem_line">Mutsara %1$d: %2$s</string>
     <string name="md_problem_image_missing">Mufananidzo hauna kuwanikwa</string>
     <string name="md_problem_image_type">Haisi rudzi rwemufananidzo runoratidzwa nekuongorora</string>

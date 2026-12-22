@@ -572,6 +572,7 @@
     <string name="md_image_offline">تصویر آف لائن دستیاب نہیں</string>
     <string name="md_preview_engine_missing">ایس بلڈ وچ Markdown انجن شامل نہیں۔</string>
     <string name="md_preview_failed">Markdown انجن ناکام ہو گیا: %1$s</string>
+    <string name="md_preview_reloaded">پیش منظر رک گیا سی تے دوبارہ لوڈ کیتا گیا۔</string>
     <string name="md_problem_line">سطر %1$d: %2$s</string>
     <string name="md_problem_image_missing">تصویر نئیں لبھی</string>
     <string name="md_problem_image_type">ایہ تصویر دی اوہ قسم نئیں جیہڑی پیش نظارہ وکھاندا اے</string>

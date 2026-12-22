@@ -616,6 +616,7 @@
     <string name="md_image_offline">Imaginea nu este disponibilă offline</string>
     <string name="md_preview_engine_missing">Motorul Markdown nu este inclus în această versiune.</string>
     <string name="md_preview_failed">Motorul Markdown a eșuat: %1$s</string>
+    <string name="md_preview_reloaded">Previzualizarea s-a oprit și a fost încărcată din nou.</string>
     <string name="md_problem_line">Linia %1$d: %2$s</string>
     <string name="md_problem_image_missing">Imaginea nu a fost găsită</string>
     <string name="md_problem_image_type">Nu este un tip de imagine pe care îl arată previzualizarea</string>

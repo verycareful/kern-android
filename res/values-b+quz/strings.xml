@@ -573,6 +573,7 @@
     <string name="md_image_offline">Rikch\'ayqa manan offlinepi kanchu</string>
     <string name="md_preview_engine_missing">Markdown motorqa kay versionpi manan kanchu.</string>
     <string name="md_preview_failed">Markdown motorqa pantarqan: %1$s</string>
+    <string name="md_preview_reloaded">Ñawpaq qhaway sayarqan, hinaspa wakmanta cargakun.</string>
     <string name="md_problem_line">Siq’i %1$d: %2$s</string>
     <string name="md_problem_image_missing">Mana rikchaqa tarikunchu</string>
     <string name="md_problem_image_type">Manan qhawarichiqpa rikuchisqan rikcha kasqachu</string>

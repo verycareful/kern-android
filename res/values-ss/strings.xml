@@ -595,6 +595,7 @@
     <string name="md_image_offline">Sithombe asitfolakali ngaphandle kwenethiwekhi</string>
     <string name="md_preview_engine_missing">Injini ye-Markdown ayifakiwe kule vesheni.</string>
     <string name="md_preview_failed">Injini ye-Markdown ihlulekile: %1$s</string>
+    <string name="md_preview_reloaded">Kubuka kucala kumile kwaphindze kwalayishwa.</string>
     <string name="md_problem_line">Umugca %1$d: %2$s</string>
     <string name="md_problem_image_missing">Sitfombe asitfolakalanga</string>
     <string name="md_problem_image_type">Akusiwo luhlobo lwesitfombe loluvetwa kukubuka</string>

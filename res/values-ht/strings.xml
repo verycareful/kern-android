@@ -572,6 +572,7 @@
     <string name="md_image_offline">Imaj la pa disponib offline</string>
     <string name="md_preview_engine_missing">Motè Markdown la pa enkli nan vèsyon sa a.</string>
     <string name="md_preview_failed">Motè Markdown la echwe: %1$s</string>
+    <string name="md_preview_reloaded">Apèsi a te sispann epi li chaje ankò.</string>
     <string name="md_problem_line">Liy %1$d: %2$s</string>
     <string name="md_problem_image_missing">Imaj la pa jwenn</string>
     <string name="md_problem_image_type">Se pa yon kalite imaj apèsi a montre</string>

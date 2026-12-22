@@ -594,6 +594,7 @@
     <string name="md_image_offline">Picture no dey offline</string>
     <string name="md_preview_engine_missing">Di Markdown engine no dey inside dis build.</string>
     <string name="md_preview_failed">Di Markdown engine fail: %1$s</string>
+    <string name="md_preview_reloaded">Di preview stop and e don load again.</string>
     <string name="md_problem_line">Line %1$d: %2$s</string>
     <string name="md_problem_image_missing">We no see di picture</string>
     <string name="md_problem_image_type">No be picture type wey di preview dey show</string>

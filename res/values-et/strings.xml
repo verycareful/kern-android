@@ -594,6 +594,7 @@
     <string name="md_image_offline">Pilt pole võrguühenduseta saadaval</string>
     <string name="md_preview_engine_missing">Markdown-mootor pole selles järgus kaasatud.</string>
     <string name="md_preview_failed">Markdown-mootor ebaõnnestus: %1$s</string>
+    <string name="md_preview_reloaded">Eelvaade peatus ja laaditi uuesti.</string>
     <string name="md_problem_line">Rida %1$d: %2$s</string>
     <string name="md_problem_image_missing">Pilti ei leitud</string>
     <string name="md_problem_image_type">Pole pilditüüp, mida eelvaade näitab</string>

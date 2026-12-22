@@ -594,6 +594,7 @@
     <string name="md_image_offline">Resim çevrimdışı kullanılamıyor</string>
     <string name="md_preview_engine_missing">Markdown motoru bu sürüme dahil değil.</string>
     <string name="md_preview_failed">Markdown motoru başarısız oldu: %1$s</string>
+    <string name="md_preview_reloaded">Önizleme durdu ve yeniden yüklendi.</string>
     <string name="md_problem_line">Satır %1$d: %2$s</string>
     <string name="md_problem_image_missing">Görsel bulunamadı</string>
     <string name="md_problem_image_type">Önizlemenin gösterdiği bir görsel türü değil</string>

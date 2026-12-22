@@ -616,6 +616,7 @@
     <string name="md_image_offline">Immagine non disponibile offline</string>
     <string name="md_preview_engine_missing">Il motore Markdown non è incluso in questa versione.</string>
     <string name="md_preview_failed">Il motore Markdown ha avuto un errore: %1$s</string>
+    <string name="md_preview_reloaded">L\'anteprima si è interrotta ed è stata ricaricata.</string>
     <string name="md_problem_line">Riga %1$d: %2$s</string>
     <string name="md_problem_image_missing">Immagine non trovata</string>
     <string name="md_problem_image_type">Non è un tipo di immagine che l’anteprima mostra</string>

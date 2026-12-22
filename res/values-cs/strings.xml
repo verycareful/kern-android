@@ -638,6 +638,7 @@
     <string name="md_image_offline">Obrázek není offline dostupný</string>
     <string name="md_preview_engine_missing">Modul Markdown není v tomto sestavení obsažen.</string>
     <string name="md_preview_failed">Modul Markdown selhal: %1$s</string>
+    <string name="md_preview_reloaded">Náhled se zastavil a byl znovu načten.</string>
     <string name="md_problem_line">Řádek %1$d: %2$s</string>
     <string name="md_problem_image_missing">Obrázek nebyl nalezen</string>
     <string name="md_problem_image_type">Není to typ obrázku, který náhled zobrazí</string>

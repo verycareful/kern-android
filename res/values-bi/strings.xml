@@ -573,6 +573,7 @@
     <string name="md_image_offline">Pija i no stap taem i no gat intanet</string>
     <string name="md_preview_engine_missing">Markdown inglen i no stap long vesen ia.</string>
     <string name="md_preview_failed">Markdown inglen i fail: %1$s</string>
+    <string name="md_preview_reloaded">Preview i stop mo i lod bakegen.</string>
     <string name="md_problem_line">Laen %1$d: %2$s</string>
     <string name="md_problem_image_missing">Pija i no stap</string>
     <string name="md_problem_image_type">I no kaen pija we preview i soem</string>

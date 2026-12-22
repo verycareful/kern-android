@@ -595,6 +595,7 @@
     <string name="md_image_offline">Seswantšho ga se hwetšagale ka ntle ga inthanete</string>
     <string name="md_preview_engine_missing">Enjene ya Markdown ga e akaretšwe go yona ye.</string>
     <string name="md_preview_failed">Enjene ya Markdown e paletšwe: %1$s</string>
+    <string name="md_preview_reloaded">Ponelopele e emišitše gomme ya laišwa gape.</string>
     <string name="md_problem_line">Mothaladi %1$d: %2$s</string>
     <string name="md_problem_image_missing">Seswantšho ga se sa hwetšwa</string>
     <string name="md_problem_image_type">Ga se mohuta wa seswantšho wo ponelopele e o bontšhago</string>

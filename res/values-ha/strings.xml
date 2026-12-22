@@ -594,6 +594,7 @@
     <string name="md_image_offline">Hoton ba ya samuwa ba tare da intanet ba</string>
     <string name="md_preview_engine_missing">Ba a haɗa injin Markdown a cikin wannan ginin ba.</string>
     <string name="md_preview_failed">Injin Markdown ya kasa: %1$s</string>
+    <string name="md_preview_reloaded">Samfotin ya tsaya kuma an sake loda shi.</string>
     <string name="md_problem_line">Layi %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ba a sami hoton ba</string>
     <string name="md_problem_image_type">Ba nau’in hoto ne da samfoti ke nunawa ba</string>

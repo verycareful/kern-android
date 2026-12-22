@@ -572,6 +572,7 @@
     <string name="md_image_offline">图片离线不可用</string>
     <string name="md_preview_engine_missing">此版本未包含 Markdown 引擎。</string>
     <string name="md_preview_failed">Markdown 引擎出错：%1$s</string>
+    <string name="md_preview_reloaded">预览已停止并重新加载。</string>
     <string name="md_problem_line">第 %1$d 行：%2$s</string>
     <string name="md_problem_image_missing">找不到图片</string>
     <string name="md_problem_image_type">不是预览可显示的图片类型</string>

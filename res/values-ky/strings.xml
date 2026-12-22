@@ -594,6 +594,7 @@
     <string name="md_image_offline">Сүрөт оффлайн жеткиликсиз</string>
     <string name="md_preview_engine_missing">Markdown кыймылдаткычы бул нускага кошулган эмес.</string>
     <string name="md_preview_failed">Markdown кыймылдаткычы иштебей калды: %1$s</string>
+    <string name="md_preview_reloaded">Алдын ала көрүү токтоп, кайра жүктөлдү.</string>
     <string name="md_problem_line">%1$d-сап: %2$s</string>
     <string name="md_problem_image_missing">Сүрөт табылган жок</string>
     <string name="md_problem_image_type">Алдын ала көрүү көрсөтө турган сүрөт түрү эмес</string>

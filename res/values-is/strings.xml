@@ -594,6 +594,7 @@
     <string name="md_image_offline">Mynd ekki tiltæk án nettengingar</string>
     <string name="md_preview_engine_missing">Markdown-vélin fylgir ekki með þessari útgáfu.</string>
     <string name="md_preview_failed">Markdown-vélin bilaði: %1$s</string>
+    <string name="md_preview_reloaded">Forskoðunin stöðvaðist og var hlaðin aftur.</string>
     <string name="md_problem_line">Lína %1$d: %2$s</string>
     <string name="md_problem_image_missing">Mynd fannst ekki</string>
     <string name="md_problem_image_type">Ekki myndgerð sem forskoðunin sýnir</string>

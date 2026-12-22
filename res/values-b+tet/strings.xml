@@ -572,6 +572,7 @@
     <string name="md_image_offline">Imajen la disponivel offline</string>
     <string name="md_preview_engine_missing">Motór Markdown la inklui iha versaun ne\'e.</string>
     <string name="md_preview_failed">Motór Markdown falla: %1$s</string>
+    <string name="md_preview_reloaded">Pre-vizualizasaun para no karrega fali.</string>
     <string name="md_problem_line">Liña %1$d: %2$s</string>
     <string name="md_problem_image_missing">La hetan imajen</string>
     <string name="md_problem_image_type">La’ós tipu imajen ne’ebé prevista hatudu</string>

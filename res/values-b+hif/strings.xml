@@ -572,6 +572,7 @@
     <string name="md_image_offline">Picture offline nai mil sakti</string>
     <string name="md_preview_engine_missing">Markdown engine is build me nai hai.</string>
     <string name="md_preview_failed">Markdown engine fail ho gaya: %1$s</string>
+    <string name="md_preview_reloaded">Preview ruk gaya aur fir se load bhaya.</string>
     <string name="md_problem_line">Line %1$d: %2$s</string>
     <string name="md_problem_image_missing">Photo nai mila</string>
     <string name="md_problem_image_type">Ii photo ke kisim preview nai dikhata</string>

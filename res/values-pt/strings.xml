@@ -616,6 +616,7 @@
     <string name="md_image_offline">Imagem indisponível offline</string>
     <string name="md_preview_engine_missing">O mecanismo de Markdown não está incluído nesta versão.</string>
     <string name="md_preview_failed">O mecanismo de Markdown falhou: %1$s</string>
+    <string name="md_preview_reloaded">A pré-visualização parou e foi carregada novamente.</string>
     <string name="md_problem_line">Linha %1$d: %2$s</string>
     <string name="md_problem_image_missing">Imagem não encontrada</string>
     <string name="md_problem_image_type">Não é um tipo de imagem que a pré-visualização mostra</string>

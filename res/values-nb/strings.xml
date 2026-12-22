@@ -594,6 +594,7 @@
     <string name="md_image_offline">Bildet er ikke tilgjengelig frakoblet</string>
     <string name="md_preview_engine_missing">Markdown-motoren er ikke med i denne versjonen.</string>
     <string name="md_preview_failed">Markdown-motoren feilet: %1$s</string>
+    <string name="md_preview_reloaded">Forhåndsvisningen stoppet og ble lastet inn på nytt.</string>
     <string name="md_problem_line">Linje %1$d: %2$s</string>
     <string name="md_problem_image_missing">Fant ikke bildet</string>
     <string name="md_problem_image_type">Ikke en bildetype forhåndsvisningen viser</string>

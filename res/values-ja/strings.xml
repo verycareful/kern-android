@@ -572,6 +572,7 @@
     <string name="md_image_offline">画像はオフラインでは表示できません</string>
     <string name="md_preview_engine_missing">このビルドには Markdown エンジンが含まれていません。</string>
     <string name="md_preview_failed">Markdown エンジンでエラーが発生しました: %1$s</string>
+    <string name="md_preview_reloaded">プレビューが停止したため、再読み込みしました。</string>
     <string name="md_problem_line">%1$d 行目：%2$s</string>
     <string name="md_problem_image_missing">画像が見つかりません</string>
     <string name="md_problem_image_type">プレビューで表示できる画像の種類ではありません</string>

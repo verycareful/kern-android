@@ -594,6 +594,7 @@
     <string name="md_image_offline">Umfanekiso awufumaneki ngaphandle kwe-intanethi</string>
     <string name="md_preview_engine_missing">Injini ye-Markdown ayifakwanga kolu hlobo.</string>
     <string name="md_preview_failed">Injini ye-Markdown ayiphumelelanga: %1$s</string>
+    <string name="md_preview_reloaded">Umboniso wangaphambili umile waza walayishwa kwakhona.</string>
     <string name="md_problem_line">Umgca %1$d: %2$s</string>
     <string name="md_problem_image_missing">Umfanekiso awufumanekanga</string>
     <string name="md_problem_image_type">Ayilohlobo lomfanekiso olubonakaliswa sisishwankathelo</string>

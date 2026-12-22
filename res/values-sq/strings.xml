@@ -594,6 +594,7 @@
     <string name="md_image_offline">Figura nuk është e disponueshme offline</string>
     <string name="md_preview_engine_missing">Motori Markdown nuk është i përfshirë në këtë version.</string>
     <string name="md_preview_failed">Motori Markdown dështoi: %1$s</string>
+    <string name="md_preview_reloaded">Pamja paraprake u ndal dhe u ngarkua sërish.</string>
     <string name="md_problem_line">Rreshti %1$d: %2$s</string>
     <string name="md_problem_image_missing">Imazhi nuk u gjet</string>
     <string name="md_problem_image_type">Nuk është lloj imazhi që shfaq parapamja</string>

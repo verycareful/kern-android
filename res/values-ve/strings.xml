@@ -599,6 +599,7 @@
     <string name="md_image_offline">Tshifanyiso a tshi wanali nnda ha inthanethe</string>
     <string name="md_preview_engine_missing">Injini ya Markdown a yo ngo dzheniswa kha tshanduko iyi.</string>
     <string name="md_preview_failed">Injini ya Markdown yo kundelwa: %1$s</string>
+    <string name="md_preview_reloaded">U vhona phanḓa ho ima ha dovha ha laiwa.</string>
     <string name="md_problem_line">Mutalo %1$d: %2$s</string>
     <string name="md_problem_image_missing">Tshifanyiso a tsho ngo wanala</string>
     <string name="md_problem_image_type">A si tshaka ya tshifanyiso tshine ṱhoḓisiso ya tshi sumbedza</string>

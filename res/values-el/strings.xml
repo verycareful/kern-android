@@ -594,6 +594,7 @@
     <string name="md_image_offline">Η εικόνα δεν είναι διαθέσιμη εκτός σύνδεσης</string>
     <string name="md_preview_engine_missing">Η μηχανή Markdown δεν περιλαμβάνεται σε αυτή την έκδοση.</string>
     <string name="md_preview_failed">Η μηχανή Markdown απέτυχε: %1$s</string>
+    <string name="md_preview_reloaded">Η προεπισκόπηση σταμάτησε και φορτώθηκε ξανά.</string>
     <string name="md_problem_line">Γραμμή %1$d: %2$s</string>
     <string name="md_problem_image_missing">Η εικόνα δεν βρέθηκε</string>
     <string name="md_problem_image_type">Δεν είναι τύπος εικόνας που δείχνει η προεπισκόπηση</string>

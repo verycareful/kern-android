@@ -572,6 +572,7 @@
     <string name="md_image_offline">Piksa i no stap taim i no gat netwok</string>
     <string name="md_preview_engine_missing">Markdown inpin i no stap long dispela vesen.</string>
     <string name="md_preview_failed">Markdown inpin i no wok: %1$s</string>
+    <string name="md_preview_reloaded">Preview i pas na i lod gen.</string>
     <string name="md_problem_line">Lain %1$d: %2$s</string>
     <string name="md_problem_image_missing">Piksa i no stap</string>
     <string name="md_problem_image_type">I no kain piksa we preview i soim</string>

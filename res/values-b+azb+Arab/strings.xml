@@ -573,6 +573,7 @@
     <string name="md_image_offline">شکیل آفلاین اله گئچمیر</string>
     <string name="md_preview_engine_missing">Markdown موتورو بو نسخه‌یه داخیل ائدیلمیب.</string>
     <string name="md_preview_failed">Markdown موتورو خطا وئردی: %1$s</string>
+    <string name="md_preview_reloaded">اؤن‌گؤستریش دایاندی و یئنی‌دن یوکلندی.</string>
     <string name="md_problem_line">سطیر %1$d: %2$s</string>
     <string name="md_problem_image_missing">شکیل تاپیلمادی</string>
     <string name="md_problem_image_type">اؤن‌گؤرونتونون گؤستردیگی شکیل نؤوعو دئییل</string>

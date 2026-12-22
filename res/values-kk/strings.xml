@@ -594,6 +594,7 @@
     <string name="md_image_offline">Сурет офлайн режимде қолжетімсіз</string>
     <string name="md_preview_engine_missing">Markdown қозғалтқышы бұл құрастырмада жоқ.</string>
     <string name="md_preview_failed">Markdown қозғалтқышы сәтсіз аяқталды: %1$s</string>
+    <string name="md_preview_reloaded">Алдын ала қарау тоқтап, қайта жүктелді.</string>
     <string name="md_problem_line">%1$d-жол: %2$s</string>
     <string name="md_problem_image_missing">Сурет табылмады</string>
     <string name="md_problem_image_type">Алдын ала қарау көрсететін сурет түрі емес</string>

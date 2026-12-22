@@ -4,6 +4,9 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.view.ContextThemeWrapper
+import android.view.View
+import android.webkit.RenderProcessGoneDetail
+import android.widget.Toast
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -40,9 +43,9 @@ import androidx.compose.ui.res.stringResource
 /**
  * Shows a Markdown render in kernkraft's preview page, in a WebView.
  *
- * The page is loaded once and each new [result] is handed to it, so typing and
- * switching back to the preview does not reload KaTeX, highlight.js or Mermaid. A
- * build without the native library, or a render that failed, shows a note in place
+ * The page is loaded once and each new [result] is handed to it, so a new body does
+ * not reload KaTeX, highlight.js or Mermaid. While [hidden] the page stays loaded and
+ * draws nothing, so the caller can keep it behind the editor. A build without the native library, or a render that failed, shows a note in place
  * of the document. The WebView may run JavaScript (the bundled scripts), but it has
  * no file or content access, so it can load only the page Kern hands it and the
  * bundled assets. Requests for anything outside the asset folder get an empty
@@ -53,6 +56,12 @@ import androidx.compose.ui.res.stringResource
  * [place] is how far down its height the page opens, in [PlaceKeeper.PARTS]ths, and [onPlace]
  * hears where the reader goes from there.
  * [textScale] is the size of its text against the page's normal size.
+ *
+ * Android can end the process the page runs in, when memory is short or a document is
+ * too much for it. The page is then loaded again where the reader was: at once, with a
+ * short message, when it is on screen, and when it is next shown if it is hidden. A
+ * document that ends the process twice before it is drawn gets a note in its place.
+ *
  * [onScroll] is called as the page scrolls, and the end edge carries a fast scroll
  * bar in [hue].
  *
@@ -67,6 +76,7 @@ fun MarkdownPreview(
     hue: Color,
     modifier: Modifier = Modifier,
     textScale: Float = 1f,
+    hidden: Boolean = false,
     onScroll: () -> Unit = {},
     findQuery: String = "",
     findCurrent: Int = 0,
@@ -86,21 +96,35 @@ fun MarkdownPreview(
     val imageMissingLabel = stringResource(R.string.md_image_offline)
     val engineMissing = stringResource(R.string.md_preview_engine_missing)
     val failedFormat = stringResource(R.string.md_preview_failed)
+    val reloadedText = stringResource(R.string.md_preview_reloaded)
     val content = remember(result, engineMissing, failedFormat) {
         MarkdownPage.content(result, engineMissing) { failedFormat.format(it) }
     }
+    // How often the page's process ended while it was drawing this content.
+    var lossesDrawing by remember(content) { mutableIntStateOf(0) }
+    val shownContent = if (lossesDrawing < MAX_LOSSES_DRAWING) content else remember(content) {
+        MarkdownPage.content(KernkraftMarkdown.Result.Failed(PROCESS_GONE, PROCESS_GONE), engineMissing) { failedFormat.format(it) }
+    }
     // The call that shows it is built off the main thread; until it is ready the page
     // keeps what it shows.
-    val prepared by produceState<MarkdownPage.Prepared?>(null, content) {
-        value = withContext(Dispatchers.Default) { MarkdownPage.prepare(content) }
+    val latest by produceState<Pair<MarkdownPage.Content, MarkdownPage.Prepared>?>(null, shownContent) {
+        value = withContext(Dispatchers.Default) { shownContent to MarkdownPage.prepare(shownContent) }
     }
+    val prepared = latest?.takeIf { it.first === shownContent }?.second
+    val currentHidden by rememberUpdatedState(hidden)
+    val currentOnLossDrawing by rememberUpdatedState { lossesDrawing++ }
+    // Changes each time the page's process ends, for a new WebView; [lost] until that is made.
+    var loads by remember { mutableIntStateOf(0) }
+    var lost by remember { mutableStateOf(false) }
+    if (lost && !hidden) lost = false
+    if (lost) return
     val background = colors.bg.toArgb()
     val scrollTarget = remember { WebViewScrollTarget() }
     FastScrollBox(scrollTarget, hue, modifier) {
         // The WebView draws its scroll indicator from its Context's theme, which is
         // the window theme and follows the system's night mode, not Kern's. It is
         // built on a theme matching Kern's, and rebuilt when that flips.
-        key(colors.dark) {
+        key(colors.dark, loads) {
             AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { context ->
@@ -115,13 +139,20 @@ fun MarkdownPreview(
                             when (event) {
                                 is MarkdownPage.Event.Link ->
                                     if (ExternalLinks.isOpenable(event.href)) pendingLink = event.href
-                                is MarkdownPage.Event.Place -> currentOnPlace(event.place)
+                                // Behind the editor the page moves only as its size changes.
+                                is MarkdownPage.Event.Place -> if (!currentHidden) currentOnPlace(event.place)
                                 is MarkdownPage.Event.Problems -> {
                                     openAt(currentPlace)
                                     refind()
                                     currentOnPageProblems(event.problems)
                                 }
                             }
+                        }
+                        onProcessGone = { drawing ->
+                            if (drawing) currentOnLossDrawing()
+                            loads++
+                            lost = currentHidden
+                            if (!currentHidden) Toast.makeText(context, reloadedText, Toast.LENGTH_SHORT).show()
                         }
                         // Every build copies the bundle in (its licence texts are read
                         // for the notices); an empty page is all a build without it gets.
@@ -131,7 +162,8 @@ fun MarkdownPreview(
                 update = { view ->
                     view.setBackgroundColor(background)
                     view.present(prepared, theme, imageMissingLabel)
-                    view.find(findQuery, findCurrent)
+                    view.find(if (hidden) "" else findQuery, findCurrent)
+                    view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
                 },
                 onRelease = {
                     if (scrollTarget.view === it) scrollTarget.view = null
@@ -141,6 +173,12 @@ fun MarkdownPreview(
         }
     }
 }
+
+/** How often a document may end the page's process while it is drawn before Kern stops trying. */
+private const val MAX_LOSSES_DRAWING = 2
+
+/** Names the failure of a document that ended the page's process that often. */
+private const val PROCESS_GONE = "RenderProcessGone"
 
 /** A platform theme whose scroll indicator stands out on Kern's light or dark page. */
 private fun indicatorTheme(dark: Boolean): Int =
@@ -163,7 +201,11 @@ private class PreviewWebView(context: Context) : WebView(context) {
     /** Called on the main thread with each event of the page. */
     var onEvent: (MarkdownPage.Event) -> Unit = {}
 
+    /** Called when the page's process has ended; `drawing` when it had not finished a body it was given. */
+    var onProcessGone: (drawing: Boolean) -> Unit = {}
+
     private var ready = false
+    private var drawing = false
     private var shown: MarkdownPage.Prepared? = null
     private var shownTheme: MarkdownPage.Theme? = null
     private var shownLabel: String? = null
@@ -177,7 +219,10 @@ private class PreviewWebView(context: Context) : WebView(context) {
                 @JavascriptInterface
                 fun post(json: String) {
                     val event = MarkdownPage.parseEvent(json) ?: return
-                    this@PreviewWebView.post { onEvent(event) }
+                    this@PreviewWebView.post {
+                        if (event is MarkdownPage.Event.Problems) drawing = false
+                        onEvent(event)
+                    }
                 }
             },
             MarkdownPage.HOST_NAME,
@@ -193,6 +238,12 @@ private class PreviewWebView(context: Context) : WebView(context) {
         ready = true
         evaluateJavascript(MarkdownPage.LISTEN, null)
         wanted?.let { (prepared, theme, label) -> present(prepared, theme, label) }
+    }
+
+    /** Called when the page's process has ended: this view shows nothing more and is to be replaced. */
+    fun onGone() {
+        ready = false
+        onProcessGone(drawing)
     }
 
     /**
@@ -212,6 +263,7 @@ private class PreviewWebView(context: Context) : WebView(context) {
         }
         if (prepared != null && prepared !== shown) {
             shown = prepared
+            drawing = true
             evaluateJavascript(prepared.script, null)
         }
     }
@@ -301,6 +353,12 @@ private class PreviewClient : WebViewClient() {
 
     // The page follows no link itself; whatever navigation is left stays put.
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
+
+    // Without an answer here Android ends Kern along with the page's process.
+    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+        (view as? PreviewWebView)?.onGone()
+        return true
+    }
 
     override fun onPageFinished(view: WebView, url: String?) {
         (view as? PreviewWebView)?.onPageReady()

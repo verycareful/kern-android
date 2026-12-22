@@ -638,6 +638,7 @@
     <string name="md_image_offline">Obraz niedostępny offline</string>
     <string name="md_preview_engine_missing">Silnik Markdown nie jest dołączony do tej wersji.</string>
     <string name="md_preview_failed">Silnik Markdown zawiódł: %1$s</string>
+    <string name="md_preview_reloaded">Podgląd został zatrzymany i wczytany ponownie.</string>
     <string name="md_problem_line">Wiersz %1$d: %2$s</string>
     <string name="md_problem_image_missing">Nie znaleziono obrazu</string>
     <string name="md_problem_image_type">To nie jest typ obrazu, który pokazuje podgląd</string>

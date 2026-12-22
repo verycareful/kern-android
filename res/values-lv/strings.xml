@@ -616,6 +616,7 @@
     <string name="md_image_offline">Attēls nav pieejams bezsaistē</string>
     <string name="md_preview_engine_missing">Markdown dzinējs šajā būvējumā nav iekļauts.</string>
     <string name="md_preview_failed">Markdown dzinējs cieta neveiksmi: %1$s</string>
+    <string name="md_preview_reloaded">Priekšskatījums apstājās un tika ielādēts vēlreiz.</string>
     <string name="md_problem_line">%1$d. rinda: %2$s</string>
     <string name="md_problem_image_missing">Attēls nav atrasts</string>
     <string name="md_problem_image_type">Tas nav attēla veids, ko priekšskatījums rāda</string>

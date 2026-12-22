@@ -594,6 +594,7 @@
     <string name="md_image_offline">Bild offline nicht verfügbar</string>
     <string name="md_preview_engine_missing">Die Markdown-Engine ist in diesem Build nicht enthalten.</string>
     <string name="md_preview_failed">Die Markdown-Engine ist fehlgeschlagen: %1$s</string>
+    <string name="md_preview_reloaded">Die Vorschau wurde beendet und neu geladen.</string>
     <string name="md_problem_line">Zeile %1$d: %2$s</string>
     <string name="md_problem_image_missing">Bild nicht gefunden</string>
     <string name="md_problem_image_type">Kein Bildtyp, den die Vorschau zeigt</string>

@@ -594,6 +594,7 @@
     <string name="md_image_offline">చిత్రం ఆఫ్‌లైన్‌లో అందుబాటులో లేదు</string>
     <string name="md_preview_engine_missing">ఈ బిల్డ్‌లో Markdown ఇంజిన్ లేదు.</string>
     <string name="md_preview_failed">Markdown ఇంజిన్ విఫలమైంది: %1$s</string>
+    <string name="md_preview_reloaded">ప్రివ్యూ ఆగిపోయింది, మళ్లీ లోడ్ చేయబడింది.</string>
     <string name="md_problem_line">పంక్తి %1$d: %2$s</string>
     <string name="md_problem_image_missing">చిత్రం కనుగొనబడలేదు</string>
     <string name="md_problem_image_type">ప్రివ్యూ చూపే చిత్ర రకం కాదు</string>

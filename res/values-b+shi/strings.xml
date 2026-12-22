@@ -621,6 +621,7 @@
     <string name="md_image_offline">ⵜⵓⴳⵏⴰ ⵓⵍⴰⵛ-ⵉⵜ ⵡⴰⵔ ⴰⵥⵟⵟⴰ</string>
     <string name="md_preview_engine_missing">ⴰⵎⵙⴷⴷⴰⵢ ⵏ Markdown ⵓⵍⴰⵛ-ⵉⵜ ⴷⴳ ⵍⵇⵎ-ⴰⴳⵉ.</string>
     <string name="md_preview_failed">ⴰⵎⵙⴷⴷⴰⵢ ⵏ Markdown ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ: %1$s</string>
+    <string name="md_preview_reloaded">ⵜⴱⴷⴷ ⵜⵎⵥⵔⵉ ⵜⵓⵍⵙ ⴰⵣⴷⴰⵎ.</string>
     <string name="md_problem_line">Izirig %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ur tlli tugna</string>
     <string name="md_problem_image_type">Ur igi anaw n tugna ad ittmlan</string>

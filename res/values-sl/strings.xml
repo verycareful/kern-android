@@ -638,6 +638,7 @@
     <string name="md_image_offline">Slika ni na voljo brez povezave</string>
     <string name="md_preview_engine_missing">Pogon Markdown ni vključen v to različico.</string>
     <string name="md_preview_failed">Pogon Markdown je odpovedal: %1$s</string>
+    <string name="md_preview_reloaded">Predogled se je ustavil in bil znova naložen.</string>
     <string name="md_problem_line">Vrstica %1$d: %2$s</string>
     <string name="md_problem_image_missing">Slike ni mogoče najti</string>
     <string name="md_problem_image_type">Ni vrsta slike, ki jo predogled prikaže</string>

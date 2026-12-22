@@ -573,6 +573,7 @@
     <string name="md_image_offline">Jakɛ tɛ offline</string>
     <string name="md_preview_engine_missing">Markdown mɔni t\'a la nin versiyɔn in na.</string>
     <string name="md_preview_failed">Markdown mɔni ma ɲɛ: %1$s</string>
+    <string name="md_preview_reloaded">Jirali jɔra ka segin ka daminɛ.</string>
     <string name="md_problem_line">Sira %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ja ma sɔrɔ</string>
     <string name="md_problem_image_type">A tɛ ja suguya ye min bɛ yira</string>

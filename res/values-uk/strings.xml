@@ -638,6 +638,7 @@
     <string name="md_image_offline">Зображення недоступне офлайн</string>
     <string name="md_preview_engine_missing">Модуль Markdown не входить до цієї збірки.</string>
     <string name="md_preview_failed">Збій модуля Markdown: %1$s</string>
+    <string name="md_preview_reloaded">Попередній перегляд зупинився і був завантажений знову.</string>
     <string name="md_problem_line">Рядок %1$d: %2$s</string>
     <string name="md_problem_image_missing">Зображення не знайдено</string>
     <string name="md_problem_image_type">Це не той тип зображення, який показує попередній перегляд</string>

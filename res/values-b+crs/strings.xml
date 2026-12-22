@@ -573,6 +573,7 @@
     <string name="md_image_offline">Zimaz pa disponib ofline</string>
     <string name="md_preview_engine_missing">Motè Markdown pa inkli dan sa vèrsyon.</string>
     <string name="md_preview_failed">Motè Markdown in echwe: %1$s</string>
+    <string name="md_preview_reloaded">Preview in arete e in sarze ankor.</string>
     <string name="md_problem_line">Lign %1$d: %2$s</string>
     <string name="md_problem_image_missing">Pa’n trouv limaz</string>
     <string name="md_problem_image_type">Pa en tip limaz ki laperson i montre</string>

@@ -572,6 +572,7 @@
     <string name="md_image_offline">Gambar tidak tersedia secara offline</string>
     <string name="md_preview_engine_missing">Mesin Markdown tidak disertakan dalam build ini.</string>
     <string name="md_preview_failed">Mesin Markdown gagal: %1$s</string>
+    <string name="md_preview_reloaded">Pratinjau berhenti dan dimuat ulang.</string>
     <string name="md_problem_line">Baris %1$d: %2$s</string>
     <string name="md_problem_image_missing">Gambar tidak ditemukan</string>
     <string name="md_problem_image_type">Bukan jenis gambar yang ditampilkan pratinjau</string>

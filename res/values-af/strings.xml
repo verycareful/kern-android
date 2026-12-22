@@ -594,6 +594,7 @@
     <string name="md_image_offline">Prent nie vanlyn beskikbaar nie</string>
     <string name="md_preview_engine_missing">Die Markdown-enjin is nie in hierdie weergawe ingesluit nie.</string>
     <string name="md_preview_failed">Die Markdown-enjin het misluk: %1$s</string>
+    <string name="md_preview_reloaded">Die voorskou het gestop en is weer gelaai.</string>
     <string name="md_problem_line">Reël %1$d: %2$s</string>
     <string name="md_problem_image_missing">Prent nie gevind nie</string>
     <string name="md_problem_image_type">Nie ’n prenttipe wat die voorskou wys nie</string>

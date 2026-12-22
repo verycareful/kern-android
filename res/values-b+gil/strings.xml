@@ -577,6 +577,7 @@
     <string name="md_image_offline">Te image e aki iai n te offline</string>
     <string name="md_preview_engine_missing">Te Markdown engine e aki iai n te build aei.</string>
     <string name="md_preview_failed">Te Markdown engine e aki bati: %1$s</string>
+    <string name="md_preview_reloaded">The preview stopped and was loaded again.</string>
     <string name="md_problem_line">Te kaaina %1$d: %2$s</string>
     <string name="md_problem_image_missing">E aki kunea te image</string>
     <string name="md_problem_image_type">Tiaki te kai n image ae kaotaki n te preview</string>

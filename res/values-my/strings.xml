@@ -572,6 +572,7 @@
     <string name="md_image_offline">ပုံကို အော့ဖ်လိုင်းတွင် မရနိုင်ပါ</string>
     <string name="md_preview_engine_missing">ဤဗားရှင်းတွင် Markdown အင်ဂျင် မပါဝင်ပါ။</string>
     <string name="md_preview_failed">Markdown အင်ဂျင် မအောင်မြင်ပါ: %1$s</string>
+    <string name="md_preview_reloaded">အစမ်းကြည့်ရှုမှု ရပ်သွားပြီး ပြန်လည်ဖွင့်ထားသည်။</string>
     <string name="md_problem_line">စာကြောင်း %1$d: %2$s</string>
     <string name="md_problem_image_missing">ပုံ မတွေ့ပါ</string>
     <string name="md_problem_image_type">အစမ်းကြည့်ရှုမှုက ပြသသော ပုံအမျိုးအစား မဟုတ်ပါ</string>

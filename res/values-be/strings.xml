@@ -638,6 +638,7 @@
     <string name="md_image_offline">Відарыс недаступны без сеткі</string>
     <string name="md_preview_engine_missing">Модуль Markdown не ўключаны ў гэту зборку.</string>
     <string name="md_preview_failed">Модуль Markdown даў збой: %1$s</string>
+    <string name="md_preview_reloaded">Папярэдні прагляд спыніўся і быў загружаны зноў.</string>
     <string name="md_problem_line">Радок %1$d: %2$s</string>
     <string name="md_problem_image_missing">Выяву не знойдзена</string>
     <string name="md_problem_image_type">Гэта не тып выявы, які паказвае папярэдні прагляд</string>

@@ -595,6 +595,7 @@
     <string name="md_image_offline">Tugna ulac-it war aẓeṭṭa</string>
     <string name="md_preview_engine_missing">Amsedday n Markdown ulac-it deg lqem-agi.</string>
     <string name="md_preview_failed">Amsedday n Markdown ur yeddi ara: %1$s</string>
+    <string name="md_preview_reloaded">Taskant teḥbes, tettwasali-d tikkelt nniḍen.</string>
     <string name="md_problem_line">Izirig %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ur tettwaf ara tugna</string>
     <string name="md_problem_image_type">Mačči d anaw n tugna i d-teskanay teskant</string>

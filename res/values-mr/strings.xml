@@ -594,6 +594,7 @@
     <string name="md_image_offline">चित्र ऑफलाइन उपलब्ध नाही</string>
     <string name="md_preview_engine_missing">या बिल्डमध्ये Markdown इंजिन समाविष्ट नाही.</string>
     <string name="md_preview_failed">Markdown इंजिन अयशस्वी झाले: %1$s</string>
+    <string name="md_preview_reloaded">पूर्वावलोकन थांबले आणि पुन्हा लोड केले गेले.</string>
     <string name="md_problem_line">ओळ %1$d: %2$s</string>
     <string name="md_problem_image_missing">प्रतिमा सापडली नाही</string>
     <string name="md_problem_image_type">पूर्वावलोकन दाखवते असा प्रतिमेचा प्रकार नाही</string>

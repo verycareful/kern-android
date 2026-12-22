@@ -594,6 +594,7 @@
     <string name="md_image_offline">Изображението не е налично офлайн</string>
     <string name="md_preview_engine_missing">Markdown механизмът не е включен в тази версия.</string>
     <string name="md_preview_failed">Markdown механизмът даде грешка: %1$s</string>
+    <string name="md_preview_reloaded">Визуализацията спря и беше заредена отново.</string>
     <string name="md_problem_line">Ред %1$d: %2$s</string>
     <string name="md_problem_image_missing">Изображението не е намерено</string>
     <string name="md_problem_image_type">Не е вид изображение, което прегледът показва</string>

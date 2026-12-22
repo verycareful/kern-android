@@ -594,6 +594,7 @@
     <string name="md_image_offline">A kép offline nem érhető el</string>
     <string name="md_preview_engine_missing">A Markdown-motor nincs benne ebben a buildben.</string>
     <string name="md_preview_failed">A Markdown-motor hibát jelzett: %1$s</string>
+    <string name="md_preview_reloaded">Az előnézet leállt, és újra betöltődött.</string>
     <string name="md_problem_line">%1$d. sor: %2$s</string>
     <string name="md_problem_image_missing">A kép nem található</string>
     <string name="md_problem_image_type">Nem olyan képtípus, amelyet az előnézet megjelenít</string>

@@ -594,6 +594,7 @@
     <string name="md_image_offline">Biletet er ikkje tilgjengeleg fråkopla</string>
     <string name="md_preview_engine_missing">Markdown-motoren er ikkje med i denne versjonen.</string>
     <string name="md_preview_failed">Markdown-motoren svikta: %1$s</string>
+    <string name="md_preview_reloaded">Førehandsvisinga stoppa og vart lasta inn på nytt.</string>
     <string name="md_problem_line">Linje %1$d: %2$s</string>
     <string name="md_problem_image_missing">Fann ikkje biletet</string>
     <string name="md_problem_image_type">Ikkje ein biletype førehandsvisinga viser</string>

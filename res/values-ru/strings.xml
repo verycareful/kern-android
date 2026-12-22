@@ -638,6 +638,7 @@
     <string name="md_image_offline">Изображение недоступно офлайн</string>
     <string name="md_preview_engine_missing">В эту сборку не входит движок Markdown.</string>
     <string name="md_preview_failed">Сбой движка Markdown: %1$s</string>
+    <string name="md_preview_reloaded">Предпросмотр остановился и был загружен заново.</string>
     <string name="md_problem_line">Строка %1$d: %2$s</string>
     <string name="md_problem_image_missing">Изображение не найдено</string>
     <string name="md_problem_image_type">Это не тот тип изображения, который показывает предпросмотр</string>

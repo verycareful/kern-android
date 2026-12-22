@@ -572,6 +572,7 @@
     <string name="md_image_offline">ใช้รูปภาพไม่ได้เมื่อออฟไลน์</string>
     <string name="md_preview_engine_missing">บิลด์นี้ไม่มีเอนจิน Markdown</string>
     <string name="md_preview_failed">เอนจิน Markdown ล้มเหลว: %1$s</string>
+    <string name="md_preview_reloaded">ตัวอย่างหยุดทำงานและถูกโหลดใหม่แล้ว</string>
     <string name="md_problem_line">บรรทัด %1$d: %2$s</string>
     <string name="md_problem_image_missing">ไม่พบรูปภาพ</string>
     <string name="md_problem_image_type">ไม่ใช่ประเภทรูปภาพที่ตัวอย่างแสดงได้</string>

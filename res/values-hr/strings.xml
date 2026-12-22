@@ -616,6 +616,7 @@
     <string name="md_image_offline">Slika nije dostupna izvan mreže</string>
     <string name="md_preview_engine_missing">Markdown mehanizam nije uključen u ovu inačicu.</string>
     <string name="md_preview_failed">Markdown mehanizam nije uspio: %1$s</string>
+    <string name="md_preview_reloaded">Pregled se zaustavio i ponovno je učitan.</string>
     <string name="md_problem_line">Redak %1$d: %2$s</string>
     <string name="md_problem_image_missing">Slika nije pronađena</string>
     <string name="md_problem_image_type">Nije vrsta slike koju pregled prikazuje</string>

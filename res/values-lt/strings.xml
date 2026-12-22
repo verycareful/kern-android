@@ -638,6 +638,7 @@
     <string name="md_image_offline">Paveikslėlis neprieinamas neprisijungus</string>
     <string name="md_preview_engine_missing">Markdown variklis šioje versijoje neįtrauktas.</string>
     <string name="md_preview_failed">Markdown variklis sutriko: %1$s</string>
+    <string name="md_preview_reloaded">Peržiūra sustojo ir buvo įkelta iš naujo.</string>
     <string name="md_problem_line">%1$d eilutė: %2$s</string>
     <string name="md_problem_image_missing">Paveikslėlis nerastas</string>
     <string name="md_problem_image_type">Tai ne paveikslėlio tipas, kurį rodo peržiūra</string>

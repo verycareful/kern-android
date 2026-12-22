@@ -595,6 +595,7 @@
     <string name="md_image_offline">Chithunzi sichikupezeka popanda intaneti</string>
     <string name="md_preview_engine_missing">Injini ya Markdown sinaphatikizidwe mu mtundu uwu.</string>
     <string name="md_preview_failed">Injini ya Markdown yalephera: %1$s</string>
+    <string name="md_preview_reloaded">Chithunzithunzi chinaima ndipo chatsegulidwanso.</string>
     <string name="md_problem_line">Mzere %1$d: %2$s</string>
     <string name="md_problem_image_missing">Chithunzi sichinapezeke</string>
     <string name="md_problem_image_type">Si mtundu wa chithunzi umene chiwonetsero chimasonyeza</string>

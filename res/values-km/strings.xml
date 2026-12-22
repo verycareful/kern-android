@@ -573,6 +573,7 @@
     <string name="md_image_offline">រូបភាពមិនអាចប្រើបានក្រៅបណ្ដាញទេ</string>
     <string name="md_preview_engine_missing">ម៉ាស៊ីន Markdown មិនត្រូវបានដាក់បញ្ចូលក្នុងកំណែនេះទេ។</string>
     <string name="md_preview_failed">ម៉ាស៊ីន Markdown បរាជ័យ៖ %1$s</string>
+    <string name="md_preview_reloaded">ការមើលជាមុនបានឈប់ ហើយត្រូវបានផ្ទុកឡើងវិញ។</string>
     <string name="md_problem_line">បន្ទាត់ %1$d៖ %2$s</string>
     <string name="md_problem_image_missing">រកមិនឃើញរូបភាព</string>
     <string name="md_problem_image_type">មិនមែនជាប្រភេទរូបភាពដែលការមើលជាមុនបង្ហាញ</string>

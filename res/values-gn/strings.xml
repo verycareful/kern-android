@@ -577,6 +577,7 @@
     <string name="md_image_offline">Ta\'anga ndaikatúi ojehecha ñanduti\'ỹre</string>
     <string name="md_preview_engine_missing">Motor Markdown ndaipóri ko versiónpe.</string>
     <string name="md_preview_failed">Motor Markdown ojavy: %1$s</string>
+    <string name="md_preview_reloaded">Pe jehecha mboyve opyta ha oñemyenyhẽ jey.</string>
     <string name="md_problem_line">Tysýi %1$d: %2$s</string>
     <string name="md_problem_image_missing">Ndojejuhúi ta’anga</string>
     <string name="md_problem_image_type">Ndaha’éi ta’anga ojehechaukáva</string>

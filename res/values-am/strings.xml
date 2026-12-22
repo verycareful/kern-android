@@ -594,6 +594,7 @@
     <string name="md_image_offline">ምስሉ ከመስመር ውጭ አይገኝም</string>
     <string name="md_preview_engine_missing">የMarkdown ሞተር በዚህ ግንባታ ውስጥ አልተካተተም።</string>
     <string name="md_preview_failed">የMarkdown ሞተር አልተሳካም፦ %1$s</string>
+    <string name="md_preview_reloaded">ቅድመ ዕይታው ቆሞ እንደገና ተጭኗል።</string>
     <string name="md_problem_line">መስመር %1$d፦ %2$s</string>
     <string name="md_problem_image_missing">ምስሉ አልተገኘም</string>
     <string name="md_problem_image_type">ቅድመ እይታው የሚያሳየው የምስል ዓይነት አይደለም</string>

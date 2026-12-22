@@ -573,6 +573,7 @@
     <string name="md_image_offline">པར་འདི་དྲ་རྒྱ་མེད་པར་མེད།</string>
     <string name="md_preview_engine_missing">Markdown ཨེན་ཇིན་འདི་བཟོ་བསྐྲུན་འདི་ནང་མ་བཙུགས།</string>
     <string name="md_preview_failed">Markdown ཨེན་ཇིན་འཐུས་ཤོར་སོང་། %1$s</string>
+    <string name="md_preview_reloaded">སྔོན་ལྟ་བཀག་སྟེ་ ལོག་མངོན་གསལ་འབད་ཡོདཔ།</string>
     <string name="md_problem_line">གྲལ་ཐིག་ %1$d: %2$s</string>
     <string name="md_problem_image_missing">པར་མ་ཐོབ།</string>
     <string name="md_problem_image_type">སྔོན་ལྟ་གིས་སྟོན་པའི་པར་གྱི་དབྱེ་བ་མེན།</string>

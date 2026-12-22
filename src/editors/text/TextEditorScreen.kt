@@ -24,9 +24,14 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -96,6 +101,13 @@ fun TextEditorScreen(
     ) { modifier ->
         val switch = rememberAutoHide(SWITCH_HIDE_DELAY_MS)
         Box(modifier.background(KernTheme.colors.bg).revealOnTouch(switch)) {
+            // Kept behind the editor once it has been shown, so switching back does not load
+            // the page again; it takes the edited text when it is shown.
+            var previewOpened by remember { mutableStateOf(false) }
+            if (!editing && !previewOpened) previewOpened = true
+            if (previewOpened) {
+                PreviewPane(vm, hue, hidden = editing, onScroll = switch::reveal)
+            }
             if (editing) {
                 Column(Modifier.fillMaxSize()) {
                     val format = vm.syntaxFormat
@@ -114,8 +126,6 @@ fun TextEditorScreen(
                     }
                     Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
                 }
-            } else {
-                PreviewPane(vm, hue, onScroll = switch::reveal)
             }
             if (vm.markdown) {
                 AnimatedVisibility(
@@ -165,14 +175,14 @@ private fun Modifier.revealOnTouch(autoHide: AutoHide): Modifier = pointerInput(
 private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) = SourceTextBox(vm, hue, onScroll)
 
 @Composable
-private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
+private fun PreviewPane(vm: TextEditorViewModel, hue: Color, hidden: Boolean, onScroll: () -> Unit) {
     val rendered = vm.preview
     if (rendered == null) {
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().unplacedIf(hidden)) {
             CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
         }
     } else {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().unplacedIf(hidden)) {
             if (vm.problems.isNotEmpty()) {
                 ProblemNotice(vm.problems.map { problem -> MarkdownProblems.line(problem) to { vm.goToLine(problem.lines.first) } })
             }
@@ -184,6 +194,7 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
                     .weight(1f)
                     .fillMaxWidth()
                     .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
+                hidden = hidden,
                 textScale = LocalKernSettings.current.textScale,
                 onScroll = onScroll,
                 findQuery = vm.previewQuery,
@@ -195,6 +206,12 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
             )
         }
     }
+}
+
+/** Measures the content but does not place it while [unplaced]: it is not drawn, touched or read aloud. */
+private fun Modifier.unplacedIf(unplaced: Boolean): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout(placeable.width, placeable.height) { if (!unplaced) placeable.place(0, 0) }
 }
 
 /**

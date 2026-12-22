@@ -594,6 +594,7 @@
     <string name="md_image_offline">Şəkil oflayn əlçatan deyil</string>
     <string name="md_preview_engine_missing">Markdown mühərriki bu quruluşa daxil edilməyib.</string>
     <string name="md_preview_failed">Markdown mühərriki xəta verdi: %1$s</string>
+    <string name="md_preview_reloaded">Önizləmə dayandı və yenidən yükləndi.</string>
     <string name="md_problem_line">Sətir %1$d: %2$s</string>
     <string name="md_problem_image_missing">Şəkil tapılmadı</string>
     <string name="md_problem_image_type">Önizləmənin göstərdiyi şəkil növü deyil</string>
