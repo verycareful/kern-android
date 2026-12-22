@@ -109,3 +109,22 @@ val DocumentFormat.monogram: String
 // until they are migrated. Prefer KernTheme.accent.
 @Deprecated("Use KernTheme.accent (user-selectable).", ReplaceWith("KernTheme.accent"))
 val KernAccent: Color = AccentColor.Default.color
+
+/**
+ * The text editor's colours for the kinds of code kernkraft finds, one tone for light and one
+ * for dark, each at least 4.5:1 on the editor's background; comments are the quietest of them.
+ * They do not follow the accent, so the kinds stay apart whatever the accent is.
+ */
+enum class CodeHue(val light: Color, val dark: Color) {
+    KEYWORD(Color(0xFF7A3BB0), Color(0xFFC3A1F5)),
+    STRING(Color(0xFF2E7D3C), Color(0xFF8BD49A)),
+    NUMBER(Color(0xFFA8540A), Color(0xFFF0A564)),
+    TYPE(Color(0xFF0B6E8A), Color(0xFF6CC7DE)),
+    FUNCTION(Color(0xFF2350B8), Color(0xFF8CB0FF)),
+    PROPERTY(Color(0xFF9C2F6E), Color(0xFFEE93C4)),
+    TAG(Color(0xFFB02A3A), Color(0xFFF2919A)),
+    OPERATOR(Color(0xFF5F636B), Color(0xFFA1A1A8)),
+    COMMENT(Color(0xFF6E737C), Color(0xFF85858D));
+
+    fun resolve(dark: Boolean): Color = if (dark) this.dark else light
+}

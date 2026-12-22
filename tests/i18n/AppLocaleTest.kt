@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.LocaleList
 import android.view.View
 import androidx.activity.ComponentActivity
+import dev.kern.R
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,6 +40,15 @@ class AppLocaleTest {
     fun with_no_choice_the_context_is_left_alone() {
         assertEquals(AppLocale.SYSTEM_DEFAULT, AppLocale.current(context))
         assertSame(context, AppLocale.wrap(context))
+    }
+
+    @Test
+    @Config(qualifiers = "b+swb+KM")
+    fun a_phone_in_a_language_shown_in_anothers_text_gets_that_text() {
+        assertEquals(AppLocale.SYSTEM_DEFAULT, AppLocale.current(context))
+        assertEquals(Locale.forLanguageTag("sw-KM"), wrappedLocale())
+        val swahili = AppLocale.localized(context).getString(R.string.editor_save_failed)
+        assertEquals("Imeshindwa kuhifadhi", swahili)
     }
 
     @Test

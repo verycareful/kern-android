@@ -15,20 +15,26 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,13 +45,16 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,7 +69,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.i18n.RelativeTime
 import dev.kern.shared.DocumentFormat
@@ -83,11 +92,19 @@ import dev.kern.shared.ui.SectionLabel
 import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.SheetActionRow
+import dev.kern.shared.ui.fileSizeText
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
-import kotlin.math.roundToInt
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
+
+/**
+ * The shortest time the pull indicator shows. The box hides its indicator only
+ * after a frame has seen it refreshing, and a scan can end sooner than that.
+ */
+private const val PULL_INDICATOR_MIN_MS = 300L
 
 /**
  * Home screen: a browser over the documents in Documents + Downloads (ADR 003).
@@ -115,32 +132,33 @@ fun FileBrowserScreen(
     var deleteDoc by remember { mutableStateOf<ScannedDoc?>(null) }
     var sortOpen by remember { mutableStateOf(false) }
 
-    // Scan on first load and whenever the scan toggles change. Returning from an
-    // editor re-runs this with the same prefs, which the ViewModel treats as a
-    // no-op (no rescan), so the list is preserved instead of reloading.
-    androidx.compose.runtime.LaunchedEffect(settings.scanDocuments, settings.scanDownloads) {
-        vm.refresh(settings.scanDocuments, settings.scanDownloads)
+    // Resuming covers the first load, the return from another app or from the system
+    // access page, and the return from an editor: this screen's lifecycle is its
+    // navigation entry's. A changed scan toggle restarts the effect.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner, settings.scanDocuments, settings.scanDownloads) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            vm.refresh(settings.scanDocuments, settings.scanDownloads)
+        }
     }
 
-    // Catch a permission grant on resume (covers returning from the system
-    // "all files access" page); a no-op once access is already held.
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME && !vm.hasAccess) {
-                vm.refresh(settings.scanDocuments, settings.scanDownloads)
-            }
+    var pulled by remember { mutableStateOf(false) }
+    fun refreshByPull() {
+        pulled = true
+        scope.launch {
+            vm.refresh(settings.scanDocuments, settings.scanDownloads)
+            delay(PULL_INDICATOR_MIN_MS)
+            snapshotFlow { vm.scanning }.first { !it }
+            pulled = false
         }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     val manageLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
-    ) { vm.refresh(settings.scanDocuments, settings.scanDownloads, force = true) }
+    ) { vm.refresh(settings.scanDocuments, settings.scanDownloads) }
     val readLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
-    ) { vm.refresh(settings.scanDocuments, settings.scanDownloads, force = true) }
+    ) { vm.refresh(settings.scanDocuments, settings.scanDownloads) }
 
     fun requestAccess() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -178,6 +196,8 @@ fun FileBrowserScreen(
     Scaffold(
         modifier = modifier,
         containerColor = KernTheme.colors.bg,
+        // Not the camera cutout: the list uses the full width.
+        contentWindowInsets = WindowInsets.systemBars,
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -203,7 +223,11 @@ fun FileBrowserScreen(
                 KernSearchField(vm.query, vm::updateQuery, stringResource(R.string.browser_search_hint))
                 if (vm.view == BrowserView.ALL) FilterChipsRow(vm.filter, vm::selectFilter)
 
-                Box(Modifier.weight(1f).fillMaxWidth()) {
+                PullToRefreshBox(
+                    isRefreshing = pulled,
+                    onRefresh = ::refreshByPull,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                ) {
                     when {
                         vm.loading -> CircularProgressIndicator(
                             Modifier.align(Alignment.Center),
@@ -428,7 +452,12 @@ private fun FilesList(
 ) {
     val pad = KernTheme.density.screenPadding
     if (layout == BrowserLayout.GRID) {
+        val state = rememberLazyGridState()
+        StayAtTop(docs, { state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0 }) {
+            state.requestScrollToItem(0)
+        }
         LazyVerticalGrid(
+            state = state,
             columns = GridCells.Fixed(2),
             modifier = modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 96.dp),
@@ -438,12 +467,29 @@ private fun FilesList(
             items(docs, key = { it.path }) { doc -> FileCard(doc, isPinned(doc), onOpen, onMore) }
         }
     } else {
-        LazyColumn(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(bottom = 96.dp)) {
+        val state = rememberLazyListState()
+        StayAtTop(docs, { state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0 }) {
+            state.requestScrollToItem(0)
+        }
+        LazyColumn(modifier = modifier.fillMaxWidth(), state = state, contentPadding = PaddingValues(bottom = 96.dp)) {
             items(docs, key = { it.path }) { doc ->
                 FileRow(doc, isPinned(doc), onOpen, onMore)
                 KernDivider(startIndent = 76.dp)
             }
         }
+    }
+}
+
+/**
+ * Keeps a list that is at its top there when [docs] changes. A lazy list otherwise
+ * holds on to its first item, which leaves a new file out of sight above it. The
+ * effect runs before the layout that would do so.
+ */
+@Composable
+private fun StayAtTop(docs: List<ScannedDoc>, atTop: () -> Boolean, scrollToTop: () -> Unit) {
+    DisposableEffect(docs) {
+        if (atTop()) scrollToTop()
+        onDispose { }
     }
 }
 
@@ -467,7 +513,7 @@ private fun FileRow(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> Un
                 ScrollingText(
                     stringResource(
                         if (doc.viewOnly) R.string.browser_row_meta_view_only else R.string.browser_row_meta,
-                        prettySize(doc.size),
+                        fileSizeText(doc.size),
                         prettyDate(doc.modified),
                     ),
                     style = KernType.meta,
@@ -527,7 +573,7 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
             Column(Modifier.weight(1f).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)) {
                 ScrollingText(doc.name, style = KernType.body.copy(fontSize = 13.sp), color = colors.text)
                 ScrollingText(
-                    stringResource(R.string.browser_card_meta, prettySize(doc.size), prettyDate(doc.modified)),
+                    stringResource(R.string.browser_card_meta, fileSizeText(doc.size), prettyDate(doc.modified)),
                     style = KernType.caption,
                     color = colors.textMid,
                     modifier = Modifier.padding(top = 2.dp),
@@ -542,7 +588,8 @@ private fun FileCard(doc: ScannedDoc, pinned: Boolean, onOpen: (ScannedDoc) -> U
 private fun EmptyState(searching: Boolean, query: String, modifier: Modifier = Modifier) {
     val colors = KernTheme.colors
     Column(
-        modifier = modifier.fillMaxWidth().padding(44.dp),
+        // Scrollable so that it can be pulled to refresh.
+        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(44.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -671,7 +718,7 @@ private fun FileInfoDialog(doc: ScannedDoc, onClose: () -> Unit) {
         text = {
             Column {
                 InfoLine(stringResource(R.string.info_type), stringResource(doc.format.labelRes))
-                InfoLine(stringResource(R.string.info_size), prettySize(doc.size))
+                InfoLine(stringResource(R.string.info_size), fileSizeText(doc.size))
                 InfoLine(stringResource(R.string.info_modified), prettyDate(doc.modified))
                 InfoLine(stringResource(R.string.info_location), File(doc.path).parent ?: doc.path)
             }
@@ -698,15 +745,6 @@ private fun shareDoc(context: android.content.Context, doc: ScannedDoc) {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, context.getString(R.string.browser_action_share)))
-}
-
-@Composable
-private fun prettySize(bytes: Long): String {
-    if (bytes < 1024) return stringResource(R.string.size_bytes, bytes)
-    val kb = bytes / 1024.0
-    if (kb < 1024) return stringResource(R.string.size_kb, kb.roundToInt())
-    val mb = kb / 1024.0
-    return if (mb < 1024) stringResource(R.string.size_mb, mb) else stringResource(R.string.size_gb, mb / 1024.0)
 }
 
 @Composable

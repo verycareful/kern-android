@@ -17,7 +17,10 @@ The natives are bound by name. R8 keeps them through the native-methods rule of
 JSON object in and one JSON object out; `crates/kernkraft-pdf-engine/src/` in kernkraft
 holds the request types, and requests with unknown fields are refused.
 
-The native code is the only one in the app: every other format is pure Kotlin/JVM.
+`libkernkraft_jni.so` is the only native code in the app. Markdown, code colours and syntax
+checks use the same library through [../markdown-bridge/](../markdown-bridge/README.md); Word,
+Excel, PowerPoint, CSV and EPUB are pure Kotlin/JVM.
+
 kernkraft draws every PDF page Kern shows, and reads its text, links and annotations.
 Android's own PDF renderer is used only for the page count at open, for page widths, and
 to show the pages of a file kernkraft cannot open.
@@ -25,8 +28,10 @@ to show the pages of a file kernkraft cannot open.
 ## Building the .so
 
 `libkernkraft_jni.so` is not checked in (`jniLibs/` is gitignored). CI builds it with
-`.github/actions/build-pdf-bridge`, from the kernkraft release tag pinned in that action's
-`kernkraft-ref` input (fetched as a tag, so a branch of the same name is never built). To build it locally you need Rust with the Android targets,
+`.github/actions/build-pdf-bridge`, from the kernkraft release tag or commit pinned in that
+action's `kernkraft-ref` input (a full commit hash is fetched as that commit, anything else as
+a tag, so a branch of the same name is never built). To build it locally you need Rust with
+the Android targets,
 `cargo-ndk` and an Android NDK:
 
 ```
@@ -34,15 +39,44 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install cargo-ndk
 export ANDROID_NDK_HOME=/path/to/Android/Sdk/ndk/<version>
 
-# from a kernkraft checkout at the tag the action pins
+# from a kernkraft checkout at the tag or commit the action pins
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o /path/to/kern-android/jniLibs \
     build --release -p kernkraft-jni --locked
+```
+
+The same action copies kernkraft's Markdown preview bundle
+(`crates/kernkraft-markdown/preview/`) into `assets/preview/`, and the licence texts of
+KaTeX, Mermaid and highlight.js into `licenses/preview/` (the fonts' and elkjs's are in
+`licenses/fonts/` and `licenses/common/`). Both folders are gitignored, and every build
+needs them, since the notices read the licence texts. Jobs that only test or lint run the
+action with `native: 'false'`, which copies the bundle and builds nothing. Locally, from
+the same kernkraft checkout:
+
+```
+src=crates/kernkraft-markdown/preview
+dest=/path/to/kern-android
+for entry in "$src"/*; do
+  case "$(basename "$entry")" in
+    node_modules|package.json|package-lock.json|preview.test.mjs|README.md|LICENSES) ;;
+    *) cp -R "$entry" "$dest/assets/preview/" ;;
+  esac
+done
+for text in KaTeX-MIT.txt Mermaid-MIT.txt Mermaid-bundle-NOTICES.txt highlight.js-BSD-3-Clause.txt; do
+  cp "$src/LICENSES/$text" "$dest/licenses/preview/"
+done
 ```
 
 `-o .../jniLibs` writes `jniLibs/<abi>/libkernkraft_jni.so`, the layout Gradle reads
 (`jniLibs.srcDirs` in `build.gradle.kts`, with matching `abiFilters`). The 64-bit
 libraries are aligned to 16 KB pages. When the file is absent,
 `KernkraftPdf.available` is false and the tools sheet says the engine is not bundled.
+
+The lite APK holds the same library built without its tree-sitter grammars, which are most of
+its size: add `--no-default-features` to the command above, write to
+`-o /path/to/kern-android/jniLibs-lite`, and build the app with `-Pkern.lite=true`. In it the
+languages those grammars read open as plain text and no code is checked for errors; the other
+languages keep their colours, and the JSON, TOML, YAML and XML checks stay. The action builds
+it with `lite: 'true'`.
 
 The emulator is x86_64, so a `jniLibs/` with arm64-v8a alone leaves the engine missing
 there. Build just `arm64-v8a` (`-t arm64-v8a`) for a quick phone-only iteration.

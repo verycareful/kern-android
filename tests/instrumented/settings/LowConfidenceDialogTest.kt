@@ -149,7 +149,7 @@ class LowConfidenceDialogTest {
     @Test
     fun every_lowest_confidence_language_has_its_own_text() {
         val asked = Languages.all.filter { it.review == ReviewTier.LOWEST_CONFIDENCE }
-        assertEquals(14, asked.size)
+        assertEquals(13, asked.size)
         var current by mutableStateOf(asked.first())
         compose.setContent {
             val context = LocalContext.current.inLanguage(current.tag)

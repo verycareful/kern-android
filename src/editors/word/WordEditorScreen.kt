@@ -48,10 +48,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.cutoutSide
+import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.EditorToolbar
@@ -213,6 +218,10 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
     val colors = KernTheme.colors
     val zoom = rememberZoomState()
     val listState = rememberLazyListState()
+    LaunchedEffect(listState) {
+        listState.showPlace(vm.places[PlaceKeeper.ITEM], vm.places[PlaceKeeper.PART])
+        listState.followPlace { item, part -> vm.places.note(PlaceKeeper.ITEM to item, PlaceKeeper.PART to part) }
+    }
     LaunchedEffect(vm.find.revision) {
         val match = vm.currentMatch ?: return@LaunchedEffect
         // Item 0 is the paper header, so block i is item i + 1.
@@ -223,7 +232,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 18.dp, vertical = 16.dp),
+                .padding(horizontal = marginPastCutout(cutoutSide(), own = 18.dp, inner = PAPER_SIDE), vertical = 16.dp),
         ) {
             item(key = "paper_header") {
                 Box(
@@ -236,7 +245,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                             colors.borderSoft,
                             RoundedCornerShape(topStart = KernRadius.base, topEnd = KernRadius.base),
                         )
-                        .padding(top = 28.dp, start = 26.dp, end = 26.dp),
+                        .padding(top = 28.dp, start = PAPER_SIDE, end = PAPER_SIDE),
                 )
             }
             itemsIndexed(
@@ -247,7 +256,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(if (colors.dark) colors.raised else colors.surface)
-                        .padding(horizontal = 26.dp),
+                        .padding(horizontal = PAPER_SIDE),
                 ) {
                     when (block) {
                         is WordDocument.ParagraphBlock -> {
@@ -290,7 +299,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                             colors.borderSoft,
                             RoundedCornerShape(bottomStart = KernRadius.base, bottomEnd = KernRadius.base),
                         )
-                        .padding(bottom = 28.dp, start = 26.dp, end = 26.dp),
+                        .padding(bottom = 28.dp, start = PAPER_SIDE, end = PAPER_SIDE),
                 ) {
                     Spacer(Modifier.height(16.dp))
                 }
@@ -321,6 +330,9 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
         }
     }
 }
+
+/** How far the text sits in from the side of the paper. */
+private val PAPER_SIDE = 26.dp
 
 private val PreviewColumnWidth = 100.dp
 private val SheetColumnWidth = 110.dp

@@ -1,12 +1,14 @@
 package dev.kern.browser
 
 import android.app.Application
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.place.PlaceStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -34,7 +36,13 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
 
     var hasAccess by mutableStateOf(false)
         private set
+
+    /** True while a scan runs whose folders the current list does not show yet. */
     var loading by mutableStateOf(false)
+        private set
+
+    /** True while any scan runs, including one behind a list already on screen. */
+    var scanning by mutableStateOf(false)
         private set
 
     private var docs by mutableStateOf<List<ScannedDoc>>(emptyList())
@@ -55,38 +63,54 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
     var sortAscending by mutableStateOf(false)
         private set
 
-    // The scan-pref pair that the current `docs` reflect; null until the first
-    // scan (or after access is lost). Lets refresh skip redundant rescans, e.g.
-    // when returning to the browser from an editor.
-    private var loadedKey: Pair<Boolean, Boolean>? = null
+    // The folder choice (Documents, Downloads) that `docs` shows; null before the
+    // first scan and while storage access is missing.
+    private var shownFolders: Pair<Boolean, Boolean>? = null
+
+    // The folder choice asked for last; null while storage access is missing.
+    private var wantedFolders: Pair<Boolean, Boolean>? = null
+
+    // Set when files or the folder choice may have changed since the running scan
+    // began, so its result is dropped and the folders are read again.
+    private var outdated = false
 
     /**
-     * Re-checks permission and rescans the enabled folders only when needed: the
-     * first load, a change to the scan toggles, or [force] (e.g. just after a
-     * permission grant). Returning from an editor with unchanged prefs is a no-op,
-     * so the list is not reloaded.
+     * Re-checks permission and scans the enabled folders. The current list stays on
+     * screen until the scan is done. One scan runs at a time: a call during a scan
+     * makes that scan start over, so an older result never replaces a newer one.
      */
-    fun refresh(scanDocuments: Boolean, scanDownloads: Boolean, force: Boolean = false) {
-        val ctx = getApplication<Application>()
-        hasAccess = FileScanner.hasAccess(ctx)
+    fun refresh(scanDocuments: Boolean, scanDownloads: Boolean) {
+        hasAccess = FileScanner.hasAccess(getApplication())
         pins = store.pins()
         recents = store.recents()
+        outdated = true
         if (!hasAccess) {
             docs = emptyList()
-            loadedKey = null
+            shownFolders = null
+            wantedFolders = null
+            loading = false
             return
         }
-        val key = scanDocuments to scanDownloads
-        if (!force && loadedKey == key) return
-        loadedKey = key
-        loading = true
-        viewModelScope.launch {
-            val scanned = withContext(Dispatchers.IO) {
-                runCatching { FileScanner.scan(scanDocuments, scanDownloads) }.getOrDefault(emptyList())
-            }
+        val folders = scanDocuments to scanDownloads
+        wantedFolders = folders
+        loading = folders != shownFolders
+        if (!scanning) {
+            scanning = true
+            viewModelScope.launch { scanUntilCurrent() }
+        }
+    }
+
+    private suspend fun scanUntilCurrent() {
+        while (outdated) {
+            outdated = false
+            val folders = wantedFolders ?: break
+            val scanned = withContext(Dispatchers.IO) { FileScanner.scan(folders.first, folders.second) }
+            if (outdated) continue
             docs = scanned
+            shownFolders = folders
             loading = false
         }
+        scanning = false
     }
 
     fun selectView(v: BrowserView) { view = v }
@@ -147,7 +171,9 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
     fun delete(d: ScannedDoc): Boolean {
         val ok = runCatching { File(d.path).delete() }.getOrDefault(false)
         if (ok) {
+            outdated = true
             store.forget(d.path)
+            PlaceStore.of(getApplication()).forget(Uri.fromFile(File(d.path)))
             docs = docs.filter { it.path != d.path }
             pins = store.pins()
             recents = store.recents()

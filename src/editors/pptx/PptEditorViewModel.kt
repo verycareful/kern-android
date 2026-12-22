@@ -22,6 +22,7 @@ import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.replaceAll
 import dev.kern.shared.find.replaceAt
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -182,8 +183,13 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         private set
     var error by mutableStateOf<UiText?>(null)
         private set
-    var currentSlide by mutableIntStateOf(0)
-        private set
+    private var shownSlide by mutableIntStateOf(0)
+    var currentSlide: Int
+        get() = shownSlide
+        private set(value) {
+            shownSlide = value
+            places.note(PlaceKeeper.SLIDE to value)
+        }
     var selectedShapeIndex by mutableStateOf<Int?>(null)
         private set
     /** The selected decoration, exclusive with [selectedShapeIndex]. */
@@ -249,6 +255,11 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             return pending?.transform?.invoke(atCaret) ?: atCaret
         }
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
+
     fun start(routeArgument: String?) {
         if (started) return
         started = true
@@ -266,6 +277,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
                     Triple(name, bytes, PptDocument.read(bytes))
@@ -296,7 +308,7 @@ class PptEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 }
                 // A deck with no slides is shown as one blank slide, which a save has to create.
                 if (parsed.slides.isEmpty()) slideOps.add(PptDocument.InsertSlide(0, PptDocument.PresetLayout.BLANK))
-                currentSlide = 0
+                currentSlide = places.index(PlaceKeeper.SLIDE, slideStates.size)
                 selectedShapeIndex = null
                 loading = false
             }.onFailure {

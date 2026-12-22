@@ -23,6 +23,7 @@ __pycache__/
 *.a
 obj/
 jniLibs/
+jniLibs-lite/
 
 # OS
 .DS_Store
@@ -58,3 +59,9 @@ CLAUDE.md
 
 # Test outputs
 test-results/
+
+# The Markdown preview bundle and its licence texts come from kernkraft
+# (crates/kernkraft-markdown/preview/), copied by .github/actions/build-pdf-bridge;
+# see src/pdf-bridge/README.md.
+/assets/preview/
+/licenses/preview/

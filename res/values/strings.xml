@@ -494,6 +494,8 @@
     <string name="settings_density">Density</string>
     <!-- Line under the Density row. -->
     <string name="settings_density_sub">Row height &amp; spacing</string>
+    <!-- Settings row: how large the text of Markdown and plain text files is shown. Its value is a percentage. -->
+    <string name="settings_text_size">Text size</string>
     <!-- Density option in a segmented control. Short. -->
     <string name="density_compact">Compact</string>
     <!-- Density option in a segmented control. Short. -->
@@ -670,6 +672,10 @@
     <string name="pdf_compacted_saved">Saved a compacted copy</string>
     <!-- Error dialog when saving the compacted copy failed. -->
     <string name="pdf_compacted_not_saved">The compacted copy could not be saved.</string>
+    <!-- Dialog shown before a compacted copy is saved: the size of the original and of the copy, on two lines. Each placeholder is a file size, for example 3.4 MB. Keep the \n between the lines. -->
+    <string name="pdf_compacted_sizes">Original: %1$s\nCopy: %2$s</string>
+    <!-- In the same dialog, under the sizes, when compacting did not make the file smaller. The copy can still be saved. -->
+    <string name="pdf_compacted_not_smaller">This copy is no smaller than the original.</string>
     <!-- Snackbar after the result of a PDF tool (merge, extract) was saved. -->
     <string name="pdf_tool_saved">Saved</string>
     <!-- Error dialog. %1$s is the reason, often an English message from the system. -->
@@ -1182,6 +1188,38 @@
     <string name="epub_counter">%1$d / %2$d</string>
     <!-- Shown in the Markdown preview in place of a picture that is a web address, because the app never goes online. The picture description may follow after a colon. -->
     <string name="md_image_offline">Image not available offline</string>
+    <!-- Shown in the Markdown preview in place of the document when this build of the app has no Markdown engine. -->
+    <string name="md_preview_engine_missing">The Markdown engine is not bundled in this build.</string>
+    <!-- Shown in the Markdown preview in place of the document when the Markdown engine could not make it. %1$s is the engine's reason, often an English message. -->
+    <string name="md_preview_failed">The Markdown engine failed: %1$s</string>
+    <!-- Shown for a few seconds over the Markdown preview after the system closed it and the app opened it again. -->
+    <string name="md_preview_reloaded">The preview stopped and was loaded again.</string>
+    <!-- A line of the notice above the Markdown preview that lists the problems in the document. %1$d is the line of the document, %2$s what is wrong there (one of the md_problem_ texts). Tapping the line opens the editor there. -->
+    <string name="md_problem_line">Line %1$d: %2$s</string>
+    <!-- Problem in the notice above the Markdown preview: an image the document names is not in its folder. -->
+    <string name="md_problem_image_missing">Image not found</string>
+    <!-- Problem in the notice above the Markdown preview: an image file of a type the preview does not show. -->
+    <string name="md_problem_image_type">Not an image type the preview shows</string>
+    <!-- Problem in the notice above the Markdown preview: an image file larger than the preview shows. -->
+    <string name="md_problem_image_too_large">Image too large for the preview</string>
+    <!-- Problem in the notice above the Markdown preview: a link to a file that is not there. -->
+    <string name="md_problem_link_missing_file">Link to a file that does not exist</string>
+    <!-- Problem in the notice above the Markdown preview: a link to a heading the document does not have. -->
+    <string name="md_problem_link_missing_heading">Link to a heading the document does not have</string>
+    <!-- Problem in the notice above the Markdown preview: the block of settings at the top of the document cannot be read. %1$s is the reason, an English message. -->
+    <string name="md_problem_front_matter">The front matter is not valid YAML: %1$s</string>
+    <!-- Problem in the notice above the Markdown preview: a formula could not be drawn. %1$s is the reason, an English message from the maths library. -->
+    <string name="md_problem_math">Maths that could not be shown: %1$s</string>
+    <!-- Problem in the notice above the Markdown preview: a diagram could not be drawn. %1$s is the reason, an English message from the diagram library. -->
+    <string name="md_problem_diagram">Diagram that could not be drawn: %1$s</string>
+    <!-- Problem in the notice above the text editor: the file is not valid in its format. %1$s is the format (JSON, TOML, YAML or XML), %2$s the reason, an English message. -->
+    <string name="text_syntax_error">Not valid %1$s: %2$s</string>
+    <!-- Problem in the notice above the text editor: code lacks something here. %1$s is the missing symbol or word as it is written in code, for example }. -->
+    <string name="text_code_missing">Missing %1$s</string>
+    <!-- Problem in the notice above the text editor: something in the code does not belong here. %1$s is the symbol or text as it is written in the file, for example ). -->
+    <string name="text_code_unexpected">Unexpected %1$s</string>
+    <!-- Last line of the notice above the text editor: the syntax check failed or did not get to the end of the file, so there may be errors that are not listed. -->
+    <string name="text_check_incomplete">This file could not be fully checked for syntax errors.</string>
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->

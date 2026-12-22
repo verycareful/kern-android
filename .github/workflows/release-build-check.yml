@@ -34,6 +34,13 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      # The APK carries the preview bundle, which comes from kernkraft; the
+      # native library is not built here.
+      - name: Copy the Markdown preview bundle
+        uses: ./.github/actions/build-pdf-bridge
+        with:
+          native: 'false'
+
       # The native PDF bridge is deliberately not built here. R8 and resource
       # shrinking operate on JVM bytecode and res/, never on jniLibs/*.so, so
       # skipping the Rust cross-compile keeps this check fast without weakening

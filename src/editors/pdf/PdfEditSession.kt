@@ -120,6 +120,12 @@ class PdfEditSession private constructor(
     /** [page] (0-based) of the document as it stands, [widthPx] wide, drawn by the engine with its annotations, and what it left out. */
     fun render(page: Int, widthPx: Int): PdfRender = engine.render(page, widthPx)
 
+    /** False when the engine can only read the document; see [KernkraftSession.editable]. */
+    val editable: Boolean get() = engine.editable
+
+    /** The size of the document's file as Kern last read or wrote it; unsaved edits do not count. */
+    val fileLength: Long get() = base.length
+
     /** Writes the document as it stands as a new compacted file in the session folder and gives that file back. */
     fun compact(): File {
         val out = File(dir, COMPACT_NAME)

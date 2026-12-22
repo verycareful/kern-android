@@ -46,7 +46,8 @@ class PptSaveInstrumentedTest {
     fun prepare() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         app = instrumentation.targetContext.applicationContext as Application
-        deck = File(app.cacheDir, "slide-save-test.pptx")
+        // A name of its own for each test: a deck opens at the slide it was left at.
+        deck = File.createTempFile("slide-save-test", ".pptx", app.cacheDir)
         instrumentation.runOnMainSync { vm = PptEditorViewModel(app) }
     }
 

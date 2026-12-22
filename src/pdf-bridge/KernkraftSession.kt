@@ -360,6 +360,8 @@ data class PdfColour(val red: Double, val green: Double, val blue: Double) {
 class KernkraftSession private constructor(
     private val handle: Long,
     val pageCount: Int,
+    /** False for a document that opens for reading only: every edit is refused, and only a compacted copy can be edited. */
+    val editable: Boolean,
 ) : Closeable {
 
     private var closed = false
@@ -464,10 +466,10 @@ class KernkraftSession private constructor(
     data class Appended(val length: Long, val appended: Long)
 
     companion object {
-        /** Opens the document at [path] for editing. */
+        /** Opens the document at [path], for editing where the engine can edit it ([editable]). */
         fun open(path: File): KernkraftSession {
             val answer = KernkraftPdf.callNative(Native.Open, JSONObject().put("path", path.path))
-            return KernkraftSession(answer.getLong("handle"), answer.getInt("pages"))
+            return KernkraftSession(answer.getLong("handle"), answer.getInt("pages"), answer.getBoolean("editable"))
         }
 
         internal fun parseLines(answer: JSONObject): List<PdfTextLineBox> {
@@ -599,7 +601,9 @@ class KernkraftSession private constructor(
                     "glyph_missing" -> PdfLeftOutKind.GlyphMissing
                     else -> PdfLeftOutKind.Other(name)
                 }
-                PdfLeftOut(kind, entry.getString("font"))
+                // A font with no name of its own goes by the page's key for it.
+                val font = if (entry.isNull("base_font")) entry.optString("resource") else entry.getString("base_font")
+                PdfLeftOut(kind, font)
             }
         }
 

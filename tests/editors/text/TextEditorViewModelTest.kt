@@ -22,6 +22,11 @@ import dev.kern.R
 import dev.kern.i18n.uiQuantity
 import dev.kern.i18n.uiText
 import dev.kern.shared.find.settle
+import dev.kern.markdownbridge.KernkraftMarkdown
+import java.time.Duration
+import androidx.compose.runtime.snapshots.Snapshot
+import kotlinx.coroutines.cancel
+import androidx.lifecycle.viewModelScope
 
 /** Load, edit, undo and save through the editor's ViewModel against a real file; which files get the preview. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -38,23 +43,45 @@ class TextEditorViewModelTest {
 
     @After
     fun removeDir() {
+        // The view models watch the text for as long as they live; ending them here keeps
+        // that work out of the tests that run after these in the same process.
+        created.forEach { it.viewModelScope.cancel() }
         dir.deleteRecursively()
+    }
+
+    private val created = mutableListOf<TextEditorViewModel>()
+
+    private fun newViewModel() = TextEditorViewModel(RuntimeEnvironment.getApplication()).also {
+        // kernkraft's names for the files these tests open; the library is absent on the JVM.
+        it.language = { name, _ -> LANGUAGES[name.substringAfterLast('.', "")] }
+        created += it
     }
 
     private fun open(name: String, bytes: ByteArray, format: DocumentFormat): Pair<TextEditorViewModel, File> {
         val file = File(dir, name).apply { writeBytes(bytes) }
-        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        val vm = newViewModel()
+        vm.render = { text, folder ->
+            rendered += text to folder
+            KernkraftMarkdown.Result.Ok(KernkraftMarkdown.Rendered("<p>$text</p>", false, false, false, emptyList()))
+        }
         vm.start(Uri.fromFile(file.absoluteFile).toString(), format)
         waitFor { !vm.loading }
         return vm to file
     }
+
+    /** What each render was asked for: the text and the folder images are read from. */
+    private val rendered = mutableListOf<Pair<String, File?>>()
+
+    private val TextEditorViewModel.body: String?
+        get() = (preview as? KernkraftMarkdown.Result.Ok)?.rendered?.body
 
     /** Runs the main looper until [done] holds; the ViewModel's file work runs on background threads. */
     private fun waitFor(done: () -> Boolean) {
         val deadline = System.currentTimeMillis() + TIMEOUT_MS
         while (!done()) {
             check(System.currentTimeMillis() < deadline) { "timed out" }
-            shadowOf(Looper.getMainLooper()).idle()
+            // Moves the main thread's clock too, so a pause in typing passes.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(POLL_MS))
             Thread.sleep(POLL_MS)
         }
     }
@@ -75,7 +102,9 @@ class TextEditorViewModelTest {
         assertEquals("# Title\n\nBody\n", vm.state.text.toString())
         assertFalse(vm.dirty)
         waitFor { vm.preview != null }
-        assertTrue(vm.preview!!.body.contains("<h1 id=\"title\">Title</h1>"))
+        assertEquals("<p># Title\n\nBody\n</p>", vm.body)
+        assertEquals(listOf("# Title\n\nBody\n"), rendered.map { it.first })
+        assertEquals(dir.canonicalFile, rendered.single().second?.canonicalFile)
     }
 
     @Test
@@ -103,17 +132,32 @@ class TextEditorViewModelTest {
         val (vm, _) = open("doc.md", "word".toByteArray(), DocumentFormat.MARKDOWN)
         vm.apply { t, _, _ -> MarkdownFormatting.inline(t, 0, 4, MarkdownFormatting.Inline.ITALIC) }
         assertTrue(vm.dirty)
-        assertTrue(vm.state.undoState.canUndo)
+        assertTrue(vm.canUndo)
         vm.undo()
         assertEquals("word", vm.state.text.toString())
         assertFalse(vm.dirty)
-        assertTrue(vm.state.undoState.canRedo)
+        assertTrue(vm.canRedo)
+    }
+
+    @Test
+    fun typingAWord_isOneUndoStep_andUndoingToTheSavedTextIsClean() {
+        val (vm, _) = open("a.txt", "x".toByteArray(), DocumentFormat.TEXT)
+        "word".forEachIndexed { i, c -> vm.edit(1 + i, 1 + i, c.toString(), androidx.compose.ui.text.TextRange(2 + i), typed = true) }
+        assertEquals("xword", vm.state.text.toString())
+        assertTrue(vm.dirty)
+        vm.undo()
+        assertEquals("x", vm.state.text.toString())
+        assertFalse(vm.dirty)
+        assertFalse(vm.canUndo)
+        vm.redo()
+        assertEquals("xword", vm.state.text.toString())
+        assertTrue(vm.dirty)
     }
 
     @Test
     fun freshlyLoadedFile_hasNothingToUndo() {
         val (vm, _) = open("a.txt", "text".toByteArray(), DocumentFormat.TEXT)
-        assertFalse(vm.state.undoState.canUndo)
+        assertFalse(vm.canUndo)
     }
 
     @Test
@@ -123,13 +167,167 @@ class TextEditorViewModelTest {
         vm.showEditor()
         vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
         vm.showPreview()
-        waitFor { vm.preview?.body?.contains("<h1") == true }
-        assertNotNull(vm.preview)
+        waitFor { vm.body == "<p># first</p>" }
+        assertEquals(listOf("first", "# first"), rendered.map { it.first })
+    }
+
+    @Test
+    fun problems_fromTheRender_andThePage_comeByLine_untilTheNextRender() {
+        val (vm, _) = open("doc.md", "a\nb\n![x](gone.png)\n".toByteArray(), DocumentFormat.MARKDOWN)
+        val image = KernkraftMarkdown.Problem(3..3, "image_missing", "Image not found: gone.png")
+        vm.render = { text, _ ->
+            KernkraftMarkdown.Result.Ok(KernkraftMarkdown.Rendered("<p>$text</p>", false, false, false, listOf(image)))
+        }
+        vm.showEditor()
+        vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
+        vm.showPreview()
+        waitFor { vm.problems.isNotEmpty() }
+        val diagram = KernkraftMarkdown.Problem(1..2, "diagram", "Parse error")
+        vm.onPageProblems(listOf(diagram))
+        assertEquals(listOf(diagram, image), vm.problems)
+        vm.showEditor()
+        vm.apply { t, _, _ -> MarkdownFormatting.heading(t, 0, 0) }
+        vm.showPreview()
+        waitFor { vm.problems == listOf(image) }
+    }
+
+    @Test
+    fun aProblemsLine_opensTheEditor_withTheCaretAtThatLine() {
+        val (vm, _) = open("doc.md", "one\ntwo\nthree\n".toByteArray(), DocumentFormat.MARKDOWN)
+        assertEquals(TextEditorViewModel.Mode.PREVIEW, vm.mode)
+        vm.goToLine(3)
+        assertEquals(TextEditorViewModel.Mode.EDIT, vm.mode)
+        assertEquals(8, vm.state.selection.start)
+        assertEquals(8, vm.jumpOffset)
+        assertEquals(1, vm.jumpRevision)
+        vm.goToLine(99)
+        assertEquals(14, vm.jumpOffset)
+    }
+
+    @Test
+    fun aSyntaxErrorsLine_isWorkedOutAgainstTheCheckedText() {
+        val file = File(dir, "data.json").apply { writeText("{\n\n  \"a\": \n}") }
+        val vm = newViewModel()
+        vm.check = { _, text ->
+            val error = text.indexOf('}')
+            KernkraftMarkdown.Check.Ok(listOf(KernkraftMarkdown.SyntaxError(error, error + 1, "expected a value")))
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.syntaxErrorLines.isNotEmpty() }
+        assertEquals(listOf(4), vm.syntaxErrorLines)
+    }
+
+    @Test
+    fun aCaretMove_aloneIsNotCheckedAgain() {
+        val file = File(dir, "data.json").apply { writeText("{\"a\": 1}") }
+        val vm = newViewModel()
+        var checks = 0
+        vm.check = { _, _ ->
+            checks++
+            KernkraftMarkdown.Check.Ok(emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { checks == 1 }
+        vm.select(3, 3)
+        Snapshot.sendApplyNotifications()
+        val until = System.currentTimeMillis() + 1_500
+        while (System.currentTimeMillis() < until) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(POLL_MS))
+            Thread.sleep(POLL_MS)
+        }
+        assertEquals(1, checks)
+    }
+
+    @Test
+    fun aJsonFile_isChecked_whenTypingPauses_andMarkdownAndTextAreNot() {
+        val asked = mutableListOf<Pair<String, String>>()
+        val file = File(dir, "data.json").apply { writeText("{\"a\": }") }
+        val vm = newViewModel()
+        vm.check = { format, text ->
+            asked += format to text
+            val error = text.indexOf('}')
+            KernkraftMarkdown.Check.Ok(if (error >= 0 && !text.contains("1")) listOf(KernkraftMarkdown.SyntaxError(error, error + 1, "expected a value")) else emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.syntaxErrors.isNotEmpty() }
+        assertEquals("json", vm.syntaxFormat)
+        assertEquals(listOf(KernkraftMarkdown.SyntaxError(6, 7, "expected a value")), vm.syntaxErrors)
+        assertEquals(listOf(1), vm.syntaxErrorLines)
+        vm.edit(6, 6, "1", androidx.compose.ui.text.TextRange(7), typed = true)
+        // Compose sends this as it draws; the test has no screen.
+        Snapshot.sendApplyNotifications()
+        waitFor { vm.syntaxErrors.isEmpty() }
+        assertEquals(listOf("json"), asked.map { it.first }.distinct())
+        assertEquals(null, open("notes.txt", "x".toByteArray(), DocumentFormat.TEXT).first.syntaxFormat)
+        assertEquals(null, open("notes.md", "x".toByteArray(), DocumentFormat.MARKDOWN).first.syntaxFormat)
+    }
+
+    @Test
+    fun markdownSource_isColouredFromItsSpans_readAgainAfterAnEdit_andPlainTextIsNot() {
+        val file = File(dir, "doc.md").apply { writeText("# T\n") }
+        val vm = newViewModel()
+        vm.render = { _, _ -> KernkraftMarkdown.Result.EngineMissing }
+        vm.spans = { text -> listOf(KernkraftMarkdown.SourceSpan(0, text.length, "heading")) }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.MARKDOWN)
+        waitFor { vm.sourceSpans.isNotEmpty() }
+        assertEquals(listOf(KernkraftMarkdown.SourceSpan(0, 4, "heading")), vm.sourceSpans)
+        vm.edit(3, 3, "itle", androidx.compose.ui.text.TextRange(7), typed = true)
+        Snapshot.sendApplyNotifications()
+        waitFor { vm.sourceSpans.single().end == 8 }
+        val (plain, _) = open("notes.txt", "# T\n".toByteArray(), DocumentFormat.TEXT)
+        assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), plain.sourceSpans)
+    }
+
+    @Test
+    fun aCodeFile_isColouredAndChecked_byItsLanguage_andPlainTextIsNot() {
+        val file = File(dir, "main.rs").apply { writeText("fn main() { let x = 1 }\n") }
+        val vm = newViewModel()
+        vm.codeEngine = FakeCodeEngine(
+            colours = { text, from, to -> listOf(KernkraftMarkdown.CodeSpan(from, minOf(to, text.indexOf(' ')), "keyword")) },
+            errors = { text -> listOf(text.indexOf('}').let { KernkraftMarkdown.CodeError(it - 1, it - 1, missing = true, symbol = ";") }) },
+        )
+        vm.onPaintedPart(0, 24)
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.codeErrors.isNotEmpty() && vm.sourceSpans.isNotEmpty() }
+        assertEquals("rust", vm.codeLanguage?.id)
+        assertEquals(null, vm.syntaxFormat)
+        assertEquals(listOf(KernkraftMarkdown.SourceSpan(0, 2, "keyword")), vm.sourceSpans)
+        assertEquals(listOf(KernkraftMarkdown.CodeError(21, 21, missing = true, symbol = ";")), vm.codeErrors)
+        assertEquals(listOf(KernkraftMarkdown.SyntaxError(21, 21, ";")), vm.syntaxErrors)
+        assertEquals(listOf(1), vm.syntaxErrorLines)
+        val (plain, _) = open("notes.txt", "fn".toByteArray(), DocumentFormat.TEXT)
+        assertEquals(null, plain.codeLanguage)
+        assertEquals(emptyList<KernkraftMarkdown.SourceSpan>(), plain.sourceSpans)
+    }
+
+    @Test
+    fun aCheckTheEngineRefuses_isTold_untilOneReadsTheText() {
+        val file = File(dir, "data.json").apply { writeText("{") }
+        val vm = newViewModel()
+        vm.check = { _, text ->
+            if (text == "{") KernkraftMarkdown.Check.Failed("Internal", "refused") else KernkraftMarkdown.Check.Ok(emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.checkIncomplete }
+        vm.edit(1, 1, "}", androidx.compose.ui.text.TextRange(2), typed = true)
+        Snapshot.sendApplyNotifications()
+        waitFor { !vm.checkIncomplete }
+    }
+
+    @Test
+    fun codeNotReadToItsEnd_isTold_besideTheErrorsFound() {
+        val file = File(dir, "main.rs").apply { writeText("fn main() {\n") }
+        val vm = newViewModel()
+        val error = KernkraftMarkdown.CodeError(11, 11, missing = true, symbol = "}")
+        vm.codeEngine = FakeCodeEngine(errors = { listOf(error) }, complete = false)
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.checkIncomplete }
+        assertEquals(listOf(error), vm.codeErrors)
     }
 
     @Test
     fun missingFile_reportsAnError() {
-        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication())
+        val vm = newViewModel()
         vm.start(Uri.fromFile(File(dir, "absent.md").absoluteFile).toString(), DocumentFormat.MARKDOWN)
         waitFor { !vm.loading }
         assertNotNull(vm.error)
@@ -259,6 +457,10 @@ class TextEditorViewModelTest {
     }
 
     private companion object {
+        val LANGUAGES = mapOf(
+            "json" to KernkraftMarkdown.CodeLanguage("json", "JSON", "json"),
+            "rs" to KernkraftMarkdown.CodeLanguage("rust", "Rust", null),
+        )
         const val TIMEOUT_MS = 10_000L
         const val POLL_MS = 5L
     }

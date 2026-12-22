@@ -71,6 +71,7 @@
     <locale android:name="sw-TZ" />
     <locale android:name="sw-KE" />
     <locale android:name="sw-CD" />
+    <locale android:name="swb-Latn" />
     <locale android:name="ha" />
     <locale android:name="tr" />
     <locale android:name="tr-TR" />
@@ -117,7 +118,6 @@
     <locale android:name="my" />
     <locale android:name="ca" />
     <locale android:name="ny" />
-    <locale android:name="swb-Latn" />
     <locale android:name="hr" />
     <locale android:name="cs" />
     <locale android:name="da" />

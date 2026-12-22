@@ -9,54 +9,41 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import dev.kern.shared.theme.KernRadius
-import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.editors.markdown.MarkdownPreview
 import dev.kern.shared.DocumentFormat
-import dev.kern.shared.theme.KernColorScheme
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
-import dev.kern.shared.theme.PlexMonoFamily
 import dev.kern.shared.ui.AutoHide
+import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.ui.EditorChrome
-import dev.kern.shared.ui.FastScrollBox
-import dev.kern.shared.ui.FindHighlight
+import dev.kern.shared.ui.cutoutSide
+import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSegmented
@@ -64,20 +51,27 @@ import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.ToolbarButton
 import dev.kern.shared.ui.ToolbarSeparator
 import dev.kern.shared.ui.rememberAutoHide
-import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.editors.text.MarkdownFormatting.Inline
 import dev.kern.editors.text.MarkdownFormatting.LineMark
 import androidx.compose.ui.res.stringResource
 import dev.kern.R
-
-private const val MARKDOWN_MIME = "text/markdown"
-private const val TEXT_MIME = "text/plain"
+import dev.kern.shared.theme.KernType
+import dev.kern.i18n.asString
+import dev.kern.i18n.uiText
+import dev.kern.editors.markdown.MarkdownProblems
+import androidx.compose.material3.Text
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
+import dev.kern.i18n.UiText
 
 /**
  * Editor for Markdown and plain text files. Both edit the raw source; Markdown
  * also has a Preview mode that shows the rendered document, and a toolbar of
- * Markdown edits. Plain text (`.txt`, `.rst`, `.org`) gets the same editor with
- * undo and redo only.
+ * Markdown edits. Plain text and code get the same editor with undo and redo only;
+ * code is coloured by its language, and its syntax errors are listed above the text.
  */
 @Composable
 fun TextEditorScreen(
@@ -88,6 +82,7 @@ fun TextEditorScreen(
     LaunchedEffect(filePath) { vm.start(filePath, format) }
     ResizeForKeyboard()
     val hue = KernTheme.formatColor(if (vm.markdown) DocumentFormat.MARKDOWN else format)
+    val exportName = vm.fileName.ifBlank { if (vm.markdown) "export.md" else "export.txt" }
     val editing = vm.mode == TextEditorViewModel.Mode.EDIT
 
     EditorChrome(
@@ -97,21 +92,44 @@ fun TextEditorScreen(
         error = vm.error,
         hue = hue,
         onSave = vm::save,
-        exportMimeType = if (vm.markdown) MARKDOWN_MIME else TEXT_MIME,
-        exportFileName = vm.fileName.ifBlank { if (vm.markdown) "export.md" else "export.txt" },
+        exportMimeType = SaveAsType.of(exportName),
+        exportFileName = exportName,
         onExportToUri = vm::exportTo,
         toolbar = if (editing) ({ SourceToolbar(vm) }) else null,
         find = vm,
     ) { modifier ->
         val switch = rememberAutoHide(SWITCH_HIDE_DELAY_MS)
         Box(modifier.background(KernTheme.colors.bg).revealOnTouch(switch)) {
-            if (editing) SourceEditor(vm, hue, onScroll = switch::reveal) else PreviewPane(vm, hue, onScroll = switch::reveal)
+            // Kept behind the editor once it has been shown, so switching back does not load
+            // the page again; it takes the edited text when it is shown.
+            var previewOpened by remember { mutableStateOf(false) }
+            if (!editing && !previewOpened) previewOpened = true
+            if (previewOpened) {
+                PreviewPane(vm, hue, hidden = editing, onScroll = switch::reveal)
+            }
+            if (editing) {
+                Column(Modifier.fillMaxSize()) {
+                    val format = vm.syntaxFormat
+                    val problems: List<Pair<UiText, (() -> Unit)?>> = if (format != null) {
+                        vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
+                            SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
+                        }
+                    } else {
+                        vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
+                            SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
+                        }
+                    }
+                    val incomplete = if (vm.checkIncomplete) listOf(uiText(R.string.text_check_incomplete) to null) else emptyList()
+                    if (problems.isNotEmpty() || incomplete.isNotEmpty()) ProblemNotice(problems + incomplete)
+                    Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
+                }
+            }
             if (vm.markdown) {
                 AnimatedVisibility(
                     visible = switch.visible,
                     enter = fadeIn(),
                     exit = fadeOut(),
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = maxOf(12.dp, cutoutSide())),
                 ) {
                     ModeSwitch(vm, onSwitch = switch::reveal)
                 }
@@ -151,72 +169,90 @@ private fun Modifier.revealOnTouch(autoHide: AutoHide): Modifier = pointerInput(
 }
 
 @Composable
-private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
-    val colors = KernTheme.colors
-    val highlight = remember(colors, vm.markdown) { sourceHighlighting(vm, colors) }
-    val scroll = rememberScrollState()
-    var layout by remember { mutableStateOf<(() -> TextLayoutResult?)?>(null) }
-    LaunchedEffect(vm.find.revision) {
-        val matches = vm.sourceMatches
-        val match = matches.getOrNull(vm.find.currentIn(matches.size)) ?: return@LaunchedEffect
-        val result = layout?.invoke() ?: return@LaunchedEffect
-        if (match.start > result.layoutInput.text.length) return@LaunchedEffect
-        val lineTop = result.getLineTop(result.getLineForOffset(match.start))
-        scroll.animateScrollTo((lineTop - scroll.viewportSize * MATCH_VIEWPORT_FRACTION).toInt().coerceAtLeast(0))
-    }
-    val currentOnScroll by rememberUpdatedState(onScroll)
-    LaunchedEffect(scroll) {
-        snapshotFlow { scroll.value }.drop(1).collect { currentOnScroll() }
-    }
-    FastScrollBox(rememberFastScrollTarget(scroll), hue, Modifier.fillMaxSize()) {
-        BasicTextField(
-            state = vm.state,
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
-            scrollState = scroll,
-            textStyle = TextStyle(
-                fontFamily = PlexMonoFamily,
-                fontSize = 14.sp,
-                lineHeight = 21.sp,
-                color = colors.text,
-                // A text file states no direction: each line goes by its first letter.
-                textDirection = TextDirection.ContentOrLtr,
-            ),
-            cursorBrush = SolidColor(colors.accent),
-            lineLimits = TextFieldLineLimits.MultiLine(),
-            outputTransformation = highlight,
-            onTextLayout = { layout = it },
-        )
-    }
-}
+private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) = SourceTextBox(vm, hue, onScroll)
 
 @Composable
-private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
+private fun PreviewPane(vm: TextEditorViewModel, hue: Color, hidden: Boolean, onScroll: () -> Unit) {
     val rendered = vm.preview
     if (rendered == null) {
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().unplacedIf(hidden)) {
             CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
         }
     } else {
-        MarkdownPreview(
-            rendered,
-            KernTheme.colors,
-            hue,
-            Modifier.fillMaxSize(),
-            onScroll = onScroll,
-            findQuery = vm.previewQuery,
-            findCurrent = vm.find.currentIn(vm.matchCount),
-            onFindResult = { _, total -> vm.onPreviewFindResult(total) },
-        )
+        Column(Modifier.fillMaxSize().unplacedIf(hidden)) {
+            if (vm.problems.isNotEmpty()) {
+                ProblemNotice(vm.problems.map { problem -> MarkdownProblems.line(problem) to { vm.goToLine(problem.lines.first) } })
+            }
+            MarkdownPreview(
+                rendered,
+                KernTheme.colors,
+                hue,
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
+                hidden = hidden,
+                textScale = LocalKernSettings.current.textScale,
+                onScroll = onScroll,
+                findQuery = vm.previewQuery,
+                findCurrent = vm.find.currentIn(vm.matchCount),
+                onFindResult = { _, total -> vm.onPreviewFindResult(total) },
+                onPageProblems = vm::onPageProblems,
+                place = vm.places[PlaceKeeper.PREVIEW],
+                onPlace = { vm.places.note(PlaceKeeper.PREVIEW to it) },
+            )
+        }
     }
 }
+
+/** Measures the content but does not place it while [unplaced]: it is not drawn, touched or read aloud. */
+private fun Modifier.unplacedIf(unplaced: Boolean): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout(placeable.width, placeable.height) { if (!unplaced) placeable.place(0, 0) }
+}
+
+/**
+ * The problems of the document, above the preview or the editor, one line each, as the
+ * PDF view's notice of left-out text looks. A long list scrolls; tapping a line runs its
+ * action, which opens the editor at the problem. A line about the whole file has none.
+ */
+@Composable
+private fun ProblemNotice(lines: List<Pair<UiText, (() -> Unit)?>>) {
+    val colors = KernTheme.colors
+    val side = cutoutSide()
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.surface)
+            .heightIn(max = PROBLEM_NOTICE_MAX_HEIGHT)
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 4.dp),
+    ) {
+        for ((line, onTap) in lines) {
+            Text(
+                text = line.asString(),
+                style = KernType.meta,
+                color = colors.textMid,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier)
+                    .padding(horizontal = maxOf(16.dp, side), vertical = 4.dp),
+            )
+        }
+    }
+}
+
+private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
+
+/** The side margin of the text in the preview page itself (`.markdown-body` in its stylesheet). */
+private val PREVIEW_PAGE_SIDE = 18.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SourceToolbar(vm: TextEditorViewModel) {
-    val undo = vm.state.undoState
     EditorToolbar(Modifier.imePadding()) {
-        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = undo.canUndo)
-        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = undo.canRedo)
+        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo)
+        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo)
         if (!vm.markdown) return@EditorToolbar
         ToolbarSeparator()
         ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.BOLD) } })
@@ -242,43 +278,6 @@ private fun SourceToolbar(vm: TextEditorViewModel) {
     }
 }
 
-/** Where a revealed match sits in the viewport, as a fraction of its height from the top. */
-private const val MATCH_VIEWPORT_FRACTION = 0.3f
-
-/**
- * Colours the Markdown syntax in the source (see [MarkdownHighlighter]) and paints the
- * find matches over it.
- */
-private fun sourceHighlighting(vm: TextEditorViewModel, colors: KernColorScheme): OutputTransformation {
-    val styles = MarkdownHighlighter.Kind.entries.associateWith { it.style(colors) }
-    val matchStyle = FindHighlight.matchStyle(colors)
-    val currentStyle = FindHighlight.currentStyle(colors)
-    return OutputTransformation {
-        if (vm.markdown) {
-            for (span in MarkdownHighlighter.spans(asCharSequence())) {
-                addStyle(styles.getValue(span.kind), span.start, span.end)
-            }
-        }
-        val matches = vm.sourceMatches
-        val current = vm.find.currentIn(matches.size)
-        matches.forEachIndexed { i, match ->
-            if (match.end <= length) addStyle(if (i == current) currentStyle else matchStyle, match.start, match.end)
-        }
-    }
-}
-
-private fun MarkdownHighlighter.Kind.style(colors: KernColorScheme): SpanStyle = when (this) {
-    MarkdownHighlighter.Kind.HEADING -> SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)
-    MarkdownHighlighter.Kind.STRONG -> SpanStyle(fontWeight = FontWeight.Bold)
-    MarkdownHighlighter.Kind.EMPHASIS -> SpanStyle(fontStyle = FontStyle.Italic)
-    MarkdownHighlighter.Kind.STRIKE -> SpanStyle(textDecoration = TextDecoration.LineThrough)
-    MarkdownHighlighter.Kind.CODE, MarkdownHighlighter.Kind.CODE_BLOCK -> SpanStyle(color = colors.textMid, background = colors.sunken)
-    MarkdownHighlighter.Kind.QUOTE -> SpanStyle(color = colors.textMid, fontStyle = FontStyle.Italic)
-    MarkdownHighlighter.Kind.LIST_MARKER, MarkdownHighlighter.Kind.RULE -> SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
-    MarkdownHighlighter.Kind.LINK, MarkdownHighlighter.Kind.URL -> SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
-    MarkdownHighlighter.Kind.MATH -> SpanStyle(color = colors.textMid)
-    MarkdownHighlighter.Kind.HTML -> SpanStyle(color = colors.textDim)
-}
 
 /**
  * Resizes the window for the keyboard while this editor is open, so the toolbar

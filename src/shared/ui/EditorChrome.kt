@@ -6,8 +6,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -91,8 +97,10 @@ fun EditorChrome(
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = colors.bg,
+        // Not the camera cutout: each editor decides how its content meets it.
+        contentWindowInsets = WindowInsets.systemBars,
         topBar = {
-            Column {
+            Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
             KernTopBar(
                 title = title,
                 monoTitle = true,
@@ -128,7 +136,7 @@ fun EditorChrome(
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.accent)
                 error != null -> Text(
                     text = error.asString(),
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = maxOf(24.dp, cutoutSide()), vertical = 24.dp),
                     color = colors.danger,
                 )
                 else -> content(Modifier.fillMaxSize())

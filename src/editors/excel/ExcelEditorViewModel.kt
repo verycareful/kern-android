@@ -19,6 +19,7 @@ import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.find.GridSearch
 import dev.kern.shared.find.SegmentMatch
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -159,6 +160,11 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     val rows: List<List<String>> get() = sheetGrids.getOrNull(currentSheet) ?: emptyList()
     val columnCount: Int get() = sheetGrids.getOrNull(currentSheet)?.columnCount ?: 0
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
+
     fun start(routeArgument: String?) {
         if (started) return
         started = true
@@ -176,6 +182,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
                     Triple(name, bytes, ExcelDocument.read(bytes))
@@ -193,9 +200,10 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
                 mergedRegions = parsed.mergedRegions
                 parsedColWidths = parsed.colWidths
                 parsedRowHeights = parsed.rowHeights
-                currentSheet = 0
-                colWidths = parsedColWidths.getOrNull(0) ?: emptyMap()
-                rowHeights = parsedRowHeights.getOrNull(0) ?: emptyMap()
+                currentSheet = places.index(PlaceKeeper.SHEET, sheetNames.size)
+                places.note(PlaceKeeper.SHEET to currentSheet)
+                colWidths = parsedColWidths.getOrNull(currentSheet) ?: emptyMap()
+                rowHeights = parsedRowHeights.getOrNull(currentSheet) ?: emptyMap()
                 selectedRow = 0
                 selectedCol = 0
                 loading = false
@@ -210,6 +218,7 @@ class ExcelEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTa
     fun selectSheet(index: Int) {
         if (index in sheetNames.indices && index != currentSheet) {
             currentSheet = index
+            places.note(PlaceKeeper.SHEET to index, PlaceKeeper.ROW to 0, PlaceKeeper.COLUMN to 0)
             colWidths = (parsedColWidths.getOrNull(index) ?: emptyMap()) + colWidthEdits.filterKeys { it.first == index }.mapKeys { it.key.second }
             rowHeights = (parsedRowHeights.getOrNull(index) ?: emptyMap()) + rowHeightEdits.filterKeys { it.first == index }.mapKeys { it.key.second }
             selectedRow = 0

@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
+import java.util.Locale
 
 /**
  * The language the app is shown in, which may differ from the language of the phone.
@@ -83,9 +84,24 @@ object AppLocale {
      */
     fun localized(base: Context): Context = chosenLocales(base)?.let { withLocales(base, it) } ?: base
 
-    /** The locales of the chosen language, or null when the app follows the phone. */
+    /** The locales to apply over those of [base], or null when the app follows the phone and the phone's do. */
     private fun chosenLocales(base: Context): LocaleList? =
-        current(base).takeUnless { it == SYSTEM_DEFAULT }?.let(LocaleList::forLanguageTags)
+        current(base).takeUnless { it == SYSTEM_DEFAULT }?.let(LocaleList::forLanguageTags) ?: phoneLocalesUnderBase(base)
+
+    /**
+     * The phone's languages with the first under its base's code, or null where it has a folder of
+     * its own code. Android does not know that Tosk is shown in Albanian text or Comorian in
+     * Swahili, and would show such a phone the default English.
+     */
+    private fun phoneLocalesUnderBase(base: Context): LocaleList? {
+        val phone = base.resources.configuration.locales
+        if (phone.isEmpty) return null
+        val first = phone[0].toLanguageTag()
+        val applied = Languages.underBaseCode(first)
+        if (applied == first) return null
+        val rest = (1 until phone.size()).map { phone[it] }
+        return LocaleList(*(listOf(Locale.forLanguageTag(applied)) + rest).distinct().toTypedArray())
+    }
 
     private fun withLocales(base: Context, locales: LocaleList): Context {
         val configuration = Configuration(base.resources.configuration)

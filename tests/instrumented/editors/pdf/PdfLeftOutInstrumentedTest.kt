@@ -64,30 +64,30 @@ class PdfLeftOutInstrumentedTest {
     }
 
     @Test
-    fun a_render_names_the_font_the_device_cannot_stand_in_for() {
-        val pdf = TestPdfs.withEditableText(File(dir, "dingbats.pdf"), 1, UNAVAILABLE_FONT)
+    fun a_render_names_the_font_whose_letters_the_device_lacks() {
+        val pdf = TestPdfs.withEditableText(File(dir, "dingbats.pdf"), 1, SYMBOL_FONT)
         PdfEditSession.create(File(dir, "sessions/session"), FileDocumentTarget(pdf)) { "D:20261209120000+05'30'" }
             .use { session ->
-                assertEquals(listOf(PdfLeftOut(PdfLeftOutKind.FontUnavailable, "F1")), session.render(0, TestPdfs.WIDTH).leftOut)
+                assertEquals(listOf(PdfLeftOut(PdfLeftOutKind.GlyphMissing, SYMBOL_FONT)), session.render(0, TestPdfs.WIDTH).leftOut)
             }
     }
 
     @Test
     fun a_font_left_out_on_two_pages_is_named_once_in_the_notice() {
-        val vm = open(TestPdfs.withEditableText(File(dir, "dingbats.pdf"), 2, UNAVAILABLE_FONT))
+        val vm = open(TestPdfs.withEditableText(File(dir, "dingbats.pdf"), 2, SYMBOL_FONT))
         assertNull(vm.leftOutNotice)
         runBlocking {
             vm.renderPage(0, TestPdfs.WIDTH)
             vm.renderPage(1, TestPdfs.WIDTH)
         }
         assertEquals(
-            UiText.Lines(listOf(uiText(R.string.pdf_left_out_title), uiText(R.string.pdf_left_out_font_unavailable, "F1"))),
+            UiText.Lines(listOf(uiText(R.string.pdf_left_out_title), uiText(R.string.pdf_left_out_glyph_missing, SYMBOL_FONT))),
             vm.leftOutNotice,
         )
     }
 
     private companion object {
-        /** A symbol font the PDF does not embed and the device has no face for. */
-        const val UNAVAILABLE_FONT = "ZapfDingbats"
+        /** A symbol font the PDF does not embed; no face of the device has all of its letters. */
+        const val SYMBOL_FONT = "ZapfDingbats"
     }
 }

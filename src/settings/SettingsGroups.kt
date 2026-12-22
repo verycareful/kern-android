@@ -12,21 +12,33 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.settings.KernSettings
 import dev.kern.shared.theme.AccentColor
 import dev.kern.shared.theme.Density
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.ThemeMode
+import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSegmented
@@ -45,9 +57,15 @@ internal fun AppearanceGroup(
     onThemeMode: (ThemeMode) -> Unit,
     density: Density,
     onDensity: (Density) -> Unit,
+    textPercent: Int,
+    onTextPercent: (Int) -> Unit,
     language: String,
     onOpenLanguage: () -> Unit,
 ) {
+    var pickingTextSize by remember { mutableStateOf(false) }
+    if (pickingTextSize) {
+        TextSizeSheet(textPercent, onPick = { onTextPercent(it); pickingTextSize = false }, onDismiss = { pickingTextSize = false })
+    }
     SettingsGroup(stringResource(R.string.settings_group_appearance)) {
         val themeIcon = if (KernTheme.colors.dark) KernIcons.Moon else KernIcons.Sun
         SettingsRow(
@@ -77,6 +95,14 @@ internal fun AppearanceGroup(
         )
         KernDivider()
         SettingsRow(
+            icon = KernIcons.FontSize,
+            label = stringResource(R.string.settings_text_size),
+            sublabel = "${stringResource(R.string.format_markdown)} \u00b7 ${stringResource(R.string.format_text)}",
+            onClick = { pickingTextSize = true },
+            trailing = { TrailingMeta(stringResource(R.string.common_zoom_percent, textPercent)) },
+        )
+        KernDivider()
+        SettingsRow(
             icon = KernIcons.Globe,
             label = stringResource(R.string.settings_language),
             sublabel = language,
@@ -85,6 +111,39 @@ internal fun AppearanceGroup(
         )
     }
 }
+
+/** The text sizes to pick from; the list scrolls where it is taller than the screen. */
+@Composable
+private fun TextSizeSheet(current: Int, onPick: (Int) -> Unit, onDismiss: () -> Unit) {
+    val colors = KernTheme.colors
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.settings_text_size)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).selectableGroup().padding(bottom = SheetBottomPadding)) {
+            for (percent in KernSettings.TEXT_PERCENTS) {
+                val selected = percent == current
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectable(selected, role = Role.RadioButton, onClick = { onPick(percent) })
+                        .background(if (selected) colors.accentSoft else Color.Transparent)
+                        .padding(horizontal = SheetRowSide, vertical = SheetRowEnd),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.common_zoom_percent, percent),
+                        style = KernType.body,
+                        color = if (selected) colors.accent else colors.text,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (selected) Icon(KernIcons.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(TrailingIconSize))
+                }
+            }
+        }
+    }
+}
+
+private val SheetBottomPadding = 20.dp
+private val SheetRowSide = 22.dp
+private val SheetRowEnd = 12.dp
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

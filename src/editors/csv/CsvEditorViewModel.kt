@@ -19,6 +19,7 @@ import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.find.GridSearch
 import dev.kern.shared.find.SegmentMatch
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -108,6 +109,11 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
 
     val columnCount: Int get() = grid.columnCount
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
+
     /** Loads the document once for the URI in an editor route argument (safe to call on recomposition). */
     fun start(routeArgument: String?) {
         if (started) return
@@ -126,6 +132,7 @@ class CsvEditorViewModel(app: Application) : AndroidViewModel(app), GridFindTarg
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     name to EditableSheet(DocumentIo.openReader(ctx, decoded).use(CsvDocument::read))
                 }

@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 53
-        versionName = "0.2.1.13"
+        versionName = "0.2.1.13.48"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -69,11 +69,14 @@ android {
         java.srcDirs("src")
         res.srcDirs("res")
         assets.srcDirs("assets")
-        jniLibs.srcDirs("jniLibs")
+        // The lite APK is this same app with a native library built without the tree-sitter
+        // grammars, which are most of the size of the full one.
+        val lite = providers.gradleProperty("kern.lite").map(String::toBoolean).getOrElse(false)
+        jniLibs.srcDirs(if (lite) "jniLibs-lite" else "jniLibs")
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
-    sourceSets["test"].java.srcDirs("tests/editors", "tests/i18n", "tests/pdf-bridge", "tests/settings", "tests/shared")
+    sourceSets["test"].java.srcDirs("tests/browser", "tests/editors", "tests/i18n", "tests/markdown-bridge", "tests/pdf-bridge", "tests/settings", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
     sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets", "sample-files")
     sourceSets["androidTest"].res.srcDirs("tests/instrumented/res")
@@ -128,11 +131,12 @@ dependencies {
     implementation(libs.poi.ooxml)
     implementation(libs.opencsv)
     implementation(libs.jsoup)
-    implementation(libs.bundles.commonmark)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.ui.test.junit4)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -60,7 +60,7 @@ A variant whose language code differs from its language's (Tosk `als` under Alba
 
 ## Adding a language
 
-1. Add an entry to `Languages.all`, with the script written into the tag where Android's data for the bare language assumes another script or none (`pnb-Arab`, `swb-Latn`).
+1. Add an entry to `Languages.all`, with the script written into the tag where Android's data for the bare language assumes another script or none (`pnb-Arab`, `azb-Arab`).
 2. Create its folder, named as above, with every translatable key, and the confidence notice keys its tier uses.
 3. Add its tag to `res/xml/locales_config.xml`, the list Android 13 and later offer in the system's per app language screen. `LocaleConfigTest` holds the list to the registry.
 4. If the language is not in the `MACHINE` tier, add it to the matching list in `LanguagesTest`.

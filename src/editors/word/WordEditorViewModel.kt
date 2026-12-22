@@ -24,6 +24,7 @@ import dev.kern.shared.find.FindSearch
 import dev.kern.shared.find.replaceAll
 import dev.kern.shared.find.replaceAt
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -149,6 +150,11 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     private var originalBytes: ByteArray? = null
     private var started = false
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
+
     fun start(routeArgument: String?) {
         if (started) return
         started = true
@@ -166,6 +172,7 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
                     Opened(name, bytes, WordDocument.read(bytes).blocks)

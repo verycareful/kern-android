@@ -1,59 +1,152 @@
 name: Build PDF native bridge
 description: >
-  Cross-compiles the kernkraft-jni crate of verycareful/kernkraft into
-  jniLibs/<abi>/libkernkraft_jni.so, so the packaged APK ships the native PDF
-  engine and KernkraftPdf.available is true. See src/pdf-bridge/README.md.
+  Fetches verycareful/kernkraft at the pinned tag or commit, copies its
+  Markdown preview bundle into assets/preview/ (and the bundle's licence texts
+  into licenses/preview/), and cross-compiles the kernkraft-jni crate into
+  jniLibs/<abi>/libkernkraft_jni.so, so the packaged APK ships the native
+  engine and KernkraftPdf.available is true. With native false it only copies
+  the bundle. See src/pdf-bridge/README.md.
 
 inputs:
   kernkraft-repo:
     description: kernkraft repository (owner/name) that holds the kernkraft-jni crate.
     default: verycareful/kernkraft
   kernkraft-ref:
-    description: Release tag of kernkraft to build from.
-    default: 0.2.7.0
+    description: >
+      kernkraft to build from: a release tag, or the full 40-character hash
+      of a commit (a development commit before the release it belongs to).
+    default: 0.3.0.0
   abis:
     description: Space-separated cargo-ndk ABIs to build.
     default: arm64-v8a armeabi-v7a x86_64
+  native:
+    description: >
+      'true' to build the native library; 'false' only copies the preview
+      bundle, for jobs that test or lint the sources without the library.
+    default: 'true'
+
+  lite:
+    description: >
+      'true' to also build the library without its tree-sitter grammars into
+      jniLibs-lite/, for the lite APK (gradle -Pkern.lite=true).
+    default: 'false'
 
 runs:
   using: composite
   steps:
+    # The list becomes arguments of the builds below, so only ABI names pass.
+    - name: Check the ABI names
+      if: inputs.native == 'true'
+      shell: bash
+      env:
+        ABIS: ${{ inputs.abis }}
+      run: |
+        read -ra abis <<< "$ABIS"
+        [ "${#abis[@]}" -gt 0 ] || { echo "::error::no ABI to build"; exit 1; }
+        for abi in "${abis[@]}"; do
+          case "$abi" in
+            arm64-v8a|armeabi-v7a|x86_64) ;;
+            *) echo "::error::not an ABI Kern is built for: $abi"; exit 1 ;;
+          esac
+        done
+
     - name: Set up Rust with Android targets
+      if: inputs.native == 'true'
       uses: dtolnay/rust-toolchain@stable
       with:
         targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
     - name: Install cargo-ndk
+      if: inputs.native == 'true'
       uses: taiki-e/install-action@v2
       with:
         tool: cargo-ndk
 
     - name: Point cargo-ndk at the runner's Android NDK
+      if: inputs.native == 'true'
       shell: bash
       run: echo "ANDROID_NDK_HOME=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_ROOT}" >> "$GITHUB_ENV"
 
-    - name: Fetch kernkraft at the pinned tag
+    - name: Fetch kernkraft at the pinned tag or commit
       shell: bash
+      env:
+        KERNKRAFT_REPO: ${{ inputs.kernkraft-repo }}
+        KERNKRAFT_REF: ${{ inputs.kernkraft-ref }}
       run: |
         git init kernkraft
         cd kernkraft
-        git remote add origin "https://github.com/${{ inputs.kernkraft-repo }}.git"
-        git fetch --depth 1 origin tag "${{ inputs.kernkraft-ref }}"
-        git checkout --detach "refs/tags/${{ inputs.kernkraft-ref }}"
-        test -f crates/kernkraft-jni/Cargo.toml || { echo "kernkraft-jni not found in ${{ inputs.kernkraft-repo }}@${{ inputs.kernkraft-ref }}"; exit 1; }
+        git remote add origin "https://github.com/$KERNKRAFT_REPO.git"
+        # A full commit hash is fetched as that commit; anything else as a
+        # tag, so a branch of the same name is never built.
+        if [[ $KERNKRAFT_REF =~ ^[0-9a-f]{40}$ ]]; then
+          git fetch --depth 1 origin "$KERNKRAFT_REF"
+          git checkout --detach FETCH_HEAD
+        else
+          git fetch --depth 1 origin tag "$KERNKRAFT_REF"
+          git checkout --detach "refs/tags/$KERNKRAFT_REF"
+        fi
+        test -f crates/kernkraft-jni/Cargo.toml || { echo "kernkraft-jni not found in $KERNKRAFT_REPO@$KERNKRAFT_REF"; exit 1; }
+
+    - name: Copy the Markdown preview bundle
+      shell: bash
+      run: |
+        src=kernkraft/crates/kernkraft-markdown/preview
+        test -f "$src/preview.html" || { echo "the preview bundle is not in this kernkraft"; exit 1; }
+        dest="$GITHUB_WORKSPACE/assets/preview"
+        mkdir -p "$dest" "$GITHUB_WORKSPACE/licenses/preview"
+        # The page and the libraries it loads; not the bundle's own tests,
+        # npm files, README or licence folder.
+        for entry in "$src"/*; do
+          case "$(basename "$entry")" in
+            node_modules|package.json|package-lock.json|preview.test.mjs|README.md|LICENSES) ;;
+            *) cp -R "$entry" "$dest/" ;;
+          esac
+        done
+        # The texts of the libraries in the bundle; the fonts and elkjs's
+        # GPL are this app's too and listed from licenses/fonts and
+        # licenses/common.
+        for text in KaTeX-MIT.txt Mermaid-MIT.txt Mermaid-bundle-NOTICES.txt highlight.js-BSD-3-Clause.txt; do
+          cp "$src/LICENSES/$text" "$GITHUB_WORKSPACE/licenses/preview/"
+        done
+        ls "$dest"
 
     - name: Build libkernkraft_jni.so for each ABI
+      if: inputs.native == 'true'
       shell: bash
+      env:
+        ABIS: ${{ inputs.abis }}
       run: |
-        targets=""
-        for abi in ${{ inputs.abis }}; do targets="$targets -t $abi"; done
+        read -ra abis <<< "$ABIS"
+        targets=()
+        for abi in "${abis[@]}"; do targets+=(-t "$abi"); done
         cd kernkraft
-        cargo ndk $targets -o "$GITHUB_WORKSPACE/jniLibs" build --release -p kernkraft-jni --locked
+        cargo ndk "${targets[@]}" -o "$GITHUB_WORKSPACE/jniLibs" build --release -p kernkraft-jni --locked
+
+    - name: Build the library without its grammars for each ABI
+      if: inputs.native == 'true' && inputs.lite == 'true'
+      shell: bash
+      env:
+        ABIS: ${{ inputs.abis }}
+      run: |
+        read -ra abis <<< "$ABIS"
+        targets=()
+        for abi in "${abis[@]}"; do targets+=(-t "$abi"); done
+        cd kernkraft
+        cargo ndk "${targets[@]}" -o "$GITHUB_WORKSPACE/jniLibs-lite" build --release -p kernkraft-jni --locked --no-default-features
 
     - name: Verify the libraries landed
+      if: inputs.native == 'true'
       shell: bash
+      env:
+        ABIS: ${{ inputs.abis }}
+        LITE: ${{ inputs.lite }}
       run: |
-        for abi in ${{ inputs.abis }}; do
-          test -f "$GITHUB_WORKSPACE/jniLibs/$abi/libkernkraft_jni.so" || { echo "missing $abi/libkernkraft_jni.so"; exit 1; }
+        read -ra abis <<< "$ABIS"
+        folders=jniLibs
+        if [ "$LITE" = true ]; then folders="jniLibs jniLibs-lite"; fi
+        for folder in $folders; do
+          for abi in "${abis[@]}"; do
+            test -f "$GITHUB_WORKSPACE/$folder/$abi/libkernkraft_jni.so" || { echo "missing $folder/$abi/libkernkraft_jni.so"; exit 1; }
+          done
+          ls -lR "$GITHUB_WORKSPACE/$folder"
         done
-        ls -R "$GITHUB_WORKSPACE/jniLibs"

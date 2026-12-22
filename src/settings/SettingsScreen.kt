@@ -63,7 +63,7 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.2.1.13"
+internal const val APP_VERSION = "0.2.1.13.48"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
 
@@ -98,6 +98,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Mod
                 onThemeMode = settings::updateThemeMode,
                 density = settings.density,
                 onDensity = settings::updateDensity,
+                textPercent = settings.textPercent,
+                onTextPercent = settings::updateTextPercent,
                 language = if (language == AppLocale.SYSTEM_DEFAULT) {
                     stringResource(R.string.language_system_default)
                 } else {

@@ -54,9 +54,12 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -87,6 +90,9 @@ import dev.kern.shared.ui.OpenLinkDialog
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
@@ -95,6 +101,7 @@ import dev.kern.shared.ui.GoToPageDialog
 import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.fileSizeText
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
@@ -115,6 +122,9 @@ import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.snapshots.Snapshot
+
+/** Frames between the pages' heights being read and the list standing laid out at them. */
+private const val PAGE_LAYOUT_FRAMES = 2
 
 private const val PDF_MIME = "application/pdf"
 
@@ -160,6 +170,15 @@ fun PdfEditorScreen(
         )
     }
 
+    vm.compactedCopy?.let { copy ->
+        CompactedCopyDialog(
+            copy = copy,
+            busy = vm.editBusy,
+            onSave = { compactLauncher.launch(compactedCopyName(vm.fileName)) },
+            onCancel = vm::dismissCompactedCopy,
+        )
+    }
+
     vm.editWarning?.let { warning ->
         FirstEditDialog(
             warning = warning,
@@ -189,7 +208,7 @@ fun PdfEditorScreen(
             PdfActionsMenu(
                 vm = vm,
                 onTools = { toolsSheetOpen = true },
-                onSaveCompactedCopy = { compactLauncher.launch(compactedCopyName(vm.fileName)) },
+                onSaveCompactedCopy = vm::makeCompactedCopy,
                 onEditRepairedCopy = { repairLauncher.launch(repairedCopyName(vm.fileName)) },
             )
         },
@@ -315,6 +334,25 @@ private fun RepairedCopyDialog(onSave: () -> Unit, onCancel: () -> Unit) {
     )
 }
 
+/** The size of a compacted copy beside the original's, before the reader picks where to save it. */
+@Composable
+private fun CompactedCopyDialog(copy: PdfEditorViewModel.CompactedCopy, busy: Boolean, onSave: () -> Unit, onCancel: () -> Unit) {
+    val colors = KernTheme.colors
+    AlertDialog(
+        onDismissRequest = { if (!busy) onCancel() },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.pdf_action_save_compacted)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.pdf_compacted_sizes, fileSizeText(copy.originalSize), fileSizeText(copy.size)))
+                if (!copy.isSmaller) Text(stringResource(R.string.pdf_compacted_not_smaller), Modifier.padding(top = 8.dp))
+            }
+        },
+        confirmButton = { TextButton(onClick = onSave, enabled = !busy) { Text(stringResource(R.string.editor_save), color = colors.accent) } },
+        dismissButton = { TextButton(onClick = onCancel, enabled = !busy) { Text(stringResource(R.string.common_cancel), color = colors.textMid) } },
+    )
+}
+
 /** The name the save picker suggests for a repaired copy of [fileName]. */
 private fun repairedCopyName(fileName: String): String = "${OriginalCopy.stem(fileName.ifBlank { "document" })} (repaired).pdf"
 
@@ -378,6 +416,20 @@ private fun PdfPager(
             val after = shown.max()
             vm.prefetch((1..PREFETCH_AFTER).map { after + it } + (shown.min() - 1), containerWidthPx)
         }
+    }
+
+    LaunchedEffect(listState) {
+        val page = vm.places.index(PlaceKeeper.PAGE, vm.pageCount)
+        val part = vm.places[PlaceKeeper.PART]
+        listState.showPlace(page, part = 0)
+        // How far into the page is known only once the page has its own height.
+        if (part > 0) launch {
+            snapshotFlow { vm.pageShapesRead }.first { it }
+            // The first frame composes the pages at their heights and the second has them laid out.
+            repeat(PAGE_LAYOUT_FRAMES) { withFrameNanos { } }
+            if (listState.firstVisibleItemIndex == page && listState.firstVisibleItemScrollOffset == 0) listState.showPlace(page, part)
+        }
+        listState.followPlace { item, into -> vm.places.note(PlaceKeeper.PAGE to item, PlaceKeeper.PART to into) }
     }
 
     // An internal link was tapped: show the page it points at.

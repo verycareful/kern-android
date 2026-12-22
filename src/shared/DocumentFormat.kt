@@ -59,8 +59,9 @@ enum class DocumentFormat(
     ),
     TEXT(
         labelRes = R.string.format_text,
-        extensions = listOf("txt", "text", "rst", "org"),
-        mimeTypes = listOf("text/plain", "text/x-rst", "text/prs.fallenstein.rst", "text/org", "text/x-org"),
+        extensions = listOf("txt", "text", "rst", "org", "log") + CODE_EXTENSIONS,
+        mimeTypes = listOf("text/plain", "text/x-rst", "text/prs.fallenstein.rst", "text/org", "text/x-org") +
+            CODE_MIME_TYPES,
     );
 
     /** Whether the editor offers a rendered preview alongside the source. */
@@ -89,3 +90,28 @@ enum class DocumentFormat(
         }
     }
 }
+
+/**
+ * Source and configuration files, opened as plain text. The editor asks kernkraft for the
+ * language of each, by which it is coloured and checked for syntax errors where kernkraft can.
+ */
+private val CODE_EXTENSIONS = listOf(
+    "json", "jsonc", "toml", "yaml", "yml", "xml",
+    "ini", "cfg", "conf", "properties", "env", "gitignore", "editorconfig",
+    "sh", "bash", "zsh", "fish", "ps1", "bat",
+    "py", "rb", "pl", "php", "lua", "r", "jl",
+    "kt", "kts", "java", "gradle", "groovy", "scala", "dart", "swift",
+    "c", "h", "cpp", "cc", "cxx", "hpp", "hh", "cs", "go", "rs", "zig",
+    "js", "mjs", "cjs", "ts", "tsx", "jsx", "vue", "svelte",
+    "css", "scss", "sass", "less", "html", "htm",
+    "sql", "graphql", "proto", "tex", "bib", "cmake", "mk", "diff", "patch",
+)
+
+/** The MIME types other apps give those files, so "Open with" offers Kern for them. */
+private val CODE_MIME_TYPES = listOf(
+    "application/json", "application/xml", "text/xml", "application/toml", "application/yaml",
+    "application/x-yaml", "text/yaml", "text/x-yaml", "text/x-python", "text/x-java",
+    "text/x-java-source", "text/x-c", "text/x-csrc", "text/x-chdr", "text/x-c++src", "text/x-c++hdr",
+    "text/javascript", "application/javascript", "text/css", "text/html", "text/x-shellscript",
+    "application/x-sh", "application/sql", "text/x-sql", "text/x-kotlin", "text/x-rust", "text/x-go",
+)

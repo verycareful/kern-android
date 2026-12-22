@@ -15,6 +15,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.exponentialDecay
@@ -38,6 +44,7 @@ import dev.kern.shared.CellMerge
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
@@ -52,6 +59,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -134,6 +142,7 @@ fun spreadsheetColumnLabel(index: Int): String {
  * @param onSave invoked with a result callback (success via snackbar, error via dialog).
  * @param onExportToUri invoked with the chosen Save-as URI and a result callback.
  * @param rightToLeft the first column is the rightmost one.
+ * @param places keeps the sheet and the cell at the top left; none for a grid that always opens at its start.
  * @param cellRightToLeft the reading order a cell states, or null for one that goes by its text.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -170,6 +179,7 @@ fun GridEditorScreen(
     rightToLeft: Boolean = false,
     cellRightToLeft: (row: Int, col: Int) -> Boolean? = { _, _ -> null },
     selectedIsFormula: Boolean = false,
+    places: PlaceKeeper? = null,
 ) {
     val directionOf: (Int, Int) -> TextDirection = { r, c -> cellDirection(cellRightToLeft(r, c), rightToLeft) }
     UnsavedChangesGuard(dirty)
@@ -195,8 +205,10 @@ fun GridEditorScreen(
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = KernTheme.colors.bg,
+        // Not the camera cutout: the grid uses the full width.
+        contentWindowInsets = WindowInsets.systemBars,
         topBar = {
-            Column {
+            Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
             KernTopBar(
                 title = title,
                 monoTitle = true,
@@ -230,7 +242,7 @@ fun GridEditorScreen(
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
                 error != null -> Text(
                     text = error.asString(),
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = maxOf(24.dp, cutoutSide()), vertical = 24.dp),
                     color = KernTheme.colors.danger,
                 )
                 else -> Column(Modifier.fillMaxSize()) {
@@ -245,7 +257,7 @@ fun GridEditorScreen(
                     if (sheetNames.size > 1) SheetBar(sheetNames, currentSheet, onSelectSheet, hue)
                     CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol), selectedIsFormula)
                     Box(Modifier.weight(1f).pinchZoom(zoom)) {
-                        Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell, rightToLeft, directionOf)
+                        Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell, rightToLeft, directionOf, places)
                         if (zoom.scale != 1f) {
                             Box(
                                 modifier = Modifier
@@ -401,6 +413,7 @@ private fun Grid(
     revealCell: Pair<Int, Int>? = null,
     rightToLeft: Boolean = false,
     directionOf: (Int, Int) -> TextDirection = { _, _ -> TextDirection.ContentOrLtr },
+    places: PlaceKeeper? = null,
 ) {
     // Column offsets and the sideways scroll count from the first column's side. A finger moves in
     // screen pixels, so its sideways travel is turned to count the same way.
@@ -451,12 +464,6 @@ private fun Grid(
     // recomposes the cells on screen.
     val cellInputs = rememberUpdatedState(CellInputs(rows, selectedRow, selectedCol, hue, cellFont, markOf, directionOf, handleSelect))
     val cellSlots = remember(mergedRegions) { CellSlots() }
-
-    // Reset scroll when the sheet changes (issue #3).
-    LaunchedEffect(currentSheet) {
-        hScrollPx = 0
-        vScrollPx = 0
-    }
 
     Column(modifier) {
         DocumentGeometry(rightToLeft) {
@@ -539,6 +546,19 @@ private fun Grid(
             val maxHScroll = (colAxis.end - vpW).coerceAtLeast(0)
             val maxVScroll = (rowAxis.end - vpH).coerceAtLeast(0)
             val currentMaxVScroll by rememberUpdatedState(maxVScroll)
+            val currentRowAxis by rememberUpdatedState(rowAxis)
+            val currentColAxis by rememberUpdatedState(colAxis)
+            // Each sheet opens at its start (issue #3), but for the one the reader left, which opens
+            // where it was.
+            LaunchedEffect(currentSheet) {
+                vScrollPx = rowAxis.offset(places?.index(PlaceKeeper.ROW, numRows) ?: 0).coerceAtMost(maxVScroll)
+                hScrollPx = colAxis.offset(places?.index(PlaceKeeper.COLUMN, columns) ?: 0).coerceAtMost(maxHScroll)
+                if (places == null) return@LaunchedEffect
+                snapshotFlow { currentRowAxis.indexAt(vScrollPx) to currentColAxis.indexAt(hScrollPx) }.collect { (row, column) ->
+                    // Once another sheet is chosen, the scroll still seen here is the last one's.
+                    if (places[PlaceKeeper.SHEET] == currentSheet) places.note(PlaceKeeper.ROW to row, PlaceKeeper.COLUMN to column)
+                }
+            }
             // Brings the current find match into view; keyed on the sheet too, since
             // switching sheet resets the scroll first.
             LaunchedEffect(revealKey, currentSheet) {

@@ -21,6 +21,7 @@ class ClosestLanguageTest {
         fun variant(tag: String) = Languages.closest(tag, likelyScript = { error("asked about $it") })
         assertEquals("als", variant("als-AL"))
         assertEquals("tl", variant("tl-PH"))
+        assertEquals("swb-Latn", variant("swb-KM"))
         assertEquals("qwh", variant("qwh-PE"))
         assertEquals("pbu", variant("pbu-PK-u-nu-latn"))
         assertEquals("als", variant("als-Latn-AL"))

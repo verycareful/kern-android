@@ -38,11 +38,16 @@ import dev.kern.shared.DocumentFormat
 import dev.kern.shared.find.TextMatch
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.theme.SoraFamily
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.cutoutSide
+import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.GoToPageDialog
@@ -108,8 +113,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
         ?: stringResource(R.string.epub_chapter_n, vm.currentChapter + 1)
 
     val list = rememberLazyListState()
-    // Every chapter opens at its beginning, however it was reached.
-    LaunchedEffect(vm.currentChapter) { list.scrollToItem(0) }
+    LaunchedEffect(vm.currentChapter) {
+        list.showPlace(vm.places[PlaceKeeper.ITEM], vm.places[PlaceKeeper.PART])
+        list.followPlace { item, part -> vm.places.note(PlaceKeeper.ITEM to item, PlaceKeeper.PART to part) }
+    }
     KeepListUnderPinch(zoom, list, reflows = true)
 
     LaunchedEffect(vm.find.revision) {
@@ -138,7 +145,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
             LazyColumn(
                 state = list,
                 modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
-                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
+                contentPadding = PaddingValues(
+                    horizontal = marginPastCutout(cutoutSide(), own = 18.dp, inner = CARD_SIDE),
+                    vertical = 16.dp,
+                ),
             ) {
                 item(key = "label-$chapter") {
                     Text(
