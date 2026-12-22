@@ -2,6 +2,56 @@
 
 All notable changes documented here. Format: [Keep a Changelog](https://keepachangelog.com/), with one deviation: dated release entries are timestamped to the minute with timezone (`YYYY-MM-DD HH:MM (TZ)`).
 
+## [0.3.0.0] - 2026-12-22 21:43 IST
+
+Kern opens source code, reopens files where they were left, and shares its Markdown engine with Kern Desktop.
+
+### Added
+- **Code Files**: about 70 kinds of source and config file (Kotlin, Rust, Python, C++, JSON, YAML and more) open in the text editor, from Kern's file list and through "Open with". They are coloured by language, in tones for light and dark. Files over 200,000 characters stay uncoloured
+- **Syntax Errors**: errors in JSON, TOML, YAML and XML, and in about 20 programming languages, are marked in the text and listed above it. Tapping one goes to it. When a file could not be checked to its end, the list says so
+- **Markdown Problems**: a list above the preview names missing images, links to files or headings that do not exist, invalid front matter, and maths or diagrams that could not be drawn. Tapping one opens the editor at its line
+- **Files Open Where They Were Left**: the page of a PDF, the chapter of an EPUB, the slide, the sheet and cell, or the place in a text, for the 200 files used last. The places stay on the phone, outside Android's backup. Zoom is not kept, and a renamed or moved file starts from the beginning
+- **Text Size**: a setting from 50% to 300% for Markdown and plain text, in the editor and the preview (closes #68)
+- **Line Numbers** in the text and Markdown editor
+- **Pull to Refresh** in the file list
+- **Lite APK**: each release also has `kern-<version>-lite.apk`, a smaller download. It opens code files in about 20 common languages without colours or error marks; everything else is the same. Either APK installs over the other and keeps the settings (closes #69)
+
+### Changed
+- **Markdown Preview**: drawn by kernkraft, the engine Kern Desktop uses, in place of commonmark-java. The editor's Markdown colours come from the same engine, so they agree with the preview
+- **Text Editor**: only the paragraph being edited is laid out again after a keystroke, not the whole file. Undo goes back a word at a time, a flick keeps the text moving, and pasted text comes in without formatting
+- **Save Compacted Copy**: shows the size of the original and of the copy before asking where to save, and says when the copy is no smaller (closes #66). Compacting also saves more: over 100 test PDFs, 22.5% in total where it was 0.1%. A compacted copy is at least PDF 1.5, and a PDF/A-1 file is no longer PDF/A-1 once compacted
+- **Landscape**: the file list, PDF, CSV, Excel and PowerPoint use the full width beside the camera. Word, EPUB, Markdown and plain text keep clear of it by the same margin on both sides (closes #67)
+- **Comorian**: listed as `Comorian (in Swahili)`, because its text was Swahili in all but a few strings. That makes 130 languages
+- **Text a PDF Render Leaves Out**: the notice gives the font's own name, such as `ZapfDingbats`, not the page's key for it, such as `F1`
+- **PDF Engine**: kernkraft 0.3.0.0 (from 0.2.7.0)
+- **Download Size**: the full APK is larger, mostly from the code grammars, which the lite APK leaves out
+
+### Fixed
+- **File List**: files added, changed or deleted by another app show when Kern comes back to the screen, and when a file is closed. They were missed until Kern was restarted (closes #65)
+- **Kern Closing with the Preview**: when Android ends the process that draws the Markdown preview, Kern loads the preview again. Kern used to close, and unsaved text was lost (closes #71)
+- **Switching to Preview**: the preview stays loaded while the text is edited. It was built again at every switch and started at the top (closes #72)
+- **Phones Set to Tosk Albanian**: Kern shows its Albanian text. It showed English
+- **Licence Notices**: the licence texts of the `jni` crate, which its published package leaves out, are in the notices (closes #70)
+
+### Security
+- The build accepts only the three phone architectures Kern is built for, and no longer runs that list as part of a script (closes #74)
+
+### Tests
+- `MarkdownPreviewIsolationTest.kt`: scripts, event handlers and frames in a document do nothing in Kern's own preview, and it reads no files or web addresses (closes #73)
+- `MarkdownPreviewInstrumentedTest.kt`, `MarkdownPageTest.kt`, `MarkdownProblemsTest.kt`: the preview page, its content policy and the list of problems
+- `KernkraftMarkdownTest.kt`, `KernkraftMarkdownInstrumentedTest.kt`: the bridge to kernkraft's Markdown, code colours and syntax checks
+- `SourceTextBoxTest.kt`, `EditHistoryTest.kt`, `CodeDocumentTest.kt`, `SyntaxProblemsTest.kt`, `SaveAsTypeTest.kt`, `CodeColoursInstrumentedTest.kt`: the text editor, its undo history, code files, and the names Save as gives them
+- `PlaceStoreTest.kt`, `EditorPlaceTest.kt`, `EditorPlaceInstrumentedTest.kt`: every editor opens where it was left
+- `FileBrowserViewModelTest.kt`: scans on return and after closing a file, one at a time
+- `CutoutInsetsTest.kt`: margins beside the camera
+- `AppLocaleTest.kt`: a phone set to a language that is shown in the text of another
+
+### Results
+- 1099 tests across 95 suites, all passed (38s, local Gradle `testDebugUnitTest`); lint: no errors; debug build passes
+- 297 instrumented tests across 52 classes, all passed (160s, split over two Android 16 (API 36) x86_64 emulators)
+- Release script tests: 18 passed
+- CI on pull request #75: 5 checks, all passed (unit tests, lint, debug build, release build, release notes script)
+
 ## [0.2.1.13] - 2026-12-17 19:36 IST
 
 Releases are signed with one key, so Kern can be updated in place.
