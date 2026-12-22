@@ -48,6 +48,7 @@ fun ExcelEditorScreen(
         onAutoResizeColumn = vm::autoResizeColumn,
         onAutoResizeRow = vm::autoResizeRow,
         find = vm,
+        places = vm.places,
         rightToLeft = vm.rightToLeft,
         cellRightToLeft = vm::cellRightToLeft,
     )

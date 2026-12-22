@@ -48,6 +48,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
@@ -213,6 +216,10 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
     val colors = KernTheme.colors
     val zoom = rememberZoomState()
     val listState = rememberLazyListState()
+    LaunchedEffect(listState) {
+        listState.showPlace(vm.places[PlaceKeeper.ITEM], vm.places[PlaceKeeper.PART])
+        listState.followPlace { item, part -> vm.places.note(PlaceKeeper.ITEM to item, PlaceKeeper.PART to part) }
+    }
     LaunchedEffect(vm.find.revision) {
         val match = vm.currentMatch ?: return@LaunchedEffect
         // Item 0 is the paper header, so block i is item i + 1.

@@ -38,6 +38,9 @@ import dev.kern.shared.DocumentFormat
 import dev.kern.shared.find.TextMatch
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
@@ -108,8 +111,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
         ?: stringResource(R.string.epub_chapter_n, vm.currentChapter + 1)
 
     val list = rememberLazyListState()
-    // Every chapter opens at its beginning, however it was reached.
-    LaunchedEffect(vm.currentChapter) { list.scrollToItem(0) }
+    LaunchedEffect(vm.currentChapter) {
+        list.showPlace(vm.places[PlaceKeeper.ITEM], vm.places[PlaceKeeper.PART])
+        list.followPlace { item, part -> vm.places.note(PlaceKeeper.ITEM to item, PlaceKeeper.PART to part) }
+    }
     KeepListUnderPinch(zoom, list, reflows = true)
 
     LaunchedEffect(vm.find.revision) {

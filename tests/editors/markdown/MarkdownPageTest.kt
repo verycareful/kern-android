@@ -137,6 +137,13 @@ class MarkdownPageTest {
     }
 
     @Test
+    fun thePagesPlace_reachesKern_withinThePage() {
+        assertEquals(MarkdownPage.Event.Place(250_000), MarkdownPage.parseEvent("""{"type":"place","place":250000}"""))
+        assertEquals(MarkdownPage.Event.Place(1_000_000), MarkdownPage.parseEvent("""{"type":"place","place":1000400}"""))
+        assertNull(MarkdownPage.parseEvent("""{"type":"place","place":null}"""))
+    }
+
+    @Test
     fun aTappedLink_reachesKern_andOtherEventsDoNot() {
         assertEquals(MarkdownPage.Event.Link("https://example.com"), MarkdownPage.parseEvent("""{"type":"link","href":"https://example.com"}"""))
         assertNull(MarkdownPage.parseEvent("""{"type":"scroll","line":4}"""))

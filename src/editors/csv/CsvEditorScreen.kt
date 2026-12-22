@@ -41,5 +41,6 @@ fun CsvEditorScreen(
         onAutoResizeColumn = vm::autoResizeColumn,
         onAutoResizeRow = vm::autoResizeRow,
         find = vm,
+        places = vm.places,
     )
 }

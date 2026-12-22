@@ -21,6 +21,7 @@ import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.TextMatch
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.io.DocumentTooLargeException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -222,6 +223,9 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** Checks a code file's text; kernkraft's, replaced in tests on the JVM. */
     internal var codeCheck: (language: String, text: String) -> KernkraftMarkdown.CodeCheck = KernkraftMarkdown::codeCheck
 
+    /** The [jumpRevision] the editor has moved to, so showing the editor again does not repeat the move. */
+    internal var jumpShown = 0
+
     /** Opens the editor with the caret at [offset] of the text, scrolled into view. */
     fun goToOffset(offset: Int) {
         val at = offset.coerceIn(0, state.text.length)
@@ -330,6 +334,11 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     internal var render: (text: String, folder: File?) -> KernkraftMarkdown.Result = KernkraftMarkdown::render
     private var renderedText: String? = null
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
+
     /** Loads the document once for the URI in an editor route argument (safe to call on recomposition). */
     fun start(routeArgument: String?, format: DocumentFormat) {
         if (started) return
@@ -348,6 +357,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = try {
                         DocumentIo.readBytes(ctx, decoded, MAX_FILE_BYTES.toLong())
@@ -364,14 +374,14 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 markdown = loaded.markdown
                 state.edit {
                     replace(0, length, loaded.document.text)
-                    selection = TextRange.Zero
+                    selection = TextRange(places[PlaceKeeper.CARET].coerceIn(0, length))
                 }
                 state.undoState.clearHistory()
                 history.clear()
                 savedAt = history.position
                 loading = false
                 if (markdown) {
-                    showPreview()
+                    if (places[PlaceKeeper.EDITING] == 0) showPreview()
                     watchSpans(spans)
                 } else {
                     val found = withContext(Dispatchers.Default) { language(loaded.name, loaded.mime) }
@@ -396,6 +406,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     fun showEditor() {
         mode = Mode.EDIT
+        places.note(PlaceKeeper.EDITING to 1)
         find.reveal()
     }
 
@@ -403,6 +414,7 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     fun showPreview() {
         if (!markdown) return
         mode = Mode.PREVIEW
+        places.note(PlaceKeeper.EDITING to 0)
         val text = state.text.toString()
         if (text == renderedText && preview != null) return
         renderJob?.cancel()

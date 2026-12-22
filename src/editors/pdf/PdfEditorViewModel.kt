@@ -32,6 +32,7 @@ import dev.kern.shared.find.FindMessage
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.ui.ExternalLinks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -88,6 +89,9 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     /** Height over width of the first page, which stands in for the others until they are read. */
     private var firstPageShape by mutableStateOf<Float?>(null)
+
+    /** Whether every page has its own height, not a likely one. */
+    val pageShapesRead: Boolean get() = pageShapes != null
 
     private var shapesJob: Job? = null
 
@@ -1282,6 +1286,9 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     /** Whether the native PDF engine is bundled in this build. */
     val engineAvailable: Boolean get() = KernkraftPdf.available
 
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
     fun start(routeArgument: String?) {
         if (started) return
         started = true
@@ -1299,6 +1306,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val doc = PdfDocument.open(ctx, decoded)
                     name to doc
@@ -1622,6 +1630,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
     }
 
     override fun onCleared() {
+        places.close()
         shapesJob?.cancel()
         pageCache.clear()
         document?.close()

@@ -74,6 +74,12 @@ Each scroller is adapted to `FastScrollTarget`, which sees it as a fraction of i
 
 Files with pages take a number in `GoToPageDialog` (`src/shared/ui/GoToPageDialog.kt`): tapping the page counter in PDF, the slide counter in PowerPoint or the chapter counter in EPUB opens it. A number outside the document is refused, never clamped.
 
+## The place in a file
+
+A file opens where the reader left it: the page of a PDF, the chapter and block of an EPUB, the block of a Word document, the slide of a presentation, the sheet and top left cell of a spreadsheet, the top line and caret of a text file, and for Markdown also whether it was in Edit or Preview. Each editor's ViewModel has a `PlaceKeeper` (`src/shared/place/PlaceKeeper.kt`), which reads the place as the document loads; the screen goes there once it is laid out and notes each move. The place is kept half a second after the last move and when the editor closes. A document that is now shorter opens at its end.
+
+`PlaceStore` holds the places of the 200 files used last in one small file in the app's private storage, outside Android's backup. A file on the device's storage goes by its path, whether it was opened from Kern's list or the system's picker; one from another app goes by the address that app gave. Deleting a file in Kern drops its place.
+
 ## Find and replace
 
 Every editor has a magnifier in its top bar, left of Save, that opens the find bar (`src/shared/ui/FindBar.kt`) under the top bar. The bar edits a `FindState` (`src/shared/find/FindState.kt`): the find and replace fields, the match case toggle (on by default) and the regex toggle (off by default), and which match is current. Each editor's ViewModel implements `FindTarget`, searching its own content and doing its own replacing; the bar never sees a document. Editors scroll to a match when `FindState.revision` changes, which happens when the user moves between matches or replaces, not while they type.

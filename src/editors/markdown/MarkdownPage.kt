@@ -1,6 +1,7 @@
 package dev.kern.editors.markdown
 
 import dev.kern.markdownbridge.KernkraftMarkdown
+import dev.kern.shared.place.PlaceKeeper
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -52,10 +53,14 @@ object MarkdownPage {
     /** What the page shows: a body from kernkraft and the libraries it needs. */
     data class Content(val body: String, val hasMath: Boolean, val hasCode: Boolean, val hasMermaid: Boolean)
 
-    /** An event the page sent: a tapped link, or the maths and diagrams that failed in the body just shown. */
+    /**
+     * An event the page sent: a tapped link, the maths and diagrams that failed in the body just
+     * shown, or how far down its height the page is now, in [PlaceKeeper.PARTS]ths.
+     */
     sealed interface Event {
         data class Link(val href: String) : Event
         data class Problems(val problems: List<KernkraftMarkdown.Problem>) : Event
+        data class Place(val place: Int) : Event
     }
 
     /**
@@ -120,11 +125,34 @@ object MarkdownPage {
             .put("hasMermaid", content.hasMermaid),
     )
 
+    /**
+     * Opens the page at [place], in [PlaceKeeper.PARTS]ths of its height, and from then on posts
+     * the place as the page scrolls. Run when the first body is drawn, whose maths and diagrams
+     * give the page its height; later runs do nothing. A page the reader has scrolled by then
+     * stays where it is. The page measures and scrolls itself, since the WebView learns of a new
+     * height only some time after the page has it.
+     */
+    fun openAt(place: Int): String = """
+        (function () {
+          if (window.kernPlaceOpened) return;
+          window.kernPlaceOpened = true;
+          var height = function () { return document.documentElement.scrollHeight; };
+          var post = function () {
+            var place = Math.round(window.scrollY / height() * ${PlaceKeeper.PARTS});
+            window.$HOST_NAME.post(JSON.stringify({ type: "place", place: place }));
+          };
+          window.addEventListener("scroll", post);
+          if (window.scrollY > 0) post();
+          else window.scrollTo(0, height() * $place / ${PlaceKeeper.PARTS});
+        })();
+    """.trimIndent()
+
     /** One event the page posted, or null for one Kern does not use or cannot read. */
     fun parseEvent(json: String): Event? = runCatching {
         val event = JSONObject(json)
         when (event.optString("type")) {
             "link" -> Event.Link(event.optString("href"))
+            "place" -> Event.Place(event.getInt("place").coerceIn(0, PlaceKeeper.PARTS))
             "problems" -> Event.Problems(problems(event.optJSONArray("problems") ?: JSONArray()))
             else -> null
         }

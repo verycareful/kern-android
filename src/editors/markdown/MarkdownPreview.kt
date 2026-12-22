@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.ui.ExternalLinks
 import dev.kern.shared.ui.FastScrollBox
@@ -49,6 +50,8 @@ import androidx.compose.ui.res.stringResource
  * web, mail or phone link asks first, showing the whole address, then opens it in
  * the app the system picks; a link to a heading is scrolled to by the page.
  * [onPageProblems] gets the maths and diagrams that failed in each body shown.
+ * [place] is how far down its height the page opens, in [PlaceKeeper.PARTS]ths, and [onPlace]
+ * hears where the reader goes from there.
  * [onScroll] is called as the page scrolls, and the end edge carries a fast scroll
  * bar in [hue].
  *
@@ -67,7 +70,11 @@ fun MarkdownPreview(
     findCurrent: Int = 0,
     onFindResult: (current: Int, total: Int) -> Unit = { _, _ -> },
     onPageProblems: (List<KernkraftMarkdown.Problem>) -> Unit = {},
+    place: Int = 0,
+    onPlace: (Int) -> Unit = {},
 ) {
+    val currentPlace by rememberUpdatedState(place)
+    val currentOnPlace by rememberUpdatedState(onPlace)
     val currentOnFindResult by rememberUpdatedState(onFindResult)
     val currentOnPageProblems by rememberUpdatedState(onPageProblems)
     var pendingLink by remember { mutableStateOf<String?>(null) }
@@ -106,7 +113,9 @@ fun MarkdownPreview(
                             when (event) {
                                 is MarkdownPage.Event.Link ->
                                     if (ExternalLinks.isOpenable(event.href)) pendingLink = event.href
+                                is MarkdownPage.Event.Place -> currentOnPlace(event.place)
                                 is MarkdownPage.Event.Problems -> {
+                                    openAt(currentPlace)
                                     refind()
                                     currentOnPageProblems(event.problems)
                                 }
@@ -204,6 +213,9 @@ private class PreviewWebView(context: Context) : WebView(context) {
             evaluateJavascript(prepared.script, null)
         }
     }
+
+    /** Opens the first body at [place]; see [MarkdownPage.openAt]. */
+    fun openAt(place: Int) = evaluateJavascript(MarkdownPage.openAt(place), null)
 
     /** Pixels the page can scroll: its full height less the part on screen. */
     val maxScrollY: Int get() = (computeVerticalScrollRange() - computeVerticalScrollExtent()).coerceAtLeast(0)

@@ -54,9 +54,12 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -87,6 +90,9 @@ import dev.kern.shared.ui.OpenLinkDialog
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.theme.KernRadius
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.place.followPlace
+import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.PlexMonoFamily
@@ -115,6 +121,9 @@ import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.snapshots.Snapshot
+
+/** Frames between the pages' heights being read and the list standing laid out at them. */
+private const val PAGE_LAYOUT_FRAMES = 2
 
 private const val PDF_MIME = "application/pdf"
 
@@ -378,6 +387,20 @@ private fun PdfPager(
             val after = shown.max()
             vm.prefetch((1..PREFETCH_AFTER).map { after + it } + (shown.min() - 1), containerWidthPx)
         }
+    }
+
+    LaunchedEffect(listState) {
+        val page = vm.places.index(PlaceKeeper.PAGE, vm.pageCount)
+        val part = vm.places[PlaceKeeper.PART]
+        listState.showPlace(page, part = 0)
+        // How far into the page is known only once the page has its own height.
+        if (part > 0) launch {
+            snapshotFlow { vm.pageShapesRead }.first { it }
+            // The first frame composes the pages at their heights and the second has them laid out.
+            repeat(PAGE_LAYOUT_FRAMES) { withFrameNanos { } }
+            if (listState.firstVisibleItemIndex == page && listState.firstVisibleItemScrollOffset == 0) listState.showPlace(page, part)
+        }
+        listState.followPlace { item, into -> vm.places.note(PlaceKeeper.PAGE to item, PlaceKeeper.PART to into) }
     }
 
     // An internal link was tapped: show the page it points at.

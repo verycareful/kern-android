@@ -49,6 +49,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import dev.kern.R
 import dev.kern.shared.theme.CodeHue
 import dev.kern.shared.theme.KernColorScheme
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FastScrollMath
@@ -78,6 +79,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
                 SourceEditText(context, vm).also {
                     box = it
                     target.view = it
+                    it.onPlace = { top -> vm.places.note(PlaceKeeper.TOP to top, PlaceKeeper.CARET to vm.state.selection.end) }
                     it.onScrolled = { y ->
                         target.scrollY = y
                         currentOnScroll()
@@ -100,8 +102,13 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
     // The text and the caret as the view model holds them: typing here reaches it at once,
     // and its own changes (undo, redo, the toolbar, a replacement, a new file) come back.
     LaunchedEffect(view) {
+        view.mirror(vm.state.text, vm.state.selection)
+        view.showTop(vm.places[PlaceKeeper.TOP])
         // Read again when it runs: by then more typing may have reached the view model.
-        snapshotFlow { vm.state.text to vm.state.selection }.collect { view.mirror(vm.state.text, vm.state.selection) }
+        snapshotFlow { vm.state.text to vm.state.selection }.collect {
+            view.mirror(vm.state.text, vm.state.selection)
+            view.reportPlace()
+        }
     }
     LaunchedEffect(view) {
         snapshotFlow { Triple(vm.sourceSpans, vm.syntaxErrors, vm.sourceMatches to vm.find.currentIn(vm.sourceMatches.size)) }
@@ -113,7 +120,9 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
         view.reveal(match.start)
     }
     LaunchedEffect(view, vm.jumpRevision) {
-        if (vm.jumpRevision != 0) view.reveal(vm.jumpOffset)
+        if (vm.jumpRevision == vm.jumpShown) return@LaunchedEffect
+        vm.jumpShown = vm.jumpRevision
+        view.reveal(vm.jumpOffset)
     }
 }
 
@@ -310,6 +319,18 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     private var paintedTo = -1
     var onScrolled: (Int) -> Unit = {}
 
+    /** Hears the offset of the first line on screen as it changes, once the box has been scrolled to its place. */
+    var onPlace: (Int) -> Unit = {}
+
+    /** An offset to scroll to, and where its line goes, as a fraction of the box's height from the top. */
+    private class Goal(val offset: Int, val fraction: Float)
+
+    /** Where the box still has to scroll to, once its text is laid out; null when it is there. */
+    private var goal: Goal? = null
+
+    /** True once the box has reached a goal. Before that its scroll says nothing about the reader. */
+    private var placed = false
+
     /**
      * True from a repaint of the styles until the next keystroke, caret move or change
      * from the view model. A bold or italic style lays its paragraph out again, and after
@@ -440,6 +461,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
         super.onScrollChanged(l, t, oldl, oldt)
         onScrolled(t)
+        reportPlace()
         restyle(force = false)
     }
 
@@ -495,6 +517,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
         if (changed) restyle(force = true)
+        scrollToGoal()
     }
 
     /** Pasted text comes in plain, so no style of another app's lands in the file's text. */
@@ -557,16 +580,40 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     override fun bringPointIntoView(offset: Int, requestRectWithoutFocus: Boolean): Boolean =
         !keepsScroll && super.bringPointIntoView(offset, requestRectWithoutFocus)
 
+    /** Scrolls the line that holds [offset] to the top, once the text has been laid out. */
+    fun showTop(offset: Int) = scrollTo(Goal(offset, 0f))
+
     /** Scrolls [offset] into view, once the text has been laid out. */
-    fun reveal(offset: Int) {
-        val layout = layout
-        if (layout == null || height == 0) {
-            post { reveal(offset) }
-            return
-        }
-        val line = layout.getLineForOffset(offset.coerceIn(0, editableText.length))
-        val y = layout.getLineTop(line) + totalPaddingTop - (height * REVEAL_VIEWPORT_FRACTION).toInt()
+    fun reveal(offset: Int) = scrollTo(Goal(offset, REVEAL_VIEWPORT_FRACTION))
+
+    private fun scrollTo(goal: Goal) {
+        this.goal = goal
+        scrollToGoal()
+    }
+
+    /** Scrolls to the [goal], or leaves it for the next layout, which calls this again. */
+    private fun scrollToGoal() {
+        val goal = goal ?: return
+        val layout = layout ?: return
+        if (height == 0) return
+        val digits = gutterDigits
+        lineNumbers(layout)
+        // The numbers need a wider gutter, which wraps the text again: the layout to come counts.
+        if (gutterDigits != digits) return
+        this.goal = null
+        placed = true
+        val line = layout.getLineForOffset(goal.offset.coerceIn(0, editableText.length))
+        // The first line is shown with the space above it.
+        val y = if (line == 0) 0 else layout.getLineTop(line) + totalPaddingTop - (height * goal.fraction).toInt()
         scrollTo(0, y.coerceIn(0, maxScrollY))
+        reportPlace()
+    }
+
+    /** Tells [onPlace] which line is at the top of the screen. */
+    fun reportPlace() {
+        if (!placed || goal != null) return
+        val layout = layout ?: return
+        onPlace(layout.getLineStart(layout.getLineForVertical((scrollY - totalPaddingTop).coerceAtLeast(0))))
     }
 
     /** Pixels the text can scroll: its full height less the part on screen. */
@@ -574,6 +621,9 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
 
     fun release() {
         onScrolled = {}
+        onPlace = {}
+        goal = null
+        placed = false
     }
 
     private companion object {

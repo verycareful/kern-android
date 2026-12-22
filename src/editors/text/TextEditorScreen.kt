@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.editors.markdown.MarkdownPreview
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.AutoHide
 import dev.kern.shared.ui.EditorChrome
@@ -182,6 +183,8 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
                 findCurrent = vm.find.currentIn(vm.matchCount),
                 onFindResult = { _, total -> vm.onPreviewFindResult(total) },
                 onPageProblems = vm::onPageProblems,
+                place = vm.places[PlaceKeeper.PREVIEW],
+                onPlace = { vm.places.note(PlaceKeeper.PREVIEW to it) },
             )
         }
     }

@@ -15,6 +15,7 @@ import dev.kern.shared.find.FindTarget
 import dev.kern.shared.find.SegmentMatch
 import dev.kern.shared.find.FindSearch
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -127,11 +128,19 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     }
 
     fun goToChapter(index: Int) {
-        if (index in chapters.indices) currentChapter = index
+        if (index !in chapters.indices || index == currentChapter) return
+        currentChapter = index
+        // Every chapter opens at its beginning, however it was reached.
+        places.note(PlaceKeeper.CHAPTER to index, PlaceKeeper.ITEM to 0, PlaceKeeper.PART to 0)
     }
 
     fun nextChapter() = goToChapter(currentChapter + 1)
     fun previousChapter() = goToChapter(currentChapter - 1)
+
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    override fun onCleared() = places.close()
 
     fun start(routeArgument: String?) {
         if (started) return
@@ -150,6 +159,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val bytes = DocumentIo.readBytes(ctx, decoded)
                     Triple(name, bytes, EpubDocument.read(bytes))
@@ -161,6 +171,7 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 originalBytes = bytes
                 chapters = parsed.chapters
                 pagesRightToLeft = parsed.pagesRightToLeft
+                currentChapter = places.index(PlaceKeeper.CHAPTER, chapters.size)
                 loading = false
             }.onFailure {
                 fileName = name

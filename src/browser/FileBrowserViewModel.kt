@@ -1,12 +1,14 @@
 package dev.kern.browser
 
 import android.app.Application
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.place.PlaceStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -148,6 +150,7 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
         val ok = runCatching { File(d.path).delete() }.getOrDefault(false)
         if (ok) {
             store.forget(d.path)
+            PlaceStore.of(getApplication()).forget(Uri.fromFile(File(d.path)))
             docs = docs.filter { it.path != d.path }
             pins = store.pins()
             recents = store.recents()
