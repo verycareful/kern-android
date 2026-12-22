@@ -15,6 +15,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.exponentialDecay
@@ -199,8 +205,10 @@ fun GridEditorScreen(
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = KernTheme.colors.bg,
+        // Not the camera cutout: the grid uses the full width.
+        contentWindowInsets = WindowInsets.systemBars,
         topBar = {
-            Column {
+            Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
             KernTopBar(
                 title = title,
                 monoTitle = true,
@@ -234,7 +242,7 @@ fun GridEditorScreen(
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
                 error != null -> Text(
                     text = error.asString(),
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = maxOf(24.dp, cutoutSide()), vertical = 24.dp),
                     color = KernTheme.colors.danger,
                 )
                 else -> Column(Modifier.fillMaxSize()) {

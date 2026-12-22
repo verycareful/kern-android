@@ -46,6 +46,8 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.theme.SoraFamily
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.cutoutSide
+import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.GoToPageDialog
@@ -143,7 +145,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
             LazyColumn(
                 state = list,
                 modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
-                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
+                contentPadding = PaddingValues(
+                    horizontal = marginPastCutout(cutoutSide(), own = 18.dp, inner = CARD_SIDE),
+                    vertical = 16.dp,
+                ),
             ) {
                 item(key = "label-$chapter") {
                     Text(

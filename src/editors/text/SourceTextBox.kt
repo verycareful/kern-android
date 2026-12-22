@@ -55,6 +55,8 @@ import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.FastScrollMath
 import dev.kern.shared.ui.FastScrollTarget
 import dev.kern.shared.ui.FindHighlight
+import dev.kern.shared.ui.cutoutSide
+import androidx.compose.ui.platform.LocalDensity
 
 /**
  * The source editor: Android's own text box, which lays out again only the paragraph
@@ -71,6 +73,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
     var box by remember { mutableStateOf<SourceEditText?>(null) }
     val target = remember { EditTextScrollTarget() }
     val code = vm.codeLanguage != null
+    val cutoutPx = with(LocalDensity.current) { cutoutSide().roundToPx() }
 
     FastScrollBox(target, hue, Modifier.fillMaxSize()) {
         AndroidView(
@@ -88,6 +91,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
             },
             update = {
                 it.setCode(code)
+                it.setCutout(cutoutPx)
                 it.setColours(colors, styles)
             },
             onRelease = {
@@ -353,12 +357,11 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     private var numbers = IntArray(0)
     private var numbersFor: Triple<Layout, Int, Int>? = null
     private var gutterDigits = 0
+    private var cutout = 0
 
     init {
         background = null
         gravity = Gravity.TOP or Gravity.START
-        val dp = resources.displayMetrics.density
-        setPadding((16 * dp).toInt(), (8 * dp).toInt(), (16 * dp).toInt(), (8 * dp).toInt())
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
         setHorizontallyScrolling(false)
@@ -369,7 +372,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         typeface = resources.getFont(R.font.ibm_plex_mono_regular)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP)
         gutterDigits = MIN_GUTTER_DIGITS
-        setPadding(gutterWidth() + textGap(), paddingTop, paddingRight, paddingBottom)
+        pad()
         val lineHeightPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LINE_HEIGHT_SP, resources.displayMetrics)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             lineHeight = lineHeightPx.toInt()
@@ -476,7 +479,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         if (digits != gutterDigits) {
             gutterDigits = digits
             // A new width moves the text, so it is set after this draw.
-            post { setPadding(gutterWidth() + textGap(), paddingTop, paddingRight, paddingBottom) }
+            post { pad() }
         }
         return out
     }
@@ -485,11 +488,22 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
 
     private fun textGap(): Int = dp(GUTTER_TEXT_GAP_DP)
 
+    private fun pad() {
+        setPadding(gutterWidth() + textGap(), dp(TEXT_END_DP), maxOf(dp(TEXT_SIDE_DP), cutout), dp(TEXT_END_DP))
+    }
+
+    /** Keeps the line numbers and the text [px] clear of both side edges, for a camera cutout. */
+    fun setCutout(px: Int) {
+        if (px == cutout) return
+        cutout = px
+        pad()
+    }
+
     /** The gutter from the box's left edge to the end of its numbers. */
     private fun gutterWidth(): Int {
         gutterPaint.typeface = typeface
         gutterPaint.textSize = textSize * GUTTER_TEXT_SCALE
-        return dp(GUTTER_START_DP) + kotlin.math.ceil(gutterPaint.measureText("0") * gutterDigits).toInt()
+        return maxOf(dp(GUTTER_START_DP), cutout) + kotlin.math.ceil(gutterPaint.measureText("0") * gutterDigits).toInt()
     }
 
     /** The number of each text line on screen in a gutter at the left, once per line when it wraps. */
@@ -635,6 +649,8 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         const val GUTTER_START_DP = 8f
         const val GUTTER_RULE_DP = 6f
         const val GUTTER_TEXT_GAP_DP = 14f
+        const val TEXT_SIDE_DP = 16f
+        const val TEXT_END_DP = 8f
     }
 }
 

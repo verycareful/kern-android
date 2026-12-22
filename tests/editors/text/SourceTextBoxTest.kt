@@ -94,6 +94,21 @@ class SourceTextBoxTest {
     }
 
     @Test
+    fun aCutout_keepsBothSidesClear_andIsNotAddedToTheBoxsOwnMargin() {
+        val box = SourceEditText(RuntimeEnvironment.getApplication(), opened("one\n"))
+        val start = box.paddingLeft
+        val end = box.paddingRight
+        val cutout = end + 50
+        box.setCutout(cutout)
+        assertEquals(cutout, box.paddingRight)
+        assertTrue("the numbers start past the cutout", box.paddingLeft in cutout..(start + cutout - 1))
+        box.setCutout(end - 1)
+        assertEquals(end, box.paddingRight)
+        box.setCutout(0)
+        assertEquals(start, box.paddingLeft)
+    }
+
+    @Test
     fun theViewModelsOwnChanges_comeBackToTheBox_withTheCaret() {
         val vm = opened("abc")
         val box = SourceEditText(RuntimeEnvironment.getApplication(), vm)

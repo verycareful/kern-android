@@ -36,6 +36,8 @@ import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.AutoHide
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.cutoutSide
+import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSegmented
@@ -119,7 +121,7 @@ fun TextEditorScreen(
                     visible = switch.visible,
                     enter = fadeIn(),
                     exit = fadeOut(),
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = maxOf(12.dp, cutoutSide())),
                 ) {
                     ModeSwitch(vm, onSwitch = switch::reveal)
                 }
@@ -177,7 +179,10 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
                 rendered,
                 KernTheme.colors,
                 hue,
-                Modifier.weight(1f).fillMaxWidth(),
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
                 onScroll = onScroll,
                 findQuery = vm.previewQuery,
                 findCurrent = vm.find.currentIn(vm.matchCount),
@@ -198,6 +203,7 @@ private fun PreviewPane(vm: TextEditorViewModel, hue: Color, onScroll: () -> Uni
 @Composable
 private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
     val colors = KernTheme.colors
+    val side = cutoutSide()
     Column(
         Modifier
             .fillMaxWidth()
@@ -214,13 +220,16 @@ private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onTap)
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .padding(horizontal = maxOf(16.dp, side), vertical = 4.dp),
             )
         }
     }
 }
 
 private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
+
+/** The side margin of the text in the preview page itself (`.markdown-body` in its stylesheet). */
+private val PREVIEW_PAGE_SIDE = 18.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
