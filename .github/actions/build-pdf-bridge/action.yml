@@ -25,6 +25,12 @@ inputs:
       bundle, for jobs that test or lint the sources without the library.
     default: 'true'
 
+  lite:
+    description: >
+      'true' to also build the library without its tree-sitter grammars into
+      jniLibs-lite/, for the lite APK (gradle -Pkern.lite=true).
+    default: 'false'
+
 runs:
   using: composite
   steps:
@@ -97,11 +103,26 @@ runs:
         cd kernkraft
         cargo ndk $targets -o "$GITHUB_WORKSPACE/jniLibs" build --release -p kernkraft-jni --locked
 
+    - name: Build the library without its grammars for each ABI
+      if: inputs.native == 'true' && inputs.lite == 'true'
+      shell: bash
+      run: |
+        targets=""
+        for abi in ${{ inputs.abis }}; do targets="$targets -t $abi"; done
+        cd kernkraft
+        cargo ndk $targets -o "$GITHUB_WORKSPACE/jniLibs-lite" build --release -p kernkraft-jni --locked --no-default-features
+
     - name: Verify the libraries landed
       if: inputs.native == 'true'
       shell: bash
+      env:
+        LITE: ${{ inputs.lite }}
       run: |
-        for abi in ${{ inputs.abis }}; do
-          test -f "$GITHUB_WORKSPACE/jniLibs/$abi/libkernkraft_jni.so" || { echo "missing $abi/libkernkraft_jni.so"; exit 1; }
+        folders=jniLibs
+        if [ "$LITE" = true ]; then folders="jniLibs jniLibs-lite"; fi
+        for folder in $folders; do
+          for abi in ${{ inputs.abis }}; do
+            test -f "$GITHUB_WORKSPACE/$folder/$abi/libkernkraft_jni.so" || { echo "missing $folder/$abi/libkernkraft_jni.so"; exit 1; }
+          done
+          ls -lR "$GITHUB_WORKSPACE/$folder"
         done
-        ls -R "$GITHUB_WORKSPACE/jniLibs"

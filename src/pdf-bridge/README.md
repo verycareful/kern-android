@@ -68,6 +68,13 @@ done
 libraries are aligned to 16 KB pages. When the file is absent,
 `KernkraftPdf.available` is false and the tools sheet says the engine is not bundled.
 
+The lite APK holds the same library built without its tree-sitter grammars, which are most of
+its size: add `--no-default-features` to the command above, write to
+`-o /path/to/kern-android/jniLibs-lite`, and build the app with `-Pkern.lite=true`. In it the
+languages those grammars read open as plain text and no code is checked for errors; the other
+languages keep their colours, and the JSON, TOML, YAML and XML checks stay. The action builds
+it with `lite: 'true'`.
+
 The emulator is x86_64, so a `jniLibs/` with arm64-v8a alone leaves the engine missing
 there. Build just `arm64-v8a` (`-t arm64-v8a`) for a quick phone-only iteration.
 

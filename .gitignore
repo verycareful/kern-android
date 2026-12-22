@@ -23,6 +23,7 @@ __pycache__/
 *.a
 obj/
 jniLibs/
+jniLibs-lite/
 
 # OS
 .DS_Store

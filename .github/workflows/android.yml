@@ -37,6 +37,8 @@ jobs:
       # Cross-compiles the native PDF bridge so the debug artifact has working PDF tools.
       - name: Build PDF native bridge
         uses: ./.github/actions/build-pdf-bridge
+        with:
+          lite: 'true'
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
@@ -45,6 +47,18 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kern-debug-apk
+          path: build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # The same app with the smaller native library, written over the APK above.
+      - name: Build lite debug APK
+        run: gradle assembleDebug -Pkern.lite=true --no-daemon --stacktrace
+
+      - name: Upload lite debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kern-lite-debug-apk
           path: build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30

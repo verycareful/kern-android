@@ -1,5 +1,5 @@
-# Publishes a GitHub Release for a version tag: the signed release APK built
-# from the tag, with the notes taken from CHANGELOG.md.
+# Publishes a GitHub Release for a version tag: the signed release APKs, full
+# and lite, built from the tag, with the notes taken from CHANGELOG.md.
 #
 # Only the newest version tag publishes. Several tags can arrive in one push
 # (a patch series tagged locally and pushed together), and each starts its own
@@ -163,35 +163,57 @@ jobs:
       # Produces jniLibs/<abi>/libkernkraft_jni.so so the released APK ships the PDF engine.
       - name: Build PDF native bridge
         uses: ./.github/actions/build-pdf-bridge
+        with:
+          lite: 'true'
 
-      - name: Build release APK
+      # The full APK first, then the lite one: the same app, ID, version and key with the
+      # native library that has no code grammars, so either installs over the other.
+      - name: Build release APKs
         env:
           KERN_KEYSTORE_FILE: ${{ runner.temp }}/kern-release.jks
           KERN_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           KERN_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           KERN_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon --stacktrace
-
-      - name: Stage APK named for the tag
         run: |
+          set -euo pipefail
+          gradle assembleRelease --no-daemon --stacktrace
           cp build/outputs/apk/release/*.apk "dist/kern-${TAG}.apk"
+          gradle assembleRelease -Pkern.lite=true --no-daemon --stacktrace
+          cp build/outputs/apk/release/*.apk "dist/kern-${TAG}-lite.apk"
+
+      # Fails when a build packed the other library, or none.
+      - name: Verify each APK holds its own native library
+        run: |
+          set -euo pipefail
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            size() { unzip -lv "$1" "lib/$abi/libkernkraft_jni.so" | awk '$NF ~ /libkernkraft_jni.so$/ {print $1}'; }
+            full=$(size "dist/kern-${TAG}.apk")
+            lite=$(size "dist/kern-${TAG}-lite.apk")
+            echo "$abi: full ${full:-none}, lite ${lite:-none}"
+            if [ -z "$full" ] || [ -z "$lite" ] || [ "$lite" -ge "$full" ]; then
+              echo "::error::the $abi library is missing, or the lite one is no smaller"
+              exit 1
+            fi
+          done
 
       # apksigner fails on an unsigned APK. The comparison stops a changed or mistaken key
       # from reaching a release, where it would block every installed copy from updating.
-      - name: Verify the APK is signed with the release key
+      - name: Verify the APKs are signed with the release key
         env:
           CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
           apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          certs=$("$apksigner" verify --print-certs "dist/kern-${TAG}.apk")
-          actual=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
           # keytool prints the fingerprint in upper case with colons, apksigner without.
           expected=$(printf '%s' "$CERT_SHA256" | tr -d ': \n' | tr 'A-F' 'a-f')
-          if [ "$actual" != "$expected" ]; then
-            echo "::error::the APK is signed by ${actual:-nobody}, not by the release key $expected"
-            exit 1
-          fi
+          for apk in "dist/kern-${TAG}.apk" "dist/kern-${TAG}-lite.apk"; do
+            certs=$("$apksigner" verify --print-certs "$apk")
+            actual=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::$apk is signed by ${actual:-nobody}, not by the release key $expected"
+              exit 1
+            fi
+          done
 
       # gh ships on the runner, so no third-party action is needed.
       - name: Publish GitHub Release
@@ -202,4 +224,4 @@ jobs:
             --title "Kern $TAG" \
             --notes-file dist/changelog-section.md \
             --verify-tag \
-            "dist/kern-${TAG}.apk"
+            "dist/kern-${TAG}.apk" "dist/kern-${TAG}-lite.apk"

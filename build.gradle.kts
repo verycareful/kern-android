@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 53
-        versionName = "0.2.1.13.35"
+        versionName = "0.2.1.13.36"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -69,7 +69,10 @@ android {
         java.srcDirs("src")
         res.srcDirs("res")
         assets.srcDirs("assets")
-        jniLibs.srcDirs("jniLibs")
+        // The lite APK is this same app with a native library built without the tree-sitter
+        // grammars, which are most of the size of the full one.
+        val lite = providers.gradleProperty("kern.lite").map(String::toBoolean).getOrElse(false)
+        jniLibs.srcDirs(if (lite) "jniLibs-lite" else "jniLibs")
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
