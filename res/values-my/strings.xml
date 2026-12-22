@@ -585,6 +585,7 @@
     <string name="text_syntax_error">မှန်ကန်သော %1$s မဟုတ်ပါ: %2$s</string>
     <string name="text_code_missing">%1$s မရှိပါ</string>
     <string name="text_code_unexpected">မမျှော်လင့်ထားသော %1$s</string>
+    <string name="text_check_incomplete">ဤဖိုင်ကို ဝါကျဖွဲ့စည်းပုံ အမှားများအတွက် အပြည့်အဝ မစစ်ဆေးနိုင်ခဲ့ပါ။</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">မူလဖောင့်</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

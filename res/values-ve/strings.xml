@@ -612,6 +612,7 @@
     <string name="text_syntax_error">A si %1$s yo teaho: %2$s</string>
     <string name="text_code_missing">Hu ṱoḓea %1$s</string>
     <string name="text_code_unexpected">%1$s i songo lavhelelwaho</string>
+    <string name="text_check_incomplete">Faela iyi a yo ngo kona u ṱoliwa nga vhuḓalo kha vhukhakhi ha sintakisi.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti ya ṋḓowelo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

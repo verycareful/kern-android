@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Жарамды %1$s емес: %2$s</string>
     <string name="text_code_missing">%1$s жоқ</string>
     <string name="text_code_unexpected">Күтпеген %1$s</string>
+    <string name="text_check_incomplete">Бұл файлды синтаксистік қателерге толық тексеру мүмкін болмады.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Әдепкі қаріп</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

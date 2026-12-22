@@ -12,6 +12,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 internal class FakeCodeEngine(
     private val colours: (text: String, from: Int, to: Int) -> List<CodeSpan> = { _, _, _ -> emptyList() },
     private val errors: (text: String) -> List<CodeError> = { emptyList() },
+    private val complete: Boolean = true,
 ) : CodeEngine {
 
     private class File(var text: String, var revision: Long = 0)
@@ -56,7 +57,7 @@ internal class FakeCodeEngine(
     @Synchronized
     override fun check(handle: Long, revision: Long): CodeCheck {
         val file = at(handle, revision) ?: return CodeCheck.Failed("UnknownHandle", "refused")
-        return CodeCheck.Ok(errors(file.text))
+        return CodeCheck.Ok(errors(file.text), complete)
     }
 
     @Synchronized

@@ -161,16 +161,19 @@ class KernkraftMarkdownTest {
                     KernkraftMarkdown.CodeError(21, 21, missing = true, symbol = ";"),
                     KernkraftMarkdown.CodeError(30, 33, missing = false, symbol = "let"),
                 ),
+                complete = false,
             ),
             KernkraftMarkdown.parseCodeCheck(
                 """{"ok":true,"errors":[{"from":21,"to":21,"kind":"missing","symbol":";"},
-                   {"from":30,"to":33,"kind":"unexpected","symbol":"let"}]}""",
+                   {"from":30,"to":33,"kind":"unexpected","symbol":"let"}],"complete":false}""",
             ),
         )
         assertEquals(
             KernkraftMarkdown.CodeCheck.Failed("BadRequest", "not a code language: x"),
             KernkraftMarkdown.parseCodeCheck("""{"ok":false,"kind":"BadRequest","message":"not a code language: x"}"""),
         )
+        // An answer that does not say whether it is complete cannot be taken for a text without errors.
+        assertTrue(KernkraftMarkdown.parseCodeCheck("""{"ok":true,"errors":[]}""") is KernkraftMarkdown.CodeCheck.Failed)
         assertTrue(KernkraftMarkdown.parseCodeCheck("not json") is KernkraftMarkdown.CodeCheck.Failed)
         assertEquals(KernkraftMarkdown.CodeCheck.EngineMissing, KernkraftMarkdown.codeCheck(1, 0))
     }

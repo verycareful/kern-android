@@ -629,6 +629,7 @@
     <string name="text_syntax_error">Nu este %1$s valid: %2$s</string>
     <string name="text_code_missing">Lipsește %1$s</string>
     <string name="text_code_unexpected">%1$s neașteptat</string>
+    <string name="text_check_incomplete">Acest fișier nu a putut fi verificat complet pentru erori de sintaxă.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font implicit</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

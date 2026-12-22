@@ -607,6 +607,7 @@
     <string name="text_syntax_error">არასწორი %1$s: %2$s</string>
     <string name="text_code_missing">აკლია %1$s</string>
     <string name="text_code_unexpected">მოულოდნელი %1$s</string>
+    <string name="text_check_incomplete">ამ ფაილის სრულად შემოწმება სინტაქსურ შეცდომებზე ვერ მოხერხდა.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f პტ</string>
     <string name="pdf_default_font">ნაგულისხმევი შრიფტი</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

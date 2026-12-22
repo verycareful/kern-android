@@ -590,6 +590,7 @@
     <string name="text_syntax_error">ⵓⵔ ⴷ %1$s ⵉⵚⵃⴰⵏ: %2$s</string>
     <string name="text_code_missing">ⵉⵅⵚⵚⴰ %1$s</string>
     <string name="text_code_unexpected">%1$s ⵓⵔ ⵉⵜⵜⵢⴰⵇⵍⴰⵏ</string>
+    <string name="text_check_incomplete">ⵓⵔ ⵉⵥⴹⴰⵕ ⴰⴷ ⵉⵜⵜⵢⴰⵇⵇⵍ ⵓⴼⴰⵢⵍⵓ-ⴰⴷ ⵙ ⵜⵓⵎⵎⵓⵜ ⵅⴼ ⵜⵉⵣⴳⴰⵍ ⵏ ⵜⵙⴷⴷⴰⵙⵜ.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ⵜⴰⵙⴼⵙⵉⵜ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

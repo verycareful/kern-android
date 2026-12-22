@@ -585,6 +585,7 @@
     <string name="text_syntax_error">%1$s-и дуруст нест: %2$s</string>
     <string name="text_code_missing">%1$s намерасад</string>
     <string name="text_code_unexpected">%1$s-и ғайричашмдошт</string>
+    <string name="text_check_incomplete">Ин файлро барои хатоҳои синтаксисӣ пурра санҷидан муяссар нашуд.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Шрифти пешфарз</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

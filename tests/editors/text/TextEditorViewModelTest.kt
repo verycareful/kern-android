@@ -301,6 +301,31 @@ class TextEditorViewModelTest {
     }
 
     @Test
+    fun aCheckTheEngineRefuses_isTold_untilOneReadsTheText() {
+        val file = File(dir, "data.json").apply { writeText("{") }
+        val vm = newViewModel()
+        vm.check = { _, text ->
+            if (text == "{") KernkraftMarkdown.Check.Failed("Internal", "refused") else KernkraftMarkdown.Check.Ok(emptyList())
+        }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.checkIncomplete }
+        vm.edit(1, 1, "}", androidx.compose.ui.text.TextRange(2), typed = true)
+        Snapshot.sendApplyNotifications()
+        waitFor { !vm.checkIncomplete }
+    }
+
+    @Test
+    fun codeNotReadToItsEnd_isTold_besideTheErrorsFound() {
+        val file = File(dir, "main.rs").apply { writeText("fn main() {\n") }
+        val vm = newViewModel()
+        val error = KernkraftMarkdown.CodeError(11, 11, missing = true, symbol = "}")
+        vm.codeEngine = FakeCodeEngine(errors = { listOf(error) }, complete = false)
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.checkIncomplete }
+        assertEquals(listOf(error), vm.codeErrors)
+    }
+
+    @Test
     fun missingFile_reportsAnError() {
         val vm = newViewModel()
         vm.start(Uri.fromFile(File(dir, "absent.md").absoluteFile).toString(), DocumentFormat.MARKDOWN)

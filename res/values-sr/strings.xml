@@ -629,6 +629,7 @@
     <string name="text_syntax_error">Није исправан %1$s: %2$s</string>
     <string name="text_code_missing">Недостаје %1$s</string>
     <string name="text_code_unexpected">Неочекивано %1$s</string>
+    <string name="text_check_incomplete">Ова датотека није могла да буде у потпуности проверена на синтаксне грешке.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Подразумевани фонт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

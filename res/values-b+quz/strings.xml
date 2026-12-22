@@ -586,6 +586,7 @@
     <string name="text_syntax_error">Manan allin %1$schu: %2$s</string>
     <string name="text_code_missing">Pisin: %1$s</string>
     <string name="text_code_unexpected">Mana suyasqa %1$s</string>
+    <string name="text_check_incomplete">Manan kay archivotaqa sintaxis pantaykunamanta hunt\'ataqa qhawayta atikunchu.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ñawpaq fuente</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

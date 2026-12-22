@@ -608,6 +608,7 @@
     <string name="text_syntax_error">Тўғри %1$s эмас: %2$s</string>
     <string name="text_code_missing">%1$s етишмайди</string>
     <string name="text_code_unexpected">Кутилмаган %1$s</string>
+    <string name="text_check_incomplete">Бу файлни синтаксис хатолари учун тўлиқ текшириб бўлмади.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Стандарт шрифт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

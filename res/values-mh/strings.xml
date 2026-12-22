@@ -590,6 +590,7 @@
     <string name="text_syntax_error">Ejjab %1$s ejejjet: %2$s</string>
     <string name="text_code_missing">Ejjelok %1$s</string>
     <string name="text_code_unexpected">%1$s eo kwōjab kōtmāne</string>
+    <string name="text_check_incomplete">This file could not be fully checked for syntax errors.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

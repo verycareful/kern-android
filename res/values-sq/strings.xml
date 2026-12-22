@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Nuk është %1$s i vlefshëm: %2$s</string>
     <string name="text_code_missing">Mungon %1$s</string>
     <string name="text_code_unexpected">%1$s i papritur</string>
+    <string name="text_check_incomplete">Ky skedar nuk mund të kontrollohej plotësisht për gabime sintakse.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonti i parazgjedhur</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

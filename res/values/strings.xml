@@ -1214,8 +1214,12 @@
     <string name="md_problem_diagram">Diagram that could not be drawn: %1$s</string>
     <!-- Problem in the notice above the text editor: the file is not valid in its format. %1$s is the format (JSON, TOML, YAML or XML), %2$s the reason, an English message. -->
     <string name="text_syntax_error">Not valid %1$s: %2$s</string>
+    <!-- Problem in the notice above the text editor: code lacks something here. %1$s is the missing symbol or word as it is written in code, for example }. -->
     <string name="text_code_missing">Missing %1$s</string>
+    <!-- Problem in the notice above the text editor: something in the code does not belong here. %1$s is the symbol or text as it is written in the file, for example ). -->
     <string name="text_code_unexpected">Unexpected %1$s</string>
+    <!-- Last line of the notice above the text editor: the syntax check failed or did not get to the end of the file, so there may be errors that are not listed. -->
+    <string name="text_check_incomplete">This file could not be fully checked for syntax errors.</string>
     <!-- A font size in points with one decimal, for example 10.5 pt. Use the decimal separator of the language. -->
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <!-- Chip label for the face of new text on a PDF page that has no text. The face is chosen by the phone. -->

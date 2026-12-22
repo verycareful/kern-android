@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Ayiyo-%1$s esebenzayo: %2$s</string>
     <string name="text_code_missing">Kusilele %1$s</string>
     <string name="text_code_unexpected">%1$s engalindelekanga</string>
+    <string name="text_check_incomplete">Le fayile ayikwazanga ukuhlolwa ngokupheleleyo iimpazamo zesintaksi.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Ifonti eqhelekileyo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

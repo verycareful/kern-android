@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Ba ingantaccen %1$s ba ne: %2$s</string>
     <string name="text_code_missing">Babu %1$s</string>
     <string name="text_code_unexpected">%1$s da ba a zata ba</string>
+    <string name="text_check_incomplete">Ba a iya duba wannan fayil gaba ɗaya don kurakuran tsarin rubutu ba.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tsohon rubutun haruffa</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

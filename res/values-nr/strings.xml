@@ -612,6 +612,7 @@
     <string name="text_syntax_error">Akusi-%1$s esifaneleko: %2$s</string>
     <string name="text_code_missing">Kutlhayela %1$s</string>
     <string name="text_code_unexpected">%1$s okungakalindeleki</string>
+    <string name="text_check_incomplete">Ifayili le azange ikghone ukuhlolwa ngokupheleleko iimphoso ze-syntax.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">I-font ejayelekileko</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

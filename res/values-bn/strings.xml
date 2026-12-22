@@ -607,6 +607,7 @@
     <string name="text_syntax_error">বৈধ %1$s নয়: %2$s</string>
     <string name="text_code_missing">%1$s অনুপস্থিত</string>
     <string name="text_code_unexpected">অপ্রত্যাশিত %1$s</string>
+    <string name="text_check_incomplete">সিনট্যাক্স ত্রুটির জন্য এই ফাইলটি সম্পূর্ণ পরীক্ষা করা যায়নি।</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ডিফল্ট ফন্ট</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

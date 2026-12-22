@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Туура %1$s эмес: %2$s</string>
     <string name="text_code_missing">%1$s жок</string>
     <string name="text_code_unexpected">Күтүлбөгөн %1$s</string>
+    <string name="text_check_incomplete">Бул файлды синтаксис каталарына толук текшерүү мүмкүн болгон жок.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f пт</string>
     <string name="pdf_default_font">Демейки шрифт</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -51,7 +51,7 @@ class CodeDocumentTest {
         engine.forget()
         assertEquals(listOf(CodeSpan(0, 3, "abc")), document.highlight("abc", 0, 3))
         engine.forget()
-        assertEquals(CodeCheck.Ok(listOf(CodeError(0, 0, missing = true, symbol = "abcd"))), document.check("abcd"))
+        assertEquals(CodeCheck.Ok(listOf(CodeError(0, 0, missing = true, symbol = "abcd")), complete = true), document.check("abcd"))
         assertEquals(3, engine.opened)
     }
 

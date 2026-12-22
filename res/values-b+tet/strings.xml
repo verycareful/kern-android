@@ -585,6 +585,7 @@
     <string name="text_syntax_error">La’ós %1$s válidu: %2$s</string>
     <string name="text_code_missing">Falta %1$s</string>
     <string name="text_code_unexpected">%1$s la hein</string>
+    <string name="text_check_incomplete">La konsege verifika ficheiru ne’e tomak ba erru sintaxe.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Letra padraun</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

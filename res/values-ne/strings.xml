@@ -607,6 +607,7 @@
     <string name="text_syntax_error">मान्य %1$s होइन: %2$s</string>
     <string name="text_code_missing">%1$s छैन</string>
     <string name="text_code_unexpected">अप्रत्याशित %1$s</string>
+    <string name="text_check_incomplete">सिन्ट्याक्स त्रुटिहरूका लागि यो फाइल पूर्ण रूपमा जाँच्न सकिएन।</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">डिफल्ट फन्ट</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

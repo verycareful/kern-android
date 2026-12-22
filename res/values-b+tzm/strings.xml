@@ -612,6 +612,7 @@
     <string name="text_syntax_error">Ur d %1$s iṣeḥḥan: %2$s</string>
     <string name="text_code_missing">Ixṣṣa %1$s</string>
     <string name="text_code_unexpected">%1$s ur ittyaqlan</string>
+    <string name="text_check_incomplete">Ur izmir ad ittwasenqed ufaylu-a s tummda ɣef tuccḍiwin n tseddast.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tasefsit tamezwarut</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

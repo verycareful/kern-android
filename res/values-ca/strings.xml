@@ -629,6 +629,7 @@
     <string name="text_syntax_error">No és %1$s vàlid: %2$s</string>
     <string name="text_code_missing">Falta %1$s</string>
     <string name="text_code_unexpected">%1$s inesperat</string>
+    <string name="text_check_incomplete">No s\'ha pogut comprovar del tot si aquest fitxer té errors de sintaxi.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Tipus de lletra per defecte</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -629,6 +629,7 @@
     <string name="text_syntax_error">%1$s לא תקין: %2$s</string>
     <string name="text_code_missing">‏חסר %1$s</string>
     <string name="text_code_unexpected">‏%1$s לא צפוי</string>
+    <string name="text_check_incomplete">לא ניתן היה לבדוק את הקובץ הזה במלואו לאיתור שגיאות תחביר.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">גופן ברירת מחדל</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

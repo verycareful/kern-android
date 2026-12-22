@@ -695,6 +695,7 @@
     <string name="text_syntax_error">ليس %1$s صالحًا: %2$s</string>
     <string name="text_code_missing">‏%1$s مفقود</string>
     <string name="text_code_unexpected">‏%1$s غير متوقع</string>
+    <string name="text_check_incomplete">تعذّر فحص هذا الملف بالكامل بحثًا عن أخطاء الصياغة.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f نقطة</string>
     <string name="pdf_default_font">الخط الافتراضي</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

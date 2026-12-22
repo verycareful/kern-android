@@ -585,6 +585,7 @@
     <string name="text_syntax_error">唔系有效嘅 %1$s：%2$s</string>
     <string name="text_code_missing">缺少 %1$s</string>
     <string name="text_code_unexpected">意外嘅 %1$s</string>
+    <string name="text_check_incomplete">未能完整检查呢个档案有冇语法错误。</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">默认字体</string>
     <string name="pdf_font_and_size">%1$s，%2$s</string>

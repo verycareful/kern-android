@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Inte giltig %1$s: %2$s</string>
     <string name="text_code_missing">%1$s saknas</string>
     <string name="text_code_unexpected">Oväntat %1$s</string>
+    <string name="text_check_incomplete">Den här filen kunde inte kontrolleras helt för syntaxfel.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standardtypsnitt</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

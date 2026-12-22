@@ -651,6 +651,7 @@
     <string name="text_syntax_error">Ni veljaven %1$s: %2$s</string>
     <string name="text_code_missing">Manjka %1$s</string>
     <string name="text_code_unexpected">Nepričakovano %1$s</string>
+    <string name="text_check_incomplete">Te datoteke ni bilo mogoče v celoti preveriti glede skladenjskih napak.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Privzeta pisava</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

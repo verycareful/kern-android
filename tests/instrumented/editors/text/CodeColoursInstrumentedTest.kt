@@ -7,11 +7,14 @@ import android.app.Application
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.kern.R
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceStore
 import dev.kern.shared.settings.KernSettings
@@ -89,8 +92,21 @@ class CodeColoursInstrumentedTest {
         compose.waitUntil(TIMEOUT_MS) { vm.has(last, last + 3, "keyword") }
     }
 
+    @Test
+    fun codeTooLongForTheEngine_isSaidToBeUnchecked_andShorterCodeIsNot() {
+        val line = "let x = 1;\n"
+        val vm = open("huge.rs", line.repeat(ENGINE_CHARS / line.length + 1))
+        compose.waitUntil(TIMEOUT_MS) { vm.checkIncomplete }
+        compose.onNodeWithText(app.getString(R.string.text_check_incomplete)).assertIsDisplayed()
+        instrumentation.runOnMainSync { vm.edit(line.length, vm.state.text.length, "", TextRange(0)) }
+        compose.waitUntil(TIMEOUT_MS) { !vm.checkIncomplete }
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val LINES = 2_000
+
+        /** The longest text kernkraft reads. */
+        const val ENGINE_CHARS = 1_000_000
     }
 }

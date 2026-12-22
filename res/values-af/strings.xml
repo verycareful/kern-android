@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Nie geldige %1$s nie: %2$s</string>
     <string name="text_code_missing">Ontbrekende %1$s</string>
     <string name="text_code_unexpected">Onverwagte %1$s</string>
+    <string name="text_check_incomplete">Hierdie lêer kon nie volledig vir sintaksfoute nagegaan word nie.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Verstek-lettertipe</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

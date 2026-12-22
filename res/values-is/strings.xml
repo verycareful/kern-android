@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Ekki gilt %1$s: %2$s</string>
     <string name="text_code_missing">Vantar %1$s</string>
     <string name="text_code_unexpected">Óvænt %1$s</string>
+    <string name="text_check_incomplete">Ekki tókst að athuga þessa skrá að fullu með tilliti til málskipanarvillna.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Sjálfgefin leturgerð</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

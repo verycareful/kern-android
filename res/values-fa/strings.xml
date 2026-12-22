@@ -607,6 +607,7 @@
     <string name="text_syntax_error">%1$s معتبر نیست: %2$s</string>
     <string name="text_code_missing">‏%1$s وجود ندارد</string>
     <string name="text_code_unexpected">‏%1$s غیرمنتظره</string>
+    <string name="text_check_incomplete">بررسی کامل این فایل برای یافتن خطاهای نحوی ممکن نشد.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">قلم پیش‌فرض</string>
     <string name="pdf_font_and_size">%1$s، %2$s</string>

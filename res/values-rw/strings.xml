@@ -586,6 +586,7 @@
     <string name="text_syntax_error">Si %1$s yemewe: %2$s</string>
     <string name="text_code_missing">%1$s ntirimo</string>
     <string name="text_code_unexpected">%1$s itari yitezwe</string>
+    <string name="text_check_incomplete">Iyi dosiye ntiyashoboye kugenzurwa yose ku makosa y\'imyandikire.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Imyandikire isanzwe</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

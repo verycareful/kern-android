@@ -585,6 +585,7 @@
     <string name="text_syntax_error">Ehara i te %1$s tika: %2$s</string>
     <string name="text_code_missing">Kei te ngaro te %1$s</string>
     <string name="text_code_unexpected">%1$s ohorere</string>
+    <string name="text_check_incomplete">Kāore i taea te āta tirotiro katoa i tēnei kōnae mō ngā hapa wetereo.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Momotuhi taunoa</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

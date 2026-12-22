@@ -629,6 +629,7 @@
     <string name="text_syntax_error">Nav derīgs %1$s: %2$s</string>
     <string name="text_code_missing">Trūkst %1$s</string>
     <string name="text_code_unexpected">Negaidīts %1$s</string>
+    <string name="text_check_incomplete">Šo failu neizdevās pilnībā pārbaudīt, vai tajā nav sintakses kļūdu.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Noklusējuma fonts</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

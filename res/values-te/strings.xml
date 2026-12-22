@@ -607,6 +607,7 @@
     <string name="text_syntax_error">చెల్లుబాటు అయ్యే %1$s కాదు: %2$s</string>
     <string name="text_code_missing">%1$s లేదు</string>
     <string name="text_code_unexpected">ఊహించని %1$s</string>
+    <string name="text_check_incomplete">సింటాక్స్ లోపాల కోసం ఈ ఫైల్‌ను పూర్తిగా తనిఖీ చేయడం సాధ్యం కాలేదు.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">డిఫాల్ట్ ఫాంట్</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

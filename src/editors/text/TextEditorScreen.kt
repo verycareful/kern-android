@@ -57,6 +57,7 @@ import androidx.compose.ui.res.stringResource
 import dev.kern.R
 import dev.kern.shared.theme.KernType
 import dev.kern.i18n.asString
+import dev.kern.i18n.uiText
 import dev.kern.editors.markdown.MarkdownProblems
 import androidx.compose.material3.Text
 import androidx.compose.foundation.verticalScroll
@@ -72,8 +73,8 @@ private const val TEXT_MIME = "text/plain"
 /**
  * Editor for Markdown and plain text files. Both edit the raw source; Markdown
  * also has a Preview mode that shows the rendered document, and a toolbar of
- * Markdown edits. Plain text (`.txt`, `.rst`, `.org`) gets the same editor with
- * undo and redo only.
+ * Markdown edits. Plain text and code get the same editor with undo and redo only;
+ * code is coloured by its language, and its syntax errors are listed above the text.
  */
 @Composable
 fun TextEditorScreen(
@@ -111,19 +112,17 @@ fun TextEditorScreen(
             if (editing) {
                 Column(Modifier.fillMaxSize()) {
                     val format = vm.syntaxFormat
-                    if (format != null && vm.syntaxErrors.isNotEmpty()) {
-                        ProblemNotice(
-                            vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
-                                SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
-                            },
-                        )
-                    } else if (format == null && vm.codeErrors.isNotEmpty()) {
-                        ProblemNotice(
-                            vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
-                                SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
-                            },
-                        )
+                    val problems: List<Pair<UiText, (() -> Unit)?>> = if (format != null) {
+                        vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
+                            SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
+                        }
+                    } else {
+                        vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
+                            SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
+                        }
                     }
+                    val incomplete = if (vm.checkIncomplete) listOf(uiText(R.string.text_check_incomplete) to null) else emptyList()
+                    if (problems.isNotEmpty() || incomplete.isNotEmpty()) ProblemNotice(problems + incomplete)
                     Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
                 }
             }
@@ -217,10 +216,10 @@ private fun Modifier.unplacedIf(unplaced: Boolean): Modifier = layout { measurab
 /**
  * The problems of the document, above the preview or the editor, one line each, as the
  * PDF view's notice of left-out text looks. A long list scrolls; tapping a line runs its
- * action, which opens the editor at the problem.
+ * action, which opens the editor at the problem. A line about the whole file has none.
  */
 @Composable
-private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
+private fun ProblemNotice(lines: List<Pair<UiText, (() -> Unit)?>>) {
     val colors = KernTheme.colors
     val side = cutoutSide()
     Column(
@@ -238,7 +237,7 @@ private fun ProblemNotice(lines: List<Pair<UiText, () -> Unit>>) {
                 color = colors.textMid,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onTap)
+                    .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier)
                     .padding(horizontal = maxOf(16.dp, side), vertical = 4.dp),
             )
         }

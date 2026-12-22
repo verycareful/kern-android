@@ -34,5 +34,6 @@ The editor finds a file's check format through `nativeCodeLanguage`. A library b
 the code calls (kernkraft before 0.2.13.0.54, such as a stale `jniLibs/` in a local build)
 lacks it, so the language lookup answers nothing and the JSON, TOML, YAML and XML check is
 skipped too, though that library could run it. One from before 0.2.13.0.72 has no open files,
-so code is left uncoloured and unchecked. CI and release builds use the pinned kernkraft,
-so only such local builds are affected; rebuilding the library fixes it.
+so code is left uncoloured and unchecked, and the notice above the text says that it was not
+checked. CI and release builds use the pinned kernkraft, so only such local builds are
+affected; rebuilding the library fixes it.

@@ -608,6 +608,7 @@
     <string name="text_syntax_error">Ga se %1$s e e siameng: %2$s</string>
     <string name="text_code_missing">Go tlhaela %1$s</string>
     <string name="text_code_unexpected">%1$s e e sa solofelwang</string>
+    <string name="text_check_incomplete">Faele e ga e a kgona go tlhatlhobiwa ka botlalo go bona diphoso tsa popego ya puo.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonto e e tlwaelegileng</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -77,7 +77,7 @@ class KernkraftMarkdownInstrumentedTest {
         assertEquals(1L, revision)
         val moved = KernkraftMarkdown.codeHighlight(handle, revision, 6, 19)!!
         assertTrue(moved.toString(), moved.any { it.start == 6 && it.end == 8 && it.kind == "keyword" })
-        assertEquals(KernkraftMarkdown.CodeCheck.Ok(emptyList()), KernkraftMarkdown.codeCheck(handle, revision))
+        assertEquals(KernkraftMarkdown.CodeCheck.Ok(emptyList(), complete = true), KernkraftMarkdown.codeCheck(handle, revision))
         assertEquals("a revision the file is not at is refused", null, KernkraftMarkdown.codeHighlight(handle, 0, 0, 5))
         KernkraftMarkdown.codeClose(handle)
         assertEquals(null, KernkraftMarkdown.codeHighlight(handle, revision, 0, 5))

@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Μη έγκυρο %1$s: %2$s</string>
     <string name="text_code_missing">Λείπει %1$s</string>
     <string name="text_code_unexpected">Μη αναμενόμενο %1$s</string>
+    <string name="text_check_incomplete">Δεν ήταν δυνατός ο πλήρης έλεγχος αυτού του αρχείου για συντακτικά σφάλματα.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Προεπιλεγμένη γραμματοσειρά</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -586,6 +586,7 @@
     <string name="text_syntax_error">មិនមែនជា %1$s ត្រឹមត្រូវ៖ %2$s</string>
     <string name="text_code_missing">ខ្វះ %1$s</string>
     <string name="text_code_unexpected">%1$s ដែលមិនរំពឹងទុក</string>
+    <string name="text_check_incomplete">មិនអាចពិនិត្យឯកសារនេះទាំងស្រុងរកកំហុសវាក្យសម្ព័ន្ធបានទេ។</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ពុម្ពអក្សរលំនាំដើម</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

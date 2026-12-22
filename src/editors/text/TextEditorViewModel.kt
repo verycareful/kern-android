@@ -134,6 +134,10 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     var syntaxErrors by mutableStateOf<List<KernkraftMarkdown.SyntaxError>>(emptyList())
         private set
 
+    /** Whether the last check failed or stopped short, so that finding no error does not mean the text has none. */
+    var checkIncomplete by mutableStateOf(false)
+        private set
+
     /** Checks the text as [format] now and again each time typing pauses. */
     private fun watchSyntax(format: String) {
         viewModelScope.launch {
@@ -144,11 +148,12 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 .map { text -> withContext(Dispatchers.Default) { text.toString() } }
                 .distinctUntilChanged()
                 .collectLatest { text ->
-                    val (errors, lines) = withContext(Dispatchers.Default) {
-                        val found = (check(format, text) as? KernkraftMarkdown.Check.Ok)?.errors.orEmpty()
-                        found to SyntaxProblems.linesOf(text, found.map { it.from })
+                    val (answer, lines) = withContext(Dispatchers.Default) {
+                        val answer = check(format, text) as? KernkraftMarkdown.Check.Ok
+                        answer to SyntaxProblems.linesOf(text, answer?.errors.orEmpty().map { it.from })
                     }
-                    syntaxErrors = errors
+                    checkIncomplete = answer == null
+                    syntaxErrors = answer?.errors.orEmpty()
                     syntaxErrorLines = lines
                 }
         }
@@ -162,11 +167,12 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
                 .map { text -> withContext(Dispatchers.Default) { text.toString() } }
                 .distinctUntilChanged()
                 .collectLatest { text ->
-                    val answer = code.check(text)
+                    val answer = code.check(text) as? KernkraftMarkdown.CodeCheck.Ok
                     val (errors, lines) = withContext(Dispatchers.Default) {
-                        val found = (answer as? KernkraftMarkdown.CodeCheck.Ok)?.errors.orEmpty()
+                        val found = answer?.errors.orEmpty()
                         found to SyntaxProblems.linesOf(text, found.map { it.from })
                     }
+                    checkIncomplete = answer?.complete != true
                     codeErrors = errors
                     // The marks in the text: where each error is; its words are the notice's.
                     syntaxErrors = errors.map { KernkraftMarkdown.SyntaxError(it.from, it.to, it.symbol) }

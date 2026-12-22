@@ -586,6 +586,7 @@
     <string name="text_syntax_error">’Oku ’ikai ko ha %1$s totonu: %2$s</string>
     <string name="text_code_missing">ʻOku ʻikai ha %1$s</string>
     <string name="text_code_unexpected">%1$s naʻe ʻikai ʻamanaki ki ai</string>
+    <string name="text_check_incomplete">Naʻe ʻikai lava ke vakaiʻi kakato ʻa e faile ni ki he ngaahi fehalaaki ʻo e syntax.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Fonite masani</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

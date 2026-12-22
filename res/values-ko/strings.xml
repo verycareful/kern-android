@@ -585,6 +585,7 @@
     <string name="text_syntax_error">올바른 %1$s이(가) 아닙니다: %2$s</string>
     <string name="text_code_missing">%1$s 없음</string>
     <string name="text_code_unexpected">예기치 않은 %1$s</string>
+    <string name="text_check_incomplete">이 파일의 구문 오류를 끝까지 검사하지 못했습니다.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">기본 글꼴</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -585,6 +585,7 @@
     <string name="text_syntax_error">Sahi %1$s nai hai: %2$s</string>
     <string name="text_code_missing">%1$s nahi hai</string>
     <string name="text_code_unexpected">Anjaan %1$s</string>
+    <string name="text_check_incomplete">Ii file ke syntax error khatir pura check nai kare sakaa.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Default font</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

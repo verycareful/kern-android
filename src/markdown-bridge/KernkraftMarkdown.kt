@@ -271,8 +271,11 @@ object KernkraftMarkdown {
 
     /** What [codeCheck] gives. */
     sealed interface CodeCheck {
-        /** The text was read; no [errors] means none were found. */
-        data class Ok(val errors: List<CodeError>) : CodeCheck
+        /**
+         * The text was read; no [errors] means none were found, but only in the part read when it
+         * is not [complete]: kernkraft ran out of time, or the text is too long for it.
+         */
+        data class Ok(val errors: List<CodeError>, val complete: Boolean) : CodeCheck
 
         /** The engine refused: [kind] is its error name, [message] in English. */
         data class Failed(val kind: String, val message: String) : CodeCheck
@@ -300,6 +303,7 @@ object KernkraftMarkdown {
                 val e = list.getJSONObject(i)
                 CodeError(e.getInt("from"), e.getInt("to"), e.getString("kind") == "missing", e.getString("symbol"))
             },
+            complete = json.getBoolean("complete"),
         )
     }.getOrElse { CodeCheck.Failed(UNREADABLE, it.message ?: it.javaClass.simpleName) }
 

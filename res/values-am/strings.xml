@@ -607,6 +607,7 @@
     <string name="text_syntax_error">ትክክለኛ %1$s አይደለም፦ %2$s</string>
     <string name="text_code_missing">የጎደለ %1$s</string>
     <string name="text_code_unexpected">ያልተጠበቀ %1$s</string>
+    <string name="text_check_incomplete">ይህን ፋይል ለአገባብ ስህተቶች ሙሉ በሙሉ መፈተሽ አልተቻለም።</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">ነባሪ ቅርጸ ቁምፊ</string>
     <string name="pdf_font_and_size">%1$s፣ %2$s</string>

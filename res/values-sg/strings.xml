@@ -590,6 +590,7 @@
     <string name="text_syntax_error">A yeke %1$s so alïngbi pëpe: %2$s</string>
     <string name="text_code_missing">%1$s ayeke pëpe</string>
     <string name="text_code_unexpected">%1$s so a ku ni pëpe</string>
+    <string name="text_check_incomplete">A lîngbi pëpe tî bâ fichier so kûê ndâli tî afaute tî syntaxe.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Police tî kozo</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

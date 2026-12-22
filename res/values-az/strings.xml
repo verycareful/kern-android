@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Etibarlı %1$s deyil: %2$s</string>
     <string name="text_code_missing">Çatışmır: %1$s</string>
     <string name="text_code_unexpected">Gözlənilməz %1$s</string>
+    <string name="text_check_incomplete">Bu faylı sintaksis səhvləri üçün tam yoxlamaq mümkün olmadı.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standart şrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

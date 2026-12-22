@@ -586,6 +586,7 @@
     <string name="text_syntax_error">E sega ni %1$s dodonu: %2$s</string>
     <string name="text_code_missing">E sega ni tiko na %1$s</string>
     <string name="text_code_unexpected">Na %1$s e sega ni namaki</string>
+    <string name="text_check_incomplete">E sega ni rawa ni dikevi vakaoti na faile oqo me baleta na cala ni syntax.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Font e tu</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

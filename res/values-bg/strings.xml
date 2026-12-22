@@ -607,6 +607,7 @@
     <string name="text_syntax_error">Не е валиден %1$s: %2$s</string>
     <string name="text_code_missing">Липсва %1$s</string>
     <string name="text_code_unexpected">Неочаквано %1$s</string>
+    <string name="text_check_incomplete">Този файл не можа да бъде проверен изцяло за синтактични грешки.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Шрифт по подразбиране</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>

@@ -607,6 +607,7 @@
     <string name="text_syntax_error">To‘g‘ri %1$s emas: %2$s</string>
     <string name="text_code_missing">%1$s yetishmaydi</string>
     <string name="text_code_unexpected">Kutilmagan %1$s</string>
+    <string name="text_check_incomplete">Bu faylni sintaksis xatolari uchun toʻliq tekshirib boʻlmadi.</string>
     <string name="fmt_font_size_pt_decimal">%1$.1f pt</string>
     <string name="pdf_default_font">Standart shrift</string>
     <string name="pdf_font_and_size">%1$s, %2$s</string>
