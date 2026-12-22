@@ -116,6 +116,27 @@ class EditHistoryTest {
     }
 
     @Test
+    fun undoneAsFarAsItGoes_aHistoryThatDroppedItsOldestStep_isNotAtItsStart() {
+        val small = EditHistory(limit = 2, now = { clock })
+        val loaded = small.position
+        repeat(3) { small.record(EditHistory.Edit(it, "", "x", TextRange(it), TextRange(it + 1))) }
+        while (small.canUndo) small.undo()
+        // The first step can no longer be taken back, so its text is still there.
+        assertNotEquals(loaded, small.position)
+    }
+
+    @Test
+    fun theSameTextWrittenAgain_isNoStep_andKeepsWhatWasUndone() {
+        typeAll(0, "ab")
+        undo()
+        val position = history.position
+        history.record(EditHistory.Edit(0, "ab", "ab", TextRange(2), TextRange(2), typed = true))
+        assertEquals(position, history.position)
+        assertTrue(history.canRedo)
+        assertFalse(history.canUndo)
+    }
+
+    @Test
     fun aNewStep_dropsWhatWasUndone_andTheOldestGoPastTheLimit() {
         val small = EditHistory(limit = 2, now = { clock })
         repeat(3) { small.record(EditHistory.Edit(it, "", "x", TextRange(it), TextRange(it + 1))) }

@@ -8,6 +8,7 @@ import android.graphics.Typeface
 import android.text.InputType
 import android.text.style.CharacterStyle
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.net.Uri
 import android.os.Looper
 import android.text.style.BackgroundColorSpan
@@ -93,6 +94,19 @@ class SourceTextBoxTest {
         assertTrue(vm.dirty)
         vm.undo()
         assertEquals("one\n", vm.state.text.toString())
+    }
+
+    @Test
+    fun aKeyboardTakingUpAWord_leavesTheFileUnchanged() {
+        val vm = opened("hello")
+        val box = SourceEditText(RuntimeEnvironment.getApplication(), vm)
+        box.mirror(vm.state.text, vm.state.selection)
+        val keyboard = box.onCreateInputConnection(EditorInfo())!!
+        keyboard.setComposingRegion(0, 5)
+        keyboard.setComposingText("hello", 1)
+        keyboard.finishComposingText()
+        assertEquals("hello", vm.state.text.toString())
+        assertFalse(vm.dirty)
     }
 
     @Test

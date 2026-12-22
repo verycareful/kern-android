@@ -46,13 +46,19 @@ class EditHistory(
     var canRedo by mutableStateOf(false)
         private set
 
-    /** Names the state of the text: 0 before any step, else the step that made it. */
+    /** The step before the oldest one kept, whose state undoing leads back to: 0 while none was dropped. */
+    private var startId = 0
+
+    /** Names the state of the text: the step that made it, or [startId] once every step kept is undone. */
     var position by mutableIntStateOf(0)
         private set
 
-    /** Adds [edit] as a step, or to the last step when it continues the same typing. */
+    /**
+     * Adds [edit] as a step, or to the last step when it continues the same typing. An edit that
+     * writes the text already there, as a keyboard does when it takes up a word, is no step.
+     */
     fun record(edit: Edit) {
-        if (edit.removed.isEmpty() && edit.inserted.isEmpty()) return
+        if (edit.removed == edit.inserted) return
         undone.clear()
         val time = now()
         val last = done.lastOrNull()
@@ -62,7 +68,7 @@ class EditHistory(
             done.addLast(joined.copy(at = time, id = ++lastId))
         } else {
             done.addLast(edit.copy(at = time, id = ++lastId))
-            while (done.size > limit) done.removeFirst()
+            while (done.size > limit) startId = done.removeFirst().id
         }
         changed()
     }
@@ -87,13 +93,14 @@ class EditHistory(
     fun clear() {
         done.clear()
         undone.clear()
+        startId = 0
         changed()
     }
 
     private fun changed() {
         canUndo = done.isNotEmpty()
         canRedo = undone.isNotEmpty()
-        position = done.lastOrNull()?.id ?: 0
+        position = done.lastOrNull()?.id ?: startId
     }
 
     /** [last] and [next] as one step, or null when [next] starts a step of its own. */
