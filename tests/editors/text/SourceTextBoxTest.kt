@@ -3,7 +3,11 @@
 
 package dev.kern.editors.text
 
+import android.app.Activity
 import android.graphics.Typeface
+import android.text.InputType
+import android.text.style.CharacterStyle
+import android.view.View
 import android.net.Uri
 import android.os.Looper
 import android.text.style.BackgroundColorSpan
@@ -18,6 +22,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import dev.kern.markdownbridge.KernkraftMarkdown
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.theme.AccentColor
+import dev.kern.shared.theme.CodeHue
+import dev.kern.shared.theme.darkKernColors
 import dev.kern.shared.theme.lightKernColors
 import java.io.File
 import java.time.Duration
@@ -29,6 +35,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -149,6 +156,78 @@ class SourceTextBoxTest {
     fun codeComments_areColouredWithoutAFontStyle() {
         val styles = SourceStyles(lightKernColors(AccentColor.SLATE))
         assertNull(styles.syntax.of("comment")?.fontStyle)
+    }
+
+    @Test
+    fun eachTextLine_isNumberedOnce_andItsWrappedPartsAreNot() {
+        // "one two" wrapped after "one ", then "three", then an empty last line.
+        val text = "one two\nthree\n"
+        assertEquals(listOf(1, 0, 2, 3), SourceText.lineNumbers(text, intArrayOf(0, 4, 8, 14)).toList())
+    }
+
+    @Test
+    fun syntax_errors_andMatches_areAppliedInThatOrder_soTheLaterOnesShow() {
+        assertTrue(SourceText.priorityOf(0) > SourceText.priorityOf(1))
+        assertTrue(SourceText.priorityOf(1) > SourceText.priorityOf(2))
+        assertTrue(SourceText.priorityOf(2) > 0)
+    }
+
+    @Test
+    fun everyCodeKind_hasItsOwnColour_inLightAndDark() {
+        val kinds = listOf("keyword", "tag", "string", "number", "type", "function", "property", "operator", "comment")
+        for (colors in listOf(lightKernColors(AccentColor.SLATE), darkKernColors(AccentColor.SLATE))) {
+            val syntax = SourceStyles(colors).syntax
+            val seen = kinds.map { kind -> requireNotNull(syntax.of(kind)?.color) { kind } }
+            assertEquals(kinds.size, seen.toSet().size)
+            assertTrue(colors.text !in seen)
+        }
+        assertEquals(CodeHue.entries.size, CodeHue.entries.map { it.light }.toSet().size)
+        assertEquals(CodeHue.entries.size, CodeHue.entries.map { it.dark }.toSet().size)
+    }
+
+    @Test
+    fun aCodeFile_takesNoSpellingSuggestions_andOtherTextKeepsThem() {
+        val vm = opened("abc")
+        val box = SourceEditText(RuntimeEnvironment.getApplication(), vm)
+        box.setCode(true)
+        assertTrue(box.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
+        box.setCode(false)
+        assertEquals(0, box.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+        assertTrue(box.inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE != 0)
+    }
+
+    @Test
+    fun aRepaint_keepsTheStylesThatDidNotChange_andMovesTheRest() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val file = File(dir, "main.rs").apply { writeText("one two three\n") }
+        val vm = TextEditorViewModel(RuntimeEnvironment.getApplication()).also { created += it }
+        var keyword = 0
+        vm.language = { _, _ -> KernkraftMarkdown.CodeLanguage("rust", "Rust", null) }
+        vm.highlight = { _, _ -> listOf(KernkraftMarkdown.CodeSpan(keyword, keyword + 3, "keyword")) }
+        vm.codeCheck = { _, _ -> KernkraftMarkdown.CodeCheck.Ok(emptyList()) }
+        vm.start(Uri.fromFile(file.absoluteFile).toString(), DocumentFormat.TEXT)
+        waitFor { vm.sourceSpans.isNotEmpty() }
+        val box = SourceEditText(activity, vm)
+        activity.setContentView(box)
+        box.setColours(lightKernColors(AccentColor.SLATE), SourceStyles(lightKernColors(AccentColor.SLATE)))
+        box.mirror(vm.state.text, vm.state.selection)
+        box.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(800, View.MeasureSpec.EXACTLY))
+        box.layout(0, 0, 1080, 800)
+        box.restyle(force = true)
+        val spans = { box.editableText.getSpans(0, box.editableText.length, CharacterStyle::class.java).toSet() }
+        val first = spans()
+        assertEquals(1, first.size)
+        box.restyle(force = true)
+        assertEquals(first, spans())
+        keyword = 4
+        vm.edit(13, 13, "!", TextRange(14))
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+        waitFor { vm.sourceSpans.firstOrNull()?.start == 4 }
+        box.mirror(vm.state.text, vm.state.selection)
+        box.restyle(force = true)
+        val moved = spans()
+        assertTrue(moved.none { it in first })
+        assertEquals(listOf(4 to 7), moved.map { box.editableText.getSpanStart(it) to box.editableText.getSpanEnd(it) })
     }
 
     @Test

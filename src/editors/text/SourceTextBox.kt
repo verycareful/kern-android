@@ -5,10 +5,14 @@ package dev.kern.editors.text
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Build
 import android.text.Editable
 import android.text.InputType
+import android.text.Layout
+import android.text.TextPaint
 import android.text.Spanned
 import android.text.TextWatcher
 import android.text.style.BackgroundColorSpan
@@ -43,6 +47,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.fillMaxSize
 import dev.kern.R
+import dev.kern.shared.theme.CodeHue
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.FastScrollBox
@@ -64,6 +69,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
     val styles = remember(colors) { SourceStyles(colors) }
     var box by remember { mutableStateOf<SourceEditText?>(null) }
     val target = remember { EditTextScrollTarget() }
+    val code = vm.codeLanguage != null
 
     FastScrollBox(target, hue, Modifier.fillMaxSize()) {
         AndroidView(
@@ -78,7 +84,10 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
                     }
                 }
             },
-            update = { it.setColours(colors, styles) },
+            update = {
+                it.setCode(code)
+                it.setColours(colors, styles)
+            },
             onRelease = {
                 it.release()
                 if (target.view === it) target.view = null
@@ -124,8 +133,8 @@ internal class SourceColours(colors: KernColorScheme) {
     private val code = SpanStyle(color = colors.textMid, background = colors.sunken)
     private val marker = SpanStyle(color = colors.accent, fontWeight = FontWeight.SemiBold)
     private val link = SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)
-    private val string = SpanStyle(color = colors.accent.copy(alpha = STRING_ALPHA))
-    private val literal = SpanStyle(color = colors.textMid)
+    private val dark = colors.dark
+    private fun hue(hue: CodeHue) = SpanStyle(color = hue.resolve(dark))
     private val byKind = mapOf(
         "heading" to SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold),
         "strong" to SpanStyle(fontWeight = FontWeight.Bold),
@@ -143,25 +152,26 @@ internal class SourceColours(colors: KernColorScheme) {
         "math" to SpanStyle(color = colors.textMid),
         "html" to SpanStyle(color = colors.textDim),
         // Code (heading, strong, emphasis and link above serve code too).
-        "keyword" to SpanStyle(color = colors.accent),
-        "tag" to SpanStyle(color = colors.accent),
-        "string" to string,
-        "regex" to string,
-        "escape" to string,
-        "number" to literal,
-        "constant" to literal,
-        "type" to literal,
-        "attribute" to literal,
+        // Variables and punctuation keep the text colour, as most editors leave them.
+        "keyword" to hue(CodeHue.KEYWORD),
+        "tag" to hue(CodeHue.TAG),
+        "string" to hue(CodeHue.STRING),
+        "regex" to hue(CodeHue.STRING),
+        "escape" to hue(CodeHue.NUMBER),
+        "number" to hue(CodeHue.NUMBER),
+        "constant" to hue(CodeHue.NUMBER),
+        "type" to hue(CodeHue.TYPE),
+        "function" to hue(CodeHue.FUNCTION),
+        "property" to hue(CodeHue.PROPERTY),
+        "attribute" to hue(CodeHue.PROPERTY),
+        "operator" to hue(CodeHue.OPERATOR),
         // Colour only: a font style would make every repaint lay the text out again.
-        "comment" to SpanStyle(color = colors.textDim),
-        "invalid" to SpanStyle(color = colors.danger),
+        "comment" to hue(CodeHue.COMMENT),
+        "invalid" to SpanStyle(color = colors.danger, textDecoration = TextDecoration.Underline),
     )
 
     fun of(kind: String): SpanStyle? = byKind[kind]
 }
-
-/** How strongly a string's accent colour shows, to tell it from a keyword. */
-private const val STRING_ALPHA = 0.7f
 
 /** How strongly a syntax error is tinted in the editor. */
 private const val ERROR_MARK_ALPHA = 0.25f
@@ -169,8 +179,11 @@ private const val ERROR_MARK_ALPHA = 0.25f
 /** Where a revealed match sits in the viewport, as a fraction of its height from the top. */
 private const val REVEAL_VIEWPORT_FRACTION = 0.3f
 
-/** The text a span covers, and the style it takes. */
-internal data class StyledRange(val start: Int, val end: Int, val style: SpanStyle)
+/**
+ * The text a span covers, the style it takes, and its [layer]: syntax 0, error marks 1,
+ * find matches 2. Where two overlap, the higher layer's colours show.
+ */
+internal data class StyledRange(val start: Int, val end: Int, val style: SpanStyle, val layer: Int = 0)
 
 internal object SourceText {
 
@@ -208,11 +221,11 @@ internal object SourceText {
     ): List<StyledRange> {
         val length = text.length
         val out = ArrayList<StyledRange>()
-        fun add(start: Int, end: Int, style: SpanStyle?) {
+        fun add(start: Int, end: Int, style: SpanStyle?, layer: Int = 0) {
             if (style == null) return
             val s = maxOf(start, from, 0)
             val e = minOf(end, to, length)
-            if (s < e) out += StyledRange(s, e, style)
+            if (s < e) out += StyledRange(s, e, style, layer)
         }
         // Spans come in order of their start; one that ends before [from] has nothing to paint.
         for (span in spans) {
@@ -221,10 +234,10 @@ internal object SourceText {
         }
         for (error in errors) {
             val (start, end) = errorRange(text, error.from, error.to)
-            add(start, end, styles.error)
+            add(start, end, styles.error, layer = 1)
         }
         matches.forEachIndexed { i, match ->
-            if (match.end > from && match.start < to) add(match.start, match.end, if (i == current) styles.current else styles.match)
+            if (match.end > from && match.start < to) add(match.start, match.end, if (i == current) styles.current else styles.match, layer = 2)
         }
         return out
     }
@@ -242,6 +255,26 @@ internal object SourceText {
         if (start < length) return start to start + 1
         return maxOf(length - 1, 0) to length
     }
+
+    /**
+     * For each layout line starting at [starts], the number of the text line of [text] it
+     * belongs to, counted from 1, or 0 for the wrapped part of a longer line.
+     */
+    fun lineNumbers(text: CharSequence, starts: IntArray): IntArray {
+        val out = IntArray(starts.size)
+        var line = 0
+        for (i in starts.indices) {
+            val start = starts[i]
+            if (i == 0 || (start > 0 && text[start - 1] == '\n')) out[i] = ++line
+        }
+        return out
+    }
+
+    /**
+     * The span priority of [layer]: the text box applies a higher priority first, so a higher
+     * layer, with a lower priority, is applied last and its colours show.
+     */
+    fun priorityOf(layer: Int): Int = (Spanned.SPAN_PRIORITY shr Spanned.SPAN_PRIORITY_SHIFT) - 1 - layer
 
     /** [style] as the platform's text styles. */
     fun platformStyles(style: SpanStyle): List<CharacterStyle> {
@@ -271,7 +304,8 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     private var mirrored: CharSequence? = null
     private var applying = false
     private var styles: SourceStyles? = null
-    private val painted = ArrayList<CharacterStyle>()
+    /** The styles on the text now, by the range and style they were painted for. */
+    private val painted = HashMap<StyledRange, List<CharacterStyle>>()
     private var paintedFrom = -1
     private var paintedTo = -1
     var onScrolled: (Int) -> Unit = {}
@@ -284,6 +318,20 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
      */
     internal var keepsScroll = false
         private set
+
+    private var code: Boolean? = null
+
+    /** Changes with every change of the text, so the line numbers know to count again. */
+    private var textVersion = 0
+    private val gutterPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
+    private val rulePaint = Paint()
+    private var numberColor = 0
+    private var currentNumberColor = 0
+
+    /** For each layout line, the number of the text line it belongs to, or 0 for a wrapped part. */
+    private var numbers = IntArray(0)
+    private var numbersFor: Triple<Layout, Int, Int>? = null
+    private var gutterDigits = 0
 
     init {
         background = null
@@ -299,6 +347,8 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         textDirection = View.TEXT_DIRECTION_FIRST_STRONG_LTR
         typeface = resources.getFont(R.font.ibm_plex_mono_regular)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP)
+        gutterDigits = MIN_GUTTER_DIGITS
+        setPadding(gutterWidth() + textGap(), paddingTop, paddingRight, paddingBottom)
         val lineHeightPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LINE_HEIGHT_SP, resources.displayMetrics)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             lineHeight = lineHeightPx.toInt()
@@ -308,6 +358,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                textVersion++
                 if (applying) return
                 keepsScroll = false
                 // A keystroke reaches the view model as the change it is, never as the whole text.
@@ -318,7 +369,21 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         })
     }
 
+    /**
+     * A code file takes no spelling suggestions or autocorrect: they would change code, and
+     * the spell checker would read every identifier again as the text changes.
+     */
+    fun setCode(code: Boolean) {
+        if (this.code == code) return
+        this.code = code
+        val base = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        setRawInputType(if (code) base or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS else base)
+    }
+
     fun setColours(colors: KernColorScheme, styles: SourceStyles) {
+        numberColor = colors.textDim.toArgb()
+        currentNumberColor = colors.textMid.toArgb()
+        rulePaint.color = colors.borderSoft.toArgb()
         setTextColor(colors.text.toArgb())
         highlightColor = colors.accent.copy(alpha = SELECTION_ALPHA).toArgb()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) textCursorDrawable?.setTint(colors.accent.toArgb())
@@ -378,6 +443,55 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         restyle(force = false)
     }
 
+    /** The text line numbers of the layout lines, counted again when the text or its wrapping changed. */
+    private fun lineNumbers(layout: Layout): IntArray {
+        val key = Triple(layout, textVersion, layout.lineCount * 31 + layout.width)
+        if (key == numbersFor) return numbers
+        val out = SourceText.lineNumbers(layout.text, IntArray(layout.lineCount) { layout.getLineStart(it) })
+        numbers = out
+        numbersFor = key
+        val digits = maxOf(MIN_GUTTER_DIGITS, (out.maxOrNull() ?: 0).toString().length)
+        if (digits != gutterDigits) {
+            gutterDigits = digits
+            // A new width moves the text, so it is set after this draw.
+            post { setPadding(gutterWidth() + textGap(), paddingTop, paddingRight, paddingBottom) }
+        }
+        return out
+    }
+
+    private fun dp(value: Float): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun textGap(): Int = dp(GUTTER_TEXT_GAP_DP)
+
+    /** The gutter from the box's left edge to the end of its numbers. */
+    private fun gutterWidth(): Int {
+        gutterPaint.typeface = typeface
+        gutterPaint.textSize = textSize * GUTTER_TEXT_SCALE
+        return dp(GUTTER_START_DP) + kotlin.math.ceil(gutterPaint.measureText("0") * gutterDigits).toInt()
+    }
+
+    /** The number of each text line on screen in a gutter at the left, once per line when it wraps. */
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val layout = layout ?: return
+        val numbers = lineNumbers(layout)
+        if (gutterDigits == 0 || numbers.isEmpty()) return
+        val right = gutterWidth().toFloat()
+        val top = layout.getLineForVertical((scrollY - totalPaddingTop).coerceAtLeast(0))
+        val bottom = layout.getLineForVertical(scrollY + height - totalPaddingTop)
+        val caretLine = layout.getLineForOffset(selectionStart.coerceAtLeast(0))
+        var caretNumber = 0
+        for (i in caretLine downTo 0) if (numbers[i] != 0) { caretNumber = numbers[i]; break }
+        for (i in top..bottom.coerceAtMost(numbers.size - 1)) {
+            val number = numbers[i]
+            if (number == 0) continue
+            gutterPaint.color = if (number == caretNumber) currentNumberColor else numberColor
+            canvas.drawText(number.toString(), right, (totalPaddingTop + layout.getLineBaseline(i)).toFloat(), gutterPaint)
+        }
+        val rule = right + dp(GUTTER_RULE_DP)
+        canvas.drawRect(rule, scrollY.toFloat(), rule + maxOf(1, dp(0.5f)), (scrollY + height).toFloat(), rulePaint)
+    }
+
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
         if (changed) restyle(force = true)
@@ -404,8 +518,6 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         val visibleTo = layout.getLineEnd(layout.getLineForVertical(scrollY + height))
         if (!force && visibleFrom >= paintedFrom && visibleTo <= paintedTo) return
         val editable = editableText
-        for (style in painted) editable.removeSpan(style)
-        painted.clear()
         val matches = vm.sourceMatches
         val ranges = SourceText.stylesIn(
             from, to, editable,
@@ -415,12 +527,27 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
             vm.find.currentIn(matches.size),
             styles,
         )
-        for (range in ranges) {
-            for (style in SourceText.platformStyles(range.style)) {
-                editable.setSpan(style, range.start, range.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                painted += style
-            }
+        // Only what changed is taken off or put on: each span set or removed costs the text box
+        // work, and after a pause in typing nearly every colour is the one already there.
+        val now = HashMap<StyledRange, List<CharacterStyle>>(painted.size)
+        for ((range, spans) in painted) {
+            val first = spans.first()
+            val at = range.copy(start = editable.getSpanStart(first), end = editable.getSpanEnd(first))
+            if (at.start < 0 || now.containsKey(at)) spans.forEach(editable::removeSpan) else now[at] = spans
         }
+        val wanted = ranges.toHashSet()
+        for ((range, spans) in now) if (range !in wanted) spans.forEach(editable::removeSpan)
+        now.keys.retainAll(wanted)
+        for (range in ranges) {
+            if (range in now) continue
+            val spans = SourceText.platformStyles(range.style)
+            if (spans.isEmpty()) continue
+            val flags = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE or (SourceText.priorityOf(range.layer) shl Spanned.SPAN_PRIORITY_SHIFT)
+            for (style in spans) editable.setSpan(style, range.start, range.end, flags)
+            now[range] = spans
+        }
+        painted.clear()
+        painted.putAll(now)
         paintedFrom = from
         paintedTo = to
     }
@@ -453,6 +580,11 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         const val TEXT_SIZE_SP = 14f
         const val LINE_HEIGHT_SP = 21f
         const val SELECTION_ALPHA = 0.35f
+        const val MIN_GUTTER_DIGITS = 2
+        const val GUTTER_TEXT_SCALE = 0.85f
+        const val GUTTER_START_DP = 8f
+        const val GUTTER_RULE_DP = 6f
+        const val GUTTER_TEXT_GAP_DP = 14f
     }
 }
 
