@@ -230,6 +230,7 @@ class HardcodedStringsTest {
             "src/editors/markdown/MarkdownPreview.kt|ViewConstructor" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|RenderProcessGone" to "name of a failure, as the engine's own reasons are names",
             "src/editors/text/SourceTextBox.kt|ViewConstructor" to "lint suppression name",
+            "src/editors/text/SourceTextBox.kt|ClickableViewAccessibility" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|/android_asset/preview/" to "asset path",
             "*|PDF" to "name of a file format",
             "*|DOC" to "file type badge",

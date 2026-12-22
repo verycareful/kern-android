@@ -7,10 +7,13 @@ import android.app.Activity
 import android.graphics.Typeface
 import android.text.InputType
 import android.text.style.CharacterStyle
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.net.Uri
 import android.os.Looper
+import android.os.SystemClock
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
@@ -136,6 +139,100 @@ class SourceTextBoxTest {
         assertTrue(box.paddingLeft > gutter)
         box.setTextScale(1f)
         assertEquals(Triple(size, line, gutter), Triple(box.textSize, box.lineHeight, box.paddingLeft))
+    }
+
+    /** A box on screen size over [LONG_LINES] lines, so that it can scroll. */
+    private fun longBox(): SourceEditText {
+        val vm = opened("a line\n".repeat(LONG_LINES))
+        return SourceEditText(RuntimeEnvironment.getApplication(), vm).apply {
+            mirror(vm.state.text, vm.state.selection)
+            layoutParams = ViewGroup.LayoutParams(BOX_WIDTH, BOX_HEIGHT)
+            // Twice: the line numbers ask for a wider gutter once the text is laid out.
+            repeat(2) {
+                measure(View.MeasureSpec.makeMeasureSpec(BOX_WIDTH, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(BOX_HEIGHT, View.MeasureSpec.EXACTLY))
+                layout(0, 0, BOX_WIDTH, BOX_HEIGHT)
+                showTop(0)
+                shadowOf(Looper.getMainLooper()).idle()
+            }
+        }
+    }
+
+    private fun SourceEditText.touch(action: Int, y: Float, down: Long) {
+        val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, BOX_WIDTH / 2f, y, 0)
+        onTouchEvent(event)
+        event.recycle()
+    }
+
+    /** Drags up by [distance] in steps of [stepMs] and lets go. */
+    private fun SourceEditText.drag(distance: Float, stepMs: Long) {
+        val down = SystemClock.uptimeMillis()
+        touch(MotionEvent.ACTION_DOWN, DRAG_FROM, down)
+        repeat(DRAG_STEPS) {
+            SystemClock.sleep(stepMs)
+            touch(MotionEvent.ACTION_MOVE, DRAG_FROM - distance * (it + 1) / DRAG_STEPS, down)
+        }
+        touch(MotionEvent.ACTION_UP, DRAG_FROM - distance, down)
+    }
+
+    /** Draws frames for [ms], as the screen would. */
+    private fun SourceEditText.frames(ms: Long) = repeat((ms / FRAME_MS).toInt()) {
+        SystemClock.sleep(FRAME_MS)
+        computeScroll()
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test
+    fun aFlick_goesOnAfterTheFingerIsLifted_andComesToRest() {
+        val box = longBox()
+        box.drag(DRAG_PX, stepMs = 8)
+        val lifted = box.scrollY
+        assertTrue("the drag itself scrolls", lifted > 0)
+        box.frames(200)
+        assertTrue("still going: ${box.scrollY} after $lifted", box.scrollY > lifted)
+        box.frames(8_000)
+        val rest = box.scrollY
+        box.frames(200)
+        assertEquals(rest, box.scrollY)
+        assertTrue(rest in lifted..box.maxScrollY)
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test
+    fun aSlowDrag_staysWhereItWasLeft() {
+        val box = longBox()
+        box.drag(DRAG_PX, stepMs = 400)
+        val lifted = box.scrollY
+        assertTrue(lifted > 0)
+        box.frames(500)
+        assertEquals(lifted, box.scrollY)
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test
+    fun aTouch_stopsTheTextWhereItIs_andLeavesTheCaret() {
+        val box = longBox()
+        box.drag(DRAG_PX, stepMs = 8)
+        box.frames(100)
+        val stopped = box.scrollY
+        val down = SystemClock.uptimeMillis()
+        box.touch(MotionEvent.ACTION_DOWN, DRAG_FROM, down)
+        SystemClock.sleep(30)
+        box.touch(MotionEvent.ACTION_UP, DRAG_FROM, down)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+        box.frames(300)
+        assertEquals(stopped, box.scrollY)
+        assertEquals(0, box.selectionStart)
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test
+    fun aJump_endsTheCoasting() {
+        val box = longBox()
+        box.drag(DRAG_PX, stepMs = 8)
+        box.frames(100)
+        box.showTop(0)
+        box.frames(300)
+        assertEquals(0, box.scrollY)
     }
 
     @Test
@@ -316,5 +413,15 @@ class SourceTextBoxTest {
         assertTrue(spans.any { it is StyleSpan && it.style == Typeface.BOLD })
         assertTrue(spans.any { it is UnderlineSpan })
         assertEquals(emptyList<Any>(), SourceText.platformStyles(SpanStyle()))
+    }
+
+    private companion object {
+        const val LONG_LINES = 2_000
+        const val BOX_WIDTH = 1_000
+        const val BOX_HEIGHT = 1_600
+        const val DRAG_FROM = 1_400f
+        const val DRAG_PX = 800f
+        const val DRAG_STEPS = 10
+        const val FRAME_MS = 16L
     }
 }

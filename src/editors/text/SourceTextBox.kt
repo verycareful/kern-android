@@ -23,9 +23,13 @@ import android.text.style.StyleSpan
 import android.text.style.UnderlineSpan
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.OverScroller
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,6 +51,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.fillMaxSize
 import dev.kern.R
+import kotlin.math.abs
 import dev.kern.shared.theme.CodeHue
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.place.PlaceKeeper
@@ -382,6 +387,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
                 textVersion++
                 if (applying) return
                 keepsScroll = false
+                coast?.forceFinished(true)
                 // A keystroke reaches the view model as the change it is, never as the whole text.
                 vm.edit(start, start + before, s.subSequence(start, start + count).toString(), TextRange(start + count), typed = true)
                 mirrored = vm.state.text
@@ -473,6 +479,87 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         if (applying || selStart < 0) return
         keepsScroll = false
         model.select(selStart, selEnd)
+    }
+
+    /**
+     * Carries the scroll on after a flick, which Android's text box does not do itself. Null while
+     * the text box's own constructor runs.
+     */
+    private val coast: OverScroller? = OverScroller(context)
+
+    /** True while [computeScroll] moves the text; any other scroll ends the coasting. */
+    private var coasting = false
+    private var speed: VelocityTracker? = null
+    private var touchedAt = 0
+    private var touchedSelection = 0 to 0
+
+    /** Whether the finger now down stopped the coasting: lifted soon and in place, it does nothing more. */
+    private var stoppedCoast = false
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val coast = coast ?: return super.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                stoppedCoast = !coast.isFinished
+                coast.forceFinished(true)
+                touchedAt = scrollY
+                touchedSelection = selectionStart to selectionEnd
+                speed?.recycle()
+                speed = VelocityTracker.obtain()
+            }
+            // Only one finger flicks.
+            MotionEvent.ACTION_POINTER_DOWN -> dropSpeed()
+        }
+        speed?.addMovement(event)
+        if (event.actionMasked == MotionEvent.ACTION_UP && stoppedCoast && scrollY == touchedAt &&
+            event.eventTime - event.downTime < ViewConfiguration.getLongPressTimeout()
+        ) {
+            dropSpeed()
+            val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+            return super.onTouchEvent(cancel).also { cancel.recycle() }
+        }
+        val handled = super.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_UP -> {
+                // A finger that selected text has scrolled only to keep up with the selection.
+                if (scrollY != touchedAt && touchedSelection == selectionStart to selectionEnd) startCoast(coast)
+                dropSpeed()
+            }
+            MotionEvent.ACTION_CANCEL -> dropSpeed()
+        }
+        return handled
+    }
+
+    private fun startCoast(coast: OverScroller) {
+        val tracker = speed ?: return
+        val limits = ViewConfiguration.get(context)
+        tracker.computeCurrentVelocity(MS_PER_SECOND, limits.scaledMaximumFlingVelocity.toFloat())
+        val velocity = -tracker.yVelocity.toInt()
+        if (abs(velocity) < limits.scaledMinimumFlingVelocity) return
+        coast.fling(scrollX, scrollY, 0, velocity, scrollX, scrollX, 0, maxScrollY)
+        postInvalidateOnAnimation()
+    }
+
+    private fun dropSpeed() {
+        speed?.recycle()
+        speed = null
+    }
+
+    override fun computeScroll() {
+        super.computeScroll()
+        val coast = coast ?: return
+        if (!coast.computeScrollOffset()) return
+        coasting = true
+        // The text may have become shorter than it was when the coasting began.
+        scrollTo(scrollX, coast.currY.coerceIn(0, maxScrollY))
+        coasting = false
+        postInvalidateOnAnimation()
+    }
+
+    override fun scrollTo(x: Int, y: Int) {
+        if (!coasting) coast?.forceFinished(true)
+        super.scrollTo(x, y)
     }
 
     override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
@@ -654,6 +741,8 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     val maxScrollY: Int get() = ((layout?.height ?: 0) + totalPaddingTop + totalPaddingBottom - height).coerceAtLeast(0)
 
     fun release() {
+        coast?.forceFinished(true)
+        dropSpeed()
         onScrolled = {}
         onPlace = {}
         goal = null
@@ -661,6 +750,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     }
 
     private companion object {
+        const val MS_PER_SECOND = 1_000
         const val TEXT_SIZE_SP = 14f
         const val LINE_HEIGHT_SP = 21f
         const val SELECTION_ALPHA = 0.35f
