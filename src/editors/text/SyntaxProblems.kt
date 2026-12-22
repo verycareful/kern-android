@@ -24,14 +24,18 @@ object SyntaxProblems {
             uiText(R.string.text_syntax_error, format.uppercase(), uiVerbatim(error.message)),
         )
 
-    /** A syntax error kernkraft found in code, on [line] (counted from 1), worded in the app's language. */
+    /**
+     * A syntax error kernkraft found in code, on [line] (counted from 1), worded in the app's language.
+     * The symbol is left-to-right isolated text, so a bracket keeps its own shape in a right-to-left
+     * language instead of being drawn mirrored.
+     */
     fun codeLine(error: KernkraftMarkdown.CodeError, line: Int): UiText =
         uiText(
             R.string.md_problem_line,
             line,
             uiText(
                 if (error.missing) R.string.text_code_missing else R.string.text_code_unexpected,
-                uiVerbatim(error.symbol),
+                uiVerbatim("\u2066${error.symbol}\u2069"),
             ),
         )
 

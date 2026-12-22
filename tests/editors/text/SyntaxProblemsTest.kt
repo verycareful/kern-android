@@ -24,6 +24,18 @@ class SyntaxProblemsTest {
     }
 
     @Test
+    fun aCodeSymbol_isLeftToRightIsolated_soABracketIsNotMirrored() {
+        val error = KernkraftMarkdown.CodeError(20, 20, missing = true, symbol = "}")
+        assertEquals(
+            UiText.Res(
+                R.string.md_problem_line,
+                listOf(3, UiText.Res(R.string.text_code_missing, listOf(UiText.Verbatim("\u2066}\u2069")))),
+            ),
+            SyntaxProblems.codeLine(error, 3),
+        )
+    }
+
+    @Test
     fun lines_countFromOne_andAnOffsetPastTheEndIsOnTheLastLine() {
         assertEquals(1, SyntaxProblems.lineOf("abc", 0))
         assertEquals(2, SyntaxProblems.lineOf("a\nb", 2))
