@@ -152,7 +152,8 @@ internal class SourceColours(colors: KernColorScheme) {
         "constant" to literal,
         "type" to literal,
         "attribute" to literal,
-        "comment" to SpanStyle(color = colors.textDim, fontStyle = FontStyle.Italic),
+        // Colour only: a font style would make every repaint lay the text out again.
+        "comment" to SpanStyle(color = colors.textDim),
         "invalid" to SpanStyle(color = colors.danger),
     )
 
@@ -198,13 +199,14 @@ internal object SourceText {
     fun stylesIn(
         from: Int,
         to: Int,
-        length: Int,
+        text: CharSequence,
         spans: List<dev.kern.markdownbridge.KernkraftMarkdown.SourceSpan>,
         errors: List<dev.kern.markdownbridge.KernkraftMarkdown.SyntaxError>,
         matches: List<dev.kern.shared.find.TextMatch>,
         current: Int,
         styles: SourceStyles,
     ): List<StyledRange> {
+        val length = text.length
         val out = ArrayList<StyledRange>()
         fun add(start: Int, end: Int, style: SpanStyle?) {
             if (style == null) return
@@ -218,14 +220,27 @@ internal object SourceText {
             if (span.end > from) add(span.start, span.end, styles.syntax.of(span.kind))
         }
         for (error in errors) {
-            // An error at the end of the text, or one the latest typing moved past, marks what is left of its line.
-            val start = error.from.coerceIn(0, length)
-            add(start, maxOf(error.to, start + 1), styles.error)
+            val (start, end) = errorRange(text, error.from, error.to)
+            add(start, end, styles.error)
         }
         matches.forEachIndexed { i, match ->
             if (match.end > from && match.start < to) add(match.start, match.end, if (i == current) styles.current else styles.match)
         }
         return out
+    }
+
+    /**
+     * The part of [text] to mark for an error at [from] to [to]. An error at the end of its line or
+     * of the text (a missing closing brace, most often), or one the latest typing moved past, marks
+     * the last character of its line, else the newline it stands on, else the last character.
+     */
+    fun errorRange(text: CharSequence, from: Int, to: Int): Pair<Int, Int> {
+        val length = text.length
+        val start = from.coerceIn(0, length)
+        if (start < length && text[start] != '\n') return start to maxOf(to, start + 1).coerceAtMost(length)
+        if (start > 0 && text[start - 1] != '\n') return start - 1 to start
+        if (start < length) return start to start + 1
+        return maxOf(length - 1, 0) to length
     }
 
     /** [style] as the platform's text styles. */
@@ -393,7 +408,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         painted.clear()
         val matches = vm.sourceMatches
         val ranges = SourceText.stylesIn(
-            from, to, editable.length,
+            from, to, editable,
             vm.sourceSpans,
             vm.syntaxErrors,
             matches,

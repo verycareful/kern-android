@@ -126,8 +126,29 @@ class SourceTextBoxTest {
             KernkraftMarkdown.SourceSpan(10, 30, "code_block"),
             KernkraftMarkdown.SourceSpan(40, 45, "strong"),
         )
-        val ranges = SourceText.stylesIn(12, 42, 100, spans, emptyList(), emptyList(), -1, styles)
+        val ranges = SourceText.stylesIn(12, 42, "x".repeat(100), spans, emptyList(), emptyList(), -1, styles)
         assertEquals(listOf(12 to 30, 40 to 42), ranges.map { it.start to it.end })
+    }
+
+    @Test
+    fun anErrorAtTheEndOfItsLineOrTheText_marksTheCharacterBeforeIt() {
+        val text = "fn a() {\n  x\n"
+        // A missing brace at the very end: the last character of the text is the newline.
+        assertEquals(12 to 13, SourceText.errorRange(text, 13, 13))
+        // At the end of a line: the last character of that line.
+        assertEquals(7 to 8, SourceText.errorRange(text, 8, 8))
+        // Inside a line: what it covers, or one character.
+        assertEquals(3 to 4, SourceText.errorRange(text, 3, 3))
+        assertEquals(0 to 2, SourceText.errorRange(text, 0, 2))
+        // An empty line marks its newline, and an empty text marks nothing.
+        assertEquals(0 to 1, SourceText.errorRange("\nx", 0, 0))
+        assertEquals(0 to 0, SourceText.errorRange("", 0, 0))
+    }
+
+    @Test
+    fun codeComments_areColouredWithoutAFontStyle() {
+        val styles = SourceStyles(lightKernColors(AccentColor.SLATE))
+        assertNull(styles.syntax.of("comment")?.fontStyle)
     }
 
     @Test
