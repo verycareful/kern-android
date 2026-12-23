@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">beskyttede celler blev ikke ændret</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Filtypen understøttes ikke</string>
-    <string name="browser_open_file">Åbn fil</string>
     <string name="browser_delete_title">Slet fil?</string>
     <string name="browser_delete_body">»%1$s« slettes permanent fra denne enhed. Det kan ikke fortrydes.</string>
     <string name="browser_delete">Slet</string>

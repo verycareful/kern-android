@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">cell aika kamanoaki a aki bitaki</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Te file type ae aki kakoauaki</string>
-    <string name="browser_open_file">Open te file</string>
     <string name="browser_delete_title">Kamaunaia te file?</string>
     <string name="browser_delete_body">“%1$s” e na kamaunaki n tokina mai n te device aei. Aei e aki kona ni Undo.</string>
     <string name="browser_delete">Kamaunaia</string>

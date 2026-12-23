@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">vörðum reitum var ekki breytt</string>
     <string name="format_text">Texti</string>
     <string name="browser_unsupported_type">Skráargerð ekki studd</string>
-    <string name="browser_open_file">Opna skrá</string>
     <string name="browser_delete_title">Eyða skrá?</string>
     <string name="browser_delete_body">„%1$s“ verður eytt varanlega úr þessu tæki. Ekki er hægt að afturkalla það.</string>
     <string name="browser_delete">Eyða</string>

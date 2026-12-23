@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">himoyalangan kataklar oʻzgartirilmadi</string>
     <string name="format_text">Matn</string>
     <string name="browser_unsupported_type">Qoʻllab-quvvatlanmaydigan fayl turi</string>
-    <string name="browser_open_file">Faylni ochish</string>
     <string name="browser_delete_title">Fayl oʻchirilsinmi?</string>
     <string name="browser_delete_body">«%1$s» bu qurilmadan butunlay oʻchiriladi. Buni bekor qilib boʻlmaydi.</string>
     <string name="browser_delete">Oʻchirish</string>

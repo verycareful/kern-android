@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ຕາລາງທີ່ປ້ອງກັນໄວ້ບໍ່ໄດ້ຖືກປ່ຽນ</string>
     <string name="format_text">ຂໍ້ຄວາມ</string>
     <string name="browser_unsupported_type">ປະເພດໄຟລ໌ທີ່ບໍ່ຮອງຮັບ</string>
-    <string name="browser_open_file">ເປີດໄຟລ໌</string>
     <string name="browser_delete_title">ລຶບໄຟລ໌ບໍ?</string>
     <string name="browser_delete_body">“%1$s” ຈະຖືກລຶບຖາວອນຈາກອຸປະກອນນີ້. ບໍ່ສາມາດຍ້ອນກັບໄດ້.</string>
     <string name="browser_delete">ລຶບ</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">na cell taqomaki e sega ni veisautaki</string>
     <string name="format_text">Ivola</string>
     <string name="browser_unsupported_type">Ivakarau ni faile e sega ni vakadonui</string>
-    <string name="browser_open_file">Dolava na faile</string>
     <string name="browser_delete_title">Vakarusa na faile?</string>
     <string name="browser_delete_body">“%1$s” ena vakarusai tu ena device oqo. E sega ni rawa ni vakalesui.</string>
     <string name="browser_delete">Vakarusa</string>

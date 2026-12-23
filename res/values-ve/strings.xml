@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">sele dzo tsireledzwaho a dzo ngo shandukiswa</string>
     <string name="format_text">Mutalo</string>
     <string name="browser_unsupported_type">Lushaka lwa faela lu sa tikedzwaho</string>
-    <string name="browser_open_file">Vhura faela</string>
     <string name="browser_delete_title">Phimola faela?</string>
     <string name="browser_delete_body">“%1$s” i ḓo phimolwa tshoṱhe kha foni iyi. Izwi a zwi nga vhuyedzwi.</string>
     <string name="browser_delete">Phimola</string>

@@ -180,7 +180,6 @@
     <string name="word_find_skipped_protected">بقيت الخلايا المحمية دون تغيير</string>
     <string name="format_text">نص</string>
     <string name="browser_unsupported_type">نوع ملف غير مدعوم</string>
-    <string name="browser_open_file">فتح ملف</string>
     <string name="browser_delete_title">حذف الملف؟</string>
     <string name="browser_delete_body">سيُحذف «%1$s» نهائيًا من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
     <string name="browser_delete">حذف</string>

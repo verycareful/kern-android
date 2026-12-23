@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ol sel we oli blokem oli no jenis</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Fael taep ia mi no sapotem</string>
-    <string name="browser_open_file">Openem fael</string>
     <string name="browser_delete_title">Rabisim fael?</string>
     <string name="browser_delete_body">“%1$s” bae i rabis oltaem long divaes ia. Yu no save tekem bak.</string>
     <string name="browser_delete">Rabisim</string>

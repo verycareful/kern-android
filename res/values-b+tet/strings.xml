@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">sélula sira ne\'ebé proteje la muda</string>
     <string name="format_text">Testu</string>
     <string name="browser_unsupported_type">Tipu fisheiru la apoia</string>
-    <string name="browser_open_file">Loke fisheiru</string>
     <string name="browser_delete_title">Hamoos fisheiru?</string>
     <string name="browser_delete_body">“%1$s” sei hamoos ba nafatin husi aparelu ne\'e. La bele desfaz.</string>
     <string name="browser_delete">Hamoos</string>

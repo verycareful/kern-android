@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">受保護的儲存格未變更</string>
     <string name="format_text">文字</string>
     <string name="browser_unsupported_type">不支援的檔案類型</string>
-    <string name="browser_open_file">開啟檔案</string>
     <string name="browser_delete_title">要刪除檔案嗎？</string>
     <string name="browser_delete_body">「%1$s」將從這部裝置永久刪除。這項操作無法復原。</string>
     <string name="browser_delete">刪除</string>

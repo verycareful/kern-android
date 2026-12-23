@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">የተጠበቁ ሴሎች ሳይቀየሩ ቀርተዋል</string>
     <string name="format_text">ጽሑፍ</string>
     <string name="browser_unsupported_type">የማይደገፍ የፋይል ዓይነት</string>
-    <string name="browser_open_file">ፋይል ክፈት</string>
     <string name="browser_delete_title">ፋይሉ ይሰረዝ?</string>
     <string name="browser_delete_body">«%1$s» ከዚህ መሣሪያ ለዘለዓለም ይሰረዛል። ይህ ሊመለስ አይችልም።</string>
     <string name="browser_delete">ሰርዝ</string>

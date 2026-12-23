@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">защищённые ячейки не изменены</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподдерживаемый тип файла</string>
-    <string name="browser_open_file">Открыть файл</string>
     <string name="browser_delete_title">Удалить файл?</string>
     <string name="browser_delete_body">«%1$s» будет безвозвратно удалён с этого устройства. Это действие нельзя отменить.</string>
     <string name="browser_delete">Удалить</string>

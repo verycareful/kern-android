@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">ਸੁਰੱਖਿਅਤ ਖਾਨੇ ਨਹੀਂ ਬਦਲੇ ਗਏ</string>
     <string name="format_text">ਪਾਠ</string>
     <string name="browser_unsupported_type">ਅਣਸਮਰਥਿਤ ਫ਼ਾਈਲ ਕਿਸਮ</string>
-    <string name="browser_open_file">ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
     <string name="browser_delete_title">ਫ਼ਾਈਲ ਮਿਟਾਉਣੀ ਹੈ?</string>
     <string name="browser_delete_body">“%1$s” ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।</string>
     <string name="browser_delete">ਮਿਟਾਓ</string>

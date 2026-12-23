@@ -332,8 +332,6 @@
     <!-- ===== File browser ===== -->
     <!-- Snackbar when the chosen file is not a format Kern opens. -->
     <string name="browser_unsupported_type">Unsupported file type</string>
-    <!-- Label of the floating button that opens the system file picker. -->
-    <string name="browser_open_file">Open File</string>
     <!-- DESTRUCTIVE. Title of the confirmation dialog for deleting a file from the phone. -->
     <string name="browser_delete_title">Delete File?</string>
     <!-- DESTRUCTIVE. Body of the delete confirmation. %1$s is the file name, shown between quotation marks. -->

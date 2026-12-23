@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ҳуҷайраҳои муҳофизатшуда тағйир наёфтанд</string>
     <string name="format_text">Матн</string>
     <string name="browser_unsupported_type">Навъи файл дастгирӣ намешавад</string>
-    <string name="browser_open_file">Кушодани файл</string>
     <string name="browser_delete_title">Файл нест карда шавад?</string>
     <string name="browser_delete_body">«%1$s» аз ин дастгоҳ ба таври доимӣ нест карда мешавад. Инро баргардонидан мумкин нест.</string>
     <string name="browser_delete">Нест кардан</string>

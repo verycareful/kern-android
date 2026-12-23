@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">disele tse di sireleditsweng ga di a fetolwa</string>
     <string name="format_text">Mokwalo</string>
     <string name="browser_unsupported_type">Mofuta wa faele o o sa tshegetswang</string>
-    <string name="browser_open_file">Bula faele</string>
     <string name="browser_delete_title">Phimola faele?</string>
     <string name="browser_delete_body">“%1$s” e tla phimolwa ka go sa feleng mo sedirisweng seno. Seno ga se ka busediwa.</string>
     <string name="browser_delete">Phimola</string>

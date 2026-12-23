@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">chránené bunky zostali bez zmeny</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nepodporovaný typ súboru</string>
-    <string name="browser_open_file">Otvoriť súbor</string>
     <string name="browser_delete_title">Vymazať súbor?</string>
     <string name="browser_delete_body">„%1$s“ sa natrvalo vymaže z tohto zariadenia. Túto akciu nemožno vrátiť späť.</string>
     <string name="browser_delete">Vymazať</string>

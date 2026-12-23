@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">geschützt Zelle sinn onverännert bliwwen</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Net ënnerstëtzte Fichierstyp</string>
-    <string name="browser_open_file">Fichier opmaachen</string>
     <string name="browser_delete_title">Fichier läschen?</string>
     <string name="browser_delete_body">„%1$s“ gëtt endgülteg vun dësem Apparat geläscht. Dat kann net réckgängeg gemaach ginn.</string>
     <string name="browser_delete">Läschen</string>

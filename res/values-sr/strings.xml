@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">заштићене ћелије су остале непромењене</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподржана врста датотеке</string>
-    <string name="browser_open_file">Отвори датотеку</string>
     <string name="browser_delete_title">Избрисати датотеку?</string>
     <string name="browser_delete_body">„%1$s“ ће бити трајно избрисана са овог уређаја. Ово се не може поништити.</string>
     <string name="browser_delete">Избриши</string>

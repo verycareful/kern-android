@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">zaščitene celice niso spremenjene</string>
     <string name="format_text">Besedilo</string>
     <string name="browser_unsupported_type">Nepodprta vrsta datoteke</string>
-    <string name="browser_open_file">Odpri datoteko</string>
     <string name="browser_delete_title">Izbrisati datoteko?</string>
     <string name="browser_delete_body">„%1$s“ bo trajno izbrisana iz te naprave. Tega ni mogoče razveljaviti.</string>
     <string name="browser_delete">Izbriši</string>

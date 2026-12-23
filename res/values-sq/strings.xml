@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">qelizat e mbrojtura mbetën të pandryshuara</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Lloj skedari i pambështetur</string>
-    <string name="browser_open_file">Hap skedar</string>
     <string name="browser_delete_title">Të fshihet skedari?</string>
     <string name="browser_delete_body">«%1$s» do të fshihet përgjithmonë nga kjo pajisje. Kjo nuk mund të zhbëhet.</string>
     <string name="browser_delete">Fshi</string>

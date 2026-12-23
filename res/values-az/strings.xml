@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">qorunan xanalar dəyişdirilmədi</string>
     <string name="format_text">Mətn</string>
     <string name="browser_unsupported_type">Dəstəklənməyən fayl növü</string>
-    <string name="browser_open_file">Fayl aç</string>
     <string name="browser_delete_title">Fayl silinsin?</string>
     <string name="browser_delete_body">“%1$s” bu cihazdan həmişəlik silinəcək. Bunu geri qaytarmaq mümkün deyil.</string>
     <string name="browser_delete">Sil</string>

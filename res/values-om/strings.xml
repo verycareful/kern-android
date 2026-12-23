@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">seeliiwwan eegaman hin jijjiiramne</string>
     <string name="format_text">Barruu</string>
     <string name="browser_unsupported_type">Gosti faayilii kun hin deeggaramu</string>
-    <string name="browser_open_file">Faayilii bani</string>
     <string name="browser_delete_title">Faayilii haquu?</string>
     <string name="browser_delete_body">“%1$s” meeshaa kana irraa bara baraan ni haqama. Kun deebi\'ee hin fooyyaa\'u.</string>
     <string name="browser_delete">Haqi</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">selil protezé in reste parey</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Tip fisye pa sipòrte</string>
-    <string name="browser_open_file">Ouver fisye</string>
     <string name="browser_delete_title">Efas fisye?</string>
     <string name="browser_delete_body">“%1$s” pou ganny efase pou touzour lo sa aparey. Sa pa kapab ganny defe.</string>
     <string name="browser_delete">Efas</string>

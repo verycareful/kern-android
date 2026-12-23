@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">დაცული უჯრები უცვლელი დარჩა</string>
     <string name="format_text">ტექსტი</string>
     <string name="browser_unsupported_type">ფაილის მხარდაუჭერელი ტიპი</string>
-    <string name="browser_open_file">ფაილის გახსნა</string>
     <string name="browser_delete_title">წაიშალოს ფაილი?</string>
     <string name="browser_delete_body">„%1$s“ სამუდამოდ წაიშლება ამ მოწყობილობიდან. ამის გაუქმება შეუძლებელია.</string>
     <string name="browser_delete">წაშლა</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">geschützte Zellen blieben unverändert</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nicht unterstützter Dateityp</string>
-    <string name="browser_open_file">Datei öffnen</string>
     <string name="browser_delete_title">Datei löschen?</string>
     <string name="browser_delete_body">„%1$s“ wird endgültig von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.</string>
     <string name="browser_delete">Löschen</string>

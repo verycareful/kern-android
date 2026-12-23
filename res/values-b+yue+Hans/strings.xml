@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">受保护嘅单元格冇改到</string>
     <string name="format_text">文字</string>
     <string name="browser_unsupported_type">唔支援嘅文件类型</string>
-    <string name="browser_open_file">打开文件</string>
     <string name="browser_delete_title">删除文件？</string>
     <string name="browser_delete_body">“%1$s”会从呢部设备永久删除。呢个动作冇得撤销。</string>
     <string name="browser_delete">删除</string>

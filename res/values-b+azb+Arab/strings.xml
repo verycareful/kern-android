@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">قورونان یووالار دییشیلمدی</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">دستکلنمین فایل نؤوو</string>
-    <string name="browser_open_file">فایل آچ</string>
     <string name="browser_delete_title">فایل سیلینسین؟</string>
     <string name="browser_delete_body">«%1$s» بو دستگاهدان همیشه‌لیک سیلینه‌جک. بو گئری قایتاریلا بیلمز.</string>
     <string name="browser_delete">سیل</string>

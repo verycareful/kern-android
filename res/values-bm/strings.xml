@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">kɛnɛ lakananenw ma yɛlɛma</string>
     <string name="format_text">Sɛbɛn</string>
     <string name="browser_unsupported_type">Fisiye suguya min tɛ dɛmɛ</string>
-    <string name="browser_open_file">Fisiye da yɛlɛ</string>
     <string name="browser_delete_title">Fisiye bɔ wa?</string>
     <string name="browser_delete_body">«%1$s» bɛna bɔ nin telefɔni kan badaa. O tɛ se ka segin.</string>
     <string name="browser_delete">Bɔ</string>

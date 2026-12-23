@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">корголгон уячалар өзгөртүлгөн жок</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Колдоого алынбаган файл түрү</string>
-    <string name="browser_open_file">Файлды ачуу</string>
     <string name="browser_delete_title">Файл өчүрүлсүнбү?</string>
     <string name="browser_delete_body">«%1$s» бул түзмөктөн биротоло өчүрүлөт. Муну кайра калыбына келтирүү мүмкүн эмес.</string>
     <string name="browser_delete">Өчүрүү</string>

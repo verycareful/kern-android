@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">захищені клітинки не змінено</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Непідтримуваний тип файлу</string>
-    <string name="browser_open_file">Відкрити файл</string>
     <string name="browser_delete_title">Видалити файл?</string>
     <string name="browser_delete_body">«%1$s» буде остаточно видалено з цього пристрою. Цю дію не можна скасувати.</string>
     <string name="browser_delete">Видалити</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">selil ki pwoteje yo pa chanje</string>
     <string name="format_text">Tèks</string>
     <string name="browser_unsupported_type">Kalite fichye ki pa sipòte</string>
-    <string name="browser_open_file">Louvri yon fichye</string>
     <string name="browser_delete_title">Efase fichye a?</string>
     <string name="browser_delete_body">«%1$s» pral efase pou toutbon nan aparèy sa a. Sa pa ka defèt.</string>
     <string name="browser_delete">Efase</string>

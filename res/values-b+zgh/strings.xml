@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ⵜⵉⵅⵅⴰⵎⵉⵏ ⵢⵜⵜⵡⴰⵃⵔⵣⵏ ⵓⵔ ⵜⵜⵓⴱⴷⴷⵍⵏⵜ ⴰⵔⴰ</string>
     <string name="format_text">ⴰⴹⵔⵉⵙ</string>
     <string name="browser_unsupported_type">ⴰⵏⴰⵡ ⵏ ⵓⴼⴰⵢⵍⵓ ⵓⵔ ⵢⵜⵜⵡⴰⵙⴼⵔⴽ ⴰⵔⴰ</string>
-    <string name="browser_open_file">ⵍⴷⵉ ⴰⴼⴰⵢⵍⵓ</string>
     <string name="browser_delete_title">ⴽⴽⵙ ⴰⴼⴰⵢⵍⵓ?</string>
     <string name="browser_delete_body">«%1$s» ⴰⴷ ⵢⵜⵜⵡⴰⴽⴽⵙ ⵉ ⵍⴱⴷⴰ ⵙⴳ ⵜⵉⵍⵉⵖⵔⵉ-ⴰⴳⵉ. ⴰⵢⴰⴳⵉ ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⵔⴰ ⴰⴷ ⵢⵜⵜⵡⴰⵔⵔ-ⴷ.</string>
     <string name="browser_delete">ⴽⴽⵙ</string>

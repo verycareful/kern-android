@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">şaneyên parastî neguherî man</string>
     <string name="format_text">Nivîs</string>
     <string name="browser_unsupported_type">Cureya pelê nayê piştgirîkirin</string>
-    <string name="browser_open_file">Pelê veke</string>
     <string name="browser_delete_title">Pel were jêbirin?</string>
     <string name="browser_delete_body">«%1$s» wê ji bo her û her ji vê amûrê were jêbirin. Ev nayê vegerandin.</string>
     <string name="browser_delete">Jê bibe</string>

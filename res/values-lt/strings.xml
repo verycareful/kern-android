@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">apsaugoti langeliai nepakeisti</string>
     <string name="format_text">Tekstas</string>
     <string name="browser_unsupported_type">Nepalaikomas failo tipas</string>
-    <string name="browser_open_file">Atidaryti failą</string>
     <string name="browser_delete_title">Ištrinti failą?</string>
     <string name="browser_delete_body">„%1$s“ bus visam laikui ištrintas iš šio įrenginio. To negalima atšaukti.</string>
     <string name="browser_delete">Ištrinti</string>

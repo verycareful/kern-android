@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">ዝተሓለዉ ሕዋሳት ኣይተቐየሩን</string>
     <string name="format_text">ጽሑፍ</string>
     <string name="browser_unsupported_type">እዚ ዓይነት ፋይል ኣይድገፍን</string>
-    <string name="browser_open_file">ፋይል ክፈት</string>
     <string name="browser_delete_title">ፋይል ይደምሰስ?</string>
     <string name="browser_delete_body">«%1$s» ካብዚ መሳርሒ ንሓዋሩ ክድምሰስ እዩ። እዚ ክምለስ ኣይክእልን።</string>
     <string name="browser_delete">ደምስስ</string>

@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">celle protette lasciate invariate</string>
     <string name="format_text">Testo</string>
     <string name="browser_unsupported_type">Tipo di file non supportato</string>
-    <string name="browser_open_file">Apri file</string>
     <string name="browser_delete_title">Eliminare il file?</string>
     <string name="browser_delete_body">«%1$s» verrà eliminato definitivamente da questo dispositivo. L\'operazione non può essere annullata.</string>
     <string name="browser_delete">Elimina</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">tsy novana ny sela voaaro</string>
     <string name="format_text">Lahatsoratra</string>
     <string name="browser_unsupported_type">Karazana rakitra tsy tohanana</string>
-    <string name="browser_open_file">Sokafy ny rakitra</string>
     <string name="browser_delete_title">Fafana ve ny rakitra?</string>
     <string name="browser_delete_body">“%1$s” dia ho voafafa mandrakizay amin\'ity fitaovana ity. Tsy azo averina izany.</string>
     <string name="browser_delete">Fafao</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">kaitstud lahtrid jäid muutmata</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Toetamata failitüüp</string>
-    <string name="browser_open_file">Ava fail</string>
     <string name="browser_delete_title">Kas kustutada fail?</string>
     <string name="browser_delete_body">„%1$s“ kustutatakse sellest seadmest jäädavalt. Seda ei saa tagasi võtta.</string>
     <string name="browser_delete">Kustuta</string>

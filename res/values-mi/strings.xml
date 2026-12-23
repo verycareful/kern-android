@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">kāore i hurihia ngā pūtau tiakina</string>
     <string name="format_text">Tuhinga</string>
     <string name="browser_unsupported_type">Momo kōnae kāore e tautokona</string>
-    <string name="browser_open_file">Whakatuwhera kōnae</string>
     <string name="browser_delete_title">Mukua te kōnae?</string>
     <string name="browser_delete_body">Ka mukua tūturu a “%1$s” i tēnei pūrere. Kāore e taea te whakahoki.</string>
     <string name="browser_delete">Muku</string>

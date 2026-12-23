@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">абароненыя ячэйкі не змяняліся</string>
     <string name="format_text">Тэкст</string>
     <string name="browser_unsupported_type">Тып файла не падтрымліваецца</string>
-    <string name="browser_open_file">Адкрыць файл</string>
     <string name="browser_delete_title">Выдаліць файл?</string>
     <string name="browser_delete_body">«%1$s» будзе незваротна выдалены з гэтай прылады. Гэта нельга адрабіць.</string>
     <string name="browser_delete">Выдаліць</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">beveiligde cellen niet gewijzigd</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Bestandstype wordt niet ondersteund</string>
-    <string name="browser_open_file">Bestand openen</string>
     <string name="browser_delete_title">Bestand verwijderen?</string>
     <string name="browser_delete_body">“%1$s” wordt definitief van dit apparaat verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="browser_delete">Verwijderen</string>

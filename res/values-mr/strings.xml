@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">संरक्षित सेल बदलले नाहीत</string>
     <string name="format_text">मजकूर</string>
     <string name="browser_unsupported_type">असमर्थित फाइल प्रकार</string>
-    <string name="browser_open_file">फाइल उघडा</string>
     <string name="browser_delete_title">फाइल हटवायची?</string>
     <string name="browser_delete_body">“%1$s” या डिव्हाइसवरून कायमची हटवली जाईल. हे पूर्ववत करता येणार नाही.</string>
     <string name="browser_delete">हटवा</string>

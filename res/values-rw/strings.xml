@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">utuzu turinzwe ntitwahinduwe</string>
     <string name="format_text">Inyandiko</string>
     <string name="browser_unsupported_type">Ubwoko bwa dosiye ntibushyigikiwe</string>
-    <string name="browser_open_file">Fungura dosiye</string>
     <string name="browser_delete_title">Gusiba dosiye?</string>
     <string name="browser_delete_body">“%1$s” izasibwa burundu kuri iki gikoresho. Ibi ntibishobora gusubirwamo.</string>
     <string name="browser_delete">Siba</string>

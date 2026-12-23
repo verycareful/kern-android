@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">visanduku vilivyolindwa havikubadilishwa</string>
     <string name="format_text">Maandishi</string>
     <string name="browser_unsupported_type">Aina ya faili haitumiki</string>
-    <string name="browser_open_file">Fungua faili</string>
     <string name="browser_delete_title">Ufute faili?</string>
     <string name="browser_delete_body">“%1$s” litafutwa kabisa kwenye kifaa hiki. Hatua hii haiwezi kutenduliwa.</string>
     <string name="browser_delete">Futa</string>

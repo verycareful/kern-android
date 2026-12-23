@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">תאים מוגנים לא שונו</string>
     <string name="format_text">טקסט</string>
     <string name="browser_unsupported_type">סוג קובץ לא נתמך</string>
-    <string name="browser_open_file">פתח קובץ</string>
     <string name="browser_delete_title">למחוק את הקובץ?</string>
     <string name="browser_delete_body">“%1$s” יימחק לצמיתות מהמכשיר הזה. לא ניתן לבטל פעולה זו.</string>
     <string name="browser_delete">מחק</string>

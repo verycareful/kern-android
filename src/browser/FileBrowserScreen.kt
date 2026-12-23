@@ -19,6 +19,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,7 +41,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -76,6 +78,9 @@ import dev.kern.shared.DocumentFormat
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.io.shareFile
 import dev.kern.shared.ui.FileInfoSheet
+import dev.kern.shared.ui.layout.BottomTabs
+import dev.kern.shared.ui.layout.TabAction
+import dev.kern.shared.ui.layout.TabSet
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
@@ -88,11 +93,9 @@ import dev.kern.shared.ui.KernDivider
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.KernSearchField
-import dev.kern.shared.ui.KernSegmented
 import dev.kern.shared.ui.OnDevicePill
 import dev.kern.shared.ui.SectionLabel
 import dev.kern.shared.ui.ScrollingText
-import dev.kern.shared.ui.SegmentItem
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.fileSizeText
 import kotlinx.coroutines.delay
@@ -196,21 +199,23 @@ fun FileBrowserScreen(
         onOpenDocument(doc.format, Uri.encode(Uri.fromFile(File(doc.path)).toString()))
     }
 
+    // The keyboard takes the bottom of the screen for the search field, so the tabs step aside.
+    val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+
     Scaffold(
         modifier = modifier,
         containerColor = KernTheme.colors.bg,
         // Not the camera cutout: the list uses the full width.
         contentWindowInsets = WindowInsets.systemBars,
         snackbarHost = { SnackbarHost(snackbar) },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { pickLauncher.launch(arrayOf("*/*")) },
-                icon = { Icon(KernIcons.Plus, contentDescription = null) },
-                text = { Text(stringResource(R.string.browser_open_file)) },
-                containerColor = KernTheme.colors.accent,
-                contentColor = KernTheme.colors.accentOn,
-                shape = RoundedCornerShape(KernRadius.fab),
-            )
+        bottomBar = {
+            if (vm.hasAccess && !keyboardOpen) {
+                BrowserBottomBar(
+                    view = vm.view,
+                    onSelect = vm::selectView,
+                    onOpen = { pickLauncher.launch(arrayOf("*/*")) },
+                )
+            }
         },
     ) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding)) {
@@ -222,7 +227,6 @@ fun FileBrowserScreen(
             if (!vm.hasAccess) {
                 PermissionGate(onGrant = ::requestAccess, onPickFile = { pickLauncher.launch(arrayOf("*/*")) })
             } else {
-                BrowserTabs(vm.view, vm::selectView)
                 KernSearchField(vm.query, vm::updateQuery, stringResource(R.string.browser_search_hint))
                 if (vm.view == BrowserView.ALL) FilterChipsRow(vm.filter, vm::selectFilter)
 
@@ -320,15 +324,22 @@ private fun BrowserHeader(
     }
 }
 
+/** Recent and All Files at the bottom edge, with Open beside them. */
 @Composable
-private fun BrowserTabs(view: BrowserView, onSelect: (BrowserView) -> Unit) {
-    KernSegmented(
-        items = listOf(SegmentItem(stringResource(R.string.browser_recent)), SegmentItem(stringResource(R.string.browser_all_files))),
-        selectedIndex = if (view == BrowserView.RECENT) 0 else 1,
-        onSelect = { onSelect(if (it == 0) BrowserView.RECENT else BrowserView.ALL) },
-        fillWidth = true,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = KernTheme.density.screenPadding, vertical = 8.dp),
-    )
+private fun BrowserBottomBar(view: BrowserView, onSelect: (BrowserView) -> Unit, onOpen: () -> Unit) {
+    val openLabel = stringResource(R.string.browser_action_open)
+    Column(Modifier.fillMaxWidth().background(KernTheme.colors.bg).navigationBarsPadding()) {
+        KernDivider()
+        BottomTabs(
+            TabSet(
+                labels = listOf(stringResource(R.string.browser_recent), stringResource(R.string.browser_all_files)),
+                selected = if (view == BrowserView.RECENT) 0 else 1,
+                onSelect = { onSelect(if (it == 0) BrowserView.RECENT else BrowserView.ALL) },
+                actions = listOf(TabAction(KernIcons.Folder, openLabel, onOpen)),
+            ),
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        )
+    }
 }
 
 @Composable
@@ -469,7 +480,7 @@ private fun FilesList(
             state = state,
             columns = GridCells.Fixed(2),
             modifier = modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 96.dp),
+            contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -480,7 +491,7 @@ private fun FilesList(
         StayAtTop(docs, { state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0 }) {
             state.requestScrollToItem(0)
         }
-        LazyColumn(modifier = modifier.fillMaxWidth(), state = state, contentPadding = PaddingValues(bottom = 96.dp)) {
+        LazyColumn(modifier = modifier.fillMaxWidth(), state = state, contentPadding = PaddingValues(bottom = 8.dp)) {
             items(docs, key = { it.path }) { doc ->
                 FileRow(doc, isPinned(doc), onOpen, onMore)
                 KernDivider(startIndent = 76.dp)

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">sel yang dilindungi tidak diubah</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Jenis file tidak didukung</string>
-    <string name="browser_open_file">Buka file</string>
     <string name="browser_delete_title">Hapus file?</string>
     <string name="browser_delete_body">“%1$s” akan dihapus permanen dari perangkat ini. Tindakan ini tidak dapat diurungkan.</string>
     <string name="browser_delete">Hapus</string>

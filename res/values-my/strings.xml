@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ကာကွယ်ထားသော ဆဲလ်များကို မပြောင်းခဲ့ပါ</string>
     <string name="format_text">စာသား</string>
     <string name="browser_unsupported_type">မပံ့ပိုးသော ဖိုင်အမျိုးအစား</string>
-    <string name="browser_open_file">ဖိုင်ဖွင့်ရန်</string>
     <string name="browser_delete_title">ဖိုင်ကို ဖျက်မလား။</string>
     <string name="browser_delete_body">“%1$s” ကို ဤစက်မှ အပြီးအပိုင် ဖျက်မည်။ ဤလုပ်ဆောင်ချက်ကို နောက်ပြန်လှန်၍ မရပါ။</string>
     <string name="browser_delete">ဖျက်ပါ</string>

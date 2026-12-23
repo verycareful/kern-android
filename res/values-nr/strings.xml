@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">amaseli avikelweko akhange atjhentjhwe</string>
     <string name="format_text">Umbhalo</string>
     <string name="browser_unsupported_type">Uhlobo lwefayili olungasekelwako</string>
-    <string name="browser_open_file">Vula ifayili</string>
     <string name="browser_delete_title">Sula ifayili?</string>
     <string name="browser_delete_body">“%1$s” izosulwa ngokungapheliko kufoyini le. Lokhu akukhoni ukubuyiselwa.</string>
     <string name="browser_delete">Sula</string>

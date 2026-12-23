@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">ba a canza sel masu kariya ba</string>
     <string name="format_text">Rubutu</string>
     <string name="browser_unsupported_type">Ba a goyi bayan irin wannan fayil ba</string>
-    <string name="browser_open_file">Buɗe fayil</string>
     <string name="browser_delete_title">A goge fayil?</string>
     <string name="browser_delete_body">Za a goge “%1$s” daga wannan na\'ura har abada. Ba za a iya warware wannan ba.</string>
     <string name="browser_delete">Goge</string>

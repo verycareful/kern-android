@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">защитените клетки не са променени</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Неподдържан тип файл</string>
-    <string name="browser_open_file">Отвори файл</string>
     <string name="browser_delete_title">Да се изтрие ли файлът?</string>
     <string name="browser_delete_body">„%1$s“ ще бъде изтрит за постоянно от това устройство. Това не може да се отмени.</string>
     <string name="browser_delete">Изтрий</string>

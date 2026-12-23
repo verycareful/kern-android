@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ไม่ได้เปลี่ยนเซลล์ที่ได้รับการป้องกัน</string>
     <string name="format_text">ข้อความ</string>
     <string name="browser_unsupported_type">ไม่รองรับไฟล์ประเภทนี้</string>
-    <string name="browser_open_file">เปิดไฟล์</string>
     <string name="browser_delete_title">ลบไฟล์หรือไม่</string>
     <string name="browser_delete_body">“%1$s” จะถูกลบออกจากอุปกรณ์นี้อย่างถาวร ไม่สามารถยกเลิกได้</string>
     <string name="browser_delete">ลบ</string>

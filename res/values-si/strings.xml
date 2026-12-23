@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">ආරක්ෂිත කොටු වෙනස් නොකළේය</string>
     <string name="format_text">පෙළ</string>
     <string name="browser_unsupported_type">සහාය නොදක්වන ගොනු වර්ගයක්</string>
-    <string name="browser_open_file">ගොනුව විවෘත කරන්න</string>
     <string name="browser_delete_title">ගොනුව මකන්නද?</string>
     <string name="browser_delete_body">“%1$s” මෙම උපාංගයෙන් ස්ථිරවම මැකෙනු ඇත. මෙය ආපසු හැරවිය නොහැක.</string>
     <string name="browser_delete">මකන්න</string>

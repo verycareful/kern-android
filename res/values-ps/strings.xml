@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">خوندي حجرې بدلې نه شوې</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">ناملاتړل شوی د فایل ډول</string>
-    <string name="browser_open_file">فایل خلاصول</string>
     <string name="browser_delete_title">فایل ړنګول؟</string>
     <string name="browser_delete_body">«%1$s» به د تل لپاره له دې وسیلې ړنګ شي. دا نه شي بېرته کېدای.</string>
     <string name="browser_delete">ړنګول</string>

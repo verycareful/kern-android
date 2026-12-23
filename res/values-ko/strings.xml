@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">보호된 셀은 바꾸지 않음</string>
     <string name="format_text">텍스트</string>
     <string name="browser_unsupported_type">지원하지 않는 파일 형식</string>
-    <string name="browser_open_file">파일 열기</string>
     <string name="browser_delete_title">파일을 삭제할까요?</string>
     <string name="browser_delete_body">“%1$s” 파일이 이 기기에서 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</string>
     <string name="browser_delete">삭제</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">sel yang dilindungi tidak diubah</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Jenis fail tidak disokong</string>
-    <string name="browser_open_file">Buka fail</string>
     <string name="browser_delete_title">Padam fail?</string>
     <string name="browser_delete_body">“%1$s” akan dipadam secara kekal daripada peranti ini. Ini tidak boleh dibuat asal.</string>
     <string name="browser_delete">Padam</string>

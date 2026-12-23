@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">korumalı hücreler değiştirilmedi</string>
     <string name="format_text">Metin</string>
     <string name="browser_unsupported_type">Desteklenmeyen dosya türü</string>
-    <string name="browser_open_file">Dosya aç</string>
     <string name="browser_delete_title">Dosya silinsin mi?</string>
     <string name="browser_delete_body">“%1$s” bu cihazdan kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
     <string name="browser_delete">Sil</string>

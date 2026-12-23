@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">iiseli ezikhuselweyo azitshintshwanga</string>
     <string name="format_text">Isicatshulwa</string>
     <string name="browser_unsupported_type">Uhlobo lwefayile olungaxhaswanga</string>
-    <string name="browser_open_file">Vula ifayile</string>
     <string name="browser_delete_title">Cima ifayile?</string>
     <string name="browser_delete_body">“%1$s” iya kucinywa ngonaphakade kweso sixhobo. Oku akunakubuyiselwa.</string>
     <string name="browser_delete">Cima</string>

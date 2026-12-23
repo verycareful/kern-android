@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">skyddade celler lämnades oförändrade</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Filtypen stöds inte</string>
-    <string name="browser_open_file">Öppna fil</string>
     <string name="browser_delete_title">Radera filen?</string>
     <string name="browser_delete_body">”%1$s” raderas permanent från den här enheten. Det går inte att ångra.</string>
     <string name="browser_delete">Radera</string>

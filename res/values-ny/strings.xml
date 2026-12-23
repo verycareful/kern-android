@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">maselo otetezedwa sanasinthidwe</string>
     <string name="format_text">Mawu</string>
     <string name="browser_unsupported_type">Mtundu wa fayilo wosathandizidwa</string>
-    <string name="browser_open_file">Tsegulani fayilo</string>
     <string name="browser_delete_title">Kodi mufufute fayilo?</string>
     <string name="browser_delete_body">“%1$s” idzafufutidwa kwamuyaya pa chipangizo ichi. Izi sizingabwezedwe.</string>
     <string name="browser_delete">Fufutani</string>

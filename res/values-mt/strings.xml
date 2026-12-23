@@ -174,7 +174,6 @@
     <string name="word_find_skipped_protected">iċ-ċelloli protetti ma nbidlux</string>
     <string name="format_text">Test</string>
     <string name="browser_unsupported_type">Tip ta\' fajl mhux sostnut</string>
-    <string name="browser_open_file">Iftaħ fajl</string>
     <string name="browser_delete_title">Ħassar il-fajl?</string>
     <string name="browser_delete_body">“%1$s” se jitħassar għalkollox minn dan l-apparat. Dan ma jistax jiġi annullat.</string>
     <string name="browser_delete">Ħassar</string>

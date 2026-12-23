@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">chráněné buňky zůstaly beze změny</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Nepodporovaný typ souboru</string>
-    <string name="browser_open_file">Otevřít soubor</string>
     <string name="browser_delete_title">Smazat soubor?</string>
     <string name="browser_delete_body">„%1$s“ bude z tohoto zařízení trvale smazán. Tuto akci nelze vrátit zpět.</string>
     <string name="browser_delete">Smazat</string>

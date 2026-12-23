@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ក្រឡាដែលបានការពារមិនត្រូវបានផ្លាស់ប្ដូរទេ</string>
     <string name="format_text">អត្ថបទ</string>
     <string name="browser_unsupported_type">ប្រភេទឯកសារមិនត្រូវបានគាំទ្រ</string>
-    <string name="browser_open_file">បើកឯកសារ</string>
     <string name="browser_delete_title">លុបឯកសារ?</string>
     <string name="browser_delete_body">«%1$s» នឹងត្រូវលុបជាអចិន្ត្រៃយ៍ពីឧបករណ៍នេះ។ មិនអាចធ្វើវិញបានទេ។</string>
     <string name="browser_delete">លុប</string>

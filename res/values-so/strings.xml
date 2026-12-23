@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">unugyada la ilaaliyay lama beddelin</string>
     <string name="format_text">Qoraal</string>
     <string name="browser_unsupported_type">Nooc fayl oo aan la taageerin</string>
-    <string name="browser_open_file">Fur fayl</string>
     <string name="browser_delete_title">Ma tirtiraysaa faylka?</string>
     <string name="browser_delete_body">“%1$s” waa la tirtiri doonaa si joogto ah qalabkan. Tan lama soo celin karo.</string>
     <string name="browser_delete">Tirtir</string>

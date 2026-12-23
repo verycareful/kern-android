@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">రక్షిత సెల్‌లు మార్చబడలేదు</string>
     <string name="format_text">వచనం</string>
     <string name="browser_unsupported_type">మద్దతు లేని ఫైల్ రకం</string>
-    <string name="browser_open_file">ఫైల్ తెరువు</string>
     <string name="browser_delete_title">ఫైల్‌ను తొలగించాలా?</string>
     <string name="browser_delete_body">“%1$s” ఈ పరికరం నుండి శాశ్వతంగా తొలగించబడుతుంది. దీన్ని రద్దు చేయలేరు.</string>
     <string name="browser_delete">తొలగించు</string>

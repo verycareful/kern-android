@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">保護されたセルは変更されていません</string>
     <string name="format_text">テキスト</string>
     <string name="browser_unsupported_type">サポートされていないファイル形式です</string>
-    <string name="browser_open_file">ファイルを開く</string>
     <string name="browser_delete_title">ファイルを削除しますか？</string>
     <string name="browser_delete_body">「%1$s」はこの端末から完全に削除されます。元に戻すことはできません。</string>
     <string name="browser_delete">削除</string>

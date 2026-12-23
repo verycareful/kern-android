@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">hindi binago ang mga protektadong cell</string>
     <string name="format_text">Teksto</string>
     <string name="browser_unsupported_type">Hindi sinusuportahang uri ng file</string>
-    <string name="browser_open_file">Magbukas ng file</string>
     <string name="browser_delete_title">Burahin ang file?</string>
     <string name="browser_delete_body">Permanenteng buburahin ang “%1$s” sa device na ito. Hindi ito maaaring bawiin.</string>
     <string name="browser_delete">Burahin</string>

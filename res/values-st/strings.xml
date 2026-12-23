@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">lisele tse sirelelitsoeng ha lia fetoloa</string>
     <string name="format_text">Mongolo</string>
     <string name="browser_unsupported_type">Mofuta oa faele o sa tšehetsoeng</string>
-    <string name="browser_open_file">Bula faele</string>
     <string name="browser_delete_title">Hlakola faele?</string>
     <string name="browser_delete_body">“%1$s” e tla hlakolloa ka ho sa feleng sesebelisoeng sena. Sena se ke ke sa khutlisoa.</string>
     <string name="browser_delete">Hlakola</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">protected el cells a diak lomuklatk</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Unsupported a file type</string>
-    <string name="browser_open_file">Open a file</string>
     <string name="browser_delete_title">Delete a file?</string>
     <string name="browser_delete_body">“%1$s” a mo delete el diak el mo er ngii er tia a phone. Ng diak el kmal el mo undo.</string>
     <string name="browser_delete">Delete</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">beskermde selle onveranderd gelaat</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Lêertipe word nie ondersteun nie</string>
-    <string name="browser_open_file">Maak lêer oop</string>
     <string name="browser_delete_title">Skrap lêer?</string>
     <string name="browser_delete_body">“%1$s” sal permanent van hierdie toestel geskrap word. Dit kan nie ongedaan gemaak word nie.</string>
     <string name="browser_delete">Skrap</string>

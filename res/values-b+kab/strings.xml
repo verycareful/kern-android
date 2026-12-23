@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">tixxamin yettwaḥerzen ur ttubeddlent ara</string>
     <string name="format_text">Aḍris</string>
     <string name="browser_unsupported_type">Anaw n ufaylu ur yettwasefrek ara</string>
-    <string name="browser_open_file">Ldi afaylu</string>
     <string name="browser_delete_title">Kkes afaylu?</string>
     <string name="browser_delete_body">«%1$s» ad yettwakkes i lebda seg tiliɣri-agi. Ayagi ur izmir ara ad yettwarr-d.</string>
     <string name="browser_delete">Kkes</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">cell ko rej kōjparok rejjañin oktak</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Type in faelo ejjab kōjerbal</string>
-    <string name="browser_open_file">Kōpooļ faelo</string>
     <string name="browser_delete_title">Delit faelo?</string>
     <string name="browser_delete_body">“%1$s” enaaj delit aolep jen devais in. Ejjab maron kōmmane bar.</string>
     <string name="browser_delete">Delit</string>

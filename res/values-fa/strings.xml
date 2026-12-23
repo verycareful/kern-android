@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">سلول‌های محافظت‌شده بدون تغییر ماندند</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">نوع فایل پشتیبانی نمی‌شود</string>
-    <string name="browser_open_file">باز کردن فایل</string>
     <string name="browser_delete_title">فایل حذف شود؟</string>
     <string name="browser_delete_body">«%1$s» برای همیشه از این دستگاه حذف می‌شود. این کار قابل بازگشت نیست.</string>
     <string name="browser_delete">حذف</string>

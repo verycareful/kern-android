@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">ҳимояланган катаклар ўзгартирилмади</string>
     <string name="format_text">Матн</string>
     <string name="browser_unsupported_type">Қўллаб-қувватланмайдиган файл тури</string>
-    <string name="browser_open_file">Файлни очиш</string>
     <string name="browser_delete_title">Файл ўчирилсинми?</string>
     <string name="browser_delete_body">«%1$s» бу қурилмадан бутунлай ўчирилади. Буни бекор қилиб бўлмайди.</string>
     <string name="browser_delete">Ўчириш</string>

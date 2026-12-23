@@ -168,7 +168,6 @@
     <string name="word_find_skipped_protected">chronione komórki pozostały bez zmian</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Nieobsługiwany typ pliku</string>
-    <string name="browser_open_file">Otwórz plik</string>
     <string name="browser_delete_title">Usunąć plik?</string>
     <string name="browser_delete_body">„%1$s” zostanie trwale usunięty z tego urządzenia. Tej operacji nie można cofnąć.</string>
     <string name="browser_delete">Usuń</string>

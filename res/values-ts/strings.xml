@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">tisele leti sirheleriweke a ti cinciwanga</string>
     <string name="format_text">Matsalwa</string>
     <string name="browser_unsupported_type">Ndlela ya fayili leyi nga seketeriwiki</string>
-    <string name="browser_open_file">Pfula fayili</string>
     <string name="browser_delete_title">Susa fayili?</string>
     <string name="browser_delete_body">“%1$s” yi ta susiwa hi laha ku nga heriki eka foni leyi. Leswi a swi nge tlheriseki.</string>
     <string name="browser_delete">Susa</string>

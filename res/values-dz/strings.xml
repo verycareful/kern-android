@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">སྲུང་སྐྱོབ་འབད་ཡོད་པའི་སྒྲོམ་ཚུ་སོར་མ་འབད་བར་བཞག་ཡོད</string>
     <string name="format_text">ཡིག་ཚགས</string>
     <string name="browser_unsupported_type">ཡིག་ཆའི་དབྱེ་བ་ལུ་རྒྱབ་སྐྱོར་མེད།</string>
-    <string name="browser_open_file">ཡིག་ཆ་ཁ་ཕྱེ</string>
     <string name="browser_delete_title">ཡིག་ཆ་བསུབ་ནི་ཨིན་ན།</string>
     <string name="browser_delete_body">“%1$s” ཡོ་ཆས་འདི་ལས་ཐེར་འཁྱོལ་དུ་བསུབ་འགྱོ་ནི་ཨིན། འདི་ཕྱིར་སློག་མི་ཚུགས།</string>
     <string name="browser_delete">བསུབ</string>

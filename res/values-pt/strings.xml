@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">as células protegidas não foram alteradas</string>
     <string name="format_text">Texto</string>
     <string name="browser_unsupported_type">Tipo de arquivo não suportado</string>
-    <string name="browser_open_file">Abrir arquivo</string>
     <string name="browser_delete_title">Excluir arquivo?</string>
     <string name="browser_delete_body">“%1$s” será excluído permanentemente deste dispositivo. Não é possível desfazer.</string>
     <string name="browser_delete">Excluir</string>

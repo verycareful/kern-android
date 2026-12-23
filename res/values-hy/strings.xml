@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">պաշտպանված բջիջները չեն փոխվել</string>
     <string name="format_text">Տեքստ</string>
     <string name="browser_unsupported_type">Չաջակցվող ֆայլի տեսակ</string>
-    <string name="browser_open_file">Բացել ֆայլ</string>
     <string name="browser_delete_title">Ջնջե՞լ ֆայլը։</string>
     <string name="browser_delete_body">«%1$s»-ը վերջնականապես կջնջվի այս սարքից։ Սա հնարավոր չէ հետարկել։</string>
     <string name="browser_delete">Ջնջել</string>

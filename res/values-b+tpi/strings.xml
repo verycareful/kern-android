@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">ol sel i gat banis i stap olsem bipo</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Kain fail i no gat sapot</string>
-    <string name="browser_open_file">Opim fail</string>
     <string name="browser_delete_title">Rausim fail?</string>
     <string name="browser_delete_body">“%1$s” bai i go lus olgeta long dispela fon. Yu no inap long bekim.</string>
     <string name="browser_delete">Rausim</string>

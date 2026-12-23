@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">zaštićene ćelije ostale su nepromijenjene</string>
     <string name="format_text">Tekst</string>
     <string name="browser_unsupported_type">Nepodržana vrsta datoteke</string>
-    <string name="browser_open_file">Otvori datoteku</string>
     <string name="browser_delete_title">Obrisati datoteku?</string>
     <string name="browser_delete_body">„%1$s“ biće trajno obrisana s ovog uređaja. To se ne može poništiti.</string>
     <string name="browser_delete">Obriši</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">e leʻi suia sela puipuia</string>
     <string name="format_text">Tusitusiga</string>
     <string name="browser_unsupported_type">Ituaiga faila e lē lagolagoina</string>
-    <string name="browser_open_file">Tatala le faila</string>
     <string name="browser_delete_title">Soloia le faila?</string>
     <string name="browser_delete_body">“%1$s” o le a soloia faavavau mai lenei masini. E lē mafai ona toe faafoʻi lenei mea.</string>
     <string name="browser_delete">Soloia</string>

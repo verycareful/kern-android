@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">les cel·les protegides no s\'han canviat</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Tipus de fitxer no compatible</string>
-    <string name="browser_open_file">Obre un fitxer</string>
     <string name="browser_delete_title">Vols esborrar el fitxer?</string>
     <string name="browser_delete_body">«%1$s» s\'esborrarà de manera permanent d\'aquest dispositiu. Això no es pot desfer.</string>
     <string name="browser_delete">Esborra</string>

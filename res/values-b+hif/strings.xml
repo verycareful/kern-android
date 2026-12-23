@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">protected cell ke nai badla gais</string>
     <string name="format_text">Text</string>
     <string name="browser_unsupported_type">Ye file type nai chalta</string>
-    <string name="browser_open_file">File kholo</string>
     <string name="browser_delete_title">File mitao?</string>
     <string name="browser_delete_body">“%1$s” is device se hamesha ke liye mita diya jaayega. Ye wapas nai ho sakta.</string>
     <string name="browser_delete">Mitao</string>

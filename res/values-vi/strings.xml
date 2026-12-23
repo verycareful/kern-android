@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">giữ nguyên các ô được bảo vệ</string>
     <string name="format_text">Văn bản</string>
     <string name="browser_unsupported_type">Loại tệp không được hỗ trợ</string>
-    <string name="browser_open_file">Mở tệp</string>
     <string name="browser_delete_title">Xóa tệp?</string>
     <string name="browser_delete_body">“%1$s” sẽ bị xóa vĩnh viễn khỏi thiết bị này. Không thể hoàn tác thao tác này.</string>
     <string name="browser_delete">Xóa</string>

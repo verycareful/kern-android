@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">suojatut solut jätettiin ennalleen</string>
     <string name="format_text">Teksti</string>
     <string name="browser_unsupported_type">Tiedostotyyppiä ei tueta</string>
-    <string name="browser_open_file">Avaa tiedosto</string>
     <string name="browser_delete_title">Poistetaanko tiedosto?</string>
     <string name="browser_delete_body">”%1$s” poistetaan pysyvästi tästä laitteesta. Tätä ei voi kumota.</string>
     <string name="browser_delete">Poista</string>

@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">a sela puipuia ne seki suia</string>
     <string name="format_text">Tusi</string>
     <string name="browser_unsupported_type">Te tulaga o te faila e se lagolagoina</string>
-    <string name="browser_open_file">Tatala se faila</string>
     <string name="browser_delete_title">Tape te faila?</string>
     <string name="browser_delete_body">“%1$s” e tape tumau mai te telefoni tenei. E se mafai o fakafoki tenei.</string>
     <string name="browser_delete">Tape</string>

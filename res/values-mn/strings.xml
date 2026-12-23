@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">хамгаалагдсан нүдийг өөрчлөөгүй</string>
     <string name="format_text">Текст</string>
     <string name="browser_unsupported_type">Дэмжигдээгүй файлын төрөл</string>
-    <string name="browser_open_file">Файл нээх</string>
     <string name="browser_delete_title">Файлыг устгах уу?</string>
     <string name="browser_delete_body">“%1$s” энэ төхөөрөмжөөс бүр мөсөн устгагдана. Үүнийг буцааж болохгүй.</string>
     <string name="browser_delete">Устгах</string>

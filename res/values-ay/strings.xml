@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">jark\'aqat celdanakax kikpakiw jaytata</string>
     <string name="format_text">Qillqata</string>
     <string name="browser_unsupported_type">Jan yanapt\'ata archivo laya</string>
-    <string name="browser_open_file">Archivo jist\'araña</string>
     <string name="browser_delete_title">¿Archivo chhaqtayañati?</string>
     <string name="browser_delete_body">«%1$s» ukax aka aparatot wiñayataki chhaqtayatäniwa. Ukax janiw kutt\'ayasispati.</string>
     <string name="browser_delete">Chhaqtayaña</string>

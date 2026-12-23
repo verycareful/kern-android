@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">naʻe ʻikai liliu ʻa e ngaahi sela maluʻi</string>
     <string name="format_text">Tohi</string>
     <string name="browser_unsupported_type">Ko e anga ʻo e faile ʻoku ʻikai poupouʻi</string>
-    <string name="browser_open_file">Fakaava ha faile</string>
     <string name="browser_delete_title">Toʻo ʻa e faile?</string>
     <string name="browser_delete_body">ʻE toʻo ʻa e “%1$s” ʻo taʻengata mei he telefoni ni. ʻE ʻikai lava ʻo fakafoki ʻeni.</string>
     <string name="browser_delete">Toʻo</string>

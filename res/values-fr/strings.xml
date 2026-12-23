@@ -162,7 +162,6 @@
     <string name="word_find_skipped_protected">cellules protégées laissées telles quelles</string>
     <string name="format_text">Texte</string>
     <string name="browser_unsupported_type">Type de fichier non pris en charge</string>
-    <string name="browser_open_file">Ouvrir un fichier</string>
     <string name="browser_delete_title">Supprimer le fichier ?</string>
     <string name="browser_delete_body">« %1$s » sera définitivement supprimé de cet appareil. Cette action est irréversible.</string>
     <string name="browser_delete">Supprimer</string>

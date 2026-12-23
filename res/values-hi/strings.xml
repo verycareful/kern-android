@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">सुरक्षित सेल नहीं बदले गए</string>
     <string name="format_text">टेक्स्ट</string>
     <string name="browser_unsupported_type">असमर्थित फ़ाइल प्रकार</string>
-    <string name="browser_open_file">फ़ाइल खोलें</string>
     <string name="browser_delete_title">फ़ाइल मिटाएँ?</string>
     <string name="browser_delete_body">“%1$s” इस डिवाइस से हमेशा के लिए मिटा दी जाएगी। इसे वापस नहीं लाया जा सकता।</string>
     <string name="browser_delete">मिटाएँ</string>

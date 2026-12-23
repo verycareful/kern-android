@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">محفوظ خانے تبدیل نہیں کیے گئے</string>
     <string name="format_text">متن</string>
     <string name="browser_unsupported_type">غیر معاون فائل کی قسم</string>
-    <string name="browser_open_file">فائل کھولیں</string>
     <string name="browser_delete_title">فائل حذف کریں؟</string>
     <string name="browser_delete_body">“%1$s” اس آلے سے ہمیشہ کے لیے حذف ہو جائے گی۔ اسے واپس نہیں لایا جا سکتا۔</string>
     <string name="browser_delete">حذف کریں</string>

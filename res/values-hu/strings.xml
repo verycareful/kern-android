@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">a védett cellák változatlanok maradtak</string>
     <string name="format_text">Szöveg</string>
     <string name="browser_unsupported_type">Nem támogatott fájltípus</string>
-    <string name="browser_open_file">Fájl megnyitása</string>
     <string name="browser_delete_title">Törli a fájlt?</string>
     <string name="browser_delete_body">A(z) „%1$s” véglegesen törlődik erről az eszközről. Ez nem vonható vissza.</string>
     <string name="browser_delete">Törlés</string>

@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">τα προστατευμένα κελιά έμειναν αμετάβλητα</string>
     <string name="format_text">Κείμενο</string>
     <string name="browser_unsupported_type">Μη υποστηριζόμενος τύπος αρχείου</string>
-    <string name="browser_open_file">Άνοιγμα αρχείου</string>
     <string name="browser_delete_title">Διαγραφή αρχείου;</string>
     <string name="browser_delete_body">Το «%1$s» θα διαγραφεί οριστικά από αυτή τη συσκευή. Αυτό δεν μπορεί να αναιρεθεί.</string>
     <string name="browser_delete">Διαγραφή</string>

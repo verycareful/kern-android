@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">cellule nins sẽn gũbga pa toeeme</string>
     <string name="format_text">Texte</string>
     <string name="browser_unsupported_type">Gãnga sẽn kɩt pa tõe n tũ ye</string>
-    <string name="browser_open_file">Peeg gãnga</string>
     <string name="browser_delete_title">Yiis gãnga bɩ?</string>
     <string name="browser_delete_body">\"%1$s\" na yiis telefon kãng pʋgẽ fãa-fãa. B pa tõe n loog-a ye.</string>
     <string name="browser_delete">Yiis</string>

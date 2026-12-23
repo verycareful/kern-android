@@ -156,7 +156,6 @@
     <string name="word_find_skipped_protected">பாதுகாக்கப்பட்ட கலங்கள் மாற்றப்படவில்லை</string>
     <string name="format_text">உரை</string>
     <string name="browser_unsupported_type">ஆதரிக்கப்படாத கோப்பு வகை</string>
-    <string name="browser_open_file">கோப்பைத் திற</string>
     <string name="browser_delete_title">கோப்பை நீக்கவா?</string>
     <string name="browser_delete_body">“%1$s” இந்தச் சாதனத்திலிருந்து நிரந்தரமாக நீக்கப்படும். இதைச் செயல்தவிர்க்க முடியாது.</string>
     <string name="browser_delete">நீக்கு</string>

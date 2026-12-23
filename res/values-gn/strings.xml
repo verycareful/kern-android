@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">celda oñeñangarekóva noñemoambuéi</string>
     <string name="format_text">Moñe\'ẽrã</string>
     <string name="browser_unsupported_type">Marandurenda mba\'eichagua ndojepytasóiva</string>
-    <string name="browser_open_file">Embojuruja marandurenda</string>
     <string name="browser_delete_title">Emboguete marandurenda?</string>
     <string name="browser_delete_body">«%1$s» oñemboguete tapiaite ko aparatogui. Ndaikatúi ojejapojey.</string>
     <string name="browser_delete">Mboguete</string>

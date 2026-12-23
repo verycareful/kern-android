@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">sel sing direksa ora diowahi</string>
     <string name="format_text">Teks</string>
     <string name="browser_unsupported_type">Jinis berkas ora didhukung</string>
-    <string name="browser_open_file">Bukak berkas</string>
     <string name="browser_delete_title">Busak berkas?</string>
     <string name="browser_delete_body">“%1$s” bakal dibusak saka perangkat iki kanthi permanen. Iki ora bisa dibatalake.</string>
     <string name="browser_delete">Busak</string>

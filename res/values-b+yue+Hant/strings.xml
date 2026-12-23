@@ -150,7 +150,6 @@
     <string name="word_find_skipped_protected">受保護嘅儲存格冇改到</string>
     <string name="format_text">文字</string>
     <string name="browser_unsupported_type">唔支援嘅檔案類型</string>
-    <string name="browser_open_file">打開檔案</string>
     <string name="browser_delete_title">刪除檔案？</string>
     <string name="browser_delete_body">「%1$s」會從呢部裝置永久刪除。呢個動作冇得還原。</string>
     <string name="browser_delete">刪除</string>
