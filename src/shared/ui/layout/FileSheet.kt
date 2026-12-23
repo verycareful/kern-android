@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 /**
  * The sheet behind a file's name: Save As, Share a Copy and File Info. Save As works on an
  * unchanged file too. Sharing hands over the saved file, so the row says when edits are not in
- * it. A screen with no [uri] has no file to share or describe.
+ * it. A screen with no [uri] has no file to share or describe. [more] are the file's own rows.
  */
 @Composable
 fun FileSheet(
@@ -42,6 +42,7 @@ fun FileSheet(
     onSaveAs: () -> Unit,
     onShare: (Uri) -> Unit,
     onDismiss: () -> Unit,
+    more: List<SheetItem> = emptyList(),
 ) {
     var showingInfo by rememberSaveable { mutableStateOf(false) }
     if (showingInfo && uri != null) {
@@ -70,7 +71,7 @@ fun FileSheet(
                 uri?.let { { showingInfo = true } },
                 sublabel = stringResource(R.string.file_info_hint),
             ),
-        ),
+        ) + more.map { item -> item.copy(action = item.action?.let { action -> { onDismiss(); action() } }) },
     )
 }
 
@@ -91,6 +92,7 @@ fun rememberFileActions(
     exportFileName: String,
     onSave: (onResult: (Boolean, UiText?) -> Unit) -> Unit,
     onExportToUri: (Uri, onResult: (Boolean, UiText?) -> Unit) -> Unit,
+    more: List<SheetItem> = emptyList(),
 ): FileActions {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -118,6 +120,7 @@ fun rememberFileActions(
             onSaveAs = { saveAs.launch(exportFileName) },
             onShare = { if (!shareFile(context, it, exportMimeType)) scope.launch { snackbar.showSnackbar(shareFailedText) } },
             onDismiss = { sheetOpen = false },
+            more = more,
         )
     }
 

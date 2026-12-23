@@ -141,7 +141,7 @@ internal fun NoteTapLayer(vm: PdfEditorViewModel, page: Int, modifier: Modifier 
 internal fun touchReachPx(): Float = with(LocalDensity.current) { TouchReach.toPx() }
 
 /**
- * The bar at the foot of the page while an annotation is chosen: what it is, the text of a note,
+ * The row above the tools while an annotation is chosen: what it is, the text of a note,
  * and only what can be done to it. What cannot be done is said, not offered.
  */
 @Composable
@@ -152,10 +152,8 @@ internal fun SelectionBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier)
     val colors = KernTheme.colors
     Column(
         modifier
-            .padding(12.dp)
-            .clip(RoundedCornerShape(KernRadius.field))
+            .fillMaxWidth()
             .background(colors.surface)
-            .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.field))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

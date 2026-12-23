@@ -582,10 +582,14 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      * annotation there, if there is one; otherwise drops the selection and follows a link there, if
      * there is one. [slop] is how far, in page widths, a touch may miss a thin annotation.
      * A link out of the document is only offered, never opened, until the user confirms.
+     * [onNothing] runs for a tap that found nothing and had nothing chosen to put down.
      */
-    fun tapPage(page: Int, point: PagePoint, pageAspect: Float, slop: Float) {
+    fun tapPage(page: Int, point: PagePoint, pageAspect: Float, slop: Float, onNothing: () -> Unit = {}) {
         val layer = textLayer
-        if (layer == null) return
+        if (layer == null) {
+            onNothing()
+            return
+        }
         val revision = textRevision
         viewModelScope.launch {
             val touched = AnnotationSelectionModel.hit(annotationsOf(page), point, pageAspect, slop)
@@ -593,6 +597,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 select(SelectedAnnotation(page, touched))
                 return@launch
             }
+            val wasChosen = selectedAnnotation != null
             deselect()
             val links = linkCache[page] ?: try {
                 layer.links(page)
@@ -604,7 +609,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             when (val link = links.at(point)) {
                 is PdfLink.External -> if (ExternalLinks.isOpenable(link.uri)) pendingLink = link.uri
                 is PdfLink.GoTo -> if (link.page in 0 until pageCount) linkTargetPage = link.page
-                null -> Unit
+                // A tap that put a chosen mark down was for the mark.
+                null -> if (!wasChosen) onNothing()
             }
         }
     }

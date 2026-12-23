@@ -55,6 +55,7 @@ class GridEditorDirectionTest {
                 KernTheme {
                     GridEditorScreen(
                         title = "grid",
+                        file = null,
                         dirty = false,
                         loading = false,
                         error = null,

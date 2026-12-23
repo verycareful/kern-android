@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.semantics.Role
@@ -46,11 +47,17 @@ import dev.kern.R
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.shared.ui.DocumentGeometry
 import dev.kern.shared.ui.KernBottomSheet
+import dev.kern.shared.ui.KernIconButton
+import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.ScrollingText
 
 /** A button beside the tabs, such as Create and Open in the file list. */
 data class TabAction(val icon: ImageVector, val label: String, val onClick: () -> Unit)
+
+/** Where the reader is in a file, at the bottom edge: sheets by name, or pages and chapters by number. */
+sealed interface FileTabs
 
 /**
  * The tabs of a screen: [labels] with the [selected] one marked, and the [actions] beside them.
@@ -63,7 +70,27 @@ data class TabSet(
     val onSelect: (Int) -> Unit,
     val actions: List<TabAction> = emptyList(),
     val listLabel: String? = null,
-)
+) : FileTabs
+
+/**
+ * The pages or chapters of a file, stepped through one at a time. [counter] says which of
+ * [count] is shown, [index] counting from 0, and a tap on it runs [onGoTo]. [contents] lists
+ * them all, where they have names. [rightToLeft] is for a book whose pages turn that way;
+ * null leaves the arrows the way the app reads.
+ */
+data class Pager(
+    val counter: String,
+    val index: Int,
+    val count: Int,
+    val hue: Color,
+    val previousLabel: String,
+    val nextLabel: String,
+    val goToLabel: String,
+    val onStep: (Int) -> Unit,
+    val onGoTo: () -> Unit,
+    val contents: TabAction? = null,
+    val rightToLeft: Boolean? = null,
+) : FileTabs
 
 private enum class TabSlot { PROBE, ROW }
 
@@ -72,7 +99,65 @@ private enum class TabSlot { PROBE, ROW }
  * actions show their labels where there is room and their icons alone where there is not.
  */
 @Composable
-fun BottomTabs(tabs: TabSet, modifier: Modifier = Modifier, vertical: Boolean = false) {
+fun BottomTabs(tabs: FileTabs, modifier: Modifier = Modifier, vertical: Boolean = false) {
+    when (tabs) {
+        is TabSet -> NamedTabs(tabs, modifier, vertical)
+        is Pager -> {
+            val rightToLeft = tabs.rightToLeft
+            val pager = @Composable { PagerTabs(tabs, modifier, vertical) }
+            if (rightToLeft == null) pager() else DocumentGeometry(rightToLeft, pager)
+        }
+    }
+}
+
+/** The arrows and counter of a [Pager], in a row or [vertical] for the strip. */
+@Composable
+private fun PagerTabs(pager: Pager, modifier: Modifier, vertical: Boolean) {
+    val previous = @Composable {
+        KernIconButton(KernIcons.ChevronLeft, pager.previousLabel, { pager.onStep(pager.index - 1) }, enabled = pager.index > 0)
+    }
+    val next = @Composable {
+        KernIconButton(KernIcons.Chevron, pager.nextLabel, { pager.onStep(pager.index + 1) }, enabled = pager.index < pager.count - 1)
+    }
+    val contents = @Composable {
+        pager.contents?.let { KernIconButton(it.icon, it.label, it.onClick, tint = pager.hue) }
+    }
+    val counter = @Composable { text: String ->
+        Box(
+            Modifier
+                .clip(RoundedCornerShape(KernRadius.field))
+                .clickable(enabled = pager.count > 0, onClickLabel = pager.goToLabel, role = Role.Button, onClick = pager.onGoTo)
+                .heightIn(min = 42.dp)
+                .widthIn(min = 56.dp)
+                .padding(horizontal = 6.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text, style = KernType.meta, color = pager.hue, maxLines = 1)
+        }
+    }
+    if (vertical) {
+        Column(modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            contents()
+            previous()
+            counter(stringResource(R.string.tabs_counter, pager.index + 1, pager.count))
+            next()
+        }
+        return
+    }
+    // The same room on both sides keeps the counter in the middle with or without the contents button.
+    Row(modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(42.dp)) { contents() }
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            previous()
+            counter(pager.counter)
+            next()
+        }
+        Spacer(Modifier.size(42.dp))
+    }
+}
+
+@Composable
+private fun NamedTabs(tabs: TabSet, modifier: Modifier, vertical: Boolean) {
     if (vertical) {
         Column(modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             TabCounter(tabs)

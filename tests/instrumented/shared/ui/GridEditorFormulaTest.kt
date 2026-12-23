@@ -37,6 +37,7 @@ class GridEditorFormulaTest {
                 KernTheme {
                     GridEditorScreen(
                         title = "grid",
+                        file = null,
                         dirty = false,
                         loading = false,
                         error = null,

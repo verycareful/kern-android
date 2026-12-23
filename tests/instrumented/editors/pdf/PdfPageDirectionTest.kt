@@ -98,8 +98,7 @@ class PdfPageDirectionTest {
 
     private fun openField(direction: LayoutDirection) {
         show(direction)
-        compose.onNodeWithContentDescription(app.getString(R.string.pdf_actions)).performClick()
-        compose.onNodeWithText(app.getString(R.string.pdf_action_edit_text)).performClick()
+        compose.onNodeWithContentDescription(app.getString(R.string.pdf_action_edit_text)).performClick()
         compose.waitForIdle()
         val box = runBlocking { vm.blocksOf(0) }!!.blocks.single().box
         compose.onNodeWithContentDescription(pageName()).performTouchInput {

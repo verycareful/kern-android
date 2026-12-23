@@ -762,25 +762,23 @@
     <string name="pdf_copy_not_saved">No copy was saved.</string>
 
     <!-- ===== PDF editor screen ===== -->
-    <!-- Accessibility label of the three dot menu button in the PDF editor. -->
-    <string name="pdf_actions">Actions</string>
-    <!-- Accessibility label of the same button while its menu is open. -->
-    <string name="pdf_actions_close">Close Actions</string>
-    <!-- Menu entry that opens the find bar in a PDF. -->
-    <string name="pdf_action_find">Find</string>
-    <!-- Menu entry: highlight, underline or strike out text in a PDF. -->
+    <!-- Accessibility label of a toolbar button: highlight, underline or strike out text in a PDF. -->
     <string name="pdf_action_markup">Mark Up Text</string>
-    <!-- Menu entry: draw freehand on a PDF page. -->
+    <!-- Accessibility label of a toolbar button: draw freehand on a PDF page. -->
     <string name="pdf_action_draw">Draw</string>
-    <!-- Menu entry: add or change sticky notes on a PDF page. -->
+    <!-- Accessibility label of a toolbar button: add or change sticky notes on a PDF page. -->
     <string name="pdf_action_notes">Notes</string>
-    <!-- Menu entry: change the text that is on a PDF page. -->
+    <!-- Accessibility label of a toolbar button: change the text that is on a PDF page. -->
     <string name="pdf_action_edit_text">Edit Page Text</string>
-    <!-- Menu entry that opens the PDF tools sheet (merge, organise pages, extract). -->
-    <string name="pdf_action_tools">Tools</string>
-    <!-- Menu entry: save a smaller copy of the PDF as a new file. -->
+    <!-- Toolbar button that opens the page tools: its label, then what it is called aloud. -->
+    <string name="pdf_pages_label">Pages</string>
+    <string name="pdf_pages">Merge, Organise or Extract Pages</string>
+    <!-- Accessibility labels of the arrows beside the page counter. -->
+    <string name="pdf_previous_page">Previous Page</string>
+    <string name="pdf_next_page">Next Page</string>
+    <!-- Row in the sheet behind the file name: save a smaller copy of the PDF as a new file. -->
     <string name="pdf_action_save_compacted">Save Compacted Copy</string>
-    <!-- Menu entry shown for a damaged PDF: save a repaired copy and edit that. -->
+    <!-- Toolbar button shown for a damaged PDF: save a repaired copy and edit that. -->
     <string name="pdf_action_edit_repaired">Edit a Repaired Copy</string>
     <!-- Title of the dialog offered for a damaged PDF. -->
     <string name="pdf_repair_title">Edit a Repaired Copy?</string>

@@ -23,9 +23,10 @@ import androidx.compose.ui.unit.dp
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.layout.FileScaffold
+import dev.kern.shared.ui.layout.FileTabs
 import dev.kern.shared.ui.layout.FileTopBar
 import dev.kern.shared.ui.layout.HidingBars
-import dev.kern.shared.ui.layout.TabSet
+import dev.kern.shared.ui.layout.SheetItem
 import dev.kern.shared.ui.layout.Tool
 import dev.kern.shared.ui.layout.rememberFileActions
 import dev.kern.i18n.UiText
@@ -46,6 +47,7 @@ import dev.kern.i18n.asString
  * @param picked what was picked, above the tools.
  * @param tools the file's tools, in groups.
  * @param tabs sheets, slides, pages or chapters, at the bottom edge.
+ * @param sheetItems the file's own rows in the sheet behind its name.
  * @param bars the bars of a page that is read, which a tap hides; null where they stay.
  * @param content rendered only once loaded. It is given the room the bars lie over when
  *        [bars] is set, and no padding otherwise.
@@ -67,15 +69,16 @@ fun EditorChrome(
     notices: @Composable () -> Unit = {},
     picked: (@Composable () -> Unit)? = null,
     tools: List<List<Tool>> = emptyList(),
-    tabs: TabSet? = null,
+    tabs: FileTabs? = null,
     bars: HidingBars? = null,
+    sheetItems: List<SheetItem> = emptyList(),
     content: @Composable (PaddingValues) -> Unit,
 ) {
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val colors = KernTheme.colors
-    val fileActions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri)
+    val fileActions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri, sheetItems)
     val ready = !loading && error == null
 
     FileScaffold(

@@ -169,8 +169,6 @@ private fun NewTextField(
             }
         }
     }
-    // The bar over the foot of the page is not part of the field; scrolling the field into view leaves room for it.
-    Spacer(Modifier.height(ANNOTATE_BAR_CLEARANCE))
     }
 }
 
@@ -308,8 +306,6 @@ private fun TextEditField(
                 vm.resizeTextEdit(dragged)
             }
         }
-        // The bar over the foot of the page is not part of the field; scrolling the field into view leaves room for it.
-        Spacer(Modifier.height(ANNOTATE_BAR_CLEARANCE))
     }
 }
 

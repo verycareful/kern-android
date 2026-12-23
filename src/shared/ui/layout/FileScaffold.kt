@@ -75,7 +75,7 @@ fun FileScaffold(
     notices: @Composable () -> Unit = {},
     picked: (@Composable () -> Unit)? = null,
     tools: List<List<Tool>> = emptyList(),
-    tabs: TabSet? = null,
+    tabs: FileTabs? = null,
     bars: HidingBars? = null,
     dirty: Boolean = false,
     finding: Boolean = false,
@@ -197,7 +197,7 @@ fun FileScaffold(
 
 /** The tools and tabs of a landscape screen, in one strip at its side. */
 @Composable
-private fun SideStrip(tools: List<List<Tool>>, tabs: TabSet?, modifier: Modifier) {
+private fun SideStrip(tools: List<List<Tool>>, tabs: FileTabs?, modifier: Modifier) {
     val colors = KernTheme.colors
     Box(
         modifier

@@ -5,19 +5,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -29,9 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -40,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,7 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -103,7 +95,6 @@ import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.fileSizeText
-import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
@@ -123,6 +114,21 @@ import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import dev.kern.shared.ui.ZoomState
+import dev.kern.shared.ui.layout.Pager
+import dev.kern.shared.ui.layout.SheetItem
+import dev.kern.shared.ui.layout.Tool
+import dev.kern.shared.ui.layout.onHeldPress
+import dev.kern.shared.ui.layout.onPageTap
+import dev.kern.shared.ui.layout.rememberHidingBars
 
 /** Frames between the pages' heights being read and the list standing laid out at them. */
 private const val PAGE_LAYOUT_FRAMES = 2
@@ -148,9 +154,24 @@ fun PdfEditorScreen(
     LaunchedEffect(filePath) { vm.start(filePath) }
     val hue = KernTheme.formatColor(DocumentFormat.PDF)
 
-    // Tools-sheet open state is lifted here so the actions menu in the top bar can open the
-    // same sheet the pager layer renders.
+    // Held here because the tools, the page row and the pages all reach them.
     var toolsSheetOpen by remember { mutableStateOf(false) }
+    var goToOpen by remember { mutableStateOf(false) }
+    val zoom = rememberZoomState()
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    val annotating = vm.annotateMode != PdfEditorViewModel.AnnotateMode.None
+    val selecting = vm.selectedAnnotation != null && !annotating
+    var textSelected by remember { mutableStateOf(false) }
+    // Starting to mark drops any text selection.
+    LaunchedEffect(annotating) { if (annotating) textSelected = false }
+    val hiding = rememberHidingBars(held = annotating || selecting || textSelected || vm.find.isOpen)
+    // While marking or with something chosen the pages stand between the bars, so that neither
+    // the rows that open nor the keyboard cover any of a page.
+    val bars = hiding.takeUnless { annotating || selecting }
+    // A tap with nothing under it drops a text selection first, and otherwise hides or shows the bars.
+    val pageTapped = { if (textSelected) textSelected = false else hiding.pageTapped() }
 
     val compactLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(PDF_MIME),
@@ -189,6 +210,29 @@ fun PdfEditorScreen(
         )
     }
 
+    val top = listState.firstVisibleItemIndex
+    val pages = Pager(
+        counter = stringResource(R.string.pdf_page_indicator, top + 1, vm.pageCount),
+        index = top,
+        count = vm.pageCount,
+        hue = hue,
+        previousLabel = stringResource(R.string.pdf_previous_page),
+        nextLabel = stringResource(R.string.pdf_next_page),
+        goToLabel = stringResource(R.string.go_to_page_title),
+        onStep = { page -> scope.launch { listState.animateScrollToItem(page) } },
+        onGoTo = { goToOpen = true },
+    )
+    val compactedCopy = SheetItem(
+        KernIcons.Save,
+        stringResource(R.string.pdf_action_save_compacted),
+        if (vm.editBusy) null else vm::makeCompactedCopy,
+    )
+    val picked: (@Composable () -> Unit)? = when {
+        annotating -> ({ AnnotateBar(vm) })
+        selecting -> ({ SelectionBar(vm) })
+        else -> null
+    }
+
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.format_pdf) },
         file = DocumentIo.fromRouteArgument(filePath),
@@ -201,30 +245,79 @@ fun PdfEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.pdf" },
         onExportToUri = vm::exportTo,
         find = vm,
-        actions = {
-            if (vm.canUndo || vm.canRedo) {
-                KernIconButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo && !vm.editBusy)
-                KernIconButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo && !vm.editBusy)
-            }
-            PdfActionsMenu(
-                vm = vm,
-                onTools = { toolsSheetOpen = true },
-                onSaveCompactedCopy = vm::makeCompactedCopy,
-                onEditRepairedCopy = { repairLauncher.launch(repairedCopyName(vm.fileName)) },
-            )
-        },
-    ) {
-        Column(Modifier.fillMaxSize()) {
-            vm.leftOutNotice?.let { PdfLeftOutNotice(it) }
-            PdfPager(
-                vm = vm,
-                hue = hue,
-                toolsSheetOpen = toolsSheetOpen,
-                onToolsSheetOpenChange = { toolsSheetOpen = it },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            )
-        }
+        notices = { vm.leftOutNotice?.let { PdfLeftOutNotice(it) } },
+        picked = picked,
+        tools = pdfTools(
+            vm,
+            onPages = { toolsSheetOpen = true },
+            onEditRepairedCopy = { repairLauncher.launch(repairedCopyName(vm.fileName)) },
+        ),
+        tabs = pages.takeIf { vm.pageCount > 0 && !vm.textFieldOpen },
+        bars = bars,
+        sheetItems = listOf(compactedCopy),
+    ) { padding ->
+        PdfPager(
+            vm = vm,
+            hue = hue,
+            zoom = zoom,
+            listState = listState,
+            padding = padding,
+            onPageTap = pageTapped,
+            onTextHeld = { textSelected = true },
+            toolsSheetOpen = toolsSheetOpen,
+            onToolsSheetOpenChange = { toolsSheetOpen = it },
+        )
     }
+
+    if (goToOpen) {
+        GoToPageDialog(
+            unit = PageUnit.Page,
+            current = listState.firstVisibleItemIndex,
+            total = vm.pageCount,
+            onDismiss = { goToOpen = false },
+            onGo = { index ->
+                listState.requestScrollToItem(index)
+                goToOpen = false
+            },
+        )
+    }
+}
+
+/**
+ * The tools of a PDF: undo and redo, the marking and text tools, and then either the page tools
+ * or, while marking, Done.
+ */
+@Composable
+private fun pdfTools(vm: PdfEditorViewModel, onPages: () -> Unit, onEditRepairedCopy: () -> Unit): List<List<Tool>> {
+    val mode = vm.annotateMode
+    val annotating = mode != PdfEditorViewModel.AnnotateMode.None
+    // A change of tool drops what is typed in an open field, so only the field's own buttons end it.
+    val free = !vm.editBusy && !vm.textFieldOpen
+    val history = listOf(
+        Tool(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo && free),
+        Tool(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo && free),
+    )
+    fun marking(icon: ImageVector, description: String, of: PdfEditorViewModel.AnnotateMode, enabled: Boolean, start: () -> Unit) =
+        Tool(icon, description, start, active = mode == of, enabled = enabled)
+    val marks = listOf(
+        marking(KernIcons.Highlight, stringResource(R.string.pdf_action_markup), PdfEditorViewModel.AnnotateMode.Markup, free && vm.canSelectText, vm::startMarkup),
+        marking(KernIcons.Pen, stringResource(R.string.pdf_action_draw), PdfEditorViewModel.AnnotateMode.Ink, free, vm::startInk),
+        marking(KernIcons.Note, stringResource(R.string.pdf_action_notes), PdfEditorViewModel.AnnotateMode.Note, free, vm::startNote),
+        marking(KernIcons.Text, stringResource(R.string.pdf_action_edit_text), PdfEditorViewModel.AnnotateMode.Text, free && vm.canSelectText, vm::startTextEdit),
+    )
+    val done = stringResource(R.string.pdf_annotate_done)
+    val repaired = stringResource(R.string.pdf_action_edit_repaired)
+    val pageTools = stringResource(R.string.pdf_pages)
+    val pageToolsLabel = stringResource(R.string.pdf_pages_label)
+    val rest = if (annotating) {
+        listOfNotNull(Tool(KernIcons.Check, done, vm::finishAnnotating, label = done, active = true).takeUnless { vm.textFieldOpen })
+    } else {
+        listOfNotNull(
+            Tool(KernIcons.Merge, pageTools, onPages, label = pageToolsLabel),
+            Tool(KernIcons.Text, repaired, onEditRepairedCopy, label = repaired, enabled = !vm.editBusy).takeIf { vm.needsRepairedCopy },
+        )
+    }
+    return listOf(history, marks, rest)
 }
 
 /** The text the engine did not draw in the pages shown so far. It stays above the pages while the file is open; a long list scrolls. */
@@ -245,78 +338,6 @@ private fun PdfLeftOutNotice(notice: UiText) {
 }
 
 private val LEFT_OUT_NOTICE_MAX_HEIGHT = 96.dp
-
-/**
- * The actions button of the top bar and the drop-down it opens, anchored to the top-right
- * corner. The same button closes it again. Each editing feature has its own rows: Find, the marking
- * and text tools, Tools (organise pages, merge, extract), Save compacted copy, and Edit a repaired
- * copy for a file that cannot be edited in place.
- */
-@Composable
-private fun PdfActionsMenu(
-    vm: PdfEditorViewModel,
-    onTools: () -> Unit,
-    onSaveCompactedCopy: () -> Unit,
-    onEditRepairedCopy: () -> Unit,
-) {
-    val colors = KernTheme.colors
-    var expanded by remember { mutableStateOf(false) }
-    var closedAt by remember { mutableLongStateOf(0L) }
-    Box {
-        KernIconButton(
-            KernIcons.More,
-            stringResource(if (expanded) R.string.pdf_actions_close else R.string.pdf_actions),
-            onClick = {
-                // A tap on the button while the menu is open is first a tap outside it, which closes
-                // the menu; that tap must not open it again.
-                if (expanded) expanded = false
-                else if (System.currentTimeMillis() - closedAt > REOPEN_GUARD_MS) expanded = true
-            },
-            active = expanded,
-        )
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false; closedAt = System.currentTimeMillis() },
-            containerColor = colors.surface,
-        ) {
-            ActionRow(stringResource(R.string.pdf_action_find), KernIcons.Search) { expanded = false; vm.find.open() }
-            ActionRow(stringResource(R.string.pdf_action_markup), KernIcons.Highlight, enabled = vm.canSelectText && !vm.editBusy) {
-                expanded = false
-                vm.startMarkup()
-            }
-            ActionRow(stringResource(R.string.pdf_action_draw), KernIcons.Pen, enabled = !vm.editBusy) { expanded = false; vm.startInk() }
-            ActionRow(stringResource(R.string.pdf_action_notes), KernIcons.Note, enabled = !vm.editBusy) { expanded = false; vm.startNote() }
-            ActionRow(stringResource(R.string.pdf_action_edit_text), KernIcons.Text, enabled = vm.canSelectText && !vm.editBusy) { expanded = false; vm.startTextEdit() }
-            ActionRow(stringResource(R.string.pdf_action_tools), KernIcons.Merge) { expanded = false; onTools() }
-            ActionRow(stringResource(R.string.pdf_action_save_compacted), KernIcons.Save, enabled = !vm.editBusy) {
-                expanded = false
-                onSaveCompactedCopy()
-            }
-            if (vm.needsRepairedCopy) {
-                ActionRow(stringResource(R.string.pdf_action_edit_repaired), KernIcons.Text, enabled = !vm.editBusy) {
-                    expanded = false
-                    onEditRepairedCopy()
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ActionRow(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, enabled: Boolean = true, onClick: () -> Unit) {
-    val colors = KernTheme.colors
-    DropdownMenuItem(
-        text = { Text(label, color = if (enabled) colors.text else colors.textDim) },
-        leadingIcon = { Icon(icon, contentDescription = null, tint = if (enabled) colors.accent else colors.textDim) },
-        onClick = onClick,
-        enabled = enabled,
-    )
-}
-
-private const val REOPEN_GUARD_MS = 250L
-
-/** The page indicator sits this far above the bottom edge while the marking bar is shown. */
-internal val ANNOTATE_BAR_CLEARANCE = 120.dp
 
 /**
  * Says that this file cannot be edited in place and offers to save a repaired copy as a new file and edit
@@ -391,20 +412,21 @@ private fun FirstEditDialog(warning: EditWarning, onCopyFirst: () -> Unit, onWit
 private fun PdfPager(
     vm: PdfEditorViewModel,
     hue: Color,
+    zoom: ZoomState,
+    listState: LazyListState,
+    padding: PaddingValues,
+    onPageTap: () -> Unit,
+    onTextHeld: () -> Unit,
     toolsSheetOpen: Boolean,
     onToolsSheetOpenChange: (Boolean) -> Unit,
-    modifier: Modifier,
 ) {
     val colors = KernTheme.colors
-    val zoom = rememberZoomState()
-    val listState = rememberLazyListState()
     // A pinch is drawn as a scale of the list while the fingers are down; when it goes into the
     // page widths, the page under the pinch is kept where the pinch showed it.
     KeepListUnderPinch(zoom, listState, reflows = false)
     var containerWidthPx by remember { mutableIntStateOf(0) }
-    var goToOpen by remember { mutableStateOf(false) }
-    val annotating = vm.annotateMode != PdfEditorViewModel.AnnotateMode.None
-    val selecting = vm.selectedAnnotation != null && !annotating
+    val above = padding.calculateTopPadding()
+    val below = padding.calculateBottomPadding()
 
     // Once every page on screen is drawn, the pages just past it are drawn too, so a short scroll
     // shows them at once. A scroll that changes what is on screen stops what has not started yet.
@@ -451,72 +473,50 @@ private fun PdfPager(
     }
 
     Box(
-        // The screen is edge to edge, so the keyboard covers what is not lifted above it: the page area
-        // shrinks to what is left, which keeps the field being typed in and the bar in view.
-        modifier
-            .imePadding()
+        Modifier
+            .fillMaxSize()
             .background(colors.sunken)
+            // The strip at the side of a landscape screen lies over this room, so the pages are
+            // as wide with it as without.
+            .absolutePadding(right = padding.calculateRightPadding(LocalLayoutDirection.current))
             .onSizeChanged { containerWidthPx = it.width }
+            .onPageTap(onPageTap)
             .pinchZoom(zoom, applyOnRelease = true),
     ) {
         if (vm.pageCount > 0 && containerWidthPx > 0) {
-            FastScrollBox(rememberFastScrollTarget(listState), hue, Modifier.fillMaxSize()) {
+            FastScrollBox(rememberFastScrollTarget(listState), hue, Modifier.fillMaxSize(), barPadding = padding) {
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
-                    contentPadding = PaddingValues(vertical = PageVerticalGap),
+                    contentPadding = PaddingValues(top = above + PageVerticalGap, bottom = below + PageVerticalGap),
                     verticalArrangement = Arrangement.spacedBy(PageVerticalGap),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     items(vm.pageCount) { index ->
-                        DocumentGeometry { PdfPageView(vm, index, baseWidthPx = containerWidthPx, zoom = zoom.scale, pinchX = { zoom.pinchOrigin.x }) }
+                        DocumentGeometry {
+                            PdfPageView(
+                                vm,
+                                index,
+                                baseWidthPx = containerWidthPx,
+                                zoom = zoom.scale,
+                                pinchX = { zoom.pinchOrigin.x },
+                                onPageTap = onPageTap,
+                                onTextHeld = onTextHeld,
+                            )
+                        }
                     }
                 }
             }
-
-            // Page indicator pill: which page sits at the top of the viewport. Tap to go to a page. It steps
-            // aside while a text field is open, whose chips would be under it.
-            if (!vm.textFieldOpen) Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (annotating || selecting) ANNOTATE_BAR_CLEARANCE else 12.dp)
-                    .clip(RoundedCornerShape(KernRadius.field))
-                    .background(colors.surface)
-                    .clickable(onClickLabel = stringResource(R.string.go_to_page_title)) { goToOpen = true }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.pdf_page_indicator, listState.firstVisibleItemIndex + 1, vm.pageCount),
-                    style = KernType.meta.copy(fontSize = 13.sp),
-                    color = hue,
-                )
-            }
         }
 
-        ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd))
+        ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd).padding(top = above))
 
-        if (annotating) AnnotateBar(vm, Modifier.align(Alignment.BottomCenter))
-        if (selecting) SelectionBar(vm, Modifier.align(Alignment.BottomCenter))
-
-        PdfToolsLayer(vm, toolsSheetOpen, onToolsSheetOpenChange)
+        PdfToolsLayer(vm, toolsSheetOpen, onToolsSheetOpenChange, below)
     }
 
     vm.pendingLink?.let { link -> OpenLinkDialog(link, onDismiss = vm::dismissLink) }
 
     vm.noteRequest?.let { request -> NoteDialog(request, onCancel = vm::cancelNoteText, onConfirm = vm::commitNoteText) }
-
-    if (goToOpen) {
-        GoToPageDialog(
-            unit = PageUnit.Page,
-            current = listState.firstVisibleItemIndex,
-            total = vm.pageCount,
-            onDismiss = { goToOpen = false },
-            onGo = { index ->
-                listState.requestScrollToItem(index)
-                goToOpen = false
-            },
-        )
-    }
 }
 
 /**
@@ -524,13 +524,14 @@ private fun PdfPager(
  * A tool produces a file in the app cache; this layer then prompts the user for a
  * SAF destination to save it out. Lives inside the pager [Box] so it can align its
  * snackbar and busy indicator. The tools sheet open-state is hoisted to the screen
- * so the bottom toolbar can open it.
+ * so the bottom toolbar can open it. [below] is the room the bottom bars lie over.
  */
 @Composable
 private fun BoxScope.PdfToolsLayer(
     vm: PdfEditorViewModel,
     sheetOpen: Boolean,
     onSheetOpenChange: (Boolean) -> Unit,
+    below: Dp,
 ) {
     val colors = KernTheme.colors
     val snackbar = remember { SnackbarHostState() }
@@ -559,7 +560,7 @@ private fun BoxScope.PdfToolsLayer(
 
     if (vm.toolBusy) CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.accent)
 
-    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
+    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = below + 8.dp))
 
     vm.toolError?.let { message ->
         AlertDialog(
@@ -800,7 +801,18 @@ private fun Modifier.keepRowOnPinch(scroll: ScrollState, zoom: Float, pinchX: ()
 
 
 @Composable
-private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zoom: Float, pinchX: () -> Float) {
+private fun PdfPageView(
+    vm: PdfEditorViewModel,
+    index: Int,
+    baseWidthPx: Int,
+    zoom: Float,
+    pinchX: () -> Float,
+    onPageTap: () -> Unit,
+    onTextHeld: () -> Unit,
+) {
+    // Read through state, since the gestures below outlive the composition that started them.
+    val pageTapped by rememberUpdatedState(onPageTap)
+    val textHeld by rememberUpdatedState(onTextHeld)
     val colors = KernTheme.colors
     val version = vm.pageVersion(index)
     // A page drawn before shows at once; the effect then finds it in the same cache.
@@ -826,6 +838,7 @@ private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zo
             var lines by remember(index) { mutableStateOf<List<PdfTextLine>>(emptyList()) }
             // The text of the page is read only where a mode uses it, and after the page's picture is up.
             val usesLines = vm.annotateMode == PdfEditorViewModel.AnnotateMode.None || vm.annotateMode == PdfEditorViewModel.AnnotateMode.Markup
+            var boxSize by remember { mutableStateOf(IntSize.Zero) }
             val shown = vm.isShown(index, version)
             LaunchedEffect(index, version, vm.documentEpoch, usesLines, shown) { if (usesLines && shown) lines = vm.pageLines(index) }
             Box(
@@ -836,10 +849,18 @@ private fun PdfPageView(vm: PdfEditorViewModel, index: Int, baseWidthPx: Int, zo
                         // Marking and drawing take the touches themselves; a tap on a link is for reading.
                         if (vm.annotateMode == PdfEditorViewModel.AnnotateMode.None) {
                             detectTapGestures {
-                                vm.tapPage(index, PagePoint(it.x / size.width, it.y / size.height), size.height.toFloat() / size.width, reach / size.width)
+                                vm.tapPage(index, PagePoint(it.x / size.width, it.y / size.height), size.height.toFloat() / size.width, reach / size.width) { pageTapped() }
                             }
                         }
-                    },
+                    }
+                    .onHeldPress { at ->
+                        // Only a press on a line of text selects any.
+                        val x = at.x / boxSize.width.coerceAtLeast(1)
+                        val y = at.y / boxSize.height.coerceAtLeast(1)
+                        val onText = lines.any { x in it.rect.left..it.rect.right && y in it.rect.top..it.rect.bottom }
+                        if (vm.annotateMode == PdfEditorViewModel.AnnotateMode.None && onText) textHeld()
+                    }
+                    .onSizeChanged { boxSize = it },
             ) {
             Image(
                 bitmap = bmp,

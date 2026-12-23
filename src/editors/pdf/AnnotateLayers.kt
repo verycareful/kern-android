@@ -12,6 +12,7 @@ import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -58,10 +59,8 @@ internal fun AnnotateBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier) 
     val marking = vm.annotateMode == PdfEditorViewModel.AnnotateMode.Markup
     Column(
         modifier
-            .padding(12.dp)
-            .clip(RoundedCornerShape(KernRadius.field))
+            .fillMaxWidth()
             .background(colors.surface)
-            .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.field))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -95,7 +94,6 @@ internal fun AnnotateBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier) 
                     BarChip(stringResource(width.labelRes), vm.inkWidth == width) { vm.chooseInkWidth(width) }
                 }
             }
-            if (!vm.textFieldOpen) BarChip(stringResource(R.string.pdf_annotate_done), selected = false, onClick = vm::finishAnnotating)
         }
         if (vm.annotateMode == PdfEditorViewModel.AnnotateMode.Text && !vm.textFieldOpen) {
             Text(stringResource(TextEditModel.TAP_HINT), style = KernType.meta, color = colors.textMid)

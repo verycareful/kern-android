@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -129,6 +130,28 @@ fun Modifier.onPageTap(onTap: () -> Unit): Modifier = composed {
             if (down.isConsumed) return@awaitEachGesture
             val tapped = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { awaitRelease(down) }
             if (tapped == true) current()
+        }
+    }
+}
+
+/**
+ * Calls [onLongPress] with where a press has been held in place for the long-press time. It
+ * takes nothing from the page, so a long press still selects text.
+ */
+fun Modifier.onHeldPress(onLongPress: (Offset) -> Unit): Modifier = composed {
+    val current by rememberUpdatedState(onLongPress)
+    pointerInput(Unit) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            // Null when the press is still down, in place, as the time runs out.
+            val ended = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                while (true) {
+                    val changes = awaitPointerEvent(PointerEventPass.Initial).changes
+                    val moved = changes.any { (it.position - down.position).getDistance() > viewConfiguration.touchSlop }
+                    if (changes.size > 1 || moved || changes.none { it.pressed }) break
+                }
+            }
+            if (ended == null) current(down.position)
         }
     }
 }
