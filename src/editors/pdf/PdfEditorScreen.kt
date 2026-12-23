@@ -86,6 +86,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.OpenLinkDialog
 import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.ui.FindHighlight
@@ -190,6 +191,7 @@ fun PdfEditorScreen(
 
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.format_pdf) },
+        file = DocumentIo.fromRouteArgument(filePath),
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,

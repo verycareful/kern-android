@@ -65,6 +65,7 @@ import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.FindHighlight
@@ -155,6 +156,7 @@ fun PptEditorScreen(
 
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.ppt_default_title) },
+        file = DocumentIo.fromRouteArgument(filePath),
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,

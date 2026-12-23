@@ -46,6 +46,8 @@ import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.ui.layout.FileTopBar
+import dev.kern.shared.ui.layout.rememberFileActions
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.theme.PlexMonoFamily
@@ -139,6 +141,7 @@ fun spreadsheetColumnLabel(index: Int): String {
  * row and row gutter, and add row/column actions. The host wires its ViewModel via
  * the callbacks; this composable owns no format-specific logic.
  *
+ * @param file the open file, for sharing and details; null when there is none.
  * @param onSave invoked with a result callback (success via snackbar, error via dialog).
  * @param onExportToUri invoked with the chosen Save-as URI and a result callback.
  * @param rightToLeft the first column is the rightmost one.
@@ -149,6 +152,7 @@ fun spreadsheetColumnLabel(index: Int): String {
 @Composable
 fun GridEditorScreen(
     title: String,
+    file: Uri?,
     dirty: Boolean,
     loading: Boolean,
     error: UiText?,
@@ -184,23 +188,9 @@ fun GridEditorScreen(
     val directionOf: (Int, Int) -> TextDirection = { r, c -> cellDirection(cellRightToLeft(r, c), rightToLeft) }
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
-    var errorDialog by remember { mutableStateOf<Pair<UiText, UiText>?>(null) }
-    val scope = rememberCoroutineScope()
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val zoom = rememberZoomState()
-    val exportedText = stringResource(R.string.editor_exported)
-    val savedText = stringResource(R.string.editor_saved)
-
-    val exportLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument(exportMimeType),
-    ) { uri ->
-        if (uri != null) {
-            onExportToUri(uri) { ok, msg ->
-                if (ok) scope.launch { snackbar.showSnackbar(exportedText) }
-                else errorDialog = uiText(R.string.editor_export_failed) to (msg ?: uiText(R.string.editor_unknown_error))
-            }
-        }
-    }
+    val actions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri)
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
@@ -209,30 +199,16 @@ fun GridEditorScreen(
         contentWindowInsets = WindowInsets.systemBars,
         topBar = {
             Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
-            KernTopBar(
-                title = title,
-                monoTitle = true,
-                formatColor = hue,
-                subtitle = stringResource(if (dirty) R.string.editor_unsaved_changes else R.string.editor_saved_on_device),
-                subtitleColor = if (dirty) KernTheme.colors.accent else null,
+            FileTopBar(
+                name = title,
+                dirty = dirty,
+                hue = hue,
                 onBack = { backDispatcher?.onBackPressed() },
-                actions = {
-                    find?.let { FindButton(it) }
-                    KernIconButton(
-                        KernIcons.Save,
-                        stringResource(R.string.editor_save),
-                        onClick = {
-                            onSave { ok, msg ->
-                                if (ok) scope.launch { snackbar.showSnackbar(savedText) }
-                                else errorDialog = uiText(R.string.editor_save_failed) to (msg ?: uiText(R.string.editor_read_only))
-                            }
-                        },
-                        enabled = dirty,
-                        tint = if (dirty) KernTheme.colors.accent else null,
-                    )
-                    KernIconButton(KernIcons.Download, stringResource(R.string.editor_export_copy), onClick = { exportLauncher.launch(exportFileName) })
-                },
-            )
+                onName = actions.openSheet,
+                onSave = actions.save,
+            ) {
+                find?.let { FindButton(it) }
+            }
             find?.let { FindBar(it) }
             }
         },
@@ -283,15 +259,6 @@ fun GridEditorScreen(
                 }
             }
         }
-    }
-
-    errorDialog?.let { (title, body) ->
-        AlertDialog(
-            onDismissRequest = { errorDialog = null },
-            title = { Text(title.asString()) },
-            text = { Text(body.asString()) },
-            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text(stringResource(R.string.common_ok)) } },
-        )
     }
 }
 

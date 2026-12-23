@@ -54,6 +54,7 @@ import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
+import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.cutoutSide
 import dev.kern.shared.ui.marginPastCutout
@@ -102,6 +103,7 @@ fun WordEditorScreen(
 
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.word_default_title) },
+        file = DocumentIo.fromRouteArgument(filePath),
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,

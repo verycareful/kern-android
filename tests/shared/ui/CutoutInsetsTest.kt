@@ -49,6 +49,7 @@ class CutoutInsetsTest {
             KernTheme {
                 EditorChrome(
                     title = "a.txt",
+                    file = null,
                     dirty = false,
                     loading = false,
                     error = null,

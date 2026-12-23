@@ -22,28 +22,30 @@
     <string name="on_device_pill">ON-DEVICE</string>
 
     <!-- ===== Editor chrome shared by every editor ===== -->
-    <!-- Snackbar after a copy of the document was written to a new file. -->
-    <string name="editor_exported">Exported</string>
-    <!-- Title of the error dialog when writing a copy failed. -->
-    <string name="editor_export_failed">Export Failed</string>
     <!-- Body of an error dialog when no reason is known. -->
     <string name="editor_unknown_error">Unknown error</string>
     <!-- Subtitle under the file name while there are edits not yet saved. Keep the dot at the start. -->
     <string name="editor_unsaved_changes">● Unsaved changes</string>
-    <!-- Subtitle under the file name when everything is saved. Keep the middle dot. -->
-    <string name="editor_saved_on_device">Saved · on-device</string>
     <!-- Accessibility label of the Save button in the top bar. -->
     <string name="editor_save">Save</string>
     <!-- The line under a file name when everything is saved, and the snackbar after saving. Short. -->
     <string name="editor_saved">Saved</string>
     <!-- Title of the error dialog when saving failed. -->
     <string name="editor_save_failed">Save Failed</string>
-    <!-- Body of the Save failed dialog when the file cannot be written. Export refers to the Export a Copy button. -->
-    <string name="editor_read_only">This file is read-only. Use Export to save a copy.</string>
+    <!-- Body of the Save failed dialog when the file cannot be written. Save As is the row in the sheet behind the file name. -->
+    <string name="editor_read_only">This file is read-only. Use Save As to save a copy.</string>
+    <!-- Row in the sheet behind the file name: writes a copy to a new name or place. Short. -->
+    <string name="editor_save_as">Save As</string>
+    <!-- Line under the Save As row. -->
+    <string name="editor_save_as_hint">New name or place, original kept</string>
     <!-- Spoken label of the file name in the top bar: a tap opens a sheet of actions for the file. -->
     <string name="file_options">File Options</string>
-    <!-- Accessibility label of the button that saves a copy of the document to a new file. -->
-    <string name="editor_export_copy">Export a Copy</string>
+    <!-- Line under the File Info row. -->
+    <string name="file_info_hint">Size, place and dates</string>
+    <!-- Line under the Share a Copy row while the file has edits not yet saved. -->
+    <string name="file_share_unsaved">Without the unsaved changes</string>
+    <!-- Message when the file cannot be handed to another app. -->
+    <string name="file_share_failed">Could not share the file.</string>
     <!-- Error shown when Save is used but no document is open. -->
     <string name="save_nothing">Nothing to save.</string>
 

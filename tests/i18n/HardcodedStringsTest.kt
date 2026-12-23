@@ -218,7 +218,7 @@ class HardcodedStringsTest {
             "src/editors/pdf/AnnotationSelectionModel.kt|Widget" to "PDF annotation subtype name",
             "src/editors/pdf/AnnotationSelectionModel.kt|Popup" to "PDF annotation subtype name",
             // Names of things on the phone, of licences and of brands.
-            "src/browser/FileBrowserScreen.kt|{}.fileprovider" to "authority of the file provider",
+            "src/shared/io/FileSharing.kt|{}.fileprovider" to "authority of the file provider",
             "src/settings/SettingsScreen.kt|/Documents" to "folder name on shared storage",
             "src/settings/SettingsScreen.kt|/Downloads" to "folder name on shared storage",
             "src/shared/io/DocumentIo.kt|/storage/{}" to "path of a storage volume",

@@ -39,6 +39,7 @@ import dev.kern.editors.markdown.MarkdownPreview
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.AutoHide
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.ui.EditorChrome
@@ -87,6 +88,7 @@ fun TextEditorScreen(
 
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(format.labelRes) },
+        file = DocumentIo.fromRouteArgument(filePath),
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,

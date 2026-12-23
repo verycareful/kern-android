@@ -74,6 +74,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.i18n.RelativeTime
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.io.shareFile
+import dev.kern.shared.ui.FileInfoSheet
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
@@ -175,6 +177,7 @@ fun FileBrowserScreen(
     }
 
     val unsupportedText = stringResource(R.string.browser_unsupported_type)
+    val shareFailedText = stringResource(R.string.file_share_failed)
     val pickLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
@@ -249,14 +252,20 @@ fun FileBrowserScreen(
             pinned = vm.isPinned(doc),
             onOpen = { openScanned(doc); menuDoc = null },
             onTogglePin = { vm.togglePin(doc); menuDoc = null },
-            onShare = { shareDoc(context, doc); menuDoc = null },
+            onShare = {
+                val type = doc.format.mimeTypes.firstOrNull() ?: "application/octet-stream"
+                if (!shareFile(context, Uri.fromFile(File(doc.path)), type)) {
+                    scope.launch { snackbar.showSnackbar(shareFailedText) }
+                }
+                menuDoc = null
+            },
             onInfo = { infoDoc = doc; menuDoc = null },
             onDelete = { deleteDoc = doc; menuDoc = null },
             onClose = { menuDoc = null },
         )
     }
 
-    infoDoc?.let { doc -> FileInfoDialog(doc) { infoDoc = null } }
+    infoDoc?.let { doc -> FileInfoSheet(Uri.fromFile(File(doc.path))) { infoDoc = null } }
 
     deleteDoc?.let { doc ->
         val deletedText = stringResource(R.string.browser_deleted)
@@ -708,44 +717,8 @@ private fun ActionsSheet(
     }
 }
 
-@Composable
-private fun FileInfoDialog(doc: ScannedDoc, onClose: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onClose,
-        containerColor = KernTheme.colors.surface,
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.common_close), color = KernTheme.colors.accent) } },
-        title = { Text(doc.name) },
-        text = {
-            Column {
-                InfoLine(stringResource(R.string.info_type), stringResource(doc.format.labelRes))
-                InfoLine(stringResource(R.string.info_size), fileSizeText(doc.size))
-                InfoLine(stringResource(R.string.info_modified), prettyDate(doc.modified))
-                InfoLine(stringResource(R.string.info_location), File(doc.path).parent ?: doc.path)
-            }
-        },
-    )
-}
-
-@Composable
-private fun InfoLine(label: String, value: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Text(label, style = KernType.meta, color = KernTheme.colors.textMid, modifier = Modifier.width(80.dp))
-        Text(value, style = KernType.body.copy(fontWeight = FontWeight.Normal), color = KernTheme.colors.text)
-    }
-}
-
 /** EPUB is read-only in this alpha; everything else is editable. */
 private val ScannedDoc.viewOnly: Boolean get() = format == DocumentFormat.EPUB
-
-private fun shareDoc(context: android.content.Context, doc: ScannedDoc) {
-    val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", File(doc.path))
-    val send = Intent(Intent.ACTION_SEND).apply {
-        type = context.contentResolver.getType(uri) ?: doc.format.mimeTypes.firstOrNull() ?: "application/octet-stream"
-        putExtra(Intent.EXTRA_STREAM, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(send, context.getString(R.string.browser_action_share)))
-}
 
 @Composable
 private fun prettyDate(ms: Long): String =
