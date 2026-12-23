@@ -268,7 +268,9 @@ class FileScaffoldTest {
         val page = compose.onNodeWithTag(PAGE).getBoundsInRoot()
         val picked = compose.onNodeWithText("Picked row").getBoundsInRoot()
         assertTrue(page.right <= strip.left)
-        assertTrue(compose.onNodeWithText("Sheet one").getBoundsInRoot().left >= strip.left)
+        // The strip is narrow, so it shows a counter in place of the names.
+        assertTrue(compose.onNodeWithText("1 / 2").getBoundsInRoot().left >= strip.left)
+        compose.onNodeWithText("Sheet one").assertDoesNotExist()
         // What is picked stays under the file, not in the strip.
         assertTrue(picked.right <= strip.left)
         assertTrue(picked.top >= page.bottom)

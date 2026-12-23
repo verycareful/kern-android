@@ -77,6 +77,8 @@
         <item quantity="other">略過了 %1$d 個公式儲存格</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s，%2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">列</string>
     <string name="grid_col_label">欄</string>
     <string name="grid_insert_row">插入列</string>

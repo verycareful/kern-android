@@ -77,6 +77,8 @@
         <item quantity="other">数式のセル %1$d 件をスキップ</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s、%2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">行</string>
     <string name="grid_col_label">列</string>
     <string name="grid_insert_row">行を挿入</string>

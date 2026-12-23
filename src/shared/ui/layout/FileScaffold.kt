@@ -204,11 +204,11 @@ private fun SideStrip(tools: List<List<Tool>>, tabs: TabSet?, modifier: Modifier
     ) {
         Box(Modifier.fillMaxHeight().width(SIDE_DIVIDER_WIDTH).background(colors.borderSoft))
         Column(Modifier.fillMaxSize()) {
-            ToolRow(tools, Modifier.weight(1f).fillMaxWidth(), vertical = true)
             if (tabs != null) {
-                KernDivider()
                 BottomTabs(tabs, Modifier.fillMaxWidth(), vertical = true)
+                KernDivider()
             }
+            ToolRow(tools, Modifier.weight(1f).fillMaxWidth(), vertical = true)
         }
     }
 }

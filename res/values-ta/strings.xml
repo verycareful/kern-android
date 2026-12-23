@@ -80,6 +80,8 @@
         <item quantity="other">%1$d சூத்திரக் கலங்கள் தவிர்க்கப்பட்டன</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s, %2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">வரிசை</string>
     <string name="grid_col_label">நெடுவரிசை</string>
     <string name="grid_insert_row">வரிசையைச் சேர்</string>

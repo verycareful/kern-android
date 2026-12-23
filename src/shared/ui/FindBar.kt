@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -27,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
@@ -93,8 +95,9 @@ fun FindBar(target: FindTarget, modifier: Modifier = Modifier) {
     val available = target.unavailableReason == null
     LaunchedEffect(available) { if (available) focus.requestFocus() }
     BackHandler(onBack = find::close)
+    DisposableEffect(find) { onDispose { find.typing = false } }
 
-    Column(modifier.fillMaxWidth().background(colors.bg)) {
+    Column(modifier.fillMaxWidth().background(colors.bg).onFocusChanged { find.typing = it.hasFocus }) {
         Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FindField(

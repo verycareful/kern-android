@@ -77,6 +77,8 @@
         <item quantity="other">ဖော်မြူလာ ဆဲလ် %1$d ခုကို ကျော်ထားသည်</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s၊ %2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">အတန်း</string>
     <string name="grid_col_label">ကော်လံ</string>
     <string name="grid_insert_row">အတန်း ထည့်ရန်</string>

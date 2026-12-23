@@ -167,6 +167,10 @@
     <string name="find_replaced_and_skipped">%1$s, %2$s</string>
 
     <!-- ===== Spreadsheet toolbar ===== -->
+    <!-- Spoken label of the sheet counter at the side of a landscape screen, and title of the list of sheets it opens. -->
+    <string name="grid_sheets">Sheets</string>
+    <!-- Which sheet, page or chapter of how many, at the side of a landscape screen. -->
+    <string name="tabs_counter">%1$d / %2$d</string>
     <!-- Toolbar label under the insert row button. Five characters at most. -->
     <string name="grid_row_label">Row</string>
     <!-- Toolbar label under the insert column button. Five characters at most. -->

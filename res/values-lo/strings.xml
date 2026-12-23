@@ -77,6 +77,8 @@
         <item quantity="other">ຂ້າມ %1$d ຕາລາງສູດ</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s, %2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">ແຖວ</string>
     <string name="grid_col_label">ຖັນ</string>
     <string name="grid_insert_row">ແຊກແຖວ</string>

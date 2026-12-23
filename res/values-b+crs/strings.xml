@@ -77,6 +77,8 @@
         <item quantity="other">sote: %1$d selil ki annan formil</item>
     </plurals>
     <string name="find_replaced_and_skipped">%1$s, %2$s</string>
+    <string name="grid_sheets">Sheets</string>
+    <string name="tabs_counter">%1$d / %2$d</string>
     <string name="grid_row_label">Lin</string>
     <string name="grid_col_label">Kol.</string>
     <string name="grid_insert_row">Azoute enn lin</string>
