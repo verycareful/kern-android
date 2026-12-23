@@ -165,11 +165,11 @@ fun PptEditorScreen(
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
-        toolbar = if (landscape) null else ({ PptToolbar(vm, onShowSlides = { showSlides = true }) }),
+        picked = if (landscape) null else ({ PptToolbar(vm, onShowSlides = { showSlides = true }) }),
         find = vm,
-    ) { modifier ->
+    ) {
         LaunchedEffect(vm.find.revision) { vm.revealCurrentMatch() }
-        SlideEditor(vm, hue, landscape, onShowSlides = { showSlides = true }, modifier = modifier)
+        SlideEditor(vm, hue, landscape, onShowSlides = { showSlides = true }, modifier = Modifier.fillMaxSize())
     }
 
     if (showSlides) {

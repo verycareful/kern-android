@@ -62,6 +62,7 @@ internal object WordTables {
                     )
                 },
             rowsBound = rowsOfControl.keys.any { WordControls.isRepeatingSection(it) && WordControls.isBound(it) },
+            gridWidths = gridOf(table).map { WordXml.attribute(it, "w")?.toIntOrNull() ?: 0 },
         )
     }
 
@@ -138,7 +139,7 @@ internal object WordTables {
     }
 
     /** The source of the nearest entry before [at] that has one, else of the nearest after it. */
-    private fun neighbourOf(sources: List<Int?>, at: Int): Int? =
+    fun neighbourOf(sources: List<Int?>, at: Int): Int? =
         (at - 1 downTo 0).firstNotNullOfOrNull { sources[it] } ?: (at + 1 until sources.size).firstNotNullOfOrNull { sources[it] }
 
     /**

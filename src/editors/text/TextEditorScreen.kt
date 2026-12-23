@@ -97,11 +97,11 @@ fun TextEditorScreen(
         exportMimeType = SaveAsType.of(exportName),
         exportFileName = exportName,
         onExportToUri = vm::exportTo,
-        toolbar = if (editing) ({ SourceToolbar(vm) }) else null,
+        picked = if (editing) ({ SourceToolbar(vm) }) else null,
         find = vm,
-    ) { modifier ->
+    ) {
         val switch = rememberAutoHide(SWITCH_HIDE_DELAY_MS)
-        Box(modifier.background(KernTheme.colors.bg).revealOnTouch(switch)) {
+        Box(Modifier.fillMaxSize().background(KernTheme.colors.bg).revealOnTouch(switch)) {
             // Kept behind the editor once it has been shown, so switching back does not load
             // the page again; it takes the edited text when it is shown.
             var previewOpened by remember { mutableStateOf(false) }

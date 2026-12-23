@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -148,17 +149,20 @@ fun FileScaffold(
 
         val overlaid = bars != null
         val content = subcompose(Slot.CONTENT) {
-            content(
-                if (overlaid) {
+            if (overlaid) {
+                content(
                     PaddingValues.Absolute(
                         top = topHeight.toDp(),
                         bottom = bottomHeight.toDp(),
                         right = sideWidth.toDp(),
-                    )
-                } else {
-                    PaddingValues(0.dp)
-                },
-            )
+                    ),
+                )
+            } else {
+                // The bars have taken the bottom insets already, so the content adds none of its own.
+                Box(Modifier.consumeWindowInsets(WindowInsets.navigationBars.union(WindowInsets.ime).only(WindowInsetsSides.Bottom))) {
+                    content(PaddingValues(0.dp))
+                }
+            }
         }.map {
             it.measure(
                 if (overlaid) {

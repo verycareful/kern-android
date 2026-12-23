@@ -201,8 +201,7 @@ fun PdfEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.pdf" },
         onExportToUri = vm::exportTo,
         find = vm,
-        showFindButton = false,
-        extraActions = {
+        actions = {
             if (vm.canUndo || vm.canRedo) {
                 KernIconButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo && !vm.editBusy)
                 KernIconButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo && !vm.editBusy)
@@ -214,8 +213,8 @@ fun PdfEditorScreen(
                 onEditRepairedCopy = { repairLauncher.launch(repairedCopyName(vm.fileName)) },
             )
         },
-    ) { modifier ->
-        Column(modifier) {
+    ) {
+        Column(Modifier.fillMaxSize()) {
             vm.leftOutNotice?.let { PdfLeftOutNotice(it) }
             PdfPager(
                 vm = vm,

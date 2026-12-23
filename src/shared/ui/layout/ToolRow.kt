@@ -29,13 +29,16 @@ import androidx.compose.ui.unit.dp
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
+import dev.kern.shared.ui.DocumentGeometry
 import dev.kern.shared.ui.ScrollingText
 import dev.kern.shared.ui.ToolbarButton
 import dev.kern.shared.ui.ToolbarSeparator
 
 /**
  * One tool. A null [action] is a tool that cannot work on this file, which is not drawn;
- * [enabled] greys out one that works and has nothing to do now.
+ * [enabled] greys out one that works and has nothing to do now. [rightToLeft] is for a tool
+ * whose icon points the way the file's own text reads, such as indent; null points it the
+ * way the app reads.
  */
 data class Tool(
     val icon: ImageVector,
@@ -44,6 +47,7 @@ data class Tool(
     val label: String? = null,
     val active: Boolean = false,
     val enabled: Boolean = true,
+    val rightToLeft: Boolean? = null,
 )
 
 /** The groups that have a tool to draw, without the tools that cannot work. */
@@ -85,7 +89,15 @@ fun ToolRow(groups: List<List<Tool>>, modifier: Modifier = Modifier, vertical: B
 @Composable
 private fun ToolButton(tool: Tool) {
     val action = tool.action ?: return
-    ToolbarButton(tool.icon, tool.description, action, label = tool.label, active = tool.active, enabled = tool.enabled)
+    Pointed(tool.rightToLeft) {
+        ToolbarButton(tool.icon, tool.description, action, label = tool.label, active = tool.active, enabled = tool.enabled)
+    }
+}
+
+/** [content] with its icons pointing the way [rightToLeft] says, or the way the app reads. */
+@Composable
+private fun Pointed(rightToLeft: Boolean?, content: @Composable () -> Unit) {
+    if (rightToLeft == null) content() else DocumentGeometry(rightToLeft, content)
 }
 
 /** A tool with a label in the narrow side strip: the label sits under the icon, where it has the width. */
@@ -107,7 +119,7 @@ private fun StackedToolButton(tool: Tool) {
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(tool.icon, contentDescription = tool.description, tint = tint, modifier = Modifier.size(20.dp))
+        Pointed(tool.rightToLeft) { Icon(tool.icon, contentDescription = tool.description, tint = tint, modifier = Modifier.size(20.dp)) }
         ScrollingText(tool.label.orEmpty(), style = KernType.chip, color = tint)
     }
 }

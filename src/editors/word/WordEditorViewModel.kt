@@ -354,6 +354,9 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
     /** The grid columns the table being edited has, merged cells counted by their width. */
     val activeColumnCount: Int get() = activeTable?.let { activeBlock?.columnCount(it) } ?: 0
 
+    /** The widths of the grid columns of the table being edited, as the file gives them. */
+    val activeColumnWeights: List<Int> get() = activeTable?.let { activeBlock?.columnWeights(it) }.orEmpty()
+
     fun activeCellSpan(row: Int, col: Int): Int = activeTable?.let { activeBlock?.spanOf(it, row, col) } ?: 1
 
     fun activeColumnOf(row: Int, col: Int): Int = activeTable?.let { activeBlock?.columnOf(it, row, col) } ?: col

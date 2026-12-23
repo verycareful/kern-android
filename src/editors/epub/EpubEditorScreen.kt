@@ -100,8 +100,8 @@ fun EpubEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.epub" },
         onExportToUri = vm::exportTo,
         find = vm,
-    ) { modifier ->
-        ChapterReader(vm, hue, modifier)
+    ) {
+        ChapterReader(vm, hue, Modifier.fillMaxSize())
     }
 }
 

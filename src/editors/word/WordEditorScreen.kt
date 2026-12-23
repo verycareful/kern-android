@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -56,11 +59,11 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.layout.Tool
 import dev.kern.shared.ui.cutoutSide
 import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.rememberFastScrollTarget
-import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIconButton
@@ -113,17 +116,15 @@ fun WordEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.docx" },
         onExportToUri = vm::exportTo,
         find = vm,
-        toolbar = {
-            WordToolbar(
-                vm = vm,
-                onColor = { showColor = true },
-                onSize = { showSize = true },
-                onStyles = { showStyles = true },
-                onAlign = { showAlign = true },
-            )
-        },
-    ) { modifier ->
-        WordPage(vm, hue, modifier.fillMaxSize())
+        tools = wordTools(
+            vm = vm,
+            onColor = { showColor = true },
+            onSize = { showSize = true },
+            onStyles = { showStyles = true },
+            onAlign = { showAlign = true },
+        ),
+    ) {
+        WordPage(vm, hue, Modifier.fillMaxSize())
     }
 
     if (showColor) {
@@ -165,18 +166,15 @@ fun WordEditorScreen(
     }
 }
 
-/**
- * Full formatting toolbar with Undo/Redo, Character styling, Paragraph styles,
- * Lists and Indentation.
- */
+/** The formatting tools: undo and redo, the character styles, then the paragraph's style, lists and indentation. */
 @Composable
-private fun WordToolbar(
+private fun wordTools(
     vm: WordEditorViewModel,
     onColor: () -> Unit,
     onSize: () -> Unit,
     onStyles: () -> Unit,
     onAlign: () -> Unit,
-) {
+): List<List<Tool>> {
     val style = vm.activeStyle()
     val props = vm.activeParaProps()
     val enabled = vm.canFormat()
@@ -189,30 +187,33 @@ private fun WordToolbar(
             WordDocument.Kind.BODY, null -> R.string.word_kind_body
         },
     )
+    // The indent arrows point the way the paragraph moves; with none active, the way the app reads.
+    val paragraphDirection = props?.rightToLeft
 
-    EditorToolbar {
-        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = vm::undo, enabled = vm.canUndo)
-        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = vm::redo, enabled = vm.canRedo)
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), onClick = vm::toggleBold, active = style?.bold == true, enabled = enabled)
-        ToolbarButton(KernIcons.Italic, stringResource(R.string.fmt_italic), onClick = vm::toggleItalic, active = style?.italic == true, enabled = enabled)
-        ToolbarButton(KernIcons.Underline, stringResource(R.string.fmt_underline), onClick = vm::toggleUnderline, active = style?.underline == true, enabled = enabled)
-        ToolbarButton(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), onClick = vm::toggleStrike, active = style?.strike == true, enabled = enabled)
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.FontSize, stringResource(R.string.word_font_size), onClick = onSize, label = sizeLabel, enabled = enabled)
-        ToolbarButton(KernIcons.FontColor, stringResource(R.string.word_text_colour), onClick = onColor, active = style?.colorHex != null, enabled = enabled)
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.Text, stringResource(R.string.word_paragraph_style), onClick = onStyles, label = kindLabel, enabled = enabled)
-        ToolbarButton(KernIcons.AlignLeft, stringResource(R.string.word_alignment), onClick = onAlign, enabled = enabled)
-        ToolbarButton(KernIcons.Bullet, stringResource(R.string.word_bullet_list), onClick = vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled)
-        ToolbarButton(KernIcons.NumberedList, stringResource(R.string.word_numbered_list), onClick = vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled)
-        // The arrows point the way the paragraph moves; with none active, the way the app reads.
-        val indentButtons = @Composable {
-            ToolbarButton(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), onClick = vm::increaseIndent, enabled = enabled)
-            ToolbarButton(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), onClick = vm::decreaseIndent, enabled = enabled)
-        }
-        if (props == null) indentButtons() else DocumentGeometry(props.rightToLeft, indentButtons)
-    }
+    return listOf(
+        listOf(
+            Tool(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo),
+            Tool(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo),
+        ),
+        listOf(
+            Tool(KernIcons.Bold, stringResource(R.string.fmt_bold), vm::toggleBold, active = style?.bold == true, enabled = enabled),
+            Tool(KernIcons.Italic, stringResource(R.string.fmt_italic), vm::toggleItalic, active = style?.italic == true, enabled = enabled),
+            Tool(KernIcons.Underline, stringResource(R.string.fmt_underline), vm::toggleUnderline, active = style?.underline == true, enabled = enabled),
+            Tool(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), vm::toggleStrike, active = style?.strike == true, enabled = enabled),
+        ),
+        listOf(
+            Tool(KernIcons.FontSize, stringResource(R.string.word_font_size), onSize, label = sizeLabel, enabled = enabled),
+            Tool(KernIcons.FontColor, stringResource(R.string.word_text_colour), onColor, active = style?.colorHex != null, enabled = enabled),
+        ),
+        listOf(
+            Tool(KernIcons.Text, stringResource(R.string.word_paragraph_style), onStyles, label = kindLabel, enabled = enabled),
+            Tool(KernIcons.AlignLeft, stringResource(R.string.word_alignment), onAlign, enabled = enabled),
+            Tool(KernIcons.Bullet, stringResource(R.string.word_bullet_list), vm::toggleBulletList, active = props?.listType == WordDocument.ListType.BULLET, enabled = enabled),
+            Tool(KernIcons.NumberedList, stringResource(R.string.word_numbered_list), vm::toggleNumberedList, active = props?.listType == WordDocument.ListType.NUMBER, enabled = enabled),
+            Tool(KernIcons.IndentIncrease, stringResource(R.string.word_indent_more), vm::increaseIndent, enabled = enabled, rightToLeft = paragraphDirection),
+            Tool(KernIcons.IndentDecrease, stringResource(R.string.word_indent_less), vm::decreaseIndent, enabled = enabled, rightToLeft = paragraphDirection),
+        ),
+    )
 }
 
 @Composable
@@ -337,7 +338,10 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
 private val PAPER_SIDE = 26.dp
 
 private val PreviewColumnWidth = 100.dp
+/** The narrowest a column of the table editor is drawn; a wider table scrolls. */
 private val SheetColumnWidth = 110.dp
+
+internal const val TABLE_MATRIX_TAG = "tableMatrix"
 
 /** A revealed match lands this fraction of the viewport (1 / divisor) below the top. */
 private const val MATCH_SCROLL_DIVISOR = 4
@@ -654,46 +658,50 @@ private fun TableEditorSheet(
                         .fillMaxWidth()
                         .heightIn(max = 300.dp)
                         .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .testTag(TABLE_MATRIX_TAG)
                         .clip(RoundedCornerShape(KernRadius.innerSmall))
                         .background(colors.sunken)
-                        .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
-                        .verticalScroll(rememberScrollState())
-                        .horizontalScroll(rememberScrollState()),
+                        .border(1.dp, colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall)),
                 ) {
-                    Column {
-                        grid.forEachIndexed { r, row ->
-                            Row {
-                                Spacer(Modifier.width(SheetColumnWidth * vm.activeColumnsBefore(r)))
-                                row.forEachIndexed { c, cell ->
-                                    val isSelected = r == selectedRow && c == selectedCol
-                                    Box(
-                                        modifier = Modifier
-                                            .width(SheetColumnWidth * vm.activeCellSpan(r, c))
-                                            .heightIn(min = 44.dp)
-                                            .border(
-                                                width = if (isSelected) 2.dp else 0.5.dp,
-                                                color = if (isSelected) colors.accent else colors.borderSoft,
+                    BoxWithConstraints {
+                        // The columns share the box as the file shares its width among them.
+                        val widths = shareWidths(vm.activeColumnWeights, constraints.maxWidth, with(LocalDensity.current) { SheetColumnWidth.roundToPx() })
+                        fun widthOf(from: Int, count: Int) = widths.drop(from).take(count).sum()
+                        Column(Modifier.verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
+                            grid.forEachIndexed { r, row ->
+                                Row {
+                                    Spacer(Modifier.width(with(LocalDensity.current) { widthOf(0, vm.activeColumnsBefore(r)).toDp() }))
+                                    row.forEachIndexed { c, cell ->
+                                        val isSelected = r == selectedRow && c == selectedCol
+                                        Box(
+                                            modifier = Modifier
+                                                .width(with(LocalDensity.current) { widthOf(vm.activeColumnOf(r, c), vm.activeCellSpan(r, c)).toDp() })
+                                                .heightIn(min = 44.dp)
+                                                .border(
+                                                    width = if (isSelected) 2.dp else 0.5.dp,
+                                                    color = if (isSelected) colors.accent else colors.borderSoft,
+                                                )
+                                                .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
+                                                .clickable {
+                                                    vm.activeSelectedRow = r
+                                                    vm.activeSelectedCol = c
+                                                }
+                                                .padding(8.dp),
+                                            contentAlignment = Alignment.CenterStart,
+                                        ) {
+                                            Text(
+                                                text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
+                                                style = TextStyle(
+                                                    fontFamily = OutfitFamily,
+                                                    fontSize = 13.sp,
+                                                    color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
+                                                    fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                                                    textDirection = directionOf(vm.isActiveCellRightToLeft(r, c)),
+                                                ),
+                                                maxLines = 2,
+                                                modifier = Modifier.fillMaxWidth(),
                                             )
-                                            .background(if (isSelected) colors.accentSoft.copy(alpha = 0.35f) else colors.surface)
-                                            .clickable {
-                                                vm.activeSelectedRow = r
-                                                vm.activeSelectedCol = c
-                                            }
-                                            .padding(8.dp),
-                                        contentAlignment = Alignment.CenterStart,
-                                    ) {
-                                        Text(
-                                            text = WordRichText.showNoteMarks(AnnotatedString(cell.ifBlank { "-" }), colors.accent),
-                                            style = TextStyle(
-                                                fontFamily = OutfitFamily,
-                                                fontSize = 13.sp,
-                                                color = if (isSelected) colors.accent else if (cell.isBlank()) colors.textDim else colors.text,
-                                                fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
-                                                textDirection = directionOf(vm.isActiveCellRightToLeft(r, c)),
-                                            ),
-                                            maxLines = 2,
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
+                                        }
                                     }
                                 }
                             }

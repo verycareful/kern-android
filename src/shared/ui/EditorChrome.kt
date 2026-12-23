@@ -1,20 +1,16 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
 package dev.kern.shared.ui
 
 import android.net.Uri
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -26,28 +22,34 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import dev.kern.shared.find.FindTarget
 import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.ui.layout.FileScaffold
 import dev.kern.shared.ui.layout.FileTopBar
+import dev.kern.shared.ui.layout.HidingBars
+import dev.kern.shared.ui.layout.TabSet
+import dev.kern.shared.ui.layout.Tool
 import dev.kern.shared.ui.layout.rememberFileActions
 import dev.kern.i18n.UiText
 import dev.kern.i18n.asString
 
 /**
- * Shared editor chrome: a titled top bar with save-state subtitle, back and Save,
- * with Save As, sharing and details behind the name, an optional bottom toolbar, plus
- * loading/error handling and a content slot. Reused by the document and slide editors;
- * the host wires its ViewModel via callbacks.
+ * The chrome of the document and slide editors, on [FileScaffold]: the top bar with save
+ * state, back and Save, with Save As, sharing and details behind the name, find under it,
+ * loading and error handling, and the file's tools and tabs at the bottom. The host wires
+ * its ViewModel via callbacks.
  *
  * @param file the open file, for sharing and details; null when there is none.
  * @param hue the file-format identity colour (title square, save-state).
- * @param toolbar optional bottom toolbar (e.g. an [EditorToolbar]).
  * @param find the editor's side of find and replace: adds the magnifier left of Save and
  *        the [FindBar] under the top bar.
- * @param showFindButton whether the magnifier is shown; an editor that opens find from its own
- *        menu hides it and keeps the [FindBar].
- * @param content rendered only once loaded; receives a Modifier carrying the
- *        scaffold inset padding to use as its root.
+ * @param actions the file's own actions in the top bar, left of Find.
+ * @param notices what stays under the top bar, such as the problems of a file.
+ * @param picked what was picked, above the tools.
+ * @param tools the file's tools, in groups.
+ * @param tabs sheets, slides, pages or chapters, at the bottom edge.
+ * @param bars the bars of a page that is read, which a tap hides; null where they stay.
+ * @param content rendered only once loaded. It is given the room the bars lie over when
+ *        [bars] is set, and no padding otherwise.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditorChrome(
     title: String,
@@ -60,42 +62,50 @@ fun EditorChrome(
     exportMimeType: String,
     exportFileName: String,
     onExportToUri: (Uri, onResult: (Boolean, UiText?) -> Unit) -> Unit,
-    toolbar: (@Composable () -> Unit)? = null,
     find: FindTarget? = null,
-    showFindButton: Boolean = true,
-    extraActions: (@Composable () -> Unit)? = null,
-    content: @Composable (Modifier) -> Unit,
+    actions: (@Composable () -> Unit)? = null,
+    notices: @Composable () -> Unit = {},
+    picked: (@Composable () -> Unit)? = null,
+    tools: List<List<Tool>> = emptyList(),
+    tabs: TabSet? = null,
+    bars: HidingBars? = null,
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val colors = KernTheme.colors
-    val actions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri)
+    val fileActions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri)
+    val ready = !loading && error == null
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
-        containerColor = colors.bg,
+    FileScaffold(
         // Not the camera cutout: each editor decides how its content meets it.
-        contentWindowInsets = WindowInsets.systemBars,
         topBar = {
-            Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
-            FileTopBar(
-                name = title,
-                dirty = dirty,
-                hue = hue,
-                onBack = { backDispatcher?.onBackPressed() },
-                onName = actions.openSheet,
-                onSave = actions.save,
-            ) {
-                extraActions?.invoke()
-                if (showFindButton) find?.let { FindButton(it) }
-            }
-            find?.let { FindBar(it) }
+            Column {
+                FileTopBar(
+                    name = title,
+                    dirty = dirty,
+                    hue = hue,
+                    onBack = { backDispatcher?.onBackPressed() },
+                    onName = fileActions.openSheet,
+                    onSave = fileActions.save,
+                ) {
+                    if (ready) actions?.invoke()
+                    find?.let { FindButton(it) }
+                }
+                find?.let { FindBar(it) }
             }
         },
-        bottomBar = { toolbar?.invoke() },
+        notices = { if (ready) notices() },
+        picked = picked.takeIf { ready },
+        tools = if (ready) tools else emptyList(),
+        tabs = tabs.takeIf { ready },
+        bars = bars,
+        dirty = dirty,
+        finding = find?.find?.typing == true,
+        snackbar = { SnackbarHost(snackbar) },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        Box(Modifier.fillMaxSize()) {
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.accent)
                 error != null -> Text(
@@ -103,7 +113,7 @@ fun EditorChrome(
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = maxOf(24.dp, cutoutSide()), vertical = 24.dp),
                     color = colors.danger,
                 )
-                else -> content(Modifier.fillMaxSize())
+                else -> content(padding)
             }
         }
     }
