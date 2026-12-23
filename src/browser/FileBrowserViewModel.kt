@@ -162,9 +162,25 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
         pins = store.pins()
     }
 
-    fun recordOpen(d: ScannedDoc) {
-        store.recordOpen(d.path)
+    fun recordOpen(d: ScannedDoc) = recordOpen(d.path)
+
+    private fun recordOpen(path: String) {
+        store.recordOpen(path)
         recents = store.recents()
+    }
+
+    /** The folders Create offers, read off the main thread. */
+    suspend fun createFolders(scanDocuments: Boolean, scanDownloads: Boolean): List<CreateFolder> =
+        withContext(Dispatchers.IO) { FileScanner.folders(scanDocuments, scanDownloads) }
+
+    /** Makes the file Create was asked for and, once made, counts it as opened. */
+    suspend fun create(kind: NewFileKind, folder: File, typed: String): NewFileResult {
+        val assets = getApplication<Application>().assets
+        val result = withContext(Dispatchers.IO) {
+            NewFile.create(kind, folder, typed) { asset -> assets.open(asset).use { it.readBytes() } }
+        }
+        if (result is NewFileResult.Created) recordOpen(result.file.absolutePath)
+        return result
     }
 
     /** Deletes the file from disk and prunes it from pins/recents. Returns success. */

@@ -332,6 +332,34 @@
     <!-- ===== File browser ===== -->
     <!-- Snackbar when the chosen file is not a format Kern opens. -->
     <string name="browser_unsupported_type">Unsupported file type</string>
+    <!-- Button at the bottom of the file list that makes a new file. Very short. -->
+    <string name="browser_create">Create</string>
+    <!-- Title of the sheet that lists the kinds of file that can be made. -->
+    <string name="create_title">Create a File</string>
+    <!-- A kind of file in the Create a File sheet: plain text or source code. -->
+    <string name="create_text_or_code">Text or Code</string>
+    <!-- Line under Text or Code. .txt is a file ending, not translated. -->
+    <string name="create_text_or_code_hint">.txt, or any ending you type</string>
+    <!-- Title of the sheet that names a new file. %1$s is a kind of file, such as Markdown or Word. -->
+    <string name="create_new_title">New %1$s File</string>
+    <!-- Label of the field for the new file\'s name. Short. -->
+    <string name="create_name">Name</string>
+    <!-- Label of the choice of folder for the new file. Short. -->
+    <string name="create_folder">Folder</string>
+    <!-- The name suggested for a new file. Short. -->
+    <string name="create_untitled">Untitled</string>
+    <!-- Under the name field when it holds no name. -->
+    <string name="create_error_empty">Type a name for the file.</string>
+    <!-- Under the name field when the name holds a slash. Keep the / as it is. -->
+    <string name="create_error_slash">A name cannot contain /.</string>
+    <!-- Under the name field when the folder already has a file of that name. -->
+    <string name="create_error_taken">That name is taken. Type another one.</string>
+    <!-- Under the name field when the name is too long for a file. -->
+    <string name="create_error_too_long">That name is too long.</string>
+    <!-- Under the name field of a text or code file when the ending belongs to another kind, such as .pdf. -->
+    <string name="create_error_other_kind">That ending belongs to another kind of file.</string>
+    <!-- Under the name field when the file could not be made. %1$s is the reason. -->
+    <string name="create_error_failed">Could not create the file: %1$s</string>
     <!-- DESTRUCTIVE. Title of the confirmation dialog for deleting a file from the phone. -->
     <string name="browser_delete_title">Delete File?</string>
     <!-- DESTRUCTIVE. Body of the delete confirmation. %1$s is the file name, shown between quotation marks. -->

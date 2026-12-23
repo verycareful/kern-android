@@ -17,3 +17,4 @@ kernkraft/two-face-acknowledgements.txt	bat's syntax and theme definitions	Colou
 kernkraft/codemirror-legacy-modes-MIT.txt	CodeMirror legacy modes	Ported into the native engine's code colours	MIT	https://github.com/codemirror/legacy-modes
 kernkraft/codemirror-language-data-MIT.txt	CodeMirror language data	File names, extensions and MIME types the native engine uses to name a file's language	MIT	https://github.com/codemirror/language-data
 kernkraft/tree-sitter-grammars-MIT.txt	tree-sitter grammars	Licence texts of seven code grammars inside the native engine (C++, HTML, Java, Kotlin, Lua, Ruby, TypeScript)	MIT	https://github.com/tree-sitter
+common/AGPL-3.0-or-later.txt	Blank documents	The empty Word and Excel files a new file starts as, written with Apache POI	AGPL-3.0-or-later	https://github.com/verycareful/kern-android

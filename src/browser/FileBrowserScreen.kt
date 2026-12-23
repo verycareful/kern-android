@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -136,6 +138,7 @@ fun FileBrowserScreen(
     var infoDoc by remember { mutableStateOf<ScannedDoc?>(null) }
     var deleteDoc by remember { mutableStateOf<ScannedDoc?>(null) }
     var sortOpen by remember { mutableStateOf(false) }
+    var creating by rememberSaveable { mutableStateOf(false) }
 
     // Resuming covers the first load, the return from another app or from the system
     // access page, and the return from an editor: this screen's lifecycle is its
@@ -213,6 +216,7 @@ fun FileBrowserScreen(
                 BrowserBottomBar(
                     view = vm.view,
                     onSelect = vm::selectView,
+                    onCreate = if (settings.scanDocuments || settings.scanDownloads) ({ creating = true }) else null,
                     onOpen = { pickLauncher.launch(arrayOf("*/*")) },
                 )
             }
@@ -249,6 +253,21 @@ fun FileBrowserScreen(
     }
 
     if (sortOpen) SortSheet(vm, onClose = { sortOpen = false })
+
+    if (creating) {
+        val folders by produceState(emptyList<CreateFolder>(), settings.scanDocuments, settings.scanDownloads) {
+            value = vm.createFolders(settings.scanDocuments, settings.scanDownloads)
+        }
+        CreateSheet(
+            folders = folders,
+            create = vm::create,
+            onCreated = { made ->
+                creating = false
+                onOpenDocument(made.format, Uri.encode(Uri.fromFile(made.file).toString()))
+            },
+            onDismiss = { creating = false },
+        )
+    }
 
     menuDoc?.let { doc ->
         ActionsSheet(
@@ -324,9 +343,10 @@ private fun BrowserHeader(
     }
 }
 
-/** Recent and All Files at the bottom edge, with Open beside them. */
+/** Recent and All Files at the bottom edge, with Create and Open beside them. */
 @Composable
-private fun BrowserBottomBar(view: BrowserView, onSelect: (BrowserView) -> Unit, onOpen: () -> Unit) {
+private fun BrowserBottomBar(view: BrowserView, onSelect: (BrowserView) -> Unit, onCreate: (() -> Unit)?, onOpen: () -> Unit) {
+    val createLabel = stringResource(R.string.browser_create)
     val openLabel = stringResource(R.string.browser_action_open)
     Column(Modifier.fillMaxWidth().background(KernTheme.colors.bg).navigationBarsPadding()) {
         KernDivider()
@@ -335,7 +355,10 @@ private fun BrowserBottomBar(view: BrowserView, onSelect: (BrowserView) -> Unit,
                 labels = listOf(stringResource(R.string.browser_recent), stringResource(R.string.browser_all_files)),
                 selected = if (view == BrowserView.RECENT) 0 else 1,
                 onSelect = { onSelect(if (it == 0) BrowserView.RECENT else BrowserView.ALL) },
-                actions = listOf(TabAction(KernIcons.Folder, openLabel, onOpen)),
+                actions = listOfNotNull(
+                    onCreate?.let { TabAction(KernIcons.Plus, createLabel, it) },
+                    TabAction(KernIcons.Folder, openLabel, onOpen),
+                ),
             ),
             Modifier.fillMaxWidth().padding(vertical = 4.dp),
         )

@@ -47,7 +47,7 @@ class FileBrowserScreenTest {
         shadowOf(app).grantPermissions(Manifest.permission.READ_EXTERNAL_STORAGE)
         documents = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS).apply {
             deleteRecursively()
-            mkdirs()
+            File(this, "Notes").mkdirs()
         }
     }
 
@@ -70,17 +70,35 @@ class FileBrowserScreenTest {
     }
 
     @Test
-    fun recent_and_all_files_sit_at_the_bottom_with_open() {
+    fun recent_and_all_files_sit_at_the_bottom_with_create_and_open() {
         show()
         val search = compose.onNodeWithText("Search Documents & Downloads").getBoundsInRoot()
-        for (label in listOf("Recent", "All Files", "Open")) {
+        for (label in listOf("Recent", "All Files", "Create", "Open")) {
             compose.onNodeWithText(label).assertIsDisplayed()
         }
         val recent = compose.onNodeWithText("Recent").getBoundsInRoot()
-        val open = compose.onNodeWithText("Open").getBoundsInRoot()
+        val create = compose.onNodeWithText("Create").getBoundsInRoot()
         assertTrue(recent.top > search.bottom)
-        assertEquals((recent.top + recent.bottom) / 2, (open.top + open.bottom) / 2)
+        assertEquals((recent.top + recent.bottom) / 2, (create.top + create.bottom) / 2)
         compose.onNodeWithText("All Files").press()
         compose.onNodeWithText("All Files").assertIsSelected()
+    }
+
+    @Test
+    fun create_offers_its_kinds() {
+        show()
+        compose.onNodeWithText("Create").press()
+        compose.onNodeWithText("Create a File").assertIsDisplayed()
+        compose.onNodeWithText("Markdown").press()
+        compose.onNodeWithText("New Markdown File").assertIsDisplayed()
+        compose.onNodeWithText("Documents").assertIsDisplayed()
+    }
+
+    @Test
+    fun the_folders_offered_are_documents_first_then_the_folders_in_it() {
+        val labels = FileScanner.folders(scanDocuments = true, scanDownloads = true).map { it.label }
+        assertEquals(listOf("Documents", "Documents/Notes"), labels.take(2))
+        assertEquals("Download", labels[2])
+        assertTrue(FileScanner.folders(scanDocuments = false, scanDownloads = false).isEmpty())
     }
 }
