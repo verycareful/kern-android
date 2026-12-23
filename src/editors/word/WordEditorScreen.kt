@@ -66,6 +66,7 @@ import dev.kern.shared.ui.FastScrollBox
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.KernBottomSheet
+import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.ToolbarButton
@@ -783,27 +784,5 @@ private fun WordAlignPicker(props: WordDocument.ParaProps, onPick: (WordDocument
             OptionRow(stringResource(R.string.word_align_right), selected = props.align == props.rightAlign, onClick = { onPick(props.rightAlign) })
             OptionRow(stringResource(R.string.word_align_justify), selected = props.align == WordDocument.Align.JUSTIFY, onClick = { onPick(WordDocument.Align.JUSTIFY) })
         }
-    }
-}
-
-@Composable
-private fun OptionRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    val colors = KernTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .background(if (selected) colors.accentSoft else Color.Transparent)
-            .padding(horizontal = 22.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Text(
-            label,
-            style = KernType.body,
-            color = if (selected) colors.accent else colors.text,
-            modifier = Modifier.weight(1f),
-        )
-        if (selected) Text("✓", style = KernType.body, color = colors.accent)
     }
 }

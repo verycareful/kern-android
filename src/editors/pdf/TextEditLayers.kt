@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.shared.ui.KernBottomSheet
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -25,8 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import dev.kern.pdfbridge.PdfPageFont
 import dev.kern.pdfbridge.PdfTextBlock
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
@@ -164,54 +168,56 @@ private fun NewTextField(
                 Modifier.background(colors.surface, RoundedCornerShape(KernRadius.innerSmall)).padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                FontChip(vm, edit)
-                SizeChip(vm, edit)
+                FontChip(edit.fonts.fonts, edit.font, vm::chooseNewTextFont)
+                SizeChip(edit.effectiveSize, vm::chooseNewTextSize)
             }
         }
     }
     }
 }
 
-/** The font new text follows, and a menu of the page's fonts; on a page with no text there is no other to choose. */
+/** The font new text follows, and a sheet of the page's fonts; on a page with no text there is no other to choose. */
 @Composable
-private fun FontChip(vm: PdfEditorViewModel, edit: PdfEditorViewModel.NewText) {
+internal fun FontChip(fonts: List<PdfPageFont>, chosen: PdfPageFont?, onChoose: (PdfPageFont) -> Unit) {
     val colors = KernTheme.colors
     var open by remember { mutableStateOf(false) }
-    Box {
-        BarChip(TextEditModel.fontLabel(edit.font).asString(), selected = false, enabled = edit.fonts.fonts.size > 1) { open = true }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surface) {
-            for (font in edit.fonts.fonts) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            stringResource(R.string.pdf_font_and_size, TextEditModel.fontName(font.font), TextEditModel.sizeLabel(font.size).asString()),
-                            color = if (font == edit.font) colors.accent else colors.text,
-                        )
-                    },
-                    onClick = { open = false; vm.chooseNewTextFont(font) },
-                )
+    BarChip(TextEditModel.fontLabel(chosen).asString(), selected = false, enabled = fonts.size > 1) { open = true }
+    if (open) {
+        ChoiceSheet(onDismiss = { open = false }) {
+            for (font in fonts) {
+                val label = stringResource(R.string.pdf_font_and_size, TextEditModel.fontName(font.font), TextEditModel.sizeLabel(font.size).asString())
+                OptionRow(label, selected = font == chosen) {
+                    open = false
+                    onChoose(font)
+                }
             }
         }
     }
 }
 
-/** The size new text is set in, and a menu of sizes to choose from. */
+/** The size new text is set in, and a sheet of sizes to choose from. */
 @Composable
-private fun SizeChip(vm: PdfEditorViewModel, edit: PdfEditorViewModel.NewText) {
+internal fun SizeChip(chosen: Double, onChoose: (Double) -> Unit) {
     val colors = KernTheme.colors
     var open by remember { mutableStateOf(false) }
-    Box {
-        BarChip(TextEditModel.sizeLabel(edit.effectiveSize).asString(), selected = false) { open = true }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surface) {
+    BarChip(TextEditModel.sizeLabel(chosen).asString(), selected = false) { open = true }
+    if (open) {
+        ChoiceSheet(onDismiss = { open = false }) {
             for (size in TextEditModel.SIZES) {
-                DropdownMenuItem(
-                    text = {
-                        Text(TextEditModel.sizeLabel(size).asString(), color = if (size == edit.effectiveSize) colors.accent else colors.text)
-                    },
-                    onClick = { open = false; vm.chooseNewTextSize(size) },
-                )
+                OptionRow(TextEditModel.sizeLabel(size).asString(), selected = size == chosen) {
+                    open = false
+                    onChoose(size)
+                }
             }
         }
+    }
+}
+
+/** A sheet of [rows] to choose one from, scrolling when they are taller than the screen. */
+@Composable
+private fun ChoiceSheet(onDismiss: () -> Unit, rows: @Composable ColumnScope.() -> Unit) {
+    KernBottomSheet(onDismiss = onDismiss) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp), content = rows)
     }
 }
 
