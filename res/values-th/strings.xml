@@ -17,6 +17,7 @@
     <string name="editor_saved">บันทึกแล้ว</string>
     <string name="editor_save_failed">บันทึกไม่สำเร็จ</string>
     <string name="editor_read_only">ไฟล์นี้เป็นแบบอ่านอย่างเดียว ใช้ส่งออกเพื่อบันทึกสำเนา</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ส่งออกสำเนา</string>
     <string name="save_nothing">ไม่มีสิ่งที่ต้องบันทึก</string>
     <string name="unsaved_title">ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกหรือไม่</string>

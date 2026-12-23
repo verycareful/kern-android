@@ -17,6 +17,7 @@
     <string name="editor_saved">Sábháilte</string>
     <string name="editor_save_failed">Theip ar an sábháil</string>
     <string name="editor_read_only">Tá an comhad seo inléite amháin. Úsáid “Easpórtáil cóip” chun cóip a shábháil.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Easpórtáil cóip</string>
     <string name="save_nothing">Níl aon rud le sábháil.</string>
     <string name="unsaved_title">Na hathruithe gan sábháil a chaitheamh amach?</string>

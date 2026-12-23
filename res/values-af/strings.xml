@@ -17,6 +17,7 @@
     <string name="editor_saved">Gestoor</string>
     <string name="editor_save_failed">Stoor het misluk</string>
     <string name="editor_read_only">Hierdie lêer is slegs leesbaar. Gebruik Voer uit om \'n kopie te stoor.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Voer \'n kopie uit</string>
     <string name="save_nothing">Niks om te stoor nie.</string>
     <string name="unsaved_title">Ongestoorde veranderinge weggooi?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">Ojeñongatu</string>
     <string name="editor_save_failed">Ñongatu ojavy</string>
     <string name="editor_read_only">Ko marandurenda ikatu oñemoñe\'ẽ añoite. Eipuru «Emosẽ kopia» eñongatu hag̃ua peteĩ kopia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Emosẽ kopia</string>
     <string name="save_nothing">Ndaipóri mba\'eve eñongatu hag̃ua.</string>
     <string name="unsaved_title">Emombo ñemoambue ojeñongatu\'ỹva?</string>

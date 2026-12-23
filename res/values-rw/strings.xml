@@ -17,6 +17,7 @@
     <string name="editor_saved">Byabitswe</string>
     <string name="editor_save_failed">Kubika byanze</string>
     <string name="editor_read_only">Iyi dosiye ishobora gusomwa gusa. Koresha “Sohora kopi” kugira ngo ubike kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Sohora kopi</string>
     <string name="save_nothing">Nta kintu cyo kubika.</string>
     <string name="unsaved_title">Guta impinduka zitabitswe?</string>

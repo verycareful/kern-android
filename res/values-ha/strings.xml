@@ -17,6 +17,7 @@
     <string name="editor_saved">An ajiye</string>
     <string name="editor_save_failed">Ajiyewa ta kasa</string>
     <string name="editor_read_only">Ana iya karanta wannan fayil kawai. Yi amfani da Fitar don ajiye kwafi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Fitar da kwafi</string>
     <string name="save_nothing">Babu abin da za a ajiye.</string>
     <string name="unsaved_title">A watsar da canje-canjen da ba a ajiye ba?</string>

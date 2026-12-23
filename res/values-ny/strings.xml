@@ -17,6 +17,7 @@
     <string name="editor_saved">Zasungidwa</string>
     <string name="editor_save_failed">Kusunga kwalephera</string>
     <string name="editor_read_only">Fayilo iyi ndi yowerenga yokha. Gwiritsani ntchito “Tumizani kopi” kuti musunge kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Tumizani kopi</string>
     <string name="save_nothing">Palibe choti musunge.</string>
     <string name="unsaved_title">Kodi mukufuna kutaya zosintha zosasungidwa?</string>

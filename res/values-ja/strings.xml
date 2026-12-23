@@ -17,6 +17,7 @@
     <string name="editor_saved">保存しました</string>
     <string name="editor_save_failed">保存に失敗しました</string>
     <string name="editor_read_only">このファイルは読み取り専用です。コピーを保存するには「エクスポート」を使ってください。</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">コピーをエクスポート</string>
     <string name="save_nothing">保存するものがありません。</string>
     <string name="unsaved_title">未保存の変更を破棄しますか？</string>

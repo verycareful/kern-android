@@ -17,6 +17,7 @@
     <string name="editor_saved">Kugciniwe</string>
     <string name="editor_save_failed">Ukugcina akuphumelelanga</string>
     <string name="editor_read_only">Le fayile yokufunda kuphela. Sebenzisa u-“Thumela ngaphandle ikopi” ukugcina ikopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Thumela ngaphandle ikopi</string>
     <string name="save_nothing">Akukho nto yokugcina.</string>
     <string name="unsaved_title">Lahla utshintsho olungagcinwanga?</string>

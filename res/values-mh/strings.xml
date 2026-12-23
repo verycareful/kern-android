@@ -17,6 +17,7 @@
     <string name="editor_saved">Kōjparok</string>
     <string name="editor_save_failed">Kōjparok eo ejjab maron</string>
     <string name="editor_read_only">Faelo in ej kōnaan lale wōt. Kōjerbale “Ekspōt kopi” bwe kwōn kōjparok kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ekspōt kopi</string>
     <string name="save_nothing">Ejjeļo̧k men ñan kōjparok.</string>
     <string name="unsaved_title">Kolok ukok ko rejjab kōjparok?</string>

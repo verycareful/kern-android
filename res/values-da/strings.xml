@@ -17,6 +17,7 @@
     <string name="editor_saved">Gemt</string>
     <string name="editor_save_failed">Kunne ikke gemme</string>
     <string name="editor_read_only">Denne fil er skrivebeskyttet. Brug »Eksportér en kopi« for at gemme en kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksportér en kopi</string>
     <string name="save_nothing">Intet at gemme.</string>
     <string name="unsaved_title">Kassér ugemte ændringer?</string>

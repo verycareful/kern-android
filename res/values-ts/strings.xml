@@ -17,6 +17,7 @@
     <string name="editor_saved">Ku hlayisiwile</string>
     <string name="editor_save_failed">Ku hlayisa ku hlulekile</string>
     <string name="editor_read_only">Fayili leyi i ya ku hlaya ntsena. Tirhisa “Rhumela kopi handle” ku hlayisa kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Rhumela kopi handle</string>
     <string name="save_nothing">A ku na nchumu wo hlayisa.</string>
     <string name="unsaved_title">Lahla ku cinca loku nga hlayisiwangiki?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">محفوظ ہو گیا</string>
     <string name="editor_save_failed">محفوظ نہیں ہو سکیا</string>
     <string name="editor_read_only">ایہہ فائل صرف پڑھن لئی اے۔ کاپی محفوظ کرن لئی ایکسپورٹ ورتو۔</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">کاپی ایکسپورٹ کرو</string>
     <string name="save_nothing">محفوظ کرن لئی کجھ نہیں۔</string>
     <string name="unsaved_title">غیر محفوظ تبدیلیاں سُٹ دیو؟</string>

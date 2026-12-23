@@ -17,6 +17,7 @@
     <string name="editor_saved">Imata</string>
     <string name="editor_save_failed">Imañax pantjawayi</string>
     <string name="editor_read_only">Aka archivox liytañatakikiwa. Apaña apnaqam mä copia imañataki.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Mä copia apaña</string>
     <string name="save_nothing">Imañatakix janiw kunas utjkiti.</string>
     <string name="unsaved_title">¿Jan imata mayjt\'awinaka chhaqtayañati?</string>

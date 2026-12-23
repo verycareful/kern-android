@@ -17,6 +17,7 @@
     <string name="editor_saved">Kugciniwe</string>
     <string name="editor_save_failed">Ukugcina kuhlulekile</string>
     <string name="editor_read_only">Lefayela lingalitshwa kuphela. Sebenzisa u-“Thumela ikhophi ngaphandle” ukuze ugcine ikhophi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Thumela ikhophi ngaphandle</string>
     <string name="save_nothing">Akukho okungagcinwa.</string>
     <string name="unsaved_title">Lahla izinguquko ezingagcinwanga?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">Sa maroroi</string>
     <string name="editor_save_failed">E sega ni rawa ni maroroi</string>
     <string name="editor_read_only">Na faile oqo e wili walega. Vakayagataka na Export me maroroi kina e dua na kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Export e dua na kopi</string>
     <string name="save_nothing">E sega na ka me maroroi.</string>
     <string name="unsaved_title">Biuta na veisau e se sega ni maroroi?</string>

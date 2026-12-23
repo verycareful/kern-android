@@ -17,6 +17,7 @@
     <string name="editor_saved">Αποθηκεύτηκε</string>
     <string name="editor_save_failed">Η αποθήκευση απέτυχε</string>
     <string name="editor_read_only">Αυτό το αρχείο είναι μόνο για ανάγνωση. Χρησιμοποιήστε την Εξαγωγή για να αποθηκεύσετε αντίγραφο.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Εξαγωγή αντιγράφου</string>
     <string name="save_nothing">Δεν υπάρχει τίποτα για αποθήκευση.</string>
     <string name="unsaved_title">Απόρριψη των μη αποθηκευμένων αλλαγών;</string>

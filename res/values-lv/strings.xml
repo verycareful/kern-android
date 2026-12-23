@@ -17,6 +17,7 @@
     <string name="editor_saved">Saglabāts</string>
     <string name="editor_save_failed">Saglabāšana neizdevās</string>
     <string name="editor_read_only">Šis fails ir tikai lasāms. Lai saglabātu kopiju, izmantojiet „Eksportēt kopiju“.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksportēt kopiju</string>
     <string name="save_nothing">Nav ko saglabāt.</string>
     <string name="unsaved_title">Atmest nesaglabātās izmaiņas?</string>

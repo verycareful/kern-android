@@ -17,6 +17,7 @@
     <string name="editor_saved">Hat tomarkirin</string>
     <string name="editor_save_failed">Tomarkirin têk çû</string>
     <string name="editor_read_only">Ev pel tenê-xwendinê ye. «Kopiyekê derxe» bi kar bîne da ku kopiyekê tomar bikî.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Kopiyekê derxe</string>
     <string name="save_nothing">Tiştek tuneye ku were tomarkirin.</string>
     <string name="unsaved_title">Guhertinên nehatine tomarkirin werin red kirin?</string>

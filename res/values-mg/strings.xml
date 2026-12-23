@@ -17,6 +17,7 @@
     <string name="editor_saved">Voatahiry</string>
     <string name="editor_save_failed">Tsy nahomby ny fitehirizana</string>
     <string name="editor_read_only">Vakiana fotsiny ity rakitra ity. Ampiasao ny “Avoaka ny kopia” hitehirizana kopia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Avoaka ny kopia</string>
     <string name="save_nothing">Tsy misy hotehirizina.</string>
     <string name="unsaved_title">Ariana ve ny fanovana tsy voatahiry?</string>

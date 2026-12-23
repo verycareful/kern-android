@@ -17,6 +17,7 @@
     <string name="editor_saved">Ng mla save</string>
     <string name="editor_save_failed">A save a diak el mla</string>
     <string name="editor_read_only">Tia a file a read-only. Ouchais a Export er a copy el mo save a copy.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Export a copy</string>
     <string name="save_nothing">Ng diak a ngerang el save.</string>
     <string name="unsaved_title">Discard a changes el diak el save?</string>

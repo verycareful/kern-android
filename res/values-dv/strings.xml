@@ -17,6 +17,7 @@
     <string name="editor_saved">ސޭވް ކުރެވިއްޖެ</string>
     <string name="editor_save_failed">ސޭވް ނުކުރެވުނު</string>
     <string name="editor_read_only">މި ފައިލް ކިޔުމަށް ހަމައެކަނި. ކޮޕީއެއް ސޭވްކުރަން އެކްސްޕޯޓް ބޭނުންކުރޭ.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ކޮޕީއެއް އެކްސްޕޯޓްކުރުން</string>
     <string name="save_nothing">ސޭވްކުރަން އެއްވެސް ކަމެއް ނެތް.</string>
     <string name="unsaved_title">ސޭވް ނުކުރެވުނު ބަދަލުތައް ދޫކޮށްލަންވީތަ؟</string>

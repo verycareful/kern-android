@@ -17,6 +17,7 @@
     <string name="editor_saved">Saklanyldy</string>
     <string name="editor_save_failed">Saklamak şowsuz boldy</string>
     <string name="editor_read_only">Bu faýl diňe okamak üçin. Nusgany saklamak üçin «Nusgany eksport et» ulanyň.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Nusgany eksport et</string>
     <string name="save_nothing">Saklamaly zat ýok.</string>
     <string name="unsaved_title">Saklanylmadyk üýtgeşmeler taşlansynmy?</string>

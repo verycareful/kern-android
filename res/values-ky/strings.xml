@@ -17,6 +17,7 @@
     <string name="editor_saved">Сакталды</string>
     <string name="editor_save_failed">Сактоо ишке ашкан жок</string>
     <string name="editor_read_only">Бул файл окуу үчүн гана. Көчүрмөсүн сактоо үчүн «Көчүрмөнү экспорттоо» функциясын колдонуңуз.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Көчүрмөнү экспорттоо</string>
     <string name="save_nothing">Сактоо үчүн эч нерсе жок.</string>
     <string name="unsaved_title">Сакталбаган өзгөртүүлөр четке кагылсынбы?</string>

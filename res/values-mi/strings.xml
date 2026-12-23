@@ -17,6 +17,7 @@
     <string name="editor_saved">Kua tiakina</string>
     <string name="editor_save_failed">I rahua te tiaki</string>
     <string name="editor_read_only">He kōnae pānui anake tēnei. Whakamahia “Kaweake i tētahi kape” hei tiaki i tētahi kape.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Kaweake i tētahi kape</string>
     <string name="save_nothing">Kāore he mea hei tiaki.</string>
     <string name="unsaved_title">Panga ngā huringa kāore anō kia tiakina?</string>

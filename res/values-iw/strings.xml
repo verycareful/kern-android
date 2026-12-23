@@ -17,6 +17,7 @@
     <string name="editor_saved">נשמר</string>
     <string name="editor_save_failed">השמירה נכשלה</string>
     <string name="editor_read_only">הקובץ הזה הוא לקריאה בלבד. השתמש ב“ייצוא עותק” כדי לשמור עותק.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ייצוא עותק</string>
     <string name="save_nothing">אין מה לשמור.</string>
     <string name="unsaved_title">להשליך שינויים שלא נשמרו?</string>

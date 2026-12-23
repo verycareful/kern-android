@@ -17,6 +17,7 @@
     <string name="editor_saved">Sev pinis</string>
     <string name="editor_save_failed">Sev i no kamap</string>
     <string name="editor_read_only">Dispela fail em i ritim tasol. Yusim Salim i go bilong sevim wanpela kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Salim i go wanpela kopi</string>
     <string name="save_nothing">Nogat samting bilong sevim.</string>
     <string name="unsaved_title">Tromoi ol senis i no sev yet?</string>

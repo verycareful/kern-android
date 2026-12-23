@@ -17,6 +17,7 @@
     <string name="editor_saved">Imehifadhiwa</string>
     <string name="editor_save_failed">Imeshindwa kuhifadhi</string>
     <string name="editor_read_only">Faili hili ni la kusoma tu. Tumia Hamisha ili kuhifadhi nakala.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Hamisha nakala</string>
     <string name="save_nothing">Hakuna cha kuhifadhi.</string>
     <string name="unsaved_title">Ufute mabadiliko ambayo hayajahifadhiwa?</string>

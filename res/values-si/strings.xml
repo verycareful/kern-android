@@ -17,6 +17,7 @@
     <string name="editor_saved">සුරකින ලදී</string>
     <string name="editor_save_failed">සුරැකීම අසාර්ථක විය</string>
     <string name="editor_read_only">මෙම ගොනුව කියවීමට පමණි. පිටපතක් සුරැකීමට “පිටපතක් අපනයනය කරන්න” භාවිත කරන්න.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">පිටපතක් අපනයනය කරන්න</string>
     <string name="save_nothing">සුරැකීමට කිසිවක් නැත.</string>
     <string name="unsaved_title">නොසුරැකූ වෙනස්කම් බැහැර කරන්නද?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">Zvachengetwa</string>
     <string name="editor_save_failed">Kuchengeta kwatadza</string>
     <string name="editor_read_only">Faira iyi inongoverengwa chete. Shandisa “Tumira kopi kunze” kuchengeta kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Tumira kopi kunze</string>
     <string name="save_nothing">Hapana chekuchengeta.</string>
     <string name="unsaved_title">Rasa zvichinjo zvisina kuchengetwa?</string>

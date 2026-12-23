@@ -17,6 +17,7 @@
     <string name="editor_saved">已儲存</string>
     <string name="editor_save_failed">儲存失敗</string>
     <string name="editor_read_only">這個檔案為唯讀。請使用「匯出副本」儲存一份副本。</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">匯出副本</string>
     <string name="save_nothing">沒有需要儲存的內容。</string>
     <string name="unsaved_title">要捨棄未儲存的變更嗎？</string>

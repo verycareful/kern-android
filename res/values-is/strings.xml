@@ -17,6 +17,7 @@
     <string name="editor_saved">Vistað</string>
     <string name="editor_save_failed">Vistun mistókst</string>
     <string name="editor_read_only">Þessi skrá er skrifvarin. Notaðu „Flytja út afrit“ til að vista afrit.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Flytja út afrit</string>
     <string name="save_nothing">Ekkert til að vista.</string>
     <string name="unsaved_title">Henda óvistuðum breytingum?</string>

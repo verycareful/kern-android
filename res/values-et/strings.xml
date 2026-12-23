@@ -17,6 +17,7 @@
     <string name="editor_saved">Salvestatud</string>
     <string name="editor_save_failed">Salvestamine ebaõnnestus</string>
     <string name="editor_read_only">See fail on kirjutuskaitstud. Koopia salvestamiseks kasuta ekspordi funktsiooni.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ekspordi koopia</string>
     <string name="save_nothing">Pole midagi salvestada.</string>
     <string name="unsaved_title">Kas loobuda salvestamata muudatustest?</string>

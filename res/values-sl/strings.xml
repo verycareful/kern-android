@@ -17,6 +17,7 @@
     <string name="editor_saved">Shranjeno</string>
     <string name="editor_save_failed">Shranjevanje ni uspelo</string>
     <string name="editor_read_only">Ta datoteka je samo za branje. Za shranjevanje kopije uporabite „Izvozi kopijo“.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Izvozi kopijo</string>
     <string name="save_nothing">Ni kaj shraniti.</string>
     <string name="unsaved_title">Zavreči neshranjene spremembe?</string>

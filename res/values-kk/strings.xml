@@ -17,6 +17,7 @@
     <string name="editor_saved">Сақталды</string>
     <string name="editor_save_failed">Сақтау сәтсіз аяқталды</string>
     <string name="editor_read_only">Бұл файл тек оқуға арналған. Көшірмені сақтау үшін «Көшірмені экспорттау» пәрменін пайдаланыңыз.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Көшірмені экспорттау</string>
     <string name="save_nothing">Сақтайтын ештеңе жоқ.</string>
     <string name="unsaved_title">Сақталмаған өзгерістер тасталсын ба?</string>

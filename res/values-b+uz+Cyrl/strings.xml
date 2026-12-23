@@ -17,6 +17,7 @@
     <string name="editor_saved">Сақланди</string>
     <string name="editor_save_failed">Сақлаб бўлмади</string>
     <string name="editor_read_only">Бу файл фақат ўқиш учун. Нусхани сақлаш учун «Нусхани экспорт қилиш» тугмасидан фойдаланинг.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Нусхани экспорт қилиш</string>
     <string name="save_nothing">Сақлаш учун ҳеч нарса йўқ.</string>
     <string name="unsaved_title">Сақланмаган ўзгаришлар ташлаб юборилсинми?</string>

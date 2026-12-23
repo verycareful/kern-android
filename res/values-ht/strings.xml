@@ -17,6 +17,7 @@
     <string name="editor_saved">Anrejistre</string>
     <string name="editor_save_failed">Anrejistreman an echwe</string>
     <string name="editor_read_only">Fichye sa a se pou li sèlman. Sèvi ak «Ekspòte yon kopi» pou anrejistre yon kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ekspòte yon kopi</string>
     <string name="save_nothing">Pa gen anyen pou anrejistre.</string>
     <string name="unsaved_title">Jete chanjman ki pa anrejistre yo?</string>

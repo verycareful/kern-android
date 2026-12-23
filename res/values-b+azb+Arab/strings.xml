@@ -17,6 +17,7 @@
     <string name="editor_saved">ذخیره اولوندو</string>
     <string name="editor_save_failed">ذخیره ائتمک اوْلمادی</string>
     <string name="editor_read_only">بو فایل ساده‌جه اوخونماق اوچوندور. کوپی ذخیره ائتمک اوچون خروجی‌دن ایستیفاده ائدین.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">کوپی‌نین خروجیسی</string>
     <string name="save_nothing">ذخیره ائدیلجک بیر شئی یوخدور.</string>
     <string name="unsaved_title">ذخیره اولونماییب دییشیکلیکلر آتیلسین؟</string>

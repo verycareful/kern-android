@@ -17,6 +17,7 @@
     <string name="editor_saved">Sačuvano</string>
     <string name="editor_save_failed">Čuvanje nije uspelo</string>
     <string name="editor_read_only">Ova datoteka je samo za čitanje. Koristi „Izvezi kopiju“ da sačuvaš kopiju.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Izvezi kopiju</string>
     <string name="save_nothing">Nema šta da se sačuva.</string>
     <string name="unsaved_title">Odbaciti nesačuvane promene?</string>

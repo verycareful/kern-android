@@ -17,6 +17,7 @@
     <string name="editor_saved">Gespäichert</string>
     <string name="editor_save_failed">Späicheren feelgeschloen</string>
     <string name="editor_read_only">Dëse Fichier ass just liesbar. Benotz „Kopie exportéieren“, fir eng Kopie ze späicheren.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Kopie exportéieren</string>
     <string name="save_nothing">Näischt ze späicheren.</string>
     <string name="unsaved_title">Net gespäichert Ännerungen verwerfen?</string>

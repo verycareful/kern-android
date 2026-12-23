@@ -17,6 +17,7 @@
     <string name="editor_saved">Save hua</string>
     <string name="editor_save_failed">Save nai hua</string>
     <string name="editor_read_only">Ye file sirf padhne ke liye hai. Copy save karne ke liye Export karo.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Copy export karo</string>
     <string name="save_nothing">Save karne ke liye kuch nai hai.</string>
     <string name="unsaved_title">Save nai kiya badlaw fek do?</string>

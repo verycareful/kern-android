@@ -17,6 +17,7 @@
     <string name="editor_saved">Kaydedildi</string>
     <string name="editor_save_failed">Kaydetme başarısız</string>
     <string name="editor_read_only">Bu dosya salt okunur. Kopyasını kaydetmek için Dışa aktar düğmesini kullanın.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Kopyayı dışa aktar</string>
     <string name="save_nothing">Kaydedilecek bir şey yok.</string>
     <string name="unsaved_title">Kaydedilmemiş değişiklikler silinsin mi?</string>

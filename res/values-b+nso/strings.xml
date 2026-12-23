@@ -17,6 +17,7 @@
     <string name="editor_saved">Go bolokilwe</string>
     <string name="editor_save_failed">Go boloka go paletšwe</string>
     <string name="editor_read_only">Faele ye e balwa fela. Diriša “Romela kopi ka ntle” go boloka kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Romela kopi ka ntle</string>
     <string name="save_nothing">Ga go selo sa go boloka.</string>
     <string name="unsaved_title">Lahla diphetogo tšeo di sa bolokwago?</string>

@@ -269,7 +269,8 @@ fun KernToggle(
 
 /**
  * Top app bar: optional back, title (optionally mono with a leading format
- * square), optional mono subtitle, trailing actions. 48dp min height.
+ * square), optional mono subtitle, trailing actions. 48dp min height. With
+ * [onTitleClick] the title is a button, named [titleClickLabel] to a screen reader.
  */
 @Composable
 fun KernTopBar(
@@ -281,6 +282,8 @@ fun KernTopBar(
     formatColor: Color? = null,
     monoTitle: Boolean = false,
     showDivider: Boolean = true,
+    onTitleClick: (() -> Unit)? = null,
+    titleClickLabel: String? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = KernTheme.colors
@@ -299,6 +302,7 @@ fun KernTopBar(
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .then(if (onTitleClick != null) Modifier.clickable(onClickLabel = titleClickLabel, onClick = onTitleClick) else Modifier)
                     .padding(start = if (onBack != null) 2.dp else 8.dp),
             ) {
                 Row(

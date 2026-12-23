@@ -17,6 +17,7 @@
     <string name="editor_saved">Disimpan</string>
     <string name="editor_save_failed">Gagal menyimpan</string>
     <string name="editor_read_only">Fail ini baca sahaja. Gunakan “Eksport salinan” untuk menyimpan salinan.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksport salinan</string>
     <string name="save_nothing">Tiada apa-apa untuk disimpan.</string>
     <string name="unsaved_title">Buang perubahan yang belum disimpan?</string>

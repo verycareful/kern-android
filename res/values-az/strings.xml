@@ -17,6 +17,7 @@
     <string name="editor_saved">Yadda saxlanıldı</string>
     <string name="editor_save_failed">Yadda saxlama alınmadı</string>
     <string name="editor_read_only">Bu fayl yalnız oxunuşdur. Surəti saxlamaq üçün İxrac et seçimindən istifadə edin.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Surəti ixrac et</string>
     <string name="save_nothing">Saxlanılacaq heç nə yoxdur.</string>
     <string name="unsaved_title">Yadda saxlanmamış dəyişikliklərdən imtina edilsin?</string>

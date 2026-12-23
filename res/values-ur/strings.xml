@@ -17,6 +17,7 @@
     <string name="editor_saved">محفوظ ہو گیا</string>
     <string name="editor_save_failed">محفوظ کرنا ناکام</string>
     <string name="editor_read_only">یہ فائل صرف پڑھنے کے لیے ہے۔ نقل محفوظ کرنے کے لیے برآمد استعمال کریں۔</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">نقل برآمد کریں</string>
     <string name="save_nothing">محفوظ کرنے کے لیے کچھ نہیں۔</string>
     <string name="unsaved_title">غیر محفوظ تبدیلیاں ضائع کریں؟</string>

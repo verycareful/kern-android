@@ -17,6 +17,7 @@
     <string name="editor_saved">Kulondvolotiwe</string>
     <string name="editor_save_failed">Kuhlulekile kulondvolota</string>
     <string name="editor_read_only">Lefayela lifundvwa kuphela. Sebentisa Tfumela kuze ulondvolote ikhophi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Tfumela ikhophi</string>
     <string name="save_nothing">Akukho lokumele kulondvolotwe.</string>
     <string name="unsaved_title">Lahla tinguquko letingalondvolotiwe?</string>

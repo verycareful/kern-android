@@ -17,6 +17,7 @@
     <string name="editor_saved">Išsaugota</string>
     <string name="editor_save_failed">Išsaugoti nepavyko</string>
     <string name="editor_read_only">Šis failas skirtas tik skaityti. Naudokite „Eksportuoti kopiją“, kad išsaugotumėte kopiją.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksportuoti kopiją</string>
     <string name="save_nothing">Nėra ką išsaugoti.</string>
     <string name="unsaved_title">Atmesti neišsaugotus pakeitimus?</string>

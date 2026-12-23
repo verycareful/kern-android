@@ -17,6 +17,7 @@
     <string name="editor_saved">Zwo vhulungwa</string>
     <string name="editor_save_failed">U vhulunga zwo kundelwa</string>
     <string name="editor_read_only">Iyi faela ndi ya u vhala fhedzi. Shumisa “Rumela khopi nnda” u vhulunga khopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Rumela khopi nnda</string>
     <string name="save_nothing">A hu na tshine tsha u vhulunga.</string>
     <string name="unsaved_title">Lahla shanduko dzi sa vhulungwaho?</string>

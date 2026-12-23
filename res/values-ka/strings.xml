@@ -17,6 +17,7 @@
     <string name="editor_saved">შენახულია</string>
     <string name="editor_save_failed">შენახვა ვერ მოხერხდა</string>
     <string name="editor_read_only">ეს ფაილი მხოლოდ საკითხავია. ასლის შესანახად გამოიყენეთ ექსპორტი.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ასლის ექსპორტი</string>
     <string name="save_nothing">შესანახი არაფერია.</string>
     <string name="unsaved_title">შეუნახავი ცვლილებების უარყოფა?</string>

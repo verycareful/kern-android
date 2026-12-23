@@ -17,6 +17,7 @@
     <string name="editor_saved">Ua faʻasaoina</string>
     <string name="editor_save_failed">Le manuia le faʻasaoina</string>
     <string name="editor_read_only">O lenei faila e faitau wale ai. Faʻaaoga le “Auina atu se kopi” e faʻasao ai se kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Auina atu se kopi</string>
     <string name="save_nothing">Leai se mea e faʻasao.</string>
     <string name="unsaved_title">Lafoa suiga e leʻi faʻasaoina?</string>

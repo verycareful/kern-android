@@ -17,6 +17,7 @@
     <string name="editor_saved">ບັນທຶກແລ້ວ</string>
     <string name="editor_save_failed">ບັນທຶກບໍ່ສຳເລັດ</string>
     <string name="editor_read_only">ໄຟລ໌ນີ້ອ່ານໄດ້ຢ່າງດຽວ. ໃຊ້ “ສົ່ງອອກສຳເນົາ” ເພື່ອບັນທຶກສຳເນົາ.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ສົ່ງອອກສຳເນົາ</string>
     <string name="save_nothing">ບໍ່ມີຫຍັງໃຫ້ບັນທຶກ.</string>
     <string name="unsaved_title">ຖິ້ມການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກບໍ?</string>

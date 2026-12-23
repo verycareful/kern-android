@@ -17,6 +17,7 @@
     <string name="editor_saved">Guardado</string>
     <string name="editor_save_failed">Error al guardar</string>
     <string name="editor_read_only">Este archivo es de solo lectura. Usa «Exportar una copia» para guardar una copia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exportar una copia</string>
     <string name="save_nothing">No hay nada que guardar.</string>
     <string name="unsaved_title">¿Descartar los cambios sin guardar?</string>

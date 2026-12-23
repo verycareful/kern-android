@@ -17,6 +17,7 @@
     <string name="editor_saved">Olkaa\'ameera</string>
     <string name="editor_save_failed">Olkaa\'uun hin milkoofne</string>
     <string name="editor_read_only">Faayiliin kun dubbisuuf qofa. Koopii olkaa\'uuf “Koopii ala ergi” fayyadami.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Koopii ala ergi</string>
     <string name="save_nothing">Waan olkaa\'amu hin jiru.</string>
     <string name="unsaved_title">Jijjiirama hin olkaa\'amne gatuu?</string>

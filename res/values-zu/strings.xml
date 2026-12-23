@@ -17,6 +17,7 @@
     <string name="editor_saved">Kulondoloziwe</string>
     <string name="editor_save_failed">Ukulondoloza kuhlulekile</string>
     <string name="editor_read_only">Leli fayela likufunda kuphela. Sebenzisa u-“Thekelisa ikhophi” ukulondoloza ikhophi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Thekelisa ikhophi</string>
     <string name="save_nothing">Akukho okufanele kulondolozwe.</string>
     <string name="unsaved_title">Lahla izinguquko ezingalondolozwanga?</string>

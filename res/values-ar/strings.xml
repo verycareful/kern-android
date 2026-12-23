@@ -17,6 +17,7 @@
     <string name="editor_saved">تم الحفظ</string>
     <string name="editor_save_failed">تعذّر الحفظ</string>
     <string name="editor_read_only">هذا الملف للقراءة فقط. استخدم «تصدير نسخة» لحفظ نسخة منه.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">تصدير نسخة</string>
     <string name="save_nothing">لا يوجد ما يُحفظ.</string>
     <string name="unsaved_title">تجاهل التغييرات غير المحفوظة؟</string>

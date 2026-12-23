@@ -17,6 +17,7 @@
     <string name="editor_saved">Na-save</string>
     <string name="editor_save_failed">Hindi na-save</string>
     <string name="editor_read_only">Read-only ang file na ito. Gamitin ang I-export para mag-save ng kopya.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">I-export ang kopya</string>
     <string name="save_nothing">Walang ise-save.</string>
     <string name="unsaved_title">Itatapon ang mga hindi pa nase-save na pagbabago?</string>

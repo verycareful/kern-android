@@ -17,6 +17,7 @@
     <string name="editor_saved">Запазено</string>
     <string name="editor_save_failed">Запазването не успя</string>
     <string name="editor_read_only">Този файл е само за четене. Използвай „Експортирай копие“, за да запазиш копие.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Експортирай копие</string>
     <string name="save_nothing">Няма какво да се запази.</string>
     <string name="unsaved_title">Да се отхвърлят ли незапазените промени?</string>

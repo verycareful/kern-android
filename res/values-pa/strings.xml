@@ -17,6 +17,7 @@
     <string name="editor_saved">ਸੰਭਾਲਿਆ ਗਿਆ</string>
     <string name="editor_save_failed">ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
     <string name="editor_read_only">ਇਹ ਫ਼ਾਈਲ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੈ। ਕਾਪੀ ਸੰਭਾਲਣ ਲਈ ਐਕਸਪੋਰਟ ਵਰਤੋ।</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ਕਾਪੀ ਐਕਸਪੋਰਟ ਕਰੋ</string>
     <string name="save_nothing">ਸੰਭਾਲਣ ਲਈ ਕੁਝ ਨਹੀਂ।</string>
     <string name="unsaved_title">ਨਾ-ਸੰਭਾਲੇ ਬਦਲਾਅ ਸੁੱਟ ਦੇਣੇ ਹਨ?</string>

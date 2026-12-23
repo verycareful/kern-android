@@ -17,6 +17,7 @@
     <string name="editor_saved">Saqlandi</string>
     <string name="editor_save_failed">Saqlab boʻlmadi</string>
     <string name="editor_read_only">Bu fayl faqat oʻqish uchun. Nusxani saqlash uchun «Nusxani eksport qilish» tugmasidan foydalaning.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Nusxani eksport qilish</string>
     <string name="save_nothing">Saqlash uchun hech narsa yoʻq.</string>
     <string name="unsaved_title">Saqlanmagan oʻzgarishlar tashlab yuborilsinmi?</string>

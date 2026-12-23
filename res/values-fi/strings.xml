@@ -17,6 +17,7 @@
     <string name="editor_saved">Tallennettu</string>
     <string name="editor_save_failed">Tallennus epäonnistui</string>
     <string name="editor_read_only">Tämä tiedosto on vain luettavissa. Tallenna kopio Vie-toiminnolla.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Vie kopio</string>
     <string name="save_nothing">Ei mitään tallennettavaa.</string>
     <string name="unsaved_title">Hylätäänkö tallentamattomat muutokset?</string>

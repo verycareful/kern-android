@@ -17,6 +17,7 @@
     <string name="editor_saved">Salva ona</string>
     <string name="editor_save_failed">Salva la konsege</string>
     <string name="editor_read_only">Fisheiru ne\'e bele lee deit. Uza Esporta atu salva kópia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Esporta kópia</string>
     <string name="save_nothing">La iha buat atu salva.</string>
     <string name="unsaved_title">Deskarta mudansa sira ne\'ebé seidauk salva?</string>

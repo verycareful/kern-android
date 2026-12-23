@@ -17,6 +17,7 @@
     <string name="editor_saved">Kuo tauhi</string>
     <string name="editor_save_failed">Naʻe ʻikai lava ʻo tauhi</string>
     <string name="editor_read_only">Ko e faile ni ko e lau pē. Ngāueʻaki ʻa e “Fekau atu ha kōpiʻi” ke tauhi ha kōpiʻi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Fekau atu ha kōpiʻi</string>
     <string name="save_nothing">ʻIkai ha meʻa ke tauhi.</string>
     <string name="unsaved_title">Siʻaki ʻa e ngaahi liliu naʻe ʻikai tauhi?</string>

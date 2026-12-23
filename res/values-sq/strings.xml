@@ -17,6 +17,7 @@
     <string name="editor_saved">U ruajt</string>
     <string name="editor_save_failed">Ruajtja dështoi</string>
     <string name="editor_read_only">Ky skedar është vetëm për lexim. Përdor Eksporto për të ruajtur një kopje.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksporto një kopje</string>
     <string name="save_nothing">Nuk ka çfarë të ruhet.</string>
     <string name="unsaved_title">Të hidhen poshtë ndryshimet e paruajtura?</string>

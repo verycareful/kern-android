@@ -17,6 +17,7 @@
     <string name="editor_saved">Сохранено</string>
     <string name="editor_save_failed">Ошибка сохранения</string>
     <string name="editor_read_only">Этот файл доступен только для чтения. Чтобы сохранить копию, используйте «Экспорт».</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Экспортировать копию</string>
     <string name="save_nothing">Нечего сохранять.</string>
     <string name="unsaved_title">Сбросить несохранённые изменения?</string>

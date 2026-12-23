@@ -17,6 +17,7 @@
     <string name="editor_saved">सेभ गरियो</string>
     <string name="editor_save_failed">सेभ गर्न सकिएन</string>
     <string name="editor_read_only">यो फाइल पढ्न मात्र मिल्ने छ। प्रतिलिपि सेभ गर्न “प्रतिलिपि निर्यात गर्नुहोस्” प्रयोग गर्नुहोस्।</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">प्रतिलिपि निर्यात गर्नुहोस्</string>
     <string name="save_nothing">सेभ गर्ने केही छैन।</string>
     <string name="unsaved_title">सेभ नगरिएका परिवर्तन खारेज गर्ने?</string>

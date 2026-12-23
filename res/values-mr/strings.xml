@@ -17,6 +17,7 @@
     <string name="editor_saved">जतन केले</string>
     <string name="editor_save_failed">जतन करणे अयशस्वी</string>
     <string name="editor_read_only">ही फाइल फक्त वाचण्यासाठी आहे. प्रत जतन करण्यासाठी निर्यात वापरा.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">प्रत निर्यात करा</string>
     <string name="save_nothing">जतन करण्यासारखे काही नाही.</string>
     <string name="unsaved_title">जतन न केलेले बदल टाकून द्यायचे?</string>

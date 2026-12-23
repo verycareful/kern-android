@@ -17,6 +17,7 @@
     <string name="editor_saved">E don save</string>
     <string name="editor_save_failed">Save no work</string>
     <string name="editor_read_only">You fit only read dis file. Use Export to save copy.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Export copy</string>
     <string name="save_nothing">Nothing dey to save.</string>
     <string name="unsaved_title">Throway di change wey you never save?</string>

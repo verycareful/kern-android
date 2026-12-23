@@ -17,6 +17,7 @@
     <string name="editor_saved">Salvat</string>
     <string name="editor_save_failed">Is-salvataġġ falla</string>
     <string name="editor_read_only">Dan il-fajl huwa għall-qari biss. Uża “Esporta kopja” biex issalva kopja.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Esporta kopja</string>
     <string name="save_nothing">M\'hemm xejn x\'jiġi salvat.</string>
     <string name="unsaved_title">Armi l-bidliet mhux salvati?</string>

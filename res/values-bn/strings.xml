@@ -17,6 +17,7 @@
     <string name="editor_saved">সেভ হয়েছে</string>
     <string name="editor_save_failed">সেভ করা যায়নি</string>
     <string name="editor_read_only">এই ফাইলটি শুধু পড়া যায়। একটি কপি সেভ করতে “কপি এক্সপোর্ট করুন” ব্যবহার করুন।</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">কপি এক্সপোর্ট করুন</string>
     <string name="save_nothing">সেভ করার কিছু নেই।</string>
     <string name="unsaved_title">সেভ না করা পরিবর্তন বাদ দেবেন?</string>

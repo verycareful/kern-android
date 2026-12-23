@@ -17,6 +17,7 @@
     <string name="editor_saved">Zapisano</string>
     <string name="editor_save_failed">Zapis się nie powiódł</string>
     <string name="editor_read_only">Ten plik jest tylko do odczytu. Użyj „Eksportuj kopię”, aby zapisać kopię.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksportuj kopię</string>
     <string name="save_nothing">Nie ma nic do zapisania.</string>
     <string name="unsaved_title">Odrzucić niezapisane zmiany?</string>

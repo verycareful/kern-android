@@ -17,6 +17,7 @@
     <string name="editor_saved">Uložené</string>
     <string name="editor_save_failed">Uloženie zlyhalo</string>
     <string name="editor_read_only">Tento súbor je iba na čítanie. Kópiu uložíte pomocou možnosti „Exportovať kópiu“.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exportovať kópiu</string>
     <string name="save_nothing">Nie je čo uložiť.</string>
     <string name="unsaved_title">Zahodiť neuložené zmeny?</string>

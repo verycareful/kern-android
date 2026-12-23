@@ -17,6 +17,7 @@
     <string name="editor_saved">Lagret</string>
     <string name="editor_save_failed">Lagring mislyktes</string>
     <string name="editor_read_only">Denne filen er skrivebeskyttet. Bruk «Eksporter en kopi» for å lagre en kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Eksporter en kopi</string>
     <string name="save_nothing">Ingenting å lagre.</string>
     <string name="unsaved_title">Forkaste ulagrede endringer?</string>

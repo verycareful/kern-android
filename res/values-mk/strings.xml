@@ -17,6 +17,7 @@
     <string name="editor_saved">Зачувано</string>
     <string name="editor_save_failed">Зачувувањето не успеа</string>
     <string name="editor_read_only">Оваа датотека е само за читање. Користете „Извези копија“ за да зачувате копија.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Извези копија</string>
     <string name="save_nothing">Нема што да се зачува.</string>
     <string name="unsaved_title">Да се отфрлат ли незачуваните промени?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">སྲུངས་ཡི།</string>
     <string name="editor_save_failed">སྲུང་མ་ཐུབ།</string>
     <string name="editor_read_only">ཡིག་ཆ་འདི་ཀློག་ཁོ་ན་ཨིན། འདྲ་བཤུས་སྲུང་ནི་ལུ་ཕྱིར་གཏོང་ལག་ལེན་འཐབ།</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">འདྲ་བཤུས་ཕྱིར་གཏོང</string>
     <string name="save_nothing">སྲུང་ནི་ལུ་ཅི་མེད།</string>
     <string name="unsaved_title">མ་སྲུངས་པའི་བསྒྱུར་བཅོས་སྤང་ནི་ཨིན་ན།</string>

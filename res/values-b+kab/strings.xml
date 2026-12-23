@@ -17,6 +17,7 @@
     <string name="editor_saved">Yettwasekles</string>
     <string name="editor_save_failed">Asekles ur yeddi ara</string>
     <string name="editor_read_only">Afaylu-agi i tɣuri kan. Seqdec Ssufeɣ akken ad teseklseḍ anɣal.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ssufeɣ anɣal</string>
     <string name="save_nothing">Ulac ayen ara yettwasekles.</string>
     <string name="unsaved_title">Mḥu isnifal ur yettwaseklesen ara?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">Kugciniwe</string>
     <string name="editor_save_failed">Ukugcina kuhlulekile</string>
     <string name="editor_read_only">Ifayili le ifundwa kwaphela. Sebenzisa “Thumela ikopi” bona ugcine ikopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Thumela ikopi</string>
     <string name="save_nothing">Akunalutho okufanele kugcinwe.</string>
     <string name="unsaved_title">Lahla iinguquko ezingakagcinwa?</string>

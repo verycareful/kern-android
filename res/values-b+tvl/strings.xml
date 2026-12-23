@@ -17,6 +17,7 @@
     <string name="editor_saved">Ko teuina</string>
     <string name="editor_save_failed">Ne se mafai o teu</string>
     <string name="editor_read_only">Te faila tenei e faitau fua. Fakaoga “Fakaausia se kopi” ke teu se kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Fakaausia se kopi</string>
     <string name="save_nothing">Se mea e teu.</string>
     <string name="unsaved_title">Lafo suiga e se teuina?</string>

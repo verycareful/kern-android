@@ -17,6 +17,7 @@
     <string name="editor_saved">Gespeichert</string>
     <string name="editor_save_failed">Speichern fehlgeschlagen</string>
     <string name="editor_read_only">Diese Datei ist schreibgeschützt. Mit „Kopie exportieren“ kannst du eine Kopie speichern.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Kopie exportieren</string>
     <string name="save_nothing">Nichts zu speichern.</string>
     <string name="unsaved_title">Nicht gespeicherte Änderungen verwerfen?</string>

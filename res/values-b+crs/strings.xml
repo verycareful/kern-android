@@ -17,6 +17,7 @@
     <string name="editor_saved">Sovgarde</string>
     <string name="editor_save_failed">Sovgard in echwe</string>
     <string name="editor_read_only">Sa fisye i pou lir sèlman. Servi “Ekspote enn kopi” pou sovgard enn kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ekspote enn kopi</string>
     <string name="save_nothing">Napa nanryen pou sovgard.</string>
     <string name="unsaved_title">Abandonn sanzman ki pa sovgarde?</string>

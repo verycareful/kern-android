@@ -17,6 +17,7 @@
     <string name="editor_saved">저장했습니다</string>
     <string name="editor_save_failed">저장하지 못했습니다</string>
     <string name="editor_read_only">읽기 전용 파일입니다. 사본을 저장하려면 내보내기를 사용하세요.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">사본 내보내기</string>
     <string name="save_nothing">저장할 내용이 없습니다.</string>
     <string name="unsaved_title">저장하지 않은 변경사항을 버릴까요?</string>

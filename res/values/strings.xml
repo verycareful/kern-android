@@ -34,12 +34,14 @@
     <string name="editor_saved_on_device">Saved · on-device</string>
     <!-- Accessibility label of the Save button in the top bar. -->
     <string name="editor_save">Save</string>
-    <!-- Snackbar after the document was saved. -->
+    <!-- The line under a file name when everything is saved, and the snackbar after saving. Short. -->
     <string name="editor_saved">Saved</string>
     <!-- Title of the error dialog when saving failed. -->
     <string name="editor_save_failed">Save Failed</string>
     <!-- Body of the Save failed dialog when the file cannot be written. Export refers to the Export a Copy button. -->
     <string name="editor_read_only">This file is read-only. Use Export to save a copy.</string>
+    <!-- Spoken label of the file name in the top bar: a tap opens a sheet of actions for the file. -->
+    <string name="file_options">File Options</string>
     <!-- Accessibility label of the button that saves a copy of the document to a new file. -->
     <string name="editor_export_copy">Export a Copy</string>
     <!-- Error shown when Save is used but no document is open. -->

@@ -17,6 +17,7 @@
     <string name="editor_saved">Salvato</string>
     <string name="editor_save_failed">Salvataggio non riuscito</string>
     <string name="editor_read_only">Questo file è di sola lettura. Usa Esporta per salvare una copia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Esporta una copia</string>
     <string name="save_nothing">Niente da salvare.</string>
     <string name="unsaved_title">Scartare le modifiche non salvate?</string>

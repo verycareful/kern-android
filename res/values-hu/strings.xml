@@ -17,6 +17,7 @@
     <string name="editor_saved">Mentve</string>
     <string name="editor_save_failed">A mentés sikertelen</string>
     <string name="editor_read_only">Ez a fájl csak olvasható. A másolat mentéséhez használja a „Másolat exportálása” lehetőséget.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Másolat exportálása</string>
     <string name="save_nothing">Nincs mit menteni.</string>
     <string name="unsaved_title">Elveti a mentetlen módosításokat?</string>

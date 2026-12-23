@@ -17,6 +17,7 @@
     <string name="editor_saved">La kaydiyay</string>
     <string name="editor_save_failed">Kaydintu way fashilantay</string>
     <string name="editor_read_only">Faylkan waa akhris-oo-kaliya. Isticmaal “Dhoofi nuqul” si aad nuqul u kaydiso.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Dhoofi nuqul</string>
     <string name="save_nothing">Wax lagu kaydiyo ma jiro.</string>
     <string name="unsaved_title">Ma tuuraysaa isbeddellada aan la kaydin?</string>

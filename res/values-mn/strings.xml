@@ -17,6 +17,7 @@
     <string name="editor_saved">Хадгаллаа</string>
     <string name="editor_save_failed">Хадгалж чадсангүй</string>
     <string name="editor_read_only">Энэ файл зөвхөн унших боломжтой. Хуулбарыг хадгалахын тулд “Хуулбар экспортлох”-ыг ашиглана уу.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Хуулбар экспортлох</string>
     <string name="save_nothing">Хадгалах зүйл алга.</string>
     <string name="unsaved_title">Хадгалаагүй өөрчлөлтийг хаях уу?</string>

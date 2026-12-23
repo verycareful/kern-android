@@ -17,6 +17,7 @@
     <string name="editor_saved">Enregistré</string>
     <string name="editor_save_failed">Échec de l’enregistrement</string>
     <string name="editor_read_only">Ce fichier est en lecture seule. Utilisez « Exporter une copie » pour enregistrer une copie.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exporter une copie</string>
     <string name="save_nothing">Rien à enregistrer.</string>
     <string name="unsaved_title">Abandonner les modifications non enregistrées ?</string>

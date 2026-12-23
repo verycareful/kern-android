@@ -17,6 +17,7 @@
     <string name="editor_saved">Պահվեց</string>
     <string name="editor_save_failed">Պահումը ձախողվեց</string>
     <string name="editor_read_only">Այս ֆայլը միայն կարդալու համար է։ Օգտագործեք «Արտահանել»՝ պատճենը պահելու համար։</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Արտահանել պատճենը</string>
     <string name="save_nothing">Պահելու ոչինչ չկա։</string>
     <string name="unsaved_title">Հրաժարվե՞լ չպահված փոփոխություններից։</string>

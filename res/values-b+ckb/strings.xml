@@ -17,6 +17,7 @@
     <string name="editor_saved">پاشەکەوتکرا</string>
     <string name="editor_save_failed">پاشەکەوتکردن شکستی هێنا</string>
     <string name="editor_read_only">ئەم پەڕگەیە تەنیا بۆ خوێندنەوەیە. «هەناردەکردنی لەبەرگیراوە» بەکاربهێنە بۆ پاشەکەوتکردنی لەبەرگیراوەیەک.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">هەناردەکردنی لەبەرگیراوە</string>
     <string name="save_nothing">هیچ شتێک نییە بۆ پاشەکەوتکردن.</string>
     <string name="unsaved_title">گۆڕانکارییە پاشەکەوتنەکراوەکان فڕێ بدرێن؟</string>

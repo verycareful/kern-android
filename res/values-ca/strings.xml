@@ -17,6 +17,7 @@
     <string name="editor_saved">Desat</string>
     <string name="editor_save_failed">No s\'ha pogut desar</string>
     <string name="editor_read_only">Aquest fitxer és només de lectura. Fes servir «Exporta una còpia» per desar-ne una còpia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exporta una còpia</string>
     <string name="save_nothing">No hi ha res per desar.</string>
     <string name="unsaved_title">Vols descartar els canvis sense desar?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">Opgeslagen</string>
     <string name="editor_save_failed">Opslaan mislukt</string>
     <string name="editor_read_only">Dit bestand is alleen-lezen. Gebruik Exporteren om een kopie op te slaan.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Een kopie exporteren</string>
     <string name="save_nothing">Er is niets om op te slaan.</string>
     <string name="unsaved_title">Niet-opgeslagen wijzigingen verwerpen?</string>

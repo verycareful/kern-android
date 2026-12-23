@@ -17,6 +17,7 @@
     <string name="editor_saved">Захира шуд</string>
     <string name="editor_save_failed">Захира кардан ноком шуд</string>
     <string name="editor_read_only">Ин файл танҳо барои хондан аст. Барои захира кардани нусха аз «Содир кардан» истифода баред.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Содир кардани нусха</string>
     <string name="save_nothing">Чизе барои захира кардан нест.</string>
     <string name="unsaved_title">Тағйиротҳои захиранашуда партофта шаванд?</string>

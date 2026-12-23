@@ -17,6 +17,7 @@
     <string name="editor_saved">E a kawakinaki</string>
     <string name="editor_save_failed">E aki kona ni kawakinaki</string>
     <string name="editor_read_only">Te file aei e wareka ni kaain. Kamanena te Export ni kawakina te copy.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Export te copy</string>
     <string name="save_nothing">E aki iai bwai ni kawakinaki.</string>
     <string name="unsaved_title">Kamaunaia rikaki aika a aki Save?</string>

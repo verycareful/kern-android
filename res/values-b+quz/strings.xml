@@ -17,6 +17,7 @@
     <string name="editor_saved">Waqaychasqa</string>
     <string name="editor_save_failed">Mana atirqanchu waqaychayta</string>
     <string name="editor_read_only">Kay archivoqa qhawanallapaqmi. Huk copiata waqaychanaykipaq “Copiata hawaman apay” nisqata llamk\'achiy.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Copiata hawaman apay</string>
     <string name="save_nothing">Waqaychanapaq mana imapas kanchu.</string>
     <string name="unsaved_title">Mana waqaychasqa tikraykunata wischuyta munankichu?</string>

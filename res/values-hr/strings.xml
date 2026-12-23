@@ -17,6 +17,7 @@
     <string name="editor_saved">Spremljeno</string>
     <string name="editor_save_failed">Spremanje nije uspjelo</string>
     <string name="editor_read_only">Ova je datoteka samo za čitanje. Pomoću „Izvezi kopiju“ možeš spremiti kopiju.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Izvezi kopiju</string>
     <string name="save_nothing">Nema se što spremiti.</string>
     <string name="unsaved_title">Odbaciti nespremljene promjene?</string>

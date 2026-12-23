@@ -17,6 +17,7 @@
     <string name="editor_saved">Đã lưu</string>
     <string name="editor_save_failed">Lưu không thành công</string>
     <string name="editor_read_only">Tệp này chỉ đọc. Dùng Xuất để lưu một bản sao.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Xuất bản sao</string>
     <string name="save_nothing">Không có gì để lưu.</string>
     <string name="unsaved_title">Bỏ các thay đổi chưa lưu?</string>

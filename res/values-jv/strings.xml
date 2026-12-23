@@ -17,6 +17,7 @@
     <string name="editor_saved">Wis disimpen</string>
     <string name="editor_save_failed">Gagal disimpen</string>
     <string name="editor_read_only">Berkas iki mung bisa diwaca. Gunakna Ekspor kanggo nyimpen salinan.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ekspor salinan</string>
     <string name="save_nothing">Ora ana sing kudu disimpen.</string>
     <string name="unsaved_title">Buwang owah-owahan sing durung disimpen?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">సేవ్ అయింది</string>
     <string name="editor_save_failed">సేవ్ విఫలమైంది</string>
     <string name="editor_read_only">ఈ ఫైల్ చదవడానికి మాత్రమే. కాపీని సేవ్ చేయడానికి ఎగుమతి ఉపయోగించండి.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">కాపీని ఎగుమతి చేయి</string>
     <string name="save_nothing">సేవ్ చేయడానికి ఏమీ లేదు.</string>
     <string name="unsaved_title">సేవ్ చేయని మార్పులను వదిలేయాలా?</string>

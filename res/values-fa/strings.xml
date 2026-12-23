@@ -17,6 +17,7 @@
     <string name="editor_saved">ذخیره شد</string>
     <string name="editor_save_failed">ذخیره ناموفق بود</string>
     <string name="editor_read_only">این فایل فقط‌خواندنی است. برای ذخیرهٔ یک نسخه از برون‌بری استفاده کنید.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">برون‌بری نسخه</string>
     <string name="save_nothing">چیزی برای ذخیره نیست.</string>
     <string name="unsaved_title">تغییرات ذخیره‌نشده دور انداخته شود؟</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">បានរក្សាទុក</string>
     <string name="editor_save_failed">ការរក្សាទុកបរាជ័យ</string>
     <string name="editor_read_only">ឯកសារនេះអានបានតែប៉ុណ្ណោះ។ ប្រើ «នាំចេញច្បាប់ចម្លង» ដើម្បីរក្សាទុកច្បាប់ចម្លង។</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">នាំចេញច្បាប់ចម្លង</string>
     <string name="save_nothing">គ្មានអ្វីត្រូវរក្សាទុកទេ។</string>
     <string name="unsaved_title">បោះចោលការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុក?</string>

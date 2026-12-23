@@ -17,6 +17,7 @@
     <string name="editor_saved">خوندي شو</string>
     <string name="editor_save_failed">خوندي کول ناکام شول</string>
     <string name="editor_read_only">دا فایل یوازې د لوستلو دی. د کاپي د خوندي کولو لپاره «کاپي صادرول» وکاروئ.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">کاپي صادرول</string>
     <string name="save_nothing">د خوندي کولو لپاره هېڅ نشته.</string>
     <string name="unsaved_title">نه خوندي شوي بدلونونه غورځول؟</string>

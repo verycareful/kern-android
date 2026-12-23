@@ -17,6 +17,7 @@
     <string name="editor_saved">已儲存</string>
     <string name="editor_save_failed">儲存失敗</string>
     <string name="editor_read_only">呢個檔案係唯讀嘅。用匯出嚟儲存一份副本。</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">匯出副本</string>
     <string name="save_nothing">冇嘢可以儲存。</string>
     <string name="unsaved_title">捨棄未儲存嘅變更？</string>

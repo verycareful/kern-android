@@ -17,6 +17,7 @@
     <string name="editor_saved">Mara kɛra</string>
     <string name="editor_save_failed">Maraliw ma ɲɛ</string>
     <string name="editor_read_only">Nin fisiye in bɛ se ka kalan dɔrɔn. Labɔ ka kɔpi mara.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ka kɔpi labɔ</string>
     <string name="save_nothing">Foyi t\'a la ka mara.</string>
     <string name="unsaved_title">Cogoyɛlɛmaw min ma mara, n\'u bɛ ban wa?</string>

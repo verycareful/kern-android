@@ -17,6 +17,7 @@
     <string name="editor_saved">ተዓቂቡ</string>
     <string name="editor_save_failed">ምዕቃብ ኣይተኻእለን</string>
     <string name="editor_read_only">እዚ ፋይል ንምንባብ ጥራይ እዩ። ቅዳሕ ንምዕቃብ «ኣውጽእ» ተጠቐም።</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ቅዳሕ ኣውጽእ</string>
     <string name="save_nothing">ዝዕቀብ የለን።</string>
     <string name="unsaved_title">ዘይተዓቀቡ ለውጥታት ይጣሉ?</string>

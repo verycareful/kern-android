@@ -17,6 +17,7 @@
     <string name="editor_saved">Ninga</string>
     <string name="editor_save_failed">Ninga pa tõog ye</string>
     <string name="editor_read_only">Gãnga kãng tõe n kare bal. Tũ Exporter tɩ f ning kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Export kopi</string>
     <string name="save_nothing">Bõe ka tɩ b ning ye.</string>
     <string name="unsaved_title">Wẽ yel-sõma sẽn pa ning bɩ?</string>

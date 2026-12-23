@@ -17,6 +17,7 @@
     <string name="editor_saved">Збережено</string>
     <string name="editor_save_failed">Не вдалося зберегти</string>
     <string name="editor_read_only">Цей файл лише для читання. Скористайтеся «Експортувати копію», щоб зберегти копію.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Експортувати копію</string>
     <string name="save_nothing">Нічого зберігати.</string>
     <string name="unsaved_title">Відкинути незбережені зміни?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">ተቀምጧል</string>
     <string name="editor_save_failed">ማስቀመጥ አልተሳካም</string>
     <string name="editor_read_only">ይህ ፋይል ለማንበብ ብቻ ነው። ቅጂ ለማስቀመጥ ላክን ይጠቀሙ።</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">ቅጂ ላክ</string>
     <string name="save_nothing">የሚቀመጥ ምንም ነገር የለም።</string>
     <string name="unsaved_title">ያልተቀመጡ ለውጦች ይጣሉ?</string>

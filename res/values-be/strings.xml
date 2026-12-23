@@ -17,6 +17,7 @@
     <string name="editor_saved">Захавана</string>
     <string name="editor_save_failed">Не ўдалося захаваць</string>
     <string name="editor_read_only">Гэты файл даступны толькі для чытання. Скарыстайцеся экспартам, каб захаваць копію.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Экспартаваць копію</string>
     <string name="save_nothing">Няма чаго захоўваць.</string>
     <string name="unsaved_title">Адкінуць незахаваныя змены?</string>

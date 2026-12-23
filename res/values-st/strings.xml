@@ -17,6 +17,7 @@
     <string name="editor_saved">E bolokiloe</string>
     <string name="editor_save_failed">Ho boloka ho hlolehile</string>
     <string name="editor_read_only">Faele ena e baloa feela. Sebelisa “Ntša kopi” ho boloka kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Ntša kopi</string>
     <string name="save_nothing">Ha ho letho la ho boloka.</string>
     <string name="unsaved_title">Lahla liphetoho tse sa bolokoang?</string>

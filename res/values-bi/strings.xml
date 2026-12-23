@@ -17,6 +17,7 @@
     <string name="editor_saved">I sev</string>
     <string name="editor_save_failed">Sev i fail</string>
     <string name="editor_read_only">Fael ia i blong ridim nomo. Yusum “Sendem aot wan kopi” blong sevem wan kopi.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Sendem aot wan kopi</string>
     <string name="save_nothing">Nating blong sevem.</string>
     <string name="unsaved_title">Sakem ol janis we i no sev yet?</string>

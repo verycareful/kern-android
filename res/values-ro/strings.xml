@@ -17,6 +17,7 @@
     <string name="editor_saved">Salvat</string>
     <string name="editor_save_failed">Salvarea a eșuat</string>
     <string name="editor_read_only">Acest fișier este doar în citire. Folosește „Exportă o copie” pentru a salva o copie.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exportă o copie</string>
     <string name="save_nothing">Nimic de salvat.</string>
     <string name="unsaved_title">Elimini modificările nesalvate?</string>

@@ -17,6 +17,7 @@
     <string name="editor_saved">သိမ်းပြီးပါပြီ</string>
     <string name="editor_save_failed">သိမ်း၍ မရပါ</string>
     <string name="editor_read_only">ဤဖိုင်သည် ဖတ်ရန်သာ ဖြစ်သည်။ မိတ္တူတစ်ခု သိမ်းရန် “မိတ္တူ ပို့ထုတ်ရန်” ကို သုံးပါ။</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">မိတ္တူ ပို့ထုတ်ရန်</string>
     <string name="save_nothing">သိမ်းစရာ မရှိပါ။</string>
     <string name="unsaved_title">မသိမ်းရသေးသော အပြောင်းအလဲများကို စွန့်ပစ်မလား။</string>

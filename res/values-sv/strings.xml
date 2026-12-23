@@ -17,6 +17,7 @@
     <string name="editor_saved">Sparad</string>
     <string name="editor_save_failed">Det gick inte att spara</string>
     <string name="editor_read_only">Filen är skrivskyddad. Använd Exportera för att spara en kopia.</string>
+    <string name="file_options">File Options</string>
     <string name="editor_export_copy">Exportera en kopia</string>
     <string name="save_nothing">Inget att spara.</string>
     <string name="unsaved_title">Förkasta osparade ändringar?</string>
