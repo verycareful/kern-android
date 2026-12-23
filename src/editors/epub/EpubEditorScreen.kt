@@ -4,12 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -59,7 +56,6 @@ import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.pinchZoom
 import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.rememberZoomState
-import dev.kern.shared.ui.DocumentGeometry
 import androidx.compose.ui.text.style.TextDirection
 import dev.kern.R
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -77,6 +73,17 @@ import dev.kern.shared.ui.KeepListUnderPinch
 import dev.kern.shared.ui.ZoomBadge
 import dev.kern.shared.ui.pinchPreview
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.AnnotatedString
+import dev.kern.shared.ui.ZoomState
+import dev.kern.shared.ui.layout.Pager
+import dev.kern.shared.ui.layout.TabAction
+import dev.kern.shared.ui.layout.onHeldPress
+import dev.kern.shared.ui.layout.onPageTap
+import dev.kern.shared.ui.layout.rememberHidingBars
 
 private const val EPUB_MIME = "application/epub+zip"
 
@@ -87,6 +94,34 @@ fun EpubEditorScreen(
 ) {
     LaunchedEffect(filePath) { vm.start(filePath) }
     val hue = KernTheme.formatColor(DocumentFormat.EPUB)
+
+    // Held here because the chapter row and the page both reach them.
+    var tocOpen by remember { mutableStateOf(false) }
+    var goToOpen by remember { mutableStateOf(false) }
+    val zoom = rememberZoomState()
+    val list = rememberLazyListState()
+    var textSelected by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.editing) { textSelected = false }
+    val hiding = rememberHidingBars(held = textSelected || vm.find.isOpen)
+    // The bars hide only while the book is read; while it is edited they stay.
+    val bars = hiding.takeUnless { vm.editing }
+    // A tap drops a text selection first, and otherwise hides or shows the bars.
+    val pageTapped = { if (textSelected) textSelected = false else hiding.pageTapped() }
+
+    val pager = Pager(
+        counter = stringResource(R.string.epub_counter, if (vm.chapterCount == 0) 0 else vm.currentChapter + 1, vm.chapterCount),
+        index = vm.currentChapter,
+        count = vm.chapterCount,
+        hue = hue,
+        previousLabel = stringResource(R.string.epub_prev_chapter),
+        nextLabel = stringResource(R.string.epub_next_chapter),
+        goToLabel = stringResource(R.string.go_to_chapter_title),
+        onStep = vm::goToChapter,
+        onGoTo = { goToOpen = true },
+        contents = TabAction(KernIcons.List, stringResource(R.string.epub_toc)) { tocOpen = true },
+        // The next chapter is on the side the book's pages turn to, else the side the app reads to.
+        rightToLeft = vm.pagesRightToLeft,
+    )
 
     EditorChrome(
         title = vm.bookTitle.ifBlank { vm.fileName.ifBlank { stringResource(R.string.epub_default_title) } },
@@ -100,21 +135,50 @@ fun EpubEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.epub" },
         onExportToUri = vm::exportTo,
         find = vm,
-    ) {
-        ChapterReader(vm, hue, Modifier.fillMaxSize())
+        actions = {
+            KernIconButton(
+                if (vm.editing) KernIcons.Preview else KernIcons.Pen,
+                stringResource(if (vm.editing) R.string.text_mode_preview else R.string.text_mode_edit),
+                onClick = { vm.editing = !vm.editing },
+            )
+        },
+        tabs = pager,
+        bars = bars,
+    ) { padding ->
+        ChapterPage(vm, hue, zoom, list, padding, pageTapped, onTextHeld = { textSelected = true })
+    }
+
+    if (tocOpen) {
+        ContentsSheet(vm, hue, onDismiss = { tocOpen = false })
+    }
+
+    if (goToOpen) {
+        GoToPageDialog(
+            unit = PageUnit.Chapter,
+            current = vm.currentChapter,
+            total = vm.chapterCount,
+            onDismiss = { goToOpen = false },
+            onGo = { index ->
+                vm.goToChapter(index)
+                goToOpen = false
+            },
+        )
     }
 }
 
 @Composable
-private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifier) {
+private fun ChapterPage(
+    vm: EpubEditorViewModel,
+    hue: Color,
+    zoom: ZoomState,
+    list: LazyListState,
+    padding: PaddingValues,
+    onPageTap: () -> Unit,
+    onTextHeld: () -> Unit,
+) {
     val colors = KernTheme.colors
-    val zoom = rememberZoomState()
-    var tocOpen by remember { mutableStateOf(false) }
-    var goToOpen by remember { mutableStateOf(false) }
     val chapterLabel = vm.chapterTitles().getOrNull(vm.currentChapter)?.takeIf { it.isNotBlank() }
         ?: stringResource(R.string.epub_chapter_n, vm.currentChapter + 1)
-
-    val list = rememberLazyListState()
     LaunchedEffect(vm.currentChapter) {
         list.showPlace(vm.places[PlaceKeeper.ITEM], vm.places[PlaceKeeper.PART])
         list.followPlace { item, part -> vm.places.note(PlaceKeeper.ITEM to item, PlaceKeeper.PART to part) }
@@ -136,8 +200,17 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
         list.animateScrollBy(item.offset - info.viewportStartOffset - info.viewportSize.height * MATCH_VIEWPORT_FRACTION)
     }
 
-    Column(modifier.background(colors.sunken)) {
-        FastScrollBox(rememberFastScrollTarget(list), hue, Modifier.weight(1f).pinchZoom(zoom, applyOnRelease = true)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(colors.sunken)
+            // The strip at the side of a landscape screen lies over this room, so the text is
+            // laid out as wide with it as without.
+            .absolutePadding(right = padding.calculateRightPadding(LocalLayoutDirection.current))
+            .onPageTap(onPageTap),
+    ) {
+        FastScrollBox(rememberFastScrollTarget(list), hue, Modifier.fillMaxSize().pinchZoom(zoom, applyOnRelease = true), barPadding = padding) {
+            val side = marginPastCutout(cutoutSide(), own = 18.dp, inner = CARD_SIDE)
             val chapter = vm.currentChapter
             val blocks = vm.currentBlocks
             val card = ChapterCard(
@@ -148,8 +221,10 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                 state = list,
                 modifier = Modifier.fillMaxSize().clipToBounds().pinchPreview(zoom),
                 contentPadding = PaddingValues(
-                    horizontal = marginPastCutout(cutoutSide(), own = 18.dp, inner = CARD_SIDE),
-                    vertical = 16.dp,
+                    start = side,
+                    end = side,
+                    top = padding.calculateTopPadding() + PAGE_END,
+                    bottom = padding.calculateBottomPadding() + PAGE_END,
                 ),
             ) {
                 item(key = "label-$chapter") {
@@ -189,123 +264,72 @@ private fun ChapterReader(vm: EpubEditorViewModel, hue: Color, modifier: Modifie
                                     .map { it.match to (it == current) }
                             }
                         }
-                        BlockField(
-                            text = text,
-                            style = block.style,
-                            rightToLeft = block.rightToLeft,
-                            scale = zoom.scale,
-                            onChange = { vm.editBlock(block, it) },
-                            highlights = remember(ranges, colors) { findHighlights(ranges, colors) },
-                            modifier = Modifier
-                                .cardSlice(card, first = false, last = last)
-                                .padding(start = CARD_SIDE, end = CARD_SIDE, bottom = if (last) CARD_END else 0.dp),
-                        )
+                        val style = blockStyle(block.style, block.rightToLeft, zoom.scale)
+                        val painted = remember(ranges, colors) { findHighlights(ranges, colors) }
+                        val room = Modifier
+                            .cardSlice(card, first = false, last = last)
+                            .padding(start = CARD_SIDE, end = CARD_SIDE, bottom = if (last) CARD_END else 0.dp)
+                            .fillMaxWidth()
+                            .padding(vertical = BLOCK_GAP)
+                        if (vm.editing) {
+                            BasicTextField(
+                                value = text,
+                                onValueChange = { vm.editBlock(block, it) },
+                                textStyle = style,
+                                cursorBrush = SolidColor(colors.accent),
+                                visualTransformation = painted,
+                                modifier = room,
+                            )
+                        } else {
+                            SelectionContainer {
+                                Text(
+                                    painted.filter(AnnotatedString(text)).text,
+                                    style = style,
+                                    modifier = room.onHeldPress { onTextHeld() },
+                                )
+                            }
+                        }
                     }
                 }
             }
-            ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd))
+            ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd).padding(top = padding.calculateTopPadding()))
         }
-        val footer = @Composable {
-            ChapterFooter(
-                current = vm.currentChapter,
-                total = vm.chapterCount,
-                hue = hue,
-                onPrev = { vm.previousChapter() },
-                onNext = { vm.nextChapter() },
-                onToc = { tocOpen = true },
-                onGoTo = { goToOpen = true },
-            )
-        }
-        // The next chapter is on the side the book's pages turn to, else the side the app reads to.
-        val pages = vm.pagesRightToLeft
-        if (pages == null) footer() else DocumentGeometry(pages, footer)
-    }
-
-    if (tocOpen) {
-        KernBottomSheet(onDismiss = { tocOpen = false }, title = stringResource(R.string.epub_contents)) {
-            vm.chapterTitles().forEachIndexed { i, title ->
-                val selected = i == vm.currentChapter
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { vm.goToChapter(i); tocOpen = false }
-                        .padding(horizontal = 22.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    Text("${i + 1}".padStart(2, '0'), style = KernType.meta, color = if (selected) hue else colors.textDim)
-                    Text(
-                        title.ifBlank { stringResource(R.string.epub_chapter_n, i + 1) },
-                        style = KernType.body.copy(
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                            textDirection = TextDirection.Content,
-                        ),
-                        color = if (selected) colors.text else colors.textMid,
-                    )
-                }
-            }
-            Box(Modifier.padding(bottom = 12.dp))
-        }
-    }
-
-    if (goToOpen) {
-        GoToPageDialog(
-            unit = PageUnit.Chapter,
-            current = vm.currentChapter,
-            total = vm.chapterCount,
-            onDismiss = { goToOpen = false },
-            onGo = { index ->
-                vm.goToChapter(index)
-                goToOpen = false
-            },
-        )
     }
 }
 
+/** The book's chapters by name; a tap goes to one. */
 @Composable
-private fun ChapterFooter(
-    current: Int,
-    total: Int,
-    hue: Color,
-    onPrev: () -> Unit,
-    onNext: () -> Unit,
-    onToc: () -> Unit,
-    onGoTo: () -> Unit,
-) {
+private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> Unit) {
     val colors = KernTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colors.bg)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        KernIconButton(KernIcons.ChevronLeft, stringResource(R.string.epub_prev_chapter), onPrev, enabled = current > 0)
-        KernIconButton(KernIcons.List, stringResource(R.string.epub_toc), onToc, tint = hue)
-        Text(
-            text = stringResource(R.string.epub_counter, if (total == 0) 0 else current + 1, total),
-            style = KernType.meta.copy(fontSize = 13.sp),
-            color = colors.textMid,
-            modifier = Modifier
-                .clip(RoundedCornerShape(KernRadius.innerSmall))
-                .clickable(enabled = total > 0, onClickLabel = stringResource(R.string.go_to_chapter_title), onClick = onGoTo)
-                .padding(horizontal = 10.dp, vertical = 6.dp),
-        )
-        KernIconButton(KernIcons.Chevron, stringResource(R.string.epub_next_chapter), onNext, enabled = current < total - 1)
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.epub_contents)) {
+        vm.chapterTitles().forEachIndexed { i, title ->
+            val selected = i == vm.currentChapter
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { vm.goToChapter(i); onDismiss() }
+                    .padding(horizontal = 22.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Text("${i + 1}".padStart(2, '0'), style = KernType.meta, color = if (selected) hue else colors.textDim)
+                Text(
+                    title.ifBlank { stringResource(R.string.epub_chapter_n, i + 1) },
+                    style = KernType.body.copy(
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        textDirection = TextDirection.Content,
+                    ),
+                    color = if (selected) colors.text else colors.textMid,
+                )
+            }
+        }
+        Box(Modifier.padding(bottom = 12.dp))
     }
 }
 
+/** How a block of the book is set, read or edited, at [scale]. */
 @Composable
-private fun BlockField(
-    text: String,
-    style: EpubDocument.Style,
-    rightToLeft: Boolean?,
-    scale: Float,
-    onChange: (String) -> Unit,
-    highlights: VisualTransformation,
-    modifier: Modifier = Modifier,
-) {
+private fun blockStyle(style: EpubDocument.Style, rightToLeft: Boolean?, scale: Float): TextStyle {
     val colors = KernTheme.colors
     val reading = style == EpubDocument.Style.BODY
     val (size, weight, lineHeight) = when (style) {
@@ -314,26 +338,25 @@ private fun BlockField(
         EpubDocument.Style.HEADING2 -> Triple(18.sp, FontWeight.SemiBold, 24.sp)
         EpubDocument.Style.BODY -> Triple(16.5.sp, FontWeight.Normal, 28.sp)
     }
-    BasicTextField(
-        value = text,
-        onValueChange = onChange,
-        textStyle = TextStyle(
-            fontFamily = if (reading) SoraFamily else OutfitFamily,
-            fontSize = size * scale,
-            fontWeight = weight,
-            color = colors.text,
-            lineHeight = lineHeight * scale,
-            textDirection = when (rightToLeft) {
-                true -> TextDirection.Rtl
-                false -> TextDirection.Ltr
-                null -> TextDirection.ContentOrLtr
-            },
-        ),
-        cursorBrush = SolidColor(colors.accent),
-        visualTransformation = highlights,
-        modifier = modifier.fillMaxWidth().padding(vertical = 5.dp),
+    return TextStyle(
+        fontFamily = if (reading) SoraFamily else OutfitFamily,
+        fontSize = size * scale,
+        fontWeight = weight,
+        color = colors.text,
+        lineHeight = lineHeight * scale,
+        textDirection = when (rightToLeft) {
+            true -> TextDirection.Rtl
+            false -> TextDirection.Ltr
+            null -> TextDirection.ContentOrLtr
+        },
     )
 }
+
+/** The room above and below the chapter card. */
+private val PAGE_END = 16.dp
+
+/** The room above and below each block of text. */
+private val BLOCK_GAP = 5.dp
 
 /** Frames to wait after switching chapter before block positions are current. */
 private const val LAYOUT_FRAMES = 2

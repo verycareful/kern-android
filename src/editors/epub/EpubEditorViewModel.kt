@@ -37,6 +37,9 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         private set
     var bookTitle by mutableStateOf("")
         private set
+    /** False while the book is read; a book opens for reading. */
+    var editing by mutableStateOf(false)
+
     var loading by mutableStateOf(true)
         private set
     var error by mutableStateOf<UiText?>(null)
@@ -133,9 +136,6 @@ class EpubEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         // Every chapter opens at its beginning, however it was reached.
         places.note(PlaceKeeper.CHAPTER to index, PlaceKeeper.ITEM to 0, PlaceKeeper.PART to 0)
     }
-
-    fun nextChapter() = goToChapter(currentChapter + 1)
-    fun previousChapter() = goToChapter(currentChapter - 1)
 
     /** Where the reader is in the document. */
     val places = PlaceKeeper(app, viewModelScope)

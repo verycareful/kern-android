@@ -218,7 +218,7 @@ class EditorPlaceTest {
         assertEquals(1, vm.currentChapter)
         assertEquals(40, vm.places[PlaceKeeper.ITEM])
         assertEquals(250_000f, vm.places[PlaceKeeper.PART].toFloat(), 20_000f)
-        vm.previousChapter()
+        vm.goToChapter(vm.currentChapter - 1)
         settle()
         assertEquals(listOf(0, 0, 0), listOf(PlaceKeeper.CHAPTER, PlaceKeeper.ITEM, PlaceKeeper.PART).map { vm.places[it] })
     }

@@ -5,6 +5,9 @@ import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.hasSetTextAction
+import dev.kern.R
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -80,6 +83,8 @@ class EpubSaveInstrumentedTest {
             }
         }
         compose.waitUntil(TIMEOUT_MS) { compose.onAllNodesWithText(FIRST).fetchSemanticsNodes().isNotEmpty() }
+        // A book opens for reading; the pen starts editing.
+        compose.onNodeWithContentDescription(app.getString(R.string.text_mode_edit)).performClick()
 
         val first = compose.onNode(hasSetTextAction() and hasText(FIRST))
         first.performTextInputSelection(TextRange(FIRST.length))

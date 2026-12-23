@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.editors.epub
+
+import android.net.Uri
+import android.os.Environment
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Dp
+import dev.kern.R
+import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.ui.layout.SIDE_STRIP_TAG
+import java.io.File
+import org.junit.After
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+/** How a book opens, where its chapter row sits, and what a tap does while it is read. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w400dp-h900dp")
+class EpubEditorLayoutTest {
+
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val app get() = RuntimeEnvironment.getApplication()
+    private lateinit var file: File
+    private lateinit var vm: EpubEditorViewModel
+
+    @Before
+    fun makeFile() {
+        file = File(Environment.getExternalStorageDirectory(), "layout.epub")
+        File("sample-files/kern-sample.epub").copyTo(file, overwrite = true)
+    }
+
+    @After
+    fun removeFile() {
+        file.delete()
+    }
+
+    private fun show() {
+        vm = EpubEditorViewModel(app)
+        compose.setContent { KernTheme { EpubEditorScreen(Uri.fromFile(file).toString(), vm) } }
+        compose.waitUntil(TIMEOUT_MS) {
+            shadowOf(Looper.getMainLooper()).idle()
+            !vm.loading
+        }
+        compose.waitForIdle()
+        check(vm.error == null) { "not opened: ${vm.error}" }
+    }
+
+    private fun text(id: Int) = app.getString(id)
+
+    private fun node(id: Int) = compose.onNodeWithContentDescription(text(id))
+
+    private fun counter() = app.getString(R.string.epub_counter, 1, vm.chapterCount)
+
+    private fun fields() = compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
+
+    /** A tap in the room beside the chapter card, where nothing takes it. */
+    private fun tapPage() {
+        // A selection's handles are windows of their own, after the screen's.
+        compose.onAllNodes(isRoot()).onFirst().performTouchInput {
+            down(centerLeft.copy(x = 4f))
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun a_book_opens_for_reading_with_the_pen_in_the_top_bar_and_chapters_at_the_bottom() {
+        show()
+        assertTrue(fields() == 0)
+        node(R.string.text_mode_edit).assertIsDisplayed()
+        node(R.string.find_open).assertIsDisplayed()
+        val root = compose.onRoot().getBoundsInRoot()
+        val row = compose.onNodeWithText(counter()).getBoundsInRoot()
+        assertTrue("$row is not at the bottom of $root", root.bottom - row.bottom < Dp(16f))
+        node(R.string.epub_toc).assertIsDisplayed()
+        node(R.string.epub_next_chapter).assertIsDisplayed()
+        compose.onNodeWithTag(SIDE_STRIP_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun the_pen_starts_editing_and_the_eye_goes_back_to_reading() {
+        show()
+        node(R.string.text_mode_edit).performClick()
+        compose.waitForIdle()
+        assertTrue(fields() > 0)
+        node(R.string.text_mode_preview).performClick()
+        compose.waitForIdle()
+        assertTrue(fields() == 0)
+    }
+
+    @Test
+    fun a_tap_on_the_page_hides_the_bars_while_reading_and_leaves_them_while_editing() {
+        show()
+        tapPage()
+        node(R.string.text_mode_edit).assertDoesNotExist()
+        compose.onNodeWithText(counter()).assertDoesNotExist()
+        tapPage()
+        node(R.string.text_mode_edit).performClick()
+        compose.waitForIdle()
+        tapPage()
+        node(R.string.text_mode_preview).assertIsDisplayed()
+        compose.onNodeWithText(counter()).assertIsDisplayed()
+    }
+
+    // Android 8.1: from 9 a selection draws a magnifier, whose window Robolectric cannot make.
+    @Test
+    @Config(sdk = [27])
+    fun selected_text_keeps_the_bars() {
+        show()
+        tapPage()
+        val first = vm.blockText(vm.currentBlocks.first())
+        compose.onNodeWithText(first).performTouchInput { longClick(center) }
+        compose.waitForIdle()
+        node(R.string.text_mode_edit).assertIsDisplayed()
+        // The next tap drops the selection and leaves the bars; the one after hides them.
+        tapPage()
+        node(R.string.text_mode_edit).assertIsDisplayed()
+        tapPage()
+        node(R.string.text_mode_edit).assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = "w900dp-h400dp-land")
+    fun in_landscape_the_chapter_arrows_and_counter_stand_in_the_strip() {
+        show()
+        val strip = compose.onNodeWithTag(SIDE_STRIP_TAG).getBoundsInRoot()
+        for (id in listOf(R.string.epub_toc, R.string.epub_prev_chapter, R.string.epub_next_chapter)) {
+            assertTrue(node(id).getBoundsInRoot().left >= strip.left)
+        }
+        val counted = compose.onNodeWithText(app.getString(R.string.tabs_counter, 1, vm.chapterCount))
+        assertTrue(counted.getBoundsInRoot().left >= strip.left)
+    }
+
+    private companion object {
+        const val TIMEOUT_MS = 10_000L
+    }
+}
