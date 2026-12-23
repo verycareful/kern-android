@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -72,9 +71,8 @@ import androidx.compose.ui.platform.LocalDensity
  * screen and a screen either side, and moved as it scrolls.
  */
 @Composable
-internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
+internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color) {
     val colors = KernTheme.colors
-    val currentOnScroll by rememberUpdatedState(onScroll)
     val styles = remember(colors) { SourceStyles(colors) }
     var box by remember { mutableStateOf<SourceEditText?>(null) }
     val target = remember { EditTextScrollTarget() }
@@ -90,10 +88,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
                     box = it
                     target.view = it
                     it.onPlace = { top -> vm.places.note(PlaceKeeper.TOP to top, PlaceKeeper.CARET to vm.state.selection.end) }
-                    it.onScrolled = { y ->
-                        target.scrollY = y
-                        currentOnScroll()
-                    }
+                    it.onScrolled = { y -> target.scrollY = y }
                 }
             },
             update = {

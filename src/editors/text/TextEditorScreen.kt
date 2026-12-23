@@ -2,23 +2,12 @@ package dev.kern.editors.text
 
 import android.app.Activity
 import android.view.WindowManager
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import dev.kern.shared.theme.KernRadius
 import kotlinx.coroutines.flow.first
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
@@ -40,18 +29,14 @@ import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.io.DocumentIo
-import dev.kern.shared.ui.AutoHide
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.ui.EditorChrome
+import dev.kern.shared.ui.KernIconButton
+import dev.kern.shared.ui.layout.Tool
+import dev.kern.shared.ui.layout.rememberHidingBars
 import dev.kern.shared.ui.cutoutSide
 import dev.kern.shared.ui.marginPastCutout
-import dev.kern.shared.ui.EditorToolbar
 import dev.kern.shared.ui.KernIcons
-import dev.kern.shared.ui.KernSegmented
-import dev.kern.shared.ui.SegmentItem
-import dev.kern.shared.ui.ToolbarButton
-import dev.kern.shared.ui.ToolbarSeparator
-import dev.kern.shared.ui.rememberAutoHide
 import dev.kern.editors.text.MarkdownFormatting.Inline
 import dev.kern.editors.text.MarkdownFormatting.LineMark
 import androidx.compose.ui.res.stringResource
@@ -86,6 +71,12 @@ fun TextEditorScreen(
     val exportName = vm.fileName.ifBlank { if (vm.markdown) "export.md" else "export.txt" }
     val editing = vm.mode == TextEditorViewModel.Mode.EDIT
 
+    // Only the preview's bars hide on a tap, and not while its text is selected.
+    var selected by remember { mutableStateOf(false) }
+    val hiding = rememberHidingBars(held = selected)
+    // While finding the bar takes its own room, so that it covers no match.
+    val bars = hiding.takeUnless { editing || vm.find.isOpen }
+
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(format.labelRes) },
         file = DocumentIo.fromRouteArgument(filePath),
@@ -97,113 +88,104 @@ fun TextEditorScreen(
         exportMimeType = SaveAsType.of(exportName),
         exportFileName = exportName,
         onExportToUri = vm::exportTo,
-        picked = if (editing) ({ SourceToolbar(vm) }) else null,
         find = vm,
-    ) {
-        val switch = rememberAutoHide(SWITCH_HIDE_DELAY_MS)
-        Box(Modifier.fillMaxSize().background(KernTheme.colors.bg).revealOnTouch(switch)) {
+        actions = if (vm.markdown) ({ ModeSwitch(vm) }) else null,
+        notices = { Problems(vm) },
+        tools = if (editing) sourceTools(vm) else emptyList(),
+        bars = bars,
+    ) { padding ->
+        Box(Modifier.fillMaxSize().background(KernTheme.colors.bg)) {
             // Kept behind the editor once it has been shown, so switching back does not load
             // the page again; it takes the edited text when it is shown.
             var previewOpened by remember { mutableStateOf(false) }
             if (!editing && !previewOpened) previewOpened = true
             if (previewOpened) {
-                PreviewPane(vm, hue, hidden = editing, onScroll = switch::reveal)
+                PreviewPane(
+                    vm,
+                    hue,
+                    hidden = editing,
+                    padding = padding,
+                    onTap = hiding::pageTapped,
+                    onSelection = { selected = it },
+                )
             }
-            if (editing) {
-                Column(Modifier.fillMaxSize()) {
-                    val format = vm.syntaxFormat
-                    val problems: List<Pair<UiText, (() -> Unit)?>> = if (format != null) {
-                        vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
-                            SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
-                        }
-                    } else {
-                        vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
-                            SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
-                        }
-                    }
-                    val incomplete = if (vm.checkIncomplete) listOf(uiText(R.string.text_check_incomplete) to null) else emptyList()
-                    if (problems.isNotEmpty() || incomplete.isNotEmpty()) ProblemNotice(problems + incomplete)
-                    Box(Modifier.weight(1f).fillMaxWidth()) { SourceEditor(vm, hue, onScroll = switch::reveal) }
-                }
-            }
-            if (vm.markdown) {
-                AnimatedVisibility(
-                    visible = switch.visible,
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = maxOf(12.dp, cutoutSide())),
-                ) {
-                    ModeSwitch(vm, onSwitch = switch::reveal)
-                }
-            }
+            if (editing) SourceTextBox(vm, hue)
         }
     }
 }
 
-/**
- * The Edit / Preview switch. It floats over the top corner of the document rather
- * than taking a row of its own, and fades out once the document has been still
- * for [SWITCH_HIDE_DELAY_MS]; scrolling or touching the document brings it back.
- */
+/** The Edit / Preview switch in the top bar: the eye shows the rendered page, the pen goes back to editing. */
 @Composable
-private fun ModeSwitch(vm: TextEditorViewModel, onSwitch: () -> Unit) {
-    KernSegmented(
-        items = listOf(SegmentItem(stringResource(R.string.text_mode_edit), KernIcons.Pen), SegmentItem(stringResource(R.string.text_mode_preview), KernIcons.Preview)),
-        selectedIndex = if (vm.mode == TextEditorViewModel.Mode.EDIT) 0 else 1,
-        onSelect = {
-            if (it == 0) vm.showEditor() else vm.showPreview()
-            onSwitch()
-        },
-        modifier = Modifier.shadow(SWITCH_ELEVATION, RoundedCornerShape(KernRadius.segmentTrack)),
+private fun ModeSwitch(vm: TextEditorViewModel) {
+    val editing = vm.mode == TextEditorViewModel.Mode.EDIT
+    KernIconButton(
+        if (editing) KernIcons.Preview else KernIcons.Pen,
+        stringResource(if (editing) R.string.text_mode_preview else R.string.text_mode_edit),
+        onClick = { if (editing) vm.showPreview() else vm.showEditor() },
     )
 }
 
-/** How long the switch stays after the last scroll or touch. */
-private const val SWITCH_HIDE_DELAY_MS = 2_500L
-private val SWITCH_ELEVATION = 6.dp
-
-/** Reveals [autoHide] on every touch inside, without taking the touch from the content. */
-private fun Modifier.revealOnTouch(autoHide: AutoHide): Modifier = pointerInput(autoHide) {
-    awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-        autoHide.reveal()
+/**
+ * The problems that stay under the top bar: the syntax errors of the text being edited, or
+ * what the rendered page could not show.
+ */
+@Composable
+private fun Problems(vm: TextEditorViewModel) {
+    if (vm.mode != TextEditorViewModel.Mode.EDIT) {
+        if (vm.preview != null && vm.problems.isNotEmpty()) {
+            ProblemNotice(vm.problems.map { problem -> MarkdownProblems.line(problem) to { vm.goToLine(problem.lines.first) } })
+        }
+        return
     }
+    val format = vm.syntaxFormat
+    val problems: List<Pair<UiText, (() -> Unit)?>> = if (format != null) {
+        vm.syntaxErrors.zip(vm.syntaxErrorLines) { error, line ->
+            SyntaxProblems.line(format, error, line) to { vm.goToOffset(error.from) }
+        }
+    } else {
+        vm.codeErrors.zip(vm.syntaxErrorLines) { error, line ->
+            SyntaxProblems.codeLine(error, line) to { vm.goToOffset(error.from) }
+        }
+    }
+    val incomplete = if (vm.checkIncomplete) listOf(uiText(R.string.text_check_incomplete) to null) else emptyList()
+    if (problems.isNotEmpty() || incomplete.isNotEmpty()) ProblemNotice(problems + incomplete)
 }
 
 @Composable
-private fun SourceEditor(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) = SourceTextBox(vm, hue, onScroll)
-
-@Composable
-private fun PreviewPane(vm: TextEditorViewModel, hue: Color, hidden: Boolean, onScroll: () -> Unit) {
+private fun PreviewPane(
+    vm: TextEditorViewModel,
+    hue: Color,
+    hidden: Boolean,
+    padding: PaddingValues,
+    onTap: () -> Unit,
+    onSelection: (Boolean) -> Unit,
+) {
     val rendered = vm.preview
     if (rendered == null) {
         Box(Modifier.fillMaxSize().unplacedIf(hidden)) {
             CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
         }
     } else {
-        Column(Modifier.fillMaxSize().unplacedIf(hidden)) {
-            if (vm.problems.isNotEmpty()) {
-                ProblemNotice(vm.problems.map { problem -> MarkdownProblems.line(problem) to { vm.goToLine(problem.lines.first) } })
-            }
-            MarkdownPreview(
-                rendered,
-                KernTheme.colors,
-                hue,
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
-                hidden = hidden,
-                textScale = LocalKernSettings.current.textScale,
-                onScroll = onScroll,
-                findQuery = vm.previewQuery,
-                findCurrent = vm.find.currentIn(vm.matchCount),
-                onFindResult = { _, total -> vm.onPreviewFindResult(total) },
-                onPageProblems = vm::onPageProblems,
-                place = vm.places[PlaceKeeper.PREVIEW],
-                onPlace = { vm.places.note(PlaceKeeper.PREVIEW to it) },
-            )
-        }
+        MarkdownPreview(
+            rendered,
+            KernTheme.colors,
+            hue,
+            Modifier
+                .fillMaxSize()
+                .unplacedIf(hidden)
+                .padding(horizontal = marginPastCutout(cutoutSide(), own = 0.dp, inner = PREVIEW_PAGE_SIDE)),
+            hidden = hidden,
+            padding = padding,
+            onTap = onTap,
+            onSelection = onSelection,
+            textScale = LocalKernSettings.current.textScale,
+            findQuery = vm.previewQuery,
+            findCurrent = vm.find.currentIn(vm.matchCount),
+            onFindResult = { _, total -> vm.onPreviewFindResult(total) },
+            onPageProblems = vm::onPageProblems,
+            place = vm.places[PlaceKeeper.PREVIEW],
+            onPlace = { vm.places.note(PlaceKeeper.PREVIEW to it) },
+        )
     }
 }
 
@@ -249,37 +231,40 @@ private val PROBLEM_NOTICE_MAX_HEIGHT = 96.dp
 /** The side margin of the text in the preview page itself (`.markdown-body` in its stylesheet). */
 private val PREVIEW_PAGE_SIDE = 18.dp
 
-@OptIn(ExperimentalFoundationApi::class)
+/** Undo and redo; Markdown also has its edits. Plain text and code have only the two. */
 @Composable
-private fun SourceToolbar(vm: TextEditorViewModel) {
-    EditorToolbar(Modifier.imePadding()) {
-        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo)
-        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo)
-        if (!vm.markdown) return@EditorToolbar
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.Bold, stringResource(R.string.fmt_bold), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.BOLD) } })
-        ToolbarButton(KernIcons.Italic, stringResource(R.string.fmt_italic), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.ITALIC) } })
-        ToolbarButton(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), {
-            vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.STRIKETHROUGH) }
-        })
-        ToolbarButton(KernIcons.Code, stringResource(R.string.md_inline_code), { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, Inline.CODE) } })
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.Heading, stringResource(R.string.md_heading), { vm.apply(MarkdownFormatting::heading) })
-        ToolbarButton(KernIcons.Bullet, stringResource(R.string.md_bulleted_list), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.BULLET) } })
-        ToolbarButton(KernIcons.NumberedList, stringResource(R.string.md_numbered_list), {
-            vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.NUMBERED) }
-        })
-        ToolbarButton(KernIcons.Checklist, stringResource(R.string.md_task_list), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.TASK) } })
-        ToolbarButton(KernIcons.Quote, stringResource(R.string.md_quote), { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, LineMark.QUOTE) } })
-        ToolbarSeparator()
-        ToolbarButton(KernIcons.Link, stringResource(R.string.md_link), { vm.apply(MarkdownFormatting::link) })
-        ToolbarButton(KernIcons.Image, stringResource(R.string.md_image), { vm.apply(MarkdownFormatting::image) })
-        ToolbarButton(KernIcons.CodeBlock, stringResource(R.string.md_code_block), { vm.apply(MarkdownFormatting::codeBlock) })
-        ToolbarButton(KernIcons.Table, stringResource(R.string.md_table), { vm.apply(MarkdownFormatting::table) })
-        ToolbarButton(KernIcons.Rule, stringResource(R.string.md_rule), { vm.apply(MarkdownFormatting::horizontalRule) })
-    }
+private fun sourceTools(vm: TextEditorViewModel): List<List<Tool>> {
+    val history = listOf(
+        Tool(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo),
+        Tool(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo),
+    )
+    if (!vm.markdown) return listOf(history)
+    fun inline(mark: Inline) = { vm.apply { t, s, e -> MarkdownFormatting.inline(t, s, e, mark) } }
+    fun line(mark: LineMark) = { vm.apply { t, s, e -> MarkdownFormatting.lineMark(t, s, e, mark) } }
+    return listOf(
+        history,
+        listOf(
+            Tool(KernIcons.Bold, stringResource(R.string.fmt_bold), inline(Inline.BOLD)),
+            Tool(KernIcons.Italic, stringResource(R.string.fmt_italic), inline(Inline.ITALIC)),
+            Tool(KernIcons.Strikethrough, stringResource(R.string.fmt_strikethrough), inline(Inline.STRIKETHROUGH)),
+            Tool(KernIcons.Code, stringResource(R.string.md_inline_code), inline(Inline.CODE)),
+        ),
+        listOf(
+            Tool(KernIcons.Heading, stringResource(R.string.md_heading), { vm.apply(MarkdownFormatting::heading) }),
+            Tool(KernIcons.Bullet, stringResource(R.string.md_bulleted_list), line(LineMark.BULLET)),
+            Tool(KernIcons.NumberedList, stringResource(R.string.md_numbered_list), line(LineMark.NUMBERED)),
+            Tool(KernIcons.Checklist, stringResource(R.string.md_task_list), line(LineMark.TASK)),
+            Tool(KernIcons.Quote, stringResource(R.string.md_quote), line(LineMark.QUOTE)),
+        ),
+        listOf(
+            Tool(KernIcons.Link, stringResource(R.string.md_link), { vm.apply(MarkdownFormatting::link) }),
+            Tool(KernIcons.Image, stringResource(R.string.md_image), { vm.apply(MarkdownFormatting::image) }),
+            Tool(KernIcons.CodeBlock, stringResource(R.string.md_code_block), { vm.apply(MarkdownFormatting::codeBlock) }),
+            Tool(KernIcons.Table, stringResource(R.string.md_table), { vm.apply(MarkdownFormatting::table) }),
+            Tool(KernIcons.Rule, stringResource(R.string.md_rule), { vm.apply(MarkdownFormatting::horizontalRule) }),
+        ),
+    )
 }
-
 
 /**
  * Resizes the window for the keyboard while this editor is open, so the toolbar

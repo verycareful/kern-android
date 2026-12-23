@@ -31,6 +31,25 @@ object MarkdownPage {
     const val LISTEN =
         "window.kernPreview.onEvent(function (e) { window.$HOST_NAME.post(JSON.stringify(e)); });"
 
+    /**
+     * Posts a tap that nothing on the page took, and whether text is selected. A tap on a
+     * link or a control is that element's, and a tap that only drops a selection is not one.
+     */
+    const val WATCH_TOUCHES =
+        "(function () {" +
+            "if (window.kernTouchesWatched) return; window.kernTouchesWatched = true;" +
+            "var post = function (e) { window.$HOST_NAME.post(JSON.stringify(e)); };" +
+            "var text = function () { return String(window.getSelection()); };" +
+            "var selected = false, selectedAtDown = false;" +
+            "document.addEventListener('selectionchange', function () {" +
+            "var now = text() !== ''; if (now !== selected) { selected = now; post({ type: 'selection', selected: now }); } });" +
+            "document.addEventListener('pointerdown', function () { selectedAtDown = text() !== ''; }, true);" +
+            "document.addEventListener('click', function (e) {" +
+            "if (e.defaultPrevented || selectedAtDown || text() !== '') return;" +
+            "if (e.target.closest && e.target.closest('a, area, button, input, label, select, summary, textarea')) return;" +
+            "post({ type: 'tap' }); });" +
+            "})();"
+
     /** A comment, which may hold anything and runs to the end when unclosed, or a head tag. */
     private val HEAD_OR_COMMENT =
         Regex("<!--[\\s\\S]*?(?:-->|$)|<head(?:\\s[^>]*)?>", RegexOption.IGNORE_CASE)
@@ -66,6 +85,8 @@ object MarkdownPage {
         data class Link(val href: String) : Event
         data class Problems(val problems: List<KernkraftMarkdown.Problem>) : Event
         data class Place(val place: Int) : Event
+        data object Tap : Event
+        data class Selection(val selected: Boolean) : Event
     }
 
     /**
@@ -96,6 +117,15 @@ object MarkdownPage {
 
     private fun note(text: String) =
         Content("<p class=\"kern-note\">${escape(text)}</p>", hasMath = false, hasCode = false, hasMermaid = false)
+
+    /**
+     * Gives the page [top] and [bottom] CSS pixels of room under the bars, which lie over it,
+     * and has a jump to a heading land below the top bar.
+     */
+    fun setInsets(top: Int, bottom: Int): String =
+        "(function () { var s = document.documentElement.style; " +
+            "s.paddingTop='${top}px'; s.paddingBottom='${bottom}px'; " +
+            "s.scrollPaddingTop='${top}px'; s.scrollPaddingBottom='${bottom}px'; })();"
 
     fun setStrings(imageMissing: String): String =
         call("setStrings", JSONObject().put("imageMissing", imageMissing))
@@ -160,6 +190,8 @@ object MarkdownPage {
             "link" -> Event.Link(event.optString("href"))
             "place" -> Event.Place(event.getInt("place").coerceIn(0, PlaceKeeper.PARTS))
             "problems" -> Event.Problems(problems(event.optJSONArray("problems") ?: JSONArray()))
+            "tap" -> Event.Tap
+            "selection" -> Event.Selection(event.getBoolean("selected"))
             else -> null
         }
     }.getOrNull()
