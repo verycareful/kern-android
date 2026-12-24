@@ -137,7 +137,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11.1'
 
       # Android installs an update only over an app signed with the same key, so every release
       # is signed with the one kept in the repository secrets. Checked before the native build,

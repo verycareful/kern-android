@@ -12,15 +12,15 @@ plugins {
 
 android {
     namespace = "dev.kern"
-    compileSdk = 35
+    compileSdk = 36
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
         applicationId = "io.github.verycareful.kern"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 54
-        versionName = "0.3.0.0.10"
+        versionName = "0.3.0.0.11"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {

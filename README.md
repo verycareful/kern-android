@@ -9,8 +9,8 @@
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.05.01-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Material 3](https://img.shields.io/badge/Material%203-757575?style=flat-square&logo=materialdesign&logoColor=white)](https://m3.material.io/)
 [![Navigation Compose](https://img.shields.io/badge/Navigation%20Compose-2.8.3-4285F4?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose/navigation)
-[![Gradle](https://img.shields.io/badge/Gradle-8.10.2-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org/)
-[![AGP](https://img.shields.io/badge/Android%20Gradle%20Plugin-8.7.2-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/build/releases/gradle-plugin)
+[![Gradle](https://img.shields.io/badge/Gradle-8.11.1-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org/)
+[![AGP](https://img.shields.io/badge/Android%20Gradle%20Plugin-8.9.3-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/build/releases/gradle-plugin)
 [![Apache POI](https://img.shields.io/badge/Apache%20POI-5.5.1-D22128?style=flat-square&logo=apache&logoColor=white)](https://poi.apache.org/)
 [![OpenCSV](https://img.shields.io/badge/OpenCSV-5.12.0-08427B?style=flat-square)](https://opencsv.sourceforge.net/)
 [![jsoup](https://img.shields.io/badge/jsoup-1.23.2-1D9BF0?style=flat-square)](https://jsoup.org/)
@@ -128,7 +128,7 @@ This project uses an `A.B.C.D` version scheme. Released versions are tagged in g
 git clone https://github.com/verycareful/kern-android.git
 ```
 
-Open the folder in Android Studio and press Run. Studio provisions the matching Gradle version (8.10.x, pinned in `gradle/wrapper/gradle-wrapper.properties`) automatically. Prebuilt APKs are attached to each [GitHub Release](https://github.com/verycareful/kern-android/releases), and debug APKs to the CI run artifacts.
+Open the folder in Android Studio and press Run. Studio provisions the matching Gradle version (8.11.x, pinned in `gradle/wrapper/gradle-wrapper.properties`) automatically. Prebuilt APKs are attached to each [GitHub Release](https://github.com/verycareful/kern-android/releases), and debug APKs to the CI run artifacts.
 
 Each release has two APKs. `kern-<version>.apk` is the full app. `kern-<version>-lite.apk` is a smaller download without the tree-sitter grammars: code files in about 20 common languages (Rust, Python, Java, C++ and so on) open without colours or error marks, and everything else is the same. Both are the same app to Android, so either installs over the other and keeps the settings.
 

@@ -98,7 +98,7 @@ Maintainers set labels when triaging. Suggesting them in a report is welcome.
    starts.
 3. Make the change, with tests where it touches format handling (see below).
 4. Run the unit tests and lint, and make sure both pass:
-   `gradle testDebugUnitTest lintDebug` with Gradle 8.10, or the same tasks from
+   `gradle testDebugUnitTest lintDebug` with Gradle 8.11, or the same tasks from
    Android Studio. CI runs these on every pull request.
 5. Open the pull request against `main`. Describe what changed and why, and link the
    issue.
