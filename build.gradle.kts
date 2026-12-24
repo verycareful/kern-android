@@ -16,11 +16,11 @@ android {
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "dev.kern"
+        applicationId = "io.github.verycareful.kern"
         minSdk = 26
         targetSdk = 35
         versionCode = 54
-        versionName = "0.3.0.0.9"
+        versionName = "0.3.0.0.10"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
