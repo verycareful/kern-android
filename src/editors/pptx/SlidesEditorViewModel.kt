@@ -35,7 +35,9 @@ import dev.kern.slidesbridge.EngineNames
 import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.Layout
 import dev.kern.slidesbridge.Movement
+import dev.kern.slidesbridge.NewFill
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
@@ -43,6 +45,7 @@ import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideLayers
+import dev.kern.slidesbridge.SlideOp
 import dev.kern.slidesbridge.SlideRef
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
@@ -84,6 +87,9 @@ data class TextOverlay(
 
 /** What the screen shows of the slide: its scale in pixels to the point when fitted and now, and the part on screen. */
 data class Looking(val fit: Float, val scale: Float, val visible: Box)
+
+/** A find match on [slide]: its boxes on [layer], before the object is turned. */
+data class FoundText(val slide: Int, val layer: Long, val quads: List<Quad>)
 
 /** A save waiting for the user to agree to what it would remove. */
 class SaveQuestion(val asks: List<String>, val answer: (Boolean) -> Unit)
@@ -155,6 +161,21 @@ class SlidesEditorViewModel(
         override fun change(edits: List<SlideEdit>, name: String?) = this@SlidesEditorViewModel.change(edits, name)
         override fun report(e: SlidesException) = this@SlidesEditorViewModel.report(e)
     })
+
+    /** Find and replace over every slide. */
+    val finder = SlideFind(
+        viewModelScope,
+        io,
+        { deck },
+        { slides.map { it.id } },
+        { readOnly },
+        { edits, name -> change(edits, name) },
+        ::report,
+    )
+
+    /** The match find is on, drawn on the shown slide. */
+    var found by mutableStateOf<FoundText?>(null)
+        private set
 
     private val memory = SlideMemory.of(app)
     val pictures = SlidePictures(memory.pictures)
@@ -646,6 +667,113 @@ class SlidesEditorViewModel(
             contentStale = true
             repaint()
         }
+        found = null
+        finder.read()
+    }
+
+    /** Goes to the find bar's current match and marks it. */
+    fun revealMatch() {
+        val open = deck ?: return
+        val match = finder.currentMatch
+        if (match == null || !finder.find.isOpen) {
+            found = null
+            return
+        }
+        val spot = match.key
+        val index = slides.indexOfFirst { it.id == spot.target.slide }
+        if (index < 0) return
+        endEditing()
+        goToSlide(index)
+        found = try {
+            val from = Position(spot.paragraph, match.match.start)
+            val layer = open.caret(spot.target, from, false).layer
+            FoundText(spot.target.slide, layer, open.selection(spot.target, from, Position(spot.paragraph, match.match.end)))
+        } catch (e: SlidesException) {
+            report(e)
+            null
+        }
+    }
+
+    // Slides
+
+    /** The layouts a slide of this deck can have. */
+    fun layouts(): List<Layout> {
+        val open = deck ?: return emptyList()
+        return try {
+            open.layouts()
+        } catch (e: SlidesException) {
+            report(e)
+            emptyList()
+        }
+    }
+
+    private fun slidesChange(op: SlideOp) = change(listOf(SlideEdit.Slides(op)))
+
+    private fun idAt(index: Int) = slides.getOrNull(index)?.id
+
+    /** A new slide with [layout] after the shown one. */
+    fun addSlide(layout: String) {
+        endEditing()
+        slidesChange(SlideOp.Add(if (slides.isEmpty()) 0 else currentSlide + 1, layout))
+    }
+
+    fun duplicateSlide(index: Int) {
+        idAt(index)?.let { slidesChange(SlideOp.Duplicate(listOf(it))) }
+    }
+
+    /** Deletes a slide; a deck keeps at least one. */
+    fun deleteSlide(index: Int) {
+        if (slides.size <= 1) return
+        idAt(index)?.let { slidesChange(SlideOp.Delete(listOf(it))) }
+    }
+
+    fun moveSlide(from: Int, to: Int) {
+        if (to !in slides.indices) return
+        val id = idAt(from) ?: return
+        slidesChange(SlideOp.Move(listOf(id), to))
+        goToSlide(slides.indexOfFirst { it.id == id })
+    }
+
+    fun hideSlide(index: Int, hidden: Boolean) {
+        idAt(index)?.let { slidesChange(SlideOp.Hide(listOf(it), hidden)) }
+    }
+
+    fun changeLayout(index: Int, layout: String) {
+        idAt(index)?.let { slidesChange(SlideOp.ChangeLayout(listOf(it), layout)) }
+    }
+
+    fun resetSlide(index: Int) {
+        idAt(index)?.let { slidesChange(SlideOp.Reset(listOf(it))) }
+    }
+
+    /** A null [fill] follows the slide's layout again. */
+    fun setBackground(index: Int, fill: NewFill?) {
+        idAt(index)?.let { slidesChange(SlideOp.SetBackground(listOf(it), fill)) }
+    }
+
+    fun setSlideSize(width: Float, height: Float) {
+        if (opened?.width != width || opened?.height != height) slidesChange(SlideOp.SetSize(width, height, scale = true))
+    }
+
+    /** Keeps [text] as the notes of the slide [slide], where it differs. */
+    fun setNotes(slide: Int, text: String) {
+        if (slide == slideId && content?.notes == text) return
+        slidesChange(SlideOp.SetNotes(slide, text))
+    }
+
+    fun copySlide(index: Int) {
+        val open = deck ?: return
+        val id = idAt(index) ?: return
+        try {
+            open.copySlides(listOf(id))
+        } catch (e: SlidesException) {
+            report(e)
+        }
+    }
+
+    /** Puts the slides last copied at place [at], taking this deck's look. */
+    fun pasteSlide(at: Int) {
+        change(listOf(SlideEdit.PasteSlides(at, keepLook = false)))
     }
 
     private fun updateOverlay() {

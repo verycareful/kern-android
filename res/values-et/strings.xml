@@ -795,4 +795,18 @@
     <string name="slides_add_link">Add Link</string>
     <string name="slides_link_to_slide">Link to Slide %1$d</string>
     <string name="slides_remove_link">Remove Link</string>
+    <string name="slides_change_layout">Change Layout</string>
+    <string name="slides_widescreen">Widescreen (16:9)</string>
+    <string name="slides_standard">Standard (4:3)</string>
+    <string name="slides_move_up">Move Up</string>
+    <string name="slides_move_down">Move Down</string>
+    <string name="slides_hide_slide">Hide Slide</string>
+    <string name="slides_reset_slide">Reset Slide</string>
+    <string name="slides_background">Background</string>
+    <string name="slides_copy_slide">Copy Slide</string>
+    <string name="slides_paste_slide">Paste Slide</string>
+    <string name="slides_slide_size">Slide Size</string>
+    <string name="slides_follow_layout">Same as Layout</string>
+    <string name="slides_notes">Notes</string>
+    <string name="slides_slide">Slide</string>
 </resources>

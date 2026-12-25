@@ -4,6 +4,7 @@
 package dev.kern.slidesbridge
 
 import android.graphics.Bitmap
+import dev.kern.editors.pptx.textOf
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -250,6 +251,32 @@ class KernkraftDeckObjectsEngineTest {
             assertEquals(listOf("Core decks"), deck.paragraphs(text))
             deck.undo()
             assertEquals(listOf("Kern slides"), deck.paragraphs(text))
+        }
+    }
+
+    @Test
+    fun replaced_text_keeps_its_look_and_every_body_is_found() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val box = deck.make(slide, ObjectOp.InsertTextBox(box))
+            val text = Target(slide, box)
+            val start = Position(0, 0)
+            deck.insertText(text, start, start, "The cat")
+            deck.setRunStyle(text, Position(0, 4), Position(0, 7), RunChange(bold = true))
+            deck.edit(listOf(SlideEdit.ReplaceText(text, Position(0, 4), Position(0, 7), "owl")))
+            assertEquals(listOf("The owl"), deck.paragraphs(text))
+            assertEquals(Toggle.ON, deck.style(text, Position(0, 4), Position(0, 7)).bold)
+            assertEquals(Toggle.OFF, deck.style(text, start, Position(0, 3)).bold)
+
+            val table = deck.make(slide, ObjectOp.InsertTable(2, 2, Box(50f, 300f, 400f, 60f)))
+            val cell = Target(slide, table, 1 to 1)
+            deck.insertText(cell, start, start, "owl in a cell")
+            val group = deck.make(slide, ObjectOp.InsertShape("rect", this.box.copy(x = 500f)))
+            val other = deck.make(slide, ObjectOp.InsertShape("rect", this.box.copy(x = 700f)))
+            deck.insertText(Target(slide, group), start, start, "grouped owl")
+            deck.make(slide, ObjectOp.Group(listOf(group, other)))
+            val found = deck.textOf(listOf(slide)).map { it.second }
+            assertTrue(found.containsAll(listOf("The owl", "owl in a cell", "grouped owl")))
         }
     }
 }

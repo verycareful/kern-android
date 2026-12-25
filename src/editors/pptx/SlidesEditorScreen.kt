@@ -46,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -147,12 +148,17 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     LaunchedEffect(filePath) { vm.start(filePath) }
     val hue = KernTheme.formatColor(DocumentFormat.POWERPOINT)
     var sheet by rememberSaveable { mutableStateOf<PickSheet?>(null) }
-    var slidesOpen by rememberSaveable { mutableStateOf(false) }
+    var slideSheet by rememberSaveable { mutableStateOf<SlideSheet?>(null) }
+    var aboutSlide by rememberSaveable { mutableIntStateOf(0) }
     var goToOpen by rememberSaveable { mutableStateOf(false) }
     var problemsOpen by rememberSaveable { mutableStateOf(false) }
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
+
+    val finder = vm.finder
+    LaunchedEffect(finder.find.isOpen) { finder.read() }
+    LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
 
     BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
         if (vm.editor != null) {
@@ -172,11 +178,15 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         error = vm.error,
         hue = hue,
         onSave = vm::save,
+        find = vm.finder,
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
         notices = { Notices(vm, onProblems = { problemsOpen = true }) },
-        tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }),
+        tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }) { next ->
+            aboutSlide = vm.currentSlide
+            slideSheet = next
+        },
         tabs = if (count == 0) {
             null
         } else {
@@ -190,7 +200,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
                 goToLabel = stringResource(R.string.go_to_slide_title),
                 onStep = vm::goToSlide,
                 onGoTo = { goToOpen = true },
-                contents = TabAction(KernIcons.Slides, stringResource(R.string.ppt_all_slides)) { slidesOpen = true },
+                contents = TabAction(KernIcons.Slides, stringResource(R.string.ppt_all_slides)) { slideSheet = SlideSheet.LIST },
             )
         },
     ) {
@@ -209,8 +219,9 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
             },
         )
     }
-    if (slidesOpen) {
-        SlideList(vm, onDismiss = { slidesOpen = false })
+    SlideSheets(vm, slideSheet, aboutSlide) { next, about ->
+        slideSheet = next
+        aboutSlide = about
     }
     if (problemsOpen) {
         ProblemSheet(vm, onDismiss = { problemsOpen = false })
@@ -230,13 +241,19 @@ private fun slideTools(
     vm: SlidesEditorViewModel,
     onSheet: (PickSheet) -> Unit,
     onObjectSheet: (ObjectSheet) -> Unit,
+    onSlideSheet: (SlideSheet) -> Unit,
 ): List<List<Tool>> {
     val style = vm.overlay.style
     val typing = vm.editor != null
     val editable = !vm.readOnly
     fun tool(icon: ImageVector, label: String, action: () -> Unit, active: Boolean = false, enabled: Boolean = typing) =
         Tool(icon, label, action.takeIf { editable }, active = active, enabled = enabled)
+    val slideTools = listOf(
+        Tool(KernIcons.Layout, stringResource(R.string.slides_slide), { onSlideSheet(SlideSheet.ACTIONS) }, enabled = vm.slides.isNotEmpty()),
+        Tool(KernIcons.Note, stringResource(R.string.slides_notes), { onSlideSheet(SlideSheet.NOTES) }, enabled = vm.slides.isNotEmpty()),
+    )
     val inserting = listOf(
+        tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = true),
         tool(KernIcons.TextBox, stringResource(R.string.ppt_add_text), vm::addTextBox, enabled = vm.slides.isNotEmpty()),
         tool(KernIcons.Insert, stringResource(R.string.slides_insert), { onObjectSheet(ObjectSheet.INSERT) }, enabled = vm.slides.isNotEmpty()),
     )
@@ -270,6 +287,7 @@ private fun slideTools(
                 { onSheet(PickSheet.ALIGN) },
             ),
         ),
+        slideTools,
     )
 }
 
@@ -341,59 +359,6 @@ private fun ProblemSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
                     stringResource(R.string.slides_problem_on_slide, number + 1, problem.what)
                 }
                 Text(what, style = KernType.body, color = colors.text, modifier = Modifier.padding(vertical = 6.dp))
-            }
-        }
-    }
-}
-
-/** Every slide as a small picture; a tap goes to it. */
-@Composable
-private fun SlideList(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
-    val colors = KernTheme.colors
-    val size = vm.opened ?: return
-    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_slides_title)) {
-        LazyColumn(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            itemsIndexed(vm.slides) { index, slide ->
-                val selected = index == vm.currentSlide
-                val number = stringResource(R.string.slides_slide_number, index + 1)
-                val label = if (slide.hidden) stringResource(R.string.slides_hidden_slide, number) else number
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            vm.goToSlide(index)
-                            onDismiss()
-                        }
-                        .semantics { contentDescription = label }
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        "${index + 1}",
-                        style = KernType.meta.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (selected) colors.accent else colors.textDim,
-                        modifier = Modifier.width(32.dp),
-                    )
-                    LaunchedEffect(slide.id, slide.id in vm.pictures.thumbnails) { vm.thumbnail(slide.id) }
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(size.width / size.height)
-                            .background(Color.White)
-                            .border(if (selected) 2.dp else 1.dp, if (selected) colors.accent else colors.borderSoft),
-                    ) {
-                        vm.pictures.thumbnails[slide.id]?.let {
-                            Image(
-                                it.asImageBitmap(),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                alpha = if (slide.hidden) 0.4f else 1f,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        }
-                    }
-                }
             }
         }
     }
@@ -608,6 +573,7 @@ private fun SlideSurface(
                 drawSlide(vm, placing, opened.width, opened.height)
                 drawTyping(vm, placing, colors.accent)
                 drawSelection(vm, placing, colors.accent)
+                drawFound(vm, placing, colors.accent)
             }
 
             AndroidView(
@@ -858,9 +824,24 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
         if (details == null || details.fill != null) add(tool(KernIcons.Fill, stringResource(R.string.slides_fill), ObjectSheet.FILL))
         if (details == null || details.line != null) add(tool(KernIcons.LineStyle, stringResource(R.string.slides_line), ObjectSheet.LINE))
         if (details == null || details.effects != null) add(tool(KernIcons.Effects, stringResource(R.string.slides_effects), ObjectSheet.EFFECTS))
-        if (details?.textBox != null) add(tool(KernIcons.TextBox, stringResource(R.string.slides_text_box), ObjectSheet.TEXT_BOX))
+        if (details?.textBox != null) add(tool(KernIcons.AlignMiddle, stringResource(R.string.slides_text_box), ObjectSheet.TEXT_BOX))
         add(tool(KernIcons.Arrange, stringResource(R.string.slides_arrange), ObjectSheet.ARRANGE))
         if (details != null) add(tool(KernIcons.AltText, stringResource(R.string.slides_alt_text), ObjectSheet.ALT_TEXT))
         add(Tool(KernIcons.Trash, stringResource(R.string.slides_delete_object), { vm.endEditing(); objects.delete() }.takeIf { editable }))
+    }
+}
+
+/** The match find is on, shaded on its object. */
+private fun DrawScope.drawFound(vm: SlidesEditorViewModel, placing: Placing, accent: Color) {
+    val found = vm.found?.takeIf { it.slide == vm.slideId } ?: return
+    val layer = vm.content?.layers?.firstOrNull { it.id == found.layer } ?: return
+    for (quad in found.quads) {
+        val path = Path().apply {
+            val at = { i: Int -> placing.toScreen(layer, quad.corners[2 * i], quad.corners[2 * i + 1]) }
+            moveTo(at(0).x, at(0).y)
+            for (i in 1..3) lineTo(at(i).x, at(i).y)
+            close()
+        }
+        drawPath(path, accent.copy(alpha = 0.45f))
     }
 }
