@@ -6,6 +6,7 @@ package dev.kern.browser
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -27,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -45,6 +50,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.kern.R
+import dev.kern.editors.pptx.DeckChoice
+import dev.kern.editors.pptx.SLIDE_SIZES
 import dev.kern.i18n.UiText
 import dev.kern.i18n.asString
 import dev.kern.shared.theme.KernRadius
@@ -54,6 +61,8 @@ import dev.kern.shared.ui.FileBadge
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
+import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.slidesbridge.DeckTheme
 import java.io.File
 import kotlinx.coroutines.launch
 
@@ -72,10 +81,14 @@ data class CreateFolder(val directory: File, val label: String)
 @Composable
 fun CreateSheet(
     folders: List<CreateFolder>,
-    create: suspend (NewFileKind, File, String) -> NewFileResult,
+    create: suspend (NewFileKind, File, String, DeckChoice?) -> NewFileResult,
     onCreated: (NewFileResult.Created) -> Unit,
     onDismiss: () -> Unit,
+    deckThemes: suspend () -> List<DeckTheme> = { emptyList() },
 ) {
+    val themes by produceState(emptyList<DeckTheme>()) { value = deckThemes() }
+    var themeName by rememberSaveable { mutableStateOf("") }
+    var wide by rememberSaveable { mutableStateOf(true) }
     var kind by rememberSaveable { mutableStateOf<NewFileKind?>(null) }
     var typed by rememberSaveable { mutableStateOf("") }
     var folderPath by rememberSaveable { mutableStateOf("") }
@@ -95,7 +108,7 @@ fun CreateSheet(
     KernBottomSheet(onDismiss = onDismiss, title = title) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             when {
-                chosen == null -> for (option in NewFileKind.entries) {
+                chosen == null -> for (option in NewFileKind.entries.filter { it != NewFileKind.POWERPOINT || themes.isNotEmpty() }) {
                     SheetActionRow(
                         KernIcons.Doc,
                         stringResource(option.labelRes),
@@ -135,7 +148,14 @@ fun CreateSheet(
                         if (creating) return
                         creating = true
                         scope.launch {
-                            val result = create(chosen, folder.directory, typed)
+                            val deck = if (chosen == NewFileKind.POWERPOINT) {
+                                val theme = themes.firstOrNull { it.name == themeName } ?: themes.first()
+                                val (width, height) = SLIDE_SIZES[if (wide) 0 else 1].second
+                                DeckChoice(theme.name, width, height)
+                            } else {
+                                null
+                            }
+                            val result = create(chosen, folder.directory, typed, deck)
                             creating = false
                             when (result) {
                                 is NewFileResult.Created -> onCreated(result)
@@ -152,6 +172,9 @@ fun CreateSheet(
                             modifier = Modifier.padding(horizontal = 22.dp, vertical = 6.dp),
                         )
                     }
+                    if (chosen == NewFileKind.POWERPOINT) {
+                        DeckLook(themes, themeName.ifEmpty { themes.firstOrNull()?.name.orEmpty() }, wide, { themeName = it }, { wide = it })
+                    }
                     SheetActionRow(
                         KernIcons.Folder,
                         stringResource(R.string.create_folder),
@@ -162,6 +185,54 @@ fun CreateSheet(
                 }
             }
             Spacer(Modifier.height(12.dp))
+        }
+    }
+}
+
+/** The theme and size of a new presentation. */
+@Composable
+private fun DeckLook(
+    themes: List<DeckTheme>,
+    selected: String,
+    wide: Boolean,
+    onTheme: (String) -> Unit,
+    onWide: (Boolean) -> Unit,
+) {
+    val colors = KernTheme.colors
+    Text(stringResource(R.string.slides_theme), style = KernType.caption, color = colors.textMid, modifier = Modifier.padding(horizontal = 22.dp))
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        themes.forEach { theme -> ThemeCard(theme, theme.name == selected) { onTheme(theme.name) } }
+    }
+    SLIDE_SIZES.forEachIndexed { index, (label, _) ->
+        OptionRow(stringResource(label), selected = wide == (index == 0)) { onWide(index == 0) }
+    }
+}
+
+/** A theme as its background, its name in its text colour and its accents. */
+@Composable
+private fun ThemeCard(theme: DeckTheme, selected: Boolean, onClick: () -> Unit) {
+    val colors = KernTheme.colors
+    fun colour(at: Int) = theme.colours.getOrNull(at)?.let { Color(android.graphics.Color.parseColor("#$it")) } ?: Color.Gray
+    // The theme's colours in their order: dark 1, light 1, dark 2, light 2, then six accents.
+    val background = colour(if (theme.dark) 0 else 1)
+    val text = colour(if (theme.dark) 1 else 0)
+    Column(
+        Modifier
+            .width(112.dp)
+            .clip(RoundedCornerShape(KernRadius.innerSmall))
+            .background(background)
+            .border(if (selected) 2.dp else 1.dp, if (selected) colors.accent else colors.borderSoft, RoundedCornerShape(KernRadius.innerSmall))
+            .clickable(onClick = onClick)
+            .semantics { contentDescription = theme.name }
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(theme.name, style = KernType.chip, color = text, maxLines = 1)
+        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            (4..9).forEach { Box(Modifier.size(11.dp).clip(CircleShape).background(colour(it))) }
         }
     }
 }

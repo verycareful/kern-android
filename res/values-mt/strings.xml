@@ -883,4 +883,5 @@
     <string name="slides_recover_restore">Restore</string>
     <string name="slides_recover_discard">Discard</string>
     <string name="slides_recovery_failed">Unsaved changes could not be kept in case Kern is stopped. Save to keep them.</string>
+    <string name="slides_theme">Theme</string>
 </resources>

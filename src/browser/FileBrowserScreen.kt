@@ -260,7 +260,8 @@ fun FileBrowserScreen(
         }
         CreateSheet(
             folders = folders,
-            create = vm::create,
+            create = { kind, directory, typed, deck -> vm.create(kind, directory, typed, deck) },
+            deckThemes = vm::deckThemes,
             onCreated = { made ->
                 creating = false
                 onOpenDocument(made.format, Uri.encode(Uri.fromFile(made.file).toString()))

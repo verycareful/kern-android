@@ -13,7 +13,11 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onNodeWithContentDescription
+import dev.kern.editors.pptx.DeckChoice
 import dev.kern.shared.theme.KernTheme
+import dev.kern.slidesbridge.DeckTheme
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -48,18 +52,26 @@ class CreateSheetTest {
     /** Presses through the node's own action: under Robolectric a touch does not reach a sheet's window. */
     private fun SemanticsNodeInteraction.press() = performSemanticsAction(SemanticsActions.OnClick)
 
-    private fun show() {
+    private var chosenDeck: DeckChoice? = null
+
+    private fun show(themes: List<DeckTheme> = emptyList()) {
         compose.setContent {
             KernTheme {
                 CreateSheet(
                     folders = listOf(CreateFolder(folder, "Documents")),
-                    create = { kind, directory, typed -> NewFile.create(kind, directory, typed) { ByteArray(0) } },
+                    create = { kind, directory, typed, deck ->
+                        chosenDeck = deck
+                        NewFile.create(kind, directory, typed, { ByteArray(0) }, deck?.let { { "deck".toByteArray() } })
+                    },
                     onCreated = { created = it },
                     onDismiss = {},
+                    deckThemes = { themes },
                 )
             }
         }
     }
+
+    private fun theme(name: String, dark: Boolean) = DeckTheme(name, dark, List(12) { "112233" }, listOf("Arial", "Arial"))
 
     @Test
     fun create_refuses_a_taken_name_and_keeps_what_was_typed() {
@@ -78,6 +90,20 @@ class CreateSheetTest {
         compose.onNodeWithText("Create").press()
         compose.waitForIdle()
         assertEquals("plan two.md", created!!.file.name)
+    }
+
+    @Test
+    fun a_presentation_is_made_in_the_theme_and_size_chosen() {
+        show(listOf(theme("Plain", false), theme("Ink", true)))
+        compose.onNodeWithText("PowerPoint").press()
+        compose.onNodeWithContentDescription("Ink").press()
+        compose.onNodeWithText("Standard (4:3)").press()
+        compose.onNodeWithTag(CREATE_NAME_TAG).performTextReplacement("talk")
+        compose.onNodeWithText("Create").performScrollTo().press()
+        compose.waitForIdle()
+        assertEquals(DeckChoice("Ink", 720f, 540f), chosenDeck)
+        assertEquals("talk.pptx", created!!.file.name)
+        assertEquals("deck", created!!.file.readText())
     }
 
     @Test

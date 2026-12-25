@@ -30,6 +30,8 @@ enum class NewFileKind(
     CSV(R.string.format_csv, "csv", DocumentFormat.CSV),
     WORD(R.string.format_word, "docx", DocumentFormat.WORD, "blank/blank.docx"),
     EXCEL(R.string.format_excel, "xlsx", DocumentFormat.EXCEL, "blank/blank.xlsx"),
+    /** Made by the slides engine, in the theme chosen. */
+    POWERPOINT(R.string.format_powerpoint, "pptx", DocumentFormat.POWERPOINT),
 }
 
 sealed interface NewFileResult {
@@ -50,9 +52,16 @@ object NewFile {
 
     /**
      * Makes the file that [typed] names in [folder]. A file that is already there is never
-     * replaced or changed: the name is refused. [readBlank] reads the asset of a kind that has one.
+     * replaced or changed: the name is refused. [readBlank] reads the asset of a kind that has one, and [make] writes the
+     * contents of a kind the app makes itself.
      */
-    fun create(kind: NewFileKind, folder: File, typed: String, readBlank: (String) -> ByteArray): NewFileResult {
+    fun create(
+        kind: NewFileKind,
+        folder: File,
+        typed: String,
+        readBlank: (String) -> ByteArray,
+        make: (() -> ByteArray)? = null,
+    ): NewFileResult {
         val given = typed.trim()
         if (given.isEmpty() || given == "." || given == "..") return refused(R.string.create_error_empty)
         if ('/' in given || '\u0000' in given) return refused(R.string.create_error_slash)
@@ -68,7 +77,7 @@ object NewFile {
         val file = File(folder, name)
         return try {
             // Read first, so that a failure here leaves nothing behind.
-            val contents = kind.blank?.let(readBlank) ?: ByteArray(0)
+            val contents = make?.invoke() ?: kind.blank?.let(readBlank) ?: ByteArray(0)
             if (!folder.isDirectory && !folder.mkdirs()) throw IOException(folder.path)
             // Makes the file only if no file has the name, in one step.
             Files.createFile(file.toPath())

@@ -5,6 +5,7 @@ package dev.kern.editors.pptx
 
 import android.app.ActivityManager
 import android.content.Context
+import android.text.format.DateFormat
 import dev.kern.R
 import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiText
@@ -17,6 +18,7 @@ import dev.kern.slidesbridge.SlidesDeck
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.text.SimpleDateFormat
 import java.util.Collections
 import java.util.UUID
 
@@ -51,28 +53,30 @@ class KernkraftDeckOpener(private val context: Context) : DeckOpener {
 
     override fun open(file: File): SlidesDeck {
         if (!KernkraftSlides.available) throw UiTextIOException(uiText(R.string.slides_engine_missing))
-        start(context)
-        return KernkraftDeck.open(file.path)
+        startEngine(context)
+        // Chart dates that follow the system are shown in its own order.
+        val dates = (DateFormat.getDateFormat(context) as? SimpleDateFormat)?.toPattern()
+        return KernkraftDeck.open(file.path, dates)
     }
+}
 
-    private companion object {
-        private var started = false
-        private var fonts = false
+private object EngineStart {
+    var started = false
+    var fonts = false
+}
 
-        @Synchronized
-        fun start(context: Context) {
-            if (!started) {
-                val memory = SlideMemory.of(context)
-                val state = File(context.cacheDir, "kernkraft/slides-painter")
-                KernkraftDeck.init(state.path, memory.deck, memory.painter)
-                started = true
-            }
-            // A failure here is tried again at the next opening.
-            if (!fonts) {
-                KernkraftDeck.setSystemFonts(SystemFontFiles.filesIn(SystemFontFiles.FOLDERS))
-                fonts = true
-            }
-        }
+/** Makes the slides engine, once for the process, and hands it the system's fonts. */
+internal fun startEngine(context: Context) = synchronized(EngineStart) {
+    if (!EngineStart.started) {
+        val memory = SlideMemory.of(context)
+        val state = File(context.cacheDir, "kernkraft/slides-painter")
+        KernkraftDeck.init(state.path, memory.deck, memory.painter)
+        EngineStart.started = true
+    }
+    // A failure here is tried again at the next opening.
+    if (!EngineStart.fonts) {
+        KernkraftDeck.setSystemFonts(SystemFontFiles.filesIn(SystemFontFiles.FOLDERS))
+        EngineStart.fonts = true
     }
 }
 

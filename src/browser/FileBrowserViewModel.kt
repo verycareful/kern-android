@@ -2,19 +2,23 @@ package dev.kern.browser
 
 import android.app.Application
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kern.R
+import dev.kern.editors.pptx.DeckChoice
+import dev.kern.editors.pptx.DeckMaker
+import dev.kern.editors.pptx.KernkraftDeckMaker
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceStore
+import dev.kern.slidesbridge.DeckTheme
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import androidx.annotation.StringRes
-import dev.kern.R
 
 enum class BrowserView { RECENT, ALL }
 enum class BrowserLayout { LIST, GRID }
@@ -174,10 +178,21 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
         withContext(Dispatchers.IO) { FileScanner.folders(scanDocuments, scanDownloads) }
 
     /** Makes the file Create was asked for and, once made, counts it as opened. */
-    suspend fun create(kind: NewFileKind, folder: File, typed: String): NewFileResult {
+    private val decks: DeckMaker = KernkraftDeckMaker(app)
+
+    /** The themes a new presentation can have; none where none can be made. */
+    suspend fun deckThemes(): List<DeckTheme> = withContext(Dispatchers.IO) { decks.themes() }
+
+    suspend fun create(kind: NewFileKind, folder: File, typed: String, deck: DeckChoice? = null): NewFileResult {
         val assets = getApplication<Application>().assets
         val result = withContext(Dispatchers.IO) {
-            NewFile.create(kind, folder, typed) { asset -> assets.open(asset).use { it.readBytes() } }
+            NewFile.create(
+                kind,
+                folder,
+                typed,
+                { asset -> assets.open(asset).use { it.readBytes() } },
+                deck?.let { choice -> { decks.make(choice) } },
+            )
         }
         if (result is NewFileResult.Created) recordOpen(result.file.absolutePath)
         return result

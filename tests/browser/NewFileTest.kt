@@ -46,7 +46,7 @@ class NewFileTest {
     }
 
     private fun create(kind: NewFileKind, typed: String, into: File = folder): NewFileResult =
-        NewFile.create(kind, into, typed) { asset -> app.assets.open(asset).use { it.readBytes() } }
+        NewFile.create(kind, into, typed, { asset -> app.assets.open(asset).use { it.readBytes() } })
 
     private fun created(kind: NewFileKind, typed: String): NewFileResult.Created =
         create(kind, typed) as NewFileResult.Created
@@ -136,7 +136,7 @@ class NewFileTest {
 
     @Test
     fun nothing_is_left_behind_when_the_blank_file_cannot_be_read() {
-        val result = NewFile.create(NewFileKind.WORD, folder, "letter") { throw java.io.IOException("asset gone") }
+        val result = NewFile.create(NewFileKind.WORD, folder, "letter", { throw java.io.IOException("asset gone") })
         assertTrue(result is NewFileResult.Refused)
         assertFalse(File(folder, "letter.docx").exists())
     }
