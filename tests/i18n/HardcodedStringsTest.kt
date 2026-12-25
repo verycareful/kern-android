@@ -232,6 +232,8 @@ class HardcodedStringsTest {
             "src/editors/text/SourceTextBox.kt|ViewConstructor" to "lint suppression name",
             "src/editors/text/SourceTextBox.kt|ClickableViewAccessibility" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|/android_asset/preview/" to "asset path",
+            "src/editors/pptx/SlideObjectSheets.kt|image/*" to "MIME type of the picker",
+            "src/editors/pptx/SlideObjectSheets.kt|{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}" to "table style id",
             "src/editors/pptx/SlidesEditorScreen.kt|DEPRECATION" to "lint suppression name",
             "src/editors/pptx/SlidesEditorViewModel.kt|DEPRECATION" to "lint suppression name",
             "src/editors/pptx/SlidesEditorViewModel.kt|OVERRIDE_DEPRECATION" to "lint suppression name",

@@ -60,4 +60,22 @@ object KernkraftSlides {
     @JvmStatic external fun nativeRedo(request: String): String
 
     @JvmStatic external fun nativeSave(request: String): String
+
+    @JvmStatic external fun nativeObjects(request: String): String
+
+    @JvmStatic external fun nativeObjectDetails(request: String): String
+
+    @JvmStatic external fun nativeCopy(request: String): String
+
+    @JvmStatic external fun nativeCopyStyle(request: String): String
+
+    @JvmStatic external fun nativeGuides(request: String): String
+
+    @JvmStatic external fun nativeInsertPicture(request: String): String
+
+    @JvmStatic external fun nativeLayouts(request: String): String
+
+    @JvmStatic external fun nativeThemes(request: String): String
+
+    @JvmStatic external fun nativeNewDeck(request: String): String
 }

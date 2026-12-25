@@ -83,7 +83,7 @@ private val DECK_EXTENSIONS = setOf("pptx", "pptm", "ppsx", "ppsm", "potx", "pot
  * folder of its own, and a save is written back from there once it is whole, only over the document as it was read.
  */
 class SlideSession private constructor(
-    private val folder: File,
+    val folder: File,
     /** The copy the engine opens and saves. */
     val file: File,
     private val target: DocumentTarget,

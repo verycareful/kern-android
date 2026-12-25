@@ -1,0 +1,267 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.slidesbridge
+
+/** A colour a change asks for: written as it is, or one of the theme's. */
+sealed interface ColourRef {
+    /** `RRGGBB`. */
+    data class Rgb(val hex: String) : ColourRef
+
+    /** A theme colour name, such as `accent1`, `dk1` or `lt1`. */
+    data class Theme(val name: String) : ColourRef
+}
+
+/** What a shape or a line is painted with. */
+sealed interface NewFill {
+    /** Nothing of the object's own: the theme's or the layout's. */
+    data object Inherited : NewFill
+
+    data object None : NewFill
+
+    /** [transparency] is from 0, solid, to 1, unseen. */
+    data class Solid(val colour: ColourRef, val transparency: Double = 0.0) : NewFill
+
+    /** Stops from 0 to 1 along a line turned [angle] degrees. */
+    data class Gradient(val stops: List<Pair<Double, ColourRef>>, val angle: Double) : NewFill
+
+    data class Pattern(val preset: String, val foreground: ColourRef, val background: ColourRef) : NewFill
+}
+
+/** Changes to a line; a null leaves that part as it is. */
+data class NewLine(
+    val fill: NewFill? = null,
+    /** In points. */
+    val width: Double? = null,
+    val dash: String? = null,
+    /** An end type such as `triangle`, at the line's start. */
+    val start: String? = null,
+    val end: String? = null,
+)
+
+/** An outer shadow; lengths in points, [direction] in degrees. */
+data class NewShadow(
+    val colour: ColourRef,
+    val transparency: Double,
+    val blur: Double,
+    val distance: Double,
+    val direction: Double,
+)
+
+/** An object's effects, which replace those it has. */
+data class NewEffects(
+    val shadow: NewShadow? = null,
+    val glow: Pair<ColourRef, Double>? = null,
+    val softEdge: Double? = null,
+    val reflection: Boolean = false,
+)
+
+enum class Recolour { NONE, GRAYSCALE, WASHOUT }
+
+sealed interface PictureChange {
+    /** The shares of the whole picture cut from each side. */
+    data class Crop(val left: Double, val top: Double, val right: Double, val bottom: Double) : PictureChange
+
+    /** Both from -1 to 1. */
+    data class Light(val brightness: Double, val contrast: Double) : PictureChange
+
+    data class Transparency(val value: Double) : PictureChange
+
+    data class Colours(val recolour: Recolour) : PictureChange
+}
+
+enum class TextAnchor(val wire: String) { TOP("top"), MIDDLE("middle"), BOTTOM("bottom") }
+
+enum class TextDirection(val wire: String) {
+    HORIZONTAL("horizontal"),
+    VERTICAL("vertical"),
+    VERTICAL_270("vertical270"),
+    STACKED("stacked"),
+}
+
+enum class TextFit(val wire: String) { NONE("none"), SHRINK("shrink"), GROW("grow") }
+
+/** Changes to a text box; a null leaves that setting as it is. */
+data class TextBoxChange(
+    val anchor: TextAnchor? = null,
+    val wrap: Boolean? = null,
+    val direction: TextDirection? = null,
+    val columns: Int? = null,
+    val fit: TextFit? = null,
+)
+
+/** A block of table cells. */
+data class Cells(val row: Int, val column: Int, val rows: Int = 1, val columns: Int = 1)
+
+data class TableStyleOptions(
+    val firstRow: Boolean = false,
+    val lastRow: Boolean = false,
+    val firstColumn: Boolean = false,
+    val lastColumn: Boolean = false,
+    val bandedRows: Boolean = false,
+    val bandedColumns: Boolean = false,
+)
+
+sealed interface TableOp {
+    data class InsertRows(val at: Int, val count: Int = 1) : TableOp
+
+    data class InsertColumns(val at: Int, val count: Int = 1) : TableOp
+
+    data class DeleteRows(val at: Int, val count: Int = 1) : TableOp
+
+    data class DeleteColumns(val at: Int, val count: Int = 1) : TableOp
+
+    data class Merge(val cells: Cells) : TableOp
+
+    data class Split(val row: Int, val column: Int, val rows: Int, val columns: Int) : TableOp
+
+    /** All borders of [cells] to [line]. */
+    data class Borders(val cells: Cells, val line: NewLine) : TableOp
+
+    data class CellFill(val cells: Cells, val fill: NewFill) : TableOp
+
+    /** [id] is a style's GUID, or null for no style. */
+    data class Style(val id: String?, val options: TableStyleOptions) : TableOp
+}
+
+enum class Depth(val wire: String) { FRONT("front"), BACK("back"), FORWARD("forward"), BACKWARD("backward") }
+
+enum class Edge(val wire: String) {
+    LEFT("left"),
+    CENTRE("centre"),
+    RIGHT("right"),
+    TOP("top"),
+    MIDDLE("middle"),
+    BOTTOM("bottom"),
+}
+
+enum class MergeKind(val wire: String) {
+    UNION("union"),
+    COMBINE("combine"),
+    FRAGMENT("fragment"),
+    INTERSECT("intersect"),
+    SUBTRACT("subtract"),
+}
+
+/** A change to the objects of one slide; boxes and distances in slide points. */
+sealed interface ObjectOp {
+    data class InsertShape(val preset: String, val at: Box) : ObjectOp
+
+    data class InsertTextBox(val at: Box) : ObjectOp
+
+    data class InsertTable(val rows: Int, val columns: Int, val at: Box) : ObjectOp
+
+    data class InsertConnector(val preset: String, val from: Pair<Float, Float>, val to: Pair<Float, Float>) : ObjectOp
+
+    data class SetFill(val shapes: List<Int>, val fill: NewFill) : ObjectOp
+
+    data class SetLine(val shapes: List<Int>, val line: NewLine) : ObjectOp
+
+    data class SetEffects(val shapes: List<Int>, val effects: NewEffects) : ObjectOp
+
+    data class SetPicture(val shape: Int, val change: PictureChange) : ObjectOp
+
+    data class CompressPictures(val shapes: List<Int>, val dpi: Int) : ObjectOp
+
+    data class SetTextBox(val shapes: List<Int>, val change: TextBoxChange) : ObjectOp
+
+    data class SetHidden(val shapes: List<Int>, val hidden: Boolean) : ObjectOp
+
+    data class Table(val shape: Int, val op: TableOp) : ObjectOp
+
+    data class Merge(val shapes: List<Int>, val how: MergeKind) : ObjectOp
+
+    data class Move(val shapes: List<Int>, val dx: Float, val dy: Float) : ObjectOp
+
+    /** Puts the object's box, before it is turned, at [to]. */
+    data class Resize(val shape: Int, val to: Box) : ObjectOp
+
+    data class Rotate(val shapes: List<Int>, val by: Float) : ObjectOp
+
+    data class Flip(val shapes: List<Int>, val horizontal: Boolean) : ObjectOp
+
+    data class Order(val shapes: List<Int>, val to: Depth) : ObjectOp
+
+    data class Align(val shapes: List<Int>, val edge: Edge, val toSlide: Boolean) : ObjectOp
+
+    data class Distribute(val shapes: List<Int>, val across: Boolean, val toSlide: Boolean) : ObjectOp
+
+    data class Group(val shapes: List<Int>) : ObjectOp
+
+    data class Ungroup(val shape: Int) : ObjectOp
+
+    data class Delete(val shapes: List<Int>) : ObjectOp
+
+    data class SetAlt(val shape: Int, val title: String, val description: String) : ObjectOp
+
+    /** Drags the adjustment handle numbered [handle] to a point of the box, before it is turned or mirrored. */
+    data class DragHandle(val shape: Int, val handle: Int, val x: Float, val y: Float) : ObjectOp
+}
+
+/** A change to the list of slides, or to slides as a whole; slides are named by id. */
+sealed interface SlideOp {
+    /** A new slide with the placeholders of [layout], at place [at] in the list. */
+    data class Add(val at: Int, val layout: String) : SlideOp
+
+    data class Duplicate(val slides: List<Int>) : SlideOp
+
+    data class Delete(val slides: List<Int>) : SlideOp
+
+    /** Puts [slides] at place [to] among those that stay. */
+    data class Move(val slides: List<Int>, val to: Int) : SlideOp
+
+    data class Hide(val slides: List<Int>, val hidden: Boolean) : SlideOp
+
+    data class ChangeLayout(val slides: List<Int>, val layout: String) : SlideOp
+
+    data class Reset(val slides: List<Int>) : SlideOp
+
+    data class SetSize(val width: Float, val height: Float, val scale: Boolean) : SlideOp
+
+    /** A null [fill] follows the layout again. */
+    data class SetBackground(val slides: List<Int>, val fill: NewFill?) : SlideOp
+
+    data class SetNotes(val slide: Int, val text: String) : SlideOp
+}
+
+sealed interface ListChoice {
+    data object None : ListChoice
+
+    data class Bullet(val character: Char) : ListChoice
+
+    data class Numbered(val scheme: String, val start: Int = 1) : ListChoice
+}
+
+sealed interface LinkChoice {
+    data class Url(val url: String) : LinkChoice
+
+    data class Slide(val id: Int) : LinkChoice
+}
+
+/** One change to a deck; a list of them made together is one step of undo. */
+sealed interface SlideEdit {
+    data class Objects(val slide: Int, val op: ObjectOp) : SlideEdit
+
+    data class Slides(val op: SlideOp) : SlideEdit
+
+    /** Puts the objects last copied on [slide], [by] points from where they were, or clear of what stands there. */
+    data class Paste(val slide: Int, val by: Pair<Float, Float>? = null) : SlideEdit
+
+    /** Puts the slides last copied at place [at], with their own look where [keepLook]. */
+    data class PasteSlides(val at: Int, val keepLook: Boolean) : SlideEdit
+
+    data class ReplaceText(val target: Target, val from: Position, val to: Position, val text: String) : SlideEdit
+
+    data class Bullets(val target: Target, val from: Position, val to: Position, val list: ListChoice) : SlideEdit
+
+    /** Indent level, from 0 to 8. */
+    data class Level(val target: Target, val from: Position, val to: Position, val level: Int) : SlideEdit
+
+    data class Strike(val target: Target, val from: Position, val to: Position, val strike: Boolean) : SlideEdit
+
+    /** A null [link] removes the link. */
+    data class Link(val target: Target, val from: Position, val to: Position, val link: LinkChoice?) : SlideEdit
+
+    /** Gives the range the style last copied. */
+    data class PasteStyle(val target: Target, val from: Position, val to: Position) : SlideEdit
+}

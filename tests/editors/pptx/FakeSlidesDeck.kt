@@ -10,21 +10,33 @@ import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.Changes
 import dev.kern.slidesbridge.Composed
 import dev.kern.slidesbridge.DeckOpened
+import dev.kern.slidesbridge.Guide
 import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.LayerRevision
+import dev.kern.slidesbridge.Layout
 import dev.kern.slidesbridge.Movement
+import dev.kern.slidesbridge.ObjectDetails
+import dev.kern.slidesbridge.ObjectEntry
+import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.PaintDetails
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SaveOutcome
+import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideLayers
+import dev.kern.slidesbridge.SlideOp
 import dev.kern.slidesbridge.SlideRef
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
 import dev.kern.slidesbridge.Target
+import dev.kern.slidesbridge.TextAnchor
+import dev.kern.slidesbridge.TextBoxDetails
+import dev.kern.slidesbridge.TextDirection
+import dev.kern.slidesbridge.TextFit
 import dev.kern.slidesbridge.TextStyle
 import java.io.File
 import java.nio.ByteBuffer
@@ -34,6 +46,10 @@ import kotlin.math.ceil
 internal val TEXT_BOX = Box(100f, 100f, 400f, 200f)
 
 internal const val TEXT_SHAPE = 2
+
+/** The picture beside the text, on a deck made with one. */
+internal const val PICTURE_SHAPE = 3
+internal val PICTURE_BOX = Box(600f, 300f, 200f, 100f)
 internal const val TEXT_LAYER = (3L shl 32) or TEXT_SHAPE.toLong()
 
 /** Points to a character and to a line of the fake's text. */
@@ -47,8 +63,28 @@ internal const val LINE_HEIGHT = 20f
 internal class FakeSlidesDeck(
     private val file: File,
     texts: List<String> = listOf("Hello world"),
+    /** Puts a picture, [PICTURE_SHAPE], on every slide. */
+    private val pictured: Boolean = false,
 ) : SlidesDeck {
     private val bodies = texts.map { it.split('\n') }.toMutableList()
+    private val ids = texts.indices.map { 256 + it }.toMutableList()
+    private val hidden = mutableSetOf<Int>()
+    private var nextId = 256 + texts.size
+    private val notes = mutableMapOf<Int, String>()
+
+    /** The objects besides the text shape on each slide, by id: kind and box. */
+    private val extras = mutableMapOf<Int, MutableMap<Int, Pair<String, Box>>>()
+    private var textBox = TEXT_BOX
+    private var nextShape = 10
+    private val textBoxes = mutableSetOf<Int>()
+
+    /** Every list of edits made, in order. */
+    val edits = mutableListOf<List<SlideEdit>>()
+    val copied = mutableListOf<Int>()
+
+    private fun extrasOn(slide: Int) = extras.getOrPut(slide) {
+        if (pictured) mutableMapOf(PICTURE_SHAPE to ("picture" to PICTURE_BOX)) else mutableMapOf()
+    }
     private val history = ArrayDeque<Pair<Int, List<String>>>()
     private val undone = ArrayDeque<Pair<Int, List<String>>>()
     private var composingKey: Triple<Int, Int, Int>? = null
@@ -78,7 +114,9 @@ internal class FakeSlidesDeck(
         backend = Backend(gpu = true, api = "opengl", chip = "fake"),
     )
 
-    private fun index(slide: Int) = slide - 256
+    private fun index(slide: Int) = ids.indexOf(slide)
+
+    private fun slideRefs() = ids.mapIndexed { i, id -> SlideRef(id, "Slide ${i + 1}", id in hidden) }
 
     override fun slide(slide: Int): SlideLayers {
         val background = LayerInfo(
@@ -86,16 +124,19 @@ internal class FakeSlidesDeck(
             0f, false, false, "background", "", "",
         )
         val text = LayerInfo(
-            TEXT_LAYER, LayerOrigin.SLIDE, TEXT_SHAPE, revision, TEXT_BOX, TEXT_BOX,
+            TEXT_LAYER, LayerOrigin.SLIDE, TEXT_SHAPE, revision, textBox, textBox,
             0f, false, false, "shape", "TextBox", "",
         )
-        return SlideLayers(background, listOf(text), emptyList(), emptyList())
+        val others = extrasOn(slide).map { (shape, what) ->
+            LayerInfo(100L + shape, LayerOrigin.SLIDE, shape, revision, what.second, what.second, 0f, false, false, what.first, what.first, "")
+        }
+        return SlideLayers(background, listOf(text) + others, emptyList(), emptyList(), notes[slide].orEmpty())
     }
 
     override fun render(slide: Int, layer: Long, revision: Long, scale: Double, area: Box?, job: Long, buffer: ByteBuffer): Picture {
         if (revision != this.revision) throw SlidesException("Outdated", "outdated")
         renders++
-        val box = area ?: if (layer == TEXT_LAYER) TEXT_BOX else Box(0f, 0f, 960f, 540f)
+        val box = area ?: if (layer == TEXT_LAYER) textBox else Box(0f, 0f, 960f, 540f)
         val width = ceil(box.width * scale).toInt()
         val height = ceil(box.height * scale).toInt()
         return Picture(width, height, (box.x * scale).toInt(), (box.y * scale).toInt(), opened.backend)
@@ -109,6 +150,7 @@ internal class FakeSlidesDeck(
     override fun tryGpuAgain() = opened.backend
 
     private fun body(target: Target): List<String> {
+        if (target.shape in textBoxes) return listOf("")
         if (target.shape != TEXT_SHAPE) throw SlidesException("NoText", "no text")
         return bodies[index(target.slide)]
     }
@@ -251,6 +293,116 @@ internal class FakeSlidesDeck(
         (path?.let(::File) ?: file).writeText(bodies.joinToString("\u000C") { it.joinToString("\n") })
         return SaveOutcome(true, emptyList())
     }
+
+    override fun objects(slide: Int): List<ObjectEntry> = listOf(ObjectEntry(TEXT_SHAPE, "shape", "TextBox", false, null)) +
+        extrasOn(slide).map { (shape, what) -> ObjectEntry(shape, what.first, what.first, false, null) }
+
+    override fun details(slide: Int, shape: Int) = ObjectDetails(
+        shape, "shape", "", "", "", PaintDetails("none"), null, null,
+        TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), null,
+    )
+
+    override fun edit(edits: List<SlideEdit>, name: String?): Changes {
+        this.edits += edits
+        var made = emptyList<Int>()
+        var structure = false
+        for (edit in edits) {
+            when (edit) {
+                is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.Slides -> structure = apply(edit.op) || structure
+                is SlideEdit.ReplaceText -> replace(edit.target, edit.from, edit.to, edit.text, false)
+                is SlideEdit.Paste -> {
+                    made = listOf(nextShape++)
+                    extrasOn(edit.slide)[made.single()] = "shape" to PICTURE_BOX
+                }
+                else -> Unit
+            }
+        }
+        revision++
+        return Changes(
+            redrawn = if (structure) ids.toList() else edits.filterIsInstance<SlideEdit.Objects>().map { it.slide },
+            layers = emptyList(),
+            caretTarget = null,
+            caret = null,
+            slides = if (structure) slideRefs() else null,
+            modified = true,
+            canUndo = true,
+            canRedo = false,
+            shapes = made,
+        )
+    }
+
+    /** Changes objects, answering those made. */
+    private fun apply(slide: Int, op: ObjectOp): List<Int> {
+        val others = extrasOn(slide)
+        fun add(kind: String, box: Box): List<Int> {
+            val id = nextShape++
+            others[id] = kind to box
+            return listOf(id)
+        }
+        fun move(shape: Int, to: (Box) -> Box) {
+            if (shape == TEXT_SHAPE) textBox = to(textBox) else others[shape]?.let { others[shape] = it.first to to(it.second) }
+        }
+        return when (op) {
+            is ObjectOp.InsertShape -> add("shape", op.at)
+            is ObjectOp.InsertTextBox -> add("shape", op.at).also { textBoxes += it }
+            is ObjectOp.InsertTable -> add("table", op.at)
+            is ObjectOp.Move -> emptyList<Int>().also { op.shapes.forEach { s -> move(s) { it.copy(x = it.x + op.dx, y = it.y + op.dy) } } }
+            is ObjectOp.Resize -> emptyList<Int>().also { move(op.shape) { op.to } }
+            is ObjectOp.Delete -> emptyList<Int>().also { op.shapes.forEach(others::remove) }
+            else -> emptyList()
+        }
+    }
+
+    /** Changes the list of slides, answering whether it did. */
+    private fun apply(op: SlideOp): Boolean {
+        when (op) {
+            is SlideOp.Add -> {
+                ids.add(op.at, nextId++)
+                bodies.add(op.at, listOf(""))
+            }
+            is SlideOp.Duplicate -> op.slides.forEach {
+                val at = index(it)
+                ids.add(at + 1, nextId++)
+                bodies.add(at + 1, bodies[at])
+            }
+            is SlideOp.Delete -> op.slides.forEach {
+                bodies.removeAt(index(it))
+                ids.removeAt(index(it))
+            }
+            is SlideOp.Move -> op.slides.forEach {
+                val at = index(it)
+                val id = ids.removeAt(at)
+                val body = bodies.removeAt(at)
+                ids.add(op.to, id)
+                bodies.add(op.to, body)
+            }
+            is SlideOp.Hide -> op.slides.forEach { if (op.hidden) hidden += it else hidden -= it }
+            is SlideOp.SetNotes -> {
+                notes[op.slide] = op.text
+                return false
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    override fun copyObjects(slide: Int, shapes: List<Int>) {
+        copied += shapes
+    }
+
+    override fun copySlides(slides: List<Int>) {
+        copied += slides
+    }
+
+    override fun copyStyle(target: Target, from: Position, to: Position) = Unit
+
+    override fun guides(slide: Int, moving: List<Int>) = listOf(Guide(true, 480f))
+
+    override fun insertPicture(slide: Int, path: String, at: Box): Changes =
+        edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape("picture", at))))
+
+    override fun layouts() = listOf(Layout("title", "Title Slide", "title"), Layout("obj", "Title and Content", "obj"))
 
     override fun close() {
         closed = true

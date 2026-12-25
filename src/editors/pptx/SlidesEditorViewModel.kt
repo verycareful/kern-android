@@ -36,10 +36,12 @@ import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.Movement
+import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
+import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlideRef
 import dev.kern.slidesbridge.SlidesDeck
@@ -63,6 +65,12 @@ private val TYPING_KINDS = setOf("shape", "table", "group")
 private const val DETAIL_FROM = 1.05
 
 private const val THUMBNAIL_WIDTH = 320
+
+/** Points around an object's box in which a finger still touches it, so lines can be picked. */
+private const val TOUCH_SLACK = 6f
+
+/** Points an arrow key moves a selected object. */
+private const val NUDGE = 5f
 
 /** What the screen draws over the text being typed: the caret, the selection and the toolbar's marks. */
 data class TextOverlay(
@@ -136,6 +144,17 @@ class SlidesEditorViewModel(
         private set
     var overlay by mutableStateOf(TextOverlay())
         private set
+
+    /** The objects selected on the shown slide. */
+    val objects = SlideObjects(object : ObjectHost {
+        override val openDeck: SlidesDeck? get() = deck
+        override val shownSlide: Int? get() = slideId
+        override val shownLayers: List<LayerInfo> get() = content?.takeIf { contentSlide == slideId }?.layers.orEmpty()
+        override val slideWidth: Float get() = opened?.width ?: 0f
+        override val slideHeight: Float get() = opened?.height ?: 0f
+        override fun change(edits: List<SlideEdit>, name: String?) = this@SlidesEditorViewModel.change(edits, name)
+        override fun report(e: SlidesException) = this@SlidesEditorViewModel.report(e)
+    })
 
     private val memory = SlideMemory.of(app)
     val pictures = SlidePictures(memory.pictures)
@@ -243,6 +262,7 @@ class SlidesEditorViewModel(
     fun goToSlide(index: Int) {
         if (index !in slides.indices || index == currentSlide) return
         endEditing()
+        objects.clear()
         cancelPainting()
         currentSlide = index
         pictures.detail.clear()
@@ -295,6 +315,7 @@ class SlidesEditorViewModel(
             if (slide != slideId) return
             content = read
             contentSlide = slide
+            objects.refresh()
             updateOverlay()
         }
         val look = looking ?: return
@@ -388,6 +409,49 @@ class SlidesEditorViewModel(
         }
     }
 
+    /** Reads the shown slide now, so what follows a change sees it. */
+    private fun readContent() {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        content = try {
+            open.slide(slide)
+        } catch (e: SlidesException) {
+            report(e)
+            return
+        }
+        contentSlide = slide
+        contentStale = false
+        repaint()
+    }
+
+    /** Makes [edits] as one step of undo, and shows what they did; null when they were refused. */
+    fun change(edits: List<SlideEdit>, name: String? = null): Changes? {
+        val open = deck ?: return null
+        if (readOnly) return null
+        val changes = try {
+            editor?.finishComposing()
+            open.edit(edits, name)
+        } catch (e: SlidesException) {
+            report(e)
+            return null
+        }
+        onChanges(changes)
+        reloadTyping(changes)
+        readContent()
+        updateOverlay()
+        return changes
+    }
+
+    /** The text being typed is read again after a change from outside the keyboard, or left where it is gone. */
+    private fun reloadTyping(changes: Changes) {
+        val typing = editor ?: return
+        try {
+            typing.reload(changes.caret.takeIf { changes.caretTarget == typing.target })
+        } catch (e: SlidesException) {
+            editor = null
+        }
+    }
+
     private fun report(e: IOException) {
         message = e.uiReason(uiText(R.string.slides_failed))
     }
@@ -399,9 +463,15 @@ class SlidesEditorViewModel(
         val open = deck ?: return false
         val slide = slideId ?: return false
         if (readOnly) return false
-        val layer = content?.layers?.lastOrNull { it.origin == LayerOrigin.SLIDE && it.holds(x, y) }
-        if (layer == null || layer.kind !in TYPING_KINDS) {
+        val layer = content?.layers?.lastOrNull { it.origin == LayerOrigin.SLIDE && it.near(x, y, TOUCH_SLACK) }
+        if (layer == null) {
             endEditing()
+            if (!objects.picking) objects.clear()
+            return false
+        }
+        if (objects.picking || layer.kind !in TYPING_KINDS) {
+            endEditing()
+            objects.tap(layer.shape)
             return false
         }
         val (lx, ly) = layer.unturned(x, y)
@@ -417,7 +487,51 @@ class SlidesEditorViewModel(
                 return false
             }
         }
-        return type(open, hit)
+        val typing = type(open, hit)
+        objects.select(listOf(layer.shape))
+        return typing
+    }
+
+    /** Types into the text of [target] from its start, such as a text box just made. */
+    private fun typeInto(target: Target) {
+        val open = deck ?: return
+        type(open, Hit(target, Position(0, 0), false))
+    }
+
+    /** A new text box in the middle of the slide, ready to type into. */
+    fun addTextBox() {
+        val slide = slideId ?: return
+        endEditing()
+        val changes = objects.apply(ObjectOp.InsertTextBox(objects.newBox())) ?: return
+        changes.shapes.singleOrNull()?.let { typeInto(Target(slide, it)) }
+    }
+
+    /** Puts a picture from [source] on the slide, sized to fit half of it. */
+    fun insertPicture(source: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        val size = opened ?: return
+        endEditing()
+        viewModelScope.launch {
+            val picture = withContext(io) {
+                runCatching { PicturePick.prepare(getApplication(), source, folder) }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_picture_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                val changes = open.insertPicture(slide, picture.file.path, picture.box(size.width, size.height))
+                onChanges(changes)
+                readContent()
+                objects.select(changes.shapes)
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                picture.file.delete()
+            }
+        }
     }
 
     private fun type(open: SlidesDeck, hit: Hit): Boolean {
@@ -497,14 +611,34 @@ class SlidesEditorViewModel(
     }
 
     private fun onChanges(changes: Changes) {
+        val before = slides.map { it.id }
         dirty = changes.modified || session?.unwritten == true
         canUndo = changes.canUndo
         canRedo = changes.canRedo
         changes.slides?.let {
             val shown = slideId
             slides = it
-            currentSlide = it.indexOfFirst { slide -> slide.id == shown }.takeIf { at -> at >= 0 }
-                ?: currentSlide.coerceIn(0, maxOf(0, it.lastIndex))
+            // A new slide is shown, as PowerPoint shows one added or pasted.
+            val added = it.indexOfFirst { slide -> slide.id !in before }
+            val kept = it.indexOfFirst { slide -> slide.id == shown }
+            currentSlide = when {
+                added >= 0 -> added
+                kept >= 0 -> kept
+                else -> currentSlide.coerceIn(0, maxOf(0, it.lastIndex))
+            }
+            if (slideId != shown) {
+                editor = null
+                objects.clear()
+                content = null
+                contentStale = true
+                pictures.detail.clear()
+            }
+        }
+        changes.size?.let { (width, height) ->
+            opened?.takeIf { it.width != width || it.height != height }?.let {
+                opened = it.copy(width = width, height = height)
+                pictures.clear()
+            }
         }
         val touched = changes.redrawn + changes.layers.map { it.slide }
         pictures.changed(touched.toSet())
@@ -594,6 +728,8 @@ class SlidesEditorViewModel(
             val changes = open.step()
             onChanges(changes)
             follow(open, changes)
+            readContent()
+            objects.refresh()
         } catch (e: SlidesException) {
             editor = null
             report(e)
@@ -616,6 +752,18 @@ class SlidesEditorViewModel(
         editor = SlideTextEditor(open, target, changes.caret ?: Position(0, 0), false, ::onChanges)
     }
 
+    /** Keeps the look of the selected text, to give to other text. */
+    fun copyStyle() {
+        val open = deck ?: return
+        val typing = editor ?: return
+        val state = typing.state
+        try {
+            open.copyStyle(typing.target, state.position(state.start), state.position(state.end))
+        } catch (e: SlidesException) {
+            report(e)
+        }
+    }
+
     // Keys and the clipboard
 
     /** A dead key waiting for the letter it goes on. */
@@ -625,6 +773,7 @@ class SlidesEditorViewModel(
         if (event.action != KeyEvent.ACTION_DOWN) return false
         if (editor == null) {
             if (event.isCtrlPressed && event.keyCode in setOf(KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_Y)) return shortcut(event)
+            if (objectKey(event)) return true
             return when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> {
                     goToSlide(currentSlide - 1)
@@ -638,6 +787,36 @@ class SlidesEditorViewModel(
             }
         }
         return if (event.isCtrlPressed) shortcut(event) else typingKey(event)
+    }
+
+    /** Keys on selected objects, as PowerPoint takes them: nudge, delete, copy, paste, duplicate. */
+    private fun objectKey(event: KeyEvent): Boolean {
+        val selected = objects.selected
+        if (event.isCtrlPressed) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_C -> return objects.copy()
+                KeyEvent.KEYCODE_X -> {
+                    if (!objects.copy()) return false
+                    objects.delete()
+                }
+                KeyEvent.KEYCODE_V -> objects.paste()
+                KeyEvent.KEYCODE_D -> objects.duplicate()
+                else -> return false
+            }
+            return true
+        }
+        if (selected.isEmpty()) return false
+        fun nudge(dx: Float, dy: Float) = objects.apply(ObjectOp.Move(selected, dx, dy))
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DEL, KeyEvent.KEYCODE_FORWARD_DEL -> objects.delete()
+            KeyEvent.KEYCODE_DPAD_LEFT -> nudge(-NUDGE, 0f)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> nudge(NUDGE, 0f)
+            KeyEvent.KEYCODE_DPAD_UP -> nudge(0f, -NUDGE)
+            KeyEvent.KEYCODE_DPAD_DOWN -> nudge(0f, NUDGE)
+            KeyEvent.KEYCODE_ESCAPE -> objects.clear()
+            else -> return false
+        }
+        return true
     }
 
     private fun shortcut(event: KeyEvent): Boolean {

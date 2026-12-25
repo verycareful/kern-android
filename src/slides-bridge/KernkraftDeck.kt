@@ -125,6 +125,40 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.saved(call(KernkraftSlides::nativeSave, request))
     }
 
+    override fun objects(slide: Int): List<ObjectEntry> =
+        SlidesWire.objects(call(KernkraftSlides::nativeObjects, request().put("slide", slide)))
+
+    override fun details(slide: Int, shape: Int): ObjectDetails =
+        SlidesWire.details(call(KernkraftSlides::nativeObjectDetails, request().put("slide", slide).put("shape", shape)))
+
+    override fun edit(edits: List<SlideEdit>, name: String?): Changes {
+        val request = request().put("edits", JSONArray(edits.map(SlidesWire::edit)))
+        name?.let { request.put("name", it) }
+        return SlidesWire.changes(call(KernkraftSlides::nativeEdit, request))
+    }
+
+    override fun copyObjects(slide: Int, shapes: List<Int>) {
+        call(KernkraftSlides::nativeCopy, request().put("slide", slide).put("shapes", JSONArray(shapes)))
+    }
+
+    override fun copySlides(slides: List<Int>) {
+        call(KernkraftSlides::nativeCopy, request().put("slides", JSONArray(slides)))
+    }
+
+    override fun copyStyle(target: Target, from: Position, to: Position) {
+        call(KernkraftSlides::nativeCopyStyle, request().put("range", SlidesWire.range(target, from, to)))
+    }
+
+    override fun guides(slide: Int, moving: List<Int>): List<Guide> =
+        SlidesWire.guides(call(KernkraftSlides::nativeGuides, request().put("slide", slide).put("moving", JSONArray(moving))))
+
+    override fun insertPicture(slide: Int, path: String, at: Box): Changes {
+        val request = request().put("slide", slide).put("path", path).put("at", SlidesWire.box(at))
+        return SlidesWire.changes(call(KernkraftSlides::nativeInsertPicture, request))
+    }
+
+    override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
+
     override fun close() {
         call(KernkraftSlides::nativeClose, request())
     }
@@ -146,9 +180,23 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
             call(KernkraftSlides::nativeSetSystemFonts, JSONObject().put("paths", JSONArray(paths)))
         }
 
-        /** Opens the deck in the file at [path]. */
-        fun open(path: String): KernkraftDeck {
-            val answer = call(KernkraftSlides::nativeOpen, JSONObject().put("path", path))
+        /** The themes a new deck can have. */
+        fun themes(): List<DeckTheme> = SlidesWire.themes(call(KernkraftSlides::nativeThemes, JSONObject()))
+
+        /** Writes a new deck of one title slide in [theme], [width] by [height] points, to [path]. */
+        fun newDeck(theme: String, width: Float, height: Float, path: String) {
+            val request = JSONObject().put("theme", theme).put("width", width.toDouble()).put("height", height.toDouble())
+            call(KernkraftSlides::nativeNewDeck, request.put("path", path))
+        }
+
+        /**
+         * Opens the deck in the file at [path]. Chart dates that follow the system are shown in [dateFormat], the
+         * system's short date pattern.
+         */
+        fun open(path: String, dateFormat: String? = null): KernkraftDeck {
+            val request = JSONObject().put("path", path)
+            dateFormat?.let { request.put("dateFormat", it) }
+            val answer = call(KernkraftSlides::nativeOpen, request)
             return KernkraftDeck(answer.getLong("handle"), SlidesWire.opened(answer))
         }
 
@@ -209,6 +257,7 @@ internal object SlidesWire {
         layers = answer.getJSONArray("layers").objects().map(::layer),
         replacedFonts = replacedFonts(answer),
         problems = problems(answer),
+        notes = answer.optString("notes"),
     )
 
     private fun layer(value: JSONObject): LayerInfo {
@@ -308,6 +357,8 @@ internal object SlidesWire {
         underline = toggle(answer.getString("underline")),
         size = if (answer.isNull("size")) null else answer.getDouble("size").toFloat(),
         align = answer.stringOrNull("align")?.let { wire -> Align.entries.firstOrNull { it.wire == wire } },
+        strike = toggle(answer.optString("strike", "off")),
+        level = answer.optInt("level"),
     )
 
     private fun toggle(value: String) = when (value) {
@@ -331,6 +382,8 @@ internal object SlidesWire {
             modified = answer.getBoolean("modified"),
             canUndo = !answer.isNull("undo"),
             canRedo = !answer.isNull("redo"),
+            shapes = answer.optJSONArray("shapes")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
+            size = if (answer.isNull("width")) null else answer.getDouble("width").toFloat() to answer.getDouble("height").toFloat(),
         )
     }
 
@@ -354,6 +407,332 @@ internal object SlidesWire {
     fun saved(answer: JSONObject): SaveOutcome {
         val asks = answer.getJSONArray("asks")
         return SaveOutcome(answer.getBoolean("saved"), List(asks.length()) { asks.getString(it) })
+    }
+
+    fun box(box: Box) = JSONArray(listOf(box.x, box.y, box.width, box.height).map(Float::toDouble))
+
+    fun objects(answer: JSONObject): List<ObjectEntry> = answer.getJSONArray("objects").objects().map {
+        ObjectEntry(
+            it.getInt("shape"),
+            it.getString("kind"),
+            it.getString("name"),
+            it.getBoolean("hidden"),
+            if (it.isNull("group")) null else it.getInt("group"),
+        )
+    }
+
+    fun details(answer: JSONObject) = ObjectDetails(
+        shape = answer.getInt("shape"),
+        kind = answer.getString("kind"),
+        name = answer.getString("name"),
+        title = answer.optString("title"),
+        description = answer.optString("description"),
+        fill = answer.optJSONObject("fill")?.let { paint(it.getJSONObject("paint")) },
+        line = answer.optJSONObject("line")?.let {
+            LineDetails(
+                paint(it.getJSONObject("paint")),
+                it.getDouble("width").toFloat(),
+                it.getString("dash"),
+                it.getString("start"),
+                it.getString("end"),
+            )
+        },
+        effects = answer.optJSONObject("effects")?.let(::effects),
+        textBox = answer.optJSONObject("textBox")?.let { box ->
+            TextBoxDetails(
+                named(TextAnchor.entries, box.getString("anchor")) { it.wire },
+                box.getBoolean("wrap"),
+                named(TextDirection.entries, box.getString("direction")) { it.wire },
+                box.getInt("columns"),
+                named(TextFit.entries, box.getString("fit")) { it.wire },
+            )
+        },
+        handles = answer.getJSONArray("handles").objects().map {
+            val at = it.getJSONArray("at")
+            at.getDouble(0).toFloat() to at.getDouble(1).toFloat()
+        },
+        table = answer.optJSONObject("table")?.let { table ->
+            TableDetails(
+                table.getInt("rows"),
+                table.getInt("columns"),
+                table.getJSONArray("merged").objects().map {
+                    MergedCell(it.getInt("row"), it.getInt("column"), it.getInt("rows"), it.getInt("columns"))
+                },
+            )
+        },
+    )
+
+    private fun <T> named(all: List<T>, wire: String, of: (T) -> String): T =
+        all.firstOrNull { of(it) == wire } ?: throw SlidesException(EngineNames.UNREADABLE, wire)
+
+    private fun colour(value: JSONObject) = Colour(
+        value.getInt("rgb"),
+        value.stringOrNull("theme"),
+        value.getDouble("transparency").toFloat(),
+    )
+
+    private fun paint(value: JSONObject): PaintDetails {
+        val kind = value.getString("kind")
+        val colour = value.optJSONObject("colour")
+            ?: value.optJSONObject("foreground")
+            ?: value.optJSONArray("stops")?.optJSONObject(0)?.getJSONObject("colour")
+        return PaintDetails(kind, colour?.let(::colour))
+    }
+
+    private fun effects(value: JSONObject) = EffectDetails(
+        shadow = value.optJSONObject("shadow")?.let {
+            ShadowDetails(
+                colour(it.getJSONObject("colour")),
+                it.getDouble("blur").toFloat(),
+                it.getDouble("distance").toFloat(),
+                it.getDouble("direction").toFloat(),
+            )
+        },
+        glow = value.optJSONObject("glow")?.let { colour(it.getJSONObject("colour")) to it.getDouble("radius").toFloat() },
+        softEdge = if (value.isNull("softEdge")) null else value.getDouble("softEdge").toFloat(),
+        reflection = value.getBoolean("reflection"),
+    )
+
+    fun guides(answer: JSONObject): List<Guide> =
+        answer.getJSONArray("guides").objects().map { Guide(it.getBoolean("vertical"), it.getDouble("at").toFloat()) }
+
+    fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
+        Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
+    }
+
+    fun themes(answer: JSONObject): List<DeckTheme> = answer.getJSONArray("themes").objects().map {
+        val colours = it.getJSONArray("colours")
+        val fonts = it.getJSONArray("fonts")
+        DeckTheme(
+            it.getString("name"),
+            it.getBoolean("dark"),
+            List(colours.length()) { i -> colours.getString(i) },
+            List(fonts.length()) { i -> fonts.getString(i) },
+        )
+    }
+
+    private fun tagged(type: String) = JSONObject().put("type", type)
+
+    fun edit(edit: SlideEdit): JSONObject = when (edit) {
+        is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
+        is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
+        is SlideEdit.Paste -> tagged("paste").put("slide", edit.slide).also { out ->
+            edit.by?.let { out.put("by", point(it.first, it.second)) }
+        }
+        is SlideEdit.PasteSlides -> tagged("pasteSlides").put("at", edit.at).put("look", if (edit.keepLook) "source" else "target")
+        is SlideEdit.ReplaceText -> tagged("insertText").put("range", range(edit.target, edit.from, edit.to)).put("text", edit.text)
+        is SlideEdit.Bullets -> tagged("setList").put("range", range(edit.target, edit.from, edit.to)).put("list", list(edit.list))
+        is SlideEdit.Level -> tagged("setParagraphStyle")
+            .put("range", range(edit.target, edit.from, edit.to))
+            .put("change", JSONObject().put("level", edit.level))
+        is SlideEdit.Strike -> tagged("setRunStyle")
+            .put("range", range(edit.target, edit.from, edit.to))
+            .put("style", JSONObject().put("strike", edit.strike))
+        is SlideEdit.Link -> tagged("setLink")
+            .put("range", range(edit.target, edit.from, edit.to))
+            .put("link", link(edit.link))
+        is SlideEdit.PasteStyle -> tagged("applyStyle").put("range", range(edit.target, edit.from, edit.to))
+    }
+
+    private fun list(list: ListChoice): Any = when (list) {
+        ListChoice.None -> "none"
+        is ListChoice.Bullet -> JSONObject().put("bullet", list.character.toString())
+        is ListChoice.Numbered ->
+            JSONObject().put("numbered", JSONObject().put("scheme", list.scheme).put("start", list.start))
+    }
+
+    private fun link(link: LinkChoice?): Any = when (link) {
+        null -> JSONObject.NULL
+        is LinkChoice.Url -> JSONObject().put("url", link.url)
+        is LinkChoice.Slide -> JSONObject().put("slide", link.id)
+    }
+
+    private fun point(x: Float, y: Float) = JSONArray().put(x.toDouble()).put(y.toDouble())
+
+    private fun colourRef(colour: ColourRef): JSONObject = when (colour) {
+        is ColourRef.Rgb -> JSONObject().put("rgb", colour.hex)
+        is ColourRef.Theme -> JSONObject().put("theme", colour.name)
+    }
+
+    private fun fill(fill: NewFill): Any = when (fill) {
+        NewFill.Inherited -> "inherited"
+        NewFill.None -> "none"
+        is NewFill.Solid -> JSONObject().put(
+            "solid",
+            JSONObject().put("colour", colourRef(fill.colour)).put("transparency", fill.transparency),
+        )
+        is NewFill.Gradient -> JSONObject().put(
+            "gradient",
+            JSONObject()
+                .put("stops", JSONArray(fill.stops.map { JSONArray().put(it.first).put(colourRef(it.second)) }))
+                .put("angle", fill.angle),
+        )
+        is NewFill.Pattern -> JSONObject().put(
+            "pattern",
+            JSONObject()
+                .put("preset", fill.preset)
+                .put("foreground", colourRef(fill.foreground))
+                .put("background", colourRef(fill.background)),
+        )
+    }
+
+    private fun line(line: NewLine): JSONObject {
+        val out = JSONObject()
+        line.fill?.let { out.put("fill", fill(it)) }
+        line.width?.let { out.put("width", it) }
+        line.dash?.let { out.put("dash", it) }
+        line.start?.let { out.put("start", it) }
+        line.end?.let { out.put("end", it) }
+        return out
+    }
+
+    private fun effects(effects: NewEffects): JSONObject {
+        val out = JSONObject().put("reflection", effects.reflection)
+        effects.shadow?.let {
+            out.put(
+                "shadow",
+                JSONObject()
+                    .put("colour", colourRef(it.colour))
+                    .put("transparency", it.transparency)
+                    .put("blur", it.blur)
+                    .put("distance", it.distance)
+                    .put("direction", it.direction),
+            )
+        }
+        effects.glow?.let { out.put("glow", JSONArray().put(colourRef(it.first)).put(it.second)) }
+        effects.softEdge?.let { out.put("softEdge", it) }
+        return out
+    }
+
+    private fun pictureChange(change: PictureChange): JSONObject = when (change) {
+        is PictureChange.Crop -> JSONObject().put(
+            "crop",
+            JSONObject().put("left", change.left).put("top", change.top).put("right", change.right).put("bottom", change.bottom),
+        )
+        is PictureChange.Light -> JSONObject().put(
+            "light",
+            JSONObject().put("brightness", change.brightness).put("contrast", change.contrast),
+        )
+        is PictureChange.Transparency -> JSONObject().put("transparency", change.value)
+        is PictureChange.Colours -> JSONObject().put(
+            "recolour",
+            when (change.recolour) {
+                Recolour.NONE -> JSONObject.NULL
+                Recolour.GRAYSCALE -> "grayscale"
+                Recolour.WASHOUT -> "washout"
+            },
+        )
+    }
+
+    private fun textBoxChange(change: TextBoxChange): JSONObject {
+        val out = JSONObject()
+        change.anchor?.let { out.put("anchor", it.wire) }
+        change.wrap?.let { out.put("wrap", it) }
+        change.direction?.let { out.put("direction", it.wire) }
+        change.columns?.let { out.put("columns", it) }
+        change.fit?.let { out.put("fit", it.wire) }
+        return out
+    }
+
+    private fun cells(cells: Cells) = JSONObject()
+        .put("row", cells.row)
+        .put("column", cells.column)
+        .put("rows", cells.rows)
+        .put("columns", cells.columns)
+
+    private fun tableOp(op: TableOp): JSONObject {
+        fun span(type: String, at: Int, count: Int) = tagged(type).put("at", at).put("count", count)
+        return when (op) {
+            is TableOp.InsertRows -> span("insertRows", op.at, op.count)
+            is TableOp.InsertColumns -> span("insertColumns", op.at, op.count)
+            is TableOp.DeleteRows -> span("deleteRows", op.at, op.count)
+            is TableOp.DeleteColumns -> span("deleteColumns", op.at, op.count)
+            is TableOp.Merge -> cells(op.cells).put("type", "mergeCells")
+            is TableOp.Split -> tagged("splitCell")
+                .put("row", op.row)
+                .put("column", op.column)
+                .put("rows", op.rows)
+                .put("columns", op.columns)
+            is TableOp.Borders -> tagged("setBorders")
+                .put("cells", cells(op.cells))
+                .put(
+                    "sides",
+                    JSONObject()
+                        .put("left", true).put("right", true).put("top", true).put("bottom", true)
+                        .put("insideAcross", true).put("insideDown", true),
+                )
+                .put("line", line(op.line))
+            is TableOp.CellFill -> tagged("setCellFill").put("cells", cells(op.cells)).put("fill", fill(op.fill))
+            is TableOp.Style -> tagged("setStyle")
+                .put("id", op.id ?: JSONObject.NULL)
+                .put(
+                    "options",
+                    JSONObject()
+                        .put("firstRow", op.options.firstRow)
+                        .put("lastRow", op.options.lastRow)
+                        .put("firstColumn", op.options.firstColumn)
+                        .put("lastColumn", op.options.lastColumn)
+                        .put("bandedRows", op.options.bandedRows)
+                        .put("bandedColumns", op.options.bandedColumns),
+                )
+        }
+    }
+
+    private fun objectOp(op: ObjectOp): JSONObject {
+        fun shapes(type: String, shapes: List<Int>) = tagged(type).put("shapes", JSONArray(shapes))
+        fun one(type: String, shape: Int) = tagged(type).put("shape", shape)
+        return when (op) {
+            is ObjectOp.InsertShape ->
+                tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
+            is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
+            is ObjectOp.InsertTable ->
+                tagged("insertTable").put("rows", op.rows).put("columns", op.columns).put("at", box(op.at))
+            is ObjectOp.InsertConnector -> tagged("insertConnector")
+                .put("preset", op.preset)
+                .put("from", JSONObject().put("at", point(op.from.first, op.from.second)))
+                .put("to", JSONObject().put("at", point(op.to.first, op.to.second)))
+            is ObjectOp.SetFill -> shapes("setFill", op.shapes).put("fill", fill(op.fill))
+            is ObjectOp.SetLine -> shapes("setLine", op.shapes).put("line", line(op.line))
+            is ObjectOp.SetEffects -> shapes("setEffects", op.shapes).put("effects", effects(op.effects))
+            is ObjectOp.SetPicture -> one("setPicture", op.shape).put("change", pictureChange(op.change))
+            is ObjectOp.CompressPictures -> shapes("compressPictures", op.shapes).put("dpi", op.dpi)
+            is ObjectOp.SetTextBox -> shapes("setTextBox", op.shapes).put("change", textBoxChange(op.change))
+            is ObjectOp.SetHidden -> shapes("setHidden", op.shapes).put("hidden", op.hidden)
+            is ObjectOp.Table -> one("table", op.shape).put("op", tableOp(op.op))
+            is ObjectOp.Merge -> shapes("merge", op.shapes).put("how", op.how.wire)
+            is ObjectOp.Move -> shapes("move", op.shapes).put("by", point(op.dx, op.dy))
+            is ObjectOp.Resize -> one("resize", op.shape).put("to", box(op.to))
+            is ObjectOp.Rotate -> shapes("rotate", op.shapes).put("by", op.by.toDouble())
+            is ObjectOp.Flip -> shapes("flip", op.shapes).put("horizontal", op.horizontal)
+            is ObjectOp.Order -> shapes("order", op.shapes).put("to", op.to.wire)
+            is ObjectOp.Align -> shapes("align", op.shapes).put("edge", op.edge.wire).put("toSlide", op.toSlide)
+            is ObjectOp.Distribute -> shapes("distribute", op.shapes).put("across", op.across).put("toSlide", op.toSlide)
+            is ObjectOp.Group -> shapes("group", op.shapes)
+            is ObjectOp.Ungroup -> one("ungroup", op.shape)
+            is ObjectOp.Delete -> shapes("delete", op.shapes)
+            is ObjectOp.SetAlt -> one("setAlt", op.shape).put("title", op.title).put("description", op.description)
+            is ObjectOp.DragHandle -> one("dragHandle", op.shape).put("handle", op.handle).put("to", point(op.x, op.y))
+        }
+    }
+
+    private fun slideOp(op: SlideOp): JSONObject {
+        fun slides(type: String, slides: List<Int>) = tagged(type).put("slides", JSONArray(slides))
+        return when (op) {
+            is SlideOp.Add -> tagged("add").put("at", op.at).put("layout", op.layout)
+            is SlideOp.Duplicate -> slides("duplicate", op.slides)
+            is SlideOp.Delete -> slides("delete", op.slides)
+            is SlideOp.Move -> slides("move", op.slides).put("to", op.to)
+            is SlideOp.Hide -> slides("hide", op.slides).put("hidden", op.hidden)
+            is SlideOp.ChangeLayout -> slides("changeLayout", op.slides).put("layout", op.layout)
+            is SlideOp.Reset -> slides("reset", op.slides)
+            is SlideOp.SetSize -> tagged("setSize")
+                .put("width", op.width.toDouble())
+                .put("height", op.height.toDouble())
+                .put("scale", op.scale)
+            is SlideOp.SetBackground ->
+                slides("setBackground", op.slides).put("fill", op.fill?.let(::fill) ?: JSONObject.NULL)
+            is SlideOp.SetNotes -> tagged("setNotes").put("slide", op.slide).put("text", op.text)
+        }
     }
 
     private fun JSONArray.objects(): List<JSONObject> = List(length()) { getJSONObject(it) }

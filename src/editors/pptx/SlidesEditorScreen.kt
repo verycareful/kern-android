@@ -97,6 +97,7 @@ import dev.kern.shared.ui.GoToPageDialog
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.PageUnit
+import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.shared.ui.layout.Pager
 import dev.kern.shared.ui.layout.TabAction
@@ -107,7 +108,15 @@ import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.EngineNames
 import dev.kern.slidesbridge.LayerInfo
+import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.LinkChoice
+import dev.kern.slidesbridge.ListChoice
+import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.RunChange
+import dev.kern.slidesbridge.SlideEdit
+import dev.kern.slidesbridge.Target
+import dev.kern.slidesbridge.TextBoxChange
 import dev.kern.slidesbridge.Toggle
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -129,12 +138,6 @@ private const val BLINK_MS = 1000
 
 private val FONT_SIZES = listOf(12f, 14f, 16f, 18f, 20f, 24f, 28f, 32f, 36f, 40f, 44f, 48f, 54f, 60f, 72f)
 
-private val PALETTE = listOf(
-    "000000", "FFFFFF", "E53935", "D81B60",
-    "8E24AA", "5E35B1", "3949AB", "1E88E5",
-    "00ACC1", "00897B", "43A047", "7CB342",
-    "FDD835", "FB8C00", "F4511E", "6D4C41",
-)
 
 private enum class PickSheet { SIZE, COLOUR, ALIGN }
 
@@ -148,10 +151,16 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var goToOpen by rememberSaveable { mutableStateOf(false) }
     var problemsOpen by rememberSaveable { mutableStateOf(false) }
     var input by remember { mutableStateOf<SlideInputView?>(null) }
+    var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
+    val pickPicture = rememberPicturePicker(vm::insertPicture)
 
-    BackHandler(enabled = vm.editor != null) {
-        vm.endEditing()
-        input?.hideKeyboard()
+    BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
+        if (vm.editor != null) {
+            vm.endEditing()
+            input?.hideKeyboard()
+        } else {
+            vm.objects.clear()
+        }
     }
 
     val count = vm.slides.size
@@ -167,7 +176,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
         notices = { Notices(vm, onProblems = { problemsOpen = true }) },
-        tools = slideTools(vm, onSheet = { sheet = it }),
+        tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }),
         tabs = if (count == 0) {
             null
         } else {
@@ -212,21 +221,32 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         PickSheet.ALIGN -> AlignSheet(vm, onDismiss = { sheet = null })
         null -> Unit
     }
+    ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
 }
 
 @Composable
-private fun slideTools(vm: SlidesEditorViewModel, onSheet: (PickSheet) -> Unit): List<List<Tool>> {
+private fun slideTools(
+    vm: SlidesEditorViewModel,
+    onSheet: (PickSheet) -> Unit,
+    onObjectSheet: (ObjectSheet) -> Unit,
+): List<List<Tool>> {
     val style = vm.overlay.style
     val typing = vm.editor != null
     val editable = !vm.readOnly
     fun tool(icon: ImageVector, label: String, action: () -> Unit, active: Boolean = false, enabled: Boolean = typing) =
         Tool(icon, label, action.takeIf { editable }, active = active, enabled = enabled)
+    val inserting = listOf(
+        tool(KernIcons.TextBox, stringResource(R.string.ppt_add_text), vm::addTextBox, enabled = vm.slides.isNotEmpty()),
+        tool(KernIcons.Insert, stringResource(R.string.slides_insert), { onObjectSheet(ObjectSheet.INSERT) }, enabled = vm.slides.isNotEmpty()),
+    )
     return listOf(
         listOf(
             tool(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo),
             tool(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo),
         ),
+        objectTools(vm, editable, onObjectSheet),
+        inserting,
         listOf(
             tool(KernIcons.Bold, stringResource(R.string.fmt_bold), vm::toggleBold, active = style.bold == Toggle.ON),
             tool(KernIcons.Italic, stringResource(R.string.fmt_italic), vm::toggleItalic, active = style.italic == Toggle.ON),
@@ -395,34 +415,17 @@ private fun SizeSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
 
 @Composable
 private fun ColourSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
-    val colors = KernTheme.colors
     KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_font_color_title)) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-                .padding(bottom = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            PALETTE.forEach { hex ->
-                Box(
-                    Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(Color(android.graphics.Color.parseColor("#$hex")))
-                        .border(1.dp, colors.borderSoft, CircleShape)
-                        .semantics { contentDescription = "#$hex" }
-                        .clickable {
-                            vm.style(RunChange(colour = hex))
-                            onDismiss()
-                        },
-                )
+        Column(Modifier.padding(bottom = 20.dp)) {
+            Swatches {
+                vm.style(RunChange(colour = it))
+                onDismiss()
             }
         }
     }
 }
 
+/** How the typed paragraphs sit: alignment, lists, indent, and where the text stands in its box. */
 @Composable
 private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
     val choices = listOf(
@@ -431,16 +434,75 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         Align.RIGHT to stringResource(R.string.ppt_align_right),
         Align.JUSTIFY to stringResource(R.string.ppt_align_justify),
     )
-    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.ppt_align_title)) {
-        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            choices.forEach { (align, label) ->
-                OptionRow(label, selected = vm.overlay.style.align == align) {
-                    vm.align(align)
-                    onDismiss()
-                }
+    fun paragraphs(edit: (Target, Position, Position) -> SlideEdit) {
+        val (target, from, to) = vm.typedRange() ?: return
+        vm.change(listOf(edit(target, from, to)))
+        onDismiss()
+    }
+    ScrollingSheet(stringResource(R.string.ppt_align_title), onDismiss) {
+        SheetLabel(stringResource(R.string.ppt_align_paragraph))
+        choices.forEach { (align, label) ->
+            OptionRow(label, selected = vm.overlay.style.align == align) {
+                vm.align(align)
+                onDismiss()
+            }
+        }
+        SheetActionRow(KernIcons.Bullet, stringResource(R.string.slides_bullets), {
+            paragraphs { t, f, to -> SlideEdit.Bullets(t, f, to, ListChoice.Bullet('\u2022')) }
+        })
+        SheetActionRow(KernIcons.NumberedList, stringResource(R.string.slides_numbering), {
+            paragraphs { t, f, to -> SlideEdit.Bullets(t, f, to, ListChoice.Numbered("arabicPeriod")) }
+        })
+        SheetActionRow(KernIcons.Clear, stringResource(R.string.slides_no_list), {
+            paragraphs { t, f, to -> SlideEdit.Bullets(t, f, to, ListChoice.None) }
+        })
+        SheetActionRow(KernIcons.IndentIncrease, stringResource(R.string.slides_indent_more), {
+            paragraphs { t, f, to -> SlideEdit.Level(t, f, to, (vm.overlay.style.level + 1).coerceAtMost(8)) }
+        })
+        SheetActionRow(KernIcons.IndentDecrease, stringResource(R.string.slides_indent_less), {
+            paragraphs { t, f, to -> SlideEdit.Level(t, f, to, (vm.overlay.style.level - 1).coerceAtLeast(0)) }
+        })
+        SheetActionRow(KernIcons.Strikethrough, stringResource(R.string.slides_strikethrough), {
+            paragraphs { t, f, to -> SlideEdit.Strike(t, f, to, vm.overlay.style.strike != Toggle.ON) }
+        })
+        SheetActionRow(KernIcons.Copy, stringResource(R.string.slides_copy_format), {
+            vm.copyStyle()
+            onDismiss()
+        })
+        SheetActionRow(KernIcons.Paste, stringResource(R.string.slides_paste_format), {
+            paragraphs { t, f, to -> SlideEdit.PasteStyle(t, f, to) }
+        })
+        LinkRows(vm, onDismiss)
+        val target = vm.editor?.target
+        if (target != null && target.cell == null) {
+            SheetLabel(stringResource(R.string.ppt_align_text_in_box))
+            AnchorChoices(vm.objects.details?.textBox?.anchor) {
+                vm.objects.apply(ObjectOp.SetTextBox(listOf(target.shape), TextBoxChange(anchor = it)))
+                onDismiss()
             }
         }
     }
+}
+
+/** A web link or a link to a slide on the selected text. */
+@Composable
+private fun LinkRows(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
+    var url by rememberSaveable { mutableStateOf("") }
+    fun link(choice: LinkChoice?) {
+        val (target, from, to) = vm.typedRange() ?: return
+        vm.change(listOf(SlideEdit.Link(target, from, to, choice)))
+        onDismiss()
+    }
+    SheetField(stringResource(R.string.slides_link), url, singleLine = true) { url = it }
+    if (url.isNotBlank()) {
+        SheetActionRow(KernIcons.Link, stringResource(R.string.slides_add_link), { link(LinkChoice.Url(url.trim())) })
+        url.trim().toIntOrNull()?.let { number ->
+            vm.slides.getOrNull(number - 1)?.let { slide ->
+                SheetActionRow(KernIcons.Link, stringResource(R.string.slides_link_to_slide, number), { link(LinkChoice.Slide(slide.id)) })
+            }
+        }
+    }
+    SheetActionRow(KernIcons.Clear, stringResource(R.string.slides_remove_link), { link(null) })
 }
 
 @Composable
@@ -463,16 +525,6 @@ private fun SaveQuestionDialog(question: SaveQuestion) {
             }
         },
     )
-}
-
-/** Where the slide stands on the screen: [origin] in pixels of the canvas and [scale] in pixels to the point. */
-private data class Placing(val origin: Offset, val scale: Float) {
-    fun toSlide(at: Offset): Offset = (at - origin) / scale
-
-    fun toScreen(x: Float, y: Float): Offset = origin + Offset(x * scale, y * scale)
-
-    /** A point of [layer]'s own space on screen. */
-    fun toScreen(layer: LayerInfo, x: Float, y: Float): Offset = layer.turned(x, y).let { toScreen(it.first, it.second) }
 }
 
 /** The slide, zoomed and panned with two fingers, with the caret and selection drawn over it. */
@@ -545,7 +597,8 @@ private fun SlideSurface(
                             },
                         )
                     }
-                    // Last, so a finger on a selection handle drags it rather than tapping what is under it.
+                    // Last, so a finger on a handle drags it rather than tapping what is under it.
+                    .pointerInput(vm) { dragObjects(vm) { latest.value } }
                     .pointerInput(vm) {
                         dragHandles(vm, { latest.value }) { finger ->
                             if (finger == null) magnifier?.dismissIfShown() else magnifier?.showOver(canvasInRoot + finger)
@@ -554,6 +607,7 @@ private fun SlideSurface(
             ) {
                 drawSlide(vm, placing, opened.width, opened.height)
                 drawTyping(vm, placing, colors.accent)
+                drawSelection(vm, placing, colors.accent)
             }
 
             AndroidView(
@@ -596,13 +650,11 @@ private fun DrawScope.drawSlide(vm: SlidesEditorViewModel, placing: Placing, wid
         translate(placing.origin.x, placing.origin.y)
         scale(placing.scale, placing.scale, pivot = Offset.Zero)
     }) {
+        val dragged = vm.objects.selected.toSet()
         for (layer in listOfNotNull(content.background) + content.layers) {
             val key = PictureKey(slide, layer.id)
-            val pivot = Offset(layer.rect.x + layer.rect.width / 2, layer.rect.y + layer.rect.height / 2)
-            withTransform({
-                rotate(layer.rotation, pivot)
-                scale(if (layer.flipHorizontal) -1f else 1f, if (layer.flipVertical) -1f else 1f, pivot)
-            }) {
+            val drag = vm.objects.drag?.takeIf { layer.origin == LayerOrigin.SLIDE && layer.shape in dragged }
+            withTransform({ place(layer, drag) }) {
                 val whole = vm.pictures.whole[key] ?: return@withTransform
                 val sharp = vm.pictures.detail[key]?.takeIf { it.revision == whole.revision && it.bitmap != null }
                 if (sharp == null) {
@@ -790,5 +842,25 @@ private fun SelectionMenu(vm: SlidesEditorViewModel, placing: Placing, canvasInR
             onCutRequested = { vm.cut() },
             onSelectAllRequested = { vm.perform { selectAll() } },
         )
+    }
+}
+
+/** The tools of the selected objects, and of the table a cell of which is typed into. */
+@Composable
+private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (ObjectSheet) -> Unit): List<Tool> {
+    val objects = vm.objects
+    if (objects.selected.isEmpty()) return emptyList()
+    val details = objects.details
+    fun tool(icon: ImageVector, label: String, sheet: ObjectSheet) = Tool(icon, label, { onSheet(sheet) }.takeIf { editable })
+    return buildList {
+        if (details?.table != null) add(tool(KernIcons.Table, stringResource(R.string.slides_table), ObjectSheet.TABLE))
+        if (objects.single?.kind == "picture") add(tool(KernIcons.Crop, stringResource(R.string.slides_picture), ObjectSheet.PICTURE))
+        if (details == null || details.fill != null) add(tool(KernIcons.Fill, stringResource(R.string.slides_fill), ObjectSheet.FILL))
+        if (details == null || details.line != null) add(tool(KernIcons.LineStyle, stringResource(R.string.slides_line), ObjectSheet.LINE))
+        if (details == null || details.effects != null) add(tool(KernIcons.Effects, stringResource(R.string.slides_effects), ObjectSheet.EFFECTS))
+        if (details?.textBox != null) add(tool(KernIcons.TextBox, stringResource(R.string.slides_text_box), ObjectSheet.TEXT_BOX))
+        add(tool(KernIcons.Arrange, stringResource(R.string.slides_arrange), ObjectSheet.ARRANGE))
+        if (details != null) add(tool(KernIcons.AltText, stringResource(R.string.slides_alt_text), ObjectSheet.ALT_TEXT))
+        add(Tool(KernIcons.Trash, stringResource(R.string.slides_delete_object), { vm.endEditing(); objects.delete() }.takeIf { editable }))
     }
 }

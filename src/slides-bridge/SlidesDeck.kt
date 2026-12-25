@@ -72,7 +72,58 @@ data class SlideLayers(
     val layers: List<LayerInfo>,
     val replacedFonts: List<ReplacedFont>,
     val problems: List<Problem>,
+    /** The slide's notes, a line for each paragraph. */
+    val notes: String = "",
 )
+
+/** An object of a slide, hidden ones and those inside groups included. */
+data class ObjectEntry(val shape: Int, val kind: String, val name: String, val hidden: Boolean, val group: Int?)
+
+data class Colour(val rgb: Int, val theme: String?, val transparency: Float)
+
+/** What fills an object or draws its line: [kind] is `none`, `solid`, `gradient`, `pattern`, `picture` or `group`. */
+data class PaintDetails(val kind: String, val colour: Colour? = null)
+
+data class LineDetails(val paint: PaintDetails, val width: Float, val dash: String, val start: String, val end: String)
+
+data class ShadowDetails(val colour: Colour, val blur: Float, val distance: Float, val direction: Float)
+
+data class EffectDetails(
+    val shadow: ShadowDetails?,
+    val glow: Pair<Colour, Float>?,
+    val softEdge: Float?,
+    val reflection: Boolean,
+)
+
+data class TextBoxDetails(val anchor: TextAnchor, val wrap: Boolean, val direction: TextDirection, val columns: Int, val fit: TextFit)
+
+data class MergedCell(val row: Int, val column: Int, val rows: Int, val columns: Int)
+
+data class TableDetails(val rows: Int, val columns: Int, val merged: List<MergedCell>)
+
+/** What one object shows. [handles] are its yellow handles, in points from its box's top left corner before turning. */
+data class ObjectDetails(
+    val shape: Int,
+    val kind: String,
+    val name: String,
+    val title: String,
+    val description: String,
+    val fill: PaintDetails?,
+    val line: LineDetails?,
+    val effects: EffectDetails?,
+    val textBox: TextBoxDetails?,
+    val handles: List<Pair<Float, Float>>,
+    val table: TableDetails?,
+)
+
+/** A layout a slide can have; [kind] is its type, such as `title` or `obj`. */
+data class Layout(val id: String, val name: String, val kind: String)
+
+/** A theme a new deck can have, with its colours as `RRGGBB`. */
+data class DeckTheme(val name: String, val dark: Boolean, val colours: List<String>, val fonts: List<String>)
+
+/** A line an object dragged can snap to: upright at x when [vertical], level at y otherwise. */
+data class Guide(val vertical: Boolean, val at: Float)
 
 data class DeckOpened(
     val slides: List<SlideRef>,
@@ -121,6 +172,10 @@ data class Changes(
     val modified: Boolean,
     val canUndo: Boolean,
     val canRedo: Boolean,
+    /** The objects the change made or left selected. */
+    val shapes: List<Int> = emptyList(),
+    /** The slide size where the change gave a new one. */
+    val size: Pair<Float, Float>? = null,
 )
 
 data class Composed(val from: Position, val to: Position, val changes: Changes)
@@ -137,6 +192,9 @@ data class TextStyle(
     /** In points; null where it differs. */
     val size: Float? = null,
     val align: Align? = null,
+    val strike: Toggle = Toggle.OFF,
+    /** The indent level of the first paragraph, from 0. */
+    val level: Int = 0,
 )
 
 /** A change to the look of text; a null leaves that part as it is. */
@@ -230,6 +288,30 @@ interface SlidesDeck : Closeable {
     fun undo(): Changes
 
     fun redo(): Changes
+
+    /** Every object of the slide, in the order they are drawn, a group before what it holds. */
+    fun objects(slide: Int): List<ObjectEntry>
+
+    fun details(slide: Int, shape: Int): ObjectDetails
+
+    /** Makes [edits] in order; more than one, or a [name], is one step of undo, and all or none are made. */
+    fun edit(edits: List<SlideEdit>, name: String? = null): Changes
+
+    /** Keeps objects of [slide] for [SlideEdit.Paste]. */
+    fun copyObjects(slide: Int, shapes: List<Int>)
+
+    /** Keeps whole slides for [SlideEdit.PasteSlides]. */
+    fun copySlides(slides: List<Int>)
+
+    /** Keeps the style of the range for [SlideEdit.PasteStyle]. */
+    fun copyStyle(target: Target, from: Position, to: Position)
+
+    fun guides(slide: Int, moving: List<Int>): List<Guide>
+
+    /** Puts the picture in the file at [path] on the slide, its box [at]. */
+    fun insertPicture(slide: Int, path: String, at: Box): Changes
+
+    fun layouts(): List<Layout>
 
     /**
      * Writes the deck to its own file, to [path], or, with [copy], to a copy at [path] while staying with its own file.
