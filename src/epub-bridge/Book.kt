@@ -107,6 +107,8 @@ data class BookDetails(
     val chapters: List<Chapter>,
     /** Whether the next page is to the left, or null when the book does not say. */
     val rightToLeft: Boolean?,
+    /** The language the book says it is in, or empty. */
+    val language: String = "",
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
     val modified: Boolean = false,

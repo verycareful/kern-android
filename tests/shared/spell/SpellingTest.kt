@@ -12,6 +12,11 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -118,5 +123,15 @@ class SpellingTest {
         session.ignore("teh")
         waitFor { session.marks.isEmpty() }
         assertFalse(Misspelt(0, 3, "teh").standsIn("the cat"))
+    }
+
+    @Test
+    fun word_marks_follow_runs_with_mixed_styles() {
+        // A field holds its styles apart from its text, so a word split between two styles is one word.
+        val field = buildAnnotatedString {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("a te") }
+            withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append("h cat") }
+        }
+        assertEquals(listOf(Misspelt(2, 5, "teh")), spelling().check(field.text))
     }
 }

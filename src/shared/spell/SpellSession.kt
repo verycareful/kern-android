@@ -31,9 +31,10 @@ class SpellSession(
     var marks by mutableStateOf<List<Misspelt>>(emptyList())
         private set
 
-    private var ignored by mutableStateOf(emptySet<String>())
+    var ignored by mutableStateOf(emptySet<String>())
+        private set
 
-    /** The word the caret stands in, when it is one of [marks]. */
+    /** The marked word the caret stands in. */
     var picked by mutableStateOf<Misspelt?>(null)
         private set
 
@@ -54,8 +55,11 @@ class SpellSession(
     }
 
     /** The caret moved to [from] to [to]: a marked word it stands in is picked. */
-    fun caret(from: Int, to: Int) {
-        picked = marks.firstOrNull { from >= it.from && to <= it.to }
+    fun caret(from: Int, to: Int) = caretIn(marks, from, to)
+
+    /** The same, among the marked words of one field. */
+    fun caretIn(marked: List<Misspelt>, from: Int, to: Int) {
+        picked = marked.firstOrNull { from >= it.from && to <= it.to }
     }
 
     fun ignore(word: String) {
@@ -72,7 +76,7 @@ class SpellSession(
         picked = null
     }
 
-    private companion object {
-        const val PAUSE_MS = 400L
+    companion object {
+        internal const val PAUSE_MS = 400L
     }
 }

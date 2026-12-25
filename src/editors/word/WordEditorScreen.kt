@@ -1,5 +1,11 @@
 package dev.kern.editors.word
 
+import androidx.compose.ui.text.TextLayoutResult
+import dev.kern.shared.spell.PickAtCaret
+import dev.kern.shared.spell.SpellBar
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.rememberMarks
+import dev.kern.shared.spell.underlined
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -124,6 +130,7 @@ fun WordEditorScreen(
             onStyles = { showStyles = true },
             onAlign = { showAlign = true },
         ),
+        picked = vm.spell.picked?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
     ) {
         WordPage(vm, hue, Modifier.fillMaxSize())
     }
@@ -273,6 +280,7 @@ private fun WordPage(vm: WordEditorViewModel, hue: Color, modifier: Modifier) {
                                     scale = zoom.scale,
                                     onChange = { vm.onValueChange(index, it) },
                                     onFocus = { vm.setFocus(index) },
+                                    spell = vm.spell,
                                 )
                             }
                         }
@@ -406,6 +414,7 @@ private fun EditableParagraph(
     scale: Float,
     onChange: (TextFieldValue) -> Unit,
     onFocus: () -> Unit,
+    spell: SpellSession,
 ) {
     val colors = KernTheme.colors
     val m = metricsFor(props.kind)
@@ -423,10 +432,15 @@ private fun EditableParagraph(
         } else if (props.listType == WordDocument.ListType.NUMBER) {
             Text("1. ", style = TextStyle(fontFamily = OutfitFamily, fontSize = m.size * scale, color = colors.accent), modifier = Modifier.padding(end = 4.dp))
         }
+        val marks = rememberMarks(spell, value.text)
+        var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+        var focused by remember { mutableStateOf(false) }
+        PickAtCaret(spell, marks, focused, value.selection)
         BasicTextField(
             value = value,
             onValueChange = onChange,
             visualTransformation = noteMarks(colors.accent, highlights),
+            onTextLayout = { layout = it },
             textStyle = TextStyle(
                 fontFamily = OutfitFamily,
                 fontSize = m.size * scale,
@@ -439,7 +453,11 @@ private fun EditableParagraph(
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier
                 .weight(1f)
-                .onFocusChanged { if (it.isFocused) onFocus() },
+                .underlined(marks, { layout }, colors.danger)
+                .onFocusChanged {
+                    focused = it.isFocused
+                    if (it.isFocused) onFocus()
+                },
         )
     }
 }

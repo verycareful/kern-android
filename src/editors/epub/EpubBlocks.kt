@@ -5,6 +5,11 @@
 
 package dev.kern.editors.epub
 
+import androidx.compose.ui.text.TextLayoutResult
+import dev.kern.shared.spell.PickAtCaret
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.rememberMarks
+import dev.kern.shared.spell.underlined
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.view.inputmethod.InputConnectionWrapper
@@ -247,6 +252,8 @@ internal fun BlockField(
     style: TextStyle,
     caret: Int?,
     actions: BlockActions,
+    spell: SpellSession,
+    language: String,
     modifier: Modifier = Modifier,
 ) {
     val colors = KernTheme.colors
@@ -267,6 +274,9 @@ internal fun BlockField(
         }
     }
     var focused by remember { mutableStateOf(false) }
+    val marks = rememberMarks(spell, block.text, language)
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    PickAtCaret(spell, marks, focused, value.selection)
     val painted = remember(block, ranges, colors) {
         val text = styled(block, ranges, colors)
         VisualTransformation { typed ->
@@ -291,8 +301,10 @@ internal fun BlockField(
             textStyle = style,
             cursorBrush = SolidColor(colors.accent),
             visualTransformation = painted,
+            onTextLayout = { layout = it },
             modifier = modifier
                 .fillMaxWidth()
+                .underlined(marks, { layout }, colors.danger)
                 .focusRequester(focus)
                 .onFocusChanged {
                     focused = it.isFocused

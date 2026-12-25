@@ -84,6 +84,7 @@ class KernkraftBook private constructor(private val handle: Long, override val o
                 title = answer.getString("title"),
                 chapters = answer.getJSONArray("chapters").objects(::chapter),
                 rightToLeft = answer.flag("rightToLeft"),
+                language = if (answer.isNull("language")) "" else answer.getString("language"),
                 canUndo = answer.getBoolean("canUndo"),
                 canRedo = answer.getBoolean("canRedo"),
                 modified = answer.getBoolean("modified"),

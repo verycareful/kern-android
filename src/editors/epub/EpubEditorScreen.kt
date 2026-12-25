@@ -1,5 +1,6 @@
 package dev.kern.editors.epub
 
+import dev.kern.shared.spell.SpellBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -139,6 +140,7 @@ fun EpubEditorScreen(
         onExportToUri = vm::exportTo,
         find = vm,
         tools = if (vm.editing) bookTools(vm) { styleOpen = true } else emptyList(),
+        picked = vm.spell.picked?.takeIf { vm.editing }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         actions = {
             KernIconButton(
                 if (vm.editing) KernIcons.Preview else KernIcons.Pen,
@@ -351,7 +353,7 @@ private fun BookBlock(
                 )
             }
             val caret = vm.caret?.takeIf { it.block == position }?.offset
-            BlockField(position, shown, ranges, style, caret, actions, text)
+            BlockField(position, shown, ranges, style, caret, actions, vm.spell, vm.language, text)
         } else {
             ReadText(shown, ranges, style, onTextHeld, onLink, text)
         }

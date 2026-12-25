@@ -3,6 +3,9 @@
 
 package dev.kern.editors.epub
 
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
 import android.app.Application
 import android.net.Uri
 import androidx.compose.runtime.getValue
@@ -245,6 +248,22 @@ class EpubEditorViewModel @JvmOverloads constructor(
         change { edit(BookEdit.DeleteChapter(id)) }
     }
 
+    // Spelling
+
+    /** The language the book names, or empty. */
+    var language by mutableStateOf("")
+        private set
+
+    /** Each block is checked by itself; this keeps what was ignored and which word is picked. */
+    val spell = SpellSession(Spelling.of(app), viewModelScope) { null }
+
+    /** Puts [with] where the marked word stands in the block being typed in. */
+    fun replaceWord(word: Misspelt, with: String) {
+        val at = selection?.block ?: return
+        val text = currentBlocks.getOrNull(at)?.text ?: return
+        if (word.standsIn(text)) setText(at, text.replaceRange(word.from, word.to, with))
+    }
+
     // Find and replace
 
     override val find = FindState()
@@ -372,6 +391,7 @@ class EpubEditorViewModel @JvmOverloads constructor(
                 chapters = opened.opened.chapters
                 blocks.putAll(read)
                 pagesRightToLeft = opened.opened.rightToLeft
+                language = opened.opened.language
                 canUndo = opened.opened.canUndo
                 canRedo = opened.opened.canRedo
                 currentChapter = places.index(PlaceKeeper.CHAPTER, chapters.size)
