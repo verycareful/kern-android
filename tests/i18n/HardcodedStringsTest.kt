@@ -223,6 +223,7 @@ class HardcodedStringsTest {
             "src/editors/markdown/MarkdownPreview.kt|/android_asset/preview/" to "asset path",
             "src/editors/pdf/NewPdfs.kt|US" to "region code",
             "src/shared/spell/SpellEngine.kt|Unreadable" to "error name",
+            "src/editors/pptx/SlidesEditorViewModel.kt|SlideSpelling" to "log tag",
             "src/shared/spell/Spelling.kt|Spelling" to "log tag",
             "src/shared/spell/Spelling.kt|US" to "region code",
             "src/shared/spell/Spelling.kt|PH" to "region code",

@@ -3,6 +3,10 @@
 
 package dev.kern.editors.pptx
 
+import androidx.compose.runtime.snapshots.Snapshot
+import dev.kern.shared.spell.Spelling
+import dev.kern.shared.spell.FakeSpellEngine
+import java.time.Duration
 import android.content.ClipboardManager
 import android.net.Uri
 import android.os.Looper
@@ -291,5 +295,38 @@ class SlidesEditorViewModelTest {
     fun the_working_copy_keeps_the_kind_of_the_deck() {
         assertEquals("deck.pptm", deckFileName("talk.PPTM"))
         assertEquals("deck.pptx", deckFileName("no ending"))
+    }
+
+    @Test
+    fun a_misspelt_word_on_a_slide_is_marked_picked_and_replaced() {
+        val prefs = app.getSharedPreferences("slides-spelling-test", 0)
+        val spelling = Spelling(FakeSpellEngine(), prefs, temp.newFolder("dictionaries")) { true }
+        val vm = SlidesEditorViewModel(
+            app,
+            { file -> FakeSlidesDeck(file, listOf("teh cat")).also { deck = it } },
+            Dispatchers.Unconfined,
+            Dispatchers.Unconfined,
+            spelling,
+        )
+        vm.start(Uri.fromFile(document).toString())
+        idle()
+        vm.look(Looking(1f, 1f, Box(0f, 0f, 960f, 540f)))
+        // With no screen composed, the changes to watched state are announced by hand.
+        val later = {
+            repeat(2) {
+                Snapshot.sendApplyNotifications()
+                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+            }
+        }
+        later()
+        assertEquals(listOf("teh"), vm.misspelt.map { it.first.word })
+        vm.tapAt(1)
+        later()
+        assertEquals("teh", vm.spell.picked?.word)
+        vm.replaceWord(vm.spell.picked!!, "the")
+        later()
+        assertEquals("the cat", vm.editor?.state?.text)
+        assertTrue(vm.misspelt.isEmpty())
+        prefs.edit().clear().commit()
     }
 }

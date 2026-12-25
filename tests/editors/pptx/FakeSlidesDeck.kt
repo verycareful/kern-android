@@ -3,6 +3,7 @@
 
 package dev.kern.editors.pptx
 
+import dev.kern.slidesbridge.SlideWord
 import dev.kern.slidesbridge.Align
 import dev.kern.slidesbridge.Backend
 import dev.kern.slidesbridge.Box
@@ -178,6 +179,14 @@ internal class FakeSlidesDeck(
         val (x, y) = caretPoint(at)
         return Caret(TEXT_LAYER, x, y, x, y + LINE_HEIGHT, at.offset * CHAR_WIDTH.toDouble())
     }
+
+    /** As the engine would for "teh" on any slide. */
+    override fun spelling(slide: Int, language: String): List<SlideWord> =
+        bodies.getOrNull(ids.indexOf(slide)).orEmpty().flatMapIndexed { paragraph, text ->
+            Regex("teh").findAll(text).map {
+                SlideWord(Target(slide, TEXT_SHAPE, null), Position(paragraph, it.range.first), Position(paragraph, it.range.last + 1), it.value)
+            }.toList()
+        }
 
     override fun selection(target: Target, from: Position, to: Position): List<Quad> {
         val (left, top) = caretPoint(from)

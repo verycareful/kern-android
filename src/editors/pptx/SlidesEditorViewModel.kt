@@ -3,6 +3,13 @@
 
 package dev.kern.editors.pptx
 
+import android.util.Log
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
+import dev.kern.slidesbridge.SlideWord
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -79,6 +86,7 @@ private const val KEEP_AFTER_MS = 2000L
 
 /** Points around an object's box in which a finger still touches it, so lines can be picked. */
 private const val TOUCH_SLACK = 6f
+private const val SPELL_TAG = "SlideSpelling"
 
 /** Points an arrow key moves a selected object. */
 private const val NUDGE = 5f
@@ -111,6 +119,7 @@ class SlidesEditorViewModel(
     private val opener: DeckOpener,
     private val io: CoroutineDispatcher,
     private val painting: CoroutineDispatcher,
+    spelling: Spelling = Spelling.of(app),
 ) : AndroidViewModel(app), SlideInput {
 
     constructor(app: Application) : this(app, KernkraftDeckOpener(app), Dispatchers.IO, Dispatchers.Default.limitedParallelism(1))
@@ -181,6 +190,66 @@ class SlidesEditorViewModel(
         ::report,
     )
 
+    /** Spelling of the shown slide: what was ignored and which word is picked. */
+    val spell = SpellSession(spelling, viewModelScope) { null }
+
+    /** The marked words of the shown slide, each with the boxes it is drawn in. */
+    var misspelt by mutableStateOf<List<Pair<SlideWord, List<Quad>>>>(emptyList())
+        private set
+
+    /** Checks the shown slide after each change to it, and picks the word the caret stands in. */
+    private fun watchSpelling() {
+        viewModelScope.launch {
+            snapshotFlow { Triple(content, spell.spelling.revision, spell.ignored) }.collectLatest { (_, _, ignored) ->
+                delay(SpellSession.PAUSE_MS)
+                val open = deck
+                val slide = slideId
+                misspelt = if (open == null || slide == null) {
+                    emptyList()
+                } else {
+                    withContext(io) {
+                        try {
+                            if (!spell.spelling.prepare()) {
+                                emptyList()
+                            } else {
+                                open.spelling(slide, spell.spelling.language)
+                                    .filter { it.word !in ignored }
+                                    .map { it to open.selection(it.target, it.from, it.to) }
+                            }
+                        } catch (e: SlidesException) {
+                            // Nothing is underlined rather than the slide failing; the log names why.
+                            Log.w(SPELL_TAG, "not checked: ${e.message}")
+                            emptyList()
+                        }
+                    }
+                }
+            }
+        }
+        viewModelScope.launch {
+            snapshotFlow { editor?.let { it to it.state } to misspelt }.collect { (typing, marked) ->
+                if (typing == null) {
+                    spell.dismiss()
+                    return@collect
+                }
+                val (open, state) = typing
+                val words = marked.filter { it.first.target == open.target }.map { (word, _) ->
+                    Misspelt(state.offset(word.from), state.offset(word.to), word.word)
+                }
+                spell.caretIn(words.filter { it.standsIn(state.text) }, state.start, state.end)
+            }
+        }
+    }
+
+    /** Puts [with] where the marked word stands in the text being typed. */
+    fun replaceWord(word: Misspelt, with: String) {
+        val typing = editor ?: return
+        if (!word.standsIn(typing.state.text)) return
+        perform {
+            setSelection(word.from, word.to)
+            commitText(with, 1)
+        }
+    }
+
     /** The match find is on, drawn on the shown slide. */
     var found by mutableStateOf<FoundText?>(null)
         private set
@@ -238,6 +307,7 @@ class SlidesEditorViewModel(
     }
 
     init {
+        watchSpelling()
         app.registerComponentCallbacks(memoryCallbacks)
     }
 

@@ -70,6 +70,20 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun selection(target: Target, from: Position, to: Position): List<Quad> =
         SlidesWire.quads(call(KernkraftSlides::nativeSelection, request().put("range", SlidesWire.range(target, from, to))))
 
+    override fun spelling(slide: Int, language: String): List<SlideWord> {
+        val request = request().put("slide", slide).put("language", language)
+        val marks = call(KernkraftSlides::nativeSpelling, request).getJSONArray("marks")
+        return List(marks.length()) {
+            val mark = marks.getJSONObject(it)
+            SlideWord(
+                SlidesWire.target(mark.getJSONObject("target")),
+                SlidesWire.position(mark.getJSONObject("from")),
+                SlidesWire.position(mark.getJSONObject("to")),
+                mark.getString("word"),
+            )
+        }
+    }
+
     override fun move(target: Target, at: Position, upstream: Boolean, movement: Movement): Pair<Position, Boolean> {
         val request = request()
             .put("target", SlidesWire.target(target))

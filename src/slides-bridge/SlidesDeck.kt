@@ -139,6 +139,9 @@ data class DeckOpened(
 /** A text body: a shape, or a cell of a table. */
 data class Target(val slide: Int, val shape: Int, val cell: Pair<Int, Int>? = null)
 
+/** A word no dictionary has, in the text of [target]. */
+data class SlideWord(val target: Target, val from: Position, val to: Position, val word: String)
+
 /** A place in a text body: a paragraph and an offset in UTF-16 units. */
 data class Position(val paragraph: Int, val offset: Int)
 
@@ -264,6 +267,9 @@ interface SlidesDeck : Closeable {
     fun caret(target: Target, at: Position, upstream: Boolean): Caret
 
     fun selection(target: Target, from: Position, to: Position): List<Quad>
+
+    /** The words of the slide no dictionary has; [language] is for text that names none. */
+    fun spelling(slide: Int, language: String): List<SlideWord>
 
     /** Where the caret goes from [at], and whether it keeps to the text before the place. */
     fun move(target: Target, at: Position, upstream: Boolean, movement: Movement): Pair<Position, Boolean>

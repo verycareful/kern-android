@@ -115,4 +115,18 @@ class KernkraftDeckEngineTest {
             assertTrue(deck.thumbnail(first, 160, 2, ByteBuffer.allocateDirect(4 * 161 * 200)).width > 0)
         }
     }
+
+    @Test
+    fun a_slide_is_spell_checked_by_the_engine() {
+        val deck = opened { it.replaceFirst(Regex("<a:t>[^<]*</a:t>"), "<a:t>A helo word</a:t>") }
+        try {
+            val first = deck.opened.slides.first().id
+            val marks = deck.spelling(first, "en-GB")
+            val mark = marks.single { it.word == "helo" }
+            assertEquals(2 to 6, mark.from.offset to mark.to.offset)
+            assertTrue(deck.selection(mark.target, mark.from, mark.to).isNotEmpty())
+        } finally {
+            deck.close()
+        }
+    }
 }

@@ -3,6 +3,7 @@
 
 package dev.kern.editors.pptx
 
+import dev.kern.shared.spell.SpellBar
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.Build
@@ -191,6 +192,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         onSave = vm::save,
         find = vm.finder,
         onDiscard = vm::discardChanges,
+        picked = vm.spell.picked?.takeIf { vm.editor != null }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
@@ -602,6 +604,7 @@ private fun SlideSurface(
                     },
             ) {
                 drawSlide(vm, placing, opened.width, opened.height)
+                drawMisspelt(vm, placing, colors.danger)
                 drawTyping(vm, placing, colors.accent)
                 drawSelection(vm, placing, colors.accent)
                 drawFound(vm, placing, colors.accent)
@@ -717,6 +720,21 @@ private fun DrawScope.drawTyping(vm: SlidesEditorViewModel, placing: Placing, ac
         drawRect(accent, Offset(if (start) at.x else at.x - radius, at.y - radius), Size(radius, radius))
     }
 }
+
+/** A line under each marked word of the shown slide, along the bottom of its boxes. */
+private fun DrawScope.drawMisspelt(vm: SlidesEditorViewModel, placing: Placing, colour: Color) {
+    val layers = vm.content?.layers ?: return
+    for ((word, quads) in vm.misspelt) {
+        val layer = layers.lastOrNull { it.origin == LayerOrigin.SLIDE && it.shape == word.target.shape } ?: continue
+        for (quad in quads) {
+            // The corners go round from the top left: the third and fourth are the bottom edge.
+            val at = { i: Int -> placing.toScreen(layer, quad.corners[2 * i], quad.corners[2 * i + 1]) }
+            drawLine(colour, at(3), at(2), strokeWidth = MARK_WIDTH.toPx())
+        }
+    }
+}
+
+private val MARK_WIDTH = 1.5.dp
 
 /** The blinking caret, a line from the top to the bottom of the letter it stands at. */
 @Composable

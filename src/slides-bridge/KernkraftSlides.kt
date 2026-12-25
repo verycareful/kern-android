@@ -45,6 +45,9 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeSelection(request: String): String
 
+    /** Checks a slide with the checker of the spell bridge, its words and dictionaries. */
+    @JvmStatic external fun nativeSpelling(request: String): String
+
     @JvmStatic external fun nativeMoveCaret(request: String): String
 
     @JvmStatic external fun nativeSelectionStyle(request: String): String

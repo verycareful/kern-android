@@ -66,6 +66,17 @@ class Spelling(
         started = true
     }
 
+    /**
+     * Readies the engine for a check it makes itself, such as a slide's: false when nothing is to be checked.
+     */
+    fun prepare(): Boolean = working && try {
+        start()
+        true
+    } catch (e: IOException) {
+        Log.w(TAG, "not checked: ${e.message}")
+        false
+    }
+
     private fun dictionaries(): List<File> = folder.listFiles { file -> file.extension == DIC }?.sorted().orEmpty()
 
     /**
