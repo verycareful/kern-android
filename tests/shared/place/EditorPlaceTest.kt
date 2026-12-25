@@ -20,7 +20,8 @@ import dev.kern.editors.epub.EpubEditorScreen
 import dev.kern.editors.epub.EpubEditorViewModel
 import dev.kern.editors.excel.ExcelEditorScreen
 import dev.kern.editors.excel.ExcelEditorViewModel
-import dev.kern.editors.pptx.PptEditorViewModel
+import dev.kern.editors.pptx.FakeSlidesDeck
+import dev.kern.editors.pptx.SlidesEditorViewModel
 import dev.kern.editors.text.TextEditorScreen
 import dev.kern.editors.text.TextEditorViewModel
 import dev.kern.editors.word.WordEditorScreen
@@ -34,9 +35,9 @@ import java.io.File
 import java.time.Duration
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.apache.poi.xwpf.usermodel.XWPFDocument
+import kotlinx.coroutines.Dispatchers
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -225,12 +226,10 @@ class EditorPlaceTest {
 
     @Test
     fun powerPoint_opensAtTheSlideItWasLeftAt_orAtTheLastWhenShorter() {
-        val file = File(dir, "deck.pptx")
-        XMLSlideShow().use { deck ->
-            repeat(5) { deck.createSlide() }
-            file.outputStream().use(deck::write)
-        }
-        fun open() = kept(PptEditorViewModel(app)).also { vm ->
+        val file = File(dir, "deck.pptx").apply { writeText("deck") }
+        fun open() = kept(
+            SlidesEditorViewModel(app, { FakeSlidesDeck(it, List(5) { n -> "Slide $n" }) }, Dispatchers.Unconfined, Dispatchers.Unconfined),
+        ).also { vm ->
             vm.start(uri(file).toString())
             waitFor { !vm.loading }
         }

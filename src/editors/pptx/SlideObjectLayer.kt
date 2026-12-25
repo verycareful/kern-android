@@ -151,7 +151,13 @@ private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing
         knobs += Grip.Rotate to placing.toScreen(layer.rect.centreX + dx, layer.rect.centreY + dy)
         BoxHandle.ALL.forEach { knobs += Grip.Size(it) to placing.toScreen(layer.handlePoint(it)) }
         val nearest = knobs.minByOrNull { (it.second - at).getDistance() }
-        if (nearest != null && (nearest.second - at).getDistance() <= reach) return nearest.first
+        if (nearest != null) {
+            val away = (nearest.second - at).getDistance()
+            val inside = placing.toSlide(at).let { layer.near(it.x, it.y, 0f) }
+            val middle = (placing.toScreen(layer.rect.centreX, layer.rect.centreY) - at).getDistance()
+            // Inside a small object a knob takes the finger only when nearer than the middle, so it can still be moved.
+            if (away <= reach && !(inside && away > middle)) return nearest.first
+        }
     }
     val point = placing.toSlide(at)
     val slack = reach / 2 / placing.scale

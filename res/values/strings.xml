@@ -1131,9 +1131,7 @@
     <!-- Title of the sheet that lists all slides. -->
     <string name="ppt_slides_title">Slides</string>
     <!-- Shown in the middle of a slide that has nothing on it. -->
-    <string name="ppt_blank_slide">Blank slide. Add a text box from the toolbar.</string>
     <!-- Accessibility label of the handle that drags a shape. -->
-    <string name="ppt_move_handle">Move</string>
     <!-- Accessibility label of the previous slide button. -->
     <string name="ppt_prev_slide">Previous Slide</string>
     <!-- Accessibility label of the next slide button. -->
@@ -1141,35 +1139,23 @@
     <!-- Slide counter: the slide on screen and the number of slides. -->
     <string name="ppt_slide_counter">%1$d / %2$d</string>
     <!-- Title of the sheet that offers layouts for a new slide. -->
-    <string name="ppt_layout_title">Choose Slide Layout</string>
     <!-- Name of a slide layout with a large title. -->
-    <string name="ppt_layout_title_slide">Title Slide</string>
     <!-- Name of a slide layout with a title and a body. -->
-    <string name="ppt_layout_title_content">Title &amp; Content</string>
     <!-- Name of a slide layout that starts a section. -->
-    <string name="ppt_layout_section">Section Header</string>
     <!-- Name of a slide layout with nothing on it. -->
-    <string name="ppt_layout_blank">Blank</string>
     <!-- Title of the sheet with actions for one slide. %1$d is the slide number. -->
     <string name="ppt_slide_actions_title">Slide %1$d Actions</string>
     <!-- Row in the slide actions sheet. -->
     <string name="ppt_action_duplicate">Duplicate Slide</string>
     <!-- Row in the slide actions sheet: move the slide earlier in the order. -->
-    <string name="ppt_action_move_left">Move Left</string>
     <!-- Row in the slide actions sheet: move the slide later in the order. -->
-    <string name="ppt_action_move_right">Move Right</string>
     <!-- DESTRUCTIVE. Row in the slide actions sheet that deletes the slide. -->
     <string name="ppt_action_delete">Delete Slide</string>
     <!-- Placeholder drawn on a slide where a chart or diagram is that the app cannot show. -->
-    <string name="ppt_unsupported_chart">Chart or diagram</string>
     <!-- Placeholder drawn on a slide where a group of shapes is that the app cannot show. -->
-    <string name="ppt_unsupported_group">Grouped shapes</string>
     <!-- Placeholder drawn on a slide where a picture is in a format the app cannot show. -->
-    <string name="ppt_unsupported_image">Unsupported image</string>
     <!-- Placeholder drawn on a slide for a shape the app cannot draw. %1$s is the technical name of the shape, in English. -->
-    <string name="ppt_unsupported_shape">Shape: %1$s</string>
     <!-- Accessibility description of a picture on a slide that has no name. -->
-    <string name="ppt_slide_image">Slide Image</string>
     <!-- Error shown instead of a presentation when the app was built without the native library that draws slides. -->
     <string name="slides_engine_missing">The slide engine is not included in this build.</string>
     <!-- Error when the engine refuses something without saying why. -->

@@ -59,7 +59,7 @@ These stay in English in every language:
 
 - licence texts and the content of the Notices screen
 - messages that come from the PDF engine or from a library, shown as they were written
-- placeholder text written into new documents, such as a new slide's title
+- placeholder text written into new documents
 - file name suffixes Kern adds, such as `(original).pdf`
 - format names (`PDF`, `EPUB`, `Markdown`)
 

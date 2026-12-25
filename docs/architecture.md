@@ -13,7 +13,7 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | CSV editor | `src/editors/csv/` | OpenCSV-backed table editor |
 | Excel editor | `src/editors/excel/` | Apache POI xlsx |
 | Word editor | `src/editors/word/` | Apache POI docx |
-| PowerPoint editor | `src/editors/pptx/` | slides drawn and edited by kernkraft |
+| PowerPoint editor | `src/editors/pptx/` | slides drawn and edited by kernkraft: text, objects, tables, pictures, slides and notes |
 | PDF editor | `src/editors/pdf/` | Compose PDF viewer and editor: pages, annotations, text |
 | EPUB reader | `src/editors/epub/` | jsoup-backed chapter text editing |
 | Text and Markdown editor | `src/editors/text/` | Raw source editor for Markdown, plain text and code; Markdown toolbar, colours, line numbers and syntax errors |
@@ -86,7 +86,7 @@ A file opens where the reader left it: the page of a PDF, the chapter and block 
 
 Every editor has a magnifier in its top bar, left of Save, that opens the find bar (`src/shared/ui/FindBar.kt`) under the top bar. The bar edits a `FindState` (`src/shared/find/FindState.kt`): the find and replace fields, the match case toggle (on by default) and the regex toggle (off by default), and which match is current. Each editor's ViewModel implements `FindTarget`, searching its own content and doing its own replacing; the bar never sees a document. Editors scroll to a match when `FindState.revision` changes, which happens when the user moves between matches or replaces, not while they type.
 
-The engine (`TextFinder`) is plain Kotlin over `java.util.regex`. With regex off, the find text and the replacement are both literal; with regex on, `^` and `$` match at line boundaries and the replacement takes `$1` and `${name}` group references. Matches that are empty are skipped. A document is searched as segments (a paragraph, a cell, a text box, a chapter block), so a match never runs across two of them. `FindSearch` (`src/shared/find/FindSearch.kt`) reads the segments in a snapshot and searches them off the main thread: a new query waits for typing to pause, a newer change cancels the search still running, and at most 10,000 matches are kept. Replace all searches the whole text itself. In Word and PowerPoint, replacing inside styled text keeps the style of the first character replaced (`AnnotatedReplace.kt`). Replace all is one undo step where the editor has undo, and changes nothing if any replacement fails. An Excel formula cell is found but never replaced, since writing its text back would turn the formula into plain text.
+The engine (`TextFinder`) is plain Kotlin over `java.util.regex`. With regex off, the find text and the replacement are both literal; with regex on, `^` and `$` match at line boundaries and the replacement takes `$1` and `${name}` group references. Matches that are empty are skipped. A document is searched as segments (a paragraph, a cell, a text box, a chapter block), so a match never runs across two of them. `FindSearch` (`src/shared/find/FindSearch.kt`) reads the segments in a snapshot and searches them off the main thread: a new query waits for typing to pause, a newer change cancels the search still running, and at most 10,000 matches are kept. Replace all searches the whole text itself. In Word and PowerPoint, replacing inside styled text keeps the style of the first character replaced (in Word through `AnnotatedReplace.kt`, in PowerPoint by the engine). PowerPoint searches each paragraph of every slide, table cells and grouped shapes included. Replace all is one undo step where the editor has undo, and changes nothing if any replacement fails. An Excel formula cell is found but never replaced, since writing its text back would turn the formula into plain text.
 
 The Markdown preview and PDF can only find. The preview uses the WebView's own search; PDF uses `PdfTextLayer` (`src/editors/pdf/PdfTextLayer.kt`), read through the kernkraft engine session that opens with the document, so it works on every supported Android version and also serves text selection and links. Both search literally and ignore case, so the toggles are greyed out there.
 
@@ -99,6 +99,12 @@ Kern's screens follow the direction of the app's language. Documents are laid ou
 ## Open source notices
 
 Settings > Notices shows the licence of everything in the app. A build task (`generate<Variant>Notices` in `build.gradle.kts`) writes them into the assets: for each runtime library, the licence and notice files from its jar and the licence its POM names, with `licenses/libraries/` and `licenses/common/` filling in where a jar has none; and for bundled fonts and preview assets, the entries in `licenses/index.tsv`.
+
+## Presentations
+
+An open presentation is a copy in the cache that kernkraft's slides engine reads and writes (`src/editors/pptx/SlideSession.kt`). The screen draws each object as a picture of its own, and every change (typing, objects, tables, slides, notes) goes to the engine, which keeps the undo history. A save is written back only if the document is still what was read, so another app's change is never overwritten.
+
+Unsaved changes are also written to a recovery copy (`SlideRecovery.kt`, in storage that is not backed up) two seconds after they are made and when the app is stopped. The next opening offers to restore them.
 
 ## Data flow
 

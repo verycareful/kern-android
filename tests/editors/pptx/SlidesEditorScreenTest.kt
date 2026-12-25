@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -19,15 +20,19 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import dev.kern.R
 import dev.kern.shared.theme.KernTheme
+import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.SlideEdit
 import java.io.File
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -140,5 +145,52 @@ class SlidesEditorScreenTest {
         compose.waitForIdle()
         assertEquals(1, vm.currentSlide)
         compose.onNodeWithText("2 / 2").assertIsDisplayed()
+    }
+}
+
+/** A slide has fixed coordinates: in a right to left app its objects stay where the file puts them and follow the finger. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "ar-ldrtl-w400dp-h900dp")
+class SlidesRightToLeftScreenTest {
+
+    private val temp = TemporaryFolder()
+
+    @get:Rule(order = 0)
+    val files = temp
+
+    @get:Rule(order = 1)
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test
+    fun a_picture_is_picked_where_it_stands_and_moves_with_the_finger() {
+        lateinit var deck: FakeSlidesDeck
+        val vm = SlidesEditorViewModel(
+            RuntimeEnvironment.getApplication(),
+            { file: File -> FakeSlidesDeck(file, listOf("Hello"), pictured = true).also { deck = it } },
+            Dispatchers.Unconfined,
+            Dispatchers.Unconfined,
+        )
+        val document = temp.newFile("talk.pptx")
+        compose.setContent { KernTheme { SlidesEditorScreen(Uri.fromFile(document).toString(), vm) } }
+        compose.waitForIdle()
+
+        val canvas = compose.onNodeWithTag(SLIDE_CANVAS_TAG).fetchSemanticsNode()
+        val padding = with(compose.density) { 16.dp.toPx() }
+        val width = canvas.size.width.toFloat()
+        val height = canvas.size.height.toFloat()
+        val fit = min((width - 2 * padding) / 960f, (height - 2 * padding) / 540f)
+        val middle = Offset(width / 2 + (PICTURE_BOX.x + 100f - 480f) * fit, height / 2 + (PICTURE_BOX.y + 50f - 270f) * fit)
+
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { click(middle) }
+        compose.waitForIdle()
+        assertEquals(listOf(PICTURE_SHAPE), vm.objects.selected)
+
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput {
+            swipe(middle, middle + Offset(100f * fit, 0f), durationMillis = 400)
+        }
+        compose.waitForIdle()
+        val move = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().map { it.op }.filterIsInstance<ObjectOp.Move>().single()
+        assertTrue(move.dx > 50f)
+        assertEquals(0f, move.dy, 1f)
     }
 }

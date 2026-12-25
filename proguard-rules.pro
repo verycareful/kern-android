@@ -3,8 +3,10 @@
 
 # Apache POI relies on reflection and pulls in optional classes that are not
 # present on Android. Keep its public API and silence missing-class warnings.
--keep class org.apache.poi.** { *; }
--keep class org.openxmlformats.** { *; }
+# Presentations are drawn and edited by kernkraft's engine, so POI's slide classes and schemas are kept only where
+# something still reaches them.
+-keep class !org.apache.poi.xslf.**,org.apache.poi.** { *; }
+-keep class !org.openxmlformats.schemas.presentationml.**,org.openxmlformats.** { *; }
 -keep class com.microsoft.schemas.** { *; }
 -keep class schemaorg_apache_xmlbeans.** { *; }
 -dontwarn org.apache.poi.**
