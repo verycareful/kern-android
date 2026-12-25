@@ -1,0 +1,840 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.editors.pptx
+
+import android.app.Application
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ComponentCallbacks2
+import android.content.res.Configuration
+import android.net.Uri
+import android.view.KeyCharacterMap
+import android.view.KeyEvent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import dev.kern.R
+import dev.kern.i18n.UiText
+import dev.kern.i18n.uiReason
+import dev.kern.i18n.uiReasonOrNull
+import dev.kern.i18n.uiText
+import dev.kern.shared.io.ContentDocumentTarget
+import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.place.PlaceKeeper
+import dev.kern.slidesbridge.Align
+import dev.kern.slidesbridge.Backend
+import dev.kern.slidesbridge.Box
+import dev.kern.slidesbridge.Caret
+import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.DeckOpened
+import dev.kern.slidesbridge.EngineNames
+import dev.kern.slidesbridge.Hit
+import dev.kern.slidesbridge.LayerInfo
+import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.Movement
+import dev.kern.slidesbridge.Picture
+import dev.kern.slidesbridge.Position
+import dev.kern.slidesbridge.Quad
+import dev.kern.slidesbridge.RunChange
+import dev.kern.slidesbridge.SlideLayers
+import dev.kern.slidesbridge.SlideRef
+import dev.kern.slidesbridge.SlidesDeck
+import dev.kern.slidesbridge.SlidesException
+import dev.kern.slidesbridge.Target
+import dev.kern.slidesbridge.TextStyle
+import dev.kern.slidesbridge.Toggle
+import java.io.File
+import java.io.IOException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** The layers a point can be typed into: a text box or shape, a table, or a group that holds them. */
+private val TYPING_KINDS = setOf("shape", "table", "group")
+
+/** How much closer than the fit a slide must be zoomed for the visible part to be painted again. */
+private const val DETAIL_FROM = 1.05
+
+private const val THUMBNAIL_WIDTH = 320
+
+/** What the screen draws over the text being typed: the caret, the selection and the toolbar's marks. */
+data class TextOverlay(
+    val caret: Caret? = null,
+    /** The carets at the two ends of a selection, where the handles go. */
+    val from: Caret? = null,
+    val to: Caret? = null,
+    val quads: List<Quad> = emptyList(),
+    val style: TextStyle = TextStyle(),
+)
+
+/** What the screen shows of the slide: its scale in pixels to the point when fitted and now, and the part on screen. */
+data class Looking(val fit: Float, val scale: Float, val visible: Box)
+
+/** A save waiting for the user to agree to what it would remove. */
+class SaveQuestion(val asks: List<String>, val answer: (Boolean) -> Unit)
+
+/**
+ * A presentation open in the slides engine: the slide on screen as pictures of its objects, typing into their text, and
+ * saving. Every change is made in the engine; this holds no model of the deck of its own.
+ */
+class SlidesEditorViewModel(
+    app: Application,
+    private val opener: DeckOpener,
+    private val io: CoroutineDispatcher,
+    private val painting: CoroutineDispatcher,
+) : AndroidViewModel(app), SlideInput {
+
+    constructor(app: Application) : this(app, KernkraftDeckOpener(app), Dispatchers.IO, Dispatchers.Default.limitedParallelism(1))
+
+    var fileName by mutableStateOf("")
+        private set
+    var loading by mutableStateOf(true)
+        private set
+    var error by mutableStateOf<UiText?>(null)
+        private set
+    var dirty by mutableStateOf(false)
+        private set
+    var canUndo by mutableStateOf(false)
+        private set
+    var canRedo by mutableStateOf(false)
+        private set
+    var opened by mutableStateOf<DeckOpened?>(null)
+        private set
+    var slides by mutableStateOf<List<SlideRef>>(emptyList())
+        private set
+    private var shownSlide by mutableIntStateOf(0)
+    var currentSlide: Int
+        get() = shownSlide
+        private set(value) {
+            shownSlide = value
+            places.note(PlaceKeeper.SLIDE to value)
+        }
+
+    /** The shown slide's objects; null until they are read. */
+    var content by mutableStateOf<SlideLayers?>(null)
+        private set
+    private var contentSlide: Int? = null
+    private var contentStale = true
+
+    var backend by mutableStateOf<Backend?>(null)
+        private set
+
+    /** What the engine or the file last refused to do, said under the top bar. */
+    var message by mutableStateOf<UiText?>(null)
+
+    var saveQuestion by mutableStateOf<SaveQuestion?>(null)
+        private set
+
+    override var editor by mutableStateOf<SlideTextEditor?>(null)
+        private set
+    var overlay by mutableStateOf(TextOverlay())
+        private set
+
+    private val memory = SlideMemory.of(app)
+    val pictures = SlidePictures(memory.pictures)
+
+    private var uri: Uri? = null
+    private var session: SlideSession? = null
+    private var deck: SlidesDeck? = null
+    private var painter: SlidePainter? = null
+    private var started = false
+
+    private var looking: Looking? = null
+    private var paintingWanted = false
+    private var paintingJob: Job? = null
+    private var nextJob = 1L
+
+    /** The job of the object being painted, to be cancelled when another slide is shown. */
+    private var painted: Long? = null
+
+    private var saving = 0
+    private var cleared = false
+
+    /** Where the reader is in the document. */
+    val places = PlaceKeeper(app, viewModelScope)
+
+    private val memoryCallbacks = object : ComponentCallbacks2 {
+        override fun onConfigurationChanged(newConfig: Configuration) = Unit
+
+        @Suppress("OVERRIDE_DEPRECATION")
+        override fun onLowMemory() = trimMemory(everything = true)
+
+        @Suppress("DEPRECATION")
+        override fun onTrimMemory(level: Int) =
+            trimMemory(everything = level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+    }
+
+    init {
+        app.registerComponentCallbacks(memoryCallbacks)
+    }
+
+    val slideId: Int? get() = slides.getOrNull(currentSlide)?.id
+
+    val readOnly: Boolean get() = opened?.readOnly == true
+
+    fun start(routeArgument: String?) {
+        if (started) return
+        started = true
+        val ctx = getApplication<Application>()
+        val decoded = DocumentIo.fromRouteArgument(routeArgument)
+        if (decoded == null) {
+            loading = false
+            error = uiText(R.string.open_no_file)
+            return
+        }
+        uri = decoded
+        viewModelScope.launch {
+            // Read apart from the content, so a file that fails to open still shows its name.
+            var name = ""
+            // Not cancelled part way, so a deck opened as the screen is left is still closed.
+            val result = withContext(NonCancellable + io) {
+                runCatching {
+                    DocumentIo.tryPersist(ctx, decoded)
+                    places.open(decoded)
+                    name = DocumentIo.displayName(ctx, decoded)
+                    val target = ContentDocumentTarget.forUri(ctx, decoded)
+                    val copy = SlideSession.open(File(ctx.cacheDir, "slides"), target, name)
+                    try {
+                        copy to opener.open(copy.file)
+                    } catch (e: Throwable) {
+                        copy.close()
+                        throw e
+                    }
+                }
+            }
+            if (cleared) {
+                result.onSuccess { (copy, open) -> close(open, copy) }
+                return@launch
+            }
+            fileName = name
+            result.onSuccess { (copy, open) ->
+                session = copy
+                deck = open
+                painter = SlidePainter(open)
+                opened = open.opened
+                backend = open.opened.backend
+                slides = open.opened.slides
+                currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
+                loading = false
+                repaint()
+            }.onFailure {
+                error = it.uiReason(uiText(R.string.open_failed_presentation))
+                loading = false
+            }
+        }
+    }
+
+    // What is shown
+
+    /** The screen says what it now shows; pictures are painted to match. */
+    fun look(looking: Looking) {
+        if (this.looking == looking) return
+        this.looking = looking
+        repaint()
+    }
+
+    fun goToSlide(index: Int) {
+        if (index !in slides.indices || index == currentSlide) return
+        endEditing()
+        cancelPainting()
+        currentSlide = index
+        pictures.detail.clear()
+        content = null
+        contentStale = true
+        repaint()
+    }
+
+    private fun cancelPainting() {
+        val open = deck ?: return
+        val job = painted ?: return
+        try {
+            open.cancel(job)
+        } catch (e: SlidesException) {
+            report(e)
+        }
+    }
+
+    /** Paints what is missing or out of date, one object at a time, until nothing is wanted. */
+    private fun repaint() {
+        paintingWanted = true
+        if (paintingJob?.isActive == true) return
+        paintingJob = viewModelScope.launch {
+            while (paintingWanted) {
+                paintingWanted = false
+                try {
+                    paintOnce()
+                } catch (e: SlidesException) {
+                    when (e.kind) {
+                        // The slide changed while it was being painted: read it again.
+                        EngineNames.OUTDATED -> {
+                            contentStale = true
+                            paintingWanted = true
+                        }
+                        EngineNames.CANCELLED -> Unit
+                        else -> report(e)
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun paintOnce() {
+        val open = deck ?: return
+        val paint = painter ?: return
+        val slide = slideId ?: return
+        if (contentStale || contentSlide != slide) {
+            contentStale = false
+            val read = withContext(painting) { open.slide(slide) }
+            if (slide != slideId) return
+            content = read
+            contentSlide = slide
+            updateOverlay()
+        }
+        val look = looking ?: return
+        val layers = content?.let { listOfNotNull(it.background) + it.layers } ?: return
+        val kept = layers.map { PictureKey(slide, it.id) }.toSet()
+        pictures.whole.keys.filter { it.slide == slide && it !in kept }.forEach(pictures.whole::remove)
+        for (layer in layers) {
+            if (slide != slideId || contentStale) return
+            val key = PictureKey(slide, layer.id)
+            val scale = paintingScale(look.fit.toDouble(), layer.bounds)
+            val have = pictures.whole[key]
+            if (have == null || have.revision != layer.revision || have.scale != scale) {
+                val (picture, drawn) = paintedLayer(paint, slide, layer, scale, null)
+                backend = drawn.backend
+                pictures.put(key, picture, slide)
+            }
+        }
+        paintDetail(paint, slide, layers, look)
+    }
+
+    /** While zoomed in, the part of each object on screen is painted again, sharp. */
+    private suspend fun paintDetail(paint: SlidePainter, slide: Int, layers: List<LayerInfo>, look: Looking) {
+        if (look.scale <= look.fit * DETAIL_FROM) {
+            pictures.detail.clear()
+            return
+        }
+        for (layer in layers) {
+            if (slide != slideId || contentStale || looking != look) return
+            val key = PictureKey(slide, layer.id)
+            val area = layer.visiblePart(look.visible)
+            val whole = pictures.whole[key]
+            if (area == null || (whole != null && whole.scale >= look.scale)) {
+                pictures.detail.remove(key)
+                continue
+            }
+            val have = pictures.detail[key]
+            val scale = paintingScale(look.scale.toDouble(), area)
+            if (have == null || have.revision != layer.revision || have.scale != scale || have.area != area) {
+                val (picture, drawn) = paintedLayer(paint, slide, layer, scale, area)
+                backend = drawn.backend
+                pictures.detail[key] = picture
+            }
+        }
+    }
+
+    private suspend fun paintedLayer(
+        paint: SlidePainter,
+        slide: Int,
+        layer: LayerInfo,
+        scale: Double,
+        area: Box?,
+    ): Pair<LayerPicture, Picture> {
+        val job = nextJob++
+        painted = job
+        return withContext(painting) { paint.layer(slide, layer, scale, area, job) }
+    }
+
+    /** Paints [slide]'s thumbnail, once, for the list of slides. */
+    fun thumbnail(slide: Int) {
+        val paint = painter ?: return
+        val size = opened ?: return
+        if (slide in pictures.thumbnails) return
+        viewModelScope.launch {
+            try {
+                val job = nextJob++
+                val picture = withContext(painting) {
+                    paint.thumbnail(slide, THUMBNAIL_WIDTH, size.height / size.width, job)
+                }
+                picture?.let { pictures.thumbnails[slide] = it }
+            } catch (e: SlidesException) {
+                if (e.kind != EngineNames.CANCELLED) report(e)
+            }
+        }
+    }
+
+    fun trimMemory(everything: Boolean) {
+        pictures.drop(slideId ?: -1, everything)
+        if (everything) repaint()
+    }
+
+    fun tryGpuAgain() {
+        val open = deck ?: return
+        viewModelScope.launch {
+            try {
+                backend = withContext(painting) { open.tryGpuAgain() }
+                pictures.clear()
+                repaint()
+            } catch (e: SlidesException) {
+                report(e)
+            }
+        }
+    }
+
+    private fun report(e: IOException) {
+        message = e.uiReason(uiText(R.string.slides_failed))
+    }
+
+    // Tapping and typing
+
+    /** A tap at the slide point [x], [y]: puts the caret there, and says whether there is text to type into. */
+    fun tap(x: Float, y: Float): Boolean {
+        val open = deck ?: return false
+        val slide = slideId ?: return false
+        if (readOnly) return false
+        val layer = content?.layers?.lastOrNull { it.origin == LayerOrigin.SLIDE && it.holds(x, y) }
+        if (layer == null || layer.kind !in TYPING_KINDS) {
+            endEditing()
+            return false
+        }
+        val (lx, ly) = layer.unturned(x, y)
+        val hit = try {
+            open.hitLayer(slide, layer.id, lx, ly)
+        } catch (e: SlidesException) {
+            // A shape with no text yet has no body to hit; typing gives it one.
+            if (layer.kind == "shape" && e.kind == EngineNames.BAD_POSITION) {
+                Hit(Target(slide, layer.shape), Position(0, 0), false)
+            } else {
+                endEditing()
+                report(e)
+                return false
+            }
+        }
+        return type(open, hit)
+    }
+
+    private fun type(open: SlidesDeck, hit: Hit): Boolean {
+        val current = editor
+        try {
+            if (current != null && current.target == hit.target) {
+                current.finishComposing()
+                val offset = current.state.offset(hit.at)
+                current.setSelection(offset, offset, hit.upstream)
+            } else {
+                current?.finishComposing()
+                editor = SlideTextEditor(open, hit.target, hit.at, hit.upstream, ::onChanges)
+            }
+        } catch (e: SlidesException) {
+            editor = null
+            updateOverlay()
+            // Kinds with no text of their own, such as a connector, are simply not typed into.
+            if (e.kind != EngineNames.NO_TEXT) report(e)
+            return false
+        }
+        updateOverlay()
+        return true
+    }
+
+    /** A long press selects the word under it. */
+    fun longPress(x: Float, y: Float): Boolean {
+        if (!tap(x, y)) return false
+        return perform { selectWord(state.focus) }
+    }
+
+    /** Drags one end of the selection to the slide point [x], [y]; [start] is its first end. */
+    fun dragSelection(start: Boolean, x: Float, y: Float) {
+        val open = deck ?: return
+        val typing = editor ?: return
+        val layer = editedLayer() ?: return
+        val (lx, ly) = layer.unturned(x, y)
+        perform {
+            val hit = open.hit(typing.target, lx, ly)
+            val other = if (start) state.end else state.start
+            val moved = state.offset(hit.at)
+            // The ends never meet while dragged, so a handle cannot vanish under the finger.
+            if (moved != other) setSelection(other, moved, hit.upstream)
+        }
+    }
+
+    /** The layer the text being typed stands in. */
+    fun editedLayer(): LayerInfo? {
+        val typing = editor ?: return null
+        val layers = content?.layers ?: return null
+        val id = overlay.caret?.layer ?: overlay.to?.layer
+        return layers.firstOrNull { it.id == id }
+            ?: layers.firstOrNull { it.origin == LayerOrigin.SLIDE && it.shape == typing.target.shape }
+    }
+
+    fun endEditing() {
+        val typing = editor ?: return
+        try {
+            typing.finishComposing()
+        } catch (e: SlidesException) {
+            report(e)
+        }
+        editor = null
+        overlay = TextOverlay()
+    }
+
+    override fun perform(change: SlideTextEditor.() -> Unit): Boolean {
+        val typing = editor ?: return false
+        val done = try {
+            typing.change()
+            true
+        } catch (e: SlidesException) {
+            report(e)
+            false
+        }
+        updateOverlay()
+        return done
+    }
+
+    private fun onChanges(changes: Changes) {
+        dirty = changes.modified || session?.unwritten == true
+        canUndo = changes.canUndo
+        canRedo = changes.canRedo
+        changes.slides?.let {
+            val shown = slideId
+            slides = it
+            currentSlide = it.indexOfFirst { slide -> slide.id == shown }.takeIf { at -> at >= 0 }
+                ?: currentSlide.coerceIn(0, maxOf(0, it.lastIndex))
+        }
+        val touched = changes.redrawn + changes.layers.map { it.slide }
+        pictures.changed(touched.toSet())
+        if (slideId in touched || changes.slides != null) {
+            contentStale = true
+            repaint()
+        }
+    }
+
+    private fun updateOverlay() {
+        val open = deck
+        val typing = editor
+        if (open == null || typing == null) {
+            overlay = TextOverlay()
+            return
+        }
+        val state = typing.state
+        fun at(offset: Int): Caret? = try {
+            open.caret(typing.target, state.position(offset), state.upstream)
+        } catch (e: SlidesException) {
+            // A shape with no text yet has no caret until a letter is typed.
+            if (e.kind != EngineNames.NO_TEXT) report(e)
+            null
+        }
+        val from = state.position(state.start)
+        val to = state.position(state.end)
+        val style = try {
+            open.style(typing.target, from, to)
+        } catch (e: SlidesException) {
+            if (e.kind != EngineNames.NO_TEXT) report(e)
+            TextStyle()
+        }
+        val quads = if (state.collapsed) {
+            emptyList()
+        } else {
+            try {
+                open.selection(typing.target, from, to)
+            } catch (e: SlidesException) {
+                report(e)
+                emptyList()
+            }
+        }
+        overlay = TextOverlay(
+            caret = at(state.focus),
+            from = if (state.collapsed) null else at(state.start),
+            to = if (state.collapsed) null else at(state.end),
+            quads = quads,
+            style = style.asAsked(typing.pending),
+        )
+    }
+
+    private fun TextStyle.asAsked(pending: RunChange?): TextStyle {
+        if (pending == null) return this
+        fun toggle(asked: Boolean?, now: Toggle) = asked?.let { if (it) Toggle.ON else Toggle.OFF } ?: now
+        return copy(
+            bold = toggle(pending.bold, bold),
+            italic = toggle(pending.italic, italic),
+            underline = toggle(pending.underline, underline),
+            size = pending.size ?: size,
+        )
+    }
+
+    // Toolbar
+
+    fun toggleBold() = style(RunChange(bold = overlay.style.bold != Toggle.ON))
+
+    fun toggleItalic() = style(RunChange(italic = overlay.style.italic != Toggle.ON))
+
+    fun toggleUnderline() = style(RunChange(underline = overlay.style.underline != Toggle.ON))
+
+    fun style(change: RunChange) {
+        perform { style(change) }
+    }
+
+    fun align(align: Align) {
+        perform { align(align) }
+    }
+
+    fun undo() = history { undo() }
+
+    fun redo() = history { redo() }
+
+    private fun history(step: SlidesDeck.() -> Changes) {
+        val open = deck ?: return
+        try {
+            editor?.finishComposing()
+            val changes = open.step()
+            onChanges(changes)
+            follow(open, changes)
+        } catch (e: SlidesException) {
+            editor = null
+            report(e)
+        }
+        updateOverlay()
+    }
+
+    /** Goes to the text an undo or redo changed, as PowerPoint does. */
+    private fun follow(open: SlidesDeck, changes: Changes) {
+        val target = changes.caretTarget
+        val typing = editor
+        if (typing != null && (target == null || target == typing.target)) {
+            typing.reload(changes.caret)
+            return
+        }
+        if (target == null || typing == null) return
+        val index = slides.indexOfFirst { it.id == target.slide }
+        if (index < 0) return
+        goToSlide(index)
+        editor = SlideTextEditor(open, target, changes.caret ?: Position(0, 0), false, ::onChanges)
+    }
+
+    // Keys and the clipboard
+
+    /** A dead key waiting for the letter it goes on. */
+    private var accent = 0
+
+    override fun key(event: KeyEvent): Boolean {
+        if (event.action != KeyEvent.ACTION_DOWN) return false
+        if (editor == null) {
+            if (event.isCtrlPressed && event.keyCode in setOf(KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_Y)) return shortcut(event)
+            return when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> {
+                    goToSlide(currentSlide - 1)
+                    true
+                }
+                KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_PAGE_DOWN -> {
+                    goToSlide(currentSlide + 1)
+                    true
+                }
+                else -> false
+            }
+        }
+        return if (event.isCtrlPressed) shortcut(event) else typingKey(event)
+    }
+
+    private fun shortcut(event: KeyEvent): Boolean {
+        val shift = event.isShiftPressed
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_A -> perform { selectAll() }
+            KeyEvent.KEYCODE_C -> copy()
+            KeyEvent.KEYCODE_X -> cut()
+            KeyEvent.KEYCODE_V -> paste()
+            KeyEvent.KEYCODE_Z -> if (shift) redo() else undo()
+            KeyEvent.KEYCODE_Y -> redo()
+            KeyEvent.KEYCODE_B -> toggleBold()
+            KeyEvent.KEYCODE_I -> toggleItalic()
+            KeyEvent.KEYCODE_U -> toggleUnderline()
+            KeyEvent.KEYCODE_DPAD_LEFT -> perform { move(if (rightToLeft()) Movement.WordForward else Movement.WordBack, shift) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> perform { move(if (rightToLeft()) Movement.WordBack else Movement.WordForward, shift) }
+            KeyEvent.KEYCODE_DEL -> perform { backspace(word = true) }
+            KeyEvent.KEYCODE_FORWARD_DEL -> perform { backspace(word = true, forward = true) }
+            KeyEvent.KEYCODE_MOVE_HOME -> perform { setSelection(if (shift) state.anchor else 0, 0) }
+            KeyEvent.KEYCODE_MOVE_END -> perform {
+                setSelection(if (shift) state.anchor else state.text.length, state.text.length)
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    private fun typingKey(event: KeyEvent): Boolean {
+        val shift = event.isShiftPressed
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> perform { move(if (rightToLeft()) Movement.ClusterForward else Movement.ClusterBack, shift) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> perform { move(if (rightToLeft()) Movement.ClusterBack else Movement.ClusterForward, shift) }
+            KeyEvent.KEYCODE_DPAD_UP -> perform { move(Movement.LineUp(0.0), shift) }
+            KeyEvent.KEYCODE_DPAD_DOWN -> perform { move(Movement.LineDown(0.0), shift) }
+            KeyEvent.KEYCODE_MOVE_HOME -> perform { move(Movement.LineStart, shift) }
+            KeyEvent.KEYCODE_MOVE_END -> perform { move(Movement.LineEnd, shift) }
+            KeyEvent.KEYCODE_DEL -> perform { backspace(word = false) }
+            KeyEvent.KEYCODE_FORWARD_DEL -> perform { backspace(word = false, forward = true) }
+            KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER ->
+                perform { commitText(if (shift) LINE_BREAK.toString() else "\n", 1) }
+            KeyEvent.KEYCODE_TAB -> perform { commitText("\t", 1) }
+            KeyEvent.KEYCODE_ESCAPE -> endEditing()
+            else -> return character(event)
+        }
+        return true
+    }
+
+    private fun character(event: KeyEvent): Boolean {
+        var code = event.unicodeChar
+        if (code == 0) return false
+        if (code and KeyCharacterMap.COMBINING_ACCENT != 0) {
+            accent = code and KeyCharacterMap.COMBINING_ACCENT_MASK
+            return true
+        }
+        val kept = accent
+        accent = 0
+        var typed = ""
+        if (kept != 0) {
+            val joined = KeyCharacterMap.getDeadChar(kept, code)
+            if (joined == 0) typed = String(Character.toChars(kept)) else code = joined
+        }
+        typed += String(Character.toChars(code))
+        perform { commitText(typed, 1) }
+        return true
+    }
+
+    /** Whether the paragraph at the caret reads right to left, by its first letter that says. */
+    private fun SlideTextEditor.rightToLeft(): Boolean {
+        val paragraph = state.paragraphs[state.position(state.focus).paragraph]
+        for (letter in paragraph) {
+            when (Character.getDirectionality(letter)) {
+                Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
+            }
+        }
+        return false
+    }
+
+    private fun clipboard() = getApplication<Application>().getSystemService(ClipboardManager::class.java)
+
+    override fun copy() {
+        val selected = editor?.state?.takeUnless { it.collapsed }?.selected ?: return
+        val text = selected.replace(LINE_BREAK, '\n')
+        clipboard().setPrimaryClip(ClipData.newPlainText(fileName, text))
+    }
+
+    override fun cut() {
+        if (editor?.state?.collapsed != false) return
+        copy()
+        perform { deleteSelection() }
+    }
+
+    override fun paste() {
+        val clip = clipboard().primaryClip?.takeIf { it.itemCount > 0 } ?: return
+        val text = clip.getItemAt(0).coerceToText(getApplication())?.toString().orEmpty()
+        if (text.isEmpty()) return
+        perform { commitText(text, 1) }
+    }
+
+    // Saving
+
+    fun save(onResult: (Boolean, UiText?) -> Unit) {
+        val open = deck
+        val copy = session
+        if (open == null || copy == null) {
+            onResult(false, uiText(R.string.save_nothing))
+            return
+        }
+        if (!perform { finishComposing() } && editor != null) {
+            onResult(false, message)
+            return
+        }
+        write(open, null, emptyList(), onResult) {
+            copy.writeBack()
+        }
+    }
+
+    fun exportTo(target: Uri, onResult: (Boolean, UiText?) -> Unit) {
+        // Saving as the file that is open is saving, with its check for changes by others.
+        if (target == uri) {
+            save(onResult)
+            return
+        }
+        val open = deck
+        val copy = session
+        if (open == null || copy == null) {
+            onResult(false, uiText(R.string.save_nothing))
+            return
+        }
+        perform { finishComposing() }
+        val file = copy.copyFile()
+        write(open, file, emptyList(), onResult) {
+            copy.writeCopy(file, ContentDocumentTarget.forUri(getApplication(), target))
+        }
+    }
+
+    /**
+     * Has the engine write the deck, to its working copy or to [to], and [deliver]s it. What the engine asks first
+     * becomes a question for the user.
+     */
+    private fun write(
+        open: SlidesDeck,
+        to: File?,
+        accepted: List<String>,
+        onResult: (Boolean, UiText?) -> Unit,
+        deliver: () -> Unit,
+    ) {
+        viewModelScope.launch {
+            saving++
+            val result = try {
+                // A save begun is finished, even when the screen is left while it runs.
+                withContext(NonCancellable + io) {
+                    runCatching {
+                        val outcome = open.save(to?.path, copy = to != null, replace = to != null, accepted = accepted)
+                        if (outcome.saved) deliver()
+                        outcome
+                    }
+                }
+            } finally {
+                saving--
+                if (cleared && saving == 0) close(open, session)
+            }
+            result.onSuccess { outcome ->
+                if (!outcome.saved) {
+                    saveQuestion = SaveQuestion(outcome.asks) { agreed ->
+                        saveQuestion = null
+                        if (agreed) write(open, to, outcome.asks, onResult, deliver) else onResult(false, null)
+                    }
+                    return@launch
+                }
+                if (to == null) dirty = false
+                message = null
+                onResult(true, null)
+            }.onFailure {
+                if (session?.unwritten == true) dirty = true
+                onResult(false, it.uiReasonOrNull())
+            }
+        }
+    }
+
+    override fun onCleared() {
+        getApplication<Application>().unregisterComponentCallbacks(memoryCallbacks)
+        cancelPainting()
+        cleared = true
+        val open = deck
+        // A save still running closes the deck when it is done.
+        if (saving == 0 && open != null) close(open, session)
+        places.close()
+        pictures.clear()
+    }
+
+    private fun close(open: SlidesDeck, copy: SlideSession?) {
+        try {
+            open.close()
+        } catch (e: SlidesException) {
+            report(e)
+        }
+        copy?.close()
+    }
+}

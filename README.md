@@ -72,7 +72,8 @@ To correct a translation, or to review your language, open an issue with the [Tr
 ## Tech stack
 
 - **Language:** Kotlin + Jetpack Compose
-- **Office formats:** Apache POI (xlsx, docx, pptx) + OpenCSV
+- **Office formats:** Apache POI (xlsx, docx) + OpenCSV
+- **Presentations:** drawn and edited by kernkraft's slides engine through the native bridge
 - **Markdown:** rendered by kernkraft through the native bridge (CommonMark with the GitHub extensions); the preview bundles KaTeX (maths), Mermaid (diagrams) and highlight.js (code), all running offline
 - **Code colours and syntax errors:** kernkraft, through the native bridge: tree-sitter grammars, bat's colour rules and ports of CodeMirror's modes; files over 200 000 characters stay uncoloured
 - **Markdown preview:** [KaTeX](https://katex.org/) (MIT), [Mermaid](https://mermaid.js.org/) (MIT),

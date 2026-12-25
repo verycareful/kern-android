@@ -1,4 +1,4 @@
-package dev.kern.editors.pdf
+package dev.kern.shared.io
 
 import android.content.Context
 import android.net.Uri
@@ -14,7 +14,7 @@ import java.io.OutputStream
 import java.security.DigestInputStream
 import java.security.MessageDigest
 
-/** The document a PDF was opened from: where its bytes are read and where saves are written. */
+/** The document a file was opened from: where its bytes are read and where saves are written. */
 interface DocumentTarget {
     fun openRead(): InputStream
 

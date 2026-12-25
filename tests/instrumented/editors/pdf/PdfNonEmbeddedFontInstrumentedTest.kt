@@ -4,6 +4,7 @@ import android.graphics.Color
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kern.pdfbridge.PdfLeftOut
+import dev.kern.shared.io.FileDocumentTarget
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals

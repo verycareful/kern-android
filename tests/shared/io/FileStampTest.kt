@@ -1,4 +1,4 @@
-package dev.kern.editors.pdf
+package dev.kern.shared.io
 
 import java.io.ByteArrayInputStream
 import org.junit.Assert.assertEquals

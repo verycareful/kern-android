@@ -5,25 +5,15 @@ import dev.kern.i18n.UiText
 import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiText
 import dev.kern.pdfbridge.KernkraftPdf
+import dev.kern.shared.io.SystemFontFiles
 import java.io.File
 import java.io.IOException
 
 /**
- * The font files of the system, handed to the engine once for the whole process so that text it sets in a
- * face of its own (an edit of text whose font cannot show the new letters) has faces to choose from.
- * The engine reads family, style and weight from the files; this only finds them.
+ * The system's font files ([SystemFontFiles]), handed to the PDF engine once for the whole process so that text it
+ * sets in a face of its own (an edit of text whose font cannot show the new letters) has faces to choose from.
  */
 internal object SystemFonts {
-
-    private val FOLDERS = listOf("/system/fonts", "/system_ext/fonts", "/product/fonts", "/vendor/fonts")
-    private val EXTENSIONS = setOf("ttf", "otf", "ttc")
-
-    /** The font files directly inside [folders], sorted so the engine is given them in a fixed order. */
-    fun filesIn(folders: List<File>): List<String> =
-        folders.flatMap { folder -> folder.listFiles().orEmpty().toList() }
-            .filter { it.isFile && it.extension.lowercase() in EXTENSIONS }
-            .map { it.path }
-            .sorted()
 
     private var registered = false
 
@@ -33,10 +23,10 @@ internal object SystemFonts {
      * fonts, so a failure is for the caller to tell the user about when they change text, not to stop a file opening.
      */
     @Synchronized
-    fun register(folders: List<File> = FOLDERS.map(::File)): UiText? {
+    fun register(folders: List<File> = SystemFontFiles.FOLDERS): UiText? {
         if (registered) return null
         return try {
-            KernkraftPdf.setSystemFonts(filesIn(folders))
+            KernkraftPdf.setSystemFonts(SystemFontFiles.filesIn(folders))
             registered = true
             null
         } catch (e: IOException) {

@@ -13,7 +13,7 @@ import dev.kern.editors.csv.CsvEditorScreen
 import dev.kern.editors.epub.EpubEditorScreen
 import dev.kern.editors.excel.ExcelEditorScreen
 import dev.kern.editors.pdf.PdfEditorScreen
-import dev.kern.editors.pptx.PptEditorScreen
+import dev.kern.editors.pptx.SlidesEditorScreen
 import dev.kern.editors.text.TextEditorScreen
 import dev.kern.editors.word.WordEditorScreen
 import dev.kern.settings.LanguageScreen
@@ -83,7 +83,7 @@ fun KernNavHost(
         editorDestination(Destinations.CSV) { CsvEditorScreen(filePath = it) }
         editorDestination(Destinations.EXCEL) { ExcelEditorScreen(filePath = it) }
         editorDestination(Destinations.WORD) { WordEditorScreen(filePath = it) }
-        editorDestination(Destinations.POWERPOINT) { PptEditorScreen(filePath = it) }
+        editorDestination(Destinations.POWERPOINT) { SlidesEditorScreen(filePath = it) }
         editorDestination(Destinations.PDF) {
             PdfEditorScreen(
                 filePath = it,

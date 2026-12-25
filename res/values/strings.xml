@@ -1170,6 +1170,48 @@
     <string name="ppt_unsupported_shape">Shape: %1$s</string>
     <!-- Accessibility description of a picture on a slide that has no name. -->
     <string name="ppt_slide_image">Slide Image</string>
+    <!-- Error shown instead of a presentation when the app was built without the native library that draws slides. -->
+    <string name="slides_engine_missing">The slide engine is not included in this build.</string>
+    <!-- Error when the engine refuses something without saying why. -->
+    <string name="slides_failed">That could not be done.</string>
+    <!-- Notice under the top bar of a presentation that cannot be edited. -->
+    <string name="slides_read_only">This presentation is read only.</string>
+    <!-- Shown instead of the slide when a presentation holds no slides. -->
+    <string name="slides_no_slides">This presentation has no slides.</string>
+    <!-- Notice: slides are drawn without the graphics chip, which is slower, and why. -->
+    <string name="slides_cpu_no_gpu">Drawing slides without the graphics chip, which is slower: it could not be used.</string>
+    <string name="slides_cpu_software">Drawing slides without the graphics chip, which is slower: its driver is software only.</string>
+    <string name="slides_cpu_after_crash">Drawing slides without the graphics chip, which is slower: drawing on it stopped Kern last time.</string>
+    <string name="slides_cpu_lost">Drawing slides without the graphics chip, which is slower: it stopped working.</string>
+    <!-- Button on that notice. GPU is the graphics chip. -->
+    <string name="slides_try_gpu">Try the GPU Again</string>
+    <!-- Notice: parts of the presentation look different from how PowerPoint shows them. -->
+    <plurals name="slides_differences">
+        <item quantity="one">%1$d thing differs from PowerPoint</item>
+        <item quantity="other">%1$d things differ from PowerPoint</item>
+    </plurals>
+    <!-- Button on that notice: opens the list. -->
+    <string name="slides_show">Show</string>
+    <!-- Title of that list. -->
+    <string name="slides_differences_title">Differences from PowerPoint</string>
+    <!-- A row of that list: a font that is not on this device, and the font used instead. -->
+    <string name="slides_font_replaced">%1$s is replaced by %2$s</string>
+    <!-- A row of that list: the slide number, then what is different. -->
+    <string name="slides_problem_on_slide">Slide %1$d: %2$s</string>
+    <!-- Accessibility label of a slide in the list of slides. -->
+    <string name="slides_slide_number">Slide %1$d</string>
+    <!-- Accessibility label of a slide that is hidden in the presentation. The argument is "Slide 3". -->
+    <string name="slides_hidden_slide">%1$s, hidden</string>
+    <!-- Title of the question asked before a save that loses something. -->
+    <string name="slides_save_title">Save Changes?</string>
+    <string name="slides_save_signature">Saving removes the digital signature of this presentation.</string>
+    <string name="slides_save_macros">Saving as this type removes the macros.</string>
+    <!-- Error: a save was refused because another app changed the file after Kern opened it. -->
+    <string name="slides_changed_outside">Another app changed this file after it was opened, so it was not overwritten. Use Save As to keep your changes.</string>
+    <!-- Error: what was written to the file does not read back the same. -->
+    <string name="slides_write_differs">The file did not come back as written. Your changes are kept; use Save As.</string>
+    <!-- Error: the working copy of the presentation could not be made. -->
+    <string name="slides_folder_failed">A working copy of the presentation could not be made.</string>
 
     <!-- ===== Text and Markdown editor ===== -->
     <!-- Switch between editing the source and the preview. Short. -->

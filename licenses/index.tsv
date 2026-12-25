@@ -10,11 +10,18 @@ preview/Mermaid-MIT.txt	Mermaid	Diagrams in the Markdown preview (12.2.0)	MIT	ht
 preview/Mermaid-bundle-NOTICES.txt	Mermaid bundle	Every package inside the Mermaid build, each with its licence	Various (see text)	https://github.com/mermaid-js/mermaid
 common/GPL-3.0-or-later.txt	elkjs	ELK diagram layout inside the Mermaid build (0.12.1), used under GPL-3.0-or-later; also offered under EPL-2.0	GPL-3.0-or-later	https://github.com/kieler/elkjs
 preview/highlight.js-BSD-3-Clause.txt	highlight.js	Code colouring in the Markdown preview (11.12.0)	BSD-3-Clause	https://highlightjs.org
-common/AGPL-3.0-or-later.txt	kernkraft	Native engine for PDF, Markdown, code colours and syntax checks (libkernkraft_jni.so, built from 0.3.0.0)	AGPL-3.0-or-later	https://github.com/verycareful/kernkraft
-kernkraft/NOTICE.txt	kernkraft bundled material	Data inside the native engine: Unicode tables, gemoji shortcodes, FOGRA39L CMYK profile, TeX glyph names, Adobe Glyph List, core font metrics, code grammars and colour rules	Various (see text)	https://github.com/verycareful/kernkraft
+common/AGPL-3.0-or-later.txt	kernkraft	Native engine for PDF, Markdown, slides, code colours and syntax checks (libkernkraft_jni.so, built from 0.3.1.0.94)	AGPL-3.0-or-later	https://github.com/verycareful/kernkraft
+kernkraft/NOTICE.txt	kernkraft bundled material	Data inside the native engine: Unicode tables, gemoji shortcodes, FOGRA39L CMYK profile, TeX glyph names, Adobe Glyph List, core font metrics, code grammars and colour rules, preset shapes	Various (see text)	https://github.com/verycareful/kernkraft
 kernkraft/crates-NOTICES.txt	kernkraft crates	Every Rust crate linked into the native engine, each with its licence	Various (see text)	https://github.com/verycareful/kernkraft
 kernkraft/two-face-acknowledgements.txt	bat's syntax and theme definitions	Colour rules for code inside the native engine, through two-face	Various (see text)	https://codeberg.org/CosmicHarper/two-face
 kernkraft/codemirror-legacy-modes-MIT.txt	CodeMirror legacy modes	Ported into the native engine's code colours	MIT	https://github.com/codemirror/legacy-modes
 kernkraft/codemirror-language-data-MIT.txt	CodeMirror language data	File names, extensions and MIME types the native engine uses to name a file's language	MIT	https://github.com/codemirror/language-data
 kernkraft/tree-sitter-grammars-MIT.txt	tree-sitter grammars	Licence texts of seven code grammars inside the native engine (C++, HTML, Java, Kotlin, Lua, Ruby, TypeScript)	MIT	https://github.com/tree-sitter
+kernkraft/skia-archive.txt	Skia	Drawing inside the native engine, with FreeType, libpng, libjpeg-turbo, Expat, zlib, Wuffs and others	Various (see text)	https://skia.org
+kernkraft/Carlito-OFL.txt	Carlito	Typeface inside the native engine, stands in for Calibri (1.104)	OFL-1.1	https://github.com/googlefonts/carlito
+kernkraft/Caladea-LICENSE.txt	Caladea	Typeface inside the native engine, stands in for Cambria (1.002)	Apache-2.0	https://github.com/huertatipografica/Caladea
+kernkraft/Liberation-OFL.txt	Liberation Sans, Serif and Mono	Typefaces inside the native engine, stand in for Arial, Times New Roman and Courier New (2.1.5)	OFL-1.1	https://github.com/liberationfonts/liberation-fonts
+kernkraft/README_en_US.txt	English (US) dictionary	Spelling words inside the native engine, from SCOWL (2020.12.07)	SCOWL (see text)	http://wordlist.sourceforge.net
+kernkraft/README_en_GB.txt	English (UK) dictionary	Spelling words inside the native engine	LGPL-3.0	https://github.com/LibreOffice/dictionaries
+kernkraft/LGPL-3.0.txt	GNU LGPL	The licence of the English (UK) dictionary, which adds to the GNU GPL	LGPL-3.0	https://www.gnu.org/licenses/lgpl-3.0.html
 common/AGPL-3.0-or-later.txt	Blank documents	The empty Word and Excel files a new file starts as, written with Apache POI	AGPL-3.0-or-later	https://github.com/verycareful/kern-android

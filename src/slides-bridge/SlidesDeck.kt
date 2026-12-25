@@ -1,0 +1,239 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.slidesbridge
+
+import java.io.Closeable
+import java.io.IOException
+import java.nio.ByteBuffer
+
+/** The names the engine gives its refusals and its reasons for painting without the GPU. */
+object EngineNames {
+    const val OUTDATED = "Outdated"
+    const val CANCELLED = "Cancelled"
+    const val BAD_POSITION = "BadPosition"
+    const val NO_TEXT = "NoText"
+    const val UNREADABLE = "Unreadable"
+    const val AFTER_CRASH = "AfterCrash"
+    const val SOFTWARE_GPU = "SoftwareGpu"
+    const val LOST = "Lost"
+}
+
+/**
+ * A failure the engine answered with. [kind] is its error name, such as `Outdated`, `NoText` or `Cancelled`, and the
+ * message says in words what happened.
+ */
+class SlidesException(val kind: String, message: String) : IOException(message)
+
+/** What draws the slides: the graphics chip, or the processor and why. */
+data class Backend(
+    val gpu: Boolean,
+    val api: String? = null,
+    val chip: String? = null,
+    /** `NoGpu`, `SoftwareGpu`, `AfterCrash` or `Lost`, when [gpu] is false. */
+    val reason: String? = null,
+    val detail: String? = null,
+)
+
+data class SlideRef(val id: Int, val name: String, val hidden: Boolean)
+
+/** Something in the file Kern does not draw as PowerPoint would, on [slide] or in the whole deck. */
+data class Problem(val slide: Int?, val what: String)
+
+data class ReplacedFont(val family: String, val by: String)
+
+/** A rectangle in slide points. */
+data class Box(val x: Float, val y: Float, val width: Float, val height: Float)
+
+enum class LayerOrigin { BACKGROUND, MASTER, LAYOUT, SLIDE }
+
+/** One object of a slide as a picture of its own: where it stands, how it is turned and which drawing of it is current. */
+data class LayerInfo(
+    val id: Long,
+    val origin: LayerOrigin,
+    /** The object's id on its slide, layout or master. */
+    val shape: Int,
+    val revision: Long,
+    /** The object's own box, which it is turned and mirrored about. */
+    val rect: Box,
+    /** What it draws, effects included, before turning. */
+    val bounds: Box,
+    val rotation: Float,
+    val flipHorizontal: Boolean,
+    val flipVertical: Boolean,
+    val kind: String,
+    val name: String,
+    val alt: String,
+)
+
+data class SlideLayers(
+    val background: LayerInfo?,
+    /** Bottom first. */
+    val layers: List<LayerInfo>,
+    val replacedFonts: List<ReplacedFont>,
+    val problems: List<Problem>,
+)
+
+data class DeckOpened(
+    val slides: List<SlideRef>,
+    /** The slide size in points. */
+    val width: Float,
+    val height: Float,
+    val readOnly: Boolean,
+    val replacedFonts: List<ReplacedFont>,
+    val problems: List<Problem>,
+    val backend: Backend,
+)
+
+/** A text body: a shape, or a cell of a table. */
+data class Target(val slide: Int, val shape: Int, val cell: Pair<Int, Int>? = null)
+
+/** A place in a text body: a paragraph and an offset in UTF-16 units. */
+data class Position(val paragraph: Int, val offset: Int)
+
+/** The caret as a segment, in slide points before the object is turned. */
+data class Caret(
+    val layer: Long,
+    val topX: Float,
+    val topY: Float,
+    val bottomX: Float,
+    val bottomY: Float,
+    /** The column kept while moving up and down. */
+    val column: Double,
+)
+
+/** A box of a selection: four corners, x then y, before the object is turned. */
+class Quad(val corners: FloatArray)
+
+data class Hit(val target: Target, val at: Position, val upstream: Boolean)
+
+data class LayerRevision(val slide: Int, val layer: Long, val revision: Long)
+
+/** What a change, an undo or a redo did. */
+data class Changes(
+    /** Slides to fetch again whole. */
+    val redrawn: List<Int>,
+    val layers: List<LayerRevision>,
+    val caretTarget: Target?,
+    val caret: Position?,
+    /** The list of slides, where it now reads differently. */
+    val slides: List<SlideRef>?,
+    val modified: Boolean,
+    val canUndo: Boolean,
+    val canRedo: Boolean,
+)
+
+data class Composed(val from: Position, val to: Position, val changes: Changes)
+
+enum class Toggle { OFF, ON, MIXED }
+
+enum class Align(val wire: String) { LEFT("left"), CENTER("center"), RIGHT("right"), JUSTIFY("justify"), DISTRIBUTED("distributed") }
+
+/** The look of the selected text; at a caret, of the text typing there takes. */
+data class TextStyle(
+    val bold: Toggle = Toggle.OFF,
+    val italic: Toggle = Toggle.OFF,
+    val underline: Toggle = Toggle.OFF,
+    /** In points; null where it differs. */
+    val size: Float? = null,
+    val align: Align? = null,
+)
+
+/** A change to the look of text; a null leaves that part as it is. */
+data class RunChange(
+    val bold: Boolean? = null,
+    val italic: Boolean? = null,
+    val underline: Boolean? = null,
+    val size: Float? = null,
+    /** `RRGGBB`. */
+    val colour: String? = null,
+) {
+    /** This change with [later] made on top of it. */
+    fun then(later: RunChange) = RunChange(
+        bold = later.bold ?: bold,
+        italic = later.italic ?: italic,
+        underline = later.underline ?: underline,
+        size = later.size ?: size,
+        colour = later.colour ?: colour,
+    )
+}
+
+sealed interface Movement {
+    data object ClusterBack : Movement
+    data object ClusterForward : Movement
+    data object WordBack : Movement
+    data object WordForward : Movement
+    data object LineStart : Movement
+    data object LineEnd : Movement
+    data class LineUp(val column: Double) : Movement
+    data class LineDown(val column: Double) : Movement
+}
+
+/** A painted picture in the caller's buffer: its size, and where it goes in pixels of the slide at the asked scale. */
+data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
+
+/** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
+data class SaveOutcome(val saved: Boolean, val asks: List<String>)
+
+/** One open deck. Every call may throw [SlidesException]; the engine takes calls from any thread. */
+interface SlidesDeck : Closeable {
+    val opened: DeckOpened
+
+    fun slide(slide: Int): SlideLayers
+
+    /**
+     * Paints the layer at [scale] pixels to the point into [buffer], a direct buffer of at least
+     * `4 * (ceil(w * scale) + 1) * (ceil(h * scale) + 1)` bytes for the `w` by `h` of the layer's bounds, or of
+     * [area] when one is given. [job] names the request for [cancel].
+     */
+    fun render(slide: Int, layer: Long, revision: Long, scale: Double, area: Box?, job: Long, buffer: ByteBuffer): Picture
+
+    /** The whole slide, [width] pixels wide. */
+    fun thumbnail(slide: Int, width: Int, job: Long, buffer: ByteBuffer): Picture
+
+    fun cancel(job: Long)
+
+    fun tryGpuAgain(): Backend
+
+    fun paragraphs(target: Target): List<String>
+
+    /** The place in the body nearest a point of its layer. */
+    fun hit(target: Target, x: Float, y: Float): Hit
+
+    /** The body and place nearest a point among the bodies of a layer: a table's cells or a group's shapes. */
+    fun hitLayer(slide: Int, layer: Long, x: Float, y: Float): Hit
+
+    fun caret(target: Target, at: Position, upstream: Boolean): Caret
+
+    fun selection(target: Target, from: Position, to: Position): List<Quad>
+
+    /** Where the caret goes from [at], and whether it keeps to the text before the place. */
+    fun move(target: Target, at: Position, upstream: Boolean, movement: Movement): Pair<Position, Boolean>
+
+    fun style(target: Target, from: Position, to: Position): TextStyle
+
+    /** An input method's text over the range; what it now composes is in the answer. */
+    fun compose(target: Target, from: Position, to: Position, text: String): Composed
+
+    /** Ends composing: what is composed stays. */
+    fun commit()
+
+    /** Types [text] over the range; `\n` ends a paragraph and U+000B breaks a line. */
+    fun insertText(target: Target, from: Position, to: Position, text: String): Changes
+
+    fun deleteText(target: Target, from: Position, to: Position): Changes
+
+    fun setRunStyle(target: Target, from: Position, to: Position, change: RunChange): Changes
+
+    fun setAlignment(target: Target, from: Position, to: Position, align: Align): Changes
+
+    fun undo(): Changes
+
+    fun redo(): Changes
+
+    /**
+     * Writes the deck to its own file, to [path], or, with [copy], to a copy at [path] while staying with its own file.
+     * A file already at [path] is kept unless [replace].
+     */
+    fun save(path: String?, copy: Boolean, replace: Boolean, accepted: List<String>): SaveOutcome
+}

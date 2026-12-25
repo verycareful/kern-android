@@ -15,7 +15,7 @@ inputs:
     description: >
       kernkraft to build from: a release tag, or the full 40-character hash
       of a commit (a development commit before the release it belongs to).
-    default: 0.3.0.0
+    default: f05e9a9c07a28418658ab5f85bcc506a65033f44
   abis:
     description: Space-separated cargo-ndk ABIs to build.
     default: arm64-v8a armeabi-v7a x86_64
@@ -109,6 +109,25 @@ runs:
           cp "$src/LICENSES/$text" "$GITHUB_WORKSPACE/licenses/preview/"
         done
         ls "$dest"
+
+    # The slides engine links a compiled Skia. kernkraft's script downloads
+    # the archive of each target and refuses one that does not match its pin.
+    - name: Fetch the pinned Skia archives
+      if: inputs.native == 'true'
+      shell: bash
+      env:
+        ABIS: ${{ inputs.abis }}
+      run: |
+        read -ra abis <<< "$ABIS"
+        targets=()
+        for abi in "${abis[@]}"; do
+          case "$abi" in
+            arm64-v8a) targets+=(aarch64-linux-android) ;;
+            armeabi-v7a) targets+=(armv7-linux-androideabi) ;;
+            x86_64) targets+=(x86_64-linux-android) ;;
+          esac
+        done
+        kernkraft/scripts/fetch-skia.sh "${targets[@]}" >> "$GITHUB_ENV"
 
     - name: Build libkernkraft_jni.so for each ABI
       if: inputs.native == 'true'

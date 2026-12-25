@@ -13,13 +13,14 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | CSV editor | `src/editors/csv/` | OpenCSV-backed table editor |
 | Excel editor | `src/editors/excel/` | Apache POI xlsx |
 | Word editor | `src/editors/word/` | Apache POI docx |
-| PowerPoint editor | `src/editors/pptx/` | Apache POI pptx |
+| PowerPoint editor | `src/editors/pptx/` | slides drawn and edited by kernkraft |
 | PDF editor | `src/editors/pdf/` | Compose PDF viewer and editor: pages, annotations, text |
 | EPUB reader | `src/editors/epub/` | jsoup-backed chapter text editing |
 | Text and Markdown editor | `src/editors/text/` | Raw source editor for Markdown, plain text and code; Markdown toolbar, colours, line numbers and syntax errors |
 | Markdown preview | `src/editors/markdown/` | the offline WebView preview of kernkraft's page |
 | PDF bridge | `src/pdf-bridge/` | JNI bridge to the kernkraft PDF engine |
 | Markdown bridge | `src/markdown-bridge/` | JNI bridge to kernkraft's Markdown, code colours and syntax checks |
+| Slides bridge | `src/slides-bridge/` | JNI bridge to kernkraft's slides engine |
 | Languages | `src/i18n/` | Language registry, the app language, `UiText`, capitals and relative times |
 | Settings | `src/settings/` | Settings screen, language screen and its first-launch question, open source notices |
 | Shared | `src/shared/` | Compose theme, common components, file utilities |
@@ -111,7 +112,7 @@ Settings > Notices shows the licence of everything in the app. A build task (`ge
 
 | Library | Purpose | License |
 |---------|---------|---------|
-| Apache POI | xlsx, docx, pptx | Apache 2.0 |
+| Apache POI | xlsx, docx | Apache 2.0 |
 | OpenCSV | CSV parsing | Apache 2.0 |
 | jsoup | EPUB XHTML | MIT |
 | KaTeX (bundled asset) | Maths in the Markdown preview | MIT |

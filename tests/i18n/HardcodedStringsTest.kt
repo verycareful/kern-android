@@ -232,6 +232,9 @@ class HardcodedStringsTest {
             "src/editors/text/SourceTextBox.kt|ViewConstructor" to "lint suppression name",
             "src/editors/text/SourceTextBox.kt|ClickableViewAccessibility" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|/android_asset/preview/" to "asset path",
+            "src/editors/pptx/SlidesEditorScreen.kt|DEPRECATION" to "lint suppression name",
+            "src/editors/pptx/SlidesEditorViewModel.kt|DEPRECATION" to "lint suppression name",
+            "src/editors/pptx/SlidesEditorViewModel.kt|OVERRIDE_DEPRECATION" to "lint suppression name",
             "*|PDF" to "name of a file format",
             "*|DOC" to "file type badge",
             "*|PPT" to "file type badge",
@@ -276,9 +279,10 @@ class HardcodedStringsTest {
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",
             "src/editors/markdown/MarkdownPage.kt" to "HTML and CSS of the preview page",
             "src/editors/text/MarkdownFormatting.kt" to "Markdown syntax and the placeholder text written into the document",
-            "src/editors/pdf/SystemFonts.kt" to "system font folders",
+            "src/shared/io/SystemFontFiles.kt" to "system font folders",
             "src/shared/ui/EditorScaffold.kt" to "unused design stub, shown only in its preview",
             "src/settings/Notices.kt" to "regular expressions",
+            "src/slides-bridge/SlidesDeck.kt" to "the engine's names for its refusals and painting reasons",
         )
     }
 }

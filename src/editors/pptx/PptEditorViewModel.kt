@@ -45,6 +45,9 @@ private const val MinShapeSize = 20f
 /** At least this much of a moved shape stays on the slide, so it can be grabbed again. */
 private const val MinShapeVisible = 24f
 
+/** Where a decoration goes when the file declares no geometry for it, in slide points. */
+private val FallbackDecorationBounds = PptDocument.ShapeBounds(80f, 80f, 400f, 240f)
+
 private fun decorationStates(slide: PptDocument.SlideModel): List<PptEditorViewModel.DecorationState> =
     slide.decorations.map { PptEditorViewModel.DecorationState(it, it.bounds ?: FallbackDecorationBounds) }
 

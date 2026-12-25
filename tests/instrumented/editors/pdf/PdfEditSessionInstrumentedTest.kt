@@ -6,6 +6,8 @@ import dev.kern.R
 import dev.kern.i18n.uiText
 import dev.kern.i18n.uiVerbatim
 import dev.kern.pdfbridge.PdfOp
+import dev.kern.shared.io.DocumentTarget
+import dev.kern.shared.io.FileDocumentTarget
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream

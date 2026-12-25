@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 54
-        versionName = "0.3.0.0.11"
+        versionName = "0.3.0.0.12"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -76,7 +76,7 @@ android {
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
-    sourceSets["test"].java.srcDirs("tests/browser", "tests/editors", "tests/i18n", "tests/markdown-bridge", "tests/pdf-bridge", "tests/settings", "tests/shared")
+    sourceSets["test"].java.srcDirs("tests/browser", "tests/editors", "tests/i18n", "tests/markdown-bridge", "tests/pdf-bridge", "tests/settings", "tests/slides-bridge", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
     sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets", "sample-files")
     sourceSets["androidTest"].res.srcDirs("tests/instrumented/res")

@@ -1,0 +1,144 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.editors.pptx
+
+import android.net.Uri
+import android.view.inputmethod.EditorInfo
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import dev.kern.R
+import dev.kern.shared.theme.KernTheme
+import java.io.File
+import kotlin.math.min
+import kotlinx.coroutines.Dispatchers
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+/** The presentation screen: slides in the bottom row, tools above them, and tapping text to type. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w400dp-h900dp")
+class SlidesEditorScreenTest {
+
+    private val temp = TemporaryFolder()
+
+    @get:Rule(order = 0)
+    val files = temp
+
+    @get:Rule(order = 1)
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val app get() = RuntimeEnvironment.getApplication()
+    private lateinit var vm: SlidesEditorViewModel
+    private lateinit var deck: FakeSlidesDeck
+
+    @Before
+    fun show() {
+        val document = temp.newFile("talk.pptx")
+        vm = SlidesEditorViewModel(
+            app,
+            { file: File -> FakeSlidesDeck(file, listOf("Hello world", "Second")).also { deck = it } },
+            Dispatchers.Unconfined,
+            Dispatchers.Unconfined,
+        )
+        compose.setContent { KernTheme { SlidesEditorScreen(Uri.fromFile(document).toString(), vm) } }
+        compose.waitForIdle()
+    }
+
+    private fun label(id: Int) = app.getString(id)
+
+    /** Where the slide point is in the canvas. */
+    private fun slidePoint(x: Float, y: Float): Offset {
+        val canvas = compose.onNodeWithTag(SLIDE_CANVAS_TAG).fetchSemanticsNode()
+        val padding = with(compose.density) { 16.dp.toPx() }
+        val width = canvas.size.width.toFloat()
+        val height = canvas.size.height.toFloat()
+        val fit = min((width - 2 * padding) / 960f, (height - 2 * padding) / 540f)
+        return Offset(width / 2 - 480f * fit + x * fit, height / 2 - 270f * fit + y * fit)
+    }
+
+    private fun tapText(offset: Int) {
+        val at = slidePoint(TEXT_BOX.x + offset * CHAR_WIDTH, TEXT_BOX.y + LINE_HEIGHT / 2)
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { click(at) }
+        compose.waitForIdle()
+    }
+
+    private fun androidx.compose.ui.test.TouchInjectionScope.click(at: Offset) {
+        down(at)
+        up()
+    }
+
+    @Test
+    fun the_counter_and_tools_stand_at_the_bottom_and_text_tools_wait_for_text() {
+        compose.onNodeWithText("1 / 2").assertIsDisplayed()
+        compose.onNodeWithContentDescription(label(R.string.ppt_all_slides)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(label(R.string.fmt_bold)).assertIsNotEnabled()
+        compose.onNodeWithContentDescription(label(R.string.common_undo)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun a_tap_in_text_puts_the_caret_there_and_the_keyboard_types_into_it() {
+        tapText(5)
+        assertNotNull(vm.editor)
+        assertEquals(5, vm.editor!!.state.focus)
+        compose.onNodeWithContentDescription(label(R.string.fmt_bold)).assertIsEnabled()
+        val view = SlideInputView(app).apply { input = vm }
+        val connection = view.onCreateInputConnection(EditorInfo())!!
+        compose.runOnIdle { connection.commitText(",", 1) }
+        compose.waitForIdle()
+        assertEquals("Hello, world", deck.text())
+        compose.onNodeWithContentDescription(label(R.string.common_undo)).assertIsEnabled()
+    }
+
+    @Test
+    fun a_tap_off_the_slide_text_keeps_the_bars_and_ends_typing() {
+        tapText(5)
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { click(slidePoint(20f, 20f)) }
+        compose.waitForIdle()
+        assertNull(vm.editor)
+        compose.onNodeWithText("1 / 2").assertIsDisplayed()
+    }
+
+    @Test
+    fun a_long_press_selects_a_word() {
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput {
+            longClick(slidePoint(TEXT_BOX.x + 8 * CHAR_WIDTH, TEXT_BOX.y + 5f))
+        }
+        compose.waitForIdle()
+        assertEquals("world", vm.editor?.state?.selected)
+    }
+
+    @Test
+    fun all_slides_goes_to_the_one_picked() {
+        compose.onNodeWithContentDescription(label(R.string.ppt_all_slides)).performClick()
+        compose.waitForIdle()
+        // Under Robolectric a touch does not reach a bottom sheet's window, so the row is pressed by its action.
+        compose.onNodeWithContentDescription(app.getString(R.string.slides_slide_number, 2))
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(1, vm.currentSlide)
+        compose.onNodeWithText("2 / 2").assertIsDisplayed()
+    }
+}

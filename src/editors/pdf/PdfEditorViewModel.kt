@@ -31,6 +31,7 @@ import dev.kern.pdfbridge.PdfTextBlock
 import dev.kern.shared.find.FindMessage
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
+import dev.kern.shared.io.ContentDocumentTarget
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.ui.ExternalLinks
