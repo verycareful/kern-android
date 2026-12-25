@@ -45,6 +45,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -120,6 +121,7 @@ private const val PULL_INDICATOR_MIN_MS = 300L
  *
  * @param onOpenDocument invoked with the resolved format and an encoded URI string.
  * @param onOpenSettings opens the Settings screen (from the header cog).
+ * @param oldOfficeRefused "Open with" brought a .doc, .xls or .ppt file, which is said once.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -127,6 +129,7 @@ fun FileBrowserScreen(
     onOpenDocument: (format: DocumentFormat, filePath: String) -> Unit,
     modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {},
+    oldOfficeRefused: Boolean = false,
     vm: FileBrowserViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -183,14 +186,26 @@ fun FileBrowserScreen(
     }
 
     val unsupportedText = stringResource(R.string.browser_unsupported_type)
+    val oldOfficeText = stringResource(R.string.open_old_office)
+    var sayOldOffice by rememberSaveable { mutableStateOf(oldOfficeRefused) }
+    LaunchedEffect(sayOldOffice) {
+        if (sayOldOffice) {
+            snackbar.showSnackbar(oldOfficeText, duration = SnackbarDuration.Long)
+            sayOldOffice = false
+        }
+    }
     val shareFailedText = stringResource(R.string.file_share_failed)
     val pickLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         val mime = context.contentResolver.getType(uri)
-        val format = DocumentFormat.resolve(mime, DocumentIo.displayName(context, uri))
-        if (format == null) scope.launch { snackbar.showSnackbar(unsupportedText) }
+        val name = DocumentIo.displayName(context, uri)
+        val format = DocumentFormat.resolve(mime, name)
+        if (format == null) {
+            val reason = if (DocumentFormat.isOldOffice(mime, name)) oldOfficeText else unsupportedText
+            scope.launch { snackbar.showSnackbar(reason) }
+        }
         else {
             DocumentIo.tryPersist(context, uri)
             onOpenDocument(format, Uri.encode(uri.toString()))

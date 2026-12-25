@@ -336,6 +336,7 @@
     <!-- ===== File browser ===== -->
     <!-- Snackbar when the chosen file is not a format Kern opens. -->
     <string name="browser_unsupported_type">Unsupported file type</string>
+    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
     <!-- Button at the bottom of the file list that makes a new file. Very short. -->
     <string name="browser_create">Create</string>
     <!-- Title of the sheet that lists the kinds of file that can be made. -->

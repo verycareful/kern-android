@@ -170,6 +170,7 @@
     <string name="word_find_skipped_protected">zaščitene celice niso spremenjene</string>
     <string name="format_text">Besedilo</string>
     <string name="browser_unsupported_type">Nepodprta vrsta datoteke</string>
+    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
     <string name="browser_create">Create</string>
     <string name="create_title">Create a File</string>
     <string name="create_text_or_code">Text or Code</string>

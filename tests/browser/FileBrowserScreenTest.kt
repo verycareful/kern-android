@@ -59,11 +59,11 @@ class FileBrowserScreenTest {
     /** Presses through the node's own action: under Robolectric a touch does not reach a sheet's window. */
     private fun SemanticsNodeInteraction.press() = performSemanticsAction(SemanticsActions.OnClick)
 
-    private fun show() {
+    private fun show(oldOfficeRefused: Boolean = false) {
         val settings = KernSettings.create(app)
         compose.setContent {
             CompositionLocalProvider(LocalKernSettings provides settings) {
-                KernTheme { FileBrowserScreen(onOpenDocument = { _, _ -> }) }
+                KernTheme { FileBrowserScreen(onOpenDocument = { _, _ -> }, oldOfficeRefused = oldOfficeRefused) }
             }
         }
         compose.waitForIdle()
@@ -82,6 +82,12 @@ class FileBrowserScreenTest {
         assertEquals((recent.top + recent.bottom) / 2, (create.top + create.bottom) / 2)
         compose.onNodeWithText("All Files").press()
         compose.onNodeWithText("All Files").assertIsSelected()
+    }
+
+    @Test
+    fun a_refused_old_office_file_is_said_on_the_list() {
+        show(oldOfficeRefused = true)
+        compose.onNodeWithText("Kern can\u2019t open the older .doc, .xls and .ppt formats").assertIsDisplayed()
     }
 
     @Test

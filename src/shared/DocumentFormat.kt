@@ -20,27 +20,18 @@ enum class DocumentFormat(
     ),
     EXCEL(
         labelRes = R.string.format_excel,
-        extensions = listOf("xlsx", "xls"),
-        mimeTypes = listOf(
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "application/vnd.ms-excel",
-        ),
+        extensions = listOf("xlsx"),
+        mimeTypes = listOf("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
     ),
     WORD(
         labelRes = R.string.format_word,
-        extensions = listOf("docx", "doc"),
-        mimeTypes = listOf(
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "application/msword",
-        ),
+        extensions = listOf("docx"),
+        mimeTypes = listOf("application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
     ),
     POWERPOINT(
         labelRes = R.string.format_powerpoint,
-        extensions = listOf("pptx", "ppt"),
-        mimeTypes = listOf(
-            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "application/vnd.ms-powerpoint",
-        ),
+        extensions = listOf("pptx"),
+        mimeTypes = listOf("application/vnd.openxmlformats-officedocument.presentationml.presentation"),
     ),
     PDF(
         labelRes = R.string.format_pdf,
@@ -68,6 +59,8 @@ enum class DocumentFormat(
     val hasPreview: Boolean get() = this == MARKDOWN
 
     companion object {
+        private fun extensionOf(fileName: String?): String? = fileName?.substringAfterLast('.', "")?.lowercase()
+
         fun fromExtension(extension: String): DocumentFormat? {
             val normalized = extension.lowercase().removePrefix(".")
             return entries.firstOrNull { normalized in it.extensions }
@@ -79,17 +72,30 @@ enum class DocumentFormat(
         }
 
         /**
+         * Whether a file that resolves to no editor is a .doc, .xls or .ppt one, which Kern cannot
+         * read. A file whose name or type does resolve, such as a .csv file sent with the type of
+         * an .xls one, is not.
+         */
+        fun isOldOffice(mimeType: String?, fileName: String?): Boolean =
+            resolve(mimeType, fileName) == null &&
+                (mimeType in OLD_OFFICE_MIME_TYPES || extensionOf(fileName) in OLD_OFFICE_EXTENSIONS)
+
+        /**
          * Resolves an incoming file from its MIME type and name together. A specific
          * MIME type wins; `text/plain` says only that the bytes are text, so a file
          * name with a known extension (`notes.md` sent as `text/plain`) decides.
          */
         fun resolve(mimeType: String?, fileName: String?): DocumentFormat? {
             val byMime = fromMimeType(mimeType)
-            val byName = fileName?.substringAfterLast('.', "")?.let(::fromExtension)
+            val byName = extensionOf(fileName)?.let(::fromExtension)
             return if (byMime == TEXT && byName != null) byName else byMime ?: byName
         }
     }
 }
+
+/** The binary formats of Office 97 to 2003. Kern cannot read them, so it does not claim them. */
+private val OLD_OFFICE_EXTENSIONS = setOf("doc", "xls", "ppt")
+private val OLD_OFFICE_MIME_TYPES = setOf("application/msword", "application/vnd.ms-excel", "application/vnd.ms-powerpoint")
 
 /**
  * Source and configuration files, opened as plain text. The editor asks kernkraft for the

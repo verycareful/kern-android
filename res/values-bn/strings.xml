@@ -158,6 +158,7 @@
     <string name="word_find_skipped_protected">সুরক্ষিত সেলগুলো অপরিবর্তিত রাখা হয়েছে</string>
     <string name="format_text">টেক্সট</string>
     <string name="browser_unsupported_type">অসমর্থিত ফাইলের ধরন</string>
+    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
     <string name="browser_create">Create</string>
     <string name="create_title">Create a File</string>
     <string name="create_text_or_code">Text or Code</string>

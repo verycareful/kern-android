@@ -28,9 +28,9 @@ body:
       label: File type
       options:
         - PDF
-        - Word (.docx, .doc)
-        - Excel (.xlsx, .xls)
-        - PowerPoint (.pptx, .ppt)
+        - Word (.docx)
+        - Excel (.xlsx)
+        - PowerPoint (.pptx)
         - CSV
         - EPUB
         - Markdown

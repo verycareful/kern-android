@@ -152,6 +152,7 @@
     <string name="word_find_skipped_protected">སྲུང་སྐྱོབ་འབད་ཡོད་པའི་སྒྲོམ་ཚུ་སོར་མ་འབད་བར་བཞག་ཡོད</string>
     <string name="format_text">ཡིག་ཚགས</string>
     <string name="browser_unsupported_type">ཡིག་ཆའི་དབྱེ་བ་ལུ་རྒྱབ་སྐྱོར་མེད།</string>
+    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
     <string name="browser_create">Create</string>
     <string name="create_title">Create a File</string>
     <string name="create_text_or_code">Text or Code</string>

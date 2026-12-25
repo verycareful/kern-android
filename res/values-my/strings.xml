@@ -152,6 +152,7 @@
     <string name="word_find_skipped_protected">ကာကွယ်ထားသော ဆဲလ်များကို မပြောင်းခဲ့ပါ</string>
     <string name="format_text">စာသား</string>
     <string name="browser_unsupported_type">မပံ့ပိုးသော ဖိုင်အမျိုးအစား</string>
+    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
     <string name="browser_create">Create</string>
     <string name="create_title">Create a File</string>
     <string name="create_text_or_code">Text or Code</string>

@@ -1,19 +1,24 @@
 package dev.kern.shared
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Routing logic that the browser and "Open with" handler depend on. */
 class DocumentFormatTest {
 
+    private companion object {
+        /** The type of an .xls file, which some apps also give a .csv file. */
+        const val EXCEL_97 = "application/vnd.ms-excel"
+    }
+
     @Test
     fun fromExtension_maps_known_extensions() {
         assertEquals(DocumentFormat.CSV, DocumentFormat.fromExtension("csv"))
         assertEquals(DocumentFormat.EXCEL, DocumentFormat.fromExtension("xlsx"))
-        assertEquals(DocumentFormat.EXCEL, DocumentFormat.fromExtension("xls"))
         assertEquals(DocumentFormat.WORD, DocumentFormat.fromExtension("docx"))
-        assertEquals(DocumentFormat.WORD, DocumentFormat.fromExtension("doc"))
         assertEquals(DocumentFormat.POWERPOINT, DocumentFormat.fromExtension("pptx"))
         assertEquals(DocumentFormat.PDF, DocumentFormat.fromExtension("pdf"))
         assertEquals(DocumentFormat.EPUB, DocumentFormat.fromExtension("epub"))
@@ -93,6 +98,31 @@ class DocumentFormatTest {
         assertEquals(DocumentFormat.MARKDOWN, DocumentFormat.resolve("application/octet-stream", "notes.markdown"))
         assertNull(DocumentFormat.resolve("application/octet-stream", "archive.zip"))
         assertNull(DocumentFormat.resolve(null, null))
+    }
+
+    @Test
+    fun a_csv_labelled_as_excel_opens_as_csv() {
+        assertEquals(DocumentFormat.CSV, DocumentFormat.resolve(EXCEL_97, "table.csv"))
+        assertFalse(DocumentFormat.isOldOffice(EXCEL_97, "table.csv"))
+    }
+
+    @Test
+    fun the_older_office_formats_belong_to_no_editor() {
+        val old = listOf("report.doc" to "application/msword", "sheet.XLS" to EXCEL_97, "talk.ppt" to "application/vnd.ms-powerpoint")
+        for ((name, mime) in old) {
+            assertNull(name, DocumentFormat.resolve(mime, name))
+            assertNull(name, DocumentFormat.resolve(null, name))
+            assertNull(mime, DocumentFormat.fromMimeType(mime))
+            assertTrue(name, DocumentFormat.isOldOffice(mime, name))
+            assertTrue(name, DocumentFormat.isOldOffice(null, name))
+            // A content address that carries no name still says the type.
+            assertTrue(mime, DocumentFormat.isOldOffice(mime, "1234"))
+        }
+        assertFalse(DocumentFormat.isOldOffice("application/zip", "archive.zip"))
+        assertFalse(DocumentFormat.isOldOffice(null, null))
+        // Named as old but typed as new: the type is believed, as for any other name.
+        val docx = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        assertFalse(DocumentFormat.isOldOffice(docx, "report.doc"))
     }
 
     @Test

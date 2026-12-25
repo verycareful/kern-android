@@ -38,7 +38,7 @@ Kern Android integrates with Android's "Open with" system, so any file on your d
 
 Kern Android works with common document types:
 
-- Spreadsheets - `.xlsx`, `.xls`, `.csv`
+- Spreadsheets - `.xlsx`, `.csv`
 - Documents - `.docx`
 - Presentations - `.pptx`
 - PDF - `.pdf`

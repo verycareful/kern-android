@@ -58,6 +58,7 @@ object Destinations {
 fun KernNavHost(
     startDestination: String = Destinations.BROWSER,
     navController: NavHostController = rememberNavController(),
+    oldOfficeRefused: Boolean = false,
 ) {
     NavHost(navController = navController, startDestination = startDestination) {
         composable(Destinations.BROWSER) {
@@ -66,6 +67,7 @@ fun KernNavHost(
                     navController.navigate("${Destinations.routeFor(format)}/$filePath")
                 },
                 onOpenSettings = { navController.navigate(Destinations.SETTINGS) },
+                oldOfficeRefused = oldOfficeRefused,
             )
         }
 
