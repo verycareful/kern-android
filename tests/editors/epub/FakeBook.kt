@@ -24,7 +24,8 @@ class FakeBook(
     content: List<Pair<String, List<Block>>> = listOf("One" to listOf(Block(BlockKind.PARAGRAPH, "text"))),
     var signed: Boolean = false,
 ) : Book {
-    private val chapters = content.mapIndexed { i, (title, _) -> Chapter("c$i", title) }
+    private var chapters = content.mapIndexed { i, (title, _) -> Chapter("c$i", title) }
+    private var added = content.size
     private var texts: Map<String, List<Block>> = content.mapIndexed { i, (_, blocks) -> "c$i" to blocks }.toMap()
     private val done = ArrayList<Map<String, List<Block>>>()
     private val undone = ArrayList<Map<String, List<Block>>>()
@@ -98,7 +99,27 @@ class FakeBook(
                 val kind = if (edit.level == null) BlockKind.PARAGRAPH else BlockKind.HEADING
                 it.set(edit.chapter, edit.block, blocks(edit.chapter)[edit.block].copy(kind = kind, level = edit.level))
             }
+            is BookEdit.AddChapter -> {
+                val id = "c${added++}"
+                texts = texts + (id to listOf(Block(BlockKind.PARAGRAPH, "")))
+                restructure(chapters.toMutableList().apply { add(edit.at, Chapter(id, edit.title)) }, listOf(id))
+            }
+            is BookEdit.RenameChapter -> restructure(
+                chapters.map { if (it.id == edit.chapter) it.copy(title = edit.title) else it },
+                listOf(edit.chapter),
+            )
+            is BookEdit.MoveChapter -> restructure(
+                chapters.toMutableList().apply { add(edit.to, removeAt(indexOfFirst { it.id == edit.chapter })) },
+                listOf(edit.chapter),
+            )
+            is BookEdit.DeleteChapter -> restructure(chapters.filter { it.id != edit.chapter }, emptyList())
         }
+    }
+
+    private fun restructure(list: List<Chapter>, changed: List<String>): BookChange {
+        refuse?.let { throw it }
+        chapters = list
+        return state(changed).copy(chapterList = list, modified = true)
     }
 
     override fun replace(spans: List<BookSpan>, with: String): BookChange {

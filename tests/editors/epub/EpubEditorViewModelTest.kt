@@ -149,6 +149,26 @@ class EpubEditorViewModelTest {
     }
 
     @Test
+    fun chapters_are_added_renamed_moved_and_deleted() {
+        val vm = open()
+        vm.addChapter("Between")
+        assertEquals(listOf("One", "Between", "Two"), vm.chapterTitles())
+        assertEquals(1, vm.currentChapter)
+        vm.renameChapter("Middle")
+        vm.moveChapter(1)
+        assertEquals(listOf("One", "Two", "Middle"), vm.chapterTitles())
+        assertEquals(2, vm.currentChapter)
+        // Past the end nothing is asked of the book.
+        val asked = book.edits.size
+        vm.moveChapter(1)
+        assertEquals(asked, book.edits.size)
+        vm.deleteChapter()
+        assertEquals(listOf("One", "Two"), vm.chapterTitles())
+        assertEquals(1, vm.currentChapter)
+        assertTrue(vm.dirty)
+    }
+
+    @Test
     fun a_save_reaches_the_document() {
         val vm = open()
         vm.setText(0, "a fox")

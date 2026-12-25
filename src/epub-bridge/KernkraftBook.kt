@@ -67,6 +67,17 @@ class KernkraftBook private constructor(private val handle: Long, override val o
 
         fun open(path: String): KernkraftBook = opened(call(KernkraftEpub::nativeOpen, JSONObject().put("path", path)))
 
+        /** Writes a new book of one empty chapter at [path], where there is no file. */
+        fun create(path: String, title: String, author: String, language: String, chapterTitle: String) {
+            val request = JSONObject()
+                .put("path", path)
+                .put("title", title)
+                .put("author", author)
+                .put("language", language)
+                .put("chapterTitle", chapterTitle)
+            opened(call(KernkraftEpub::nativeCreate, request)).close()
+        }
+
         private fun opened(answer: JSONObject): KernkraftBook = KernkraftBook(
             answer.getLong("handle"),
             BookDetails(
@@ -133,6 +144,10 @@ class KernkraftBook private constructor(private val handle: Long, override val o
             is BookEdit.SetKind -> op("setKind", edit.chapter).put("block", edit.block).apply {
                 edit.level?.let { put("heading", it) }
             }
+            is BookEdit.AddChapter -> JSONObject().put("type", "addChapter").put("at", edit.at).put("title", edit.title)
+            is BookEdit.RenameChapter -> op("renameChapter", edit.chapter).put("title", edit.title)
+            is BookEdit.MoveChapter -> op("moveChapter", edit.chapter).put("to", edit.to)
+            is BookEdit.DeleteChapter -> op("deleteChapter", edit.chapter)
         }
 
         private fun op(type: String, chapter: String) = JSONObject().put("type", type).put("chapter", chapter)

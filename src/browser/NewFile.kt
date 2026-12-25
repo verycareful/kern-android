@@ -34,6 +34,8 @@ enum class NewFileKind(
     POWERPOINT(R.string.format_powerpoint, "pptx", DocumentFormat.POWERPOINT),
     /** Made by the PDF engine, of one blank page of the size chosen. */
     PDF(R.string.format_pdf, "pdf", DocumentFormat.PDF),
+    /** Made by the book engine, with the title, author and language given. */
+    EPUB(R.string.format_epub, "epub", DocumentFormat.EPUB),
 }
 
 /** What a kind of file asks for besides its name and folder. */

@@ -25,7 +25,9 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.annotation.StringRes
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,6 +53,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.kern.R
+import dev.kern.editors.epub.BookChoice
 import dev.kern.editors.pdf.PageSizeChoice
 import dev.kern.editors.pptx.DeckChoice
 import dev.kern.editors.pptx.SLIDE_SIZES
@@ -80,6 +83,7 @@ data class CreateFolder(val directory: File, val label: String)
  * @param folders where a file can go, the one to start with first.
  * @param create makes the file; [onCreated] is called with it.
  * @param canMakePdf whether PDF is among the kinds offered.
+ * @param canMakeBook whether EPUB is.
  */
 @Composable
 fun CreateSheet(
@@ -89,12 +93,16 @@ fun CreateSheet(
     onDismiss: () -> Unit,
     deckThemes: suspend () -> List<DeckTheme> = { emptyList() },
     canMakePdf: Boolean = false,
+    canMakeBook: Boolean = false,
 ) {
     val themes by produceState(emptyList<DeckTheme>()) { value = deckThemes() }
     var themeName by rememberSaveable { mutableStateOf("") }
     var wide by rememberSaveable { mutableStateOf(true) }
     val locale = LocalConfiguration.current.locales[0]
     var pageSize by rememberSaveable { mutableStateOf(PageSizeChoice.usualFor(locale)) }
+    var bookTitle by rememberSaveable { mutableStateOf("") }
+    var bookAuthor by rememberSaveable { mutableStateOf("") }
+    var bookLanguage by rememberSaveable { mutableStateOf(locale.toLanguageTag()) }
     var kind by rememberSaveable { mutableStateOf<NewFileKind?>(null) }
     var typed by rememberSaveable { mutableStateOf("") }
     var folderPath by rememberSaveable { mutableStateOf("") }
@@ -115,7 +123,8 @@ fun CreateSheet(
         Column(Modifier.verticalScroll(rememberScrollState())) {
             when {
                 chosen == null -> for (option in NewFileKind.entries.filter {
-                    (it != NewFileKind.POWERPOINT || themes.isNotEmpty()) && (it != NewFileKind.PDF || canMakePdf)
+                    (it != NewFileKind.POWERPOINT || themes.isNotEmpty()) && (it != NewFileKind.PDF || canMakePdf) &&
+                        (it != NewFileKind.EPUB || canMakeBook)
                 }) {
                     SheetActionRow(
                         KernIcons.Doc,
@@ -163,6 +172,12 @@ fun CreateSheet(
                                     DeckChoice(theme.name, width, height)
                                 }
                                 NewFileKind.PDF -> pageSize
+                                // A book with no title takes the name of its file.
+                                NewFileKind.EPUB -> BookChoice(
+                                    bookTitle.trim().ifEmpty { typed.trim().removeSuffix(".${NewFileKind.EPUB.extension}") },
+                                    bookAuthor.trim(),
+                                    bookLanguage.trim(),
+                                )
                                 else -> null
                             }
                             val result = create(chosen, folder.directory, typed, choice)
@@ -186,6 +201,11 @@ fun CreateSheet(
                         DeckLook(themes, themeName.ifEmpty { themes.firstOrNull()?.name.orEmpty() }, wide, { themeName = it }, { wide = it })
                     }
                     if (chosen == NewFileKind.PDF) PageSizes(pageSize) { pageSize = it }
+                    if (chosen == NewFileKind.EPUB) {
+                        BookField(R.string.create_book_title, bookTitle) { bookTitle = it; refusal = null }
+                        BookField(R.string.create_book_author, bookAuthor) { bookAuthor = it; refusal = null }
+                        BookField(R.string.create_book_language, bookLanguage) { bookLanguage = it; refusal = null }
+                    }
                     SheetActionRow(
                         KernIcons.Folder,
                         stringResource(R.string.create_folder),
@@ -198,6 +218,18 @@ fun CreateSheet(
             Spacer(Modifier.height(12.dp))
         }
     }
+}
+
+/** One thing a new book says of itself. */
+@Composable
+private fun BookField(@StringRes label: Int, typed: String, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        typed,
+        onChange,
+        singleLine = true,
+        label = { Text(stringResource(label)) },
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 2.dp),
+    )
 }
 
 /** The paper size of a new PDF's page. */

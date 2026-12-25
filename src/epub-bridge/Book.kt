@@ -80,6 +80,14 @@ sealed interface BookEdit {
 
     /** A heading of [level], or a paragraph without one. */
     data class SetKind(val chapter: String, val block: Int, val level: Int?) : BookEdit
+
+    /** A new empty chapter called [title], to be the chapter at [at]. */
+    data class AddChapter(val at: Int, val title: String) : BookEdit
+    data class RenameChapter(val chapter: String, val title: String) : BookEdit
+
+    /** The chapter becomes the one at [to]. */
+    data class MoveChapter(val chapter: String, val to: Int) : BookEdit
+    data class DeleteChapter(val chapter: String) : BookEdit
 }
 
 /** What a change left: which chapters to read again, the caret, and where the book stands. */

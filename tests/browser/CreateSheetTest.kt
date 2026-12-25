@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithContentDescription
+import dev.kern.editors.epub.BookChoice
 import dev.kern.editors.pdf.PageSizeChoice
 import dev.kern.editors.pptx.DeckChoice
 import dev.kern.shared.theme.KernTheme
@@ -55,7 +56,7 @@ class CreateSheetTest {
 
     private var chosen: NewFileChoice? = null
 
-    private fun show(themes: List<DeckTheme> = emptyList(), canMakePdf: Boolean = false) {
+    private fun show(themes: List<DeckTheme> = emptyList(), canMakePdf: Boolean = false, canMakeBook: Boolean = false) {
         compose.setContent {
             KernTheme {
                 CreateSheet(
@@ -65,6 +66,7 @@ class CreateSheetTest {
                         val made = when (choice) {
                             is DeckChoice -> "deck"
                             is PageSizeChoice -> "pdf"
+                            is BookChoice -> "book"
                             else -> null
                         }
                         NewFile.create(kind, directory, typed, { ByteArray(0) }, made?.let { { it.toByteArray() } })
@@ -73,6 +75,7 @@ class CreateSheetTest {
                     onDismiss = {},
                     deckThemes = { themes },
                     canMakePdf = canMakePdf,
+                    canMakeBook = canMakeBook,
                 )
             }
         }
@@ -133,6 +136,20 @@ class CreateSheetTest {
         compose.onNodeWithText("Create").performScrollTo().press()
         compose.waitForIdle()
         assertEquals(PageSizeChoice.LETTER, chosen)
+    }
+
+    @Test
+    fun a_book_is_made_with_the_title_author_and_language_given() {
+        show(canMakeBook = true)
+        compose.onNodeWithText("EPUB").performScrollTo().press()
+        compose.onNodeWithTag(CREATE_NAME_TAG).performTextReplacement("novel")
+        compose.onNodeWithText("Author").performTextReplacement("A. Writer")
+        compose.onNodeWithText("Language").performTextReplacement("fr")
+        compose.onNodeWithText("Create").performScrollTo().press()
+        compose.waitForIdle()
+        // With no title typed the file's name is the title.
+        assertEquals(BookChoice("novel", "A. Writer", "fr"), chosen)
+        assertEquals("novel.epub", created!!.file.name)
     }
 
     @Test

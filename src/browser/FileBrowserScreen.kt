@@ -277,6 +277,7 @@ fun FileBrowserScreen(
             folders = folders,
             create = { kind, directory, typed, choice -> vm.create(kind, directory, typed, choice) },
             canMakePdf = vm.canMakePdf,
+            canMakeBook = vm.canMakeBook,
             deckThemes = vm::deckThemes,
             onCreated = { made ->
                 creating = false

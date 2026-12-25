@@ -101,6 +101,30 @@ class KernkraftBookEngineTest {
     }
 
     @Test
+    fun a_new_book_opens_and_its_chapters_change() {
+        assumeTrue(KernkraftEpub.available)
+        val file = File(temp.root, "new.epub")
+        KernkraftBook.create(file.path, "Title", "", "en-IN", "Chapter 1")
+        val book = KernkraftBook.open(file.path)
+        try {
+            assertEquals("Title", book.opened.title)
+            val first = book.opened.chapters.single()
+            assertEquals("Chapter 1", first.title)
+            val added = book.edit(BookEdit.AddChapter(1, "Two")).chapterList!!
+            assertEquals(listOf("Chapter 1", "Two"), added.map { it.title })
+            book.edit(BookEdit.RenameChapter(added[1].id, "Second"))
+            val moved = book.edit(BookEdit.MoveChapter(added[1].id, 0)).chapterList!!
+            assertEquals(listOf("Second", "Chapter 1"), moved.map { it.title })
+            val left = book.edit(BookEdit.DeleteChapter(first.id)).chapterList!!
+            assertEquals(listOf("Second"), left.map { it.title })
+            book.undo()
+            assertEquals(SaveOutcome.SAVED, book.save())
+        } finally {
+            book.close()
+        }
+    }
+
+    @Test
     fun a_refusal_is_named() {
         assumeTrue(KernkraftEpub.available)
         val file = temp.newFile("broken.epub").apply { writeText("not a book") }

@@ -49,6 +49,13 @@ import dev.kern.epubbridge.BlockKind
 import dev.kern.epubbridge.RunStyle
 import dev.kern.i18n.asString
 import dev.kern.shared.ui.OpenLinkDialog
+import dev.kern.shared.ui.SheetActionRow
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.saveable.rememberSaveable
 import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.shared.ui.layout.Tool
 import androidx.compose.material3.AlertDialog
@@ -92,6 +99,7 @@ fun EpubEditorScreen(
     var tocOpen by remember { mutableStateOf(false) }
     var goToOpen by remember { mutableStateOf(false) }
     var styleOpen by remember { mutableStateOf(false) }
+    var question by remember { mutableStateOf<ChapterQuestion?>(null) }
     var link by remember { mutableStateOf<String?>(null) }
     val zoom = rememberZoomState()
     val list = rememberLazyListState()
@@ -169,8 +177,10 @@ fun EpubEditorScreen(
     }
 
     if (tocOpen) {
-        ContentsSheet(vm, hue, onDismiss = { tocOpen = false })
+        ContentsSheet(vm, hue, onDismiss = { tocOpen = false }, onAsk = { question = it })
     }
+
+    question?.let { asked -> ChapterDialog(vm, asked) { question = null } }
 
     if (goToOpen) {
         GoToPageDialog(
@@ -399,9 +409,11 @@ private fun StyleSheet(vm: EpubEditorViewModel, onDismiss: () -> Unit) {
 
 /** The book's chapters by name; a tap goes to one. */
 @Composable
-private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> Unit) {
+private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> Unit, onAsk: (ChapterQuestion) -> Unit) {
     val colors = KernTheme.colors
     KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.epub_contents)) {
+        // A long list of chapters scrolls, so the chapter actions under it are always reached.
+        Column(Modifier.verticalScroll(rememberScrollState())) {
         vm.chapterTitles().forEachIndexed { i, title ->
             val selected = i == vm.currentChapter
             Row(
@@ -423,8 +435,78 @@ private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> 
                 )
             }
         }
+        if (vm.editing) ChapterActions(vm, onDismiss, onAsk)
         Box(Modifier.padding(bottom = 12.dp))
+        }
     }
+}
+
+/** What needs an answer before it changes the chapters. */
+private enum class ChapterQuestion { ADD, RENAME, DELETE }
+
+/** What can be done to the shown chapter. */
+@Composable
+private fun ChapterActions(vm: EpubEditorViewModel, onDismiss: () -> Unit, onAsk: (ChapterQuestion) -> Unit) {
+    fun ask(question: ChapterQuestion) {
+        onDismiss()
+        onAsk(question)
+    }
+    HorizontalDivider(Modifier.padding(vertical = 6.dp), color = KernTheme.colors.borderSoft)
+    SheetActionRow(KernIcons.Plus, stringResource(R.string.epub_add_chapter), onClick = { ask(ChapterQuestion.ADD) })
+    SheetActionRow(KernIcons.Pen, stringResource(R.string.epub_rename_chapter), onClick = { ask(ChapterQuestion.RENAME) })
+    if (vm.currentChapter > 0) {
+        SheetActionRow(KernIcons.ArrowUp, stringResource(R.string.epub_move_chapter_up), onClick = { vm.moveChapter(-1); onDismiss() })
+    }
+    if (vm.currentChapter < vm.chapterCount - 1) {
+        SheetActionRow(KernIcons.ArrowDown, stringResource(R.string.epub_move_chapter_down), onClick = { vm.moveChapter(1); onDismiss() })
+    }
+    if (vm.chapterCount > 1) {
+        SheetActionRow(KernIcons.Trash, stringResource(R.string.epub_delete_chapter), onClick = { ask(ChapterQuestion.DELETE) }, danger = true)
+    }
+}
+
+/** The dialog behind a [ChapterQuestion]: a title to type, or leave to delete. */
+@Composable
+private fun ChapterDialog(vm: EpubEditorViewModel, question: ChapterQuestion, onDismiss: () -> Unit) {
+    val colors = KernTheme.colors
+    val start = if (question == ChapterQuestion.RENAME) {
+        vm.chapterTitles().getOrNull(vm.currentChapter).orEmpty()
+    } else {
+        stringResource(R.string.epub_chapter_n, vm.chapterCount + 1)
+    }
+    var title by rememberSaveable { mutableStateOf(start) }
+    val label = when (question) {
+        ChapterQuestion.ADD -> R.string.epub_add_chapter
+        ChapterQuestion.RENAME -> R.string.epub_rename_chapter
+        ChapterQuestion.DELETE -> R.string.epub_delete_chapter
+    }
+    val delete = question == ChapterQuestion.DELETE
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.surface,
+        title = { Text(stringResource(label)) },
+        text = {
+            if (delete) {
+                Text(stringResource(R.string.epub_delete_chapter_body))
+            } else {
+                OutlinedTextField(title, { title = it }, singleLine = true, label = { Text(stringResource(R.string.create_book_title)) })
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = delete || title.isNotBlank(),
+                onClick = {
+                    when (question) {
+                        ChapterQuestion.ADD -> vm.addChapter(title.trim())
+                        ChapterQuestion.RENAME -> vm.renameChapter(title.trim())
+                        ChapterQuestion.DELETE -> vm.deleteChapter()
+                    }
+                    onDismiss()
+                },
+            ) { Text(stringResource(label), color = if (delete) colors.danger else colors.accent) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
+    )
 }
 
 /** The room above and below the chapter card. */

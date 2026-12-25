@@ -9,6 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.R
+import dev.kern.editors.epub.BookChoice
+import dev.kern.editors.epub.BookMaker
+import dev.kern.editors.epub.KernkraftBookMaker
 import dev.kern.editors.pdf.KernkraftPdfMaker
 import dev.kern.editors.pdf.PageSizeChoice
 import dev.kern.editors.pdf.PdfMaker
@@ -183,12 +186,16 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
     /** Makes the file Create was asked for and, once made, counts it as opened. */
     private val decks: DeckMaker = KernkraftDeckMaker(app)
     private val pdfs: PdfMaker = KernkraftPdfMaker(app)
+    private val books: BookMaker = KernkraftBookMaker(app)
 
     /** The themes a new presentation can have; none where none can be made. */
     suspend fun deckThemes(): List<DeckTheme> = withContext(Dispatchers.IO) { decks.themes() }
 
     /** Whether a new PDF can be made. */
     val canMakePdf: Boolean get() = pdfs.available
+
+    /** Whether a new book can be made. */
+    val canMakeBook: Boolean get() = books.available
 
     suspend fun create(kind: NewFileKind, folder: File, typed: String, choice: NewFileChoice? = null): NewFileResult {
         val assets = getApplication<Application>().assets
@@ -209,6 +216,7 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
     private fun maker(choice: NewFileChoice?): (() -> ByteArray)? = when (choice) {
         is DeckChoice -> ({ decks.make(choice) })
         is PageSizeChoice -> ({ pdfs.make(choice) })
+        is BookChoice -> ({ books.make(choice) })
         else -> null
     }
 

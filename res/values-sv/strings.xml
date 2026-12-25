@@ -166,6 +166,9 @@
     <string name="create_new_title">New %1$s File</string>
     <string name="create_name">Name</string>
     <string name="create_folder">Folder</string>
+    <string name="create_book_title">Title</string>
+    <string name="create_book_author">Author</string>
+    <string name="create_book_language">Language</string>
     <string name="create_page_size">Page Size</string>
     <string name="page_a4">A4</string>
     <string name="page_a5">A5</string>
@@ -620,6 +623,12 @@
     <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
     <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
     <string name="epub_style_h3">Heading 3</string>
+    <string name="epub_add_chapter">Add Chapter</string>
+    <string name="epub_rename_chapter">Rename Chapter</string>
+    <string name="epub_move_chapter_up">Move Chapter Up</string>
+    <string name="epub_move_chapter_down">Move Chapter Down</string>
+    <string name="epub_delete_chapter">Delete Chapter</string>
+    <string name="epub_delete_chapter_body">It is removed from this book. Undo brings it back.</string>
     <string name="epub_contents">Innehåll</string>
     <string name="epub_prev_chapter">Föregående kapitel</string>
     <string name="epub_toc">Innehållsförteckning</string>

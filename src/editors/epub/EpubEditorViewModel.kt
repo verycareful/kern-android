@@ -219,6 +219,32 @@ class EpubEditorViewModel @JvmOverloads constructor(
         change { edit(BookEdit.SetKind(picked.chapter, picked.block, level)) }
     }
 
+    // Changes to the chapters themselves
+
+    /** A new chapter after the shown one, which is then shown. */
+    fun addChapter(title: String) {
+        val at = (currentChapter + 1).coerceAtMost(chapters.size)
+        if (change { edit(BookEdit.AddChapter(at, title)) }) goToChapter(at)
+    }
+
+    fun renameChapter(title: String) {
+        val id = chapterId() ?: return
+        change { edit(BookEdit.RenameChapter(id, title)) }
+    }
+
+    /** Moves the shown chapter [by] places, and stays on it. */
+    fun moveChapter(by: Int) {
+        val id = chapterId() ?: return
+        val to = currentChapter + by
+        if (to !in chapters.indices) return
+        if (change { edit(BookEdit.MoveChapter(id, to)) }) goToChapter(chapters.indexOfFirst { it.id == id })
+    }
+
+    fun deleteChapter() {
+        val id = chapterId() ?: return
+        change { edit(BookEdit.DeleteChapter(id)) }
+    }
+
     // Find and replace
 
     override val find = FindState()
