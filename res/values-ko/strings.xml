@@ -786,4 +786,9 @@
     <string name="slides_follow_layout">Same as Layout</string>
     <string name="slides_notes">Notes</string>
     <string name="slides_slide">Slide</string>
+    <string name="slides_recover_title">Restore Changes?</string>
+    <string name="slides_recover_body">This presentation has changes that were not saved when Kern was stopped.</string>
+    <string name="slides_recover_restore">Restore</string>
+    <string name="slides_recover_discard">Discard</string>
+    <string name="slides_recovery_failed">Unsaved changes could not be kept in case Kern is stopped. Save to keep them.</string>
 </resources>

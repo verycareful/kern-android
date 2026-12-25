@@ -19,6 +19,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.R
 import dev.kern.i18n.UiText
+import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiReasonOrNull
 import dev.kern.i18n.uiText
@@ -58,7 +59,10 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** The layers a point can be typed into: a text box or shape, a table, or a group that holds them. */
@@ -68,6 +72,9 @@ private val TYPING_KINDS = setOf("shape", "table", "group")
 private const val DETAIL_FROM = 1.05
 
 private const val THUMBNAIL_WIDTH = 320
+
+/** How long after a change the recovery copy is written, so that typing does not write at every letter. */
+private const val KEEP_AFTER_MS = 2000L
 
 /** Points around an object's box in which a finger still touches it, so lines can be picked. */
 private const val TOUCH_SLACK = 6f
@@ -197,6 +204,24 @@ class SlidesEditorViewModel(
     private var saving = 0
     private var cleared = false
 
+    private val recovery = SlideRecovery(app)
+
+    /** Keeps the copy of unsaved changes and its removal in the order they are asked for. */
+    private val keepLock = Mutex()
+    private var keeping: Job? = null
+
+    /** The changes on screen came from a recovery copy, so they are unsaved until written. */
+    private var restored = false
+
+    /** What a save of restored changes has to ask about, which the engine no longer knows. */
+    private var restoredAsks = emptyList<String>()
+
+    private var discarded = false
+
+    /** Set while the document has changes kept from before, until the user says what to do with them. */
+    var recoveryOffer by mutableStateOf<((restore: Boolean) -> Unit)?>(null)
+        private set
+
     /** Where the reader is in the document. */
     val places = PlaceKeeper(app, viewModelScope)
 
@@ -231,8 +256,27 @@ class SlidesEditorViewModel(
         }
         uri = decoded
         viewModelScope.launch {
+            val (name, kept) = withContext(io) {
+                runCatching { DocumentIo.displayName(ctx, decoded) }.getOrDefault("") to recovery.find(decoded)
+            }
+            fileName = name
+            if (kept == null) {
+                load(decoded, null)
+            } else {
+                recoveryOffer = { restore ->
+                    recoveryOffer = null
+                    if (!restore) recovery.drop(decoded)
+                    load(decoded, kept.takeIf { restore })
+                }
+            }
+        }
+    }
+
+    private fun load(decoded: Uri, kept: RecoveredDeck?) {
+        val ctx = getApplication<Application>()
+        viewModelScope.launch {
             // Read apart from the content, so a file that fails to open still shows its name.
-            var name = ""
+            var name = fileName
             // Not cancelled part way, so a deck opened as the screen is left is still closed.
             val result = withContext(NonCancellable + io) {
                 runCatching {
@@ -240,7 +284,12 @@ class SlidesEditorViewModel(
                     places.open(decoded)
                     name = DocumentIo.displayName(ctx, decoded)
                     val target = ContentDocumentTarget.forUri(ctx, decoded)
-                    val copy = SlideSession.open(File(ctx.cacheDir, "slides"), target, name)
+                    val folder = File(ctx.cacheDir, "slides")
+                    val copy = if (kept == null) {
+                        SlideSession.open(folder, target, name)
+                    } else {
+                        SlideSession.restore(folder, target, kept.file, kept.stamp)
+                    }
                     try {
                         copy to opener.open(copy.file)
                     } catch (e: Throwable) {
@@ -262,6 +311,11 @@ class SlidesEditorViewModel(
                 backend = open.opened.backend
                 slides = open.opened.slides
                 currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
+                if (kept != null) {
+                    restored = true
+                    restoredAsks = kept.asks
+                    dirty = true
+                }
                 loading = false
                 repaint()
             }.onFailure {
@@ -473,6 +527,58 @@ class SlidesEditorViewModel(
         }
     }
 
+    // Unsaved changes, kept in case the app is stopped
+
+    private fun keepSoon() {
+        keeping?.cancel()
+        keeping = viewModelScope.launch {
+            delay(KEEP_AFTER_MS)
+            keepNow()
+        }
+    }
+
+    /** Writes the unsaved changes to their recovery copy, or removes it when there are none, without waiting. */
+    fun keepNow() {
+        keeping?.cancel()
+        viewModelScope.launch(NonCancellable) {
+            try {
+                keepLock.withLock { withContext(io) { keep() } }
+            } catch (e: IOException) {
+                report(e)
+            }
+        }
+    }
+
+    @Synchronized
+    private fun keep() {
+        val open = deck ?: return
+        val copy = session ?: return
+        val from = uri ?: return
+        if (readOnly || discarded) return
+        if (!dirty) {
+            recovery.drop(from)
+            return
+        }
+        recovery.keep(from, copy.stamp, copy.file.extension) { file ->
+            var asks = emptyList<String>()
+            var outcome = open.save(file.path, copy = true, replace = true, accepted = asks)
+            if (!outcome.saved) {
+                // The recovery copy is Kern's own, so it takes what a save would ask; the real save still asks.
+                asks = outcome.asks
+                outcome = open.save(file.path, copy = true, replace = true, accepted = asks)
+            }
+            if (!outcome.saved) throw UiTextIOException(uiText(R.string.slides_failed))
+            (restoredAsks + asks).distinct()
+        }
+    }
+
+    /** The user left and gave the changes up. */
+    fun discardChanges() {
+        discarded = true
+        keeping?.cancel()
+        uri?.let(recovery::drop)
+    }
+
     private fun report(e: IOException) {
         message = e.uiReason(uiText(R.string.slides_failed))
     }
@@ -633,7 +739,8 @@ class SlidesEditorViewModel(
 
     private fun onChanges(changes: Changes) {
         val before = slides.map { it.id }
-        dirty = changes.modified || session?.unwritten == true
+        dirty = changes.modified || restored || session?.unwritten == true
+        keepSoon()
         canUndo = changes.canUndo
         canRedo = changes.canRedo
         changes.slides?.let {
@@ -1057,6 +1164,18 @@ class SlidesEditorViewModel(
             onResult(false, message)
             return
         }
+        if (restoredAsks.isNotEmpty()) {
+            saveQuestion = SaveQuestion(restoredAsks) { agreed ->
+                saveQuestion = null
+                if (agreed) {
+                    restoredAsks = emptyList()
+                    save(onResult)
+                } else {
+                    onResult(false, null)
+                }
+            }
+            return
+        }
         write(open, null, emptyList(), onResult) {
             copy.writeBack()
         }
@@ -1115,7 +1234,11 @@ class SlidesEditorViewModel(
                     }
                     return@launch
                 }
-                if (to == null) dirty = false
+                if (to == null) {
+                    dirty = false
+                    restored = false
+                    keepNow()
+                }
                 message = null
                 onResult(true, null)
             }.onFailure {
@@ -1128,6 +1251,15 @@ class SlidesEditorViewModel(
     override fun onCleared() {
         getApplication<Application>().unregisterComponentCallbacks(memoryCallbacks)
         cancelPainting()
+        keeping?.cancel()
+        // The screen can also go because the system destroyed it, so what is unsaved is kept unless given up.
+        if (dirty && !discarded) {
+            try {
+                keep()
+            } catch (e: IOException) {
+                report(e)
+            }
+        }
         cleared = true
         val open = deck
         // A save still running closes the deck when it is done.

@@ -84,6 +84,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.R
 import dev.kern.i18n.asString
@@ -156,6 +159,14 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
 
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, vm) {
+        // A stopped app can be ended without a word, so unsaved changes are written as it goes.
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) vm.keepNow() }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+
     val finder = vm.finder
     LaunchedEffect(finder.find.isOpen) { finder.read() }
     LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
@@ -179,6 +190,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         hue = hue,
         onSave = vm::save,
         find = vm.finder,
+        onDiscard = vm::discardChanges,
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
@@ -234,6 +246,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     }
     ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
+    vm.recoveryOffer?.let { RecoveryDialog(it) }
 }
 
 @Composable
@@ -468,6 +481,24 @@ private fun LinkRows(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         }
     }
     SheetActionRow(KernIcons.Clear, stringResource(R.string.slides_remove_link), { link(null) })
+}
+
+/** Changes left unsaved when the app was stopped: restore them, or give them up. */
+@Composable
+private fun RecoveryDialog(answer: (Boolean) -> Unit) {
+    val colors = KernTheme.colors
+    AlertDialog(
+        onDismissRequest = {},
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.slides_recover_title), style = KernType.sectionTitle, color = colors.text) },
+        text = { Text(stringResource(R.string.slides_recover_body), style = KernType.body, color = colors.textMid) },
+        confirmButton = {
+            TextButton(onClick = { answer(true) }) { Text(stringResource(R.string.slides_recover_restore), color = colors.accent) }
+        },
+        dismissButton = {
+            TextButton(onClick = { answer(false) }) { Text(stringResource(R.string.slides_recover_discard), color = colors.textMid) }
+        },
+    )
 }
 
 @Composable

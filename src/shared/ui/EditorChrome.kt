@@ -48,6 +48,7 @@ import dev.kern.i18n.asString
  * @param tools the file's tools, in groups.
  * @param tabs sheets, slides, pages or chapters, at the bottom edge.
  * @param sheetItems the file's own rows in the sheet behind its name.
+ * @param onDiscard told when the user leaves and gives up the unsaved changes.
  * @param bars the bars of a page that is read, which a tap hides; null where they stay.
  * @param content rendered only once loaded. It is given the room the bars lie over when
  *        [bars] is set, and no padding otherwise.
@@ -72,9 +73,10 @@ fun EditorChrome(
     tabs: FileTabs? = null,
     bars: HidingBars? = null,
     sheetItems: List<SheetItem> = emptyList(),
+    onDiscard: () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    UnsavedChangesGuard(dirty)
+    UnsavedChangesGuard(dirty, onDiscard)
     val snackbar = remember { SnackbarHostState() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val colors = KernTheme.colors

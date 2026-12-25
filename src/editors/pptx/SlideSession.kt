@@ -16,6 +16,7 @@ import dev.kern.slidesbridge.KernkraftSlides
 import dev.kern.slidesbridge.SlidesDeck
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.util.Collections
 import java.util.UUID
 
@@ -87,8 +88,12 @@ class SlideSession private constructor(
     /** The copy the engine opens and saves. */
     val file: File,
     private val target: DocumentTarget,
-    private var stamp: FileStamp,
+    stamp: FileStamp,
 ) {
+    /** The stamp of the document as it was last read or written. */
+    var stamp = stamp
+        private set
+
     private val marker = File(folder, UNWRITTEN)
 
     /** A save that did not reach the document is held in the copy, which is then kept. */
@@ -152,15 +157,32 @@ class SlideSession private constructor(
 
         /** Copies [target], named [name], into a new folder under [root], clearing away folders left behind. */
         fun open(root: File, target: DocumentTarget, name: String): SlideSession {
+            val extension = name.substringAfterLast('.', "").lowercase().takeIf { it in DECK_EXTENSIONS } ?: "pptx"
+            return make(root, target, extension, target.openRead(), null)
+        }
+
+        /**
+         * Takes up changes kept in [kept], made to a document that was stamped [stamp]: they are written to [target] only
+         * if it still is that.
+         */
+        fun restore(root: File, target: DocumentTarget, kept: File, stamp: FileStamp): SlideSession =
+            make(root, target, kept.extension, kept.inputStream(), stamp)
+
+        private fun make(
+            root: File,
+            target: DocumentTarget,
+            extension: String,
+            from: InputStream,
+            stamp: FileStamp?,
+        ): SlideSession = from.use { input ->
             clear(root)
             val folder = File(root, UUID.randomUUID().toString())
             if (!folder.mkdirs()) throw UiTextIOException(uiText(R.string.slides_folder_failed))
             openFolders.add(folder.name)
             try {
-                val extension = name.substringAfterLast('.', "").lowercase()
-                val file = File(folder, "deck.${extension.takeIf { it in DECK_EXTENSIONS } ?: "pptx"}")
-                target.openRead().use { input -> file.outputStream().use { input.copyTo(it) } }
-                return SlideSession(folder, file, target, FileStamp.of(file.inputStream()))
+                val file = File(folder, "deck.$extension")
+                file.outputStream().use { input.copyTo(it) }
+                SlideSession(folder, file, target, stamp ?: FileStamp.of(file.inputStream()))
             } catch (e: Throwable) {
                 folder.deleteRecursively()
                 openFolders.remove(folder.name)
