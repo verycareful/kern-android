@@ -9,6 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.R
+import dev.kern.editors.pdf.KernkraftPdfMaker
+import dev.kern.editors.pdf.PageSizeChoice
+import dev.kern.editors.pdf.PdfMaker
 import dev.kern.editors.pptx.DeckChoice
 import dev.kern.editors.pptx.DeckMaker
 import dev.kern.editors.pptx.KernkraftDeckMaker
@@ -179,11 +182,15 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Makes the file Create was asked for and, once made, counts it as opened. */
     private val decks: DeckMaker = KernkraftDeckMaker(app)
+    private val pdfs: PdfMaker = KernkraftPdfMaker(app)
 
     /** The themes a new presentation can have; none where none can be made. */
     suspend fun deckThemes(): List<DeckTheme> = withContext(Dispatchers.IO) { decks.themes() }
 
-    suspend fun create(kind: NewFileKind, folder: File, typed: String, deck: DeckChoice? = null): NewFileResult {
+    /** Whether a new PDF can be made. */
+    val canMakePdf: Boolean get() = pdfs.available
+
+    suspend fun create(kind: NewFileKind, folder: File, typed: String, choice: NewFileChoice? = null): NewFileResult {
         val assets = getApplication<Application>().assets
         val result = withContext(Dispatchers.IO) {
             NewFile.create(
@@ -191,11 +198,18 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
                 folder,
                 typed,
                 { asset -> assets.open(asset).use { it.readBytes() } },
-                deck?.let { choice -> { decks.make(choice) } },
+                maker(choice),
             )
         }
         if (result is NewFileResult.Created) recordOpen(result.file.absolutePath)
         return result
+    }
+
+    /** What writes a new file of a kind the app makes itself, as [choice] says; none for the other kinds. */
+    private fun maker(choice: NewFileChoice?): (() -> ByteArray)? = when (choice) {
+        is DeckChoice -> ({ decks.make(choice) })
+        is PageSizeChoice -> ({ pdfs.make(choice) })
+        else -> null
     }
 
     /** Deletes the file from disk and prunes it from pins/recents. Returns success. */

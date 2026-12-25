@@ -67,6 +67,12 @@ object KernkraftPdf {
         return call { nativeCompactFile(request.toString()) }
     }
 
+    /** Writes the new file [outputPath] of [pages] blank pages, each [width] by [height] points. */
+    fun newDocument(width: Double, height: Double, pages: Int, outputPath: String): Result {
+        val request = JSONObject().put("width", width).put("height", height).put("pages", pages).put("out", outputPath)
+        return call { nativeNewDocument(request.toString()) }
+    }
+
     /**
      * Hands the engine the font files [paths] for the text it sets in a face of its own and for fonts a
      * file leaves out. It applies to documents opened afterwards. Gives how many faces were indexed.
@@ -159,6 +165,8 @@ object KernkraftPdf {
     @JvmStatic private external fun nativeMerge(request: String): String
 
     @JvmStatic private external fun nativeExtract(request: String): String
+
+    @JvmStatic private external fun nativeNewDocument(request: String): String
 
     @JvmStatic private external fun nativeCompactFile(request: String): String
 

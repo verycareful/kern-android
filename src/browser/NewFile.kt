@@ -32,7 +32,12 @@ enum class NewFileKind(
     EXCEL(R.string.format_excel, "xlsx", DocumentFormat.EXCEL, "blank/blank.xlsx"),
     /** Made by the slides engine, in the theme chosen. */
     POWERPOINT(R.string.format_powerpoint, "pptx", DocumentFormat.POWERPOINT),
+    /** Made by the PDF engine, of one blank page of the size chosen. */
+    PDF(R.string.format_pdf, "pdf", DocumentFormat.PDF),
 }
+
+/** What a kind of file asks for besides its name and folder. */
+interface NewFileChoice
 
 sealed interface NewFileResult {
     /** [file] is on disk and is opened as [format]. */

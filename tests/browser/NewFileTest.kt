@@ -146,4 +146,17 @@ class NewFileTest {
         val result = create(NewFileKind.CSV, "t", into = File(folder, "Documents/new"))
         assertTrue(result is NewFileResult.Created)
     }
+
+    @Test
+    fun every_create_type_opens_after_creating() {
+        for (kind in NewFileKind.entries) {
+            val folder = File("build/tmp/new-file-every/${kind.name}").absoluteFile.apply { deleteRecursively(); mkdirs() }
+            val made = NewFile.create(kind, folder, "one", { byteArrayOf(1) }) { byteArrayOf(2) }
+            assertTrue(kind.name, made is NewFileResult.Created)
+            val created = made as NewFileResult.Created
+            // What opens it from the list is its name, so the name has to lead to the same editor.
+            assertEquals(kind.name, created.format, DocumentFormat.resolve(null, created.file.name))
+            folder.deleteRecursively()
+        }
+    }
 }

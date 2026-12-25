@@ -174,6 +174,11 @@ sealed interface PdfOp {
         override fun toJson(): JSONObject = JSONObject().put("op", "remove").put("pages", oneBased(pages))
     }
 
+    /** [count] blank pages, the first of them page [at], each the size of its neighbour. */
+    data class InsertBlankPages(val at: Int, val count: Int) : PdfOp {
+        override fun toJson(): JSONObject = JSONObject().put("op", "insertBlankPages").put("at", at + 1).put("count", count)
+    }
+
     /** Marks [quads] (boxes of the selected glyphs, as fractions of the page) of [page] in [colour]. */
     data class AddMarkup(
         val kind: MarkupKind,

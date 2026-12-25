@@ -30,6 +30,10 @@ internal object PageOrder {
     /** The edit that deletes [pages], in page order. */
     fun remove(pages: Set<Int>): PdfOp = PdfOp.Remove(pages.sorted())
 
+    /** The edit that adds a blank page after the last of [selected], or at the end when none is. */
+    fun addAfter(selected: Set<Int>, pageCount: Int): PdfOp =
+        PdfOp.InsertBlankPages(selected.maxOrNull()?.plus(1) ?: pageCount, 1)
+
     /** [selected] with [page] added when it is not in it, and taken out when it is. */
     fun toggle(selected: Set<Int>, page: Int): Set<Int> = if (page in selected) selected - page else selected + page
 }

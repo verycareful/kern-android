@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithContentDescription
+import dev.kern.editors.pdf.PageSizeChoice
 import dev.kern.editors.pptx.DeckChoice
 import dev.kern.shared.theme.KernTheme
 import dev.kern.slidesbridge.DeckTheme
@@ -52,20 +53,26 @@ class CreateSheetTest {
     /** Presses through the node's own action: under Robolectric a touch does not reach a sheet's window. */
     private fun SemanticsNodeInteraction.press() = performSemanticsAction(SemanticsActions.OnClick)
 
-    private var chosenDeck: DeckChoice? = null
+    private var chosen: NewFileChoice? = null
 
-    private fun show(themes: List<DeckTheme> = emptyList()) {
+    private fun show(themes: List<DeckTheme> = emptyList(), canMakePdf: Boolean = false) {
         compose.setContent {
             KernTheme {
                 CreateSheet(
                     folders = listOf(CreateFolder(folder, "Documents")),
-                    create = { kind, directory, typed, deck ->
-                        chosenDeck = deck
-                        NewFile.create(kind, directory, typed, { ByteArray(0) }, deck?.let { { "deck".toByteArray() } })
+                    create = { kind, directory, typed, choice ->
+                        chosen = choice
+                        val made = when (choice) {
+                            is DeckChoice -> "deck"
+                            is PageSizeChoice -> "pdf"
+                            else -> null
+                        }
+                        NewFile.create(kind, directory, typed, { ByteArray(0) }, made?.let { { it.toByteArray() } })
                     },
                     onCreated = { created = it },
                     onDismiss = {},
                     deckThemes = { themes },
+                    canMakePdf = canMakePdf,
                 )
             }
         }
@@ -101,9 +108,31 @@ class CreateSheetTest {
         compose.onNodeWithTag(CREATE_NAME_TAG).performTextReplacement("talk")
         compose.onNodeWithText("Create").performScrollTo().press()
         compose.waitForIdle()
-        assertEquals(DeckChoice("Ink", 720f, 540f), chosenDeck)
+        assertEquals(DeckChoice("Ink", 720f, 540f), chosen)
         assertEquals("talk.pptx", created!!.file.name)
         assertEquals("deck", created!!.file.readText())
+    }
+
+    @Test
+    fun a_pdf_is_made_in_the_page_size_chosen() {
+        show(canMakePdf = true)
+        compose.onNodeWithText("PDF").performScrollTo().press()
+        compose.onNodeWithText("A5").press()
+        compose.onNodeWithTag(CREATE_NAME_TAG).performTextReplacement("sheet")
+        compose.onNodeWithText("Create").performScrollTo().press()
+        compose.waitForIdle()
+        assertEquals(PageSizeChoice.A5, chosen)
+        assertEquals("sheet.pdf", created!!.file.name)
+    }
+
+    @Test
+    @Config(qualifiers = "+en-rUS")
+    fun letter_is_offered_first_where_it_is_the_everyday_paper() {
+        show(canMakePdf = true)
+        compose.onNodeWithText("PDF").performScrollTo().press()
+        compose.onNodeWithText("Create").performScrollTo().press()
+        compose.waitForIdle()
+        assertEquals(PageSizeChoice.LETTER, chosen)
     }
 
     @Test

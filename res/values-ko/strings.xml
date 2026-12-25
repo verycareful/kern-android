@@ -160,6 +160,11 @@
     <string name="create_new_title">New %1$s File</string>
     <string name="create_name">Name</string>
     <string name="create_folder">Folder</string>
+    <string name="create_page_size">Page Size</string>
+    <string name="page_a4">A4</string>
+    <string name="page_a5">A5</string>
+    <string name="page_letter">Letter</string>
+    <string name="page_legal">Legal</string>
     <string name="create_untitled">Untitled</string>
     <string name="create_error_empty">Type a name for the file.</string>
     <string name="create_error_slash">A name cannot contain /.</string>
@@ -394,6 +399,7 @@
     <string name="organise_rotate_left">왼쪽으로 회전</string>
     <string name="organise_rotate_right">오른쪽으로 회전</string>
     <string name="organise_delete">삭제</string>
+    <string name="organise_add">Add Page</string>
     <string name="organise_hint">페이지를 탭하여 선택하세요. 페이지를 길게 누른 뒤 드래그하면 이동합니다.</string>
     <plurals name="organise_selected">
         <item quantity="other">%1$d개 선택됨</item>

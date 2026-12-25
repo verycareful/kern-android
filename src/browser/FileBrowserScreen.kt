@@ -275,7 +275,8 @@ fun FileBrowserScreen(
         }
         CreateSheet(
             folders = folders,
-            create = { kind, directory, typed, deck -> vm.create(kind, directory, typed, deck) },
+            create = { kind, directory, typed, choice -> vm.create(kind, directory, typed, choice) },
+            canMakePdf = vm.canMakePdf,
             deckThemes = vm::deckThemes,
             onCreated = { made ->
                 creating = false

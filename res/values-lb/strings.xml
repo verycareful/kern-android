@@ -166,6 +166,11 @@
     <string name="create_new_title">New %1$s File</string>
     <string name="create_name">Name</string>
     <string name="create_folder">Folder</string>
+    <string name="create_page_size">Page Size</string>
+    <string name="page_a4">A4</string>
+    <string name="page_a5">A5</string>
+    <string name="page_letter">Letter</string>
+    <string name="page_legal">Legal</string>
     <string name="create_untitled">Untitled</string>
     <string name="create_error_empty">Type a name for the file.</string>
     <string name="create_error_slash">A name cannot contain /.</string>
@@ -409,6 +414,7 @@
     <string name="organise_rotate_left">Dréi lénks</string>
     <string name="organise_rotate_right">Dréi riets</string>
     <string name="organise_delete">Läschen</string>
+    <string name="organise_add">Add Page</string>
     <string name="organise_hint">Tipp op Säiten, fir se auszewielen. Drécks eng Säit laang a zéi se duerno, fir se ze verréckelen.</string>
     <plurals name="organise_selected">
         <item quantity="one">%1$d ausgewielt</item>

@@ -5,6 +5,7 @@ package dev.kern.editors.pptx
 
 import android.content.Context
 import dev.kern.R
+import dev.kern.browser.NewFileChoice
 import dev.kern.i18n.UiTextIOException
 import dev.kern.i18n.uiText
 import dev.kern.slidesbridge.DeckTheme
@@ -15,7 +16,7 @@ import java.io.IOException
 import java.util.UUID
 
 /** The look and size a new presentation is made with. */
-data class DeckChoice(val theme: String, val width: Float, val height: Float)
+data class DeckChoice(val theme: String, val width: Float, val height: Float) : NewFileChoice
 
 /** New presentations, made by the engine from one of Kern's own themes. */
 interface DeckMaker {

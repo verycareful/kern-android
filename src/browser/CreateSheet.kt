@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.kern.R
+import dev.kern.editors.pdf.PageSizeChoice
 import dev.kern.editors.pptx.DeckChoice
 import dev.kern.editors.pptx.SLIDE_SIZES
 import dev.kern.i18n.UiText
@@ -77,18 +79,22 @@ data class CreateFolder(val directory: File, val label: String)
  *
  * @param folders where a file can go, the one to start with first.
  * @param create makes the file; [onCreated] is called with it.
+ * @param canMakePdf whether PDF is among the kinds offered.
  */
 @Composable
 fun CreateSheet(
     folders: List<CreateFolder>,
-    create: suspend (NewFileKind, File, String, DeckChoice?) -> NewFileResult,
+    create: suspend (NewFileKind, File, String, NewFileChoice?) -> NewFileResult,
     onCreated: (NewFileResult.Created) -> Unit,
     onDismiss: () -> Unit,
     deckThemes: suspend () -> List<DeckTheme> = { emptyList() },
+    canMakePdf: Boolean = false,
 ) {
     val themes by produceState(emptyList<DeckTheme>()) { value = deckThemes() }
     var themeName by rememberSaveable { mutableStateOf("") }
     var wide by rememberSaveable { mutableStateOf(true) }
+    val locale = LocalConfiguration.current.locales[0]
+    var pageSize by rememberSaveable { mutableStateOf(PageSizeChoice.usualFor(locale)) }
     var kind by rememberSaveable { mutableStateOf<NewFileKind?>(null) }
     var typed by rememberSaveable { mutableStateOf("") }
     var folderPath by rememberSaveable { mutableStateOf("") }
@@ -108,7 +114,9 @@ fun CreateSheet(
     KernBottomSheet(onDismiss = onDismiss, title = title) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             when {
-                chosen == null -> for (option in NewFileKind.entries.filter { it != NewFileKind.POWERPOINT || themes.isNotEmpty() }) {
+                chosen == null -> for (option in NewFileKind.entries.filter {
+                    (it != NewFileKind.POWERPOINT || themes.isNotEmpty()) && (it != NewFileKind.PDF || canMakePdf)
+                }) {
                     SheetActionRow(
                         KernIcons.Doc,
                         stringResource(option.labelRes),
@@ -148,14 +156,16 @@ fun CreateSheet(
                         if (creating) return
                         creating = true
                         scope.launch {
-                            val deck = if (chosen == NewFileKind.POWERPOINT) {
-                                val theme = themes.firstOrNull { it.name == themeName } ?: themes.first()
-                                val (width, height) = SLIDE_SIZES[if (wide) 0 else 1].second
-                                DeckChoice(theme.name, width, height)
-                            } else {
-                                null
+                            val choice = when (chosen) {
+                                NewFileKind.POWERPOINT -> {
+                                    val theme = themes.firstOrNull { it.name == themeName } ?: themes.first()
+                                    val (width, height) = SLIDE_SIZES[if (wide) 0 else 1].second
+                                    DeckChoice(theme.name, width, height)
+                                }
+                                NewFileKind.PDF -> pageSize
+                                else -> null
                             }
-                            val result = create(chosen, folder.directory, typed, deck)
+                            val result = create(chosen, folder.directory, typed, choice)
                             creating = false
                             when (result) {
                                 is NewFileResult.Created -> onCreated(result)
@@ -175,6 +185,7 @@ fun CreateSheet(
                     if (chosen == NewFileKind.POWERPOINT) {
                         DeckLook(themes, themeName.ifEmpty { themes.firstOrNull()?.name.orEmpty() }, wide, { themeName = it }, { wide = it })
                     }
+                    if (chosen == NewFileKind.PDF) PageSizes(pageSize) { pageSize = it }
                     SheetActionRow(
                         KernIcons.Folder,
                         stringResource(R.string.create_folder),
@@ -186,6 +197,20 @@ fun CreateSheet(
             }
             Spacer(Modifier.height(12.dp))
         }
+    }
+}
+
+/** The paper size of a new PDF's page. */
+@Composable
+private fun PageSizes(selected: PageSizeChoice, onSelect: (PageSizeChoice) -> Unit) {
+    Text(
+        stringResource(R.string.create_page_size),
+        style = KernType.caption,
+        color = KernTheme.colors.textMid,
+        modifier = Modifier.padding(horizontal = 22.dp),
+    )
+    PageSizeChoice.entries.forEach { size ->
+        OptionRow(stringResource(size.labelRes), selected = size == selected) { onSelect(size) }
     }
 }
 

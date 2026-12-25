@@ -86,11 +86,12 @@ internal const val TILE_TAG_PREFIX = "organise-page-"
 internal const val ROTATE_LEFT_TAG = "organise-rotate-left"
 internal const val ROTATE_RIGHT_TAG = "organise-rotate-right"
 internal const val DELETE_TAG = "organise-delete"
+internal const val ADD_TAG = "organise-add"
 internal const val CONFIRM_DELETE_TAG = "organise-confirm-delete"
 
 /**
  * The Organise pages sheet: every page as a picture. Tap pages to select them, press and hold one
- * and drag it to move it; rotate and delete act on the selection. Each action is one edit of the
+ * and drag it to move it; rotate and delete act on the selection, and a new blank page goes after it. Each action is one edit of the
  * open document, so it goes through the first-edit warning and can be undone from the top bar.
  */
 @Composable
@@ -200,6 +201,11 @@ internal fun OrganisePagesSheet(vm: PdfEditorViewModel, onDismiss: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             val any = selected.isNotEmpty() && !busy
+            ActionButton(KernIcons.Plus, stringResource(R.string.organise_add), ADD_TAG, enabled = !busy) {
+                val add = PageOrder.addAfter(selected, count)
+                selected = emptySet()
+                vm.requestEdit(add)
+            }
             ActionButton(KernIcons.RotateLeft, stringResource(R.string.organise_rotate_left), ROTATE_LEFT_TAG, enabled = any) {
                 vm.requestEdit(PageOrder.rotate(selected, PageOrder.ROTATE_LEFT))
             }
@@ -313,7 +319,7 @@ private fun RowScope.ActionButton(icon: ImageVector, label: String, tag: String,
         danger -> colors.danger
         else -> colors.accent
     }
-    // The three actions share the width equally, so a long label wraps under its own icon.
+    // The actions share the width equally, so a long label wraps under its own icon.
     Column(
         Modifier
             .weight(1f)
