@@ -14,6 +14,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kern.shared.spell.Checked
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.find.FindMessages
 import dev.kern.shared.find.FindSearch
@@ -517,6 +521,16 @@ class TextEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
             }
             onResult(result.isSuccess, result.exceptionOrNull()?.uiReasonOrNull())
         }
+    }
+
+    /** Spelling of the text; code is not checked. Declared last: it reads the state above as soon as it is made. */
+    val spell = SpellSession(Spelling.of(app), viewModelScope) {
+        if (loading || codeLanguage != null) null else Checked(state.text, markdown)
+    }
+
+    /** Puts [with] where the marked word stands. */
+    fun replaceWord(word: Misspelt, with: String) {
+        if (word.standsIn(state.text)) edit(word.from, word.to, with, TextRange(word.from + with.length))
     }
 
     companion object {

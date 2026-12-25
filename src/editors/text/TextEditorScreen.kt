@@ -24,6 +24,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import dev.kern.shared.spell.SpellBar
 import dev.kern.editors.markdown.MarkdownPreview
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceKeeper
@@ -92,6 +93,7 @@ fun TextEditorScreen(
         actions = if (vm.markdown) ({ ModeSwitch(vm) }) else null,
         notices = { Problems(vm) },
         tools = if (editing) sourceTools(vm) else emptyList(),
+        picked = vm.spell.picked?.takeIf { editing }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         bars = bars,
     ) { padding ->
         Box(Modifier.fillMaxSize().background(KernTheme.colors.bg)) {

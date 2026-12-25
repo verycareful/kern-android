@@ -175,6 +175,15 @@
     <string name="create_book_title">Title</string>
     <string name="create_book_author">Author</string>
     <string name="create_book_language">Language</string>
+    <string name="settings_group_spelling">Spelling</string>
+    <string name="spell_check">Check Spelling</string>
+    <string name="spell_check_sub">Underlines words no dictionary has</string>
+    <string name="spell_language">Spelling Language</string>
+    <string name="spell_add_dictionary">Add a Dictionary</string>
+    <string name="spell_add_dictionary_sub">Pick its .dic and .aff files together</string>
+    <string name="spell_dictionary_refused">Pick one .dic file and the .aff file of the same name</string>
+    <string name="spell_add">Add %1$s to Dictionary</string>
+    <string name="spell_ignore">Ignore</string>
     <string name="create_page_size">Page Size</string>
     <string name="page_a4">A4</string>
     <string name="page_a5">A5</string>

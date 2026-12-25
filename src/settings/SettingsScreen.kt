@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.kern.i18n.AppLocale
 import dev.kern.i18n.likelyScript
+import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
@@ -63,7 +64,7 @@ internal val AccentSwatch = 30.dp
 internal val AccentCheckSize = 16.dp
 internal val AccentRingWidth = 2.dp
 internal val TrailingIconSize = 18.dp
-internal const val APP_VERSION = "0.3.0.0.21"
+internal const val APP_VERSION = "0.3.0.0.22"
 internal const val SCAN_DOCUMENTS_PATH = "/Documents"
 internal const val SCAN_DOWNLOADS_PATH = "/Downloads"
 
@@ -114,6 +115,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLanguage: () -> Unit, modifier: Mod
                 scanDownloads = settings.scanDownloads,
                 onScanDownloads = settings::updateScanDownloads,
             )
+            SpellingGroup(Spelling.of(LocalContext.current))
             PrivacyGroup()
             AboutGroup(onShowLicense = { showLicense = true }, onShowNotices = { showNotices = true })
             Spacer(Modifier.height(BottomSpacer))
