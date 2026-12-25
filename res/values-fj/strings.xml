@@ -316,13 +316,6 @@
     <string name="open_failed_pdf">E sega ni rawa ni dolava na PDF.</string>
     <string name="open_failed_epub">E sega ni rawa ni dolava na EPUB.</string>
     <string name="epub_drm">Na EPUB oqo e taqomaki ena DRM ka e sega ni rawa ni edit.</string>
-    <string name="epub_opf_missing">EPUB e cala: na OPF e sega ni kunei (%1$s)</string>
-    <string name="epub_no_chapters">Na EPUB oqo e sega na wase e rawa ni wili.</string>
-    <string name="epub_not_saved_encoding">E sega ni maroroi: na %1$s e tiko kina na ivola e sega ni donu ena nona encoding.</string>
-    <string name="epub_not_saved_markup">E sega ni maroroi: na veisau ena %1$s e sega ni rawa ni biuta ena nona markup.</string>
-    <string name="epub_container_missing">EPUB e cala: e sega na META-INF/container.xml</string>
-    <string name="epub_no_rootfile">EPUB e cala: e sega na rootfile ena container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB e cala: na rootfile e sega na full-path</string>
     <string name="epub_not_valid">E sega ni EPUB e donu (lala se e sega ni rawa ni wili na archive).</string>
     <string name="open_failed_spreadsheet">E sega ni rawa ni dolava na spreadsheet.</string>
     <string name="open_failed_file">E sega ni rawa ni dolava na faile.</string>
@@ -599,6 +592,12 @@
     <string name="epub_default_title">Ivola</string>
     <string name="epub_chapter_n">Wase %1$d</string>
     <string name="epub_no_text">E sega na ivola e rawa ni wili ena wase oqo.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Ka e tiko kina</string>
     <string name="epub_prev_chapter">Wase e liu</string>
     <string name="epub_toc">Lisi ni ka e tiko kina</string>

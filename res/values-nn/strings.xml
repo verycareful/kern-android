@@ -327,13 +327,6 @@
     <string name="open_failed_pdf">Kunne ikkje opne PDF-fila.</string>
     <string name="open_failed_epub">Kunne ikkje opne EPUB-fila.</string>
     <string name="epub_drm">Denne EPUB-fila er DRM-verna og kan ikkje redigerast.</string>
-    <string name="epub_opf_missing">Ugyldig EPUB: fann ikkje OPF (%1$s)</string>
-    <string name="epub_no_chapters">Denne EPUB-fila har ingen lesbare kapittel.</string>
-    <string name="epub_not_saved_encoding">Ikkje lagra: %1$s har teikn som ikkje er gyldige i kodinga.</string>
-    <string name="epub_not_saved_markup">Ikkje lagra: endringa i %1$s kunne ikkje setjast inn i oppmerkinga.</string>
-    <string name="epub_container_missing">Ugyldig EPUB: manglar META-INF/container.xml</string>
-    <string name="epub_no_rootfile">Ugyldig EPUB: ingen rootfile i container.xml</string>
-    <string name="epub_rootfile_no_path">Ugyldig EPUB: rootfile har ingen full-path</string>
     <string name="epub_not_valid">Ikkje ein gyldig EPUB (tomt eller uleseleg arkiv).</string>
     <string name="open_failed_spreadsheet">Kunne ikkje opne reknearket.</string>
     <string name="open_failed_file">Kunne ikkje opne fila.</string>
@@ -621,6 +614,12 @@
     <string name="epub_default_title">Bok</string>
     <string name="epub_chapter_n">Kapittel %1$d</string>
     <string name="epub_no_text">Ingen lesbar tekst i dette kapitlet.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Innhald</string>
     <string name="epub_prev_chapter">Førre kapittel</string>
     <string name="epub_toc">Innhaldsliste</string>

@@ -316,13 +316,6 @@
     <string name="open_failed_pdf">Mi no save openem PDF.</string>
     <string name="open_failed_epub">Mi no save openem EPUB.</string>
     <string name="epub_drm">EPUB ia i gat DRM protekson mo i no save senis.</string>
-    <string name="epub_opf_missing">EPUB i no stret: mi no faenem OPF (%1$s)</string>
-    <string name="epub_no_chapters">EPUB ia i nogat jaepta we i save ridim.</string>
-    <string name="epub_not_saved_encoding">I no sev: %1$s i gat ol leta we i no stret long enkoding blong hem.</string>
-    <string name="epub_not_saved_markup">I no sev: senis long %1$s i no save go long markap blong hem.</string>
-    <string name="epub_container_missing">EPUB i no stret: META-INF/container.xml i no stap</string>
-    <string name="epub_no_rootfile">EPUB i no stret: nogat rootfile long container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB i no stret: rootfile i nogat full-path</string>
     <string name="epub_not_valid">I no wan stret EPUB (arkaiv i empti o i no save ridim).</string>
     <string name="open_failed_spreadsheet">Mi no save openem spredsit.</string>
     <string name="open_failed_file">Mi no save openem fael.</string>
@@ -599,6 +592,12 @@
     <string name="epub_default_title">Buk</string>
     <string name="epub_chapter_n">Jaepta %1$d</string>
     <string name="epub_no_text">Nogat teks i save ridim long jaepta ia.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Kontent</string>
     <string name="epub_prev_chapter">Jaepta bifo</string>
     <string name="epub_toc">Tebol blong kontent</string>

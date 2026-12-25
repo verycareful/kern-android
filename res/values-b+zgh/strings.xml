@@ -320,13 +320,6 @@
     <string name="open_failed_pdf">ⴰⵍⴷⵉ ⵏ PDF ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <string name="open_failed_epub">ⴰⵍⴷⵉ ⵏ EPUB ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <string name="epub_drm">EPUB-ⴰⴳⵉ ⵢⵜⵜⵡⴰⵃⵔⵣ ⵙ DRM, ⵓⵔ ⵢⵣⵎⵉⵔ ⴰⵔⴰ ⴰⴷ ⵢⵜⵜⵡⴰⵥⵔⴳ.</string>
-    <string name="epub_opf_missing">EPUB ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ: OPF ⵓⵍⴰⵛ-ⵉⵜ (%1$s)</string>
-    <string name="epub_no_chapters">EPUB-ⴰⴳⵉ ⵓⵍⴰⵛ ⴷⴳ-ⵙ ⵉⵃⵔⵉⵛⵏ ⴰⵔⴰ ⵢⵜⵜⵡⴰⵖⵔⵏ.</string>
-    <string name="epub_not_saved_encoding">ⵓⵔ ⵢⵜⵜⵡⴰⵙⴽⵍⵙ ⴰⵔⴰ: %1$s ⵢⵙⵄⴰ ⵉⵙⴽⴽⵉⵍⵏ ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ ⴷⴳ ⵓⵙⵔⴳⵣⵉ-ⵉⵏⵙ.</string>
-    <string name="epub_not_saved_markup">ⵓⵔ ⵢⵜⵜⵡⴰⵙⴽⵍⵙ ⴰⵔⴰ: ⴰⴱⴷⴷⵍ ⵏ %1$s ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⵔⴰ ⴰⴷ ⵢⵜⵜⵡⴰⵔⵔ ⴷⴳ ⵢⵉⵛⵛⵓⵔⵏ-ⵉⵙ.</string>
-    <string name="epub_container_missing">EPUB ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ: META-INF/container.xml ⵓⵍⴰⵛ-ⵉⵜ</string>
-    <string name="epub_no_rootfile">EPUB ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ: ⵓⵍⴰⵛ rootfile ⴷⴳ container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB ⵓⵔ ⵏⵚⵃ ⴰⵔⴰ: rootfile ⵓⵍⴰⵛ-ⵉⵜ full-path</string>
     <string name="epub_not_valid">ⵎⴰⵞⵞⵉ ⴷ EPUB ⴰⵎⵖⵜⵓ (ⴰⵖⴱⴰⵔ ⵉⵍⵎ ⵏⵖ ⵓⵔ ⵢⵜⵜⵡⴰⵖⵔ ⴰⵔⴰ).</string>
     <string name="open_failed_spreadsheet">ⴰⵍⴷⵉ ⵏ ⵜⴱⵍⴰ ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
     <string name="open_failed_file">ⴰⵍⴷⵉ ⵏ ⵓⴼⴰⵢⵍⵓ ⵓⵔ ⵢⴷⴷⵉ ⴰⵔⴰ.</string>
@@ -603,6 +596,12 @@
     <string name="epub_default_title">ⴰⴷⵍⵉⵙ</string>
     <string name="epub_chapter_n">ⴰⵃⵔⵉⵛ %1$d</string>
     <string name="epub_no_text">ⵓⵍⴰⵛ ⴰⴹⵔⵉⵙ ⴰⵔⴰ ⵢⵜⵜⵡⴰⵖⵔⵏ ⴷⴳ ⵓⵃⵔⵉⵛ-ⴰⴳⵉ.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">ⴰⴳⴱⵓⵔ</string>
     <string name="epub_prev_chapter">ⴰⵃⵔⵉⵛ ⵢⵣⵔⵉⵏ</string>
     <string name="epub_toc">ⵓⵎⵓⵖ ⵏ ⵢⵉⵃⵔⵉⵛⵏ</string>

@@ -315,13 +315,6 @@
     <string name="open_failed_pdf">Kāore i taea te whakatuwhera i te PDF.</string>
     <string name="open_failed_epub">Kāore i taea te whakatuwhera i te EPUB.</string>
     <string name="epub_drm">Kua tiakina tēnei EPUB e te DRM, ā, kāore e taea te whakatika.</string>
-    <string name="epub_opf_missing">EPUB muna: kāore i kitea te OPF (%1$s)</string>
-    <string name="epub_no_chapters">Kāore he pene ka taea te pānui i tēnei EPUB.</string>
-    <string name="epub_not_saved_encoding">Kāore i tiakina: kei roto i a %1$s ētahi tohu kāore e tika ana i tōna whakawaehere.</string>
-    <string name="epub_not_saved_markup">Kāore i tiakina: kāore i taea te tuku i te huringa ki a %1$s ki tōna tohutohu.</string>
-    <string name="epub_container_missing">EPUB muna: kei te ngaro a META-INF/container.xml</string>
-    <string name="epub_no_rootfile">EPUB muna: kāore he rootfile i roto i a container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB muna: kāore he full-path a rootfile</string>
     <string name="epub_not_valid">Ehara i te EPUB tika (he puranga kau, he puranga e kore e pānuitia rānei).</string>
     <string name="open_failed_spreadsheet">Kāore i taea te whakatuwhera i te whakaterenga.</string>
     <string name="open_failed_file">Kāore i taea te whakatuwhera i te kōnae.</string>
@@ -598,6 +591,12 @@
     <string name="epub_default_title">Pukapuka</string>
     <string name="epub_chapter_n">Pene %1$d</string>
     <string name="epub_no_text">Kāore he tuhinga ka taea te pānui i tēnei pene.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Ihirangi</string>
     <string name="epub_prev_chapter">Pene o mua</string>
     <string name="epub_toc">Rārangi ihirangi</string>

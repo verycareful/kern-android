@@ -328,13 +328,6 @@
     <string name="open_failed_pdf">PDF haina kukwanisa kuvhurwa.</string>
     <string name="open_failed_epub">EPUB haina kukwanisa kuvhurwa.</string>
     <string name="epub_drm">EPUB iyi inodzivirirwa neDRM uye haigone kuchinjwa.</string>
-    <string name="epub_opf_missing">EPUB isina kururama: OPF haina kuwanikwa (%1$s)</string>
-    <string name="epub_no_chapters">EPUB iyi haina zvitsauko zvinoverengeka.</string>
-    <string name="epub_not_saved_encoding">Hazvina kuchengetwa: %1$s ine mavara asina kuvhenekera muencoding yayo.</string>
-    <string name="epub_not_saved_markup">Hazvina kuchengetwa: shanduko ye%1$s haina kukwanisa kuiswa mumarkup yayo.</string>
-    <string name="epub_container_missing">EPUB isina kururama: META-INF/container.xml haipo</string>
-    <string name="epub_no_rootfile">EPUB isina kururama: hapana rootfile mucontainer.xml</string>
-    <string name="epub_rootfile_no_path">EPUB isina kururama: rootfile haina full-path</string>
     <string name="epub_not_valid">Haisi EPUB yakanaka (archive isina chinhu kana isingaverengeki).</string>
     <string name="open_failed_spreadsheet">Spreadsheet haina kukwanisa kuvhurwa.</string>
     <string name="open_failed_file">Faira haina kukwanisa kuvhurwa.</string>
@@ -622,6 +615,12 @@
     <string name="epub_default_title">Bhuku</string>
     <string name="epub_chapter_n">Chitsauko %1$d</string>
     <string name="epub_no_text">Hapana zvinyorwa zvinoverengeka muchitsauko ichi.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Zvirimo</string>
     <string name="epub_prev_chapter">Chitsauko chakapfuura</string>
     <string name="epub_toc">Rondedzero yezvirimo</string>

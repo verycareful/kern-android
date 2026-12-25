@@ -68,7 +68,7 @@ class EpubSaveInstrumentedTest {
         ZipOutputStream(book.outputStream()).use { zip ->
             val entries = mapOf(
                 "META-INF/container.xml" to """<container><rootfiles><rootfile full-path="b.opf"/></rootfiles></container>""",
-                "b.opf" to """<package><manifest><item id="c" href="ch.xhtml"/></manifest><spine><itemref idref="c"/></spine></package>""",
+                "b.opf" to """<package><metadata/><manifest><item id="c" href="ch.xhtml"/></manifest><spine><itemref idref="c"/></spine></package>""",
                 "ch.xhtml" to chapter("there", "Two"),
             )
             for ((name, text) in entries) {

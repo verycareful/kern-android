@@ -315,13 +315,6 @@
     <string name="open_failed_pdf">La konsege loke PDF.</string>
     <string name="open_failed_epub">La konsege loke EPUB.</string>
     <string name="epub_drm">EPUB ne\'e proteje ho DRM no labele edita.</string>
-    <string name="epub_opf_missing">EPUB la válidu: la hetan OPF (%1$s)</string>
-    <string name="epub_no_chapters">EPUB ne\'e la iha kapítulu ne\'ebé bele lee.</string>
-    <string name="epub_not_saved_encoding">La salva: %1$s iha karakter ne\'ebé la válidu iha nia kodifikasaun.</string>
-    <string name="epub_not_saved_markup">La salva: edisaun ba %1$s la bele tau iha nia marka.</string>
-    <string name="epub_container_missing">EPUB la válidu: META-INF/container.xml falta</string>
-    <string name="epub_no_rootfile">EPUB la válidu: la iha rootfile iha container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB la válidu: rootfile la iha full-path</string>
     <string name="epub_not_valid">La\'ós EPUB válidu (arkivu mamuk ka la bele lee).</string>
     <string name="open_failed_spreadsheet">La konsege loke folha kalkulu.</string>
     <string name="open_failed_file">La konsege loke fisheiru.</string>
@@ -598,6 +591,12 @@
     <string name="epub_default_title">Livru</string>
     <string name="epub_chapter_n">Kapítulu %1$d</string>
     <string name="epub_no_text">La iha testu ne\'ebé bele lee iha kapítulu ne\'e.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Konteúdu</string>
     <string name="epub_prev_chapter">Kapítulu molok</string>
     <string name="epub_toc">Índise konteúdu</string>

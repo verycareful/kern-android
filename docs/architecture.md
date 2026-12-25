@@ -15,7 +15,7 @@ Kern is a single-Activity Android app built with Kotlin and Jetpack Compose. It 
 | Word editor | `src/editors/word/` | Apache POI docx |
 | PowerPoint editor | `src/editors/pptx/` | slides drawn and edited by kernkraft: text, objects, tables, pictures, slides and notes |
 | PDF editor | `src/editors/pdf/` | Compose PDF viewer and editor: pages, annotations, text |
-| EPUB reader | `src/editors/epub/` | jsoup-backed chapter text editing |
+| EPUB reader | `src/editors/epub/` | reading and editing on kernkraft's EPUB engine (`src/epub-bridge/`) |
 | Text and Markdown editor | `src/editors/text/` | Raw source editor for Markdown, plain text and code; Markdown toolbar, colours, line numbers and syntax errors |
 | Markdown preview | `src/editors/markdown/` | the offline WebView preview of kernkraft's page |
 | PDF bridge | `src/pdf-bridge/` | JNI bridge to the kernkraft PDF engine |
@@ -100,9 +100,13 @@ Kern's screens follow the direction of the app's language. Documents are laid ou
 
 Settings > Notices shows the licence of everything in the app. A build task (`generate<Variant>Notices` in `build.gradle.kts`) writes them into the assets: for each runtime library, the licence and notice files from its jar and the licence its POM names, with `licenses/libraries/` and `licenses/common/` filling in where a jar has none; and for bundled fonts and preview assets, the entries in `licenses/index.tsv`.
 
+## Books
+
+An open EPUB is a working copy that kernkraft's EPUB engine reads and writes, held the same way as a presentation's. The engine owns the book's text, its undo history and its saving; the screen draws the blocks it is given (headings, paragraphs, lists, quotations, tables, pictures) and sends each change back. A signed book asks before a save removes its signature.
+
 ## Presentations
 
-An open presentation is a copy in the cache that kernkraft's slides engine reads and writes (`src/editors/pptx/SlideSession.kt`). The screen draws each object as a picture of its own, and every change (typing, objects, tables, slides, notes) goes to the engine, which keeps the undo history. A save is written back only if the document is still what was read, so another app's change is never overwritten.
+An open presentation is a copy in the cache that kernkraft's slides engine reads and writes (`src/shared/io/WorkingCopy.kt`). The screen draws each object as a picture of its own, and every change (typing, objects, tables, slides, notes) goes to the engine, which keeps the undo history. A save is written back only if the document is still what was read, so another app's change is never overwritten.
 
 Unsaved changes are also written to a recovery copy (`SlideRecovery.kt`, in storage that is not backed up) two seconds after they are made and when the app is stopped. The next opening offers to restore them.
 
@@ -120,7 +124,6 @@ Unsaved changes are also written to a recovery copy (`SlideRecovery.kt`, in stor
 |---------|---------|---------|
 | Apache POI | xlsx, docx | Apache 2.0 |
 | OpenCSV | CSV parsing | Apache 2.0 |
-| jsoup | EPUB XHTML | MIT |
 | KaTeX (bundled asset) | Maths in the Markdown preview | MIT |
 | Mermaid (bundled asset, built by `scripts/mermaid/build.mjs`) | Diagrams in the Markdown preview | MIT |
 | elkjs (inside the Mermaid bundle) | ELK diagram layout | GPL-3.0-or-later (offered with EPL-2.0) |

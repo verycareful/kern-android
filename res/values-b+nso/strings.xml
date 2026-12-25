@@ -328,13 +328,6 @@
     <string name="open_failed_pdf">PDF e paletšwe go bulwa.</string>
     <string name="open_failed_epub">EPUB e paletšwe go bulwa.</string>
     <string name="epub_drm">EPUB ye e šireleditšwe ke DRM gomme e ka se lokišwe.</string>
-    <string name="epub_opf_missing">EPUB ye e sa nepago: OPF ga e a hwetšwa (%1$s)</string>
-    <string name="epub_no_chapters">EPUB ye ga e na dikgaolo tšeo di balwago.</string>
-    <string name="epub_not_saved_encoding">Ga se a bolokwa: %1$s e na le ditlhaka tšeo di sa nepago go khouto ya yona.</string>
-    <string name="epub_not_saved_markup">Ga se a bolokwa: phetogo go %1$s e paletšwe go bewa go mmakapo wa yona.</string>
-    <string name="epub_container_missing">EPUB ye e sa nepago: META-INF/container.xml e a hlaka</string>
-    <string name="epub_no_rootfile">EPUB ye e sa nepago: ga go rootfile go container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB ye e sa nepago: rootfile ga e na full-path</string>
     <string name="epub_not_valid">Ga se EPUB ye e nepilego (kgoboko ye e lefeela goba ye e sa balwego).</string>
     <string name="open_failed_spreadsheet">Spreadsheet e paletšwe go bulwa.</string>
     <string name="open_failed_file">Faele e paletšwe go bulwa.</string>
@@ -622,6 +615,12 @@
     <string name="epub_default_title">Puku</string>
     <string name="epub_chapter_n">Kgaolo %1$d</string>
     <string name="epub_no_text">Ga go mongwalo wo o balwago kgaolong ye.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Diteng</string>
     <string name="epub_prev_chapter">Kgaolo ya pele</string>
     <string name="epub_toc">Lenaneo la diteng</string>

@@ -1,156 +1,217 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
 package dev.kern.editors.epub
 
 import android.net.Uri
 import android.os.Looper
-import java.io.ByteArrayOutputStream
+import dev.kern.epubbridge.BlockKind
+import dev.kern.epubbridge.BookEdit
+import dev.kern.epubbridge.BookException
+import dev.kern.epubbridge.RunStyle
 import java.io.File
-import java.util.zip.CRC32
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
-import org.junit.After
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import dev.kern.R
-import dev.kern.i18n.uiQuantity
-import dev.kern.i18n.uiText
-import dev.kern.shared.find.settle
 
-/** Find and replace through the EPUB ViewModel: every chapter is searched and edited. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class EpubEditorViewModelTest {
 
-    private lateinit var dir: File
+    @get:Rule
+    val temp = TemporaryFolder()
 
-    @Before
-    fun makeDir() {
-        dir = File("build/tmp/epub-editor-vm-test").apply { deleteRecursively(); mkdirs() }
-    }
+    private lateinit var document: File
+    private lateinit var book: FakeBook
+    private var said: Pair<Boolean, Any?>? = null
 
-    @After
-    fun removeDir() {
-        dir.deleteRecursively()
-    }
-
-    private fun chapter(body: String) =
-        """<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>c</title></head><body>$body</body></html>"""
-
-    /** Chapter 1: "A cat." and "No match." Chapter 2: "cat and cat". */
-    private fun book(): ByteArray {
-        val entries = listOf(
-            "mimetype" to "application/epub+zip",
-            "META-INF/container.xml" to """<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>""",
-            "OEBPS/content.opf" to """<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Book</dc:title></metadata><manifest><item id="c1" href="ch1.xhtml" media-type="application/xhtml+xml"/><item id="c2" href="ch2.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/><itemref idref="c2"/></spine></package>""",
-            "OEBPS/ch1.xhtml" to chapter("<p>A cat.</p><p>No match.</p>"),
-            "OEBPS/ch2.xhtml" to chapter("<p>cat and cat</p>"),
+    private fun open(
+        vararg chapters: Pair<String, List<dev.kern.epubbridge.Block>> =
+            arrayOf(chapterOf("One", "a cat", "a dog"), chapterOf("Two", "the cat sat")),
+        signed: Boolean = false,
+    ): EpubEditorViewModel {
+        document = temp.newFile("book.epub").apply { writeText("as opened") }
+        val vm = EpubEditorViewModel(
+            RuntimeEnvironment.getApplication(),
+            { file -> FakeBook(file, chapters.toList(), signed).also { book = it } },
+            Dispatchers.Unconfined,
         )
-        val out = ByteArrayOutputStream()
-        ZipOutputStream(out).use { zip ->
-            for ((name, text) in entries) {
-                val data = text.toByteArray()
-                zip.putNextEntry(
-                    ZipEntry(name).apply {
-                        if (name == "mimetype") {
-                            method = ZipEntry.STORED
-                            size = data.size.toLong()
-                            compressedSize = data.size.toLong()
-                            crc = CRC32().apply { update(data) }.value
-                        }
-                    },
-                )
-                zip.write(data)
-                zip.closeEntry()
-            }
-        }
-        return out.toByteArray()
-    }
-
-    private fun open(): EpubEditorViewModel {
-        val file = File(dir, "book.epub").apply { writeBytes(book()) }
-        val vm = EpubEditorViewModel(RuntimeEnvironment.getApplication())
-        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        vm.start(Uri.fromFile(document).toString())
         waitFor { !vm.loading }
-        vm.find.open()
-        vm.find.query = "cat"
-        vm.find.replacement = "owl"
-        vm.search.settle()
+        assertNull(vm.error)
         return vm
     }
 
     private fun waitFor(done: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + TIMEOUT_MS
+        val until = System.currentTimeMillis() + 10_000
         while (!done()) {
-            check(System.currentTimeMillis() < deadline) { "timed out" }
+            check(System.currentTimeMillis() < until) { "timed out" }
             shadowOf(Looper.getMainLooper()).idle()
-            Thread.sleep(POLL_MS)
+            Thread.sleep(5)
         }
     }
 
     private fun texts(vm: EpubEditorViewModel, chapter: Int): List<String> {
         vm.goToChapter(chapter)
-        return vm.currentBlocks.map { vm.blockText(it) }
+        return vm.currentBlocks.map { it.text }
+    }
+
+    private fun find(vm: EpubEditorViewModel, query: String, count: Int) {
+        vm.find.open()
+        vm.find.query = query
+        waitFor { vm.matchCount == count }
+    }
+
+    private fun save(vm: EpubEditorViewModel) {
+        said = null
+        vm.save { ok, message -> said = ok to message }
     }
 
     @Test
     fun find_searchesEveryChapterInOrder() {
         val vm = open()
-        assertEquals(3, vm.matchCount)
-        assertEquals(listOf(0, 1, 1), vm.matches.map { it.key.chapter })
+        find(vm, "cat", 2)
+        assertEquals(listOf(0 to 0, 1 to 0), vm.matches.map { it.key.chapter to it.key.position })
     }
 
     @Test
     fun replaceCurrent_editsAChapterThatIsNotOnScreen() {
         val vm = open()
-        vm.find.next(vm.matchCount)
-        assertEquals(0, vm.currentChapter)
+        find(vm, "sat", 1)
+        vm.find.replacement = "ran"
         vm.replaceCurrent()
+        assertEquals(listOf("the cat ran"), texts(vm, 1))
         assertTrue(vm.dirty)
-        assertEquals("owl and cat", texts(vm, 1).single())
-        assertEquals("A cat.", texts(vm, 0).first())
     }
 
     @Test
-    fun replaceAll_coversEveryChapter() {
+    fun replaceAll_coversEveryChapter_asOneStepOfUndo() {
         val vm = open()
+        find(vm, "cat", 2)
+        vm.find.replacement = "ox"
         vm.replaceAll()
-        assertEquals(uiQuantity(R.plurals.find_replaced, 3), vm.find.message!!.text)
-        assertEquals("A owl.", texts(vm, 0).first())
-        assertEquals("owl and owl", texts(vm, 1).single())
+        assertEquals(listOf("a ox", "a dog"), texts(vm, 0))
+        assertEquals(listOf("the ox sat"), texts(vm, 1))
+        vm.undo()
+        assertEquals(listOf("a cat", "a dog"), texts(vm, 0))
+        assertEquals(listOf("the cat sat"), texts(vm, 1))
+        assertFalse(vm.dirty)
     }
 
     @Test
-    fun replacingBackToTheOriginal_clearsTheEdit() {
+    fun a_replacement_that_differs_from_match_to_match_is_made_in_each_block() {
         val vm = open()
-        vm.replaceCurrent()
+        vm.find.regex = true
+        find(vm, "(cat|dog)", 3)
+        vm.find.replacement = "$1s"
+        vm.replaceAll()
+        assertEquals(listOf("a cats", "a dogs"), texts(vm, 0))
+        assertEquals(listOf("the cats sat"), texts(vm, 1))
+        assertEquals(0, book.replaced)
+    }
+
+    @Test
+    fun enter_splits_a_block_and_backspace_at_its_start_joins_it_again() {
+        val vm = open(chapterOf("One", "ab"))
+        vm.split(0, "ab", 1)
+        assertEquals(listOf("a", "b"), vm.currentBlocks.map { it.text })
+        assertEquals(1 to 0, vm.caret?.let { it.block to it.offset })
+        vm.join(1)
+        assertEquals(listOf("ab"), vm.currentBlocks.map { it.text })
+        assertEquals(0 to 1, vm.caret?.let { it.block to it.offset })
+        // The first block has nothing before it to join.
+        val asked = book.edits.size
+        vm.join(0)
+        assertEquals(asked, book.edits.size)
+    }
+
+    @Test
+    fun bold_goes_on_the_picked_text_and_off_again() {
+        val vm = open(chapterOf("One", "one two"))
+        vm.select(0, 4, 7)
+        assertFalse(vm.has(RunStyle.BOLD))
+        vm.toggle(RunStyle.BOLD)
+        assertTrue(vm.has(RunStyle.BOLD))
+        vm.toggle(RunStyle.BOLD)
+        assertEquals(false, (book.edits.last() as BookEdit.Format).on)
+        vm.setKind(2)
+        assertEquals(BlockKind.HEADING, vm.currentBlocks[0].kind)
+    }
+
+    @Test
+    fun a_save_reaches_the_document() {
+        val vm = open()
+        vm.setText(0, "a fox")
+        save(vm)
+        waitFor { said != null }
+        assertEquals(true to null, said)
+        assertEquals("a fox\na dog\nthe cat sat", document.readText())
+        assertFalse(vm.dirty)
+    }
+
+    @Test
+    fun a_document_changed_outside_is_not_overwritten() {
+        val vm = open()
+        vm.setText(0, "a fox")
+        document.writeText("from another app")
+        save(vm)
+        waitFor { said != null }
+        assertEquals(false, said?.first)
+        assertEquals("from another app", document.readText())
         assertTrue(vm.dirty)
-        vm.find.query = "owl"
-        vm.find.replacement = "cat"
-        vm.search.settle()
-        vm.replaceCurrent()
+    }
+
+    @Test
+    fun a_signed_book_asks_before_its_signature_is_removed() {
+        val vm = open(signed = true)
+        vm.setText(0, "a fox")
+        save(vm)
+        waitFor { vm.signatureAsked != null }
+        assertNull(said)
+        vm.signatureAsked!!(false)
+        assertEquals(false, said?.first)
+        assertEquals("as opened", document.readText())
+
+        save(vm)
+        waitFor { vm.signatureAsked != null }
+        said = null
+        vm.signatureAsked!!(true)
+        waitFor { said != null }
+        assertEquals(true, said?.first)
+        assertTrue(document.readText().startsWith("a fox"))
+    }
+
+    @Test
+    fun a_change_the_engine_refuses_is_said_and_changes_nothing() {
+        val vm = open()
+        book.refuse = BookException("Refused", "not there")
+        vm.setText(0, "a fox")
+        assertEquals("a cat", vm.currentBlocks[0].text)
+        assertTrue(vm.problem != null)
         assertFalse(vm.dirty)
     }
 
     @Test
     fun aFileThatFailsToOpen_keepsItsName() {
-        val file = File(dir, "broken.epub").apply { writeBytes("not a document".toByteArray()) }
-        val vm = EpubEditorViewModel(RuntimeEnvironment.getApplication())
-        vm.start(Uri.fromFile(file.absoluteFile).toString())
+        val file = temp.newFile("broken.epub")
+        val vm = EpubEditorViewModel(
+            RuntimeEnvironment.getApplication(),
+            { throw BookException("Drm", "locked") },
+            Dispatchers.Unconfined,
+        )
+        vm.start(Uri.fromFile(file).toString())
         waitFor { !vm.loading }
-        assertNotNull(vm.error)
         assertEquals("broken.epub", vm.fileName)
-    }
-
-    private companion object {
-        const val TIMEOUT_MS = 10_000L
-        const val POLL_MS = 5L
+        assertTrue(vm.error != null)
     }
 }

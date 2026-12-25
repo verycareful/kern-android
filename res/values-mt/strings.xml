@@ -363,13 +363,6 @@
     <string name="open_failed_pdf">Ma setax jinfetaħ il-PDF.</string>
     <string name="open_failed_epub">Ma setax jinfetaħ l-EPUB.</string>
     <string name="epub_drm">Dan l-EPUB huwa protett b\'DRM u ma jistax jiġi editjat.</string>
-    <string name="epub_opf_missing">EPUB invalidu: OPF ma nstabx (%1$s)</string>
-    <string name="epub_no_chapters">Dan l-EPUB m\'għandu l-ebda kapitlu li jinqara.</string>
-    <string name="epub_not_saved_encoding">Mhux salvat: %1$s fih karattri li mhumiex validi fl-encoding tiegħu.</string>
-    <string name="epub_not_saved_markup">Mhux salvat: it-tibdil f\'%1$s ma setax jitqiegħed fil-markup tiegħu.</string>
-    <string name="epub_container_missing">EPUB invalidu: META-INF/container.xml nieqes</string>
-    <string name="epub_no_rootfile">EPUB invalidu: l-ebda rootfile f\'container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB invalidu: rootfile m\'għandux full-path</string>
     <string name="epub_not_valid">Mhux EPUB validu (arkivju vojt jew li ma jinqarax).</string>
     <string name="open_failed_spreadsheet">Ma setgħetx tinfetaħ l-ispreadsheet.</string>
     <string name="open_failed_file">Ma setax jinfetaħ il-fajl.</string>
@@ -690,6 +683,12 @@
     <string name="epub_default_title">Ktieb</string>
     <string name="epub_chapter_n">Kapitlu %1$d</string>
     <string name="epub_no_text">M\'hemm l-ebda test li jinqara f\'dan il-kapitlu.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Werrej</string>
     <string name="epub_prev_chapter">Kapitlu preċedenti</string>
     <string name="epub_toc">Werrej</string>

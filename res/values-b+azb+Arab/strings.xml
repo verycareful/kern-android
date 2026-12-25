@@ -316,13 +316,6 @@
     <string name="open_failed_pdf">PDF-ی آچا بیلمدی.</string>
     <string name="open_failed_epub">EPUB-ی آچا بیلمدی.</string>
     <string name="epub_drm">بو EPUB DRM ایله قورونوب و ادیت ائدیله بیلمز.</string>
-    <string name="epub_opf_missing">گئچرسیز EPUB: OPF تاپیلمادی (%1$s)</string>
-    <string name="epub_no_chapters">بو EPUB-دا اوخونا بیلن فصیل یوخدور.</string>
-    <string name="epub_not_saved_encoding">ذخیره اولونمادی: %1$s فایلیندا کودلاشماسینا گؤره گئچرسیز نیشانلار وار.</string>
-    <string name="epub_not_saved_markup">ذخیره اولونمادی: %1$s فایلیندکی دییشیکلیی اونون نیشانلاماسینا یئرلشدیرمک اوْلمادی.</string>
-    <string name="epub_container_missing">گئچرسیز EPUB: META-INF/container.xml یوخدور</string>
-    <string name="epub_no_rootfile">گئچرسیز EPUB: container.xml-ده rootfile یوخدور</string>
-    <string name="epub_rootfile_no_path">گئچرسیز EPUB: rootfile-ین full-path-ی یوخدور</string>
     <string name="epub_not_valid">گئچرلی EPUB دئییل (بوش یا اوخونمایان آرشیو).</string>
     <string name="open_failed_spreadsheet">جدولی آچا بیلمدی.</string>
     <string name="open_failed_file">فایلی آچا بیلمدی.</string>
@@ -599,6 +592,12 @@
     <string name="epub_default_title">کیتاب</string>
     <string name="epub_chapter_n">فصیل %1$d</string>
     <string name="epub_no_text">بو فصیلده اوخونا بیلن متن یوخدور.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">مضمون</string>
     <string name="epub_prev_chapter">اؤنجکی فصیل</string>
     <string name="epub_toc">مضمون فهرستی</string>

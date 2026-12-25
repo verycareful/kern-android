@@ -18,6 +18,8 @@ import dev.kern.editors.csv.CsvEditorScreen
 import dev.kern.editors.csv.CsvEditorViewModel
 import dev.kern.editors.epub.EpubEditorScreen
 import dev.kern.editors.epub.EpubEditorViewModel
+import dev.kern.editors.epub.FakeBook
+import dev.kern.editors.epub.chapterOf
 import dev.kern.editors.excel.ExcelEditorScreen
 import dev.kern.editors.excel.ExcelEditorViewModel
 import dev.kern.editors.pptx.FakeSlidesDeck
@@ -33,8 +35,6 @@ import dev.kern.shared.settings.LocalKernSettings
 import dev.kern.shared.theme.KernTheme
 import java.io.File
 import java.time.Duration
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import kotlinx.coroutines.Dispatchers
@@ -193,28 +193,18 @@ class EditorPlaceTest {
         assertTrue("$item", item in 150..201)
     }
 
-    private fun book(): File = File(dir, "book.epub").apply {
-        val body = (0 until 100).joinToString("") { "<p>${"Block $it ".repeat(40)}</p>" }
-        val entries = listOf(
-            "META-INF/container.xml" to """<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>""",
-            "content.opf" to """<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata/><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/><item id="c2" href="c2.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/><itemref idref="c2"/></spine></package>""",
-            "c1.xhtml" to """<html xmlns="http://www.w3.org/1999/xhtml"><body>$body</body></html>""",
-            "c2.xhtml" to """<html xmlns="http://www.w3.org/1999/xhtml"><body>$body</body></html>""",
-        )
-        ZipOutputStream(outputStream()).use { zip ->
-            for ((name, text) in entries) {
-                zip.putNextEntry(ZipEntry(name))
-                zip.write(text.toByteArray())
-                zip.closeEntry()
-            }
-        }
+    private fun book(): File = File(dir, "book.epub").apply { writeText("book") }
+
+    private fun bookModel(): EpubEditorViewModel {
+        val body = Array(100) { "Block $it ".repeat(40) }
+        return EpubEditorViewModel(app, { FakeBook(it, listOf(chapterOf("One", *body), chapterOf("Two", *body))) }, Dispatchers.Unconfined)
     }
 
     @Test
     fun epub_opensAtTheBlockItWasLeftAt_andAnotherChapterAtItsBeginning() {
         val file = book()
         place(file, PlaceKeeper.CHAPTER to 1, PlaceKeeper.ITEM to 40, PlaceKeeper.PART to 250_000)
-        val vm = kept(EpubEditorViewModel(app))
+        val vm = kept(bookModel())
         show({ vm.loading }) { EpubEditorScreen(uri(file).toString(), vm) }
         assertEquals(1, vm.currentChapter)
         assertEquals(40, vm.places[PlaceKeeper.ITEM])

@@ -13,7 +13,6 @@
 [![AGP](https://img.shields.io/badge/Android%20Gradle%20Plugin-8.9.3-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/build/releases/gradle-plugin)
 [![Apache POI](https://img.shields.io/badge/Apache%20POI-5.5.1-D22128?style=flat-square&logo=apache&logoColor=white)](https://poi.apache.org/)
 [![OpenCSV](https://img.shields.io/badge/OpenCSV-5.12.0-08427B?style=flat-square)](https://opencsv.sourceforge.net/)
-[![jsoup](https://img.shields.io/badge/jsoup-1.23.2-1D9BF0?style=flat-square)](https://jsoup.org/)
 [![KaTeX](https://img.shields.io/badge/KaTeX-0.19.0-329894?style=flat-square)](https://katex.org/)
 [![Mermaid](https://img.shields.io/badge/Mermaid-12.2.0-FF3670?style=flat-square&logo=mermaid&logoColor=white)](https://mermaid.js.org/)
 [![elkjs](https://img.shields.io/badge/elkjs-0.12.1-2C5F8A?style=flat-square)](https://github.com/kieler/elkjs)
@@ -23,7 +22,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-A42E2B?style=flat-square)](LICENSE)
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)](.)
 
-<!-- OpenCSV, jsoup, KaTeX, elkjs and highlight.js have no shields.io logos. Swap these plain badges for logo badges if logos become available. -->
+<!-- OpenCSV, KaTeX, elkjs and highlight.js have no shields.io logos. Swap these plain badges for logo badges if logos become available. -->
 
 A privacy-first, fully offline, open-source Android document toolkit.
 No cloud sync. No data collection. No network access. Completely free. AGPL-3.0.

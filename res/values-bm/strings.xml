@@ -316,13 +316,6 @@
     <string name="open_failed_pdf">A ma se ka PDF da yɛlɛ.</string>
     <string name="open_failed_epub">A ma se ka EPUB da yɛlɛ.</string>
     <string name="epub_drm">Nin EPUB in tanga DRM fɛ, a tɛ se ka yɛlɛma.</string>
-    <string name="epub_opf_missing">EPUB ma ɲi: OPF ma sɔrɔ (%1$s)</string>
-    <string name="epub_no_chapters">Nin EPUB in na sapitiri si tɛ min bɛ se ka kalan.</string>
-    <string name="epub_not_saved_encoding">Ma mara: %1$s bɛ sɛbɛnniw ye minnu ma ɲi a kodi la.</string>
-    <string name="epub_not_saved_markup">Ma mara: yɛlɛma min kɛra %1$s la, a ma se ka don a markup kɔnɔ.</string>
-    <string name="epub_container_missing">EPUB ma ɲi: META-INF/container.xml tɛ yen</string>
-    <string name="epub_no_rootfile">EPUB ma ɲi: rootfile tɛ container.xml kɔnɔ</string>
-    <string name="epub_rootfile_no_path">EPUB ma ɲi: rootfile t\'a la full-path</string>
     <string name="epub_not_valid">EPUB ma ɲi (arshivu lankolon wala min tɛ se ka kalan).</string>
     <string name="open_failed_spreadsheet">A ma se ka tableuri da yɛlɛ.</string>
     <string name="open_failed_file">A ma se ka fisiye da yɛlɛ.</string>
@@ -599,6 +592,12 @@
     <string name="epub_default_title">Kalansɛbɛn</string>
     <string name="epub_chapter_n">Sapitiri %1$d</string>
     <string name="epub_no_text">Sɛbɛn si tɛ nin sapitiri in na min bɛ se ka kalan.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Kɔnɔna</string>
     <string name="epub_prev_chapter">Sapitiri ɲɛmɔgɔ</string>
     <string name="epub_toc">Kɔnɔna lisi</string>

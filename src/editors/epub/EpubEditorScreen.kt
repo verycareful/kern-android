@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,33 +20,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.shared.DocumentFormat
-import dev.kern.shared.find.TextMatch
-import dev.kern.shared.theme.KernColorScheme
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.place.followPlace
 import dev.kern.shared.place.showPlace
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
-import dev.kern.shared.theme.OutfitFamily
-import dev.kern.shared.theme.SoraFamily
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.cutoutSide
 import dev.kern.shared.ui.marginPastCutout
 import dev.kern.shared.ui.FastScrollBox
-import dev.kern.shared.ui.FindHighlight
 import dev.kern.shared.ui.GoToPageDialog
 import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.KernBottomSheet
@@ -58,6 +45,15 @@ import dev.kern.shared.ui.rememberFastScrollTarget
 import dev.kern.shared.ui.rememberZoomState
 import androidx.compose.ui.text.style.TextDirection
 import dev.kern.R
+import dev.kern.epubbridge.BlockKind
+import dev.kern.epubbridge.RunStyle
+import dev.kern.i18n.asString
+import dev.kern.shared.ui.OpenLinkDialog
+import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.shared.ui.layout.Tool
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
@@ -75,13 +71,10 @@ import dev.kern.shared.ui.pinchPreview
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.AnnotatedString
 import dev.kern.shared.ui.ZoomState
 import dev.kern.shared.ui.layout.Pager
 import dev.kern.shared.ui.layout.TabAction
-import dev.kern.shared.ui.layout.onHeldPress
 import dev.kern.shared.ui.layout.onPageTap
 import dev.kern.shared.ui.layout.rememberHidingBars
 
@@ -98,6 +91,8 @@ fun EpubEditorScreen(
     // Held here because the chapter row and the page both reach them.
     var tocOpen by remember { mutableStateOf(false) }
     var goToOpen by remember { mutableStateOf(false) }
+    var styleOpen by remember { mutableStateOf(false) }
+    var link by remember { mutableStateOf<String?>(null) }
     val zoom = rememberZoomState()
     val list = rememberLazyListState()
     var textSelected by remember { mutableStateOf(false) }
@@ -135,6 +130,7 @@ fun EpubEditorScreen(
         exportFileName = vm.fileName.ifBlank { "export.epub" },
         onExportToUri = vm::exportTo,
         find = vm,
+        tools = if (vm.editing) bookTools(vm) { styleOpen = true } else emptyList(),
         actions = {
             KernIconButton(
                 if (vm.editing) KernIcons.Preview else KernIcons.Pen,
@@ -145,7 +141,31 @@ fun EpubEditorScreen(
         tabs = pager,
         bars = bars,
     ) { padding ->
-        ChapterPage(vm, hue, zoom, list, padding, pageTapped, onTextHeld = { textSelected = true })
+        ChapterPage(vm, hue, zoom, list, padding, pageTapped, onTextHeld = { textSelected = true }, onLink = { link = it })
+    }
+
+    link?.let { OpenLinkDialog(it) { link = null } }
+
+    if (styleOpen) StyleSheet(vm, onDismiss = { styleOpen = false })
+
+    vm.problem?.let { problem ->
+        AlertDialog(
+            onDismissRequest = { vm.problem = null },
+            containerColor = KernTheme.colors.surface,
+            text = { Text(problem.asString()) },
+            confirmButton = { TextButton(onClick = { vm.problem = null }) { Text(stringResource(R.string.common_ok)) } },
+        )
+    }
+
+    vm.signatureAsked?.let { answer ->
+        AlertDialog(
+            onDismissRequest = { answer(false) },
+            containerColor = KernTheme.colors.surface,
+            title = { Text(stringResource(R.string.epub_signature_title)) },
+            text = { Text(stringResource(R.string.epub_signature_body)) },
+            confirmButton = { TextButton(onClick = { answer(true) }) { Text(stringResource(R.string.editor_save)) } },
+            dismissButton = { TextButton(onClick = { answer(false) }) { Text(stringResource(R.string.common_cancel)) } },
+        )
     }
 
     if (tocOpen) {
@@ -175,6 +195,7 @@ private fun ChapterPage(
     padding: PaddingValues,
     onPageTap: () -> Unit,
     onTextHeld: () -> Unit,
+    onLink: (String) -> Unit,
 ) {
     val colors = KernTheme.colors
     val chapterLabel = vm.chapterTitles().getOrNull(vm.currentChapter)?.takeIf { it.isNotBlank() }
@@ -192,7 +213,9 @@ private fun ChapterPage(
             // Let the chapter compose and its scroll reset before moving to the match.
             repeat(LAYOUT_FRAMES) { withFrameNanos { } }
         }
-        val index = spot.position + BLOCKS_START
+        val row = unitsOf(vm.currentBlocks).indexOfFirst { spot.position in it.positions }
+        if (row < 0) return@LaunchedEffect
+        val index = row + ROWS_START
         fun laid() = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }
         if (laid() == null) list.animateScrollToItem(index)
         val item = laid() ?: return@LaunchedEffect
@@ -213,6 +236,8 @@ private fun ChapterPage(
             val side = marginPastCutout(cutoutSide(), own = 18.dp, inner = CARD_SIDE)
             val chapter = vm.currentChapter
             val blocks = vm.currentBlocks
+            val rows = remember(blocks) { unitsOf(blocks) }
+            val numbers = remember(blocks) { listNumbers(blocks) }
             val card = ChapterCard(
                 fill = if (colors.dark) colors.raised else colors.surface,
                 line = colors.borderSoft,
@@ -251,49 +276,124 @@ private fun ChapterPage(
                         )
                     }
                 } else {
-                    items(blocks.size, key = { position -> blockKey(chapter, position) }) { position ->
-                        val block = blocks[position]
-                        val last = position == blocks.lastIndex
-                        // Each block reads only its own text and matches, so an edit or a new match
-                        // elsewhere leaves it alone.
-                        val text by remember(chapter, block) { derivedStateOf { vm.blockText(block) } }
-                        val ranges by remember(chapter, position) {
-                            derivedStateOf {
-                                val current = vm.currentMatch
-                                vm.search.inGroup(EpubEditorViewModel.BlockSpot(chapter, position))
-                                    .map { it.match to (it == current) }
-                            }
-                        }
-                        val style = blockStyle(block.style, block.rightToLeft, zoom.scale)
-                        val painted = remember(ranges, colors) { findHighlights(ranges, colors) }
+                    items(rows.size, key = { row -> blockKey(chapter, rows[row].positions.first) }) { at ->
+                        val row = rows[at]
+                        val last = at == rows.lastIndex
                         val room = Modifier
                             .cardSlice(card, first = false, last = last)
                             .padding(start = CARD_SIDE, end = CARD_SIDE, bottom = if (last) CARD_END else 0.dp)
                             .fillMaxWidth()
                             .padding(vertical = BLOCK_GAP)
-                        if (vm.editing) {
-                            BasicTextField(
-                                value = text,
-                                onValueChange = { vm.editBlock(block, it) },
-                                textStyle = style,
-                                cursorBrush = SolidColor(colors.accent),
-                                visualTransformation = painted,
-                                modifier = room,
-                            )
-                        } else {
-                            SelectionContainer {
-                                Text(
-                                    painted.filter(AnnotatedString(text)).text,
-                                    style = style,
-                                    modifier = room.onHeldPress { onTextHeld() },
-                                )
-                            }
+                        val block: @Composable (Int, Modifier) -> Unit = { position, modifier ->
+                            BookBlock(vm, position, numbers[position], zoom.scale, onTextHeld, onLink, modifier)
+                        }
+                        when (row) {
+                            is PageRow.Single -> block(row.position, room)
+                            is PageRow.Table -> BookTable(blocks, row.positions, room) { block(it, Modifier) }
                         }
                     }
                 }
             }
             ZoomBadge(zoom, hue, Modifier.align(Alignment.TopEnd).padding(top = padding.calculateTopPadding()))
         }
+    }
+}
+
+/** The block at [position] of the shown chapter. */
+@Composable
+private fun BookBlock(
+    vm: EpubEditorViewModel,
+    position: Int,
+    number: Int?,
+    scale: Float,
+    onTextHeld: () -> Unit,
+    onLink: (String) -> Unit,
+    modifier: Modifier,
+) {
+    // A block reads its own text and matches, so an edit or a new match elsewhere leaves it alone.
+    val block by remember(vm, vm.currentChapter, position) { derivedStateOf { vm.currentBlocks.getOrNull(position) } }
+    val ranges by remember(vm, vm.currentChapter, position) {
+        derivedStateOf {
+            val current = vm.currentMatch
+            vm.search.inGroup(EpubEditorViewModel.BlockSpot(vm.currentChapter, position)).map { it.match to (it == current) }
+        }
+    }
+    val shown = block ?: return
+    val picture = shown.picture
+    if (picture != null) {
+        BookImage(picture.alt, picture.entry, { vm.picture(picture.entry) }, modifier)
+        return
+    }
+    if (shown.kind == BlockKind.RULE) {
+        BookRule(modifier)
+        return
+    }
+    val style = blockStyle(shown, scale)
+    BlockFrame(shown, number, style, modifier) { text ->
+        if (vm.editing) {
+            val actions = remember(vm) {
+                BlockActions(
+                    text = vm::setText,
+                    split = vm::split,
+                    join = vm::join,
+                    select = vm::select,
+                    caretTaken = { vm.caret = null },
+                )
+            }
+            val caret = vm.caret?.takeIf { it.block == position }?.offset
+            BlockField(position, shown, ranges, style, caret, actions, text)
+        } else {
+            ReadText(shown, ranges, style, onTextHeld, onLink, text)
+        }
+    }
+}
+
+/** The tools of a book being edited. */
+@Composable
+private fun bookTools(vm: EpubEditorViewModel, onStyle: () -> Unit): List<List<Tool>> {
+    val picked = vm.selection?.let { it.from < it.to } == true
+    val focused = vm.focused
+    val kind = stringResource(
+        when {
+            focused?.kind != BlockKind.HEADING -> R.string.word_kind_body
+            focused.level == 1 -> R.string.word_kind_h1
+            else -> R.string.word_kind_h2
+        },
+    )
+    @Composable
+    fun look(icon: ImageVector, label: Int, style: RunStyle) =
+        Tool(icon, stringResource(label), { vm.toggle(style) }, active = vm.has(style), enabled = picked)
+    return listOf(
+        listOf(
+            Tool(KernIcons.Undo, stringResource(R.string.common_undo), vm::undo, enabled = vm.canUndo),
+            Tool(KernIcons.Redo, stringResource(R.string.common_redo), vm::redo, enabled = vm.canRedo),
+        ),
+        listOf(
+            look(KernIcons.Bold, R.string.fmt_bold, RunStyle.BOLD),
+            look(KernIcons.Italic, R.string.fmt_italic, RunStyle.ITALIC),
+            look(KernIcons.Underline, R.string.fmt_underline, RunStyle.UNDERLINE),
+            look(KernIcons.Strikethrough, R.string.fmt_strikethrough, RunStyle.STRIKE),
+        ),
+        listOf(
+            Tool(KernIcons.Text, stringResource(R.string.word_paragraph_style), onStyle, label = kind, enabled = focused != null),
+        ),
+    )
+}
+
+/** Body text or a heading, for the block being typed in. */
+@Composable
+private fun StyleSheet(vm: EpubEditorViewModel, onDismiss: () -> Unit) {
+    val focused = vm.focused
+    val level = focused?.takeIf { it.kind == BlockKind.HEADING }?.level
+    KernBottomSheet(onDismiss = onDismiss, title = stringResource(R.string.word_paragraph_style)) {
+        listOf(null to R.string.word_style_body, 1 to R.string.word_style_h1, 2 to R.string.word_style_h2, 3 to R.string.epub_style_h3)
+            .forEach { (heading, label) ->
+                OptionRow(stringResource(label), selected = level == heading) {
+                    vm.setKind(heading)
+                    onDismiss()
+                }
+            }
+        Box(Modifier.padding(bottom = 12.dp))
     }
 }
 
@@ -327,31 +427,6 @@ private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> 
     }
 }
 
-/** How a block of the book is set, read or edited, at [scale]. */
-@Composable
-private fun blockStyle(style: EpubDocument.Style, rightToLeft: Boolean?, scale: Float): TextStyle {
-    val colors = KernTheme.colors
-    val reading = style == EpubDocument.Style.BODY
-    val (size, weight, lineHeight) = when (style) {
-        EpubDocument.Style.TITLE -> Triple(26.sp, FontWeight.Bold, 32.sp)
-        EpubDocument.Style.HEADING1 -> Triple(22.sp, FontWeight.Bold, 28.sp)
-        EpubDocument.Style.HEADING2 -> Triple(18.sp, FontWeight.SemiBold, 24.sp)
-        EpubDocument.Style.BODY -> Triple(16.5.sp, FontWeight.Normal, 28.sp)
-    }
-    return TextStyle(
-        fontFamily = if (reading) SoraFamily else OutfitFamily,
-        fontSize = size * scale,
-        fontWeight = weight,
-        color = colors.text,
-        lineHeight = lineHeight * scale,
-        textDirection = when (rightToLeft) {
-            true -> TextDirection.Rtl
-            false -> TextDirection.Ltr
-            null -> TextDirection.ContentOrLtr
-        },
-    )
-}
-
 /** The room above and below the chapter card. */
 private val PAGE_END = 16.dp
 
@@ -361,8 +436,8 @@ private val BLOCK_GAP = 5.dp
 /** Frames to wait after switching chapter before block positions are current. */
 private const val LAYOUT_FRAMES = 2
 
-/** The list index of a chapter's first block: the chapter label comes before it. */
-private const val BLOCKS_START = 1
+/** The list index of a chapter's first row: the chapter label comes before it. */
+private const val ROWS_START = 1
 
 /** The space inside the chapter card at its sides, and at its top and bottom. */
 private val CARD_SIDE = 26.dp
@@ -402,19 +477,3 @@ private val CARD_LINE = 1.dp
 
 /** Where a revealed match lands, as a fraction of the viewport height from the top. */
 private const val MATCH_VIEWPORT_FRACTION = 0.25f
-
-/** Paints [ranges] (each with whether it is the current match) without touching the text. */
-private fun findHighlights(ranges: List<Pair<TextMatch, Boolean>>, colors: KernColorScheme): VisualTransformation {
-    if (ranges.isEmpty()) return VisualTransformation.None
-    val matchStyle = FindHighlight.matchStyle(colors)
-    val currentStyle = FindHighlight.currentStyle(colors)
-    return VisualTransformation { text ->
-        val painted = buildAnnotatedString {
-            append(text)
-            for ((m, isCurrent) in ranges) {
-                if (m.end <= text.length) addStyle(if (isCurrent) currentStyle else matchStyle, m.start, m.end)
-            }
-        }
-        TransformedText(painted, OffsetMapping.Identity)
-    }
-}

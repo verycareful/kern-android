@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
 
-package dev.kern.editors.pptx
+package dev.kern.shared.io
 
 import dev.kern.i18n.UiTextIOException
-import dev.kern.shared.io.DocumentTarget
-import dev.kern.shared.io.FileDocumentTarget
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import dev.kern.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -24,7 +23,7 @@ import org.robolectric.annotation.Config
 /** The working copy of a deck: written back only over what was read, and kept while a save has not reached it. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
-class SlideSessionTest {
+class WorkingCopyTest {
 
     @get:Rule
     val temp = TemporaryFolder()
@@ -55,20 +54,18 @@ class SlideSessionTest {
         root = temp.newFolder("slides")
     }
 
-    private fun open(target: DocumentTarget = FileDocumentTarget(document), name: String = "talk.PPTM") =
-        SlideSession.open(root, target, name)
+    private val words = Words(R.string.slides_changed_outside, R.string.slides_write_differs, R.string.slides_folder_failed)
+
+    private fun open(target: DocumentTarget = FileDocumentTarget(document), fileName: String = "deck.pptm") =
+        WorkingCopy.open(root, target, fileName, words)
 
     @Test
-    fun the_copy_keeps_the_kind_of_the_deck() {
-        val session = open()
-        assertEquals("deck.pptm", session.file.name)
-        assertEquals("first", session.file.readText())
-        session.close()
-        assertFalse(session.file.exists())
-        open(name = "no ending").run {
-            assertEquals("deck.pptx", file.name)
-            close()
-        }
+    fun the_copy_holds_the_document_and_is_removed_on_closing() {
+        val copy = open()
+        assertEquals("deck.pptm", copy.file.name)
+        assertEquals("first", copy.file.readText())
+        copy.close()
+        assertFalse(copy.file.exists())
     }
 
     @Test

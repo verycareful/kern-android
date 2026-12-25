@@ -327,13 +327,6 @@
     <string name="open_failed_pdf">Hindi mabuksan ang PDF.</string>
     <string name="open_failed_epub">Hindi mabuksan ang EPUB.</string>
     <string name="epub_drm">Protektado ng DRM ang EPUB na ito at hindi ito mae-edit.</string>
-    <string name="epub_opf_missing">Di-wastong EPUB: hindi nakita ang OPF (%1$s)</string>
-    <string name="epub_no_chapters">Walang nababasang kabanata ang EPUB na ito.</string>
-    <string name="epub_not_saved_encoding">Hindi na-save: may mga karakter ang %1$s na hindi wasto sa encoding nito.</string>
-    <string name="epub_not_saved_markup">Hindi na-save: hindi mailagay sa markup ang pag-edit sa %1$s.</string>
-    <string name="epub_container_missing">Di-wastong EPUB: wala ang META-INF/container.xml</string>
-    <string name="epub_no_rootfile">Di-wastong EPUB: walang rootfile sa container.xml</string>
-    <string name="epub_rootfile_no_path">Di-wastong EPUB: walang full-path ang rootfile</string>
     <string name="epub_not_valid">Hindi wastong EPUB (walang laman o hindi nababasang archive).</string>
     <string name="open_failed_spreadsheet">Hindi mabuksan ang spreadsheet.</string>
     <string name="open_failed_file">Hindi mabuksan ang file.</string>
@@ -621,6 +614,12 @@
     <string name="epub_default_title">Aklat</string>
     <string name="epub_chapter_n">Kabanata %1$d</string>
     <string name="epub_no_text">Walang nababasang teksto sa kabanatang ito.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Nilalaman</string>
     <string name="epub_prev_chapter">Nakaraang kabanata</string>
     <string name="epub_toc">Talaan ng nilalaman</string>

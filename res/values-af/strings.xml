@@ -327,13 +327,6 @@
     <string name="open_failed_pdf">Kon nie die PDF oopmaak nie.</string>
     <string name="open_failed_epub">Kon nie die EPUB oopmaak nie.</string>
     <string name="epub_drm">Hierdie EPUB is DRM-beskerm en kan nie gewysig word nie.</string>
-    <string name="epub_opf_missing">Ongeldige EPUB: OPF nie gevind nie (%1$s)</string>
-    <string name="epub_no_chapters">Hierdie EPUB het geen leesbare hoofstukke nie.</string>
-    <string name="epub_not_saved_encoding">Nie gestoor nie: %1$s het karakters wat nie in sy enkodering geldig is nie.</string>
-    <string name="epub_not_saved_markup">Nie gestoor nie: die wysiging aan %1$s kon nie in sy opmaak geplaas word nie.</string>
-    <string name="epub_container_missing">Ongeldige EPUB: META-INF/container.xml ontbreek</string>
-    <string name="epub_no_rootfile">Ongeldige EPUB: geen rootfile in container.xml nie</string>
-    <string name="epub_rootfile_no_path">Ongeldige EPUB: rootfile het geen full-path nie</string>
     <string name="epub_not_valid">Nie \'n geldige EPUB nie (leë of onleesbare argief).</string>
     <string name="open_failed_spreadsheet">Kon nie die sigblad oopmaak nie.</string>
     <string name="open_failed_file">Kon nie die lêer oopmaak nie.</string>
@@ -621,6 +614,12 @@
     <string name="epub_default_title">Boek</string>
     <string name="epub_chapter_n">Hoofstuk %1$d</string>
     <string name="epub_no_text">Geen leesbare teks in hierdie hoofstuk nie.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Inhoud</string>
     <string name="epub_prev_chapter">Vorige hoofstuk</string>
     <string name="epub_toc">Inhoudsopgawe</string>

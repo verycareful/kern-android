@@ -286,4 +286,10 @@ class SlidesEditorViewModelTest {
         vm.toggleBold()
         assertEquals(true, deck.styles.single().third.bold)
     }
+
+    @Test
+    fun the_working_copy_keeps_the_kind_of_the_deck() {
+        assertEquals("deck.pptm", deckFileName("talk.PPTM"))
+        assertEquals("deck.pptx", deckFileName("no ending"))
+    }
 }

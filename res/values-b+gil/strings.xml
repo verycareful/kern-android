@@ -320,13 +320,6 @@
     <string name="open_failed_pdf">E aki kona ni Open te PDF.</string>
     <string name="open_failed_epub">E aki kona ni Open te EPUB.</string>
     <string name="epub_drm">Te EPUB aei e kawakinaki ma te DRM ao e aki kona ni Edit.</string>
-    <string name="epub_opf_missing">EPUB ae aki bon: e aki kareke te OPF (%1$s)</string>
-    <string name="epub_no_chapters">Te EPUB aei e aki iai ana chapter ae kona ni wareka.</string>
-    <string name="epub_not_saved_encoding">E aki kawakinaki: %1$s e iai reta aika aki bon n ana encoding.</string>
-    <string name="epub_not_saved_markup">E aki kawakinaki: te rikaki n %1$s e aki kona ni katea n ana markup.</string>
-    <string name="epub_container_missing">EPUB ae aki bon: e aki iai te META-INF/container.xml</string>
-    <string name="epub_no_rootfile">EPUB ae aki bon: e aki iai te rootfile n container.xml</string>
-    <string name="epub_rootfile_no_path">EPUB ae aki bon: te rootfile e aki iai ana full-path</string>
     <string name="epub_not_valid">E aki bon te EPUB (e aki iai bwai ke e aki kona ni wareka te archive).</string>
     <string name="open_failed_spreadsheet">E aki kona ni Open te spreadsheet.</string>
     <string name="open_failed_file">E aki kona ni Open te file.</string>
@@ -603,6 +596,12 @@
     <string name="epub_default_title">Boki</string>
     <string name="epub_chapter_n">Chapter %1$d</string>
     <string name="epub_no_text">E aki iai te text ae kona ni wareka n te chapter aei.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Contents</string>
     <string name="epub_prev_chapter">Chapter ae mai mwaaka</string>
     <string name="epub_toc">Table of contents</string>

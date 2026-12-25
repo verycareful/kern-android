@@ -12,8 +12,6 @@ poi = "5.5.1"
 # commons-lang3 3.18.0 (CVE-2025-48924); anything lower pulls both transitives
 # in at a vulnerable version.
 opencsv = "5.12.0"
-# jsoup does not backport security fixes, so this tracks the current release.
-jsoup = "1.23.2"
 # Test deps are wired here but live in the 0.1.0.1 (tests-only) release.
 junit = "4.13.2"
 androidxJunit = "1.2.1"
@@ -40,8 +38,6 @@ androidx-navigation-compose = { group = "androidx.navigation", name = "navigatio
 poi = { group = "org.apache.poi", name = "poi", version.ref = "poi" }
 poi-ooxml = { group = "org.apache.poi", name = "poi-ooxml", version.ref = "poi" }
 opencsv = { group = "com.opencsv", name = "opencsv", version.ref = "opencsv" }
-# EPUB: ZIP container + XHTML chapters. Jsoup parses/edits XHTML text nodes.
-jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
 
 # Tests
 junit = { group = "junit", name = "junit", version.ref = "junit" }

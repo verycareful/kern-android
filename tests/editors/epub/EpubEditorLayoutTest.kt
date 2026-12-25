@@ -27,6 +27,15 @@ import dev.kern.shared.ui.layout.SIDE_STRIP_TAG
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertTrue
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.text.TextRange
+import kotlinx.coroutines.Dispatchers
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -47,11 +56,12 @@ class EpubEditorLayoutTest {
     private val app get() = RuntimeEnvironment.getApplication()
     private lateinit var file: File
     private lateinit var vm: EpubEditorViewModel
+    private lateinit var book: FakeBook
 
     @Before
     fun makeFile() {
         file = File(Environment.getExternalStorageDirectory(), "layout.epub")
-        File("sample-files/kern-sample.epub").copyTo(file, overwrite = true)
+        file.writeText("book")
     }
 
     @After
@@ -60,7 +70,13 @@ class EpubEditorLayoutTest {
     }
 
     private fun show() {
-        vm = EpubEditorViewModel(app)
+        vm = EpubEditorViewModel(
+            app,
+            { working ->
+                FakeBook(working, listOf(chapterOf("One", "The first paragraph.", "The second."), chapterOf("Two", "More."))).also { book = it }
+            },
+            Dispatchers.Unconfined,
+        )
         compose.setContent { KernTheme { EpubEditorScreen(Uri.fromFile(file).toString(), vm) } }
         compose.waitUntil(TIMEOUT_MS) {
             shadowOf(Looper.getMainLooper()).idle()
@@ -103,6 +119,35 @@ class EpubEditorLayoutTest {
     }
 
     @Test
+    fun enter_and_backspace_split_and_join_blocks_while_editing() {
+        show()
+        node(R.string.text_mode_edit).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("The second.").performTextInputSelection(TextRange(4))
+        compose.onNodeWithText("The second.").performTextInput("\n")
+        compose.waitForIdle()
+        assertEquals(listOf("The first paragraph.", "The ", "second."), vm.currentBlocks.map { it.text })
+        // The caret went to the start of the new block.
+        compose.onNodeWithText("second.").assertIsFocused()
+        compose.onNodeWithText("second.").performKeyInput { pressKey(Key.Backspace) }
+        compose.waitForIdle()
+        assertEquals(listOf("The first paragraph.", "The second."), vm.currentBlocks.map { it.text })
+    }
+
+    @Test
+    fun the_format_tools_stand_with_the_field_only_while_editing() {
+        show()
+        node(R.string.fmt_bold).assertDoesNotExist()
+        node(R.string.text_mode_edit).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("The second.").performTextInputSelection(TextRange(0, 3))
+        compose.waitForIdle()
+        node(R.string.fmt_bold).performClick()
+        compose.waitForIdle()
+        assertEquals(true, vm.currentBlocks[1].runs.first().bold)
+    }
+
+    @Test
     fun the_pen_starts_editing_and_the_eye_goes_back_to_reading() {
         show()
         node(R.string.text_mode_edit).performClick()
@@ -133,7 +178,7 @@ class EpubEditorLayoutTest {
     fun selected_text_keeps_the_bars() {
         show()
         tapPage()
-        val first = vm.blockText(vm.currentBlocks.first())
+        val first = vm.currentBlocks.first().text
         compose.onNodeWithText(first).performTouchInput { longClick(center) }
         compose.waitForIdle()
         node(R.string.text_mode_edit).assertIsDisplayed()

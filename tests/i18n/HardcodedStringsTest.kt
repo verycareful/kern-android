@@ -222,6 +222,9 @@ class HardcodedStringsTest {
             "src/editors/text/SourceTextBox.kt|ClickableViewAccessibility" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|/android_asset/preview/" to "asset path",
             "src/editors/pdf/NewPdfs.kt|US" to "region code",
+            "src/editors/epub/EpubEditorViewModel.kt|Drm" to "engine error name",
+            "src/editors/epub/EpubEditorViewModel.kt|NotABook" to "engine error name",
+            "src/editors/epub/EpubEditorViewModel.kt|Archive" to "engine error name",
             "src/editors/pptx/SlideObjectSheets.kt|image/*" to "MIME type of the picker",
             "src/editors/pptx/SlideObjectSheets.kt|{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}" to "table style id",
             "src/editors/pptx/SlidesEditorScreen.kt|DEPRECATION" to "lint suppression name",
@@ -266,14 +269,13 @@ class HardcodedStringsTest {
         val FILE_ALLOWED: Map<String, String> = mapOf(
             "src/i18n/Languages.kt" to "the language registry: names of languages in their own languages and script codes, which are never translated",
             "src/editors/pdf/TextEditModel.kt" to "the engine's refusal ids and the patterns of its messages",
-            "src/editors/epub/EpubDocument.kt" to "selectors, archive paths and encodings",
-            "src/editors/epub/EpubText.kt" to "XHTML syntax, element names and regular expressions",
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",
             "src/editors/markdown/MarkdownPage.kt" to "HTML and CSS of the preview page",
             "src/editors/text/MarkdownFormatting.kt" to "Markdown syntax and the placeholder text written into the document",
             "src/shared/io/SystemFontFiles.kt" to "system font folders",
             "src/shared/ui/EditorScaffold.kt" to "unused design stub, shown only in its preview",
             "src/settings/Notices.kt" to "regular expressions",
+            "src/epub-bridge/KernkraftBook.kt" to "engine request and answer keys",
             "src/slides-bridge/SlidesDeck.kt" to "the engine's names for its refusals and painting reasons",
         )
     }

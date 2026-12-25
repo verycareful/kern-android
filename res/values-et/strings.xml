@@ -327,13 +327,6 @@
     <string name="open_failed_pdf">PDF-i ei saanud avada.</string>
     <string name="open_failed_epub">EPUB-i ei saanud avada.</string>
     <string name="epub_drm">See EPUB on DRM-kaitsega ja seda ei saa muuta.</string>
-    <string name="epub_opf_missing">Kehtetu EPUB: OPF-i ei leitud (%1$s)</string>
-    <string name="epub_no_chapters">Sellel EPUB-il pole loetavaid peatükke.</string>
-    <string name="epub_not_saved_encoding">Ei salvestatud: failis %1$s on märke, mis pole selle kodeeringus kehtivad.</string>
-    <string name="epub_not_saved_markup">Ei salvestatud: faili %1$s muudatust ei saanud selle märgistusse paigutada.</string>
-    <string name="epub_container_missing">Kehtetu EPUB: puudub META-INF/container.xml</string>
-    <string name="epub_no_rootfile">Kehtetu EPUB: failis container.xml pole rootfile</string>
-    <string name="epub_rootfile_no_path">Kehtetu EPUB: elemendil rootfile pole full-path</string>
     <string name="epub_not_valid">Pole kehtiv EPUB (tühi või loetamatu arhiiv).</string>
     <string name="open_failed_spreadsheet">Tabelit ei saanud avada.</string>
     <string name="open_failed_file">Faili ei saanud avada.</string>
@@ -621,6 +614,12 @@
     <string name="epub_default_title">Raamat</string>
     <string name="epub_chapter_n">Peatükk %1$d</string>
     <string name="epub_no_text">Selles peatükis pole loetavat teksti.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">Sisukord</string>
     <string name="epub_prev_chapter">Eelmine peatükk</string>
     <string name="epub_toc">Sisukord</string>

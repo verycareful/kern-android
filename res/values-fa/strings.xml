@@ -327,13 +327,6 @@
     <string name="open_failed_pdf">PDF باز نشد.</string>
     <string name="open_failed_epub">EPUB باز نشد.</string>
     <string name="epub_drm">این EPUB با DRM محافظت شده است و قابل ویرایش نیست.</string>
-    <string name="epub_opf_missing">EPUB نامعتبر: OPF پیدا نشد (%1$s)</string>
-    <string name="epub_no_chapters">این EPUB هیچ فصل قابل‌خواندنی ندارد.</string>
-    <string name="epub_not_saved_encoding">ذخیره نشد: %1$s نویسه‌هایی دارد که در کدگذاری آن معتبر نیستند.</string>
-    <string name="epub_not_saved_markup">ذخیره نشد: ویرایش %1$s در نشانه‌گذاری آن جا نگرفت.</string>
-    <string name="epub_container_missing">EPUB نامعتبر: META-INF/container.xml وجود ندارد</string>
-    <string name="epub_no_rootfile">EPUB نامعتبر: در container.xml هیچ rootfile نیست</string>
-    <string name="epub_rootfile_no_path">EPUB نامعتبر: rootfile مقدار full-path ندارد</string>
     <string name="epub_not_valid">EPUB معتبر نیست (بایگانی خالی یا ناخوانا).</string>
     <string name="open_failed_spreadsheet">صفحه‌گسترده باز نشد.</string>
     <string name="open_failed_file">فایل باز نشد.</string>
@@ -621,6 +614,12 @@
     <string name="epub_default_title">کتاب</string>
     <string name="epub_chapter_n">فصل %1$d</string>
     <string name="epub_no_text">در این فصل متن قابل‌خواندنی نیست.</string>
+    <string name="epub_engine_missing">This build of Kern has no book engine.</string>
+    <string name="epub_folder_failed">A working copy of the book could not be made.</string>
+    <string name="epub_signature_title">Remove the Signature?</string>
+    <string name="epub_signature_body">This book is signed. Saving your changes removes the signature.</string>
+    <string name="epub_not_saved_signature">Not saved, so that the signature stays.</string>
+    <string name="epub_style_h3">Heading 3</string>
     <string name="epub_contents">فهرست مطالب</string>
     <string name="epub_prev_chapter">فصل قبلی</string>
     <string name="epub_toc">فهرست مطالب</string>

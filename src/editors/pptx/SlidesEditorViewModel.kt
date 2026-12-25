@@ -25,6 +25,7 @@ import dev.kern.i18n.uiReasonOrNull
 import dev.kern.i18n.uiText
 import dev.kern.shared.io.ContentDocumentTarget
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.io.WorkingCopy
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.slidesbridge.Align
 import dev.kern.slidesbridge.Backend
@@ -188,7 +189,7 @@ class SlidesEditorViewModel(
     val pictures = SlidePictures(memory.pictures)
 
     private var uri: Uri? = null
-    private var session: SlideSession? = null
+    private var session: WorkingCopy? = null
     private var deck: SlidesDeck? = null
     private var painter: SlidePainter? = null
     private var started = false
@@ -286,9 +287,9 @@ class SlidesEditorViewModel(
                     val target = ContentDocumentTarget.forUri(ctx, decoded)
                     val folder = File(ctx.cacheDir, "slides")
                     val copy = if (kept == null) {
-                        SlideSession.open(folder, target, name)
+                        WorkingCopy.open(folder, target, deckFileName(name), DECK_WORDS)
                     } else {
-                        SlideSession.restore(folder, target, kept.file, kept.stamp)
+                        WorkingCopy.restore(folder, target, kept.file, deckFileName(kept.file.name), kept.stamp, DECK_WORDS)
                     }
                     try {
                         copy to opener.open(copy.file)
@@ -1268,7 +1269,7 @@ class SlidesEditorViewModel(
         pictures.clear()
     }
 
-    private fun close(open: SlidesDeck, copy: SlideSession?) {
+    private fun close(open: SlidesDeck, copy: WorkingCopy?) {
         try {
             open.close()
         } catch (e: SlidesException) {
