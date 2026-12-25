@@ -1,5 +1,6 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.spell.SpelledField
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,7 +30,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -150,9 +150,10 @@ private fun NewTextField(
                 .background(Color.White)
                 .border(2.dp, colors.accent),
         ) {
-            BasicTextField(
-                value = vm.textDraft,
-                onValueChange = vm::changeTextDraft,
+            SpelledField(
+                session = vm.spell,
+                text = vm.textDraft,
+                onText = vm::changeTextDraft,
                 textStyle = TextStyle(fontSize = with(density) { letters.toSp() }, color = Color.Black),
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = (WIDTH_HANDLE_WIDTH / 2).dp).focusRequester(focus),
@@ -299,9 +300,10 @@ private fun TextEditField(
                 .border(2.dp, colors.accent)
                 .onGloballyPositioned { onBounds(it.boundsInParent()) },
         ) {
-            BasicTextField(
-                value = vm.textDraft,
-                onValueChange = vm::changeTextDraft,
+            SpelledField(
+                session = vm.spell,
+                text = vm.textDraft,
+                onText = vm::changeTextDraft,
                 textStyle = TextStyle(fontSize = with(density) { letters.toSp() }, color = Color.Black),
                 cursorBrush = SolidColor(colors.accent),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = (WIDTH_HANDLE_WIDTH / 2).dp).focusRequester(focus),

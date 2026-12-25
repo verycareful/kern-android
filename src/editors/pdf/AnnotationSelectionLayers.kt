@@ -1,5 +1,9 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.spell.SpellBar
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.SpelledField
+import dev.kern.shared.spell.replaced
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,7 +20,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -193,7 +196,12 @@ internal fun SelectionBar(vm: PdfEditorViewModel, modifier: Modifier = Modifier)
 
 /** Asks what a note says. An empty text is a cancel: the engine would take the text away, and a note with none says nothing. */
 @Composable
-internal fun NoteDialog(request: PdfEditorViewModel.NoteRequest, onCancel: () -> Unit, onConfirm: (String) -> Unit) {
+internal fun NoteDialog(
+    request: PdfEditorViewModel.NoteRequest,
+    spell: SpellSession,
+    onCancel: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
     val colors = KernTheme.colors
     var text by remember(request) { mutableStateOf(request.initial) }
     val focus = remember { FocusRequester() }
@@ -204,21 +212,25 @@ internal fun NoteDialog(request: PdfEditorViewModel.NoteRequest, onCancel: () ->
         containerColor = colors.surface,
         title = { Text(stringResource(if (adding) R.string.pdf_chip_add_note else R.string.pdf_chip_edit_note)) },
         text = {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(KernRadius.field))
-                    .background(colors.sunken)
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
-            ) {
-                if (text.isEmpty()) Text(stringResource(R.string.pdf_note_placeholder), style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
-                BasicTextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    textStyle = TextStyle(fontFamily = PlexMonoFamily, fontSize = 13.sp, color = colors.text),
-                    cursorBrush = SolidColor(colors.accent),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp).focusRequester(focus),
-                )
+            Column {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(KernRadius.field))
+                        .background(colors.sunken)
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                ) {
+                    if (text.isEmpty()) Text(stringResource(R.string.pdf_note_placeholder), style = KernType.meta.copy(fontSize = 13.sp), color = colors.textDim)
+                    SpelledField(
+                        session = spell,
+                        text = text,
+                        onText = { text = it },
+                        textStyle = TextStyle(fontFamily = PlexMonoFamily, fontSize = 13.sp, color = colors.text),
+                        cursorBrush = SolidColor(colors.accent),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp).focusRequester(focus),
+                    )
+                }
+                spell.picked?.let { word -> SpellBar(spell, word) { marked, with -> text = replaced(text, marked, with) } }
             }
         },
         confirmButton = {

@@ -1,5 +1,9 @@
 package dev.kern.editors.pdf
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import dev.kern.shared.spell.Spelling
+import dev.kern.shared.spell.SpellSession
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
@@ -203,7 +207,7 @@ class AnnotationSelectionLayersTest {
         var handed: String? = null
         var request by mutableStateOf<PdfEditorViewModel.NoteRequest?>(PdfEditorViewModel.NoteRequest.New(0, PagePoint(0.1f, 0.1f)))
         show {
-            request?.let { NoteDialog(it, onCancel = { request = null }, onConfirm = { text -> handed = text }) }
+            request?.let { NoteDialog(it, spell(), onCancel = { request = null }, onConfirm = { text -> handed = text }) }
         }
         compose.onNodeWithText("Add").assertIsNotEnabled()
         compose.onNode(hasSetTextAction()).performTextInput("   ")
@@ -218,7 +222,7 @@ class AnnotationSelectionLayersTest {
         var handed: String? = null
         var request by mutableStateOf<PdfEditorViewModel.NoteRequest?>(PdfEditorViewModel.NoteRequest.New(0, PagePoint(0.1f, 0.1f)))
         show {
-            request?.let { NoteDialog(it, onCancel = { request = null }, onConfirm = { text -> handed = text }) }
+            request?.let { NoteDialog(it, spell(), onCancel = { request = null }, onConfirm = { text -> handed = text }) }
         }
         compose.onNodeWithText("Cancel").performClick()
         compose.waitForIdle()
@@ -231,4 +235,10 @@ class AnnotationSelectionLayersTest {
         const val PAGE_H = 400f
         const val REACH_PX = 30f
     }
+
+    /** Spelling that marks nothing: these tests are about the dialog. */
+    private fun spell() = SpellSession(
+        Spelling.of(InstrumentationRegistry.getInstrumentation().targetContext),
+        CoroutineScope(Dispatchers.Unconfined),
+    ) { null }
 }

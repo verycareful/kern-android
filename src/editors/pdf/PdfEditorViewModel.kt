@@ -1,5 +1,9 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
+import dev.kern.shared.spell.replaced
 import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
@@ -408,6 +412,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
         private set
 
     fun changeTextDraft(text: String) { textDraft = text }
+
+    /** Spelling of the text being typed on a page and of notes; each field checks its own. */
+    val spell = SpellSession(Spelling.of(app), viewModelScope) { null }
+
+    /** Puts [with] where the marked word stands in the page text being typed. */
+    fun replaceWord(word: Misspelt, with: String) = changeTextDraft(replaced(textDraft, word, with))
 
     /**
      * New text being typed on [page] in a box whose top left corner is [at] and which is [width] wide, as

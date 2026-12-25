@@ -1,5 +1,6 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.spell.SpellBar
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -246,7 +247,8 @@ fun PdfEditorScreen(
         onExportToUri = vm::exportTo,
         find = vm,
         notices = { vm.leftOutNotice?.let { PdfLeftOutNotice(it) } },
-        picked = picked,
+        // A marked word of the text being typed comes before what else is picked.
+        picked = vm.spell.picked?.takeIf { vm.textFieldOpen }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } } ?: picked,
         tools = pdfTools(
             vm,
             onPages = { toolsSheetOpen = true },
@@ -516,7 +518,7 @@ private fun PdfPager(
 
     vm.pendingLink?.let { link -> OpenLinkDialog(link, onDismiss = vm::dismissLink) }
 
-    vm.noteRequest?.let { request -> NoteDialog(request, onCancel = vm::cancelNoteText, onConfirm = vm::commitNoteText) }
+    vm.noteRequest?.let { request -> NoteDialog(request, vm.spell, onCancel = vm::cancelNoteText, onConfirm = vm::commitNoteText) }
 }
 
 /**
