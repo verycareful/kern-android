@@ -8,6 +8,8 @@ import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.CustomShow
 import dev.kern.slidesbridge.FiredAt
 import dev.kern.slidesbridge.LayerInfo
+import dev.kern.slidesbridge.MediaEffect
+import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.ShowDeck
 import dev.kern.slidesbridge.ShowFrame
@@ -62,4 +64,16 @@ internal class FakeShow : ShowDeck {
     }
 
     override fun customShows(slide: Int): List<CustomShow> = shows
+
+    var slideClips = emptyList<ShowClip>()
+    var effects = emptyList<MediaEffect>()
+
+    override fun clips(slide: Int): List<ShowClip> = slideClips
+
+    override fun mediaEffects(slide: Int): List<MediaEffect> = effects
+
+    override fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int {
+        repeat(length) { into.put(it, (from + it).toByte()) }
+        return length
+    }
 }

@@ -4,6 +4,17 @@
 package dev.kern.editors.pptx
 
 import androidx.compose.foundation.Canvas
+import dev.kern.slidesbridge.LayerOrigin
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.Size
+import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.BoxWithConstraints
+import android.view.TextureView
+import android.view.Surface
+import android.graphics.SurfaceTexture
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,6 +60,7 @@ internal fun ShowSurface(show: SlideShow, width: Float, height: Float, modifier:
                 drawMarks(show, scene.slide, placing)
             }
         }
+        if (show.standing?.blank == null && scene != null && !show.ended) ShowVideos(show, scene, width, height)
     }
 }
 
@@ -63,4 +75,49 @@ private fun DrawScope.drawMarks(show: SlideShow, slide: Int, placing: Placing) {
         }
     }
     show.laser?.let { (x, y) -> drawCircle(MARK_COLOUR, LASER_RADIUS_DP.dp.toPx(), at(x, y)) }
+}
+
+/** Each playing video where its shape stands, or over the whole screen. */
+@Composable
+private fun ShowVideos(show: SlideShow, scene: ShowScene, width: Float, height: Float) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val area = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
+        val placing = showPlacing(area, width, height)
+        for (playing in show.media.playing.values) {
+            val clip = playing.clip
+            if (!clip.video || (clip.hideWhenStopped && playing.stopped)) continue
+            val layer = scene.content.layers.lastOrNull { it.origin == LayerOrigin.SLIDE && it.shape == clip.shape } ?: continue
+            val rect = if (clip.fullScreen) dev.kern.slidesbridge.Box(0f, 0f, width, height) else layer.rect
+            key(clip.shape) {
+                AndroidView(
+                    factory = { context ->
+                        TextureView(context).apply {
+                            surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                                private var surface: Surface? = null
+
+                                override fun onSurfaceTextureAvailable(texture: SurfaceTexture, w: Int, h: Int) {
+                                    surface = Surface(texture).also(playing.player::show)
+                                }
+
+                                override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, w: Int, h: Int) = Unit
+
+                                override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean {
+                                    playing.player.show(null)
+                                    surface?.release()
+                                    return true
+                                }
+
+                                override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
+                            }
+                        }
+                    },
+                    modifier = with(LocalDensity.current) {
+                        Modifier
+                            .offset((placing.origin.x + rect.x * placing.scale).toDp(), (placing.origin.y + rect.y * placing.scale).toDp())
+                            .size((rect.width * placing.scale).toDp(), (rect.height * placing.scale).toDp())
+                    },
+                )
+            }
+        }
+    }
 }

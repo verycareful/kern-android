@@ -1206,6 +1206,8 @@
     <string name="slides_show_discard">Discard</string>
     <string name="slides_show_notes_smaller">A−</string>
     <string name="slides_show_notes_larger">A+</string>
+    <string name="slides_show_media_linked">%1$s is a linked file, which Kern does not open.</string>
+    <string name="slides_show_media_unplayable">This device cannot play %1$s (%2$s).</string>
     <!-- Title of that list. -->
     <string name="slides_differences_title">Differences from PowerPoint</string>
     <!-- A row of that list: a font that is not on this device, and the font used instead. -->

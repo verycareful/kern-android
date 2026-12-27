@@ -99,4 +99,8 @@ object KernkraftSlides {
     @JvmStatic external fun nativeFrame(request: String): String
 
     @JvmStatic external fun nativeAnimations(request: String): String
+
+    @JvmStatic external fun nativeMedia(request: String): String
+
+    @JvmStatic external fun nativeMediaBytes(request: String, buffer: ByteBuffer): String
 }

@@ -313,7 +313,7 @@ class SlidesEditorViewModel(
         private set
 
     /** The slide show of this deck. */
-    val show = SlideShow(viewModelScope, { deck }, painting, SystemClock::uptimeMillis, ::report)
+    val show = SlideShow(viewModelScope, { deck }, painting, SystemClock::uptimeMillis, report = ::report)
 
     /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
     fun startShow(from: Int?, custom: Int? = null, presenter: Boolean = false) {
@@ -1478,6 +1478,7 @@ class SlidesEditorViewModel(
                 report(e)
             }
         }
+        show.release()
         cleared = true
         val open = deck
         // A save still running closes the deck when it is done.

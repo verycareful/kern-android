@@ -93,6 +93,33 @@ data class ShowFrame(val layers: Map<Long, List<ShowPiece>>)
 
 data class CustomShow(val id: Int, val name: String)
 
+enum class ClipStart { WHEN_CLICKED, IN_CLICK_SEQUENCE, AUTOMATICALLY }
+
+/** A sound or video on a slide. Times are milliseconds; the trims are counted from each end. */
+data class ShowClip(
+    val shape: Int,
+    val name: String,
+    val video: Boolean,
+    /** False for a linked file, which is never opened. */
+    val embedded: Boolean,
+    val contentType: String?,
+    val size: Long,
+    val trimStart: Double = 0.0,
+    val trimEnd: Double = 0.0,
+    val fadeIn: Double = 0.0,
+    val fadeOut: Double = 0.0,
+    val volume: Double = 1.0,
+    val mute: Boolean = false,
+    val start: ClipStart = ClipStart.IN_CLICK_SEQUENCE,
+    val loop: Boolean = false,
+    val acrossSlides: Boolean = false,
+    val hideWhenStopped: Boolean = false,
+    val fullScreen: Boolean = false,
+)
+
+/** What a slide's list of effects says about when its clips start. */
+data class MediaEffect(val shape: Int, val media: Boolean, val onClick: Boolean, val triggered: Boolean)
+
 /** The part of a deck the slide show uses. */
 interface ShowDeck {
     fun show(op: ShowOp): ShowStanding
@@ -104,6 +131,13 @@ interface ShowDeck {
     fun renderPiece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long, buffer: ByteBuffer): Picture
 
     fun customShows(slide: Int): List<CustomShow>
+
+    fun clips(slide: Int): List<ShowClip>
+
+    fun mediaEffects(slide: Int): List<MediaEffect>
+
+    /** Reads up to [length] bytes of [shape]'s clip from [from] into [into], and answers how many came. */
+    fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int
 }
 
 /** The show's requests and answers as JSON. */
@@ -199,6 +233,42 @@ internal object ShowWire {
                     FloatArray(points.length() * 2) { points.getJSONArray(it / 2).getDouble(it % 2).toFloat() }
                 }
             },
+        )
+    }
+
+    fun clips(answer: JSONObject) = answer.getJSONArray("clips").objects().map {
+        val source = it.getJSONObject("source")
+        ShowClip(
+            shape = it.getInt("shape"),
+            name = it.getString("name"),
+            video = it.getString("kind") == "video",
+            embedded = source.getBoolean("embedded"),
+            contentType = if (source.isNull("contentType")) null else source.getString("contentType"),
+            size = source.optLong("size"),
+            trimStart = it.optDouble("trimStart", 0.0),
+            trimEnd = it.optDouble("trimEnd", 0.0),
+            fadeIn = it.optDouble("fadeIn", 0.0),
+            fadeOut = it.optDouble("fadeOut", 0.0),
+            volume = it.optDouble("volume", 1.0),
+            mute = it.optBoolean("mute"),
+            start = when (it.getString("start")) {
+                "whenClicked" -> ClipStart.WHEN_CLICKED
+                "automatically" -> ClipStart.AUTOMATICALLY
+                else -> ClipStart.IN_CLICK_SEQUENCE
+            },
+            loop = it.optBoolean("loop"),
+            acrossSlides = it.optBoolean("acrossSlides"),
+            hideWhenStopped = it.optBoolean("hideWhenStopped"),
+            fullScreen = it.optBoolean("fullScreen"),
+        )
+    }
+
+    fun mediaEffects(answer: JSONObject) = answer.getJSONArray("effects").objects().map {
+        MediaEffect(
+            shape = it.getInt("shape"),
+            media = it.getString("class") == "media",
+            onClick = it.getString("start") == "onClick",
+            triggered = !it.isNull("trigger"),
         )
     }
 

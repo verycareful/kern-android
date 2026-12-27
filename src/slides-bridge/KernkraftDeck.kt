@@ -47,6 +47,17 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeRender(request.toString(), buffer)))
     }
 
+    override fun clips(slide: Int): List<ShowClip> =
+        ShowWire.clips(call(KernkraftSlides::nativeMedia, request().putId("slide", slide)))
+
+    override fun mediaEffects(slide: Int): List<MediaEffect> =
+        ShowWire.mediaEffects(call(KernkraftSlides::nativeAnimations, request().putId("slide", slide)))
+
+    override fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int {
+        val request = request().putId("slide", slide).put("shape", shape).put("from", from).put("length", length)
+        return SlidesWire.answer(KernkraftSlides.nativeMediaBytes(request.toString(), into)).getInt("length")
+    }
+
     override fun customShows(slide: Int): List<CustomShow> =
         ShowWire.customShows(call(KernkraftSlides::nativeAnimations, request().putId("slide", slide)))
 

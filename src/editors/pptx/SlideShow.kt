@@ -47,8 +47,11 @@ class SlideShow(
     private val deck: () -> SlidesDeck?,
     private val painting: CoroutineDispatcher,
     private val now: () -> Long,
+    players: ClipPlayers = SystemClipPlayers,
     private val report: (SlidesException) -> Unit,
 ) {
+    val media = ShowMedia(players, report)
+
     var standing by mutableStateOf<ShowStanding?>(null)
         private set
     var scene by mutableStateOf<ShowScene?>(null)
@@ -198,10 +201,12 @@ class SlideShow(
             ShowMove.Stay -> if (standing != null) return
             is ShowMove.Url -> askUrl = move.url
             is ShowMove.Refused -> refused = true
+            is ShowMove.Media -> media.press(open, move.shape)
             else -> Unit
         }
         val slide = next.slide
         if (slide == null) {
+            media.stop()
             standing = next
             animating = false
             advanceAt = null
@@ -231,6 +236,7 @@ class SlideShow(
         }
         standing = next
         scene = ShowScene(slide, content, first)
+        media.stand(open, slide, next.step)
         animating = moving(next, shown)
         advanceAt = next.advanceAfter?.let { after ->
             maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
@@ -334,7 +340,11 @@ class SlideShow(
         }
     }
 
+    /** Lets go of every player, before the deck they read is closed. */
+    fun release() = media.stop()
+
     private fun close() {
+        media.stop()
         standing = null
         scene = null
         askUrl = null

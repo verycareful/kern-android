@@ -143,6 +143,20 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
 @Composable
 internal fun ShowQuestions(show: SlideShow) {
     LinkQuestion(show)
+    val cannot = show.media.notice?.let { notice ->
+        if (notice.type == null) {
+            stringResource(R.string.slides_show_media_linked, notice.name)
+        } else {
+            stringResource(R.string.slides_show_media_unplayable, notice.name, notice.type)
+        }
+    }
+    val said = LocalContext.current
+    LaunchedEffect(cannot) {
+        if (cannot != null) {
+            Toast.makeText(said, cannot, Toast.LENGTH_LONG).show()
+            show.media.notice = null
+        }
+    }
     val refused = stringResource(R.string.slides_show_refused)
     val context = LocalContext.current
     LaunchedEffect(show.refused) {
