@@ -23,7 +23,7 @@ private const val HIGHLIGHTER_COLOUR = "FDD835"
 
 /**
  * One stroke at a time, made from one pointer. Once a pen has drawn, a finger or the side of a hand no longer draws
- * until drawing is left, and moves the slide instead.
+ * until drawing is left; two fingers still move and zoom the slide.
  */
 class SlideInk internal constructor(private val apply: (ObjectOp) -> Unit) {
 

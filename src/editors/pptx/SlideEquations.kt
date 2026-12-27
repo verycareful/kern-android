@@ -18,6 +18,9 @@ internal interface EquationHost {
 
     fun startTextBox()
 
+    /** Stops typing into the text box made for the equation, before it is taken back. */
+    fun endTextBox()
+
     fun equationsIn(target: Target): List<Equation>
 
     /** Makes [edit]; why it was refused, or null when it was made. */
@@ -103,7 +106,10 @@ class SlideEquations internal constructor(private val host: EquationHost) {
     /** Gives up what was drawn since the field opened, with the text box made for it. */
     fun leave() {
         if (drawn) host.takeBack()
-        if (madeBox) host.takeBack()
+        if (madeBox) {
+            host.endTextBox()
+            host.takeBack()
+        }
         drawn = false
         madeBox = false
         target = null

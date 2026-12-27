@@ -172,9 +172,6 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     LaunchedEffect(finder.find.isOpen) { finder.read() }
     LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
 
-    // Declared first, so typing, a selection and drawing are left before master view is.
-    BackHandler(enabled = vm.masterPage != null) { vm.closeMaster() }
-    BackHandler(enabled = vm.ink.drawing) { vm.ink.stop() }
     BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
         if (vm.editor != null) {
             vm.endEditing()
@@ -222,6 +219,20 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         },
     ) {
         SlideSurface(vm, input, { input = it }, Modifier.fillMaxSize())
+    }
+
+    // Registered after the screen's own guard against unsaved changes: leaving drawing or master view loses nothing,
+    // so it does not ask. What is typed or selected is left first.
+    BackHandler(enabled = vm.ink.drawing || (vm.masterPage != null && !vm.finder.find.isOpen)) {
+        when {
+            vm.ink.drawing -> vm.ink.stop()
+            vm.editor != null -> {
+                vm.endEditing()
+                input?.hideKeyboard()
+            }
+            vm.objects.selected.isNotEmpty() -> vm.objects.clear()
+            else -> vm.closeMaster()
+        }
     }
 
     if (goToOpen) {

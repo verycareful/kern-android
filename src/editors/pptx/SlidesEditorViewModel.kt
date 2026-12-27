@@ -214,6 +214,7 @@ class SlidesEditorViewModel(
             override fun typingTarget() = editor?.target
             override fun caret() = editor?.state?.let { it.position(it.start) }
             override fun startTextBox() = addTextBox()
+            override fun endTextBox() = endEditing()
             override fun equationsIn(target: Target) = try {
                 deck?.equations(target).orEmpty()
             } catch (e: SlidesException) {

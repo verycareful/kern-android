@@ -74,6 +74,29 @@ class SlidesEditorScreenTest {
 
     private fun label(id: Int) = app.getString(id)
 
+    @Test
+    fun a_finger_on_the_slide_draws_while_drawing_is_on() {
+        compose.runOnIdle { vm.startDrawing() }
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { swipe(slidePoint(100f, 300f), slidePoint(500f, 300f)) }
+        compose.waitForIdle()
+        val stroke = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().single().op as ObjectOp.AddStroke
+        assertTrue(stroke.points.size > 1)
+        assertTrue(stroke.points.last().x > stroke.points.first().x)
+    }
+
+    @Test
+    fun back_leaves_master_view_without_loss() {
+        compose.runOnIdle { vm.openPage(LAYOUT_PAGE) }
+        compose.runOnIdle { vm.objects.insertShape("rect") }
+        compose.runOnIdle { vm.objects.clear() }
+        compose.onNodeWithText(label(R.string.slides_master_view)).assertIsDisplayed()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+        assertNull(vm.masterPage)
+        assertTrue(vm.dirty)
+        assertEquals(1, deck.edits.size)
+    }
+
     /** Where the slide point is in the canvas. */
     private fun slidePoint(x: Float, y: Float): Offset {
         val canvas = compose.onNodeWithTag(SLIDE_CANVAS_TAG).fetchSemanticsNode()
