@@ -305,6 +305,26 @@ data class HeaderFooterState(val slide: HeaderFooter, val notes: HeaderFooter)
 
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
+/** An animation a 3-D model carries, and its length. */
+data class ModelAnimation(val name: String, val ms: Double)
+
+/** The [turns] about x, y and z a 3-D model stands at, in degrees, and the animations in its file. */
+data class ModelInfo(val turns: List<Double>, val animations: List<ModelAnimation>)
+
+/**
+ * A view of a 3-D model other than the stored one: turned by [drag] degrees about the screen's vertical and horizontal,
+ * or [ms] into the animation at [animation]. A [moving] one is painted small.
+ */
+data class ModelLook(
+    val drag: Pair<Double, Double>? = null,
+    val animation: Int? = null,
+    val ms: Double? = null,
+    val moving: Boolean = false,
+)
+
+/** A model painted alone: [width] by [height] slide points about the middle of its shape, before the shape is turned. */
+data class ModelShot(val picture: Picture, val width: Float, val height: Float)
+
 /** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
 data class SaveOutcome(val saved: Boolean, val asks: List<String>)
 
@@ -388,6 +408,14 @@ interface SlidesDeck : Closeable, ShowDeck {
 
     /** Puts the picture in the file at [path] on the slide, its box [at]. */
     fun insertPicture(slide: Int, path: String, at: Box): Changes
+
+    /** Puts the model in the binary glTF file at [path] on the slide, fitted into [at]. */
+    fun insertModel(slide: Int, path: String, at: Box): Changes
+
+    fun modelInfo(slide: Int, shape: Int): ModelInfo
+
+    /** Paints the model [shape] alone into [buffer] as [look] says; the slide is not changed. */
+    fun modelPicture(slide: Int, shape: Int, look: ModelLook, job: Long, buffer: ByteBuffer): ModelShot
 
     /** Adds the WebVTT file at [path] to [shape]'s clip as a caption track named [label]. */
     fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes

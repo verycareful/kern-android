@@ -149,6 +149,12 @@ sealed interface ObjectOp {
 
     data class InsertTextBox(val at: Box) : ObjectOp
 
+    /** Turns a 3-D model as a drag does: [aboutUp] degrees about the screen's vertical, then [aboutRight] about its horizontal. */
+    data class RotateModel(val shape: Int, val aboutUp: Double, val aboutRight: Double) : ObjectOp
+
+    /** Sets a 3-D model's turns about x, y and z, in degrees. */
+    data class SetView(val shape: Int, val turns: List<Double>) : ObjectOp
+
     /** Takes every caption track off the clip of [shape]. */
     data class RemoveCaptions(val shape: Int) : ObjectOp
 

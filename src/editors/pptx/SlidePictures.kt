@@ -7,15 +7,20 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.mutableStateMapOf
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.LayerInfo
+import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.SlidesDeck
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /** The most pixels one object's whole picture may take; sharper than that, only the part on screen is painted. */
 private const val MAX_LAYER_PIXELS = 4_000_000.0
+
+/** The longest side the engine paints a model on the move. */
+private const val MODEL_SIDE = 1024.0
 
 /** The longest side a picture may have, within what a phone's graphics chip draws. */
 private const val MAX_SIDE = 4096.0
@@ -132,6 +137,19 @@ class SlidePainter(private val deck: SlidesDeck) {
         val into = room(area.width * scale, area.height * scale)
         val picture = deck.renderPiece(slide, layer, part, scale, area, job, into)
         return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area)
+    }
+
+    /**
+     * The model of [layer] seen as [look] says, painted small as one on the move is, as a picture standing about the
+     * middle of the layer's shape, which is turned and mirrored as the layer's own picture is.
+     */
+    fun model(slide: Int, layer: LayerInfo, look: ModelLook, job: Long): LayerPicture {
+        val into = room(MODEL_SIDE, MODEL_SIDE)
+        val shot = deck.modelPicture(slide, layer.shape, look.copy(moving = true), job, into)
+        val scale = shot.picture.width / shot.width.toDouble()
+        val left = ((layer.rect.centreX - shot.width / 2) * scale).roundToInt()
+        val top = ((layer.rect.centreY - shot.height / 2) * scale).roundToInt()
+        return LayerPicture(bitmap(shot.picture, into), layer.revision, scale, left, top, null)
     }
 
     /** The whole slide at [step] of its animations, for a transition. */

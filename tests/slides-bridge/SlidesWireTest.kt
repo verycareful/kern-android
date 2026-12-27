@@ -18,6 +18,35 @@ import org.robolectric.annotation.Config
 class SlidesWireTest {
 
     @Test
+    fun a_models_turns_views_and_frames_are_written_and_read_as_the_engine_has_them() {
+        val turned = SlidesWire.edit(SlideEdit.Objects(256, ObjectOp.RotateModel(4, 30.0, -5.0))).getJSONObject("op")
+        assertEquals("rotateModel", turned.getString("type"))
+        assertEquals(30.0, turned.getDouble("aboutUp"), 0.0)
+        assertEquals(-5.0, turned.getDouble("aboutRight"), 0.0)
+        val seen = SlidesWire.edit(SlideEdit.Objects(256, ObjectOp.SetView(4, listOf(0.0, 90.0, 0.0)))).getJSONObject("op")
+        assertEquals("setView", seen.getString("type"))
+        assertEquals("[0,90,0]", seen.getJSONArray("turns").toString())
+
+        val info = SlidesWire.modelInfo(SlidesWire.answer("""{"ok":true,"turns":[10,20,30],"animations":[{"name":"walk","ms":1250.0}]}"""))
+        assertEquals(listOf(10.0, 20.0, 30.0), info.turns)
+        assertEquals(listOf(ModelAnimation("walk", 1250.0)), info.animations)
+
+        val look = SlidesWire.modelLook(JSONObject(), ModelLook(drag = 1.0 to 2.0, animation = 0, ms = 40.0, moving = true))
+        assertEquals("[1,2]", look.getJSONArray("drag").toString())
+        assertEquals(0, look.getInt("animation"))
+        assertEquals(40.0, look.getDouble("ms"), 0.0)
+        assertEquals(true, look.getBoolean("moving"))
+        assertEquals(false, SlidesWire.modelLook(JSONObject(), ModelLook()).has("drag"))
+
+        val shot = SlidesWire.modelShot(
+            SlidesWire.answer("""{"ok":true,"width":30,"height":60,"left":0,"top":0,"backend":{"gpu":false},"size":[20.0,40.0],"turns":[0,0,0]}"""),
+        )
+        assertEquals(30, shot.picture.width)
+        assertEquals(20f, shot.width, 0f)
+        assertEquals(40f, shot.height, 0f)
+    }
+
+    @Test
     fun a_refusal_carries_its_kind_and_words() {
         val error = assertThrows(SlidesException::class.java) {
             SlidesWire.answer("""{"ok":false,"kind":"NoText","message":"shape 4 has no text"}""")

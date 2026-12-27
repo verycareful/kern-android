@@ -162,6 +162,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
+    val pickModel = rememberModelPicker(vm::insertModel)
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, vm) {
@@ -276,7 +277,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         PickSheet.INK -> InkSheet(vm.ink, onDismiss = { sheet = null })
         null -> Unit
     }
-    ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture)
+    ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture, onModel = pickModel)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
     vm.recoveryOffer?.let { RecoveryDialog(it) }
 }
@@ -715,9 +716,10 @@ private fun DrawScope.drawSlide(vm: SlidesEditorViewModel, placing: Placing, wid
         for (layer in listOfNotNull(content.background) + content.layers) {
             val key = PictureKey(slide, layer.id)
             val drag = vm.objects.drag?.takeIf { layer.origin == LayerOrigin.SLIDE && layer.shape in dragged }
+            val turned = vm.models.turned?.takeIf { it.slide == slide && it.layer == layer.id }?.picture
             withTransform({ place(layer, drag) }) {
-                val whole = vm.pictures.whole[key] ?: return@withTransform
-                val sharp = vm.pictures.detail[key]?.takeIf { it.revision == whole.revision && it.bitmap != null }
+                val whole = turned ?: vm.pictures.whole[key] ?: return@withTransform
+                val sharp = vm.pictures.detail[key]?.takeIf { turned == null && it.revision == whole.revision && it.bitmap != null }
                 if (sharp == null) {
                     drawPicture(whole, paint)
                 } else {
@@ -931,6 +933,7 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
     fun tool(icon: ImageVector, label: String, sheet: ObjectSheet) = Tool(icon, label, { onSheet(sheet) }.takeIf { editable })
     return buildList {
         if (clip != null) add(tool(KernIcons.Comment, stringResource(R.string.slides_captions), ObjectSheet.CAPTIONS))
+        if (objects.single?.kind == MODEL_KIND) add(tool(KernIcons.RotateRight, stringResource(R.string.slides_model), ObjectSheet.MODEL))
         if (objects.single?.kind == "chart") add(tool(KernIcons.Chart, stringResource(R.string.slides_chart), ObjectSheet.CHART))
         if (objects.single?.kind == "diagram") add(tool(KernIcons.SmartArt, stringResource(R.string.slides_smartart), ObjectSheet.SMARTART))
         if (details?.table != null) add(tool(KernIcons.Table, stringResource(R.string.slides_table), ObjectSheet.TABLE))

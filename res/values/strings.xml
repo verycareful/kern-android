@@ -1232,6 +1232,16 @@
     <string name="slides_captions_failed">The captions file could not be read.</string>
     <string name="slides_captions_off">Captions off</string>
     <string name="slides_captions_on">Captions: %1$s</string>
+    <string name="slides_model">3-D model</string>
+    <string name="slides_model_view">View</string>
+    <string name="slides_model_front">Front</string>
+    <string name="slides_model_back">Back</string>
+    <string name="slides_model_left">Left</string>
+    <string name="slides_model_right">Right</string>
+    <string name="slides_model_top">Top</string>
+    <string name="slides_model_bottom">Bottom</string>
+    <string name="slides_model_reset">Reset view</string>
+    <string name="slides_model_failed">The model could not be added</string>
     <!-- Title of that list. -->
     <string name="slides_differences_title">Differences from PowerPoint</string>
     <!-- A row of that list: a font that is not on this device, and the font used instead. -->

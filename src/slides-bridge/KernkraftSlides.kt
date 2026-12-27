@@ -25,6 +25,12 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeClose(request: String): String
 
+    @JvmStatic external fun nativeInsertModel(request: String): String
+
+    @JvmStatic external fun nativeModelInfo(request: String): String
+
+    @JvmStatic external fun nativeModelPicture(request: String, buffer: ByteBuffer): String
+
     @JvmStatic external fun nativeSlide(request: String): String
 
     @JvmStatic external fun nativeRender(request: String, buffer: ByteBuffer): String

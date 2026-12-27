@@ -85,6 +85,36 @@ class SlidesEditorScreenTest {
     }
 
     @Test
+    fun a_finger_on_a_models_middle_turns_it_and_elsewhere_on_it_moves_it() {
+        val file = temp.newFile("cube.glb")
+        compose.runOnIdle { vm.insertModel(Uri.fromFile(file)) }
+        compose.waitForIdle()
+        fun ops() = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().map { it.op }
+        val before = ops().size
+        // The box of a new model is the middle 0.6 of the slide: 192..768 across, 108..432 down.
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { swipe(slidePoint(480f, 270f), slidePoint(640f, 270f)) }
+        compose.waitForIdle()
+        val turn = ops().drop(before).single() as ObjectOp.RotateModel
+        assertTrue(turn.aboutUp > 0)
+        assertEquals(0.0, turn.aboutRight, 0.5)
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { swipe(slidePoint(300f, 200f), slidePoint(300f, 320f)) }
+        compose.waitForIdle()
+        assertTrue(ops().last() is ObjectOp.Move)
+    }
+
+    @Test
+    fun a_selected_model_offers_its_views() {
+        val file = temp.newFile("cube.glb")
+        compose.runOnIdle { vm.insertModel(Uri.fromFile(file)) }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(label(R.string.slides_model)).performClick()
+        compose.onNodeWithText(label(R.string.slides_model_back)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        val view = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().last().op as ObjectOp.SetView
+        assertEquals(listOf(0.0, 180.0, 0.0), view.turns)
+    }
+
+    @Test
     fun back_leaves_master_view_without_loss() {
         compose.runOnIdle { vm.openPage(LAYOUT_PAGE) }
         compose.runOnIdle { vm.objects.insertShape("rect") }

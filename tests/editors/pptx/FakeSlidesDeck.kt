@@ -12,6 +12,10 @@ import dev.kern.slidesbridge.HeaderFooter
 import dev.kern.slidesbridge.HeaderFooterState
 import dev.kern.slidesbridge.LayoutPage
 import dev.kern.slidesbridge.MasterPage
+import dev.kern.slidesbridge.ModelAnimation
+import dev.kern.slidesbridge.ModelInfo
+import dev.kern.slidesbridge.ModelLook
+import dev.kern.slidesbridge.ModelShot
 import dev.kern.slidesbridge.EngineNames
 import dev.kern.slidesbridge.Equation
 import dev.kern.slidesbridge.DiagramData
@@ -82,6 +86,10 @@ internal const val LINE_HEIGHT = 20f
  * A deck in memory, standing in for the engine: each slide holds one text shape, edited as the engine edits it, with
  * characters set [CHAR_WIDTH] apart. Saving writes the slides' text to [file].
  */
+/** The layer kind of a model, and the preset the fake puts one on a slide as. */
+private const val MODEL = "model"
+private const val MODEL_PIXELS = 1.5f
+
 private const val MASTER_PAGE = 100_000
 internal const val LAYOUT_PAGE = 100_001
 private const val CREATED = "2026-03-04T12:00:00"
@@ -322,6 +330,32 @@ internal class FakeSlidesDeck(
     private val threads = mutableMapOf<Int, MutableList<SlideComment>>()
     private var nextComment = 1
 
+    /** The turns of every model put on a slide, by shape. */
+    val modelTurns = mutableMapOf<Int, List<Double>>()
+    var modelAnimations = emptyList<ModelAnimation>()
+
+    /** Every frame of a model asked for. */
+    val looks = mutableListOf<ModelLook>()
+
+    /** What each model file put on a slide held. */
+    val modelsInserted = mutableListOf<String>()
+
+    override fun insertModel(slide: Int, path: String, at: Box): Changes {
+        modelsInserted += File(path).readText()
+        val changes = edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape(MODEL, at))))
+        modelTurns[changes.shapes.single()] = listOf(0.0, 0.0, 0.0)
+        return changes
+    }
+
+    override fun modelInfo(slide: Int, shape: Int) = ModelInfo(modelTurns.getValue(shape), modelAnimations)
+
+    override fun modelPicture(slide: Int, shape: Int, look: ModelLook, job: Long, buffer: ByteBuffer): ModelShot {
+        looks += look
+        val box = extrasOn(slide).getValue(shape).second
+        val picture = Picture(ceil(box.width * MODEL_PIXELS).toInt(), ceil(box.height * MODEL_PIXELS).toInt(), 0, 0, opened.backend)
+        return ModelShot(picture, box.width, box.height)
+    }
+
     val captionsAdded = mutableListOf<Triple<Int, String, String>>()
 
     override fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes {
@@ -484,7 +518,12 @@ internal class FakeSlidesDeck(
             if (shape == TEXT_SHAPE) textBox = to(textBox) else others[shape]?.let { others[shape] = it.first to to(it.second) }
         }
         return when (op) {
-            is ObjectOp.InsertShape -> add("shape", op.at)
+            is ObjectOp.InsertShape -> add(if (op.preset == MODEL) MODEL else "shape", op.at)
+            is ObjectOp.SetView -> emptyList<Int>().also { modelTurns[op.shape] = op.turns }
+            is ObjectOp.RotateModel -> emptyList<Int>().also {
+                val (x, y, z) = modelTurns.getValue(op.shape)
+                modelTurns[op.shape] = listOf(x + op.aboutRight, y + op.aboutUp, z)
+            }
             is ObjectOp.InsertChart -> { extrasOn(slide)[nextShape] = "chart" to op.at; listOf(nextShape++) }
             is ObjectOp.AddStroke, is ObjectOp.EraseStroke -> emptyList()
             is ObjectOp.InsertDiagram -> { extrasOn(slide)[nextShape] = "diagram" to op.at; listOf(nextShape++) }

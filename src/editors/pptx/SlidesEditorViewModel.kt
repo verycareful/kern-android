@@ -53,6 +53,7 @@ import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.Layout
+import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.Movement
 import dev.kern.slidesbridge.NewFill
 import dev.kern.slidesbridge.ObjectOp
@@ -88,6 +89,9 @@ private val TYPING_KINDS = setOf("shape", "table", "group")
 private const val DETAIL_FROM = 1.05
 
 private const val THUMBNAIL_WIDTH = 320
+
+/** How much of the slide, each way, the box a new model is fitted into takes. */
+private const val MODEL_SHARE = 0.6f
 
 /** How long after a change the recovery copy is written, so that typing does not write at every letter. */
 private const val KEEP_AFTER_MS = 2000L
@@ -212,6 +216,23 @@ class SlidesEditorViewModel(
         { objects.selected.singleOrNull() },
         { edits -> change(edits)?.also { objects.refresh() } != null },
         ::report,
+    )
+
+    /** The 3-D models of the slide, turned by dragging or to a view. */
+    val models = SlideModels(
+        object : ModelHost {
+            override val openDeck: SlidesDeck? get() = deck
+            override val shownSlide: Int? get() = slideId
+            override fun layer(shape: Int) = objects.layer(shape)
+            override suspend fun paint(slide: Int, layer: LayerInfo, look: ModelLook): LayerPicture? {
+                val paint = painter ?: return null
+                val job = nextJob++
+                return withContext(painting) { paint.model(slide, layer, look, job) }
+            }
+            override fun apply(op: ObjectOp) = objects.apply(op) != null
+            override fun report(e: SlidesException) = this@SlidesEditorViewModel.report(e)
+        },
+        viewModelScope,
     )
 
     /** The equation being written in the text. */
@@ -435,6 +456,7 @@ class SlidesEditorViewModel(
     private fun turnTo(choose: () -> Unit) {
         endEditing()
         objects.clear()
+        models.forget()
         cancelPainting()
         choose()
         pictures.detail.clear()
@@ -557,6 +579,7 @@ class SlidesEditorViewModel(
         if (index == currentSlide) return
         endEditing()
         objects.clear()
+        models.forget()
         cancelPainting()
         currentSlide = index
         pictures.detail.clear()
@@ -625,6 +648,7 @@ class SlidesEditorViewModel(
                 val (picture, drawn) = paintedLayer(paint, slide, layer, scale, null)
                 backend = drawn.backend
                 pictures.put(key, picture, slide)
+                models.painted(slide, layer.id, picture.revision)
             }
         }
         paintDetail(paint, slide, layers, look)
@@ -885,6 +909,35 @@ class SlidesEditorViewModel(
                 report(e)
             } finally {
                 picture.file.delete()
+            }
+        }
+    }
+
+    /** Puts the binary glTF model picked at [source] on the slide, over its middle. */
+    fun insertModel(source: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        val size = opened ?: return
+        endEditing()
+        viewModelScope.launch {
+            val model = withContext(io) {
+                runCatching { copyModel(getApplication(), source, folder) }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_model_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                val box = objects.newBox(size.width * MODEL_SHARE, size.height * MODEL_SHARE)
+                val changes = open.insertModel(slide, model.path, box)
+                onChanges(changes)
+                readContent()
+                objects.select(changes.shapes)
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                model.delete()
             }
         }
     }
@@ -1233,6 +1286,7 @@ class SlidesEditorViewModel(
     fun redo() = history { redo() }
 
     private fun history(step: SlidesDeck.() -> Changes) {
+        models.forget()
         val open = deck ?: return
         try {
             editor?.finishComposing()

@@ -53,7 +53,7 @@ class SlidesRichSheetsTest {
         compose.setContent {
             KernTheme {
                 SlideSheets(vm, slide, 0) { _, _ -> }
-                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {})
+                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {}, onModel = {})
                 if (ink) InkSheet(vm.ink) {}
             }
         }

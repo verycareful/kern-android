@@ -6,6 +6,7 @@ package dev.kern.editors.pptx
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -28,6 +29,13 @@ private val REACH = 20.dp
 private val SNAP_REACH = 8.dp
 
 private val ADJUST_COLOUR = Color(0xFFFFC107)
+
+/** The knob in the middle of a 3-D model, which a finger drags to turn it, and how far a dp of drag turns it. */
+private val TURN_KNOB_RADIUS = 14.dp
+private const val DEGREES_PER_DP = 0.5f
+
+/** The most of a model's shorter side the turn knob's touch takes, so a small model can still be moved. */
+private const val TURN_REACH_SHARE = 0.3f
 
 /** Where the slide stands on the screen: [origin] in pixels of the canvas and [scale] in pixels to the point. */
 internal data class Placing(val origin: Offset, val scale: Float) {
@@ -63,6 +71,30 @@ internal fun DrawTransform.place(layer: LayerInfo, drag: ObjectDrag?) {
     val across = if (layer.rect.width == 0f) 1f else to.rect.width / layer.rect.width
     val down = if (layer.rect.height == 0f) 1f else to.rect.height / layer.rect.height
     scale(across, down, old)
+}
+
+/**
+ * The degrees a drag of [by] screen pixels turns a model, about the screen's vertical and then its horizontal, in the
+ * model's own space: the drag is turned and mirrored back as its shape is turned and mirrored.
+ */
+internal fun modelTurn(layer: LayerInfo, by: Offset, density: Float): Pair<Double, Double> {
+    val (x, y) = turn(by.x, by.y, -layer.rotation)
+    val across = if (layer.flipHorizontal) -x else x
+    val down = if (layer.flipVertical) -y else y
+    val perPixel = DEGREES_PER_DP / density
+    return (across * perPixel).toDouble() to (down * perPixel).toDouble()
+}
+
+/** Two crossed ovals in a disc: the sign of turning in space. */
+private fun DrawScope.drawTurnKnob(at: Offset, accent: Color) {
+    val radius = TURN_KNOB_RADIUS.toPx()
+    val line = Stroke(OUTLINE.toPx() * 2)
+    drawCircle(Color.White, radius, at)
+    drawCircle(accent, radius, at, style = Stroke(OUTLINE.toPx()))
+    val long = radius * 1.4f
+    val short = radius * 0.6f
+    drawOval(accent, at - Offset(long / 2, short / 2), Size(long, short), style = line)
+    drawOval(accent, at - Offset(short / 2, long / 2), Size(short, long), style = line)
 }
 
 private fun DrawScope.rotateKnob(placing: Placing, layer: LayerInfo): Offset {
@@ -112,6 +144,7 @@ internal fun DrawScope.drawSelection(vm: SlidesEditorViewModel, placing: Placing
         drawCircle(Color.White, radius, at)
         drawCircle(accent, radius, at, style = Stroke(OUTLINE.toPx()))
     }
+    if (layer.kind == MODEL_KIND) drawTurnKnob(placing.toScreen(layer.rect.centreX, layer.rect.centreY), accent)
     val handles = objects.details?.takeIf { it.shape == layer.shape }?.handles.orEmpty()
     handles.forEachIndexed { index, (x, y) ->
         val moved = (drag as? ObjectDrag.Adjust)?.takeIf { it.handle == index }
@@ -136,6 +169,8 @@ private sealed interface Grip {
     data class Size(val handle: BoxHandle) : Grip
 
     data object Body : Grip
+
+    data object Turn : Grip
 }
 
 private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing, at: Offset): Grip? {
@@ -143,6 +178,11 @@ private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing
     val reach = REACH.toPx()
     val layer = objects.single
     if (layer != null) {
+        if (layer.kind == MODEL_KIND && !vm.readOnly) {
+            val side = minOf(layer.rect.width, layer.rect.height) * placing.scale
+            val middle = placing.toScreen(layer.rect.centreX, layer.rect.centreY)
+            if ((middle - at).getDistance() <= minOf(reach, side * TURN_REACH_SHARE)) return Grip.Turn
+        }
         val knobs = mutableListOf<Pair<Grip, Offset>>()
         objects.details?.handles.orEmpty().forEachIndexed { index, (x, y) ->
             knobs += Grip.Adjust(index) to placing.toScreen(layer, layer.rect.x + x, layer.rect.y + y)
@@ -186,6 +226,7 @@ internal suspend fun PointerInputScope.dragObjects(vm: SlidesEditorViewModel, pl
             val event = awaitPointerEvent(PointerEventPass.Initial)
             if (event.changes.count { it.pressed } > 1) {
                 objects.cancelDrag()
+                vm.models.cancel()
                 return@awaitEachGesture
             }
             val change = event.changes.firstOrNull { it.id == down.id } ?: break
@@ -203,12 +244,20 @@ internal suspend fun PointerInputScope.dragObjects(vm: SlidesEditorViewModel, pl
             val here = placing()
             val point = here.toSlide(change.position)
             when (grip) {
+                Grip.Turn -> objects.single?.let {
+                    val (up, right) = modelTurn(it, change.position - down.position, density)
+                    vm.models.drag(it.shape, up, right)
+                }
                 Grip.Body -> objects.move(point.x - start.x, point.y - start.y, SNAP_REACH.toPx() / here.scale)
                 Grip.Rotate -> objects.rotate(start.x to start.y, point.x to point.y)
                 is Grip.Size -> objects.resize(grip.handle, point.x, point.y)
                 is Grip.Adjust -> objects.adjust(grip.index, point.x, point.y)
             }
         }
-        if (moved) objects.drop() else objects.cancelDrag()
+        when {
+            grip == Grip.Turn -> if (moved) vm.models.drop() else vm.models.cancel()
+            moved -> objects.drop()
+            else -> objects.cancelDrag()
+        }
     }
 }

@@ -224,6 +224,19 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.changes(call(KernkraftSlides::nativeInsertPicture, request))
     }
 
+    override fun insertModel(slide: Int, path: String, at: Box): Changes {
+        val request = request().putId("slide", slide).put("path", path).put("at", SlidesWire.box(at))
+        return SlidesWire.changes(call(KernkraftSlides::nativeInsertModel, request))
+    }
+
+    override fun modelInfo(slide: Int, shape: Int): ModelInfo =
+        SlidesWire.modelInfo(call(KernkraftSlides::nativeModelInfo, request().putId("slide", slide).put("shape", shape)))
+
+    override fun modelPicture(slide: Int, shape: Int, look: ModelLook, job: Long, buffer: ByteBuffer): ModelShot {
+        val request = SlidesWire.modelLook(request().putId("slide", slide).put("shape", shape).put("job", job), look)
+        return SlidesWire.modelShot(SlidesWire.answer(KernkraftSlides.nativeModelPicture(request.toString(), buffer)))
+    }
+
     override fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes {
         val request = request().putId("slide", slide).put("shape", shape).put("path", path).put("label", label)
         return SlidesWire.changes(call(KernkraftSlides::nativeAddCaption, request))
@@ -509,6 +522,26 @@ internal object SlidesWire {
         top = answer.getInt("top"),
         backend = backend(answer.getJSONObject("backend")),
     )
+
+    fun modelInfo(answer: JSONObject): ModelInfo {
+        val turns = answer.getJSONArray("turns")
+        return ModelInfo(
+            List(turns.length()) { turns.getDouble(it) },
+            answer.getJSONArray("animations").objects().map { ModelAnimation(it.getString("name"), it.getDouble("ms")) },
+        )
+    }
+
+    fun modelLook(request: JSONObject, look: ModelLook): JSONObject {
+        look.drag?.let { (up, right) -> request.put("drag", JSONArray(listOf(up, right))) }
+        look.animation?.let { request.put("animation", it) }
+        look.ms?.let { request.put("ms", it) }
+        return request.put("moving", look.moving)
+    }
+
+    fun modelShot(answer: JSONObject): ModelShot {
+        val size = answer.getJSONArray("size")
+        return ModelShot(picture(answer), size.getDouble(0).toFloat(), size.getDouble(1).toFloat())
+    }
 
     fun saved(answer: JSONObject): SaveOutcome {
         val asks = answer.getJSONArray("asks")
@@ -946,6 +979,8 @@ internal object SlidesWire {
             is ObjectOp.InsertShape ->
                 tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
             is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
+            is ObjectOp.RotateModel -> one("rotateModel", op.shape).put("aboutUp", op.aboutUp).put("aboutRight", op.aboutRight)
+            is ObjectOp.SetView -> one("setView", op.shape).put("turns", JSONArray(op.turns))
             is ObjectOp.RemoveCaptions -> tagged("setMedia").put("shape", op.shape).put("change", JSONObject().put("removeCaptions", true))
             is ObjectOp.AddStroke -> tagged("addStroke")
                 .put("points", JSONArray().also { all ->

@@ -70,7 +70,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, MODEL }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -184,10 +184,11 @@ internal fun ObjectSheets(
     sheet: ObjectSheet?,
     onSheet: (ObjectSheet?) -> Unit,
     onPicture: () -> Unit,
+    onModel: () -> Unit,
 ) {
     val close = { onSheet(null) }
     when (sheet) {
-        ObjectSheet.INSERT -> InsertSheet(vm, close, onPicture, onSheet)
+        ObjectSheet.INSERT -> InsertSheet(vm, close, onPicture, onModel, onSheet)
         ObjectSheet.TABLE_SIZE -> TableSizeSheet(vm, close)
         ObjectSheet.FILL -> FillSheet(vm, close)
         ObjectSheet.LINE -> LineSheet(vm, close)
@@ -204,6 +205,7 @@ internal fun ObjectSheets(
         ObjectSheet.SMARTART_FROM_TEXT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.diagrams.apply(DiagramOp.FromText(it)) }
         ObjectSheet.CHART -> ChartSheet(vm, close, onSheet)
         ObjectSheet.CAPTIONS -> CaptionSheet(vm, close)
+        ObjectSheet.MODEL -> ModelSheet(vm, close)
         ObjectSheet.CHART_INSERT -> ChartKindSheet(INSERT_KINDS, close) { kind, stacking -> vm.endEditing(); vm.objects.insertChart(kind, stacking) }
         ObjectSheet.CHART_KIND -> ChartKindSheet(CHANGE_KINDS, close) { kind, stacking -> vm.charts.apply(ChartOp.SetKind(kind, stacking)) }
         ObjectSheet.CHART_DATA -> ChartDataSheet(vm, close)
@@ -220,10 +222,20 @@ internal fun rememberPicturePicker(onPicked: (Uri) -> Unit): () -> Unit {
 }
 
 @Composable
-private fun InsertSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onPicture: () -> Unit, onSheet: (ObjectSheet) -> Unit) {
+private fun InsertSheet(
+    vm: SlidesEditorViewModel,
+    onDismiss: () -> Unit,
+    onPicture: () -> Unit,
+    onModel: () -> Unit,
+    onSheet: (ObjectSheet) -> Unit,
+) {
     ScrollingSheet(stringResource(R.string.slides_insert), onDismiss) {
         Action(KernIcons.Image, R.string.slides_insert_picture) {
             onPicture()
+            onDismiss()
+        }
+        Action(KernIcons.RotateRight, R.string.slides_model) {
+            onModel()
             onDismiss()
         }
         Action(KernIcons.Table, R.string.slides_insert_table) { onSheet(ObjectSheet.TABLE_SIZE) }

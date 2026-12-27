@@ -166,7 +166,7 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         val layer = single ?: return
         val connector = layer.kind == "connector"
         drag = ObjectDrag.Resize(
-            resized(layer.rect, layer.rotation, handle, x, y, keepAspect = layer.kind == "picture", if (connector) 0f else LEAST_SIDE),
+            resized(layer.rect, layer.rotation, handle, x, y, keepAspect = layer.kind == "picture" || layer.kind == MODEL_KIND, if (connector) 0f else LEAST_SIDE),
         )
     }
 
