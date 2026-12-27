@@ -149,6 +149,8 @@ sealed interface ObjectOp {
 
     data class InsertTextBox(val at: Box) : ObjectOp
 
+    data class InsertDiagram(val layout: String, val at: Box) : ObjectOp
+
     data class InsertTable(val rows: Int, val columns: Int, val at: Box) : ObjectOp
 
     data class InsertConnector(val preset: String, val from: Pair<Float, Float>, val to: Pair<Float, Float>) : ObjectOp
@@ -251,7 +253,37 @@ sealed interface CommentOp {
     data class Resolve(val comment: String, val resolved: Boolean) : CommentOp
 }
 
+enum class ItemPlace(val wire: String) { AFTER("after"), BELOW("below") }
+
+sealed interface DiagramOp {
+    data class Add(val near: String?, val place: ItemPlace, val text: String) : DiagramOp
+
+    data class Remove(val point: String) : DiagramOp
+
+    data class Promote(val point: String) : DiagramOp
+
+    data class Demote(val point: String) : DiagramOp
+
+    data class Move(val point: String, val by: Int) : DiagramOp
+
+    data class SetText(val point: String, val text: String) : DiagramOp
+
+    data class SetLayout(val layout: String) : DiagramOp
+
+    data class SetColours(val colours: String) : DiagramOp
+
+    data class SetStyle(val style: String) : DiagramOp
+
+    data class FromText(val layout: String) : DiagramOp
+
+    data object Reverse : DiagramOp
+
+    data object ToShapes : DiagramOp
+}
+
 sealed interface SlideEdit {
+    data class Diagram(val slide: Int, val shape: Int, val op: DiagramOp) : SlideEdit
+
     data class Comment(val slide: Int, val op: CommentOp) : SlideEdit
 
     data class Objects(val slide: Int, val op: ObjectOp) : SlideEdit

@@ -174,6 +174,11 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun comments(slide: Int): CommentThreads =
         SlidesWire.comments(call(KernkraftSlides::nativeComments, request().put("slide", slide)))
 
+    override fun diagramGallery(): DiagramGallery = SlidesWire.gallery(call(KernkraftSlides::nativeDiagramGallery, JSONObject()))
+
+    override fun diagram(slide: Int, shape: Int): DiagramData =
+        SlidesWire.diagram(call(KernkraftSlides::nativeDiagram, request().put("slide", slide).put("shape", shape)))
+
     override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
 
     override fun close() {
@@ -538,6 +543,40 @@ internal object SlidesWire {
         is CommentOp.Resolve -> tagged("resolve").put("comment", op.comment).put("resolved", op.resolved)
     }
 
+    fun gallery(answer: JSONObject): DiagramGallery {
+        fun looks(name: String) = answer.getJSONArray(name).objects().map { DiagramLook(it.getString("id"), it.getString("name")) }
+        return DiagramGallery(
+            answer.getJSONArray("layouts").objects().map {
+                DiagramLayout(it.getString("id"), it.getString("name"), it.getString("category"))
+            },
+            looks("colours"),
+            looks("styles"),
+        )
+    }
+
+    fun diagram(answer: JSONObject): DiagramData {
+        fun items(array: JSONArray): List<DiagramItem> = array.objects().map {
+            DiagramItem(it.getString("id"), it.getString("text"), items(it.getJSONArray("children")))
+        }
+        fun optional(name: String) = if (answer.isNull(name)) null else answer.getString(name)
+        return DiagramData(answer.getString("layout"), optional("colours"), optional("style"), items(answer.getJSONArray("items")))
+    }
+
+    private fun diagramOp(op: DiagramOp): JSONObject = when (op) {
+        is DiagramOp.Add -> tagged("addPoint").put("near", op.near).put("place", op.place.wire).put("text", op.text)
+        is DiagramOp.Remove -> tagged("removePoint").put("point", op.point)
+        is DiagramOp.Promote -> tagged("promote").put("point", op.point)
+        is DiagramOp.Demote -> tagged("demote").put("point", op.point)
+        is DiagramOp.Move -> tagged("movePoint").put("point", op.point).put("by", op.by)
+        is DiagramOp.SetText -> tagged("setText").put("point", op.point).put("text", op.text)
+        is DiagramOp.SetLayout -> tagged("setLayout").put("layout", op.layout)
+        is DiagramOp.SetColours -> tagged("setColours").put("colours", op.colours)
+        is DiagramOp.SetStyle -> tagged("setStyle").put("style", op.style)
+        is DiagramOp.FromText -> tagged("fromText").put("layout", op.layout)
+        DiagramOp.Reverse -> tagged("reverse")
+        DiagramOp.ToShapes -> tagged("toShapes")
+    }
+
     fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
         Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
     }
@@ -556,6 +595,7 @@ internal object SlidesWire {
     private fun tagged(type: String) = JSONObject().put("type", type)
 
     fun edit(edit: SlideEdit): JSONObject = when (edit) {
+        is SlideEdit.Diagram -> tagged("diagram").put("slide", edit.slide).put("shape", edit.shape).put("op", diagramOp(edit.op))
         is SlideEdit.Comment -> tagged("comment").put("slide", edit.slide).put("op", commentOp(edit.op))
         is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
@@ -728,6 +768,7 @@ internal object SlidesWire {
             is ObjectOp.InsertShape ->
                 tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
             is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
+            is ObjectOp.InsertDiagram -> tagged("insertDiagram").put("layout", op.layout).put("at", box(op.at))
             is ObjectOp.InsertTable ->
                 tagged("insertTable").put("rows", op.rows).put("columns", op.columns).put("at", box(op.at))
             is ObjectOp.InsertConnector -> tagged("insertConnector")

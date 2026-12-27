@@ -4,6 +4,12 @@
 package dev.kern.editors.pptx
 
 import dev.kern.slidesbridge.CommentOp
+import dev.kern.slidesbridge.DiagramData
+import dev.kern.slidesbridge.DiagramGallery
+import dev.kern.slidesbridge.DiagramItem
+import dev.kern.slidesbridge.DiagramLayout
+import dev.kern.slidesbridge.DiagramLook
+import dev.kern.slidesbridge.DiagramOp
 import dev.kern.slidesbridge.CommentReply
 import dev.kern.slidesbridge.CommentThreads
 import dev.kern.slidesbridge.SlideComment
@@ -325,6 +331,29 @@ internal class FakeSlidesDeck(
         }
     }
 
+    private var items = listOf(DiagramItem("p1", "One", emptyList()), DiagramItem("p2", "Two", emptyList()))
+    private var diagramLayout = "list"
+
+    override fun diagramGallery() = DiagramGallery(
+        listOf(DiagramLayout("list", "Block list", "list"), DiagramLayout("steps", "Steps", "process")),
+        listOf(DiagramLook("accent1", "Accent 1")),
+        listOf(DiagramLook("simple", "Simple")),
+    )
+
+    override fun diagram(slide: Int, shape: Int) = DiagramData(diagramLayout, null, null, items)
+
+    private fun apply(op: DiagramOp) {
+        fun walk(list: List<DiagramItem>, change: (DiagramItem) -> DiagramItem): List<DiagramItem> =
+            list.map { change(it.copy(children = walk(it.children, change))) }
+        when (op) {
+            is DiagramOp.SetText -> items = walk(items) { if (it.id == op.point) it.copy(text = op.text) else it }
+            is DiagramOp.Add -> items = items + DiagramItem("p${items.size + 1}", op.text, emptyList())
+            is DiagramOp.Remove -> items = items.filter { it.id != op.point }
+            is DiagramOp.SetLayout -> diagramLayout = op.layout
+            else -> Unit
+        }
+    }
+
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
@@ -351,6 +380,7 @@ internal class FakeSlidesDeck(
         for (edit in edits) {
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.Diagram -> apply(edit.op)
                 is SlideEdit.Comment -> apply(edit.slide, edit.op)
                 is SlideEdit.Slides -> structure = apply(edit.op) || structure
                 is SlideEdit.ReplaceText -> replace(edit.target, edit.from, edit.to, edit.text, false)
@@ -389,6 +419,7 @@ internal class FakeSlidesDeck(
         }
         return when (op) {
             is ObjectOp.InsertShape -> add("shape", op.at)
+            is ObjectOp.InsertDiagram -> { extrasOn(slide)[nextShape] = "diagram" to op.at; listOf(nextShape++) }
             is ObjectOp.InsertTextBox -> add("shape", op.at).also { textBoxes += it }
             is ObjectOp.InsertTable -> add("table", op.at)
             is ObjectOp.Move -> emptyList<Int>().also { op.shapes.forEach { s -> move(s) { it.copy(x = it.x + op.dx, y = it.y + op.dy) } } }

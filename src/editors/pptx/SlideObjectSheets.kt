@@ -47,6 +47,7 @@ import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.slidesbridge.DiagramOp
 import dev.kern.slidesbridge.Cells
 import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.Depth
@@ -68,7 +69,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -196,6 +197,10 @@ internal fun ObjectSheets(
         ObjectSheet.TEXT_BOX -> TextBoxSheet(vm, close)
         ObjectSheet.ALT_TEXT -> AltTextSheet(vm, close)
         ObjectSheet.OBJECTS -> ObjectListSheet(vm, close)
+        ObjectSheet.SMARTART -> DiagramSheet(vm, close, onSheet)
+        ObjectSheet.SMARTART_INSERT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.objects.insertDiagram(it) }
+        ObjectSheet.SMARTART_CHANGE -> DiagramGallerySheet(vm, close) { vm.diagrams.apply(DiagramOp.SetLayout(it)) }
+        ObjectSheet.SMARTART_FROM_TEXT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.diagrams.apply(DiagramOp.FromText(it)) }
         null -> Unit
     }
 }
@@ -219,6 +224,10 @@ private fun InsertSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onPict
             vm.endEditing()
             vm.objects.insertLine()
             onDismiss()
+        }
+        Action(KernIcons.SmartArt, R.string.slides_smartart) { onSheet(ObjectSheet.SMARTART_INSERT) }
+        if (vm.objects.details?.textBox != null) {
+            Action(KernIcons.SmartArt, R.string.slides_smartart_from_text) { onSheet(ObjectSheet.SMARTART_FROM_TEXT) }
         }
         Action(KernIcons.Arrange, R.string.slides_objects) { onSheet(ObjectSheet.OBJECTS) }
         SheetLabel(stringResource(R.string.slides_insert_shape))

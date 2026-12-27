@@ -869,6 +869,7 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
     val details = objects.details
     fun tool(icon: ImageVector, label: String, sheet: ObjectSheet) = Tool(icon, label, { onSheet(sheet) }.takeIf { editable })
     return buildList {
+        if (objects.single?.kind == "diagram") add(tool(KernIcons.SmartArt, stringResource(R.string.slides_smartart), ObjectSheet.SMARTART))
         if (details?.table != null) add(tool(KernIcons.Table, stringResource(R.string.slides_table), ObjectSheet.TABLE))
         if (objects.single?.kind == "picture") add(tool(KernIcons.Crop, stringResource(R.string.slides_picture), ObjectSheet.PICTURE))
         if (details == null || details.fill != null) add(tool(KernIcons.Fill, stringResource(R.string.slides_fill), ObjectSheet.FILL))

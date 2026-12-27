@@ -248,6 +248,18 @@ data class SlideComment(
 /** The comments of a slide. A [classic] deck cannot mark a comment resolved. */
 data class CommentThreads(val classic: Boolean, val comments: List<SlideComment>)
 
+data class DiagramLayout(val id: String, val name: String, val category: String)
+
+/** A colour set or quick style. */
+data class DiagramLook(val id: String, val name: String)
+
+data class DiagramGallery(val layouts: List<DiagramLayout>, val colours: List<DiagramLook>, val styles: List<DiagramLook>)
+
+/** One line of the text pane; [text] has `\n` between paragraphs and U+000B for a line break. */
+data class DiagramItem(val id: String, val text: String, val children: List<DiagramItem>)
+
+data class DiagramData(val layout: String, val colours: String?, val style: String?, val items: List<DiagramItem>)
+
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
 /** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
@@ -335,6 +347,10 @@ interface SlidesDeck : Closeable {
     fun insertPicture(slide: Int, path: String, at: Box): Changes
 
     fun comments(slide: Int): CommentThreads
+
+    fun diagramGallery(): DiagramGallery
+
+    fun diagram(slide: Int, shape: Int): DiagramData
 
     fun layouts(): List<Layout>
 

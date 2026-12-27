@@ -37,6 +37,43 @@ class SlidesRichEngineTest {
 
     private val KernkraftDeck.first get() = opened.slides.first().id
 
+    private val box = Box(100f, 100f, 500f, 300f)
+
+    private fun KernkraftDeck.insert(op: ObjectOp) = edit(listOf(SlideEdit.Objects(first, op))).shapes.single()
+
+    @Test
+    fun smartart_is_inserted_and_the_text_pane_follows_each_change() {
+        fresh().use { deck ->
+            val slide = deck.first
+            val gallery = deck.diagramGallery()
+            assertTrue(gallery.layouts.size >= 24)
+            val shape = deck.insert(ObjectOp.InsertDiagram(gallery.layouts.first().id, box))
+            assertEquals("diagram", deck.slide(slide).layers.single { it.origin == LayerOrigin.SLIDE && it.shape == shape }.kind)
+            fun change(op: DiagramOp) = deck.edit(listOf(SlideEdit.Diagram(slide, shape, op)))
+            fun items() = deck.diagram(slide, shape).items
+            val first = items().first().id
+            val before = items().size
+            change(DiagramOp.SetText(first, "Plan"))
+            change(DiagramOp.Add(first, ItemPlace.AFTER, "Build"))
+            assertEquals(listOf("Plan", "Build"), items().take(2).map { it.text })
+            val added = items()[1].id
+            change(DiagramOp.Demote(added))
+            assertEquals("Build", items().first().children.last().text)
+            change(DiagramOp.Promote(added))
+            change(DiagramOp.Move(added, -1))
+            assertEquals("Build", items().first().text)
+            change(DiagramOp.Remove(added))
+            assertEquals(before, items().size)
+            change(DiagramOp.Add(null, ItemPlace.AFTER, "End"))
+            change(DiagramOp.Reverse)
+            change(DiagramOp.SetLayout(gallery.layouts[1].id))
+            change(DiagramOp.SetColours(gallery.colours.last().id))
+            change(DiagramOp.SetStyle(gallery.styles.last().id))
+            assertEquals(gallery.layouts[1].id, deck.diagram(slide, shape).layout)
+            change(DiagramOp.ToShapes)
+        }
+    }
+
     @Test
     fun comments_are_added_answered_resolved_and_read_back() {
         fresh().use { deck ->

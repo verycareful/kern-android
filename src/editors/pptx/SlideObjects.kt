@@ -26,6 +26,8 @@ import dev.kern.slidesbridge.TableOp
 import java.util.Locale
 
 /** How far a new shape, text box or table is made, as a share of the slide. */
+private const val RICH_WIDTH = 0.7f
+private const val RICH_HEIGHT = 0.6f
 private const val NEW_WIDTH = 0.4f
 private const val NEW_HEIGHT = 0.25f
 private const val NEW_ROW_HEIGHT = 30f
@@ -208,12 +210,15 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
     }
 
     private val ObjectOp.makes: Boolean
-        get() = this is ObjectOp.InsertShape || this is ObjectOp.InsertTextBox || this is ObjectOp.InsertTable ||
+        get() = this is ObjectOp.InsertShape || this is ObjectOp.InsertDiagram || this is ObjectOp.InsertTextBox || this is ObjectOp.InsertTable ||
             this is ObjectOp.InsertConnector || this is ObjectOp.Group || this is ObjectOp.Ungroup || this is ObjectOp.Merge
 
     /** A box for something new, in the middle of the slide. */
     fun newBox(width: Float = host.slideWidth * NEW_WIDTH, height: Float = host.slideHeight * NEW_HEIGHT): Box =
         Box((host.slideWidth - width) / 2, (host.slideHeight - height) / 2, width, height)
+
+    fun insertDiagram(layout: String) =
+        apply(ObjectOp.InsertDiagram(layout, newBox(host.slideWidth * RICH_WIDTH, host.slideHeight * RICH_HEIGHT)))
 
     fun insertShape(preset: String) = apply(ObjectOp.InsertShape(preset, newBox()))
 

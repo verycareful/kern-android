@@ -189,6 +189,15 @@ class SlidesEditorViewModel(
         ::report,
     )
 
+    /** The SmartArt selected on the shown slide, and the gallery. */
+    val diagrams = SlideDiagrams(
+        { deck },
+        { slideId },
+        { objects.selected.singleOrNull() },
+        { edits -> change(edits)?.also { objects.refresh() } != null },
+        ::report,
+    )
+
     /** Find and replace over every slide. */
     val finder = SlideFind(
         viewModelScope,
@@ -822,6 +831,7 @@ class SlidesEditorViewModel(
         val before = slides.map { it.id }
         dirty = changes.modified || restored || session?.unwritten == true
         if (changes.comments.isNotEmpty()) review.changed()
+        diagrams.changed()
         keepSoon()
         canUndo = changes.canUndo
         canRedo = changes.canRedo
