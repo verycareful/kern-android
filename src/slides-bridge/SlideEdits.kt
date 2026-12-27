@@ -151,6 +151,12 @@ sealed interface ObjectOp {
 
     data class InsertChart(val kind: String, val stacking: ChartStacking, val at: Box) : ObjectOp
 
+    /** One stroke in slide points, each point with its pen pressure where the pen reports one. */
+    data class AddStroke(val points: List<InkPoint>, val colour: String, val width: Float, val highlighter: Boolean) : ObjectOp
+
+    /** Takes the eraser along [path]; [whole] removes every stroke touched, else only what is under it. */
+    data class EraseStroke(val path: List<Pair<Float, Float>>, val radius: Float, val whole: Boolean) : ObjectOp
+
     data class InsertDiagram(val layout: String, val at: Box) : ObjectOp
 
     data class InsertTable(val rows: Int, val columns: Int, val at: Box) : ObjectOp
@@ -309,6 +315,8 @@ sealed interface ChartOp {
 
     data object SwitchRowsColumns : ChartOp
 }
+
+data class InkPoint(val x: Float, val y: Float, val pressure: Float? = null)
 
 sealed interface SlideEdit {
     /** Writes an equation at [at]: a new one, or in place of the one that starts there. */

@@ -912,4 +912,12 @@
     <string name="slides_equation_display">On its own line</string>
     <string name="slides_equation_done">Keep equation</string>
     <string name="slides_equation_refused">Not an equation yet: %1$s</string>
+    <string name="slides_draw">Draw</string>
+    <string name="slides_draw_done">Finish drawing</string>
+    <string name="slides_draw_pen">Pen</string>
+    <string name="slides_draw_highlighter">Highlighter</string>
+    <string name="slides_draw_eraser">Eraser</string>
+    <string name="slides_draw_colour">Ink colour and width</string>
+    <string name="slides_draw_width">Width in points</string>
+    <string name="slides_draw_whole">Erase whole strokes</string>
 </resources>

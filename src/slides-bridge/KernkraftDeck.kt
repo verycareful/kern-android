@@ -818,6 +818,17 @@ internal object SlidesWire {
             is ObjectOp.InsertShape ->
                 tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
             is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
+            is ObjectOp.AddStroke -> tagged("addStroke")
+                .put("points", JSONArray().also { all ->
+                    op.points.forEach { p -> all.put(point(p.x, p.y).also { one -> p.pressure?.let { one.put(it.toDouble()) } }) }
+                })
+                .put("colour", op.colour)
+                .put("width", op.width.toDouble())
+                .put("highlighter", op.highlighter)
+            is ObjectOp.EraseStroke -> tagged("eraseStroke")
+                .put("path", JSONArray().also { all -> op.path.forEach { all.put(point(it.first, it.second)) } })
+                .put("radius", op.radius.toDouble())
+                .put("whole", op.whole)
             is ObjectOp.InsertDiagram -> tagged("insertDiagram").put("layout", op.layout).put("at", box(op.at))
             is ObjectOp.InsertChart -> tagged("insertChart").put("kind", op.kind).put("stacking", op.stacking.wire).put("at", box(op.at))
             is ObjectOp.InsertTable ->

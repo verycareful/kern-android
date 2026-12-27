@@ -224,6 +224,15 @@ class SlidesEditorViewModel(
         },
     )
 
+    /** Drawing on the slide with a pen, a finger or a mouse. */
+    val ink = SlideInk { op -> objects.apply(op) }
+
+    fun startDrawing() {
+        endEditing()
+        objects.clear()
+        ink.start()
+    }
+
     /** Find and replace over every slide. */
     val finder = SlideFind(
         viewModelScope,

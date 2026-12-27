@@ -144,7 +144,7 @@ private const val BLINK_MS = 1000
 private val FONT_SIZES = listOf(12f, 14f, 16f, 18f, 20f, 24f, 28f, 32f, 36f, 40f, 44f, 48f, 54f, 60f, 72f)
 
 
-private enum class PickSheet { SIZE, COLOUR, ALIGN }
+private enum class PickSheet { SIZE, COLOUR, ALIGN, INK }
 
 /** A presentation: the slide drawn by the engine, its text typed into in place, the slides along the bottom. */
 @Composable
@@ -172,6 +172,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     LaunchedEffect(finder.find.isOpen) { finder.read() }
     LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
 
+    BackHandler(enabled = vm.ink.drawing) { vm.ink.stop() }
     BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
         if (vm.editor != null) {
             vm.endEditing()
@@ -244,12 +245,29 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         PickSheet.SIZE -> SizeSheet(vm, onDismiss = { sheet = null })
         PickSheet.COLOUR -> ColourSheet(vm, onDismiss = { sheet = null })
         PickSheet.ALIGN -> AlignSheet(vm, onDismiss = { sheet = null })
+        PickSheet.INK -> InkSheet(vm.ink, onDismiss = { sheet = null })
         null -> Unit
     }
     ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
     vm.recoveryOffer?.let { RecoveryDialog(it) }
 }
+
+@Composable
+private fun inkTools(ink: SlideInk, onSheet: (PickSheet) -> Unit): List<List<Tool>> = listOf(
+    listOf(
+        Tool(KernIcons.Check, stringResource(R.string.slides_draw_done), ink::stop),
+        Tool(KernIcons.Pen, stringResource(R.string.slides_draw_pen), { ink.use(InkTool.PEN) }, active = ink.tool == InkTool.PEN),
+        Tool(
+            KernIcons.Highlight,
+            stringResource(R.string.slides_draw_highlighter),
+            { ink.use(InkTool.HIGHLIGHTER) },
+            active = ink.tool == InkTool.HIGHLIGHTER,
+        ),
+        Tool(KernIcons.Eraser, stringResource(R.string.slides_draw_eraser), { ink.use(InkTool.ERASER) }, active = ink.tool == InkTool.ERASER),
+        Tool(KernIcons.FontColor, stringResource(R.string.slides_draw_colour), { onSheet(PickSheet.INK) }),
+    ),
+)
 
 @Composable
 private fun slideTools(
@@ -263,6 +281,7 @@ private fun slideTools(
     val editable = !vm.readOnly
     fun tool(icon: ImageVector, label: String, action: () -> Unit, active: Boolean = false, enabled: Boolean = typing) =
         Tool(icon, label, action.takeIf { editable }, active = active, enabled = enabled)
+    if (vm.ink.drawing) return inkTools(vm.ink, onSheet)
     val slideTools = listOf(
         Tool(KernIcons.Layout, stringResource(R.string.slides_slide), { onSlideSheet(SlideSheet.ACTIONS) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Note, stringResource(R.string.slides_notes), { onSlideSheet(SlideSheet.NOTES) }, enabled = vm.slides.isNotEmpty()),
@@ -270,6 +289,7 @@ private fun slideTools(
     )
     val inserting = listOf(
         tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = true),
+        tool(KernIcons.Pen, stringResource(R.string.slides_draw), vm::startDrawing, enabled = vm.slides.isNotEmpty()),
         tool(KernIcons.TextBox, stringResource(R.string.ppt_add_text), vm::addTextBox, enabled = vm.slides.isNotEmpty()),
         tool(KernIcons.Insert, stringResource(R.string.slides_insert), { onObjectSheet(ObjectSheet.INSERT) }, enabled = vm.slides.isNotEmpty()),
     )
@@ -579,7 +599,8 @@ private fun SlideSurface(
                     .onGloballyPositioned { canvasInRoot = it.positionInRoot() }
                     .semantics { contentDescription = vm.slideDescription() }
                     .slideTransform(viewport, { view }, { fitted })
-                    .pointerInput(placing) {
+                    .pointerInput(placing, vm.ink.drawing) {
+                        if (vm.ink.drawing) return@pointerInput
                         detectTapGestures(
                             onTap = { at ->
                                 val point = placing.toSlide(at)
@@ -602,13 +623,16 @@ private fun SlideSurface(
                         dragHandles(vm, { latest.value }) { finger ->
                             if (finger == null) magnifier?.dismissIfShown() else magnifier?.showOver(canvasInRoot + finger)
                         }
-                    },
+                    }
+                    // Innermost, so while drawing it has each pointer before the handles and the pan do.
+                    .pointerInput(vm.ink.drawing) { if (vm.ink.drawing) inkGestures(vm.ink) { latest.value } },
             ) {
                 drawSlide(vm, placing, opened.width, opened.height)
                 drawMisspelt(vm, placing, colors.danger)
                 drawTyping(vm, placing, colors.accent)
                 drawSelection(vm, placing, colors.accent)
                 drawFound(vm, placing, colors.accent)
+                drawStroke(vm.ink, placing)
             }
 
             AndroidView(

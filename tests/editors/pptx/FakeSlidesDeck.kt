@@ -449,6 +449,7 @@ internal class FakeSlidesDeck(
         return when (op) {
             is ObjectOp.InsertShape -> add("shape", op.at)
             is ObjectOp.InsertChart -> { extrasOn(slide)[nextShape] = "chart" to op.at; listOf(nextShape++) }
+            is ObjectOp.AddStroke, is ObjectOp.EraseStroke -> emptyList()
             is ObjectOp.InsertDiagram -> { extrasOn(slide)[nextShape] = "diagram" to op.at; listOf(nextShape++) }
             is ObjectOp.InsertTextBox -> add("shape", op.at).also { textBoxes += it }
             is ObjectOp.InsertTable -> add("table", op.at)

@@ -87,6 +87,24 @@ class SlidesRichEngineTest {
     }
 
     @Test
+    fun a_stroke_is_drawn_as_ink_and_erased() {
+        fresh().use { deck ->
+            val slide = deck.first
+            fun ink() = deck.slide(slide).layers.filter { it.kind == "ink" }
+            val points = listOf(InkPoint(100f, 100f, 0.2f), InkPoint(200f, 120f, 0.9f), InkPoint(300f, 100f))
+            deck.edit(listOf(SlideEdit.Objects(slide, ObjectOp.AddStroke(points, "E53935", 3f, false))))
+            deck.edit(listOf(SlideEdit.Objects(slide, ObjectOp.AddStroke(listOf(InkPoint(100f, 300f), InkPoint(300f, 300f)), "FDD835", 12f, true))))
+            val drawn = ink().size
+            assertTrue(drawn >= 1)
+            deck.edit(listOf(SlideEdit.Objects(slide, ObjectOp.EraseStroke(listOf(200f to 120f), 6f, true))))
+            deck.edit(listOf(SlideEdit.Objects(slide, ObjectOp.EraseStroke(listOf(200f to 300f), 6f, false))))
+            deck.undo()
+            deck.undo()
+            assertEquals(drawn, ink().size)
+        }
+    }
+
+    @Test
     fun smartart_is_inserted_and_the_text_pane_follows_each_change() {
         fresh().use { deck ->
             val slide = deck.first
