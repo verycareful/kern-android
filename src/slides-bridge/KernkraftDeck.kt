@@ -182,6 +182,9 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun chartData(slide: Int, shape: Int): ChartData =
         SlidesWire.chartData(call(KernkraftSlides::nativeChartData, request().put("slide", slide).put("shape", shape)))
 
+    override fun equations(target: Target): List<Equation> =
+        SlidesWire.equations(call(KernkraftSlides::nativeParagraphs, request().put("target", SlidesWire.target(target))))
+
     override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
 
     override fun close() {
@@ -614,6 +617,10 @@ internal object SlidesWire {
 
     private fun part(name: String) = tagged("setPart").put("part", name)
 
+    fun equations(answer: JSONObject): List<Equation> = answer.getJSONArray("equations").objects().map {
+        Equation(it.getInt("paragraph"), it.getInt("offset"), it.getString("linear"), it.getBoolean("display"))
+    }
+
     fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
         Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
     }
@@ -634,6 +641,11 @@ internal object SlidesWire {
     fun edit(edit: SlideEdit): JSONObject = when (edit) {
         is SlideEdit.Diagram -> tagged("diagram").put("slide", edit.slide).put("shape", edit.shape).put("op", diagramOp(edit.op))
         is SlideEdit.Chart -> tagged("chart").put("slide", edit.slide).put("shape", edit.shape).put("op", chartOp(edit.op))
+        is SlideEdit.PutEquation -> tagged(if (edit.new) "insertEquation" else "setEquation")
+            .put("target", target(edit.target))
+            .put("at", position(edit.at))
+            .put("linear", edit.linear)
+            .put("display", edit.display)
         is SlideEdit.Comment -> tagged("comment").put("slide", edit.slide).put("op", commentOp(edit.op))
         is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))

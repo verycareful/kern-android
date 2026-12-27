@@ -70,7 +70,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -206,6 +206,7 @@ internal fun ObjectSheets(
         ObjectSheet.CHART_INSERT -> ChartKindSheet(INSERT_KINDS, close) { kind, stacking -> vm.endEditing(); vm.objects.insertChart(kind, stacking) }
         ObjectSheet.CHART_KIND -> ChartKindSheet(CHANGE_KINDS, close) { kind, stacking -> vm.charts.apply(ChartOp.SetKind(kind, stacking)) }
         ObjectSheet.CHART_DATA -> ChartDataSheet(vm, close)
+        ObjectSheet.EQUATION -> EquationSheet(vm, close)
         null -> Unit
     }
 }
@@ -229,6 +230,10 @@ private fun InsertSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onPict
             vm.endEditing()
             vm.objects.insertLine()
             onDismiss()
+        }
+        Action(KernIcons.Equation, R.string.slides_equation) {
+            vm.equations.open()
+            onSheet(ObjectSheet.EQUATION)
         }
         Action(KernIcons.Chart, R.string.slides_chart) { onSheet(ObjectSheet.CHART_INSERT) }
         Action(KernIcons.SmartArt, R.string.slides_smartart) { onSheet(ObjectSheet.SMARTART_INSERT) }

@@ -311,6 +311,9 @@ sealed interface ChartOp {
 }
 
 sealed interface SlideEdit {
+    /** Writes an equation at [at]: a new one, or in place of the one that starts there. */
+    data class PutEquation(val target: Target, val at: Position, val linear: String, val display: Boolean, val new: Boolean) : SlideEdit
+
     data class Chart(val slide: Int, val shape: Int, val op: ChartOp) : SlideEdit
 
     data class Diagram(val slide: Int, val shape: Int, val op: DiagramOp) : SlideEdit

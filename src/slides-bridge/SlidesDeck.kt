@@ -12,6 +12,7 @@ object EngineNames {
     const val OUTDATED = "Outdated"
     const val CANCELLED = "Cancelled"
     const val BAD_POSITION = "BadPosition"
+    const val BAD_VALUE = "BadValue"
     const val NO_TEXT = "NoText"
     const val UNREADABLE = "Unreadable"
     const val AFTER_CRASH = "AfterCrash"
@@ -266,6 +267,9 @@ data class ChartData(val sheet: String, val cells: List<List<Any?>>)
 /** The block from A1 to the cell at [column] and [row], as the engine reads a range. */
 fun ChartData.rangeFromStart(column: String, row: Int): String = "$sheet!A1:$column$row"
 
+/** An equation in a paragraph, at [offset] in UTF-16, as UnicodeMath. */
+data class Equation(val paragraph: Int, val offset: Int, val linear: String, val display: Boolean)
+
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
 /** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
@@ -359,6 +363,8 @@ interface SlidesDeck : Closeable {
     fun diagram(slide: Int, shape: Int): DiagramData
 
     fun chartData(slide: Int, shape: Int): ChartData
+
+    fun equations(target: Target): List<Equation>
 
     fun layouts(): List<Layout>
 

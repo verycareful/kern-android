@@ -280,6 +280,7 @@ class HardcodedStringsTest {
             "src/shared/io/SystemFontFiles.kt" to "system font folders",
             "src/shared/ui/EditorScaffold.kt" to "unused design stub, shown only in its preview",
             "src/settings/Notices.kt" to "regular expressions",
+            "src/editors/pptx/SlideEquationSymbols.kt" to "UnicodeMath symbols and forms, typed into the equation as they are",
             "src/epub-bridge/KernkraftBook.kt" to "engine request and answer keys",
             "src/slides-bridge/SlidesDeck.kt" to "the engine's names for its refusals and painting reasons",
         )

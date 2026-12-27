@@ -207,6 +207,23 @@ class SlidesEditorViewModel(
         ::report,
     )
 
+    /** The equation being written in the text. */
+    val equations = SlideEquations(
+        object : EquationHost {
+            override fun typingTarget() = editor?.target
+            override fun caret() = editor?.state?.let { it.position(it.start) }
+            override fun startTextBox() = addTextBox()
+            override fun equationsIn(target: Target) = try {
+                deck?.equations(target).orEmpty()
+            } catch (e: SlidesException) {
+                report(e)
+                emptyList()
+            }
+            override fun put(edit: SlideEdit) = refusal(listOf(edit))
+            override fun takeBack() = undo()
+        },
+    )
+
     /** Find and replace over every slide. */
     val finder = SlideFind(
         viewModelScope,
@@ -599,14 +616,23 @@ class SlidesEditorViewModel(
     }
 
     /** Makes [edits] as one step of undo, and shows what they did; null when they were refused. */
-    fun change(edits: List<SlideEdit>, name: String? = null): Changes? {
+    fun change(edits: List<SlideEdit>, name: String? = null): Changes? = change(edits, name, ::report)
+
+    /** As [change], answering why the engine would not take [edits] instead of saying it under the top bar; null when it did. */
+    private fun refusal(edits: List<SlideEdit>): String? {
+        var refused: String? = null
+        change(edits, null) { e -> if (e.kind == EngineNames.BAD_VALUE) refused = e.message else report(e) }
+        return refused
+    }
+
+    private fun change(edits: List<SlideEdit>, name: String?, refused: (SlidesException) -> Unit): Changes? {
         val open = deck ?: return null
         if (readOnly) return null
         val changes = try {
             editor?.finishComposing()
             open.edit(edits, name)
         } catch (e: SlidesException) {
-            report(e)
+            refused(e)
             return null
         }
         onChanges(changes)

@@ -6,6 +6,8 @@ package dev.kern.editors.pptx
 import dev.kern.slidesbridge.ChartData
 import dev.kern.slidesbridge.ChartOp
 import dev.kern.slidesbridge.CommentOp
+import dev.kern.slidesbridge.EngineNames
+import dev.kern.slidesbridge.Equation
 import dev.kern.slidesbridge.DiagramData
 import dev.kern.slidesbridge.DiagramGallery
 import dev.kern.slidesbridge.DiagramItem
@@ -369,6 +371,16 @@ internal class FakeSlidesDeck(
         grid[row][column] = op.value
     }
 
+    private val written = mutableListOf<Equation>()
+
+    override fun equations(target: Target) = written.toList()
+
+    private fun apply(edit: SlideEdit.PutEquation) {
+        if (edit.linear.endsWith(")") && '(' !in edit.linear) throw SlidesException(EngineNames.BAD_VALUE, "a bracket closes that was not opened")
+        written.removeAll { it.paragraph == edit.at.paragraph && it.offset == edit.at.offset }
+        written += Equation(edit.at.paragraph, edit.at.offset, edit.linear, edit.display)
+    }
+
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
@@ -395,6 +407,7 @@ internal class FakeSlidesDeck(
         for (edit in edits) {
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.PutEquation -> apply(edit)
                 is SlideEdit.Chart -> apply(edit.op)
                 is SlideEdit.Diagram -> apply(edit.op)
                 is SlideEdit.Comment -> apply(edit.slide, edit.op)

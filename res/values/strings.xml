@@ -1546,4 +1546,9 @@
     <string name="slides_chart_cell">Cell %1$s</string>
     <string name="slides_chart_set_cell">Set cell</string>
     <string name="slides_chart_use_range">Chart the cells %1$s</string>
+    <string name="slides_equation">Equation</string>
+    <string name="slides_equation_text">Equation, typed as UnicodeMath</string>
+    <string name="slides_equation_display">On its own line</string>
+    <string name="slides_equation_done">Keep equation</string>
+    <string name="slides_equation_refused">Not an equation yet: %1$s</string>
 </resources>

@@ -73,6 +73,20 @@ class SlidesRichEngineTest {
     }
 
     @Test
+    fun an_equation_is_written_read_back_and_rewritten_and_one_that_does_not_parse_is_refused() {
+        fresh().use { deck ->
+            val target = Target(deck.first, deck.insert(ObjectOp.InsertTextBox(box)))
+            val at = Position(0, 0)
+            deck.edit(listOf(SlideEdit.PutEquation(target, at, "x^2+1", display = false, new = true)))
+            assertEquals("x^2+1", deck.equations(target).single().linear)
+            deck.edit(listOf(SlideEdit.PutEquation(target, at, "a/b", display = true, new = false)))
+            assertTrue(deck.equations(target).single().display)
+            val refused = runCatching { deck.edit(listOf(SlideEdit.PutEquation(target, at, "a)", display = false, new = false))) }
+            assertEquals(EngineNames.BAD_VALUE, (refused.exceptionOrNull() as SlidesException).kind)
+        }
+    }
+
+    @Test
     fun smartart_is_inserted_and_the_text_pane_follows_each_change() {
         fresh().use { deck ->
             val slide = deck.first
