@@ -84,6 +84,10 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeChartData(request: String): String
 
+    @JvmStatic external fun nativeDesign(request: String): String
+
+    @JvmStatic external fun nativeHeaderFooter(request: String): String
+
     @JvmStatic external fun nativeLayouts(request: String): String
 
     @JvmStatic external fun nativeThemes(request: String): String

@@ -172,6 +172,8 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     LaunchedEffect(finder.find.isOpen) { finder.read() }
     LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
 
+    // Declared first, so typing, a selection and drawing are left before master view is.
+    BackHandler(enabled = vm.masterPage != null) { vm.closeMaster() }
     BackHandler(enabled = vm.ink.drawing) { vm.ink.stop() }
     BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
         if (vm.editor != null) {
@@ -202,7 +204,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
             aboutSlide = vm.currentSlide
             slideSheet = next
         },
-        tabs = if (count == 0) {
+        tabs = if (count == 0 || vm.masterPage != null) {
             null
         } else {
             Pager(
@@ -282,13 +284,16 @@ private fun slideTools(
     fun tool(icon: ImageVector, label: String, action: () -> Unit, active: Boolean = false, enabled: Boolean = typing) =
         Tool(icon, label, action.takeIf { editable }, active = active, enabled = enabled)
     if (vm.ink.drawing) return inkTools(vm.ink, onSheet)
-    val slideTools = listOf(
+    val masterTools = listOf(
+        Tool(KernIcons.Layout, stringResource(R.string.slides_masters), { onSlideSheet(SlideSheet.MASTERS) }),
+    )
+    val slideTools = if (vm.masterPage != null) masterTools else listOf(
         Tool(KernIcons.Layout, stringResource(R.string.slides_slide), { onSlideSheet(SlideSheet.ACTIONS) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Note, stringResource(R.string.slides_notes), { onSlideSheet(SlideSheet.NOTES) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Comment, stringResource(R.string.slides_comments), { onSlideSheet(SlideSheet.COMMENTS) }, enabled = vm.slides.isNotEmpty()),
     )
     val inserting = listOf(
-        tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = true),
+        tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = vm.masterPage == null),
         tool(KernIcons.Pen, stringResource(R.string.slides_draw), vm::startDrawing, enabled = vm.slides.isNotEmpty()),
         tool(KernIcons.TextBox, stringResource(R.string.ppt_add_text), vm::addTextBox, enabled = vm.slides.isNotEmpty()),
         tool(KernIcons.Insert, stringResource(R.string.slides_insert), { onObjectSheet(ObjectSheet.INSERT) }, enabled = vm.slides.isNotEmpty()),
@@ -343,6 +348,9 @@ private fun Notices(vm: SlidesEditorViewModel, onProblems: () -> Unit) {
                 TextButton(onClick = onAction) { Text(action, style = KernType.chip, color = colors.accent) }
             }
         }
+    }
+    if (vm.masterPage != null) {
+        line(stringResource(R.string.slides_master_view), stringResource(R.string.slides_master_close), vm::closeMaster)
     }
     vm.message?.let { line(it.asString(), stringResource(R.string.common_ok)) { vm.message = null } }
     if (vm.readOnly) line(stringResource(R.string.slides_read_only))

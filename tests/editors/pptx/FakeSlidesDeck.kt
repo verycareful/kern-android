@@ -6,6 +6,12 @@ package dev.kern.editors.pptx
 import dev.kern.slidesbridge.ChartData
 import dev.kern.slidesbridge.ChartOp
 import dev.kern.slidesbridge.CommentOp
+import dev.kern.slidesbridge.DeckTheme
+import dev.kern.slidesbridge.DesignOp
+import dev.kern.slidesbridge.HeaderFooter
+import dev.kern.slidesbridge.HeaderFooterState
+import dev.kern.slidesbridge.LayoutPage
+import dev.kern.slidesbridge.MasterPage
 import dev.kern.slidesbridge.EngineNames
 import dev.kern.slidesbridge.Equation
 import dev.kern.slidesbridge.DiagramData
@@ -75,6 +81,8 @@ internal const val LINE_HEIGHT = 20f
  * A deck in memory, standing in for the engine: each slide holds one text shape, edited as the engine edits it, with
  * characters set [CHAR_WIDTH] apart. Saving writes the slides' text to [file].
  */
+private const val MASTER_PAGE = 100_000
+internal const val LAYOUT_PAGE = 100_001
 private const val CREATED = "2026-03-04T12:00:00"
 
 internal class FakeSlidesDeck(
@@ -381,6 +389,23 @@ internal class FakeSlidesDeck(
         written += Equation(edit.at.paragraph, edit.at.offset, edit.linear, edit.display)
     }
 
+    private var layoutPages = listOf(LayoutPage(LAYOUT_PAGE, "title", "Title Slide"))
+    private var furniture = HeaderFooterState(HeaderFooter(), HeaderFooter())
+
+    override fun design() = listOf(MasterPage(MASTER_PAGE, "Office", listOf("dk1" to "000000"), "Carlito", "Carlito", layoutPages))
+
+    override fun deckThemes() = listOf(DeckTheme("Plain", false, listOf("000000"), listOf("Carlito")))
+
+    override fun headerFooter(slide: Int) = furniture
+
+    private fun apply(op: DesignOp) {
+        when (op) {
+            is DesignOp.AddLayout -> layoutPages = layoutPages + LayoutPage(LAYOUT_PAGE + layoutPages.size, op.name, op.name)
+            is DesignOp.Delete -> layoutPages = layoutPages.filter { it.page != op.page }
+            else -> Unit
+        }
+    }
+
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
@@ -408,6 +433,7 @@ internal class FakeSlidesDeck(
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
                 is SlideEdit.PutEquation -> apply(edit)
+                is SlideEdit.Design -> apply(edit.op)
                 is SlideEdit.Chart -> apply(edit.op)
                 is SlideEdit.Diagram -> apply(edit.op)
                 is SlideEdit.Comment -> apply(edit.slide, edit.op)
@@ -432,6 +458,7 @@ internal class FakeSlidesDeck(
             canRedo = false,
             shapes = made,
             comments = edits.filterIsInstance<SlideEdit.Comment>().map { it.slide },
+            design = edits.any { it is SlideEdit.Design },
         )
     }
 

@@ -105,6 +105,37 @@ class SlidesRichEngineTest {
     }
 
     @Test
+    fun masters_layouts_themes_and_headers_are_read_and_changed() {
+        fresh().use { deck ->
+            val master = deck.design().single()
+            fun design(op: DesignOp) = deck.edit(listOf(SlideEdit.Design(op)))
+            assertTrue(design(DesignOp.AddLayout(master.page, "Mine")).design)
+            val added = deck.design().single().layouts.single { it.name == "Mine" }
+            design(DesignOp.Rename(added.page, "Ours"))
+            design(DesignOp.AddPlaceholder(added.page, "body", box))
+            assertTrue(deck.slide(added.page).layers.isNotEmpty())
+            design(DesignOp.Delete(added.page))
+            assertTrue(deck.design().single().layouts.none { it.name == "Ours" })
+            design(DesignOp.SetColour(master.page, "accent1", "112233"))
+            design(DesignOp.SetFonts(master.page, "Caladea", "Carlito"))
+            val read = deck.design().single()
+            assertEquals("112233", read.colours.single { it.first == "accent1" }.second)
+            assertEquals("Caladea", read.heading)
+            design(DesignOp.ApplyTheme(master.page, deck.deckThemes().last().name))
+            design(DesignOp.AddMaster(master.page))
+            assertEquals(2, deck.design().size)
+            val slide = deck.first
+            val settings = HeaderFooter(DateText.Auto("datetime1"), number = true, footer = "Draft", hideOnTitle = false)
+            deck.edit(listOf(SlideEdit.Slides(SlideOp.SetHeaderFooter(listOf(slide), settings))))
+            assertEquals(settings, deck.headerFooter(slide).slide)
+            deck.edit(listOf(SlideEdit.Slides(SlideOp.SetHeaderFooter(null, HeaderFooter(DateText.Fixed("May"))))))
+            assertEquals(DateText.Fixed("May"), deck.headerFooter(slide).slide.date)
+            deck.edit(listOf(SlideEdit.Slides(SlideOp.SetNotesHeaderFooter(HeaderFooter(header = "Notes")))))
+            assertEquals("Notes", deck.headerFooter(slide).notes.header)
+        }
+    }
+
+    @Test
     fun smartart_is_inserted_and_the_text_pane_follows_each_change() {
         fresh().use { deck ->
             val slide = deck.first

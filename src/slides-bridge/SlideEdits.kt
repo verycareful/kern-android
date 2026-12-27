@@ -232,6 +232,11 @@ sealed interface SlideOp {
     data class SetBackground(val slides: List<Int>, val fill: NewFill?) : SlideOp
 
     data class SetNotes(val slide: Int, val text: String) : SlideOp
+
+    /** No [slides] applies to all, masters and layouts with them. */
+    data class SetHeaderFooter(val slides: List<Int>?, val settings: HeaderFooter) : SlideOp
+
+    data class SetNotesHeaderFooter(val settings: HeaderFooter) : SlideOp
 }
 
 sealed interface ListChoice {
@@ -318,7 +323,29 @@ sealed interface ChartOp {
 
 data class InkPoint(val x: Float, val y: Float, val pressure: Float? = null)
 
+sealed interface DesignOp {
+    data class SetColour(val master: Int, val name: String, val colour: String) : DesignOp
+
+    data class SetFonts(val master: Int, val heading: String, val body: String) : DesignOp
+
+    data class ApplyTheme(val master: Int, val name: String) : DesignOp
+
+    data class ApplyThemeFile(val master: Int, val path: String) : DesignOp
+
+    data class AddLayout(val master: Int, val name: String) : DesignOp
+
+    data class AddMaster(val like: Int) : DesignOp
+
+    data class Delete(val page: Int) : DesignOp
+
+    data class Rename(val page: Int, val name: String) : DesignOp
+
+    data class AddPlaceholder(val page: Int, val kind: String, val at: Box) : DesignOp
+}
+
 sealed interface SlideEdit {
+    data class Design(val op: DesignOp) : SlideEdit
+
     /** Writes an equation at [at]: a new one, or in place of the one that starts there. */
     data class PutEquation(val target: Target, val at: Position, val linear: String, val display: Boolean, val new: Boolean) : SlideEdit
 

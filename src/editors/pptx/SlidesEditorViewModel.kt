@@ -10,6 +10,7 @@ import dev.kern.shared.spell.Misspelt
 import dev.kern.shared.spell.SpellSession
 import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.KernSettings
+import dev.kern.slidesbridge.DesignOp
 import dev.kern.slidesbridge.SlideWord
 import android.app.Application
 import android.content.ClipData
@@ -365,7 +366,51 @@ class SlidesEditorViewModel(
         app.registerComponentCallbacks(memoryCallbacks)
     }
 
-    val slideId: Int? get() = slides.getOrNull(currentSlide)?.id
+    /** The master or layout shown in place of the slide, in master view. */
+    var masterPage by mutableStateOf<Int?>(null)
+        private set
+
+    val slideId: Int? get() = masterPage ?: slides.getOrNull(currentSlide)?.id
+
+    /** Masters, layouts, themes, and the header and footer. */
+    val design = SlideDesign(
+        { deck },
+        { edits -> change(edits) != null },
+        ::report,
+    )
+
+    fun openPage(page: Int) = turnTo { masterPage = page }
+
+    fun closeMaster() {
+        if (masterPage != null) turnTo { masterPage = null }
+    }
+
+    private fun turnTo(choose: () -> Unit) {
+        endEditing()
+        objects.clear()
+        cancelPainting()
+        choose()
+        pictures.detail.clear()
+        content = null
+        contentStale = true
+        readContent()
+    }
+
+    /** Applies a theme picked as a file, from a copy the engine can read. */
+    fun applyThemeFile(source: Uri, master: Int) {
+        val folder = session?.folder ?: return
+        viewModelScope.launch {
+            val copy = withContext(io) { runCatching { design.themeCopy(getApplication(), source, folder) } }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_theme_failed))
+                return@launch
+            }
+            try {
+                if (!cleared) change(listOf(SlideEdit.Design(DesignOp.ApplyThemeFile(master, copy.path))))
+            } finally {
+                copy.delete()
+            }
+        }
+    }
 
     val readOnly: Boolean get() = opened?.readOnly == true
 
@@ -460,7 +505,9 @@ class SlidesEditorViewModel(
     }
 
     fun goToSlide(index: Int) {
-        if (index !in slides.indices || index == currentSlide) return
+        if (index !in slides.indices) return
+        if (masterPage != null) closeMaster()
+        if (index == currentSlide) return
         endEditing()
         objects.clear()
         cancelPainting()
@@ -876,6 +923,12 @@ class SlidesEditorViewModel(
         dirty = changes.modified || restored || session?.unwritten == true
         if (changes.comments.isNotEmpty()) review.changed()
         diagrams.changed()
+        if (changes.design) {
+            design.changed()
+            // A master or layout that was taken away, by hand or by undo, can no longer be shown.
+            val shown = masterPage
+            if (shown != null && design.masters().none { m -> m.page == shown || m.layouts.any { it.page == shown } }) closeMaster()
+        }
         charts.changed()
         keepSoon()
         canUndo = changes.canUndo
@@ -1146,6 +1199,10 @@ class SlidesEditorViewModel(
         if (editor == null) {
             if (event.isCtrlPressed && event.keyCode in setOf(KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_Y)) return shortcut(event)
             if (objectKey(event)) return true
+            if (event.keyCode == KeyEvent.KEYCODE_ESCAPE && masterPage != null) {
+                closeMaster()
+                return true
+            }
             return when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> {
                     goToSlide(currentSlide - 1)

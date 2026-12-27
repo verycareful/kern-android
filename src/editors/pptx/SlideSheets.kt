@@ -46,7 +46,7 @@ import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.NewFill
 
 /** The sheets about slides. */
-enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES, COMMENTS }
+enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES, COMMENTS, MASTERS, THEMES, HEADER_FOOTER }
 
 /** The slide sizes PowerPoint offers: widescreen and standard, in points. */
 internal val SLIDE_SIZES = listOf(R.string.slides_widescreen to (960f to 540f), R.string.slides_standard to (720f to 540f))
@@ -64,6 +64,9 @@ internal fun SlideSheets(vm: SlidesEditorViewModel, sheet: SlideSheet?, about: I
         SlideSheet.SIZE -> SizeChoiceSheet(vm, close)
         SlideSheet.NOTES -> NotesSheet(vm, close)
         SlideSheet.COMMENTS -> CommentsSheet(vm, close)
+        SlideSheet.MASTERS -> MastersSheet(vm, close) { onSheet(SlideSheet.THEMES, about) }
+        SlideSheet.THEMES -> ThemesSheet(vm, close)
+        SlideSheet.HEADER_FOOTER -> HeaderFooterSheet(vm, close)
         null -> Unit
     }
 }
@@ -143,6 +146,11 @@ private fun ActionsSheet(vm: SlidesEditorViewModel, index: Int, onDismiss: () ->
             SheetActionRow(KernIcons.Layout, stringResource(R.string.slides_change_layout), { onSheet(SlideSheet.LAYOUT, index) })
             SheetActionRow(KernIcons.Undo, stringResource(R.string.slides_reset_slide), { act { vm.resetSlide(index) } })
             SheetActionRow(KernIcons.Fill, stringResource(R.string.slides_background), { onSheet(SlideSheet.BACKGROUND, index) })
+        }
+        SheetActionRow(KernIcons.Layout, stringResource(R.string.slides_master_view), { onSheet(SlideSheet.MASTERS, index) })
+        if (!vm.readOnly) {
+            SheetActionRow(KernIcons.Fill, stringResource(R.string.slides_themes), { onSheet(SlideSheet.THEMES, index) })
+            SheetActionRow(KernIcons.Page, stringResource(R.string.slides_header_footer), { onSheet(SlideSheet.HEADER_FOOTER, index) })
         }
         SheetActionRow(KernIcons.Copy, stringResource(R.string.slides_copy_slide), { act { vm.copySlide(index) } })
         if (!vm.readOnly) {

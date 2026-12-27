@@ -180,6 +180,8 @@ data class Changes(
     val shapes: List<Int> = emptyList(),
     /** The slide size where the change gave a new one. */
     val size: Pair<Float, Float>? = null,
+    /** Whether the masters, layouts and themes are to be read again. */
+    val design: Boolean = false,
     /** The slides whose comments are to be read again. */
     val comments: List<Int> = emptyList(),
 )
@@ -269,6 +271,37 @@ fun ChartData.rangeFromStart(column: String, row: Int): String = "$sheet!A1:$col
 
 /** An equation in a paragraph, at [offset] in UTF-16, as UnicodeMath. */
 data class Equation(val paragraph: Int, val offset: Int, val linear: String, val display: Boolean)
+
+/** A layout in master view: [page] is drawn and edited like a slide, [layout] is what a slide is given. */
+data class LayoutPage(val page: Int, val layout: String, val name: String)
+
+data class MasterPage(
+    val page: Int,
+    val name: String,
+    /** The theme's colours as `RRGGBB`, by their names (`dk1` to `folHlink`). */
+    val colours: List<Pair<String, String>>,
+    val heading: String,
+    val body: String,
+    val layouts: List<LayoutPage>,
+)
+
+/** A date that follows the day it is shown on, in one of PowerPoint's forms, or one written once. */
+sealed interface DateText {
+    data class Auto(val format: String) : DateText
+
+    data class Fixed(val text: String) : DateText
+}
+
+/** What a slide or the notes pages show besides their content; [header] is only for notes pages. */
+data class HeaderFooter(
+    val date: DateText? = null,
+    val number: Boolean = false,
+    val footer: String? = null,
+    val header: String? = null,
+    val hideOnTitle: Boolean = false,
+)
+
+data class HeaderFooterState(val slide: HeaderFooter, val notes: HeaderFooter)
 
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
@@ -365,6 +398,12 @@ interface SlidesDeck : Closeable {
     fun chartData(slide: Int, shape: Int): ChartData
 
     fun equations(target: Target): List<Equation>
+
+    fun design(): List<MasterPage>
+
+    fun deckThemes(): List<DeckTheme>
+
+    fun headerFooter(slide: Int): HeaderFooterState
 
     fun layouts(): List<Layout>
 

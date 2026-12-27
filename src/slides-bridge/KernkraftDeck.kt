@@ -12,11 +12,11 @@ import org.json.JSONObject
 class KernkraftDeck private constructor(private val handle: Long, override val opened: DeckOpened) : SlidesDeck {
 
     override fun slide(slide: Int): SlideLayers =
-        SlidesWire.layers(call(KernkraftSlides::nativeSlide, request().put("slide", slide)))
+        SlidesWire.layers(call(KernkraftSlides::nativeSlide, request().putId("slide", slide)))
 
     override fun render(slide: Int, layer: Long, revision: Long, scale: Double, area: Box?, job: Long, buffer: ByteBuffer): Picture {
         val request = request()
-            .put("slide", slide)
+            .putId("slide", slide)
             .put("layer", layer)
             .put("revision", revision)
             .put("scale", scale)
@@ -26,7 +26,7 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     }
 
     override fun thumbnail(slide: Int, width: Int, job: Long, buffer: ByteBuffer): Picture {
-        val request = request().put("slide", slide).put("width", width).put("job", job)
+        val request = request().putId("slide", slide).put("width", width).put("job", job)
         return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeThumbnail(request.toString(), buffer)))
     }
 
@@ -50,7 +50,7 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     }
 
     override fun hitLayer(slide: Int, layer: Long, x: Float, y: Float): Hit {
-        val request = request().put("slide", slide).put("layer", layer).put("x", x.toDouble()).put("y", y.toDouble())
+        val request = request().putId("slide", slide).put("layer", layer).put("x", x.toDouble()).put("y", y.toDouble())
         val answer = call(KernkraftSlides::nativeHitLayer, request)
         return Hit(
             SlidesWire.target(answer.getJSONObject("target")),
@@ -71,7 +71,7 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         SlidesWire.quads(call(KernkraftSlides::nativeSelection, request().put("range", SlidesWire.range(target, from, to))))
 
     override fun spelling(slide: Int, language: String): List<SlideWord> {
-        val request = request().put("slide", slide).put("language", language)
+        val request = request().putId("slide", slide).put("language", language)
         val marks = call(KernkraftSlides::nativeSpelling, request).getJSONArray("marks")
         return List(marks.length()) {
             val mark = marks.getJSONObject(it)
@@ -140,10 +140,10 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     }
 
     override fun objects(slide: Int): List<ObjectEntry> =
-        SlidesWire.objects(call(KernkraftSlides::nativeObjects, request().put("slide", slide)))
+        SlidesWire.objects(call(KernkraftSlides::nativeObjects, request().putId("slide", slide)))
 
     override fun details(slide: Int, shape: Int): ObjectDetails =
-        SlidesWire.details(call(KernkraftSlides::nativeObjectDetails, request().put("slide", slide).put("shape", shape)))
+        SlidesWire.details(call(KernkraftSlides::nativeObjectDetails, request().putId("slide", slide).put("shape", shape)))
 
     override fun edit(edits: List<SlideEdit>, name: String?): Changes {
         val request = request().put("edits", JSONArray(edits.map(SlidesWire::edit)))
@@ -152,7 +152,7 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     }
 
     override fun copyObjects(slide: Int, shapes: List<Int>) {
-        call(KernkraftSlides::nativeCopy, request().put("slide", slide).put("shapes", JSONArray(shapes)))
+        call(KernkraftSlides::nativeCopy, request().putId("slide", slide).put("shapes", JSONArray(shapes)))
     }
 
     override fun copySlides(slides: List<Int>) {
@@ -164,26 +164,33 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     }
 
     override fun guides(slide: Int, moving: List<Int>): List<Guide> =
-        SlidesWire.guides(call(KernkraftSlides::nativeGuides, request().put("slide", slide).put("moving", JSONArray(moving))))
+        SlidesWire.guides(call(KernkraftSlides::nativeGuides, request().putId("slide", slide).put("moving", JSONArray(moving))))
 
     override fun insertPicture(slide: Int, path: String, at: Box): Changes {
-        val request = request().put("slide", slide).put("path", path).put("at", SlidesWire.box(at))
+        val request = request().putId("slide", slide).put("path", path).put("at", SlidesWire.box(at))
         return SlidesWire.changes(call(KernkraftSlides::nativeInsertPicture, request))
     }
 
     override fun comments(slide: Int): CommentThreads =
-        SlidesWire.comments(call(KernkraftSlides::nativeComments, request().put("slide", slide)))
+        SlidesWire.comments(call(KernkraftSlides::nativeComments, request().putId("slide", slide)))
 
     override fun diagramGallery(): DiagramGallery = SlidesWire.gallery(call(KernkraftSlides::nativeDiagramGallery, JSONObject()))
 
     override fun diagram(slide: Int, shape: Int): DiagramData =
-        SlidesWire.diagram(call(KernkraftSlides::nativeDiagram, request().put("slide", slide).put("shape", shape)))
+        SlidesWire.diagram(call(KernkraftSlides::nativeDiagram, request().putId("slide", slide).put("shape", shape)))
 
     override fun chartData(slide: Int, shape: Int): ChartData =
-        SlidesWire.chartData(call(KernkraftSlides::nativeChartData, request().put("slide", slide).put("shape", shape)))
+        SlidesWire.chartData(call(KernkraftSlides::nativeChartData, request().putId("slide", slide).put("shape", shape)))
 
     override fun equations(target: Target): List<Equation> =
         SlidesWire.equations(call(KernkraftSlides::nativeParagraphs, request().put("target", SlidesWire.target(target))))
+
+    override fun design(): List<MasterPage> = SlidesWire.design(call(KernkraftSlides::nativeDesign, request()))
+
+    override fun deckThemes(): List<DeckTheme> = themes()
+
+    override fun headerFooter(slide: Int): HeaderFooterState =
+        SlidesWire.headerFooterState(call(KernkraftSlides::nativeHeaderFooter, request().putId("slide", slide)))
 
     override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
 
@@ -232,6 +239,12 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
             SlidesWire.answer(native(request.toString()))
     }
 }
+
+/**
+ * Writes the id of a slide, master or layout. The engine counts them without a sign and gives masters and layouts ids
+ * from 2^31 up, which an Int holds as negative numbers.
+ */
+private fun JSONObject.putId(key: String, id: Int): JSONObject = put(key, id.toUInt().toLong())
 
 /** The requests and answers of the slides engine as JSON. */
 internal object SlidesWire {
@@ -320,7 +333,7 @@ internal object SlidesWire {
     )
 
     fun target(target: Target): JSONObject {
-        val value = JSONObject().put("slide", target.slide).put("shape", target.shape)
+        val value = JSONObject().putId("slide", target.slide).put("shape", target.shape)
         target.cell?.let { value.put("cell", JSONArray().put(it.first).put(it.second)) }
         return value
     }
@@ -411,6 +424,7 @@ internal object SlidesWire {
             canUndo = !answer.isNull("undo"),
             canRedo = !answer.isNull("redo"),
             shapes = answer.optJSONArray("shapes")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
+            design = answer.optBoolean("design"),
             comments = answer.optJSONArray("comments")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
             size = if (answer.isNull("width")) null else answer.getDouble("width").toFloat() to answer.getDouble("height").toFloat(),
         )
@@ -621,6 +635,55 @@ internal object SlidesWire {
         Equation(it.getInt("paragraph"), it.getInt("offset"), it.getString("linear"), it.getBoolean("display"))
     }
 
+    fun design(answer: JSONObject): List<MasterPage> = answer.getJSONArray("masters").objects().map { master ->
+        val colours = master.getJSONObject("colours")
+        MasterPage(
+            master.getInt("page"),
+            master.getString("name"),
+            colours.keys().asSequence().map { it to colours.getString(it) }.toList(),
+            master.getString("heading"),
+            master.getString("body"),
+            master.getJSONArray("layouts").objects().map { LayoutPage(it.getInt("page"), it.getString("layout"), it.getString("name")) },
+        )
+    }
+
+    fun headerFooterState(answer: JSONObject) =
+        HeaderFooterState(headerFooter(answer.getJSONObject("slide")), headerFooter(answer.getJSONObject("notes")))
+
+    private fun headerFooter(value: JSONObject): HeaderFooter {
+        fun text(name: String) = if (value.isNull(name)) null else value.getString(name)
+        val date = value.optJSONObject("date")?.let {
+            if (it.getString("type") == "auto") DateText.Auto(it.getString("format")) else DateText.Fixed(it.getString("text"))
+        }
+        return HeaderFooter(date, value.optBoolean("number"), text("footer"), text("header"), value.optBoolean("hideOnTitle"))
+    }
+
+    private fun settings(value: HeaderFooter): JSONObject {
+        val out = JSONObject().put("number", value.number).put("hideOnTitle", value.hideOnTitle)
+        value.footer?.let { out.put("footer", it) }
+        value.header?.let { out.put("header", it) }
+        when (val date = value.date) {
+            is DateText.Auto -> out.put("date", tagged("auto").put("format", date.format))
+            is DateText.Fixed -> out.put("date", tagged("fixed").put("text", date.text))
+            null -> Unit
+        }
+        return out
+    }
+
+    private fun designOp(op: DesignOp): JSONObject = when (op) {
+        is DesignOp.SetColour -> tagged("setColours").putId("master", op.master).put("colours", JSONObject().put(op.name, op.colour))
+        is DesignOp.SetFonts -> tagged("setFonts").putId("master", op.master).put("heading", op.heading).put("body", op.body)
+        is DesignOp.ApplyTheme -> tagged("applyTheme").putId("master", op.master).put("name", op.name)
+        is DesignOp.ApplyThemeFile -> tagged("applyThemeFile").putId("master", op.master).put("path", op.path)
+        is DesignOp.AddLayout -> tagged("addLayout").putId("master", op.master).put("name", op.name)
+        is DesignOp.AddMaster -> tagged("addMaster").putId("like", op.like)
+        is DesignOp.Delete -> tagged("delete").putId("page", op.page)
+        is DesignOp.Rename -> tagged("rename").putId("page", op.page).put("name", op.name)
+        is DesignOp.AddPlaceholder -> tagged("addPlaceholder").putId("page", op.page).put("kind", op.kind)
+            .put("x", op.at.x.toDouble()).put("y", op.at.y.toDouble())
+            .put("width", op.at.width.toDouble()).put("height", op.at.height.toDouble())
+    }
+
     fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
         Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
     }
@@ -639,17 +702,18 @@ internal object SlidesWire {
     private fun tagged(type: String) = JSONObject().put("type", type)
 
     fun edit(edit: SlideEdit): JSONObject = when (edit) {
-        is SlideEdit.Diagram -> tagged("diagram").put("slide", edit.slide).put("shape", edit.shape).put("op", diagramOp(edit.op))
-        is SlideEdit.Chart -> tagged("chart").put("slide", edit.slide).put("shape", edit.shape).put("op", chartOp(edit.op))
+        is SlideEdit.Diagram -> tagged("diagram").putId("slide", edit.slide).put("shape", edit.shape).put("op", diagramOp(edit.op))
+        is SlideEdit.Chart -> tagged("chart").putId("slide", edit.slide).put("shape", edit.shape).put("op", chartOp(edit.op))
         is SlideEdit.PutEquation -> tagged(if (edit.new) "insertEquation" else "setEquation")
             .put("target", target(edit.target))
             .put("at", position(edit.at))
             .put("linear", edit.linear)
             .put("display", edit.display)
-        is SlideEdit.Comment -> tagged("comment").put("slide", edit.slide).put("op", commentOp(edit.op))
-        is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
+        is SlideEdit.Design -> tagged("design").put("op", designOp(edit.op))
+        is SlideEdit.Comment -> tagged("comment").putId("slide", edit.slide).put("op", commentOp(edit.op))
+        is SlideEdit.Objects -> tagged("object").putId("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
-        is SlideEdit.Paste -> tagged("paste").put("slide", edit.slide).also { out ->
+        is SlideEdit.Paste -> tagged("paste").putId("slide", edit.slide).also { out ->
             edit.by?.let { out.put("by", point(it.first, it.second)) }
         }
         is SlideEdit.PasteSlides -> tagged("pasteSlides").put("at", edit.at).put("look", if (edit.keepLook) "source" else "target")
@@ -677,7 +741,7 @@ internal object SlidesWire {
     private fun link(link: LinkChoice?): Any = when (link) {
         null -> JSONObject.NULL
         is LinkChoice.Url -> JSONObject().put("url", link.url)
-        is LinkChoice.Slide -> JSONObject().put("slide", link.id)
+        is LinkChoice.Slide -> JSONObject().putId("slide", link.id)
     }
 
     private fun point(x: Float, y: Float) = JSONArray().put(x.toDouble()).put(y.toDouble())
@@ -877,7 +941,11 @@ internal object SlidesWire {
                 .put("scale", op.scale)
             is SlideOp.SetBackground ->
                 slides("setBackground", op.slides).put("fill", op.fill?.let(::fill) ?: JSONObject.NULL)
-            is SlideOp.SetNotes -> tagged("setNotes").put("slide", op.slide).put("text", op.text)
+            is SlideOp.SetNotes -> tagged("setNotes").putId("slide", op.slide).put("text", op.text)
+            is SlideOp.SetHeaderFooter -> tagged("setHeaderFooter").put("settings", settings(op.settings)).also { out ->
+                op.slides?.let { out.put("slides", JSONArray(it)) }
+            }
+            is SlideOp.SetNotesHeaderFooter -> tagged("setNotesHeaderFooter").put("settings", settings(op.settings))
         }
     }
 
