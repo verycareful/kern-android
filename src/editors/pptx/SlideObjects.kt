@@ -6,6 +6,7 @@ package dev.kern.editors.pptx
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.kern.slidesbridge.ChartStacking
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Colour
 import dev.kern.slidesbridge.ColourRef
@@ -210,12 +211,15 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
     }
 
     private val ObjectOp.makes: Boolean
-        get() = this is ObjectOp.InsertShape || this is ObjectOp.InsertDiagram || this is ObjectOp.InsertTextBox || this is ObjectOp.InsertTable ||
+        get() = this is ObjectOp.InsertShape || this is ObjectOp.InsertDiagram || this is ObjectOp.InsertChart || this is ObjectOp.InsertTextBox || this is ObjectOp.InsertTable ||
             this is ObjectOp.InsertConnector || this is ObjectOp.Group || this is ObjectOp.Ungroup || this is ObjectOp.Merge
 
     /** A box for something new, in the middle of the slide. */
     fun newBox(width: Float = host.slideWidth * NEW_WIDTH, height: Float = host.slideHeight * NEW_HEIGHT): Box =
         Box((host.slideWidth - width) / 2, (host.slideHeight - height) / 2, width, height)
+
+    fun insertChart(kind: String, stacking: ChartStacking) =
+        apply(ObjectOp.InsertChart(kind, stacking, newBox(host.slideWidth * RICH_WIDTH, host.slideHeight * RICH_HEIGHT)))
 
     fun insertDiagram(layout: String) =
         apply(ObjectOp.InsertDiagram(layout, newBox(host.slideWidth * RICH_WIDTH, host.slideHeight * RICH_HEIGHT)))

@@ -47,6 +47,7 @@ import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.slidesbridge.ChartOp
 import dev.kern.slidesbridge.DiagramOp
 import dev.kern.slidesbridge.Cells
 import dev.kern.slidesbridge.ColourRef
@@ -69,7 +70,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -201,6 +202,10 @@ internal fun ObjectSheets(
         ObjectSheet.SMARTART_INSERT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.objects.insertDiagram(it) }
         ObjectSheet.SMARTART_CHANGE -> DiagramGallerySheet(vm, close) { vm.diagrams.apply(DiagramOp.SetLayout(it)) }
         ObjectSheet.SMARTART_FROM_TEXT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.diagrams.apply(DiagramOp.FromText(it)) }
+        ObjectSheet.CHART -> ChartSheet(vm, close, onSheet)
+        ObjectSheet.CHART_INSERT -> ChartKindSheet(INSERT_KINDS, close) { kind, stacking -> vm.endEditing(); vm.objects.insertChart(kind, stacking) }
+        ObjectSheet.CHART_KIND -> ChartKindSheet(CHANGE_KINDS, close) { kind, stacking -> vm.charts.apply(ChartOp.SetKind(kind, stacking)) }
+        ObjectSheet.CHART_DATA -> ChartDataSheet(vm, close)
         null -> Unit
     }
 }
@@ -225,6 +230,7 @@ private fun InsertSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onPict
             vm.objects.insertLine()
             onDismiss()
         }
+        Action(KernIcons.Chart, R.string.slides_chart) { onSheet(ObjectSheet.CHART_INSERT) }
         Action(KernIcons.SmartArt, R.string.slides_smartart) { onSheet(ObjectSheet.SMARTART_INSERT) }
         if (vm.objects.details?.textBox != null) {
             Action(KernIcons.SmartArt, R.string.slides_smartart_from_text) { onSheet(ObjectSheet.SMARTART_FROM_TEXT) }
@@ -242,7 +248,7 @@ private fun InsertSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onPict
 }
 
 @Composable
-private fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
+internal fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
     val colors = KernTheme.colors
     Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = KernType.body, color = colors.text, modifier = Modifier.weight(1f))

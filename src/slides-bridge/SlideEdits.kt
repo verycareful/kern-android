@@ -149,6 +149,8 @@ sealed interface ObjectOp {
 
     data class InsertTextBox(val at: Box) : ObjectOp
 
+    data class InsertChart(val kind: String, val stacking: ChartStacking, val at: Box) : ObjectOp
+
     data class InsertDiagram(val layout: String, val at: Box) : ObjectOp
 
     data class InsertTable(val rows: Int, val columns: Int, val at: Box) : ObjectOp
@@ -281,7 +283,36 @@ sealed interface DiagramOp {
     data object ToShapes : DiagramOp
 }
 
+enum class ChartStacking(val wire: String) { NONE("none"), STACKED("stacked"), PERCENT("percent") }
+
+enum class LegendPlace(val wire: String) { RIGHT("right"), LEFT("left"), TOP("top"), BOTTOM("bottom") }
+
+sealed interface ChartOp {
+    /** Writes one cell of the chart's sheet; [value] is a number, a text or null to empty it. */
+    data class SetCell(val reference: String, val value: Any?) : ChartOp
+
+    data class SetRange(val range: String) : ChartOp
+
+    data class SetKind(val kind: String, val stacking: ChartStacking) : ChartOp
+
+    data class SetStyle(val style: Int) : ChartOp
+
+    data class Title(val text: String?) : ChartOp
+
+    data class Legend(val at: LegendPlace?) : ChartOp
+
+    data class DataLabels(val shown: Boolean) : ChartOp
+
+    data class Gridlines(val shown: Boolean) : ChartOp
+
+    data class AxisTitle(val valueAxis: Boolean, val text: String?) : ChartOp
+
+    data object SwitchRowsColumns : ChartOp
+}
+
 sealed interface SlideEdit {
+    data class Chart(val slide: Int, val shape: Int, val op: ChartOp) : SlideEdit
+
     data class Diagram(val slide: Int, val shape: Int, val op: DiagramOp) : SlideEdit
 
     data class Comment(val slide: Int, val op: CommentOp) : SlideEdit

@@ -179,6 +179,9 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun diagram(slide: Int, shape: Int): DiagramData =
         SlidesWire.diagram(call(KernkraftSlides::nativeDiagram, request().put("slide", slide).put("shape", shape)))
 
+    override fun chartData(slide: Int, shape: Int): ChartData =
+        SlidesWire.chartData(call(KernkraftSlides::nativeChartData, request().put("slide", slide).put("shape", shape)))
+
     override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
 
     override fun close() {
@@ -577,6 +580,40 @@ internal object SlidesWire {
         DiagramOp.ToShapes -> tagged("toShapes")
     }
 
+    fun chartData(answer: JSONObject): ChartData {
+        val rows = answer.getJSONArray("cells")
+        return ChartData(
+            answer.getString("sheet"),
+            List(rows.length()) { r ->
+                val row = rows.getJSONArray(r)
+                List(row.length()) { c ->
+                    when {
+                        row.isNull(c) -> null
+                        else -> row.get(c).let { if (it is Number) it.toDouble() else it.toString() }
+                    }
+                }
+            },
+        )
+    }
+
+    private fun chartOp(op: ChartOp): JSONObject = when (op) {
+        is ChartOp.SetCell -> tagged("setCells").put(
+            "cells",
+            JSONArray().put(JSONObject().put("reference", op.reference).put("value", op.value ?: JSONObject.NULL)),
+        )
+        is ChartOp.SetRange -> tagged("setRange").put("range", op.range)
+        is ChartOp.SetKind -> tagged("setKind").put("kind", op.kind).put("stacking", op.stacking.wire)
+        is ChartOp.SetStyle -> tagged("setStyle").put("style", op.style)
+        is ChartOp.Title -> part("title").put("text", op.text ?: JSONObject.NULL)
+        is ChartOp.Legend -> part("legend").put("at", op.at?.wire ?: JSONObject.NULL)
+        is ChartOp.DataLabels -> part("dataLabels").put("shown", op.shown)
+        is ChartOp.Gridlines -> part("gridlines").put("shown", op.shown)
+        is ChartOp.AxisTitle -> part("axisTitle").put("axis", if (op.valueAxis) "value" else "category").put("text", op.text ?: JSONObject.NULL)
+        ChartOp.SwitchRowsColumns -> tagged("switchRowsColumns")
+    }
+
+    private fun part(name: String) = tagged("setPart").put("part", name)
+
     fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
         Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
     }
@@ -596,6 +633,7 @@ internal object SlidesWire {
 
     fun edit(edit: SlideEdit): JSONObject = when (edit) {
         is SlideEdit.Diagram -> tagged("diagram").put("slide", edit.slide).put("shape", edit.shape).put("op", diagramOp(edit.op))
+        is SlideEdit.Chart -> tagged("chart").put("slide", edit.slide).put("shape", edit.shape).put("op", chartOp(edit.op))
         is SlideEdit.Comment -> tagged("comment").put("slide", edit.slide).put("op", commentOp(edit.op))
         is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
@@ -769,6 +807,7 @@ internal object SlidesWire {
                 tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
             is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
             is ObjectOp.InsertDiagram -> tagged("insertDiagram").put("layout", op.layout).put("at", box(op.at))
+            is ObjectOp.InsertChart -> tagged("insertChart").put("kind", op.kind).put("stacking", op.stacking.wire).put("at", box(op.at))
             is ObjectOp.InsertTable ->
                 tagged("insertTable").put("rows", op.rows).put("columns", op.columns).put("at", box(op.at))
             is ObjectOp.InsertConnector -> tagged("insertConnector")

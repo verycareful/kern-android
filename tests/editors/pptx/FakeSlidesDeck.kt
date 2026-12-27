@@ -3,6 +3,8 @@
 
 package dev.kern.editors.pptx
 
+import dev.kern.slidesbridge.ChartData
+import dev.kern.slidesbridge.ChartOp
 import dev.kern.slidesbridge.CommentOp
 import dev.kern.slidesbridge.DiagramData
 import dev.kern.slidesbridge.DiagramGallery
@@ -354,6 +356,19 @@ internal class FakeSlidesDeck(
         }
     }
 
+    private val grid = mutableListOf<MutableList<Any?>>(mutableListOf(null, "Sales"), mutableListOf("North", 4.0))
+
+    override fun chartData(slide: Int, shape: Int) = ChartData("Sheet1", grid.map { it.toList() })
+
+    private fun apply(op: ChartOp) {
+        if (op !is ChartOp.SetCell) return
+        val column = op.reference.takeWhile { it.isLetter() }.fold(0) { sum, c -> sum * 26 + (c - 'A' + 1) } - 1
+        val row = op.reference.dropWhile { it.isLetter() }.toInt() - 1
+        while (grid.size <= row) grid.add(mutableListOf())
+        while (grid[row].size <= column) grid[row].add(null)
+        grid[row][column] = op.value
+    }
+
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
@@ -380,6 +395,7 @@ internal class FakeSlidesDeck(
         for (edit in edits) {
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.Chart -> apply(edit.op)
                 is SlideEdit.Diagram -> apply(edit.op)
                 is SlideEdit.Comment -> apply(edit.slide, edit.op)
                 is SlideEdit.Slides -> structure = apply(edit.op) || structure
@@ -419,6 +435,7 @@ internal class FakeSlidesDeck(
         }
         return when (op) {
             is ObjectOp.InsertShape -> add("shape", op.at)
+            is ObjectOp.InsertChart -> { extrasOn(slide)[nextShape] = "chart" to op.at; listOf(nextShape++) }
             is ObjectOp.InsertDiagram -> { extrasOn(slide)[nextShape] = "diagram" to op.at; listOf(nextShape++) }
             is ObjectOp.InsertTextBox -> add("shape", op.at).also { textBoxes += it }
             is ObjectOp.InsertTable -> add("table", op.at)

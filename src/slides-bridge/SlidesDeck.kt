@@ -260,6 +260,12 @@ data class DiagramItem(val id: String, val text: String, val children: List<Diag
 
 data class DiagramData(val layout: String, val colours: String?, val style: String?, val items: List<DiagramItem>)
 
+/** The chart's first sheet from A1, row by row: each cell a number, a text or nothing. */
+data class ChartData(val sheet: String, val cells: List<List<Any?>>)
+
+/** The block from A1 to the cell at [column] and [row], as the engine reads a range. */
+fun ChartData.rangeFromStart(column: String, row: Int): String = "$sheet!A1:$column$row"
+
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
 /** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
@@ -351,6 +357,8 @@ interface SlidesDeck : Closeable {
     fun diagramGallery(): DiagramGallery
 
     fun diagram(slide: Int, shape: Int): DiagramData
+
+    fun chartData(slide: Int, shape: Int): ChartData
 
     fun layouts(): List<Layout>
 

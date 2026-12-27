@@ -198,6 +198,15 @@ class SlidesEditorViewModel(
         ::report,
     )
 
+    /** The chart selected on the shown slide and its data. */
+    val charts = SlideCharts(
+        { deck },
+        { slideId },
+        { objects.selected.singleOrNull() },
+        { edits -> change(edits)?.also { objects.refresh() } != null },
+        ::report,
+    )
+
     /** Find and replace over every slide. */
     val finder = SlideFind(
         viewModelScope,
@@ -832,6 +841,7 @@ class SlidesEditorViewModel(
         dirty = changes.modified || restored || session?.unwritten == true
         if (changes.comments.isNotEmpty()) review.changed()
         diagrams.changed()
+        charts.changed()
         keepSoon()
         canUndo = changes.canUndo
         canRedo = changes.canRedo

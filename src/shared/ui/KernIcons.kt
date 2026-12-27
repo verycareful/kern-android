@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ModeComment
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.Add
@@ -163,6 +164,7 @@ object KernIcons {
     val Highlight = Icons.Outlined.BorderColor
     val Note = Icons.Outlined.StickyNote2
     val Comment = Icons.Outlined.ModeComment
+    val Chart = Icons.Outlined.BarChart
     val SmartArt = Icons.Outlined.AccountTree
     val Rename = Icons.Outlined.Edit
     val Merge = Icons.Outlined.CallMerge

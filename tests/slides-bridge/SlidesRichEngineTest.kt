@@ -42,6 +42,37 @@ class SlidesRichEngineTest {
     private fun KernkraftDeck.insert(op: ObjectOp) = edit(listOf(SlideEdit.Objects(first, op))).shapes.single()
 
     @Test
+    fun a_data_grid_edit_is_one_undo_step() {
+        fresh().use { deck ->
+            val slide = deck.first
+            val shape = deck.insert(ObjectOp.InsertChart("column", ChartStacking.NONE, box))
+            fun change(op: ChartOp) = deck.edit(listOf(SlideEdit.Chart(slide, shape, op)))
+            val before = deck.chartData(slide, shape).cells
+            change(ChartOp.SetCell("B2", 99.5))
+            assertEquals(99.5, deck.chartData(slide, shape).cells[1][1])
+            deck.undo()
+            assertEquals(before, deck.chartData(slide, shape).cells)
+            change(ChartOp.SetCell("A2", "North"))
+            change(ChartOp.SetCell("B3", null))
+            change(ChartOp.SetRange("${deck.chartData(slide, shape).sheet}!A1:B3"))
+            change(ChartOp.SwitchRowsColumns)
+            change(ChartOp.SetKind("line", ChartStacking.STACKED))
+            change(ChartOp.SetStyle(7))
+            change(ChartOp.Title("Plan"))
+            change(ChartOp.Title(null))
+            LegendPlace.entries.forEach { change(ChartOp.Legend(it)) }
+            change(ChartOp.Legend(null))
+            change(ChartOp.DataLabels(true))
+            change(ChartOp.Gridlines(false))
+            change(ChartOp.AxisTitle(true, "Units"))
+            change(ChartOp.AxisTitle(false, null))
+            listOf("waterfall", "treemap", "sunburst", "histogram", "pareto", "boxWhisker", "funnel").forEach {
+                deck.insert(ObjectOp.InsertChart(it, ChartStacking.NONE, box))
+            }
+        }
+    }
+
+    @Test
     fun smartart_is_inserted_and_the_text_pane_follows_each_change() {
         fresh().use { deck ->
             val slide = deck.first
