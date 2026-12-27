@@ -10,6 +10,7 @@ import dev.kern.shared.spell.Misspelt
 import dev.kern.shared.spell.SpellSession
 import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.KernSettings
+import dev.kern.slidesbridge.InkPoint
 import dev.kern.slidesbridge.DesignOp
 import dev.kern.slidesbridge.SlideWord
 import android.app.Application
@@ -315,12 +316,21 @@ class SlidesEditorViewModel(
     val show = SlideShow(viewModelScope, { deck }, painting, SystemClock::uptimeMillis, ::report)
 
     /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
-    fun startShow(from: Int?, custom: Int? = null) {
+    fun startShow(from: Int?, custom: Int? = null, presenter: Boolean = false) {
         if (masterPage != null) closeMaster()
         ink.stop()
         endEditing()
         objects.clear()
-        show.start(from, custom)
+        show.start(from, custom, presenter)
+    }
+
+    /** Puts the pen marks of a show on their slides as ink, in one step of undo. */
+    fun keepShowInk(strokes: List<ShowStroke>) {
+        val edits = strokes.filter { it.points.size > 1 }.map { stroke ->
+            val points = stroke.points.map { (x, y) -> InkPoint(x, y) }
+            SlideEdit.Objects(stroke.slide, ObjectOp.AddStroke(points, SHOW_INK_COLOUR, SHOW_PEN_WIDTH, highlighter = false))
+        }
+        if (edits.isNotEmpty()) change(edits)
     }
 
     private val memory = SlideMemory.of(app)

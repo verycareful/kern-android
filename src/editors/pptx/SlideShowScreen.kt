@@ -12,14 +12,11 @@ import android.net.Uri
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,12 +28,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -50,7 +45,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -101,7 +95,6 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
     Box(
         modifier
             .fillMaxSize()
-            .background(if (show.standing?.blank == true) Color.White else Color.Black)
             .testTag(SHOW_TAG)
             .semantics { contentDescription = label }
             .onPreviewKeyEvent { event ->
@@ -142,20 +135,13 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
                 ) { _, amount -> travelled += amount }
             },
     ) {
-        val scene = show.scene
-        when {
-            show.ended -> Text(
-                stringResource(R.string.slides_show_ended),
-                color = Color.White,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.align(Alignment.TopCenter).padding(32.dp),
-            )
-            show.standing?.blank == null && scene != null -> Canvas(Modifier.fillMaxSize()) {
-                drawShowSlide(scene, show.pictures, showPlacing(size, width, height), width, height)
-            }
-        }
+        ShowSurface(show, width, height, Modifier.fillMaxSize())
     }
+}
 
+/** The question before a link opens, and the word that Kern will not run something. */
+@Composable
+internal fun ShowQuestions(show: SlideShow) {
     LinkQuestion(show)
     val refused = stringResource(R.string.slides_show_refused)
     val context = LocalContext.current

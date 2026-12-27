@@ -231,7 +231,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     if (showOpen) ShowStartSheet(vm, onDismiss = { showOpen = false })
     val size = vm.opened
     if (vm.show.running && size != null) {
-        SlideShowScreen(vm.show, vm.slides.map { it.id }, size.width, size.height)
+        ShowOverlay(vm, size.width, size.height)
     }
 
     // Registered after the screen's own guard against unsaved changes: leaving drawing or master view loses nothing,

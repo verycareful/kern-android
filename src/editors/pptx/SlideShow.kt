@@ -4,6 +4,7 @@
 package dev.kern.editors.pptx
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,6 +33,11 @@ data class ShowScene(val slide: Int, val content: SlideLayers, val frame: ShowFr
 /** A painted layer of the show, or one [part] of it that an animation moves on its own. */
 data class ShowPictureKey(val slide: Int, val layer: Long, val part: String?)
 
+enum class ShowTool { NONE, PEN, LASER }
+
+/** A pen line drawn over [slide] during the show, in slide points. */
+data class ShowStroke(val slide: Int, val points: List<Pair<Float, Float>>)
+
 /**
  * The slide show of one deck. The engine holds where the show stands; this keeps the clock its animations run by and
  * the pictures they are drawn from.
@@ -46,6 +52,23 @@ class SlideShow(
     var standing by mutableStateOf<ShowStanding?>(null)
         private set
     var scene by mutableStateOf<ShowScene?>(null)
+        private set
+
+    /** Whether the presenter's view is up, with the audience on another screen. */
+    var presenter by mutableStateOf(false)
+        private set
+
+    var tool by mutableStateOf(ShowTool.NONE)
+        private set
+
+    /** Where the pointer's dot stands, in slide points; null while it does not. */
+    var laser by mutableStateOf<Pair<Float, Float>?>(null)
+        private set
+
+    val strokes = mutableStateListOf<ShowStroke>()
+
+    /** Set when the show is being left with pen marks on it, until the user says whether to keep them. */
+    var askKeepInk by mutableStateOf(false)
         private set
 
     /** A web link a press asked for, opened only when the user says so. */
@@ -89,9 +112,48 @@ class SlideShow(
         emptyList()
     }
 
-    fun start(from: Int?, custom: Int? = null, presenter: Boolean = false) = send(ShowOp.Start(from, custom, presenter))
+    fun start(from: Int?, custom: Int? = null, presenter: Boolean = false) {
+        this.presenter = presenter
+        tool = ShowTool.NONE
+        strokes.clear()
+        send(ShowOp.Start(from, custom, presenter))
+    }
 
-    fun next() = send(ShowOp.Next)
+    /** Picks up [next], or puts it down when it is the one in hand. */
+    fun choose(next: ShowTool) {
+        tool = if (tool == next) ShowTool.NONE else next
+        laser = null
+    }
+
+    /** The finger is at [x], [y] with the pen or the pointer; [start] on the touch that begins a line. */
+    fun mark(x: Float, y: Float, start: Boolean) {
+        val slide = standing?.slide ?: return
+        when (tool) {
+            ShowTool.LASER -> laser = x to y
+            ShowTool.PEN -> if (start || strokes.lastOrNull()?.slide != slide) {
+                strokes.add(ShowStroke(slide, listOf(x to y)))
+            } else {
+                strokes[strokes.lastIndex] = ShowStroke(slide, strokes.last().points + (x to y))
+            }
+            ShowTool.NONE -> Unit
+        }
+    }
+
+    fun lift() {
+        laser = null
+    }
+
+    /** Leaves the show, handing the pen marks to [keep] when the user wants them as ink. */
+    fun answerKeepInk(keep: ((List<ShowStroke>) -> Unit)?) {
+        keep?.invoke(strokes.toList())
+        strokes.clear()
+        askKeepInk = false
+        send(ShowOp.Stop)
+    }
+
+    fun next() {
+        if (ended && strokes.isNotEmpty()) stop() else send(ShowOp.Next)
+    }
 
     fun previous() = send(ShowOp.Previous)
 
@@ -99,11 +161,14 @@ class SlideShow(
 
     fun blank(white: Boolean) = send(ShowOp.Blank(white))
 
-    fun stop() = send(ShowOp.Stop)
+    fun stop() {
+        if (strokes.isEmpty()) send(ShowOp.Stop) else askKeepInk = true
+    }
 
     /** A press at [x], [y] in slide points: the engine follows a link or starts a trigger there, else moves on. */
     fun press(x: Float, y: Float) {
         val layer = scene?.content?.layers?.lastOrNull { it.origin != LayerOrigin.BACKGROUND && it.holds(x, y) }
+        if (ended && strokes.isNotEmpty()) return stop()
         send(
             when {
                 ended -> ShowOp.Next
@@ -274,6 +339,9 @@ class SlideShow(
         scene = null
         askUrl = null
         refused = false
+        askKeepInk = false
+        laser = null
+        strokes.clear()
         animating = false
         advanceAt = null
         firedAt.clear()

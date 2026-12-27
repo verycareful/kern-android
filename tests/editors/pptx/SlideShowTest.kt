@@ -9,6 +9,11 @@ import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
 import dev.kern.slidesbridge.ShowOp
 import dev.kern.slidesbridge.ShowPiece
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import dev.kern.shared.theme.KernTheme
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +34,9 @@ class SlideShowTest {
 
     @get:Rule
     val temp = TemporaryFolder()
+
+    @get:Rule
+    val compose = createComposeRule()
 
     private var time = 0L
 
@@ -135,5 +143,56 @@ class SlideShowTest {
         show.press(-1f, -1f)
         assertEquals("https://example.org/", show.askUrl)
         assertFalse(openLink(org.robolectric.RuntimeEnvironment.getApplication(), "file:///etc/hosts"))
+    }
+
+    @Test
+    fun pen_marks_become_ink_only_when_kept() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        val kept = mutableListOf<ShowStroke>()
+        fun draw() {
+            deck.answer(arriving(slide))
+            show.start(slide)
+            show.choose(ShowTool.PEN)
+            show.mark(1f, 2f, start = true)
+            show.mark(3f, 4f, start = false)
+            show.lift()
+            show.stop()
+        }
+        draw()
+        assertTrue(show.askKeepInk)
+        assertTrue(show.running)
+        show.answerKeepInk(null)
+        assertFalse(show.running)
+        assertTrue(kept.isEmpty())
+        draw()
+        show.answerKeepInk { kept += it }
+        assertEquals(listOf(ShowStroke(slide, listOf(1f to 2f, 3f to 4f))), kept.toList())
+        assertFalse(show.running)
+    }
+
+    @Test
+    fun unplugging_the_screen_keeps_the_show() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        val deck = FakeSlidesDeck(File(temp.root, "a.pptx"), listOf("One", "Two"))
+        val vm = SlidesEditorViewModel(app, { deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
+        vm.start(android.net.Uri.fromFile(temp.newFile("talk.pptx").apply { writeText("as it was") }).toString())
+        val deadline = System.currentTimeMillis() + 10_000
+        while (vm.opened == null && System.currentTimeMillis() < deadline) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            Thread.sleep(5)
+        }
+        val manager = app.getSystemService(android.hardware.display.DisplayManager::class.java)
+        val id = org.robolectric.shadows.ShadowDisplayManager.addDisplay("w800dp-h600dp")
+        var display by androidx.compose.runtime.mutableStateOf<android.view.Display?>(manager.getDisplay(id))
+        val slide = deck.opened.slides.first().id
+        deck.answer(arriving(slide))
+        vm.show.start(slide, presenter = true)
+        compose.setContent { KernTheme { PresenterView(vm, display, 960f, 540f) } }
+        compose.waitForIdle()
+        org.robolectric.shadows.ShadowDisplayManager.removeDisplay(id)
+        display = null
+        compose.onNodeWithTag(PRESENTER_TAG).assertExists()
+        assertTrue(vm.show.running)
     }
 }
