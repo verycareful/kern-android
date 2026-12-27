@@ -47,6 +47,7 @@ import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SaveOutcome
+import dev.kern.slidesbridge.ShowDeck
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlideOp
@@ -88,9 +89,10 @@ private const val CREATED = "2026-03-04T12:00:00"
 internal class FakeSlidesDeck(
     private val file: File,
     texts: List<String> = listOf("Hello world"),
+    val showing: FakeShow = FakeShow(),
     /** Puts a picture, [PICTURE_SHAPE], on every slide. */
     private val pictured: Boolean = false,
-) : SlidesDeck {
+) : SlidesDeck, ShowDeck by showing {
     private val bodies = texts.map { it.split('\n') }.toMutableList()
     private val ids = texts.indices.map { 256 + it }.toMutableList()
     private val hidden = mutableSetOf<Int>()

@@ -626,6 +626,15 @@
         <item quantity="other">%1$d things differ from PowerPoint</item>
     </plurals>
     <string name="slides_show">Show</string>
+    <string name="slides_show_start">Slide show</string>
+    <string name="slides_show_from_start">From the beginning</string>
+    <string name="slides_show_from_slide">From this slide</string>
+    <string name="slides_show_custom">Custom show: %1$s</string>
+    <string name="slides_show_ended">End of the slide show. Tap to leave.</string>
+    <string name="slides_show_open_link">Open this link?</string>
+    <string name="slides_show_open">Open</string>
+    <string name="slides_show_no_app">No app can open this link.</string>
+    <string name="slides_show_refused">Kern does not run programs, macros or files from a presentation.</string>
     <string name="slides_differences_title">Differences from PowerPoint</string>
     <string name="slides_font_replaced">%1$s is replaced by %2$s</string>
     <string name="slides_problem_on_slide">Slide %1$d: %2$s</string>

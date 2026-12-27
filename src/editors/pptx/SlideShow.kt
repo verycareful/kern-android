@@ -1,0 +1,287 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.editors.pptx
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import dev.kern.slidesbridge.Box
+import dev.kern.slidesbridge.CustomShow
+import dev.kern.slidesbridge.FiredAt
+import dev.kern.slidesbridge.LayerInfo
+import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.ShowFrame
+import dev.kern.slidesbridge.ShowMove
+import dev.kern.slidesbridge.ShowOp
+import dev.kern.slidesbridge.ShowStanding
+import dev.kern.slidesbridge.SlideLayers
+import dev.kern.slidesbridge.SlidesDeck
+import dev.kern.slidesbridge.SlidesException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/** What the show draws: one slide at one moment. */
+data class ShowScene(val slide: Int, val content: SlideLayers, val frame: ShowFrame)
+
+/** A painted layer of the show, or one [part] of it that an animation moves on its own. */
+data class ShowPictureKey(val slide: Int, val layer: Long, val part: String?)
+
+/**
+ * The slide show of one deck. The engine holds where the show stands; this keeps the clock its animations run by and
+ * the pictures they are drawn from.
+ */
+class SlideShow(
+    private val scope: CoroutineScope,
+    private val deck: () -> SlidesDeck?,
+    private val painting: CoroutineDispatcher,
+    private val now: () -> Long,
+    private val report: (SlidesException) -> Unit,
+) {
+    var standing by mutableStateOf<ShowStanding?>(null)
+        private set
+    var scene by mutableStateOf<ShowScene?>(null)
+        private set
+
+    /** A web link a press asked for, opened only when the user says so. */
+    var askUrl by mutableStateOf<String?>(null)
+
+    /** Set when a press asked for something Kern does not run. */
+    var refused by mutableStateOf(false)
+
+    /** Whether the shown moment is still moving, so the screen keeps asking for frames. */
+    var animating by mutableStateOf(false)
+        private set
+
+    /** When the slide moves on by itself, by the clock of [now]; null when only the user moves it. */
+    var advanceAt by mutableStateOf<Long?>(null)
+        private set
+
+    val running: Boolean get() = standing != null
+
+    /** The show is over and its black last screen stands. */
+    val ended: Boolean get() = standing?.let { it.slide == null } == true
+
+    val pictures = mutableStateMapOf<ShowPictureKey, LayerPicture>()
+
+    /** Pixels to the slide point on the screen the show is drawn on. */
+    private var scale = 0f
+    private var painter: SlidePainter? = null
+    private var paintedDeck: SlidesDeck? = null
+    private var nextJob = FIRST_JOB
+
+    private val lock = Mutex()
+    private var arrivedAt = 0L
+    private var stepAt = 0L
+    private var settled = false
+    private val firedAt = HashMap<Int, Pair<Int, Long>>()
+
+    /** The custom shows the deck holds, for the choice of what to play. */
+    fun customShows(slide: Int): List<CustomShow> = try {
+        deck()?.customShows(slide).orEmpty()
+    } catch (e: SlidesException) {
+        report(e)
+        emptyList()
+    }
+
+    fun start(from: Int?, custom: Int? = null, presenter: Boolean = false) = send(ShowOp.Start(from, custom, presenter))
+
+    fun next() = send(ShowOp.Next)
+
+    fun previous() = send(ShowOp.Previous)
+
+    fun goTo(slide: Int) = send(ShowOp.GoTo(slide))
+
+    fun blank(white: Boolean) = send(ShowOp.Blank(white))
+
+    fun stop() = send(ShowOp.Stop)
+
+    /** A press at [x], [y] in slide points: the engine follows a link or starts a trigger there, else moves on. */
+    fun press(x: Float, y: Float) {
+        val layer = scene?.content?.layers?.lastOrNull { it.origin != LayerOrigin.BACKGROUND && it.holds(x, y) }
+        send(
+            when {
+                ended -> ShowOp.Next
+                layer == null -> ShowOp.ClickThrough
+                else -> ShowOp.Click(layer.origin, layer.shape, x, y)
+            },
+        )
+    }
+
+    private fun send(op: ShowOp) {
+        scope.launch {
+            lock.withLock {
+                val open = deck() ?: return@withLock
+                if (op !is ShowOp.Start && standing == null) return@withLock
+                try {
+                    apply(open, op, open.show(op))
+                } catch (e: SlidesException) {
+                    report(e)
+                }
+            }
+        }
+    }
+
+    private suspend fun apply(open: SlidesDeck, op: ShowOp, next: ShowStanding) {
+        when (val move = next.move) {
+            ShowMove.Exit -> return close()
+            ShowMove.Stay -> if (standing != null) return
+            is ShowMove.Url -> askUrl = move.url
+            is ShowMove.Refused -> refused = true
+            else -> Unit
+        }
+        val slide = next.slide
+        if (slide == null) {
+            standing = next
+            animating = false
+            advanceAt = null
+            return
+        }
+        val before = standing
+        val arrived = next.move is ShowMove.Slide || scene?.slide != slide
+        val content = if (arrived) withContext(painting) { open.slide(slide) } else scene?.content ?: return
+        if (next.move == ShowMove.Step || arrived) firedAt.clear()
+        // Going back shows the slide or the step as it ended, without playing it again.
+        settled = when {
+            arrived -> (next.move as? ShowMove.Slide)?.forward == false
+            next.move == ShowMove.Step -> op == ShowOp.Previous
+            next.move == ShowMove.Fired -> settled
+            before?.blank != null -> true
+            else -> settled
+        }
+        val time = now()
+        val restarted = arrived || next.move == ShowMove.Step
+        val first = read(open, next, if (restarted) time else stepAt, time)
+        paint(open, slide, content, first)
+        val shown = now()
+        if (arrived) arrivedAt = shown
+        if (restarted) stepAt = shown
+        for (fired in next.fired) {
+            if (firedAt[fired.sequence]?.first != fired.clicks) firedAt[fired.sequence] = fired.clicks to shown
+        }
+        standing = next
+        scene = ShowScene(slide, content, first)
+        animating = moving(next, shown)
+        advanceAt = next.advanceAfter?.let { after ->
+            maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
+        }
+        pictures.keys.filter { it.slide != slide }.forEach(pictures::remove)
+    }
+
+    /** The frame of [standing] at [time], where the step began at [began]. */
+    private fun read(open: SlidesDeck, standing: ShowStanding, began: Long, time: Long): ShowFrame = open.frame(
+        slide = standing.slide!!,
+        step = standing.step,
+        ms = if (settled) null else (time - began).toDouble().coerceAtLeast(0.0),
+        fired = standing.fired.map {
+            val since = firedAt[it.sequence]?.takeIf { kept -> kept.first == it.clicks }?.second ?: time
+            FiredAt(it.sequence, it.clicks, (time - since).toDouble())
+        },
+    )
+
+    private fun moving(standing: ShowStanding, time: Long): Boolean {
+        val step = !settled && (standing.duration == null || time - stepAt < standing.duration)
+        return step || standing.fired.any {
+            val since = firedAt[it.sequence]?.second ?: time
+            it.duration == null || time - since < it.duration
+        }
+    }
+
+    /** The next moment of the running animations. */
+    fun tick() {
+        if (lock.isLocked) return
+        val open = deck() ?: return
+        val at = standing ?: return
+        val shown = scene ?: return
+        try {
+            val time = now()
+            val frame = read(open, at, stepAt, time)
+            scene = shown.copy(frame = frame)
+            animating = moving(at, time)
+            if (wanted(shown.slide, shown.content, frame).isNotEmpty()) {
+                scope.launch { lock.withLock { paint(open, shown.slide, shown.content, frame) } }
+            }
+        } catch (e: SlidesException) {
+            animating = false
+            report(e)
+        }
+    }
+
+    /** The screen of the show says how large it draws a slide point. */
+    fun resize(pixelsPerPoint: Float) {
+        if (pixelsPerPoint == scale) return
+        scale = pixelsPerPoint
+        scope.launch {
+            lock.withLock {
+                val open = deck() ?: return@withLock
+                val shown = scene ?: return@withLock
+                pictures.clear()
+                paint(open, shown.slide, shown.content, shown.frame)
+            }
+        }
+    }
+
+    private class Wanted(val key: ShowPictureKey, val layer: LayerInfo, val box: Box, val scale: Double)
+
+    private fun wanted(slide: Int, content: SlideLayers, frame: ShowFrame): List<Wanted> {
+        if (scale <= 0f) return emptyList()
+        val wanted = LinkedHashMap<ShowPictureKey, Wanted>()
+        for (layer in listOfNotNull(content.background) + content.layers) {
+            val parts = frame.layers[layer.id]?.map { piece -> piece.part to piece.bounds } ?: listOf(null to layer.bounds)
+            for ((part, bounds) in parts) {
+                val box = if (part == null) layer.bounds else bounds
+                val key = ShowPictureKey(slide, layer.id, part)
+                val at = paintingScale(scale.toDouble(), box)
+                val have = pictures[key]
+                if (have == null || have.revision != layer.revision || have.scale != at) {
+                    wanted[key] = Wanted(key, layer, box, at)
+                }
+            }
+        }
+        return wanted.values.toList()
+    }
+
+    private suspend fun paint(open: SlidesDeck, slide: Int, content: SlideLayers, frame: ShowFrame) {
+        if (paintedDeck !== open) {
+            painter = SlidePainter(open)
+            paintedDeck = open
+        }
+        val paint = painter ?: return
+        for (want in wanted(slide, content, frame)) {
+            val job = nextJob++
+            try {
+                pictures[want.key] = withContext(painting) {
+                    val part = want.key.part
+                    if (part == null) {
+                        paint.layer(slide, want.layer, want.scale, null, job).first
+                    } else {
+                        paint.piece(slide, want.layer, part, want.scale, want.box, job)
+                    }
+                }
+            } catch (e: SlidesException) {
+                report(e)
+            }
+        }
+    }
+
+    private fun close() {
+        standing = null
+        scene = null
+        askUrl = null
+        refused = false
+        animating = false
+        advanceAt = null
+        firedAt.clear()
+        pictures.clear()
+    }
+
+    private companion object {
+        /** Apart from the editor's job numbers, so neither cancels the other's painting. */
+        const val FIRST_JOB = 1L shl 40
+    }
+}

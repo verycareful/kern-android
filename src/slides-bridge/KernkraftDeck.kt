@@ -25,6 +25,31 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeRender(request.toString(), buffer)))
     }
 
+    override fun show(op: ShowOp): ShowStanding =
+        ShowWire.standing(call(KernkraftSlides::nativeShow, request().put("op", ShowWire.op(op))))
+
+    override fun frame(slide: Int, step: Int?, ms: Double?, fired: List<FiredAt>): ShowFrame {
+        val request = request().putId("slide", slide).put("fired", ShowWire.fired(fired))
+        step?.let { request.put("step", it) }
+        ms?.let { request.put("ms", it) }
+        return ShowWire.frame(call(KernkraftSlides::nativeFrame, request))
+    }
+
+    override fun renderPiece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long, buffer: ByteBuffer): Picture {
+        val request = request()
+            .putId("slide", slide)
+            .put("layer", layer.id)
+            .put("revision", layer.revision)
+            .put("scale", scale)
+            .put("job", job)
+            .put("part", JSONObject(part))
+            .put("area", JSONArray(listOf(area.x, area.y, area.width, area.height).map(Float::toDouble)))
+        return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeRender(request.toString(), buffer)))
+    }
+
+    override fun customShows(slide: Int): List<CustomShow> =
+        ShowWire.customShows(call(KernkraftSlides::nativeAnimations, request().putId("slide", slide)))
+
     override fun thumbnail(slide: Int, width: Int, job: Long, buffer: ByteBuffer): Picture {
         val request = request().putId("slide", slide).put("width", width).put("job", job)
         return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeThumbnail(request.toString(), buffer)))

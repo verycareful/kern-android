@@ -1183,6 +1183,15 @@
     </plurals>
     <!-- Button on that notice: opens the list. -->
     <string name="slides_show">Show</string>
+    <string name="slides_show_start">Slide show</string>
+    <string name="slides_show_from_start">From the beginning</string>
+    <string name="slides_show_from_slide">From this slide</string>
+    <string name="slides_show_custom">Custom show: %1$s</string>
+    <string name="slides_show_ended">End of the slide show. Tap to leave.</string>
+    <string name="slides_show_open_link">Open this link?</string>
+    <string name="slides_show_open">Open</string>
+    <string name="slides_show_no_app">No app can open this link.</string>
+    <string name="slides_show_refused">Kern does not run programs, macros or files from a presentation.</string>
     <!-- Title of that list. -->
     <string name="slides_differences_title">Differences from PowerPoint</string>
     <!-- A row of that list: a font that is not on this device, and the font used instead. -->

@@ -18,6 +18,7 @@ import android.content.ClipboardManager
 import android.content.ComponentCallbacks2
 import android.content.res.Configuration
 import android.net.Uri
+import android.os.SystemClock
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
@@ -309,6 +310,18 @@ class SlidesEditorViewModel(
     /** The match find is on, drawn on the shown slide. */
     var found by mutableStateOf<FoundText?>(null)
         private set
+
+    /** The slide show of this deck. */
+    val show = SlideShow(viewModelScope, { deck }, painting, SystemClock::uptimeMillis, ::report)
+
+    /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
+    fun startShow(from: Int?, custom: Int? = null) {
+        if (masterPage != null) closeMaster()
+        ink.stop()
+        endEditing()
+        objects.clear()
+        show.start(from, custom)
+    }
 
     private val memory = SlideMemory.of(app)
     val pictures = SlidePictures(memory.pictures)

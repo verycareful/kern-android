@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+package dev.kern.slidesbridge
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.nio.ByteBuffer
+
+/** What the slide show is told to do; [wire] is the engine's `op`. */
+sealed interface ShowOp {
+    data class Start(val from: Int?, val custom: Int? = null, val presenter: Boolean = false) : ShowOp
+
+    data object Next : ShowOp
+
+    data object Previous : ShowOp
+
+    data class GoTo(val slide: Int) : ShowOp
+
+    /** A press on [shape], at [x], [y] in slide points. */
+    data class Click(val origin: LayerOrigin, val shape: Int, val x: Float, val y: Float) : ShowOp
+
+    data object ClickThrough : ShowOp
+
+    data class Blank(val white: Boolean) : ShowOp
+
+    data object Stop : ShowOp
+}
+
+/** What the engine did about the last [ShowOp]. */
+sealed interface ShowMove {
+    data object Stay : ShowMove
+
+    data object Step : ShowMove
+
+    data object Fired : ShowMove
+
+    data class Slide(val from: Int?, val to: Int, val forward: Boolean) : ShowMove
+
+    data object End : ShowMove
+
+    data object Exit : ShowMove
+
+    /** A web link, asked about before it is opened. */
+    data class Url(val url: String) : ShowMove
+
+    data class Media(val shape: Int) : ShowMove
+
+    data object Blank : ShowMove
+
+    /** An action Kern will not take: `program`, `macro`, `file` or `unknown`. */
+    data class Refused(val why: String) : ShowMove
+}
+
+/** An animation started by pressing its trigger; [duration] is null while it repeats for ever. */
+data class FiredSequence(val sequence: Int, val clicks: Int, val duration: Double?)
+
+/** A fired sequence and the milliseconds since its click. */
+data class FiredAt(val sequence: Int, val clicks: Int, val ms: Double)
+
+data class ShowStanding(
+    val move: ShowMove,
+    /** Null once the show is over. */
+    val slide: Int?,
+    val step: Int,
+    val clicks: Int,
+    /** How long the animations of this step run, null while they repeat for ever. */
+    val duration: Double?,
+    val fired: List<FiredSequence>,
+    /** The slide `next` arrives at once the animations are through. */
+    val following: Int?,
+    /** Milliseconds after which the slide moves on by itself. */
+    val advanceAfter: Double?,
+    /** True for white, false for black, null when the slide shows. */
+    val blank: Boolean?,
+)
+
+/** One picture of an animated shape at one moment. */
+data class ShowPiece(
+    /** The part of the shape to paint, as the engine writes it; null for the whole shape. */
+    val part: String?,
+    val bounds: Box,
+    val visible: Boolean,
+    val opacity: Float,
+    /** `[a, b, c, d, e, f]`: carries the picture, drawn unturned where it rests, to where it stands. */
+    val transform: FloatArray,
+    /** The areas of the picture that show, as x, y pairs in slide points; null for all of it. */
+    val clip: List<FloatArray>?,
+)
+
+/** The animated layers of one moment; a layer not listed is drawn as the slide draws it. */
+data class ShowFrame(val layers: Map<Long, List<ShowPiece>>)
+
+data class CustomShow(val id: Int, val name: String)
+
+/** The part of a deck the slide show uses. */
+interface ShowDeck {
+    fun show(op: ShowOp): ShowStanding
+
+    /** The slide at [step] (null: all its clicks done), [ms] into it (null: settled). */
+    fun frame(slide: Int, step: Int?, ms: Double?, fired: List<FiredAt>): ShowFrame
+
+    /** As [SlidesDeck.render], for one [ShowPiece.part] of a layer. */
+    fun renderPiece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long, buffer: ByteBuffer): Picture
+
+    fun customShows(slide: Int): List<CustomShow>
+}
+
+/** The show's requests and answers as JSON. */
+internal object ShowWire {
+
+    fun op(op: ShowOp): JSONObject = when (op) {
+        is ShowOp.Start -> tagged("start").put("presenter", op.presenter).also { value ->
+            op.from?.let { value.put("from", it.toUInt().toLong()) }
+            op.custom?.let { value.put("custom", it.toUInt().toLong()) }
+        }
+        ShowOp.Next -> tagged("next")
+        ShowOp.Previous -> tagged("previous")
+        is ShowOp.GoTo -> tagged("goTo").put("slide", op.slide.toUInt().toLong())
+        is ShowOp.Click -> tagged("click")
+            .put(
+                "origin",
+                when (op.origin) {
+                    LayerOrigin.MASTER -> "master"
+                    LayerOrigin.LAYOUT -> "layout"
+                    LayerOrigin.SLIDE, LayerOrigin.BACKGROUND -> "slide"
+                },
+            )
+            .put("shape", op.shape)
+            .put("at", JSONArray().put(op.x.toDouble()).put(op.y.toDouble()))
+        ShowOp.ClickThrough -> tagged("clickThrough")
+        is ShowOp.Blank -> tagged("blank").put("colour", if (op.white) "white" else "black")
+        ShowOp.Stop -> tagged("stop")
+    }
+
+    private fun tagged(type: String) = JSONObject().put("type", type)
+
+    fun fired(fired: List<FiredAt>): JSONArray =
+        JSONArray(fired.map { JSONObject().put("sequence", it.sequence).put("clicks", it.clicks).put("ms", it.ms) })
+
+    fun standing(answer: JSONObject) = ShowStanding(
+        move = move(answer.getJSONObject("move")),
+        slide = if (answer.isNull("slide")) null else answer.getLong("slide").toInt(),
+        step = answer.optInt("step"),
+        clicks = answer.optInt("clicks"),
+        duration = number(answer, "duration"),
+        fired = answer.optJSONArray("fired")?.objects().orEmpty().map {
+            FiredSequence(it.getInt("sequence"), it.getInt("clicks"), number(it, "duration"))
+        },
+        following = if (answer.isNull("following")) null else answer.getLong("following").toInt(),
+        advanceAfter = number(answer, "advanceAfter"),
+        blank = if (answer.isNull("blank")) null else answer.getString("blank") == "white",
+    )
+
+    private fun number(value: JSONObject, key: String): Double? = if (value.isNull(key)) null else value.getDouble(key)
+
+    private fun move(move: JSONObject): ShowMove = when (val type = move.getString("type")) {
+        "stay" -> ShowMove.Stay
+        "step" -> ShowMove.Step
+        "fired" -> ShowMove.Fired
+        "slide" -> ShowMove.Slide(
+            from = if (move.isNull("from")) null else move.getLong("from").toInt(),
+            to = move.getLong("to").toInt(),
+            forward = move.getBoolean("forward"),
+        )
+        "end" -> ShowMove.End
+        "exit" -> ShowMove.Exit
+        "url" -> ShowMove.Url(move.getString("url"))
+        "media" -> ShowMove.Media(move.getInt("shape"))
+        "blank" -> ShowMove.Blank
+        "refused" -> ShowMove.Refused(move.getString("why"))
+        else -> throw SlidesException(EngineNames.UNREADABLE, type)
+    }
+
+    fun frame(answer: JSONObject) = ShowFrame(
+        answer.getJSONArray("layers").objects().associate { layer ->
+            layer.getLong("layer") to layer.getJSONArray("pieces").objects().map(::piece)
+        },
+    )
+
+    private fun piece(value: JSONObject): ShowPiece {
+        val bounds = value.getJSONArray("bounds")
+        val transform = value.getJSONArray("transform")
+        val clip = value.optJSONArray("clip")
+        return ShowPiece(
+            part = value.optJSONObject("part")?.toString(),
+            bounds = Box(
+                bounds.getDouble(0).toFloat(),
+                bounds.getDouble(1).toFloat(),
+                bounds.getDouble(2).toFloat(),
+                bounds.getDouble(3).toFloat(),
+            ),
+            visible = value.getBoolean("visible"),
+            opacity = value.getDouble("opacity").toFloat(),
+            transform = FloatArray(6) { transform.getDouble(it).toFloat() },
+            clip = clip?.let { areas ->
+                (0 until areas.length()).map { a ->
+                    val points = areas.getJSONArray(a)
+                    FloatArray(points.length() * 2) { points.getJSONArray(it / 2).getDouble(it % 2).toFloat() }
+                }
+            },
+        )
+    }
+
+    fun customShows(answer: JSONObject): List<CustomShow> =
+        answer.getJSONArray("customShows").objects().map { CustomShow(it.getInt("id"), it.getString("name")) }
+}
+
+private fun JSONArray.objects(): List<JSONObject> = List(length()) { getJSONObject(it) }

@@ -93,4 +93,10 @@ object KernkraftSlides {
     @JvmStatic external fun nativeThemes(request: String): String
 
     @JvmStatic external fun nativeNewDeck(request: String): String
+
+    @JvmStatic external fun nativeShow(request: String): String
+
+    @JvmStatic external fun nativeFrame(request: String): String
+
+    @JvmStatic external fun nativeAnimations(request: String): String
 }

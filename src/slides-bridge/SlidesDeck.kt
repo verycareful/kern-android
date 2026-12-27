@@ -309,7 +309,7 @@ data class Picture(val width: Int, val height: Int, val left: Int, val top: Int,
 data class SaveOutcome(val saved: Boolean, val asks: List<String>)
 
 /** One open deck. Every call may throw [SlidesException]; the engine takes calls from any thread. */
-interface SlidesDeck : Closeable {
+interface SlidesDeck : Closeable, ShowDeck {
     val opened: DeckOpened
 
     fun slide(slide: Int): SlideLayers

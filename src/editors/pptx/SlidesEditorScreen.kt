@@ -99,6 +99,7 @@ import dev.kern.shared.theme.KernType
 import dev.kern.shared.ui.DocumentGeometry
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.GoToPageDialog
+import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.PageUnit
@@ -156,6 +157,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var aboutSlide by rememberSaveable { mutableIntStateOf(0) }
     var goToOpen by rememberSaveable { mutableStateOf(false) }
     var problemsOpen by rememberSaveable { mutableStateOf(false) }
+    var showOpen by rememberSaveable { mutableStateOf(false) }
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
@@ -196,6 +198,11 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
         onExportToUri = vm::exportTo,
+        actions = {
+            if (vm.slides.isNotEmpty()) {
+                KernIconButton(KernIcons.Play, stringResource(R.string.slides_show_start), { showOpen = true })
+            }
+        },
         notices = { Notices(vm, onProblems = { problemsOpen = true }) },
         tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }) { next ->
             aboutSlide = vm.currentSlide
@@ -219,6 +226,12 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         },
     ) {
         SlideSurface(vm, input, { input = it }, Modifier.fillMaxSize())
+    }
+
+    if (showOpen) ShowStartSheet(vm, onDismiss = { showOpen = false })
+    val size = vm.opened
+    if (vm.show.running && size != null) {
+        SlideShowScreen(vm.show, vm.slides.map { it.id }, size.width, size.height)
     }
 
     // Registered after the screen's own guard against unsaved changes: leaving drawing or master view loses nothing,
@@ -719,14 +732,14 @@ private fun DrawScope.drawSlide(vm: SlidesEditorViewModel, placing: Placing, wid
 }
 
 /** Where a picture goes in slide points: it stands at its own scale in pixels of the slide. */
-private fun LayerPicture.target(): RectF {
+internal fun LayerPicture.target(): RectF {
     val scale = scale.toFloat()
     val width = bitmap?.width ?: 0
     val height = bitmap?.height ?: 0
     return RectF(left / scale, top / scale, (left + width) / scale, (top + height) / scale)
 }
 
-private fun DrawScope.drawPicture(picture: LayerPicture, paint: Paint) {
+internal fun DrawScope.drawPicture(picture: LayerPicture, paint: Paint) {
     val bitmap = picture.bitmap ?: return
     drawIntoCanvas { it.nativeCanvas.drawBitmap(bitmap, null, picture.target(), paint) }
 }

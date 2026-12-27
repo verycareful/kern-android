@@ -42,6 +42,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FindReplace
@@ -162,6 +163,7 @@ object KernIcons {
     val Copy = Icons.Outlined.ContentCopy
     val Paste = Icons.Outlined.ContentPaste
     val TextBox = Icons.Outlined.TextFields
+    val Play = Icons.Outlined.PlayArrow
     val Pen = Icons.Outlined.Edit
     val Highlight = Icons.Outlined.BorderColor
     val Note = Icons.Outlined.StickyNote2

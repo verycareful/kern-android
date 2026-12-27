@@ -127,6 +127,13 @@ class SlidePainter(private val deck: SlidesDeck) {
         return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area) to picture
     }
 
+    /** Paints one part of [layer] that an animation moves on its own; [area] is where it rests. */
+    fun piece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long): LayerPicture {
+        val into = room(area.width * scale, area.height * scale)
+        val picture = deck.renderPiece(slide, layer, part, scale, area, job, into)
+        return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area)
+    }
+
     /** The whole slide, [width] pixels wide, where [ratio] is the slide's height over its width. */
     fun thumbnail(slide: Int, width: Int, ratio: Float, job: Long): Bitmap? {
         val into = room(width.toDouble(), (width * ratio).toDouble())
