@@ -8,7 +8,9 @@ import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.CustomShow
 import dev.kern.slidesbridge.FiredAt
 import dev.kern.slidesbridge.LayerInfo
-import dev.kern.slidesbridge.MediaEffect
+import dev.kern.slidesbridge.SlideEffect
+import dev.kern.slidesbridge.SlideTransition
+import dev.kern.slidesbridge.TransitionFrame
 import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.ShowDeck
@@ -66,11 +68,25 @@ internal class FakeShow : ShowDeck {
     override fun customShows(slide: Int): List<CustomShow> = shows
 
     var slideClips = emptyList<ShowClip>()
-    var effects = emptyList<MediaEffect>()
+    var listed = emptyList<SlideEffect>()
+    var arrives = SlideTransition("none", 0.0)
+    val stills = mutableListOf<Pair<Int, Int?>>()
 
     override fun clips(slide: Int): List<ShowClip> = slideClips
 
-    override fun mediaEffects(slide: Int): List<MediaEffect> = effects
+    override fun effects(slide: Int): List<SlideEffect> = listed
+
+    override fun transition(slide: Int): SlideTransition = arrives
+
+    override fun transitionFrame(slide: Int, ms: Double) = TransitionFrame(emptyList(), 0f)
+
+    override fun still(slide: Int, step: Int?, width: Int, job: Long, buffer: ByteBuffer): Picture {
+        stills += slide to step
+        return Picture(1, 1, 0, 0, Backend(gpu = false))
+    }
+
+    override fun morphPicture(from: Int, to: Int, ms: Double, width: Int, job: Long, buffer: ByteBuffer) =
+        Picture(1, 1, 0, 0, Backend(gpu = false))
 
     override fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int {
         repeat(length) { into.put(it, (from + it).toByte()) }

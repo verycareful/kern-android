@@ -50,8 +50,25 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun clips(slide: Int): List<ShowClip> =
         ShowWire.clips(call(KernkraftSlides::nativeMedia, request().putId("slide", slide)))
 
-    override fun mediaEffects(slide: Int): List<MediaEffect> =
-        ShowWire.mediaEffects(call(KernkraftSlides::nativeAnimations, request().putId("slide", slide)))
+    override fun effects(slide: Int): List<SlideEffect> =
+        TimingWire.effects(call(KernkraftSlides::nativeAnimations, request().putId("slide", slide)))
+
+    override fun transition(slide: Int): SlideTransition =
+        TimingWire.transition(call(KernkraftSlides::nativeTransition, request().putId("slide", slide)))
+
+    override fun transitionFrame(slide: Int, ms: Double): TransitionFrame =
+        TimingWire.frame(call(KernkraftSlides::nativeTransition, request().putId("slide", slide).put("ms", ms)))
+
+    override fun still(slide: Int, step: Int?, width: Int, job: Long, buffer: ByteBuffer): Picture {
+        val request = request().putId("slide", slide).put("width", width).put("job", job)
+        step?.let { request.put("step", it) }
+        return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeStill(request.toString(), buffer)))
+    }
+
+    override fun morphPicture(from: Int, to: Int, ms: Double, width: Int, job: Long, buffer: ByteBuffer): Picture {
+        val request = request().putId("from", from).putId("to", to).put("ms", ms).put("width", width).put("job", job)
+        return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeMorphPicture(request.toString(), buffer)))
+    }
 
     override fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int {
         val request = request().putId("slide", slide).put("shape", shape).put("from", from).put("length", length)
@@ -747,6 +764,7 @@ internal object SlidesWire {
             .put("display", edit.display)
         is SlideEdit.Design -> tagged("design").put("op", designOp(edit.op))
         is SlideEdit.Comment -> tagged("comment").putId("slide", edit.slide).put("op", commentOp(edit.op))
+        is SlideEdit.Timing -> tagged("timing").putId("slide", edit.slide).put("op", TimingWire.op(edit.op))
         is SlideEdit.Objects -> tagged("object").putId("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
         is SlideEdit.Paste -> tagged("paste").putId("slide", edit.slide).also { out ->

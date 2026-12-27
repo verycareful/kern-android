@@ -357,6 +357,8 @@ sealed interface SlideEdit {
 
     data class Objects(val slide: Int, val op: ObjectOp) : SlideEdit
 
+    data class Timing(val slide: Int, val op: TimingOp) : SlideEdit
+
     data class Slides(val op: SlideOp) : SlideEdit
 
     /** Puts the objects last copied on [slide], [by] points from where they were, or clear of what stands there. */

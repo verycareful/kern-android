@@ -54,6 +54,9 @@ internal fun ShowSurface(show: SlideShow, width: Float, height: Float, modifier:
                 textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.TopCenter).padding(32.dp),
             )
+            show.standing?.blank == null && show.passing != null -> Canvas(Modifier.fillMaxSize()) {
+                show.passing?.let { drawPassing(it, showPlacing(size, width, height), width, height) }
+            }
             show.standing?.blank == null && scene != null -> Canvas(Modifier.fillMaxSize()) {
                 val placing = showPlacing(size, width, height)
                 drawShowSlide(scene, show.pictures, placing, width, height)

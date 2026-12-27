@@ -9,6 +9,8 @@ import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
 import dev.kern.slidesbridge.ShowOp
 import dev.kern.slidesbridge.ShowPiece
+import dev.kern.slidesbridge.SlideTransition
+import dev.kern.slidesbridge.TransitionPiece
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -27,9 +29,11 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SlideShowTest {
 
     @get:Rule
@@ -194,5 +198,44 @@ class SlideShowTest {
         display = null
         compose.onNodeWithTag(PRESENTER_TAG).assertExists()
         assertTrue(vm.show.running)
+    }
+
+    @Test
+    fun a_transition_plays_going_forward_before_the_slide_animates() {
+        val (show, deck) = open()
+        val (one, two) = deck.opened.slides.map { it.id }
+        deck.answer(arriving(one))
+        show.start(one)
+        val fade = SlideTransition("fade", 700.0)
+        deck.showing.answers += standing(ShowMove.Slide(one, two, true), two, duration = 500.0).copy(transition = fade)
+        show.next()
+        assertEquals(listOf(one to 0, two to 0), deck.showing.stills)
+        assertEquals(700.0, show.passing?.duration)
+        time = 350
+        show.tick()
+        assertTrue(show.passing != null)
+        time = 701
+        show.tick()
+        assertNull(show.passing)
+        assertTrue(show.animating)
+        deck.showing.answers += standing(ShowMove.Slide(two, one, false), one).copy(transition = fade)
+        show.previous()
+        assertNull(show.passing)
+    }
+
+    @Test
+    fun a_piece_of_a_transition_carries_the_picture_to_its_place() {
+        fun corner(x: Float, y: Float, atX: Float, atY: Float) = floatArrayOf(x, y, atX, atY)
+        val slide = androidx.compose.ui.geometry.Size(200f, 100f)
+        val picture = androidx.compose.ui.geometry.Size(400f, 200f)
+        // The whole picture pushed half a slide to the left.
+        val corners = listOf(corner(0f, 0f, -0.5f, 0f), corner(1f, 0f, 0.5f, 0f), corner(1f, 1f, 0.5f, 1f), corner(0f, 1f, -0.5f, 1f))
+        val (matrix, _) = pieceShapes(TransitionPiece(true, corners, 1f, 0f), picture, slide).single()
+        val point = floatArrayOf(400f, 200f)
+        matrix.mapPoints(point)
+        assertEquals(100f, point[0], 0.01f)
+        assertEquals(100f, point[1], 0.01f)
+        // Five corners make three triangles, one of them flat and left out.
+        assertEquals(2, pieceShapes(TransitionPiece(true, corners + corner(0f, 0.5f, -0.5f, 0.5f), 1f, 0f), picture, slide).size)
     }
 }

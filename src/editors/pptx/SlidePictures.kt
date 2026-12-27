@@ -134,6 +134,17 @@ class SlidePainter(private val deck: SlidesDeck) {
         return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area)
     }
 
+    /** The whole slide at [step] of its animations, for a transition. */
+    fun still(slide: Int, step: Int?, width: Int, ratio: Float, job: Long): Bitmap? {
+        val into = room(width.toDouble(), (width * ratio).toDouble())
+        return bitmap(deck.still(slide, step, width, job, into), into)
+    }
+
+    fun morph(from: Int, to: Int, ms: Double, width: Int, ratio: Float, job: Long): Bitmap? {
+        val into = room(width.toDouble(), (width * ratio).toDouble())
+        return bitmap(deck.morphPicture(from, to, ms, width, job, into), into)
+    }
+
     /** The whole slide, [width] pixels wide, where [ratio] is the slide's height over its width. */
     fun thumbnail(slide: Int, width: Int, ratio: Float, job: Long): Bitmap? {
         val into = room(width.toDouble(), (width * ratio).toDouble())

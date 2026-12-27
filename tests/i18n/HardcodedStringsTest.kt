@@ -177,6 +177,11 @@ class HardcodedStringsTest {
          * Keep every entry justified; an entry that no longer matches fails the test above.
          */
         val ALLOWED: Map<String, String> = mapOf(
+            "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0.25 0 E" to "a motion path written into the deck",
+            "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L -0.25 0 E" to "a motion path written into the deck",
+            "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0 0.25 E" to "a motion path written into the deck",
+            "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0 -0.25 E" to "a motion path written into the deck",
+            "src/editors/pptx/SlideAnimationSheet.kt|(?<=[a-z])(?=[A-Z])" to "splits the engine's name into words",
             "src/settings/LanguagePickerModel.kt|[^\\\\p{L}\\\\p{N}]+" to "regular expression",
             // File names the app writes next to the user's file. Existing copies are found by this exact shape.
             "src/editors/pdf/FirstEditGate.kt|.pdf" to "file extension",

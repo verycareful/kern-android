@@ -5,6 +5,7 @@ package dev.kern.slidesbridge
 
 import dev.kern.editors.pptx.SlideShow
 import java.io.File
+import java.nio.ByteBuffer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
@@ -52,6 +53,42 @@ class SlideShowEngineTest {
             show.next()
             assertFalse(show.running)
             assertTrue(deck.customShows(deck.opened.slides.first().id).isEmpty())
+        }
+    }
+
+    @Test
+    fun animations_and_transitions_are_set_and_played() {
+        fresh().use { deck ->
+            val one = deck.opened.slides.first().id
+            val two = deck.edit(listOf(SlideEdit.Slides(SlideOp.Duplicate(listOf(one))))).slides!!.last().id
+            fun on(slide: Int, op: TimingOp) = deck.edit(listOf(SlideEdit.Timing(slide, op)))
+            val shape = deck.edit(listOf(SlideEdit.Objects(two, ObjectOp.InsertShape("rect", Box(100f, 100f, 300f, 200f))))).shapes.single()
+            on(two, TimingOp.Add(shape, "entrance", "fade"))
+            on(two, TimingOp.Add(shape, "emphasis", "spin"))
+            on(two, TimingOp.Add(shape, "path", "custom", "afterPrevious"))
+            on(two, TimingOp.Path(2, "M 0 0 L 0.25 0 E"))
+            on(two, TimingOp.Duration(0, 800.0))
+            on(two, TimingOp.Delay(0, 100.0))
+            on(two, TimingOp.Start(1, "withPrevious"))
+            on(two, TimingOp.Reorder(1, 0))
+            on(two, TimingOp.Remove(0))
+            assertEquals(2, deck.effects(two).size)
+            on(two, TimingOp.Transition("fade", 700.0))
+            assertEquals("fade", deck.transition(two).kind)
+            assertTrue(deck.transitionFrame(two, 350.0).pieces.isNotEmpty())
+            on(two, TimingOp.ApplyToAll)
+            assertEquals("fade", deck.transition(one).kind)
+
+            val into = ByteBuffer.allocateDirect(320 * 200 * 4)
+            assertEquals(320, deck.still(two, 0, 320, 1, into).width)
+            assertEquals(320, deck.morphPicture(one, two, 100.0, 320, 2, into).width)
+
+            val standing = deck.show(ShowOp.Start(two))
+            val moving = deck.frame(two, 1, 400.0, emptyList()).layers.values.flatten()
+            assertTrue(standing.clicks > 0)
+            assertTrue(moving.isNotEmpty())
+            assertTrue(deck.clips(two).isEmpty())
+            deck.show(ShowOp.Stop)
         }
     }
 }

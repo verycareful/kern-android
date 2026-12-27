@@ -14,8 +14,8 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.kern.slidesbridge.ClipStart
-import dev.kern.slidesbridge.MediaEffect
 import dev.kern.slidesbridge.ShowClip
+import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
 import java.io.IOException
@@ -186,7 +186,7 @@ class ShowMedia(private val players: ClipPlayers, private val report: (SlidesExc
                 startedTo = -1
                 playing.filterValues { !it.clip.acrossSlides }.keys.toList().forEach(::drop)
                 clips = deck.clips(at)
-                due = dueSteps(clips, if (clips.isEmpty()) emptyList() else deck.mediaEffects(at))
+                due = dueSteps(clips, if (clips.isEmpty()) emptyList() else deck.effects(at))
             }
         } catch (e: SlidesException) {
             report(e)
@@ -247,13 +247,13 @@ class ShowMedia(private val players: ClipPlayers, private val report: (SlidesExc
  * The click on which each clip starts: its place among the slide's click effects when it is one of them, else on
  * arrival when it starts automatically. A clip that waits for its own press is not listed.
  */
-internal fun dueSteps(clips: List<ShowClip>, effects: List<MediaEffect>): Map<Int, Int> {
+internal fun dueSteps(clips: List<ShowClip>, effects: List<SlideEffect>): Map<Int, Int> {
     val due = HashMap<Int, Int>()
     var step = 0
     for (effect in effects) {
         if (effect.triggered) continue
         if (effect.onClick) step++
-        if (effect.media) due.putIfAbsent(effect.shape, step)
+        if (effect.kind == "media") due.putIfAbsent(effect.shape, step)
     }
     for (clip in clips) {
         when (clip.start) {

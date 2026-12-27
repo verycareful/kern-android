@@ -5,9 +5,9 @@ package dev.kern.editors.pptx
 
 import android.view.Surface
 import dev.kern.slidesbridge.ClipStart
-import dev.kern.slidesbridge.MediaEffect
 import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.ShowMove
+import dev.kern.slidesbridge.SlideEffect
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -75,10 +75,8 @@ class SlideShowMediaTest {
         val (show, deck) = open()
         val one = deck.opened.slides.first().id
         deck.showing.slideClips = listOf(clip(1, ClipStart.IN_CLICK_SEQUENCE), clip(2, ClipStart.WHEN_CLICKED))
-        deck.showing.effects = listOf(
-            MediaEffect(shape = 9, media = false, onClick = true, triggered = false),
-            MediaEffect(shape = 1, media = true, onClick = true, triggered = false),
-        )
+        fun onClick(shape: Int, kind: String) = SlideEffect(shape, kind, null, true, "onClick", null, null, false)
+        deck.showing.listed = listOf(onClick(9, "entrance"), onClick(1, "media"))
         deck.showing.answers += standing(ShowMove.Slide(null, one, true), one)
         show.start(one)
         deck.showing.answers += standing(ShowMove.Step, one, step = 1)

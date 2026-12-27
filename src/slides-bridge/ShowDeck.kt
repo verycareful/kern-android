@@ -73,6 +73,7 @@ data class ShowStanding(
     val advanceAfter: Double?,
     /** True for white, false for black, null when the slide shows. */
     val blank: Boolean?,
+    val transition: SlideTransition? = null,
 )
 
 /** One picture of an animated shape at one moment. */
@@ -117,9 +118,6 @@ data class ShowClip(
     val fullScreen: Boolean = false,
 )
 
-/** What a slide's list of effects says about when its clips start. */
-data class MediaEffect(val shape: Int, val media: Boolean, val onClick: Boolean, val triggered: Boolean)
-
 /** The part of a deck the slide show uses. */
 interface ShowDeck {
     fun show(op: ShowOp): ShowStanding
@@ -134,7 +132,17 @@ interface ShowDeck {
 
     fun clips(slide: Int): List<ShowClip>
 
-    fun mediaEffects(slide: Int): List<MediaEffect>
+    fun effects(slide: Int): List<SlideEffect>
+
+    fun transition(slide: Int): SlideTransition
+
+    /** The moment [ms] into the arrival at [slide]. */
+    fun transitionFrame(slide: Int, ms: Double): TransitionFrame
+
+    /** The whole slide at [step] (null: as it ends), [width] pixels wide. */
+    fun still(slide: Int, step: Int?, width: Int, job: Long, buffer: ByteBuffer): Picture
+
+    fun morphPicture(from: Int, to: Int, ms: Double, width: Int, job: Long, buffer: ByteBuffer): Picture
 
     /** Reads up to [length] bytes of [shape]'s clip from [from] into [into], and answers how many came. */
     fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int
@@ -184,6 +192,7 @@ internal object ShowWire {
         following = if (answer.isNull("following")) null else answer.getLong("following").toInt(),
         advanceAfter = number(answer, "advanceAfter"),
         blank = if (answer.isNull("blank")) null else answer.getString("blank") == "white",
+        transition = answer.optJSONObject("transition")?.let(TimingWire::transition),
     )
 
     private fun number(value: JSONObject, key: String): Double? = if (value.isNull(key)) null else value.getDouble(key)
@@ -260,15 +269,6 @@ internal object ShowWire {
             acrossSlides = it.optBoolean("acrossSlides"),
             hideWhenStopped = it.optBoolean("hideWhenStopped"),
             fullScreen = it.optBoolean("fullScreen"),
-        )
-    }
-
-    fun mediaEffects(answer: JSONObject) = answer.getJSONArray("effects").objects().map {
-        MediaEffect(
-            shape = it.getInt("shape"),
-            media = it.getString("class") == "media",
-            onClick = it.getString("start") == "onClick",
-            triggered = !it.isNull("trigger"),
         )
     }
 

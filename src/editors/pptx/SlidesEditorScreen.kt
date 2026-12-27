@@ -158,6 +158,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var goToOpen by rememberSaveable { mutableStateOf(false) }
     var problemsOpen by rememberSaveable { mutableStateOf(false) }
     var showOpen by rememberSaveable { mutableStateOf(false) }
+    var animationsOpen by rememberSaveable { mutableStateOf(false) }
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
@@ -204,7 +205,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
             }
         },
         notices = { Notices(vm, onProblems = { problemsOpen = true }) },
-        tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }) { next ->
+        tools = slideTools(vm, onSheet = { sheet = it }, onObjectSheet = { objectSheet = it }, onAnimations = { animationsOpen = true }) { next ->
             aboutSlide = vm.currentSlide
             slideSheet = next
         },
@@ -229,6 +230,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     }
 
     if (showOpen) ShowStartSheet(vm, onDismiss = { showOpen = false })
+    if (animationsOpen) AnimationSheet(vm, onDismiss = { animationsOpen = false })
     val size = vm.opened
     if (vm.show.running && size != null) {
         ShowOverlay(vm, size.width, size.height)
@@ -300,6 +302,7 @@ private fun slideTools(
     vm: SlidesEditorViewModel,
     onSheet: (PickSheet) -> Unit,
     onObjectSheet: (ObjectSheet) -> Unit,
+    onAnimations: () -> Unit,
     onSlideSheet: (SlideSheet) -> Unit,
 ): List<List<Tool>> {
     val style = vm.overlay.style
@@ -315,6 +318,7 @@ private fun slideTools(
         Tool(KernIcons.Layout, stringResource(R.string.slides_slide), { onSlideSheet(SlideSheet.ACTIONS) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Note, stringResource(R.string.slides_notes), { onSlideSheet(SlideSheet.NOTES) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Comment, stringResource(R.string.slides_comments), { onSlideSheet(SlideSheet.COMMENTS) }, enabled = vm.slides.isNotEmpty()),
+        Tool(KernIcons.Play, stringResource(R.string.slides_animations), onAnimations, enabled = vm.slides.isNotEmpty()),
     )
     val inserting = listOf(
         tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = vm.masterPage == null),

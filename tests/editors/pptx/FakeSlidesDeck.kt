@@ -434,6 +434,7 @@ internal class FakeSlidesDeck(
         for (edit in edits) {
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.Timing -> Unit
                 is SlideEdit.PutEquation -> apply(edit)
                 is SlideEdit.Design -> apply(edit.op)
                 is SlideEdit.Chart -> apply(edit.op)

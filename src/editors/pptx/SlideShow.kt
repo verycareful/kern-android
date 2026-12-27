@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 /** What the show draws: one slide at one moment. */
 data class ShowScene(val slide: Int, val content: SlideLayers, val frame: ShowFrame)
@@ -84,6 +85,10 @@ class SlideShow(
     var animating by mutableStateOf(false)
         private set
 
+    /** The transition playing over the arriving slide, if one is. */
+    var passing by mutableStateOf<Passing?>(null)
+        private set
+
     /** When the slide moves on by itself, by the clock of [now]; null when only the user moves it. */
     var advanceAt by mutableStateOf<Long?>(null)
         private set
@@ -100,6 +105,7 @@ class SlideShow(
     private var painter: SlidePainter? = null
     private var paintedDeck: SlidesDeck? = null
     private var nextJob = FIRST_JOB
+    private var morphing = false
 
     private val lock = Mutex()
     private var arrivedAt = 0L
@@ -228,20 +234,95 @@ class SlideShow(
         val restarted = arrived || next.move == ShowMove.Step
         val first = read(open, next, if (restarted) time else stepAt, time)
         paint(open, slide, content, first)
+        val across = if (arrived) passage(open, before, scene, next) else null
         val shown = now()
-        if (arrived) arrivedAt = shown
-        if (restarted) stepAt = shown
+        passing = across?.copy(startedAt = shown)
+        // The arriving slide's own clock starts when its transition is over.
+        val begins = shown + (across?.duration?.toLong() ?: 0L)
+        if (arrived) arrivedAt = begins
+        if (restarted) stepAt = begins
         for (fired in next.fired) {
             if (firedAt[fired.sequence]?.first != fired.clicks) firedAt[fired.sequence] = fired.clicks to shown
         }
         standing = next
         scene = ShowScene(slide, content, first)
         media.stand(open, slide, next.step)
-        animating = moving(next, shown)
+        animating = passing != null || moving(next, shown)
         advanceAt = next.advanceAfter?.let { after ->
             maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
         }
         pictures.keys.filter { it.slide != slide }.forEach(pictures::remove)
+    }
+
+    /** The transition into the slide the show has just stepped forward to, with its pictures; null when none plays. */
+    private suspend fun passage(open: SlidesDeck, before: ShowStanding?, left: ShowScene?, next: ShowStanding): Passing? {
+        val move = next.move as? ShowMove.Slide ?: return null
+        val transition = next.transition?.takeIf { it.plays && move.forward } ?: return null
+        val from = left?.slide ?: return null
+        val to = next.slide ?: return null
+        val size = open.opened
+        val width = (size.width * scale).roundToInt()
+        if (width <= 0) return null
+        val ratio = size.height / size.width
+        val paint = painterFor(open)
+        return try {
+            val first = nextJob++
+            val second = nextJob++
+            withContext(painting) {
+                val leaving = paint.still(from, before?.step, width, ratio, first)
+                if (transition.morph) {
+                    Passing(leaving, null, transition.duration, from to to, 0L)
+                } else {
+                    val arriving = paint.still(to, 0, width, ratio, second)
+                    Passing(leaving, arriving, transition.duration, null, 0L, open.transitionFrame(to, 0.0))
+                }
+            }
+        } catch (e: SlidesException) {
+            report(e)
+            null
+        }
+    }
+
+    /** The next moment of the transition; the slide shows itself once it is over. */
+    private fun pass(open: SlidesDeck, across: Passing) {
+        val ms = (now() - across.startedAt).toDouble().coerceAtLeast(0.0)
+        if (ms >= across.duration) {
+            passing = null
+            return
+        }
+        val morphs = across.morphs
+        if (morphs == null) {
+            passing = across.copy(frame = open.transitionFrame(scene?.slide ?: return, ms))
+            return
+        }
+        // A Morph is painted whole for each moment, one at a time.
+        if (morphing) return
+        morphing = true
+        val size = open.opened
+        val width = (size.width * scale).roundToInt()
+        scope.launch {
+            try {
+                lock.withLock {
+                    val job = nextJob++
+                    val picture = withContext(painting) {
+                        painterFor(open).morph(morphs.first, morphs.second, ms, width, size.height / size.width, job)
+                    }
+                    passing = passing?.takeIf { it.morphs == morphs }?.copy(morph = picture)
+                }
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                morphing = false
+            }
+        }
+    }
+
+    private fun painterFor(open: SlidesDeck): SlidePainter {
+        if (paintedDeck !== open) {
+            painter = SlidePainter(open)
+            paintedDeck = open
+        }
+        return painter!!
     }
 
     /** The frame of [standing] at [time], where the step began at [began]. */
@@ -271,6 +352,10 @@ class SlideShow(
         val shown = scene ?: return
         try {
             val time = now()
+            passing?.let {
+                pass(open, it)
+                return
+            }
             val frame = read(open, at, stepAt, time)
             scene = shown.copy(frame = frame)
             animating = moving(at, time)
@@ -318,11 +403,7 @@ class SlideShow(
     }
 
     private suspend fun paint(open: SlidesDeck, slide: Int, content: SlideLayers, frame: ShowFrame) {
-        if (paintedDeck !== open) {
-            painter = SlidePainter(open)
-            paintedDeck = open
-        }
-        val paint = painter ?: return
+        val paint = painterFor(open)
         for (want in wanted(slide, content, frame)) {
             val job = nextJob++
             try {
@@ -354,6 +435,7 @@ class SlideShow(
         strokes.clear()
         animating = false
         advanceAt = null
+        passing = null
         firedAt.clear()
         pictures.clear()
     }

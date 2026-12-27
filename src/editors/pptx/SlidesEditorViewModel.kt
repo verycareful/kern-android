@@ -11,6 +11,9 @@ import dev.kern.shared.spell.SpellSession
 import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.KernSettings
 import dev.kern.slidesbridge.InkPoint
+import dev.kern.slidesbridge.SlideEffect
+import dev.kern.slidesbridge.SlideTransition
+import dev.kern.slidesbridge.TimingOp
 import dev.kern.slidesbridge.DesignOp
 import dev.kern.slidesbridge.SlideWord
 import android.app.Application
@@ -322,6 +325,25 @@ class SlidesEditorViewModel(
         endEditing()
         objects.clear()
         show.start(from, custom, presenter)
+    }
+
+    fun effects(slide: Int): List<SlideEffect> = asked(emptyList()) { it.effects(slide) }
+
+    fun transition(slide: Int): SlideTransition? = asked(null) { it.transition(slide) }
+
+    fun shapeNames(slide: Int): Map<Int, String> = asked(emptyMap()) { open -> open.objects(slide).associate { it.shape to it.name } }
+
+    /** Changes the animations or transition of [slide], as one step of undo. */
+    fun changeTiming(slide: Int, op: TimingOp) {
+        change(listOf(SlideEdit.Timing(slide, op)))
+    }
+
+    /** What the engine answers, or [otherwise] with the reason said when it cannot. */
+    private fun <T> asked(otherwise: T, ask: (SlidesDeck) -> T): T = try {
+        deck?.let(ask) ?: otherwise
+    } catch (e: SlidesException) {
+        report(e)
+        otherwise
     }
 
     /** Puts the pen marks of a show on their slides as ink, in one step of undo. */
