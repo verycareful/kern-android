@@ -238,4 +238,27 @@ class SlideShowTest {
         // Five corners make three triangles, one of them flat and left out.
         assertEquals(2, pieceShapes(TransitionPiece(true, corners + corner(0f, 0.5f, -0.5f, 0.5f), 1f, 0f), picture, slide).size)
     }
+
+    @Test
+    fun a_picked_captions_file_goes_to_the_clip_named_after_the_file() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        val deck = FakeSlidesDeck(File(temp.root, "a.pptx"), listOf("One"))
+        val vm = SlidesEditorViewModel(app, { deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
+        fun idle() = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        fun waitFor(done: () -> Boolean) {
+            val deadline = System.currentTimeMillis() + 10_000
+            while (!done()) {
+                check(System.currentTimeMillis() < deadline) { "timed out" }
+                idle()
+                Thread.sleep(5)
+            }
+        }
+        vm.start(android.net.Uri.fromFile(temp.newFile("talk.pptx").apply { writeText("as it was") }).toString())
+        waitFor { vm.opened != null }
+        val track = "WEBVTT\n\n00:00.000 --> 00:01.000\nHello"
+        val file = temp.newFile("talk.en.vtt").apply { writeText(track) }
+        vm.addCaption(7, android.net.Uri.fromFile(file))
+        waitFor { deck.captionsAdded.isNotEmpty() }
+        assertEquals(listOf(Triple(7, track, "talk.en")), deck.captionsAdded.toList())
+    }
 }

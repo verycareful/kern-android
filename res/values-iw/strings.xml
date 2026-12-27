@@ -663,6 +663,13 @@
     <string name="slides_path_left">Path left</string>
     <string name="slides_path_down">Path down</string>
     <string name="slides_path_up">Path up</string>
+    <string name="slides_captions">Captions</string>
+    <string name="slides_captions_none">No captions.</string>
+    <string name="slides_captions_add">Add captions from a WebVTT file</string>
+    <string name="slides_captions_remove">Remove all captions</string>
+    <string name="slides_captions_failed">The captions file could not be read.</string>
+    <string name="slides_captions_off">Captions off</string>
+    <string name="slides_captions_on">Captions: %1$s</string>
     <string name="slides_differences_title">Differences from PowerPoint</string>
     <string name="slides_font_replaced">%1$s is replaced by %2$s</string>
     <string name="slides_problem_on_slide">Slide %1$d: %2$s</string>

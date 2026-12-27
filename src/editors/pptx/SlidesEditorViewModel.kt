@@ -11,6 +11,7 @@ import dev.kern.shared.spell.SpellSession
 import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.KernSettings
 import dev.kern.slidesbridge.InkPoint
+import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.SlideTransition
 import dev.kern.slidesbridge.TimingOp
@@ -884,6 +885,45 @@ class SlidesEditorViewModel(
                 report(e)
             } finally {
                 picture.file.delete()
+            }
+        }
+    }
+
+    /** The sound or video that is the one selected object, or null. */
+    fun selectedClip(): ShowClip? {
+        val shape = objects.selected.singleOrNull() ?: return null
+        val slide = slideId ?: return null
+        return asked(emptyList()) { it.clips(slide) }.firstOrNull { it.shape == shape }
+    }
+
+    /** Adds the file [source] to the clip of [shape] as a caption track named after the file. */
+    fun addCaption(shape: Int, source: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        endEditing()
+        viewModelScope.launch {
+            val (file, label) = withContext(io) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    val file = File(folder, "captions.vtt")
+                    val from = app.contentResolver.openInputStream(source)
+                        ?: throw UiTextIOException(uiText(R.string.slides_captions_failed))
+                    from.use { input -> file.outputStream().use { input.copyTo(it) } }
+                    file to DocumentIo.displayName(app, source).substringBeforeLast('.')
+                }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_captions_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                onChanges(open.addCaption(slide, shape, file.path, label))
+                readContent()
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                file.delete()
             }
         }
     }

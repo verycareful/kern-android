@@ -322,6 +322,13 @@ internal class FakeSlidesDeck(
     private val threads = mutableMapOf<Int, MutableList<SlideComment>>()
     private var nextComment = 1
 
+    val captionsAdded = mutableListOf<Triple<Int, String, String>>()
+
+    override fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes {
+        captionsAdded += Triple(shape, File(path).readText(), label)
+        return edit(emptyList(), null)
+    }
+
     override fun comments(slide: Int) = CommentThreads(classicComments, threads[slide].orEmpty().toList())
 
     private fun apply(slide: Int, op: CommentOp) {

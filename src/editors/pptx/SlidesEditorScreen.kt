@@ -927,8 +927,10 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
     val objects = vm.objects
     if (objects.selected.isEmpty()) return emptyList()
     val details = objects.details
+    val clip = remember(vm.slideId, objects.selected, vm.content) { vm.selectedClip() }
     fun tool(icon: ImageVector, label: String, sheet: ObjectSheet) = Tool(icon, label, { onSheet(sheet) }.takeIf { editable })
     return buildList {
+        if (clip != null) add(tool(KernIcons.Comment, stringResource(R.string.slides_captions), ObjectSheet.CAPTIONS))
         if (objects.single?.kind == "chart") add(tool(KernIcons.Chart, stringResource(R.string.slides_chart), ObjectSheet.CHART))
         if (objects.single?.kind == "diagram") add(tool(KernIcons.SmartArt, stringResource(R.string.slides_smartart), ObjectSheet.SMARTART))
         if (details?.table != null) add(tool(KernIcons.Table, stringResource(R.string.slides_table), ObjectSheet.TABLE))

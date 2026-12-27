@@ -35,6 +35,8 @@ class SlideShowMediaTest {
     private val players = ClipPlayers { clip, _, _, _ ->
         started += clip.shape
         object : ClipPlayer {
+            override val position = 0L
+
             override fun toggle() = Unit
 
             override fun show(surface: Surface?) = Unit
@@ -98,5 +100,35 @@ class SlideShowMediaTest {
         assertEquals(4, source.readAt(6, into, 2, 6))
         assertArrayEquals(byteArrayOf(0, 0, 6, 7, 8, 9, 0, 0), into)
         assertEquals(-1, source.readAt(10, into, 0, 1))
+    }
+
+    @Test
+    fun a_clips_caption_tracks_are_read_when_it_plays_and_cycle_to_off() {
+        val (show, deck) = open()
+        val one = deck.opened.slides.first().id
+        deck.showing.slideClips = listOf(clip(1, ClipStart.AUTOMATICALLY).copy(captions = listOf("English", "French")))
+        deck.showing.tracks = listOf("WEBVTT\n\n00:00.000 --> 00:02.000\nHello", "WEBVTT\n\n00:00.000 --> 00:02.000\nSalut")
+        deck.showing.answers += standing(ShowMove.Slide(null, one, true), one)
+        show.start(one)
+        val playing = show.media.captioned!!
+        assertEquals("Hello", cueAt(playing.tracks[show.media.track], 1000))
+        show.media.nextTrack(2)
+        assertEquals("Salut", cueAt(playing.tracks[show.media.track], 1000))
+        show.media.nextTrack(2)
+        assertEquals(-1, show.media.track)
+        show.media.nextTrack(2)
+        assertEquals(0, show.media.track)
+    }
+
+    @Test
+    fun webvtt_cues_are_read_without_their_tags_settings_and_notes() {
+        val file = "\uFEFFWEBVTT - talk\r\n\r\nNOTE not shown\r\n\r\nSTYLE\r\n::cue { color: red }\r\n\r\n" +
+            "intro\r\n00:01.500 --> 00:03.000 align:start\r\n<v Ann><i>Fish</i> &amp; chips\r\nplease\r\n\r\n" +
+            "01:00:00.000 --> 01:00:01.000\r\nLater"
+        val cues = parseWebVtt(file)
+        assertEquals(listOf(Cue(1500, 3000, "Fish & chips\nplease"), Cue(3_600_000, 3_601_000, "Later")), cues)
+        assertEquals(null, cueAt(cues, 1499))
+        assertEquals("Fish & chips\nplease", cueAt(cues, 1500))
+        assertEquals(null, cueAt(cues, 3000))
     }
 }

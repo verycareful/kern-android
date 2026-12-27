@@ -65,6 +65,14 @@ internal class FakeShow : ShowDeck {
         return Picture(1, 1, 0, 0, Backend(gpu = false))
     }
 
+    var tracks = emptyList<String>()
+
+    override fun caption(slide: Int, shape: Int, index: Int, into: ByteBuffer): Int {
+        val bytes = tracks[index].toByteArray()
+        into.put(bytes)
+        return bytes.size
+    }
+
     override fun customShows(slide: Int): List<CustomShow> = shows
 
     var slideClips = emptyList<ShowClip>()

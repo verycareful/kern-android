@@ -116,6 +116,8 @@ data class ShowClip(
     val acrossSlides: Boolean = false,
     val hideWhenStopped: Boolean = false,
     val fullScreen: Boolean = false,
+    /** The names of its caption tracks, in the file's order. */
+    val captions: List<String> = emptyList(),
 )
 
 /** The part of a deck the slide show uses. */
@@ -146,6 +148,9 @@ interface ShowDeck {
 
     /** Reads up to [length] bytes of [shape]'s clip from [from] into [into], and answers how many came. */
     fun mediaBytes(slide: Int, shape: Int, from: Long, length: Int, into: ByteBuffer): Int
+
+    /** Reads caption track [index] of [shape]'s clip, a WebVTT file, into [into], and answers its length. */
+    fun caption(slide: Int, shape: Int, index: Int, into: ByteBuffer): Int
 }
 
 /** The show's requests and answers as JSON. */
@@ -269,6 +274,7 @@ internal object ShowWire {
             acrossSlides = it.optBoolean("acrossSlides"),
             hideWhenStopped = it.optBoolean("hideWhenStopped"),
             fullScreen = it.optBoolean("fullScreen"),
+            captions = it.optJSONArray("captions")?.objects().orEmpty().map { track -> track.optString("label") },
         )
     }
 

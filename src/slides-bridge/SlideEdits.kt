@@ -149,6 +149,9 @@ sealed interface ObjectOp {
 
     data class InsertTextBox(val at: Box) : ObjectOp
 
+    /** Takes every caption track off the clip of [shape]. */
+    data class RemoveCaptions(val shape: Int) : ObjectOp
+
     data class InsertChart(val kind: String, val stacking: ChartStacking, val at: Box) : ObjectOp
 
     /** One stroke in slide points, each point with its pen pressure where the pen reports one. */

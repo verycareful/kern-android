@@ -109,4 +109,8 @@ object KernkraftSlides {
     @JvmStatic external fun nativeStill(request: String, buffer: ByteBuffer): String
 
     @JvmStatic external fun nativeMorphPicture(request: String, buffer: ByteBuffer): String
+
+    @JvmStatic external fun nativeAddCaption(request: String): String
+
+    @JvmStatic external fun nativeCaption(request: String, buffer: ByteBuffer): String
 }

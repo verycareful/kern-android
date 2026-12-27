@@ -6,6 +6,9 @@ package dev.kern.slidesbridge
 import dev.kern.editors.pptx.SlideShow
 import java.io.File
 import java.nio.ByteBuffer
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
@@ -89,6 +92,65 @@ class SlideShowEngineTest {
             assertTrue(moving.isNotEmpty())
             assertTrue(deck.clips(two).isEmpty())
             deck.show(ShowOp.Stop)
+        }
+    }
+
+    /** [deck]'s file again with a video on its first slide, written the way a presentation holds one. */
+    private fun withClip(deck: File): File {
+        val parts = LinkedHashMap<String, ByteArray>()
+        ZipFile(deck).use { zip -> zip.entries().asSequence().forEach { parts[it.name] = zip.getInputStream(it).readBytes() } }
+        fun change(name: String, before: String, added: String) {
+            val text = parts.getValue(name).decodeToString()
+            assertTrue(before in text)
+            parts[name] = text.replaceFirst(before, added + before).toByteArray()
+        }
+        change(
+            "ppt/slides/slide1.xml",
+            "</p:spTree>",
+            """<p:pic><p:nvPicPr><p:cNvPr id="90" name="clip"/><p:cNvPicPr/><p:nvPr><a:videoFile r:link="rId90"/><p:extLst>""" +
+                """<p:ext uri="{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}"><p14:media r:embed="rId91" """ +
+                """xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main"/></p:ext></p:extLst></p:nvPr></p:nvPicPr>""" +
+                """<p:blipFill><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/>""" +
+                """<a:ext cx="914400" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>""",
+        )
+        val relations = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+        change(
+            "ppt/slides/_rels/slide1.xml.rels",
+            "</Relationships>",
+            """<Relationship Id="rId90" Type="$relations/video" Target="../media/media1.mp4"/>""" +
+                """<Relationship Id="rId91" Type="http://schemas.microsoft.com/office/2007/relationships/media" """ +
+                """Target="../media/media1.mp4"/>""",
+        )
+        change("[Content_Types].xml", "</Types>", """<Default Extension="mp4" ContentType="video/mp4"/>""")
+        parts["ppt/media/media1.mp4"] = byteArrayOf(0, 0, 0, 24)
+        val made = File(temp.root, "clip.pptx")
+        ZipOutputStream(made.outputStream()).use { zip ->
+            for ((name, bytes) in parts) {
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(bytes)
+            }
+        }
+        return made
+    }
+
+    @Test
+    fun captions_are_added_read_back_and_taken_off() {
+        fresh().close()
+        KernkraftDeck.open(withClip(File(temp.root, "new.pptx")).path, "dd/MM/yyyy").use { deck ->
+            val slide = deck.opened.slides.first().id
+            val clip = deck.clips(slide).single()
+            assertTrue(clip.captions.isEmpty())
+            val track = "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+            val file = temp.newFile("talk.vtt").apply { writeText(track) }
+            deck.addCaption(slide, clip.shape, file.path, "English")
+            assertEquals(listOf("English"), deck.clips(slide).single().captions)
+            val into = ByteBuffer.allocateDirect(1024)
+            val read = ByteArray(deck.caption(slide, clip.shape, 0, into))
+            into.position(0)
+            into.get(read)
+            assertEquals(track, read.decodeToString())
+            deck.edit(listOf(SlideEdit.Objects(slide, ObjectOp.RemoveCaptions(clip.shape))))
+            assertTrue(deck.clips(slide).single().captions.isEmpty())
         }
     }
 }

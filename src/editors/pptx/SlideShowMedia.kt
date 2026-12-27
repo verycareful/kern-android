@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -26,6 +27,9 @@ interface ClipPlayer {
     /** Plays a paused clip and pauses a playing one. */
     fun toggle()
 
+    /** Milliseconds into the clip's file. */
+    val position: Long
+
     /** Where a video's frames go; null while nothing shows them. */
     fun show(surface: Surface?)
 
@@ -38,6 +42,7 @@ fun interface ClipPlayers {
 }
 
 private const val TICK_MS = 100L
+private const val MOST_CAPTION_BYTES = 2 shl 20
 
 /** A clip played by the system, trimmed, faded and looped as the slide says. */
 private class SystemClipPlayer(
@@ -114,6 +119,8 @@ private class SystemClipPlayer(
         if (wanted) resume() else player.pause()
     }
 
+    override val position: Long get() = if (ready && !released) player.currentPosition.toLong() else 0L
+
     override fun show(surface: Surface?) {
         if (!released) player.setSurface(surface)
     }
@@ -157,7 +164,7 @@ internal class DeckMediaSource(private val deck: SlidesDeck, private val slide: 
 }
 
 /** A clip with a player: where it stands and whether its picture is up. */
-class PlayingClip(val slide: Int, val clip: ShowClip, val player: ClipPlayer) {
+class PlayingClip(val slide: Int, val clip: ShowClip, val player: ClipPlayer, val tracks: List<List<Cue>> = emptyList()) {
     var stopped by mutableStateOf(false)
 }
 
@@ -227,8 +234,33 @@ class ShowMedia(private val players: ClipPlayers, private val report: (SlidesExc
             onStopped = { holder?.stopped = true },
             onUnplayable = { notice = MediaNotice(clip.name, clip.contentType) },
         )
-        holder = PlayingClip(at, clip, player)
+        holder = PlayingClip(at, clip, player, tracks(deck, at, clip))
         playing[clip.shape] = holder
+    }
+
+    /** Which of a clip's caption tracks shows; -1 for none. */
+    var track by mutableIntStateOf(0)
+        private set
+
+    /** The clip on screen that has captions, if one plays. */
+    val captioned: PlayingClip? get() = playing.values.firstOrNull { it.tracks.isNotEmpty() && !it.stopped }
+
+    /** The next of [count] tracks, then none, then the first again. */
+    fun nextTrack(count: Int) {
+        track = if (track + 1 >= count) -1 else track + 1
+    }
+
+    private fun tracks(deck: SlidesDeck, at: Int, clip: ShowClip): List<List<Cue>> = try {
+        List(clip.captions.size) { index ->
+            val into = ByteBuffer.allocateDirect(MOST_CAPTION_BYTES)
+            val bytes = ByteArray(deck.caption(at, clip.shape, index, into))
+            into.position(0)
+            into.get(bytes)
+            parseWebVtt(bytes.decodeToString())
+        }
+    } catch (e: SlidesException) {
+        report(e)
+        emptyList()
     }
 
     private fun drop(shape: Int) {

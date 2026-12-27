@@ -4,6 +4,15 @@
 package dev.kern.editors.pptx
 
 import androidx.compose.foundation.Canvas
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
 import dev.kern.slidesbridge.LayerOrigin
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.platform.LocalDensity
@@ -41,6 +50,7 @@ internal const val SHOW_INK_COLOUR = "FF0000"
 /** The pen's width in slide points, on screen and in the ink that is kept. */
 internal const val SHOW_PEN_WIDTH = 3f
 private const val LASER_RADIUS_DP = 6
+private const val CAPTION_TICK_MS = 100L
 
 /** What the audience sees: the slide with its marks, a blank page, or the black end. */
 @Composable
@@ -63,7 +73,10 @@ internal fun ShowSurface(show: SlideShow, width: Float, height: Float, modifier:
                 drawMarks(show, scene.slide, placing)
             }
         }
-        if (show.standing?.blank == null && scene != null && !show.ended) ShowVideos(show, scene, width, height)
+        if (show.standing?.blank == null && scene != null && !show.ended) {
+            ShowVideos(show, scene, width, height)
+            ShowCaptions(show.media, Modifier.align(Alignment.BottomCenter))
+        }
     }
 }
 
@@ -121,6 +134,37 @@ private fun ShowVideos(show: SlideShow, scene: ShowScene, width: Float, height: 
                     },
                 )
             }
+        }
+    }
+}
+
+/** The words of the playing clip's captions, and the button that picks the track or turns them off. */
+@Composable
+private fun ShowCaptions(media: ShowMedia, modifier: Modifier) {
+    val playing = media.captioned ?: return
+    var words by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(playing, media.track) {
+        while (true) {
+            words = playing.tracks.getOrNull(media.track)?.let { cueAt(it, playing.player.position) }
+            delay(CAPTION_TICK_MS)
+        }
+    }
+    Column(modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        words?.let {
+            Text(
+                it,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.background(Color(0xCC000000)).padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+        }
+        TextButton(onClick = { media.nextTrack(playing.tracks.size) }, modifier = Modifier.align(Alignment.End)) {
+            val name = playing.clip.captions.getOrNull(media.track)
+            Text(
+                if (name == null) stringResource(R.string.slides_captions_off) else stringResource(R.string.slides_captions_on, name),
+                color = Color.White,
+                modifier = Modifier.background(Color(0x99000000)).padding(horizontal = 6.dp),
+            )
         }
     }
 }

@@ -277,6 +277,7 @@ class HardcodedStringsTest {
          * read literal by literal; a file that gains a label or a sentence for the screen must leave this list.
          */
         val FILE_ALLOWED: Map<String, String> = mapOf(
+            "src/editors/pptx/WebVtt.kt" to "the WebVTT format: its timing line, blank lines and character references",
             "src/i18n/Languages.kt" to "the language registry: names of languages in their own languages and script codes, which are never translated",
             "src/editors/pdf/TextEditModel.kt" to "the engine's refusal ids and the patterns of its messages",
             "src/pdf-bridge/KernkraftSession.kt" to "engine identifiers (annotation kinds, error ids) and one programmer error",

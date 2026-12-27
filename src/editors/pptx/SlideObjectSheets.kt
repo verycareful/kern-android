@@ -70,7 +70,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -203,6 +203,7 @@ internal fun ObjectSheets(
         ObjectSheet.SMARTART_CHANGE -> DiagramGallerySheet(vm, close) { vm.diagrams.apply(DiagramOp.SetLayout(it)) }
         ObjectSheet.SMARTART_FROM_TEXT -> DiagramGallerySheet(vm, close) { vm.endEditing(); vm.diagrams.apply(DiagramOp.FromText(it)) }
         ObjectSheet.CHART -> ChartSheet(vm, close, onSheet)
+        ObjectSheet.CAPTIONS -> CaptionSheet(vm, close)
         ObjectSheet.CHART_INSERT -> ChartKindSheet(INSERT_KINDS, close) { kind, stacking -> vm.endEditing(); vm.objects.insertChart(kind, stacking) }
         ObjectSheet.CHART_KIND -> ChartKindSheet(CHANGE_KINDS, close) { kind, stacking -> vm.charts.apply(ChartOp.SetKind(kind, stacking)) }
         ObjectSheet.CHART_DATA -> ChartDataSheet(vm, close)

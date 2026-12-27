@@ -389,6 +389,9 @@ interface SlidesDeck : Closeable, ShowDeck {
     /** Puts the picture in the file at [path] on the slide, its box [at]. */
     fun insertPicture(slide: Int, path: String, at: Box): Changes
 
+    /** Adds the WebVTT file at [path] to [shape]'s clip as a caption track named [label]. */
+    fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes
+
     fun comments(slide: Int): CommentThreads
 
     fun diagramGallery(): DiagramGallery

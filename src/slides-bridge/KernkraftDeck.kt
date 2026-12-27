@@ -224,6 +224,16 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.changes(call(KernkraftSlides::nativeInsertPicture, request))
     }
 
+    override fun addCaption(slide: Int, shape: Int, path: String, label: String): Changes {
+        val request = request().putId("slide", slide).put("shape", shape).put("path", path).put("label", label)
+        return SlidesWire.changes(call(KernkraftSlides::nativeAddCaption, request))
+    }
+
+    override fun caption(slide: Int, shape: Int, index: Int, into: ByteBuffer): Int {
+        val request = request().putId("slide", slide).put("shape", shape).put("index", index)
+        return SlidesWire.answer(KernkraftSlides.nativeCaption(request.toString(), into)).getInt("length")
+    }
+
     override fun comments(slide: Int): CommentThreads =
         SlidesWire.comments(call(KernkraftSlides::nativeComments, request().putId("slide", slide)))
 
@@ -936,6 +946,7 @@ internal object SlidesWire {
             is ObjectOp.InsertShape ->
                 tagged("insertShape").put("geometry", JSONObject().put("preset", op.preset)).put("at", box(op.at))
             is ObjectOp.InsertTextBox -> tagged("insertTextBox").put("at", box(op.at))
+            is ObjectOp.RemoveCaptions -> tagged("setMedia").put("shape", op.shape).put("change", JSONObject().put("removeCaptions", true))
             is ObjectOp.AddStroke -> tagged("addStroke")
                 .put("points", JSONArray().also { all ->
                     op.points.forEach { p -> all.put(point(p.x, p.y).also { one -> p.pressure?.let { one.put(it.toDouble()) } }) }
