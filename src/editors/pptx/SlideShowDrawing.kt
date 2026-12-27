@@ -47,6 +47,7 @@ internal fun DrawScope.drawShowSlide(
     placing: Placing,
     width: Float,
     height: Float,
+    modelFrames: Map<Long, LayerPicture> = emptyMap(),
 ) {
     drawRect(Color.White, placing.origin, Size(width * placing.scale, height * placing.scale))
     val paint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -59,12 +60,13 @@ internal fun DrawScope.drawShowSlide(
     }) {
         for (layer in listOfNotNull(scene.content.background) + scene.content.layers) {
             val pieces = scene.frame.layers[layer.id]
+            val model = modelFrames[layer.id]
             if (pieces == null) {
-                val picture = pictures[ShowPictureKey(scene.slide, layer.id, null)] ?: continue
+                val picture = model ?: pictures[ShowPictureKey(scene.slide, layer.id, null)] ?: continue
                 withTransform({ place(layer, null) }) { drawPicture(picture, paint) }
             } else {
                 for (piece in pieces) {
-                    val picture = pictures[ShowPictureKey(scene.slide, layer.id, piece.part)] ?: continue
+                    val picture = model ?: pictures[ShowPictureKey(scene.slide, layer.id, piece.part)] ?: continue
                     drawPiece(piece, picture, paint)
                 }
             }

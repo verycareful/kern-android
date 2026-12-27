@@ -69,7 +69,7 @@ internal fun ShowSurface(show: SlideShow, width: Float, height: Float, modifier:
             }
             show.standing?.blank == null && scene != null -> Canvas(Modifier.fillMaxSize()) {
                 val placing = showPlacing(size, width, height)
-                drawShowSlide(scene, show.pictures, placing, width, height)
+                drawShowSlide(scene, show.pictures, placing, width, height, show.modelFrames)
                 drawMarks(show, scene.slide, placing)
             }
         }

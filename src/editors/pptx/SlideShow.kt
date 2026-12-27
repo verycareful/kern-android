@@ -13,6 +13,7 @@ import dev.kern.slidesbridge.CustomShow
 import dev.kern.slidesbridge.FiredAt
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
 import dev.kern.slidesbridge.ShowOp
@@ -99,6 +100,13 @@ class SlideShow(
     val ended: Boolean get() = standing?.let { it.slide == null } == true
 
     val pictures = mutableStateMapOf<ShowPictureKey, LayerPicture>()
+
+    /** The frames of the shown slide's animated models, by layer, which stand in for their pictures. */
+    val modelFrames = mutableStateMapOf<Long, LayerPicture>()
+
+    /** The models of the shown slide that carry an animation, each with its length in milliseconds. */
+    private var models = emptyList<Pair<LayerInfo, Double>>()
+    private var framing = false
 
     /** Pixels to the slide point on the screen the show is drawn on. */
     private var scale = 0f
@@ -221,6 +229,16 @@ class SlideShow(
         val before = standing
         val arrived = next.move is ShowMove.Slide || scene?.slide != slide
         val content = if (arrived) withContext(painting) { open.slide(slide) } else scene?.content ?: return
+        val animated = if (arrived) {
+            try {
+                withContext(painting) { animatedModels(open, slide, content) }
+            } catch (e: SlidesException) {
+                report(e)
+                emptyList()
+            }
+        } else {
+            models
+        }
         if (next.move == ShowMove.Step || arrived) firedAt.clear()
         // Going back shows the slide or the step as it ended, without playing it again.
         settled = when {
@@ -245,9 +263,14 @@ class SlideShow(
             if (firedAt[fired.sequence]?.first != fired.clicks) firedAt[fired.sequence] = fired.clicks to shown
         }
         standing = next
+        // Layer ids repeat from slide to slide, so the frames go as their slide does.
+        if (arrived) {
+            modelFrames.clear()
+            models = animated
+        }
         scene = ShowScene(slide, content, first)
         media.stand(open, slide, next.step)
-        animating = passing != null || moving(next, shown)
+        animating = passing != null || moving(next, shown) || models.isNotEmpty()
         advanceAt = next.advanceAfter?.let { after ->
             maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
         }
@@ -358,13 +381,47 @@ class SlideShow(
             }
             val frame = read(open, at, stepAt, time)
             scene = shown.copy(frame = frame)
-            animating = moving(at, time)
+            animating = moving(at, time) || models.isNotEmpty()
+            if (at.blank == null) play(open, shown.slide, time)
             if (wanted(shown.slide, shown.content, frame).isNotEmpty()) {
                 scope.launch { lock.withLock { paint(open, shown.slide, shown.content, frame) } }
             }
         } catch (e: SlidesException) {
             animating = false
             report(e)
+        }
+    }
+
+    private fun animatedModels(open: SlidesDeck, slide: Int, content: SlideLayers): List<Pair<LayerInfo, Double>> =
+        content.layers.filter { it.kind == MODEL_KIND && it.origin == LayerOrigin.SLIDE }.mapNotNull { layer ->
+            open.modelInfo(slide, layer.shape).animations.firstOrNull()?.ms?.takeIf { it > 0 }?.let { layer to it }
+        }
+
+    /**
+     * Paints where each animated model is at [time]: its first animation, over and over from when the slide arrived.
+     * One round of frames is painted at a time, so a slow model drops frames instead of falling behind.
+     */
+    private fun play(open: SlidesDeck, slide: Int, time: Long) {
+        if (framing || models.isEmpty()) return
+        framing = true
+        val round = models
+        val since = (time - arrivedAt).coerceAtLeast(0L).toDouble()
+        val paint = painterFor(open)
+        scope.launch {
+            try {
+                for ((layer, length) in round) {
+                    val look = ModelLook(animation = 0, ms = since % length)
+                    val job = nextJob++
+                    val frame = withContext(painting) { paint.model(slide, layer, look, job) }
+                    if (round !== models) return@launch
+                    modelFrames[layer.id] = frame
+                }
+            } catch (e: SlidesException) {
+                models = emptyList()
+                report(e)
+            } finally {
+                framing = false
+            }
         }
     }
 
@@ -438,6 +495,8 @@ class SlideShow(
         passing = null
         firedAt.clear()
         pictures.clear()
+        models = emptyList()
+        modelFrames.clear()
     }
 
     private companion object {

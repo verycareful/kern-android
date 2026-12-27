@@ -5,6 +5,7 @@ package dev.kern.editors.pptx
 
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.ModelAnimation
 import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
 import dev.kern.slidesbridge.ShowOp
@@ -56,6 +57,53 @@ class SlideShowTest {
     }
 
     private fun arriving(slide: Int, forward: Boolean = true) = ShowMove.Slide(null, slide, forward)
+
+    @Test
+    fun a_model_with_an_animation_plays_it_over_and_over_from_the_slides_arrival() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        val shape = deck.insertModel(slide, temp.newFile("walk.glb").path, Box(100f, 100f, 200f, 200f)).shapes.single()
+        deck.modelAnimations = listOf(ModelAnimation("walk", 400.0), ModelAnimation("wave", 900.0))
+        deck.answer(arriving(slide))
+        time = 1000
+        show.start(slide)
+        assertTrue(show.animating)
+        time = 1300
+        show.tick()
+        time = 1500
+        show.tick()
+        assertEquals(listOf(300.0, 100.0), deck.looks.map { it.ms })
+        assertTrue(deck.looks.all { it.moving && it.animation == 0 })
+        assertEquals(setOf(100L + shape), show.modelFrames.keys)
+        assertTrue(show.animating)
+    }
+
+    @Test
+    fun a_models_frames_go_with_its_slide() {
+        val (show, deck) = open()
+        val (first, second) = deck.opened.slides.map { it.id }
+        deck.insertModel(first, temp.newFile("walk.glb").path, Box(100f, 100f, 200f, 200f))
+        deck.modelAnimations = listOf(ModelAnimation("walk", 400.0))
+        deck.answer(arriving(first))
+        show.start(first)
+        show.tick()
+        assertTrue(show.modelFrames.isNotEmpty())
+        deck.answer(arriving(second), second)
+        show.next()
+        assertTrue(show.modelFrames.isEmpty())
+        assertFalse(show.animating)
+    }
+
+    @Test
+    fun a_model_without_an_animation_stands_still() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        deck.insertModel(slide, temp.newFile("cube.glb").path, Box(100f, 100f, 200f, 200f))
+        deck.answer(arriving(slide))
+        show.start(slide)
+        assertFalse(show.animating)
+        assertTrue(deck.looks.isEmpty())
+    }
 
     @Test
     fun animations_run_until_their_duration_and_then_rest() {
