@@ -171,6 +171,9 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.changes(call(KernkraftSlides::nativeInsertPicture, request))
     }
 
+    override fun comments(slide: Int): CommentThreads =
+        SlidesWire.comments(call(KernkraftSlides::nativeComments, request().put("slide", slide)))
+
     override fun layouts(): List<Layout> = SlidesWire.layouts(call(KernkraftSlides::nativeLayouts, request()))
 
     override fun close() {
@@ -397,6 +400,7 @@ internal object SlidesWire {
             canUndo = !answer.isNull("undo"),
             canRedo = !answer.isNull("redo"),
             shapes = answer.optJSONArray("shapes")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
+            comments = answer.optJSONArray("comments")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
             size = if (answer.isNull("width")) null else answer.getDouble("width").toFloat() to answer.getDouble("height").toFloat(),
         )
     }
@@ -510,6 +514,30 @@ internal object SlidesWire {
     fun guides(answer: JSONObject): List<Guide> =
         answer.getJSONArray("guides").objects().map { Guide(it.getBoolean("vertical"), it.getDouble("at").toFloat()) }
 
+    fun comments(answer: JSONObject) = CommentThreads(
+        classic = answer.getString("kind") == "classic",
+        comments = answer.getJSONArray("comments").objects().map { comment ->
+            SlideComment(
+                id = comment.getString("id"),
+                author = comment.getString("author"),
+                created = comment.getString("created"),
+                text = comment.getString("text"),
+                resolved = comment.getBoolean("resolved"),
+                replies = comment.getJSONArray("replies").objects().map {
+                    CommentReply(it.getString("id"), it.getString("author"), it.getString("created"), it.getString("text"))
+                },
+            )
+        },
+    )
+
+    private fun commentOp(op: CommentOp): JSONObject = when (op) {
+        is CommentOp.Add -> tagged("add").put("author", op.author).put("text", op.text)
+        is CommentOp.Reply -> tagged("reply").put("comment", op.comment).put("author", op.author).put("text", op.text)
+        is CommentOp.Edit -> tagged("edit").put("comment", op.comment).put("text", op.text)
+        is CommentOp.Delete -> tagged("delete").put("comment", op.comment)
+        is CommentOp.Resolve -> tagged("resolve").put("comment", op.comment).put("resolved", op.resolved)
+    }
+
     fun layouts(answer: JSONObject): List<Layout> = answer.getJSONArray("layouts").objects().map {
         Layout(it.getString("id"), it.getString("name"), it.getString("kind"))
     }
@@ -528,6 +556,7 @@ internal object SlidesWire {
     private fun tagged(type: String) = JSONObject().put("type", type)
 
     fun edit(edit: SlideEdit): JSONObject = when (edit) {
+        is SlideEdit.Comment -> tagged("comment").put("slide", edit.slide).put("op", commentOp(edit.op))
         is SlideEdit.Objects -> tagged("object").put("slide", edit.slide).put("op", objectOp(edit.op))
         is SlideEdit.Slides -> tagged("slides").put("op", slideOp(edit.op))
         is SlideEdit.Paste -> tagged("paste").put("slide", edit.slide).also { out ->

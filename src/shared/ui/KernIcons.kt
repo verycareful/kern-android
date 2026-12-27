@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.ModeComment
 import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
@@ -160,6 +161,8 @@ object KernIcons {
     val Pen = Icons.Outlined.Edit
     val Highlight = Icons.Outlined.BorderColor
     val Note = Icons.Outlined.StickyNote2
+    val Comment = Icons.Outlined.ModeComment
+    val Rename = Icons.Outlined.Edit
     val Merge = Icons.Outlined.CallMerge
     val Split = Icons.Outlined.CallSplit
     val Close = Icons.Outlined.Close

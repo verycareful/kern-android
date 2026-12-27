@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.collectLatest
 import dev.kern.shared.spell.Misspelt
 import dev.kern.shared.spell.SpellSession
 import dev.kern.shared.spell.Spelling
+import dev.kern.shared.settings.KernSettings
 import dev.kern.slidesbridge.SlideWord
 import android.app.Application
 import android.content.ClipData
@@ -178,6 +179,15 @@ class SlidesEditorViewModel(
         override fun change(edits: List<SlideEdit>, name: String?) = this@SlidesEditorViewModel.change(edits, name)
         override fun report(e: SlidesException) = this@SlidesEditorViewModel.report(e)
     })
+
+    /** The comments of the shown slide and the one being written. */
+    val review = SlideReview(
+        KernSettings.create(app),
+        { deck },
+        { slideId },
+        { edits -> change(edits) != null },
+        ::report,
+    )
 
     /** Find and replace over every slide. */
     val finder = SlideFind(
@@ -811,6 +821,7 @@ class SlidesEditorViewModel(
     private fun onChanges(changes: Changes) {
         val before = slides.map { it.id }
         dirty = changes.modified || restored || session?.unwritten == true
+        if (changes.comments.isNotEmpty()) review.changed()
         keepSoon()
         canUndo = changes.canUndo
         canRedo = changes.canRedo

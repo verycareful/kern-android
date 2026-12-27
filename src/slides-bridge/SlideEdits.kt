@@ -239,7 +239,21 @@ sealed interface LinkChoice {
 }
 
 /** One change to a deck; a list of them made together is one step of undo. */
+sealed interface CommentOp {
+    data class Add(val author: String, val text: String) : CommentOp
+
+    data class Reply(val comment: String, val author: String, val text: String) : CommentOp
+
+    data class Edit(val comment: String, val text: String) : CommentOp
+
+    data class Delete(val comment: String) : CommentOp
+
+    data class Resolve(val comment: String, val resolved: Boolean) : CommentOp
+}
+
 sealed interface SlideEdit {
+    data class Comment(val slide: Int, val op: CommentOp) : SlideEdit
+
     data class Objects(val slide: Int, val op: ObjectOp) : SlideEdit
 
     data class Slides(val op: SlideOp) : SlideEdit

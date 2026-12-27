@@ -266,6 +266,7 @@ private fun slideTools(
     val slideTools = listOf(
         Tool(KernIcons.Layout, stringResource(R.string.slides_slide), { onSlideSheet(SlideSheet.ACTIONS) }, enabled = vm.slides.isNotEmpty()),
         Tool(KernIcons.Note, stringResource(R.string.slides_notes), { onSlideSheet(SlideSheet.NOTES) }, enabled = vm.slides.isNotEmpty()),
+        Tool(KernIcons.Comment, stringResource(R.string.slides_comments), { onSlideSheet(SlideSheet.COMMENTS) }, enabled = vm.slides.isNotEmpty()),
     )
     val inserting = listOf(
         tool(KernIcons.Plus, stringResource(R.string.ppt_add_slide), { onSlideSheet(SlideSheet.ADD) }, enabled = true),

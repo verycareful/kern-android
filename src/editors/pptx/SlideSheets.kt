@@ -46,7 +46,7 @@ import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.NewFill
 
 /** The sheets about slides. */
-enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES }
+enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES, COMMENTS }
 
 /** The slide sizes PowerPoint offers: widescreen and standard, in points. */
 internal val SLIDE_SIZES = listOf(R.string.slides_widescreen to (960f to 540f), R.string.slides_standard to (720f to 540f))
@@ -63,6 +63,7 @@ internal fun SlideSheets(vm: SlidesEditorViewModel, sheet: SlideSheet?, about: I
         SlideSheet.BACKGROUND -> BackgroundSheet(vm, about, close)
         SlideSheet.SIZE -> SizeChoiceSheet(vm, close)
         SlideSheet.NOTES -> NotesSheet(vm, close)
+        SlideSheet.COMMENTS -> CommentsSheet(vm, close)
         null -> Unit
     }
 }

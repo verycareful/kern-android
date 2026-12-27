@@ -3,6 +3,10 @@
 
 package dev.kern.editors.pptx
 
+import dev.kern.slidesbridge.CommentOp
+import dev.kern.slidesbridge.CommentReply
+import dev.kern.slidesbridge.CommentThreads
+import dev.kern.slidesbridge.SlideComment
 import dev.kern.slidesbridge.SlideWord
 import dev.kern.slidesbridge.Align
 import dev.kern.slidesbridge.Backend
@@ -61,6 +65,8 @@ internal const val LINE_HEIGHT = 20f
  * A deck in memory, standing in for the engine: each slide holds one text shape, edited as the engine edits it, with
  * characters set [CHAR_WIDTH] apart. Saving writes the slides' text to [file].
  */
+private const val CREATED = "2026-03-04T12:00:00"
+
 internal class FakeSlidesDeck(
     private val file: File,
     texts: List<String> = listOf("Hello world"),
@@ -292,6 +298,33 @@ internal class FakeSlidesDeck(
         return changes(target, position(body, body.joinToString("\n").length))
     }
 
+    var classicComments = false
+    private val threads = mutableMapOf<Int, MutableList<SlideComment>>()
+    private var nextComment = 1
+
+    override fun comments(slide: Int) = CommentThreads(classicComments, threads[slide].orEmpty().toList())
+
+    private fun apply(slide: Int, op: CommentOp) {
+        val list = threads.getOrPut(slide) { mutableListOf() }
+        fun replies(change: (List<CommentReply>) -> List<CommentReply>) =
+            list.replaceAll { it.copy(replies = change(it.replies)) }
+        when (op) {
+            is CommentOp.Add -> list += SlideComment("c${nextComment++}", op.author, CREATED, op.text, false, emptyList())
+            is CommentOp.Reply -> list.replaceAll {
+                if (it.id != op.comment) it else it.copy(replies = it.replies + CommentReply("c${nextComment++}", op.author, CREATED, op.text))
+            }
+            is CommentOp.Edit -> {
+                list.replaceAll { if (it.id == op.comment) it.copy(text = op.text) else it }
+                replies { all -> all.map { if (it.id == op.comment) it.copy(text = op.text) else it } }
+            }
+            is CommentOp.Delete -> {
+                list.removeAll { it.id == op.comment }
+                replies { all -> all.filter { it.id != op.comment } }
+            }
+            is CommentOp.Resolve -> list.replaceAll { if (it.id == op.comment) it.copy(resolved = op.resolved) else it }
+        }
+    }
+
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
@@ -318,6 +351,7 @@ internal class FakeSlidesDeck(
         for (edit in edits) {
             when (edit) {
                 is SlideEdit.Objects -> made = apply(edit.slide, edit.op)
+                is SlideEdit.Comment -> apply(edit.slide, edit.op)
                 is SlideEdit.Slides -> structure = apply(edit.op) || structure
                 is SlideEdit.ReplaceText -> replace(edit.target, edit.from, edit.to, edit.text, false)
                 is SlideEdit.Paste -> {
@@ -338,6 +372,7 @@ internal class FakeSlidesDeck(
             canUndo = true,
             canRedo = false,
             shapes = made,
+            comments = edits.filterIsInstance<SlideEdit.Comment>().map { it.slide },
         )
     }
 

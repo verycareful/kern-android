@@ -179,6 +179,8 @@ data class Changes(
     val shapes: List<Int> = emptyList(),
     /** The slide size where the change gave a new one. */
     val size: Pair<Float, Float>? = null,
+    /** The slides whose comments are to be read again. */
+    val comments: List<Int> = emptyList(),
 )
 
 data class Composed(val from: Position, val to: Position, val changes: Changes)
@@ -231,6 +233,21 @@ sealed interface Movement {
 }
 
 /** A painted picture in the caller's buffer: its size, and where it goes in pixels of the slide at the asked scale. */
+/** A reply to a comment; [created] is UTC, written without a zone mark. */
+data class CommentReply(val id: String, val author: String, val created: String, val text: String)
+
+data class SlideComment(
+    val id: String,
+    val author: String,
+    val created: String,
+    val text: String,
+    val resolved: Boolean,
+    val replies: List<CommentReply>,
+)
+
+/** The comments of a slide. A [classic] deck cannot mark a comment resolved. */
+data class CommentThreads(val classic: Boolean, val comments: List<SlideComment>)
+
 data class Picture(val width: Int, val height: Int, val left: Int, val top: Int, val backend: Backend)
 
 /** [asks] holds the questions (`removesSignature`, `dropsMacros`) the user must agree to before anything is written. */
@@ -316,6 +333,8 @@ interface SlidesDeck : Closeable {
 
     /** Puts the picture in the file at [path] on the slide, its box [at]. */
     fun insertPicture(slide: Int, path: String, at: Box): Changes
+
+    fun comments(slide: Int): CommentThreads
 
     fun layouts(): List<Layout>
 

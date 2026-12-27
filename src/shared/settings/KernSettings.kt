@@ -45,6 +45,11 @@ class KernSettings(private val prefs: SharedPreferences) {
     var scanDownloads by mutableStateOf(prefs.getBoolean(KEY_SCAN_DOWNLOADS, true))
         private set
 
+    /** The name written on comments; empty until it is asked for. */
+    var commentAuthor by mutableStateOf(prefs.getString(KEY_COMMENT_AUTHOR, null).orEmpty())
+        private set
+
+    fun updateCommentAuthor(value: String) { commentAuthor = value; edit { putString(KEY_COMMENT_AUTHOR, value) } }
     fun updateThemeMode(value: ThemeMode) { themeMode = value; edit { putString(KEY_THEME, value.name) } }
     fun updateAccent(value: AccentColor) { accent = value; edit { putString(KEY_ACCENT, value.name) } }
     fun updateDensity(value: Density) { density = value; edit { putString(KEY_DENSITY, value.name) } }
@@ -62,6 +67,7 @@ class KernSettings(private val prefs: SharedPreferences) {
 
     companion object {
         private const val PREFS_NAME = "kern_settings"
+        private const val KEY_COMMENT_AUTHOR = "comment_author"
         private const val KEY_THEME = "theme_mode"
         private const val KEY_ACCENT = "accent"
         private const val KEY_DENSITY = "density"

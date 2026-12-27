@@ -76,6 +76,8 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeInsertPicture(request: String): String
 
+    @JvmStatic external fun nativeComments(request: String): String
+
     @JvmStatic external fun nativeLayouts(request: String): String
 
     @JvmStatic external fun nativeThemes(request: String): String

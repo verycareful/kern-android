@@ -917,4 +917,18 @@
     <string name="slides_recover_discard">Discard</string>
     <string name="slides_recovery_failed">Unsaved changes could not be kept in case Kern is stopped. Save to keep them.</string>
     <string name="slides_theme">Theme</string>
+    <string name="slides_comments">Comments</string>
+    <string name="slides_no_comments">No comments on this slide</string>
+    <string name="slides_comment_by">%1$s, %2$s</string>
+    <string name="slides_comment_resolved_by">%1$s, %2$s, resolved</string>
+    <string name="slides_comment_reply">Reply</string>
+    <string name="slides_comment_resolve">Resolve</string>
+    <string name="slides_comment_reopen">Reopen</string>
+    <string name="slides_comment_edit">Edit</string>
+    <string name="slides_comment_delete">Delete</string>
+    <string name="slides_comment_name">Your name for comments</string>
+    <string name="slides_comment_new">New comment</string>
+    <string name="slides_comment_reply_to">Reply to %1$s</string>
+    <string name="slides_comment_keep">Add to slide</string>
+    <string name="slides_comment_change_name">Commenting as %1$s. Change name</string>
 </resources>
