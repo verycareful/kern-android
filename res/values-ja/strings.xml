@@ -1043,7 +1043,7 @@
     <string name="slides_chart">グラフ</string>
     <string name="slides_chart_side_by_side">集合</string>
     <string name="slides_chart_stacked">縦積み</string>
-    <string name="slides_chart_percent">100% 積み上げ</string>
+    <string name="slides_chart_percent">割合の積み上げ</string>
     <string name="slides_chart_data">グラフのデータ</string>
     <string name="slides_chart_kind">種類を変更</string>
     <string name="slides_chart_style">スタイル番号</string>
