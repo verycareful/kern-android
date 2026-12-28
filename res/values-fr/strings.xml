@@ -1089,7 +1089,7 @@
     <string name="slides_chart">Graphique</string>
     <string name="slides_chart_side_by_side">Côte à côte</string>
     <string name="slides_chart_stacked">Empilé</string>
-    <string name="slides_chart_percent">Empilé à 100 %</string>
+    <string name="slides_chart_percent">Empilé en pourcentage</string>
     <string name="slides_chart_data">Données du graphique</string>
     <string name="slides_chart_kind">Changer de type</string>
     <string name="slides_chart_style">Numéro de style</string>
