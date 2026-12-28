@@ -168,6 +168,31 @@ class SlidesExportTest {
     }
 
     @Test
+    fun cancelling_between_two_pictures_stops_the_export() {
+        val vm = opened()
+        val out = temp.newFolder("out")
+        val folder = Folder(out)
+        val cancelling = object : ExportFolder by folder {
+            override fun create(name: String, mimeType: String) = folder.create(name, mimeType).also { vm.cancelExport() }
+        }
+        vm.pendingExport = ExportChoice.Pictures(listOf(256, 257, 258), PictureKind.PNG, 1280)
+        vm.exportInto(cancelling)
+        idle()
+        assertEquals(1, contents(out).size)
+        assertFalse(vm.exporting)
+        assertNull(vm.message)
+    }
+
+    @Test
+    fun pictures_of_no_slide_are_said_not_asked_a_place_for() {
+        val vm = opened()
+        vm.pendingExport = ExportChoice.Pictures(emptyList(), PictureKind.PNG, 1280)
+        vm.exportInto(Folder(temp.newFolder("out")))
+        idle()
+        assertEquals(app.getString(R.string.slides_export_nothing), vm.message!!.asString(app))
+    }
+
+    @Test
     fun the_print_copy_is_deleted_after() {
         val vm = opened()
         val before = workingFiles()

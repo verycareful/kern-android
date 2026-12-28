@@ -30,6 +30,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
+/** What a file in the old format starts with, for the fake engine. */
+private const val OLD_CONTENT = "OLD"
+
 /** A presentation read from an old `.ppt` file: it is saved as a new file, and the old one is never written. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -56,7 +59,7 @@ class SlidesOldFileTest {
     private fun model() = SlidesEditorViewModel(
         app,
         { file, _ ->
-            val old = file.extension == "ppt"
+            val old = file.extension == "ppt" || file.readText().startsWith(OLD_CONTENT)
             FakeSlidesDeck(file, file.readText().split('\u000C'), converted = old, notCarried = if (old) notCarried else emptyList())
                 .also {
                     it.asks = asks
@@ -131,6 +134,19 @@ class SlidesOldFileTest {
         assertTrue(save(vm).first)
         assertEquals("Hello world?!", new.readText())
         unchanged()
+    }
+
+    @Test
+    fun an_old_file_under_a_new_name_is_saved_as_a_new_file_too() {
+        // The engine knows an old file by what it holds, whatever it is called.
+        val misnamed = temp.newFile("misnamed.pptx").apply { writeText("$OLD_CONTENT deck") }
+        val vm = model().opened(misnamed)
+        assertTrue(vm.converted)
+        val new = temp.newFile("new.pptx")
+        assertTrue(saveAs(vm, new).first)
+        assertEquals("$OLD_CONTENT deck", new.readText())
+        assertFalse(vm.converted)
+        assertEquals("$OLD_CONTENT deck", misnamed.readText())
     }
 
     @Test

@@ -94,6 +94,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.R
 import dev.kern.i18n.asString
+import dev.kern.i18n.uiText
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.deckMimeType
 import dev.kern.shared.io.DocumentIo
@@ -188,6 +189,11 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     }
     fun pickPlace(choice: ExportChoice) {
         vm.pendingExport = choice
+        if (choice is ExportChoice.Pictures && choice.slides.isEmpty()) {
+            // No place is asked for where there is nothing to put in it.
+            vm.message = uiText(R.string.slides_export_nothing)
+            return
+        }
         val base = vm.fileName.substringBeforeLast('.')
         when {
             choice is ExportChoice.Pdf -> exportPdf.launch("$base.pdf")
@@ -366,8 +372,10 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
 @Composable
 private fun outItems(vm: SlidesEditorViewModel, onSheet: (OutSheet) -> Unit): List<SheetItem> {
     if (vm.slides.isEmpty()) return emptyList()
+    // One export at a time: the row is greyed while one is written.
+    val export = { onSheet(OutSheet.EXPORT) }.takeUnless { vm.exporting }
     return listOf(
-        SheetItem(KernIcons.Export, stringResource(R.string.slides_export), { onSheet(OutSheet.EXPORT) }),
+        SheetItem(KernIcons.Export, stringResource(R.string.slides_export), export),
         SheetItem(KernIcons.Print, stringResource(R.string.slides_print), { onSheet(OutSheet.PRINT) }),
     )
 }

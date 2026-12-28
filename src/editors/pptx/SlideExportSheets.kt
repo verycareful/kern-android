@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -53,12 +54,12 @@ private fun localPaper(): Paper = if (Locale.getDefault().country in LETTER_COUN
 internal fun ExportSheet(vm: SlidesEditorViewModel, onChosen: (ExportChoice) -> Unit, onDismiss: () -> Unit) {
     var format by rememberSaveable { mutableStateOf(ExportFormat.PDF) }
     var layout by rememberSaveable { mutableStateOf(PrintLayout.SLIDES) }
-    var perPage by rememberSaveable { mutableStateOf(PdfOptions().perPage) }
+    var perPage by rememberSaveable { mutableIntStateOf(PdfOptions().perPage) }
     var paper by rememberSaveable { mutableStateOf(localPaper()) }
     var hidden by rememberSaveable { mutableStateOf(false) }
     var frames by rememberSaveable { mutableStateOf(false) }
     var grey by rememberSaveable { mutableStateOf(false) }
-    var width by rememberSaveable { mutableStateOf(PICTURE_WIDTHS[1]) }
+    var width by rememberSaveable { mutableIntStateOf(PICTURE_WIDTHS[1]) }
     // Empty names every slide, which suits a PDF; a picture starts as the slide shown.
     var range by rememberSaveable { mutableStateOf("") }
     val indices = slideIndices(range, vm.slides.size)
@@ -72,10 +73,10 @@ internal fun ExportSheet(vm: SlidesEditorViewModel, onChosen: (ExportChoice) -> 
         )
         formats.forEach { (value, label) ->
             OptionRow(stringResource(label), selected = format == value) {
-                if (value != ExportFormat.PDF && format == ExportFormat.PDF && range.isEmpty()) {
-                    range = (vm.currentSlide + 1).toString()
-                }
-                if (value == ExportFormat.PDF && format != ExportFormat.PDF) range = ""
+                // The range follows the format only while the user has not typed one of their own.
+                val shown = (vm.currentSlide + 1).toString()
+                if (value != ExportFormat.PDF && range.isEmpty()) range = shown
+                if (value == ExportFormat.PDF && range == shown) range = ""
                 format = value
             }
         }
@@ -124,7 +125,7 @@ internal fun ExportSheet(vm: SlidesEditorViewModel, onChosen: (ExportChoice) -> 
 @Composable
 internal fun PrintSheet(vm: SlidesEditorViewModel, onPrint: (PdfOptions) -> Unit, onDismiss: () -> Unit) {
     var layout by rememberSaveable { mutableStateOf(PrintLayout.SLIDES) }
-    var perPage by rememberSaveable { mutableStateOf(PdfOptions().perPage) }
+    var perPage by rememberSaveable { mutableIntStateOf(PdfOptions().perPage) }
     var hidden by rememberSaveable { mutableStateOf(false) }
     var frames by rememberSaveable { mutableStateOf(false) }
     var grey by rememberSaveable { mutableStateOf(false) }

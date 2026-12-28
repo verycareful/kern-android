@@ -222,6 +222,10 @@ class SlidesEditorViewModel(
         private set
     private var exportJob = 0L
 
+    /** Set by [cancelExport], which may come between two pictures, when the engine has no job to stop. */
+    @Volatile
+    private var exportCancelled = false
+
     /** Writes the pending PDF, or the pending single picture, to [target]. */
     fun export(target: Uri) {
         val choice = pendingExport ?: return
@@ -246,6 +250,10 @@ class SlidesEditorViewModel(
     fun exportInto(folder: ExportFolder) {
         val choice = pendingExport as? ExportChoice.Pictures ?: return
         pendingExport = null
+        if (choice.slides.isEmpty()) {
+            message = uiText(R.string.slides_export_nothing)
+            return
+        }
         val digits = slides.size.toString().length
         val base = fileName.substringBeforeLast('.')
         val names = choice.slides.map { id ->
@@ -260,6 +268,7 @@ class SlidesEditorViewModel(
             val write = {
                 runExport { open, copy, job ->
                     names.forEach { (slide, name) ->
+                        if (exportCancelled) throw SlidesException(EngineNames.CANCELLED, "")
                         val to = there[name.lowercase()] ?: folder.create(name, choice.kind.mimeType)
                         deliver(copy, choice.kind.extension, to) { open.exportPicture(slide, it.path, choice.width, job) }
                     }
@@ -293,9 +302,10 @@ class SlidesEditorViewModel(
         val open = deck ?: return
         val copy = session ?: return
         if (exporting) return
-        perform { finishComposing() }
+        if (!perform { finishComposing() } && editor != null) return
         val job = nextJob++
         exportJob = job
+        exportCancelled = false
         exporting = true
         message = null
         saving++
@@ -318,6 +328,7 @@ class SlidesEditorViewModel(
     }
 
     fun cancelExport() {
+        exportCancelled = true
         deck?.cancel(exportJob)
     }
 
@@ -1068,6 +1079,12 @@ class SlidesEditorViewModel(
         }
     }
 
+    /** Removes the changes kept for [document] after any copy of them being written has ended. */
+    private fun dropRecovery(document: Uri) {
+        keeping?.cancel()
+        viewModelScope.launch(NonCancellable) { keepLock.withLock { withContext(io) { recovery.drop(document) } } }
+    }
+
     /** The user left and gave the changes up. */
     fun discardChanges() {
         discarded = true
@@ -1796,11 +1813,12 @@ class SlidesEditorViewModel(
         val app = getApplication<Application>()
         val from = uri ?: return
         val file = copy.copyFile(newExtension)
-        val own = File(copy.folder, "deck.$newExtension")
+        // Never the working copy of the old file, which the engine refuses to write whatever it is called.
+        val own = File(copy.folder, "new.$newExtension")
         var name = fileName
         val adopted = { ok: Boolean, reason: UiText? ->
             if (ok) {
-                recovery.drop(from)
+                dropRecovery(from)
                 uri = target
                 fileUri = target
                 fileName = name

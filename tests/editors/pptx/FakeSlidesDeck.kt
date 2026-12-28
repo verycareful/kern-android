@@ -110,6 +110,9 @@ internal class FakeSlidesDeck(
     /** The deck's own file, which a save as moves. */
     private var file = opened
 
+    /** The file a converted deck was read from, which the engine refuses to write. */
+    private val original = opened.takeIf { converted }
+
     private val bodies = texts.map { it.split('\n') }.toMutableList()
     private val ids = texts.indices.map { 256 + it }.toMutableList()
     private val hidden = mutableSetOf<Int>()
@@ -499,6 +502,7 @@ internal class FakeSlidesDeck(
         val held = if (path?.endsWith(".pptm") == true) listOf("dropsMacros") else emptyList()
         val missing = asks - accepted.toSet() - held.toSet()
         if (missing.isNotEmpty()) return SaveOutcome(false, missing)
+        if (path != null && File(path) == original) throw SlidesException("Unsupported", "the old presentation is never written")
         (path?.let(::File) ?: file).writeText(bodies.joinToString("\u000C") { it.joinToString("\n") })
         if (path != null && !copy) file = File(path)
         return SaveOutcome(true, emptyList())
