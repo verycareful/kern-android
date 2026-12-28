@@ -46,6 +46,31 @@ Kern Android works with common document types:
 - Plain text - `.txt`, `.rst`, `.org`
 - Code - source and config files (`.kt`, `.rs`, `.py`, `.json`, `.toml` and many more), coloured by their language, with syntax errors underlined and listed above the text for about 20 common languages and for JSON, TOML, YAML and XML
 
+## Presentations, books and spelling
+
+Presentations are drawn and edited by Kern's own engine, with no other office software involved:
+
+- text, shapes, pictures, tables, charts, SmartArt, equations, ink, comments, masters, themes, headers and footers
+- 3-D effects and 3-D models (`.glb`)
+- a slide show with animations, transitions including Morph, sound, video, captions, a pen and laser, and a presenter view for a second screen
+- macros, which run only after you have seen the code and what it asks for, and can be undone in one step
+
+EPUB books can be read and edited, with their pictures, tables, styles and chapters, and new PowerPoint, PDF, EPUB, Word, Excel and text files can be created. Spelling is checked in every editor against built-in British and American English dictionaries, or a Hunspell dictionary you pick.
+
+Where Kern differs from PowerPoint, or does less:
+
+- Kern does not have Microsoft's fonts. Calibri, Cambria, Arial, Times New Roman and Courier New are drawn with typefaces of the same widths, and a presentation that uses another font the phone lacks may break its lines differently. Kern says which fonts it replaced.
+- Rehearsed timings cannot be recorded, and sound or video cannot be inserted or have their playback settings changed.
+- In the show, colour and style changes of emphasis animations are not drawn.
+- ActiveX buttons, labels and text boxes show as pictures and do not respond.
+- Macros cannot run programs, open files or reach outside the presentation.
+
+## Accessibility
+
+With a screen reader such as TalkBack, a slide is read object by object in reading order, by each object's description and text, and an object can be selected while editing. The slide show says each slide as it arrives, and offers next, previous and end as actions. Books are read as text, and can be walked heading by heading. Editor bars stay on screen while a screen reader, Switch Access or a hardware keyboard is in use.
+
+Charts, SmartArt and pictures are read by their descriptions, so one without a description is heard only by its name. The show reads all of a slide's text, including text an animation has yet to bring in.
+
 ## Languages
 
 Kern Android's interface comes in 130 languages, English included, and many of them can also be picked in regional variants. Choose one in Settings > Language; on Android 13 and later the system's per app language screen offers the same list.
@@ -104,7 +129,7 @@ No network permissions. Ever.
 kern-android/
 ├── src/
 │   ├── browser/          # File browser + "Open with" intent handling
-│   ├── editors/          # One module per format (csv, excel, word, pdf, pptx)
+│   ├── editors/          # One module per format (csv, epub, excel, markdown, pdf, pptx, text, word)
 │   ├── i18n/             # Language registry, app language, text helpers
 │   ├── pdf-bridge/       # Native PDF bridge (JNI/NDK)
 │   ├── settings/         # Settings, language screen, notices
