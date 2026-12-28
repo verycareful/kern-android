@@ -13,7 +13,7 @@
     <string name="editor_save">儲存</string>
     <string name="editor_saved">已儲存</string>
     <string name="editor_save_failed">儲存失敗</string>
-    <string name="editor_read_only">此檔案為只讀。請使用“另存為”儲存副本。</string>
+    <string name="editor_read_only">此檔案為只讀。請使用「另存為」儲存副本。</string>
     <string name="editor_save_as">另存為</string>
     <string name="editor_save_as_hint">使用新名稱或位置，保留原檔案</string>
     <string name="file_options">檔案選項</string>
@@ -764,8 +764,8 @@
     <string name="slides_view_oblique_bottom_left">左下斜視</string>
     <string name="slides_view_oblique_bottom">下斜視</string>
     <string name="slides_view_oblique_bottom_right">右下斜視</string>
-    <string name="slides_changed_outside">開啟後此檔案被其他應用更改，因此未覆蓋。請使用“另存為”保留您的更改。</string>
-    <string name="slides_write_differs">寫回的檔案與寫入內容不一致。您的更改已保留；請使用“另存為”。</string>
+    <string name="slides_changed_outside">開啟後此檔案被其他應用更改，因此未覆蓋。請使用「另存為」保留您的更改。</string>
+    <string name="slides_write_differs">寫回的檔案與寫入內容不一致。您的更改已保留；請使用「另存為」。</string>
     <string name="slides_folder_failed">無法建立簡報的工作副本。</string>
     <string name="text_mode_edit">編輯</string>
     <string name="text_mode_preview">預覽</string>
