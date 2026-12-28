@@ -30,7 +30,7 @@ body:
         - PDF
         - Word (.docx)
         - Excel (.xlsx)
-        - PowerPoint (.pptx)
+        - PowerPoint (.pptx, .ppt and the other presentation kinds)
         - CSV
         - EPUB
         - Markdown

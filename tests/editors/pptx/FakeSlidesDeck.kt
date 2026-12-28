@@ -97,7 +97,7 @@ internal const val LAYOUT_PAGE = 100_001
 private const val CREATED = "2026-03-04T12:00:00"
 
 internal class FakeSlidesDeck(
-    private val file: File,
+    opened: File,
     texts: List<String> = listOf("Hello world"),
     val showing: FakeShow = FakeShow(),
     /** Puts a picture, [PICTURE_SHAPE], on every slide. */
@@ -106,6 +106,9 @@ internal class FakeSlidesDeck(
     private val converted: Boolean = false,
     private val notCarried: List<Problem> = emptyList(),
 ) : SlidesDeck, ShowDeck by showing {
+    /** The deck's own file, which a save as moves. */
+    private var file = opened
+
     private val bodies = texts.map { it.split('\n') }.toMutableList()
     private val ids = texts.indices.map { 256 + it }.toMutableList()
     private val hidden = mutableSetOf<Int>()
@@ -471,9 +474,12 @@ internal class FakeSlidesDeck(
     }
 
     override fun save(path: String?, copy: Boolean, replace: Boolean, accepted: List<String>): SaveOutcome {
-        val missing = asks - accepted.toSet()
+        // A macro-enabled file holds the macros, so the engine does not ask about them.
+        val held = if (path?.endsWith(".pptm") == true) listOf("dropsMacros") else emptyList()
+        val missing = asks - accepted.toSet() - held.toSet()
         if (missing.isNotEmpty()) return SaveOutcome(false, missing)
         (path?.let(::File) ?: file).writeText(bodies.joinToString("\u000C") { it.joinToString("\n") })
+        if (path != null && !copy) file = File(path)
         return SaveOutcome(true, emptyList())
     }
 

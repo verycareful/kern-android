@@ -76,12 +76,24 @@ internal fun startEngine(context: Context) = synchronized(EngineStart) {
     }
 }
 
-/** A deck's extensions; anything else is saved as a presentation. */
-private val DECK_EXTENSIONS = setOf("pptx", "pptm", "ppsx", "ppsm", "potx", "potm")
+internal const val PPTX_EXTENSION = "pptx"
+internal const val PPTM_EXTENSION = "pptm"
+
+/** The kinds of deck the engine writes. */
+private val DECK_EXTENSIONS = setOf(PPTX_EXTENSION, PPTM_EXTENSION, "ppsx", "ppsm", "potx", "potm")
+
+/** The old binary kinds, which the engine reads and never writes. */
+private val OLD_DECK_EXTENSIONS = setOf("ppt", "pps", "pot")
 
 /** The name of the working copy of the deck called [name], which keeps its kind. */
-internal fun deckFileName(name: String): String =
-    "deck." + (name.substringAfterLast('.', "").lowercase().takeIf { it in DECK_EXTENSIONS } ?: "pptx")
+internal fun deckFileName(name: String): String {
+    val extension = name.substringAfterLast('.', "").lowercase()
+    val kept = extension.takeIf { it in DECK_EXTENSIONS || it in OLD_DECK_EXTENSIONS }
+    return "deck." + (kept ?: PPTX_EXTENSION)
+}
+
+/** The extension of a deck the engine writes for a working copy of kind [extension]. */
+internal fun deckExtension(extension: String): String = extension.takeIf { it in DECK_EXTENSIONS } ?: PPTX_EXTENSION
 
 /** What the slide editor says of its working copy. */
 internal val DECK_WORDS =

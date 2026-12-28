@@ -39,7 +39,7 @@ Kern Android works with common document types:
 
 - Spreadsheets - `.xlsx`, `.csv`
 - Documents - `.docx`
-- Presentations - `.pptx`
+- Presentations - `.pptx`, `.pptm`, `.ppsx`, `.ppsm`, `.potx`, `.potm`; the older `.ppt`, `.pps` and `.pot` open and are saved as a new `.pptx`, never over the original
 - PDF - `.pdf`
 - EPUB - `.epub`
 - Markdown - `.md`, `.markdown` (and `.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdx`), with a rendered preview

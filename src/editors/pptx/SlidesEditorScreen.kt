@@ -92,6 +92,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kern.R
 import dev.kern.i18n.asString
 import dev.kern.shared.DocumentFormat
+import dev.kern.shared.deckMimeType
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
@@ -120,6 +121,7 @@ import dev.kern.slidesbridge.LinkChoice
 import dev.kern.slidesbridge.ListChoice
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.Position
+import dev.kern.slidesbridge.Problem
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.Target
@@ -127,8 +129,6 @@ import dev.kern.slidesbridge.TextBoxChange
 import dev.kern.slidesbridge.Toggle
 import kotlin.math.min
 import kotlin.math.roundToInt
-
-private const val PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
 internal const val SLIDE_CANVAS_TAG = "slideCanvas"
 
@@ -192,7 +192,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     val count = vm.slides.size
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.ppt_default_title) },
-        file = DocumentIo.fromRouteArgument(filePath),
+        file = vm.fileUri,
         dirty = vm.dirty,
         loading = vm.loading,
         error = vm.error,
@@ -202,8 +202,10 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         onDiscard = vm::discardChanges,
         sheetItems = passwordItems(vm) { passwordAction = it },
         picked = vm.spell.picked?.takeIf { vm.editor != null }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
-        exportMimeType = PPTX_MIME,
-        exportFileName = vm.fileName.ifBlank { "export.pptx" },
+        exportMimeType = deckMimeType(vm.saveName),
+        exportFileName = vm.saveName.ifBlank { "export.pptx" },
+        fileMimeType = deckMimeType(vm.fileName),
+        saveAsNew = vm.converted,
         onExportToUri = vm::exportTo,
         actions = {
             if (vm.slides.isNotEmpty()) {
@@ -427,6 +429,10 @@ private fun Notices(vm: SlidesEditorViewModel, onProblems: () -> Unit) {
     }
     vm.message?.let { line(it.asString(), stringResource(R.string.common_ok)) { vm.message = null } }
     if (vm.readOnly) line(stringResource(R.string.slides_read_only))
+    if (vm.converted) line(stringResource(R.string.slides_old_file))
+    if (vm.notCarried.isNotEmpty()) {
+        line(stringResource(R.string.slides_not_carried_count, vm.notCarried.size), stringResource(R.string.slides_show), onProblems)
+    }
     vm.backend?.takeUnless { it.gpu }?.let { backend ->
         val again = backend.reason == EngineNames.AFTER_CRASH
         line(
@@ -468,17 +474,28 @@ private fun ProblemSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(vertical = 6.dp),
                 )
             }
-            itemsIndexed(problems) { _, problem ->
-                val number = problem.slide?.let { id -> vm.slides.indexOfFirst { it.id == id } }?.takeIf { it >= 0 }
-                val what = if (number == null) {
-                    problem.what
-                } else {
-                    stringResource(R.string.slides_problem_on_slide, number + 1, problem.what)
+            itemsIndexed(problems) { _, problem -> ProblemLine(vm, problem) }
+            if (vm.notCarried.isNotEmpty()) {
+                item {
+                    Text(
+                        stringResource(R.string.slides_not_carried),
+                        style = KernType.meta,
+                        color = colors.textMid,
+                        modifier = Modifier.padding(top = 10.dp),
+                    )
                 }
-                Text(what, style = KernType.body, color = colors.text, modifier = Modifier.padding(vertical = 6.dp))
+                itemsIndexed(vm.notCarried) { _, lost -> ProblemLine(vm, lost) }
             }
         }
     }
+}
+
+/** One thing Kern does not draw or carry, with the number of its slide where it is on one. */
+@Composable
+private fun ProblemLine(vm: SlidesEditorViewModel, problem: Problem) {
+    val number = problem.slide?.let { id -> vm.slides.indexOfFirst { it.id == id } }?.takeIf { it >= 0 }
+    val what = if (number == null) problem.what else stringResource(R.string.slides_problem_on_slide, number + 1, problem.what)
+    Text(what, style = KernType.body, color = KernTheme.colors.text, modifier = Modifier.padding(vertical = 6.dp))
 }
 
 @Composable

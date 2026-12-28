@@ -80,7 +80,8 @@ class FileActions(val save: () -> Unit, val openSheet: () -> Unit)
 
 /**
  * The saving, Save As and sharing of an open file, with the sheet behind its name and the
- * dialog that says why a save failed. Messages show on [snackbar].
+ * dialog that says why a save failed. Messages show on [snackbar]. A file that is never
+ * written ([saveAsNew]) is saved by Save As, so Save opens it.
  */
 @Composable
 fun rememberFileActions(
@@ -93,6 +94,9 @@ fun rememberFileActions(
     onSave: (onResult: (Boolean, UiText?) -> Unit) -> Unit,
     onExportToUri: (Uri, onResult: (Boolean, UiText?) -> Unit) -> Unit,
     more: List<SheetItem> = emptyList(),
+    saveAsNew: Boolean = false,
+    /** The type of the file as it is, which a share names; Save As may write another. */
+    fileMimeType: String = exportMimeType,
 ): FileActions {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -118,7 +122,7 @@ fun rememberFileActions(
             uri = file,
             dirty = dirty,
             onSaveAs = { saveAs.launch(exportFileName) },
-            onShare = { if (!shareFile(context, it, exportMimeType)) scope.launch { snackbar.showSnackbar(shareFailedText) } },
+            onShare = { if (!shareFile(context, it, fileMimeType)) scope.launch { snackbar.showSnackbar(shareFailedText) } },
             onDismiss = { sheetOpen = false },
             more = more,
         )
@@ -139,7 +143,13 @@ fun rememberFileActions(
     }
 
     return FileActions(
-        save = { onSave { ok, message -> report(ok, message, R.string.editor_read_only) } },
+        save = {
+            if (saveAsNew) {
+                saveAs.launch(exportFileName)
+            } else {
+                onSave { ok, message -> report(ok, message, R.string.editor_read_only) }
+            }
+        },
         openSheet = { sheetOpen = true },
     )
 }

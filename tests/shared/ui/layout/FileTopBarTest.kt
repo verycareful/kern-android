@@ -8,6 +8,12 @@ import android.net.Uri
 import android.os.Environment
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.SnackbarHostState
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.core.app.ActivityOptionsCompat
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -43,6 +49,8 @@ class FileTopBarTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private var dirty by mutableStateOf(false)
+    private var saveAsNew = false
+    private val asked = mutableListOf<String>()
     private var saves = 0
     private var saveFails = false
     private lateinit var file: File
@@ -60,8 +68,20 @@ class FileTopBarTest {
     /** Presses through the node's own action: under Robolectric a touch does not reach a sheet's window. */
     private fun SemanticsNodeInteraction.press() = performSemanticsAction(SemanticsActions.OnClick)
 
+    /** Stands in for the system's file picker, noting the name it was asked to offer. */
+    private val picker = object : ActivityResultRegistry() {
+        override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+            asked += input as String
+        }
+    }
+
     private fun show() {
         compose.setContent {
+            CompositionLocalProvider(
+                LocalActivityResultRegistryOwner provides object : ActivityResultRegistryOwner {
+                    override val activityResultRegistry = picker
+                },
+            ) {
             KernTheme {
                 val actions = rememberFileActions(
                     snackbar = SnackbarHostState(),
@@ -72,8 +92,13 @@ class FileTopBarTest {
                     exportFileName = file.name,
                     onSave = { done -> saves++; done(!saveFails, null as UiText?) },
                     onExportToUri = { _, _ -> },
+                    saveAsNew = saveAsNew,
                 )
-                FileTopBar(file.name, dirty, Color.Red, onBack = {}, onName = actions.openSheet, onSave = actions.save)
+                FileTopBar(
+                    file.name, dirty, Color.Red, onBack = {}, onName = actions.openSheet, onSave = actions.save,
+                    canSave = dirty || saveAsNew,
+                )
+            }
             }
         }
     }
@@ -88,6 +113,16 @@ class FileTopBarTest {
         compose.onNodeWithContentDescription("Save").assertIsEnabled().press()
         compose.waitForIdle()
         assertEquals(1, saves)
+    }
+
+    @Test
+    fun a_file_that_is_never_written_saves_as_a_new_one_even_unchanged() {
+        saveAsNew = true
+        show()
+        compose.onNodeWithContentDescription("Save").assertIsEnabled().press()
+        compose.waitForIdle()
+        assertEquals(listOf(file.name), asked)
+        assertEquals(0, saves)
     }
 
     @Test

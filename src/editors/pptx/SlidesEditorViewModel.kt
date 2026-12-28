@@ -40,6 +40,7 @@ import dev.kern.i18n.uiReasonOrNull
 import dev.kern.i18n.uiText
 import dev.kern.shared.io.ContentDocumentTarget
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.io.FileStamp
 import dev.kern.shared.io.WorkingCopy
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.slidesbridge.Align
@@ -59,6 +60,7 @@ import dev.kern.slidesbridge.NewFill
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
+import dev.kern.slidesbridge.Problem
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SlideEdit
@@ -89,6 +91,9 @@ private val TYPING_KINDS = setOf("shape", "table", "group")
 private const val DETAIL_FROM = 1.05
 
 private const val THUMBNAIL_WIDTH = 320
+
+/** The question the engine asks before writing a deck with macros to a kind that cannot hold them. */
+private const val DROPS_MACROS = "dropsMacros"
 
 /** How much of the slide, each way, the box a new model is fitted into takes. */
 private const val MODEL_SHARE = 0.6f
@@ -180,6 +185,25 @@ class SlidesEditorViewModel(
 
     var passwordQuestion by mutableStateOf<PasswordQuestion?>(null)
         private set
+
+    /** The deck was read from an old `.ppt`, `.pps` or `.pot` file, and has not been saved as a new one. */
+    var converted by mutableStateOf(false)
+        private set
+
+    /** What the old presentation held that the deck does not. */
+    var notCarried by mutableStateOf<List<Problem>>(emptyList())
+        private set
+
+    /** The file the deck is saved to; null before it is opened. */
+    var fileUri by mutableStateOf<Uri?>(null)
+        private set
+
+    /** The name offered for Save As; an old presentation is offered under a new extension. */
+    val saveName: String
+        get() = if (converted) "${fileName.substringBeforeLast('.')}.$newExtension" else fileName
+
+    /** The extension a converted deck is saved with: `pptm` where it holds macros, which `pptx` cannot. */
+    private var newExtension = PPTX_EXTENSION
 
     /** Whether the deck is saved protected with a password. */
     var protected by mutableStateOf(false)
@@ -519,6 +543,7 @@ class SlidesEditorViewModel(
             return
         }
         uri = decoded
+        fileUri = decoded
         viewModelScope.launch {
             val (name, kept) = withContext(io) {
                 runCatching { DocumentIo.displayName(ctx, decoded) }.getOrDefault("") to recovery.find(decoded)
@@ -569,12 +594,21 @@ class SlidesEditorViewModel(
         }
         viewModelScope.launch {
             // Not cancelled part way, so a deck opened as the screen is left is still closed.
-            val result = withContext(NonCancellable + io) { runCatching { opener.open(copy.file, password) } }
+            val result = withContext(NonCancellable + io) {
+                runCatching {
+                    val open = opener.open(copy.file, password)
+                    val extension = runCatching { if (open.opened.converted) extensionFor(open, copy) else PPTX_EXTENSION }
+                    open to extension
+                }
+            }
             if (cleared) {
-                result.onSuccess { close(it, copy) }.onFailure { copy.close() }
+                result.onSuccess { close(it.first, copy) }.onFailure { copy.close() }
                 return@launch
             }
-            result.onSuccess { open -> show(copy, open, kept) }.onFailure { failure ->
+            result.onSuccess { (open, extension) ->
+                show(copy, open, kept)
+                extension.onSuccess { newExtension = it }.onFailure { message = it.uiReason(uiText(R.string.slides_failed)) }
+            }.onFailure { failure ->
                 val kind = (failure as? SlidesException)?.kind
                 if (kind == EngineNames.PASSWORD_NEEDED || kind == EngineNames.WRONG_PASSWORD) {
                     askPassword(copy, kept, wrong = kind == EngineNames.WRONG_PASSWORD)
@@ -583,6 +617,17 @@ class SlidesEditorViewModel(
                     openFailed(failure)
                 }
             }
+        }
+    }
+
+    /** Asks the engine, by writing a `pptx` it then removes, whether the deck read from an old file holds macros. */
+    private fun extensionFor(open: SlidesDeck, copy: WorkingCopy): String {
+        val probe = copy.copyFile(PPTX_EXTENSION)
+        return try {
+            val outcome = open.save(probe.path, copy = true, replace = true, accepted = emptyList())
+            if (DROPS_MACROS in outcome.asks) PPTM_EXTENSION else PPTX_EXTENSION
+        } finally {
+            probe.delete()
         }
     }
 
@@ -616,6 +661,9 @@ class SlidesEditorViewModel(
         painter = SlidePainter(open)
         opened = open.opened
         protected = open.opened.protected
+        converted = open.opened.converted || kept?.converted == true
+        notCarried = kept?.notCarried?.ifEmpty { null } ?: open.opened.notCarried
+        if (kept?.converted == true) newExtension = kept.file.extension
         backend = open.opened.backend
         slides = open.opened.slides
         currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
@@ -875,7 +923,9 @@ class SlidesEditorViewModel(
             recovery.drop(from)
             return
         }
-        recovery.keep(from, copy.stamp, copy.file.extension) { file ->
+        // An old presentation is kept as what the engine writes, and marked, so that restoring it never writes the old file.
+        val extension = if (converted) newExtension else deckExtension(copy.file.extension)
+        recovery.keep(from, copy.stamp, extension, converted, notCarried) { file ->
             var asks = emptyList<String>()
             var outcome = open.save(file.path, copy = true, replace = true, accepted = asks)
             if (!outcome.saved) {
@@ -1558,6 +1608,11 @@ class SlidesEditorViewModel(
             onResult(false, uiText(R.string.save_nothing))
             return
         }
+        if (converted) {
+            // The old file is never written: the screen offers Save As for it.
+            onResult(false, uiText(R.string.slides_old_kept))
+            return
+        }
         if (!perform { finishComposing() } && editor != null) {
             onResult(false, message)
             return
@@ -1579,6 +1634,7 @@ class SlidesEditorViewModel(
         }
     }
 
+    /** Save As: a copy at [target], or, for an old presentation, the new file it is saved to from now on. */
     fun exportTo(target: Uri, onResult: (Boolean, UiText?) -> Unit) {
         // Saving as the file that is open is saving, with its check for changes by others.
         if (target == uri) {
@@ -1592,9 +1648,51 @@ class SlidesEditorViewModel(
             return
         }
         perform { finishComposing() }
-        val file = copy.copyFile()
+        if (converted) {
+            saveAsNew(open, copy, target, onResult)
+            return
+        }
+        val file = copy.copyFile(deckExtension(copy.file.extension))
         write(open, file, emptyList(), onResult) {
             copy.writeCopy(file, ContentDocumentTarget.forUri(getApplication(), target))
+        }
+    }
+
+    /**
+     * Writes a converted deck to [target] and stays with it: from then on it is an ordinary deck saved there. A target
+     * that holds what the old file held is that file under another name, and is refused.
+     */
+    private fun saveAsNew(open: SlidesDeck, copy: WorkingCopy, target: Uri, onResult: (Boolean, UiText?) -> Unit) {
+        val app = getApplication<Application>()
+        val from = uri ?: return
+        val file = copy.copyFile(newExtension)
+        val own = File(copy.folder, "deck.$newExtension")
+        var name = fileName
+        val adopted = { ok: Boolean, reason: UiText? ->
+            if (ok) {
+                recovery.drop(from)
+                uri = target
+                fileUri = target
+                fileName = name
+                converted = false
+                dirty = false
+                restored = false
+                restoredAsks = emptyList()
+                places.note(PlaceKeeper.SLIDE to currentSlide)
+            }
+            onResult(ok, reason)
+        }
+        write(open, file, emptyList(), adopted) { accepted ->
+            val document = ContentDocumentTarget.forUri(app, target)
+            if (FileStamp.of(document.openRead()) == copy.stamp) throw UiTextIOException(uiText(R.string.slides_old_kept))
+            copy.writeCopy(file, document)
+            if (!open.save(own.path, copy = false, replace = true, accepted = accepted).saved) {
+                throw UiTextIOException(uiText(R.string.slides_failed))
+            }
+            copy.adopt(own, document)
+            DocumentIo.tryPersist(app, target)
+            places.open(target)
+            name = DocumentIo.displayName(app, target)
         }
     }
 
@@ -1607,7 +1705,7 @@ class SlidesEditorViewModel(
         to: File?,
         accepted: List<String>,
         onResult: (Boolean, UiText?) -> Unit,
-        deliver: () -> Unit,
+        deliver: (accepted: List<String>) -> Unit,
     ) {
         viewModelScope.launch {
             saving++
@@ -1616,7 +1714,7 @@ class SlidesEditorViewModel(
                 withContext(NonCancellable + io) {
                     runCatching {
                         val outcome = open.save(to?.path, copy = to != null, replace = to != null, accepted = accepted)
-                        if (outcome.saved) deliver()
+                        if (outcome.saved) deliver(accepted)
                         outcome
                     }
                 }

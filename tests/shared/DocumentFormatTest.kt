@@ -101,6 +101,26 @@ class DocumentFormatTest {
     }
 
     @Test
+    fun every_kind_of_presentation_the_engine_opens_is_claimed() {
+        val kinds = mapOf(
+            "pptm" to "application/vnd.ms-powerpoint.presentation.macroEnabled.12",
+            "ppsx" to "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+            "ppsm" to "application/vnd.ms-powerpoint.slideshow.macroEnabled.12",
+            "potx" to "application/vnd.openxmlformats-officedocument.presentationml.template",
+            "potm" to "application/vnd.ms-powerpoint.template.macroEnabled.12",
+            "ppt" to "application/vnd.ms-powerpoint",
+        )
+        for ((extension, mime) in kinds) {
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.resolve(mime, "1234"))
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.resolve(null, "talk.$extension"))
+        }
+        for (extension in listOf("pps", "pot")) {
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.fromExtension(extension))
+        }
+        assertFalse(DocumentFormat.isOldOffice("application/vnd.ms-powerpoint", "talk.ppt"))
+    }
+
+    @Test
     fun a_csv_labelled_as_excel_opens_as_csv() {
         assertEquals(DocumentFormat.CSV, DocumentFormat.resolve(EXCEL_97, "table.csv"))
         assertFalse(DocumentFormat.isOldOffice(EXCEL_97, "table.csv"))
@@ -108,7 +128,7 @@ class DocumentFormatTest {
 
     @Test
     fun the_older_office_formats_belong_to_no_editor() {
-        val old = listOf("report.doc" to "application/msword", "sheet.XLS" to EXCEL_97, "talk.ppt" to "application/vnd.ms-powerpoint")
+        val old = listOf("report.doc" to "application/msword", "sheet.XLS" to EXCEL_97)
         for ((name, mime) in old) {
             assertNull(name, DocumentFormat.resolve(mime, name))
             assertNull(name, DocumentFormat.resolve(null, name))

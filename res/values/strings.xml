@@ -336,7 +336,7 @@
     <!-- ===== File browser ===== -->
     <!-- Snackbar when the chosen file is not a format Kern opens. -->
     <string name="browser_unsupported_type">Unsupported file type</string>
-    <string name="open_old_office">Kern can’t open the older .doc, .xls and .ppt formats</string>
+    <string name="open_old_office">Kern can’t open the older .doc and .xls formats</string>
     <!-- Button at the bottom of the file list that makes a new file. Very short. -->
     <string name="browser_create">Create</string>
     <!-- Title of the sheet that lists the kinds of file that can be made. -->
@@ -1670,4 +1670,8 @@
     <string name="slides_password_on_save">Takes effect when you save</string>
     <string name="slides_encryption_unsupported">This presentation is protected in a way Kern cannot open.</string>
     <string name="slides_file_altered">This file was changed or damaged after it was protected, so it was not opened.</string>
+    <string name="slides_old_kept">The old presentation is kept as it was. Choose a new file.</string>
+    <string name="slides_old_file">This is an old PowerPoint file. Saving makes a new one and keeps this one as it is.</string>
+    <string name="slides_not_carried">Not carried over from the old file</string>
+    <string name="slides_not_carried_count">Not carried over from the old file: %1$d</string>
 </resources>

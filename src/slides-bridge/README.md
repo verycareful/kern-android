@@ -1,6 +1,6 @@
 # Kern slides bridge (kernkraft native engine)
 
-Kern Android's presentation screen shows and edits `.pptx` slides with the slides engine of
+Kern Android's presentation screen shows and edits presentations with the slides engine of
 [verycareful/kernkraft](https://github.com/verycareful/kernkraft), through JNI, in the same
 `libkernkraft_jni.so` as the [PDF bridge](../pdf-bridge/README.md).
 
@@ -20,6 +20,10 @@ engine's kind, such as `Outdated`, `NoText` or `Cancelled`.
 The editor works on a copy of the file in the app's cache. A save writes the copy and then
 writes it back to the file it came from, only if that file has not changed since. A copy that
 could not be written back stays in the cache.
+
+An old `.ppt`, `.pps` or `.pot` file is read into a new deck and is never written: saving it writes a `.pptx` (or a
+`.pptm` where it holds macros) that the user picks, and the deck stays with that file. A protected deck asks for its
+password, which is not stored.
 
 ## Building
 

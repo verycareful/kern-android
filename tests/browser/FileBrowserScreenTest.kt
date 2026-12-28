@@ -87,7 +87,7 @@ class FileBrowserScreenTest {
     @Test
     fun a_refused_old_office_file_is_said_on_the_list() {
         show(oldOfficeRefused = true)
-        compose.onNodeWithText("Kern can\u2019t open the older .doc, .xls and .ppt formats").assertIsDisplayed()
+        compose.onNodeWithText("Kern can\u2019t open the older .doc and .xls formats").assertIsDisplayed()
     }
 
     @Test

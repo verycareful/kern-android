@@ -30,8 +30,16 @@ enum class DocumentFormat(
     ),
     POWERPOINT(
         labelRes = R.string.format_powerpoint,
-        extensions = listOf("pptx"),
-        mimeTypes = listOf("application/vnd.openxmlformats-officedocument.presentationml.presentation"),
+        extensions = listOf("pptx", "pptm", "ppsx", "ppsm", "potx", "potm", "ppt", "pps", "pot"),
+        mimeTypes = listOf(
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/vnd.ms-powerpoint.presentation.macroEnabled.12",
+            "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+            "application/vnd.ms-powerpoint.slideshow.macroEnabled.12",
+            "application/vnd.openxmlformats-officedocument.presentationml.template",
+            "application/vnd.ms-powerpoint.template.macroEnabled.12",
+            "application/vnd.ms-powerpoint",
+        ),
     ),
     PDF(
         labelRes = R.string.format_pdf,
@@ -72,7 +80,7 @@ enum class DocumentFormat(
         }
 
         /**
-         * Whether a file that resolves to no editor is a .doc, .xls or .ppt one, which Kern cannot
+         * Whether a file that resolves to no editor is a .doc or .xls one, which Kern cannot
          * read. A file whose name or type does resolve, such as a .csv file sent with the type of
          * an .xls one, is not.
          */
@@ -93,9 +101,9 @@ enum class DocumentFormat(
     }
 }
 
-/** The binary formats of Office 97 to 2003. Kern cannot read them, so it does not claim them. */
-private val OLD_OFFICE_EXTENSIONS = setOf("doc", "xls", "ppt")
-private val OLD_OFFICE_MIME_TYPES = setOf("application/msword", "application/vnd.ms-excel", "application/vnd.ms-powerpoint")
+/** The Word and Excel formats of Office 97 to 2003. Kern cannot read them, so it does not claim them. */
+private val OLD_OFFICE_EXTENSIONS = setOf("doc", "xls")
+private val OLD_OFFICE_MIME_TYPES = setOf("application/msword", "application/vnd.ms-excel")
 
 /**
  * Source and configuration files, opened as plain text. The editor asks kernkraft for the
@@ -121,3 +129,17 @@ private val CODE_MIME_TYPES = listOf(
     "text/javascript", "application/javascript", "text/css", "text/html", "text/x-shellscript",
     "application/x-sh", "application/sql", "text/x-sql", "text/x-kotlin", "text/x-rust", "text/x-go",
 )
+
+/** The type of the presentation called [name], which a share and Save As name it by. */
+fun deckMimeType(name: String): String {
+    val types = DocumentFormat.POWERPOINT.mimeTypes
+    return when (name.substringAfterLast('.', "").lowercase()) {
+        "pptm" -> types[1]
+        "ppsx" -> types[2]
+        "ppsm" -> types[3]
+        "potx" -> types[4]
+        "potm" -> types[5]
+        "ppt", "pps", "pot" -> types[6]
+        else -> types[0]
+    }
+}

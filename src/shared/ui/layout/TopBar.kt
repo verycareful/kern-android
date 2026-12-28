@@ -28,6 +28,7 @@ fun FileTopBar(
     onName: () -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
+    canSave: Boolean = dirty,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = KernTheme.colors
@@ -47,8 +48,8 @@ fun FileTopBar(
                 KernIcons.Save,
                 stringResource(R.string.editor_save),
                 onClick = onSave,
-                enabled = dirty,
-                tint = if (dirty) colors.accent else null,
+                enabled = canSave,
+                tint = if (canSave) colors.accent else null,
             )
         },
     )

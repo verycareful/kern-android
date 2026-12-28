@@ -49,6 +49,8 @@ import dev.kern.i18n.asString
  * @param tabs sheets, slides, pages or chapters, at the bottom edge.
  * @param sheetItems the file's own rows in the sheet behind its name.
  * @param onDiscard told when the user leaves and gives up the unsaved changes.
+ * @param saveAsNew the open file is never written, so Save opens Save As and works with nothing changed.
+ * @param fileMimeType the type of the open file, where Save As writes another.
  * @param bars the bars of a page that is read, which a tap hides; null where they stay.
  * @param content rendered only once loaded. It is given the room the bars lie over when
  *        [bars] is set, and no padding otherwise.
@@ -74,13 +76,17 @@ fun EditorChrome(
     bars: HidingBars? = null,
     sheetItems: List<SheetItem> = emptyList(),
     onDiscard: () -> Unit = {},
+    saveAsNew: Boolean = false,
+    fileMimeType: String = exportMimeType,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     UnsavedChangesGuard(dirty, onDiscard)
     val snackbar = remember { SnackbarHostState() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val colors = KernTheme.colors
-    val fileActions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri, sheetItems)
+    val fileActions = rememberFileActions(
+        snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri, sheetItems, saveAsNew, fileMimeType,
+    )
     val ready = !loading && error == null
 
     FileScaffold(
@@ -94,6 +100,7 @@ fun EditorChrome(
                     onBack = { backDispatcher?.onBackPressed() },
                     onName = fileActions.openSheet,
                     onSave = fileActions.save,
+                    canSave = dirty || saveAsNew,
                 ) {
                     if (ready) actions?.invoke()
                     find?.let { FindButton(it) }

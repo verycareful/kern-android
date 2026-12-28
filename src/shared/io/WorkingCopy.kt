@@ -21,12 +21,17 @@ data class Words(@StringRes val changedOutside: Int, @StringRes val writeDiffers
  */
 class WorkingCopy private constructor(
     val folder: File,
-    /** The copy the engine opens and saves. */
-    val file: File,
-    private val target: DocumentTarget,
+    file: File,
+    target: DocumentTarget,
     stamp: FileStamp,
     private val words: Words,
 ) {
+    /** The copy the engine opens and saves. */
+    var file = file
+        private set
+
+    private var target = target
+
     /** The stamp of the document as it was last read or written. */
     var stamp = stamp
         private set
@@ -61,8 +66,15 @@ class WorkingCopy private constructor(
         marker.delete()
     }
 
-    /** Where a copy of the deck is written before it goes to [writeCopy]. */
-    fun copyFile(): File = File(folder, "copy.${file.extension}")
+    /** Where a copy of the deck of kind [extension] is written before it goes to [writeCopy]. */
+    fun copyFile(extension: String = file.extension): File = File(folder, "copy.$extension")
+
+    /** Makes [to], which now holds what [engineFile] does, the document, and [engineFile] the engine's copy of it. */
+    fun adopt(engineFile: File, to: DocumentTarget) {
+        stamp = FileStamp.of(to.openRead())
+        target = to
+        file = engineFile
+    }
 
     /** Writes [copy] to [to], and removes [copy]. */
     fun writeCopy(copy: File, to: DocumentTarget) {
