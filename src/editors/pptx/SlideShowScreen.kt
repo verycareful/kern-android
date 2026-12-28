@@ -137,7 +137,7 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
                 ) { _, amount -> travelled += amount }
             },
     ) {
-        ShowSurface(show, width, height, Modifier.fillMaxSize())
+        ShowSurface(show, width, height, Modifier.fillMaxSize().spokenShow(show, slides))
     }
 }
 

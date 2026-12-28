@@ -1190,4 +1190,23 @@
     <string name="slides_replace_title">Replace Files?</string>
     <string name="slides_replace_body">Files with these names are already there: %1$d</string>
     <string name="slides_replace">Replace</string>
+    <string name="slides_a11y_slide">Slide %1$d of %2$d</string>
+    <string name="slides_a11y_select">Select</string>
+    <string name="slides_a11y_previous_slide">Previous Slide</string>
+    <string name="slides_colour_black">Black</string>
+    <string name="slides_colour_white">White</string>
+    <string name="slides_colour_red">Red</string>
+    <string name="slides_colour_pink">Pink</string>
+    <string name="slides_colour_purple">Purple</string>
+    <string name="slides_colour_violet">Violet</string>
+    <string name="slides_colour_indigo">Indigo</string>
+    <string name="slides_colour_blue">Blue</string>
+    <string name="slides_colour_cyan">Cyan</string>
+    <string name="slides_colour_teal">Teal</string>
+    <string name="slides_colour_green">Green</string>
+    <string name="slides_colour_light_green">Light Green</string>
+    <string name="slides_colour_yellow">Yellow</string>
+    <string name="slides_colour_orange">Orange</string>
+    <string name="slides_colour_dark_orange">Dark Orange</string>
+    <string name="slides_colour_brown">Brown</string>
 </resources>

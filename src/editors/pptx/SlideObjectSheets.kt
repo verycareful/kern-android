@@ -74,10 +74,22 @@ enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTU
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
-    "000000", "FFFFFF", "E53935", "D81B60",
-    "8E24AA", "5E35B1", "3949AB", "1E88E5",
-    "00ACC1", "00897B", "43A047", "7CB342",
-    "FDD835", "FB8C00", "F4511E", "6D4C41",
+    "000000" to R.string.slides_colour_black,
+    "FFFFFF" to R.string.slides_colour_white,
+    "E53935" to R.string.slides_colour_red,
+    "D81B60" to R.string.slides_colour_pink,
+    "8E24AA" to R.string.slides_colour_purple,
+    "5E35B1" to R.string.slides_colour_violet,
+    "3949AB" to R.string.slides_colour_indigo,
+    "1E88E5" to R.string.slides_colour_blue,
+    "00ACC1" to R.string.slides_colour_cyan,
+    "00897B" to R.string.slides_colour_teal,
+    "43A047" to R.string.slides_colour_green,
+    "7CB342" to R.string.slides_colour_light_green,
+    "FDD835" to R.string.slides_colour_yellow,
+    "FB8C00" to R.string.slides_colour_orange,
+    "F4511E" to R.string.slides_colour_dark_orange,
+    "6D4C41" to R.string.slides_colour_brown,
 )
 
 private val SHAPE_PRESETS = listOf(
@@ -145,14 +157,15 @@ internal fun Swatches(onPick: (String) -> Unit) {
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PALETTE.forEach { hex ->
+        PALETTE.forEach { (hex, name) ->
+            val spoken = stringResource(name)
             Box(
                 Modifier
                     .size(36.dp)
                     .clip(CircleShape)
                     .background(Color(android.graphics.Color.parseColor("#$hex")))
                     .border(1.dp, colors.borderSoft, CircleShape)
-                    .semantics { contentDescription = "#$hex" }
+                    .semantics { contentDescription = spoken }
                     .clickable { onPick(hex) },
             )
         }

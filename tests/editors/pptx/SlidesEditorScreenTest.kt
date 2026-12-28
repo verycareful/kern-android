@@ -14,7 +14,9 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -73,6 +75,32 @@ class SlidesEditorScreenTest {
     }
 
     private fun label(id: Int) = app.getString(id)
+
+    @Test
+    fun a_screen_reader_hears_the_slides_number_and_selects_an_object_by_its_text() {
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG)
+            .assertContentDescriptionEquals(app.getString(R.string.slides_a11y_slide, 1, 2))
+        compose.onNodeWithContentDescription("Hello world").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(listOf(TEXT_SHAPE), vm.objects.selected)
+    }
+
+    @Test
+    fun a_screen_reader_hears_the_show_and_moves_through_it() {
+        compose.runOnIdle { vm.show.start(vm.slides.first().id) }
+        compose.waitForIdle()
+        val slide = app.getString(R.string.slides_a11y_slide, 1, 2)
+        val shown = compose.onNodeWithContentDescription("$slide. Hello world")
+        val node = shown.fetchSemanticsNode()
+        assertEquals(
+            listOf(label(R.string.slides_a11y_previous_slide), label(R.string.slides_show_end)),
+            node.config[SemanticsActions.CustomActions].map { it.label },
+        )
+        val before = deck.showing.asked.size
+        shown.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertTrue(deck.showing.asked.size > before)
+    }
 
     @Test
     fun a_finger_on_the_slide_draws_while_drawing_is_on() {

@@ -19,6 +19,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -163,6 +165,8 @@ internal fun ChartDataSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
                                 .background(if (charts.picked == row to column) KernTheme.colors.accentSoft else Color.Transparent)
                                 .clickable { charts.pick(row, column, value) }
                                 .testTag(name)
+                                // The cell's name says which it is; an empty one would otherwise be silent.
+                                .semantics { contentDescription = listOf(name, cellText(value)).filter { it.isNotEmpty() }.joinToString(", ") }
                                 .padding(6.dp),
                         )
                     }

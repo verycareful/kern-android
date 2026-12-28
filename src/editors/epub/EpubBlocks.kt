@@ -5,6 +5,8 @@
 
 package dev.kern.editors.epub
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.TextLayoutResult
 import dev.kern.shared.spell.PickAtCaret
 import dev.kern.shared.spell.SpellSession
@@ -378,9 +380,11 @@ internal fun BlockFrame(
     } else {
         Modifier
     }
+    // A screen reader moves from heading to heading.
+    val spokenAs = if (block.kind == BlockKind.HEADING) Modifier.semantics { heading() } else Modifier
     val list = block.list
     if (list == null) {
-        Column(modifier.then(quoted)) { text(Modifier) }
+        Column(modifier.then(quoted)) { text(spokenAs) }
     } else {
         Row(modifier.then(quoted).padding(start = LIST_STEP * list.level)) {
             val marker = when {
@@ -389,7 +393,7 @@ internal fun BlockFrame(
                 else -> BULLET
             }
             Text(marker, style = style, modifier = Modifier.width(MARKER_WIDTH))
-            Column(Modifier.weight(1f)) { text(Modifier) }
+            Column(Modifier.weight(1f)) { text(spokenAs) }
         }
     }
 }

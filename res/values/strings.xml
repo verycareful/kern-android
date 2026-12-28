@@ -1248,6 +1248,44 @@
     <string name="slides_font_replaced">%1$s is replaced by %2$s</string>
     <!-- A row of that list: the slide number, then what is different. -->
     <string name="slides_problem_on_slide">Slide %1$d: %2$s</string>
+    <!-- Read by a screen reader for the slide being edited or shown. %1$d is its number, %2$d how many there are. -->
+    <string name="slides_a11y_slide">Slide %1$d of %2$d</string>
+    <!-- Spoken name of what activating an object on a slide does, after a screen reader's "double tap to". -->
+    <string name="slides_a11y_select">Select</string>
+    <!-- Screen reader action in the slide show: go back one step. -->
+    <string name="slides_a11y_previous_slide">Previous Slide</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_black">Black</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_white">White</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_red">Red</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_pink">Pink</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_purple">Purple</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_violet">Violet</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_indigo">Indigo</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_blue">Blue</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_cyan">Cyan</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_teal">Teal</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_green">Green</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_light_green">Light Green</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_yellow">Yellow</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_orange">Orange</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_dark_orange">Dark Orange</string>
+    <!-- Spoken name of a colour swatch. -->
+    <string name="slides_colour_brown">Brown</string>
     <!-- Accessibility label of a slide in the list of slides. -->
     <string name="slides_slide_number">Slide %1$d</string>
     <!-- Accessibility label of a slide that is hidden in the presentation. The argument is "Slide 3". -->

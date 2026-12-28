@@ -22,13 +22,13 @@ import dev.kern.slidesbridge.ShowStanding
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 /** What the show draws: one slide at one moment. */
 data class ShowScene(val slide: Int, val content: SlideLayers, val frame: ShowFrame)
@@ -105,6 +105,17 @@ class SlideShow(
 
     /** The show is over and its black last screen stands. */
     val ended: Boolean get() = standing?.let { it.slide == null } == true
+
+    /** The objects of [shown] as a screen reader hears them, read away from the screen's thread. */
+    internal suspend fun spoken(shown: ShowScene): List<SpokenObject> {
+        val open = deck() ?: return emptyList()
+        return try {
+            withContext(painting) { open.spokenObjects(shown.slide, shown.content) }
+        } catch (e: SlidesException) {
+            report(e)
+            emptyList()
+        }
+    }
 
     val pictures = mutableStateMapOf<ShowPictureKey, LayerPicture>()
 

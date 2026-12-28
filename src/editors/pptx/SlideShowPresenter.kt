@@ -177,7 +177,8 @@ internal fun PresenterView(vm: SlidesEditorViewModel, display: Display?, width: 
                 .aspectRatio(width / height)
                 // With no second screen, this picture is the one the slide is painted for.
                 .showSize(display == null, show, width, height)
-                .showPointer(show, width, height),
+                .showPointer(show, width, height)
+                .spokenShow(show, vm.slides.map { it.id }),
         )
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

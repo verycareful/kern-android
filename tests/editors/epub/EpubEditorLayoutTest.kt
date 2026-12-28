@@ -6,6 +6,10 @@ package dev.kern.editors.epub
 import android.net.Uri
 import android.os.Environment
 import android.os.Looper
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
@@ -25,6 +29,8 @@ import dev.kern.R
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.ui.layout.SIDE_STRIP_TAG
 import java.io.File
+import dev.kern.epubbridge.Block
+import dev.kern.epubbridge.BlockKind
 import org.junit.After
 import org.junit.Assert.assertTrue
 import androidx.compose.ui.input.key.Key
@@ -69,11 +75,14 @@ class EpubEditorLayoutTest {
         file.delete()
     }
 
-    private fun show() {
+    private fun show(
+        vararg chapters: Pair<String, List<Block>> =
+            arrayOf(chapterOf("One", "The first paragraph.", "The second."), chapterOf("Two", "More.")),
+    ) {
         vm = EpubEditorViewModel(
             app,
             { working ->
-                FakeBook(working, listOf(chapterOf("One", "The first paragraph.", "The second."), chapterOf("Two", "More."))).also { book = it }
+                FakeBook(working, chapters.toList()).also { book = it }
             },
             Dispatchers.Unconfined,
         )
@@ -116,6 +125,15 @@ class EpubEditorLayoutTest {
         node(R.string.epub_toc).assertIsDisplayed()
         node(R.string.epub_next_chapter).assertIsDisplayed()
         compose.onNodeWithTag(SIDE_STRIP_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun a_screen_reader_can_move_by_the_books_headings() {
+        show("One" to listOf(Block(BlockKind.HEADING, "Opening", level = 1), Block(BlockKind.PARAGRAPH, "The second.")))
+        compose.onAllNodes(hasText("Opening") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+            .assertCountEquals(1)
+        compose.onAllNodes(hasText("The second.") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+            .assertCountEquals(0)
     }
 
     @Test

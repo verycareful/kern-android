@@ -3,7 +3,6 @@
 
 package dev.kern.editors.pptx
 
-import dev.kern.shared.spell.SpellBar
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.Build
@@ -34,6 +33,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -84,8 +84,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -98,14 +103,15 @@ import dev.kern.i18n.uiText
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.deckMimeType
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.spell.SpellBar
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.theme.KernTheme
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.ui.DocumentGeometry
 import dev.kern.shared.ui.EditorChrome
 import dev.kern.shared.ui.GoToPageDialog
-import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernBottomSheet
+import dev.kern.shared.ui.KernIconButton
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.SheetActionRow
@@ -796,6 +802,11 @@ private fun SlideSurface(
                 vm.look(Looking(fit, scale, Box(left, top, maxOf(0f, right - left), maxOf(0f, bottom - top))))
             }
 
+            val number = vm.slides.indexOfFirst { it.id == vm.slideId } + 1
+            val slideLabel = if (number > 0) stringResource(R.string.slides_a11y_slide, number, vm.slides.size) else ""
+            var spoken by remember { mutableStateOf<List<SpokenObject>>(emptyList()) }
+            LaunchedEffect(vm.content) { spoken = vm.content?.let { vm.spoken(it) }.orEmpty() }
+
             val typed = rememberUpdatedState(input)
             var canvasInRoot by remember { mutableStateOf(Offset.Zero) }
             val latest = rememberUpdatedState(placing)
@@ -806,7 +817,7 @@ private fun SlideSurface(
                     .fillMaxSize()
                     .testTag(SLIDE_CANVAS_TAG)
                     .onGloballyPositioned { canvasInRoot = it.positionInRoot() }
-                    .semantics { contentDescription = vm.slideDescription() }
+                    .semantics { contentDescription = slideLabel }
                     .slideTransform(viewport, { view }, { fitted })
                     .pointerInput(placing, vm.ink.drawing) {
                         if (vm.ink.drawing) return@pointerInput
@@ -850,6 +861,8 @@ private fun SlideSurface(
                 modifier = Modifier.size(1.dp),
             )
 
+            SpokenSlide(vm, placing, spoken)
+
             BlinkingCaret(vm, placing)
             SelectionMenu(vm, placing, canvasInRoot)
         }
@@ -859,9 +872,39 @@ private fun SlideSurface(
     LaunchedEffect(editor, editor?.state) { input?.reportSelection() }
 }
 
-private fun SlidesEditorViewModel.slideDescription(): String {
-    val content = content ?: return ""
-    return content.layers.filter { it.alt.isNotBlank() }.joinToString(". ") { it.alt }
+/**
+ * Each object of the slide where it stands, for a screen reader alone: they draw nothing and take no touch, and are
+ * walked in reading order. Activating one selects it.
+ */
+@Composable
+private fun SpokenSlide(vm: SlidesEditorViewModel, placing: Placing, spoken: List<SpokenObject>) {
+    val select = stringResource(R.string.slides_a11y_select)
+    val density = LocalDensity.current
+    Box(Modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
+        spoken.forEachIndexed { order, heard ->
+            val layer = heard.layer
+            val from = placing.toScreen(layer.rect.x, layer.rect.y)
+            val width = with(density) { (layer.rect.width * placing.scale).toDp() }
+            val height = with(density) { (layer.rect.height * placing.scale).toDp() }
+            val selectable = layer.origin == LayerOrigin.SLIDE && !vm.readOnly
+            Box(
+                Modifier
+                    .offset { IntOffset(from.x.roundToInt(), from.y.roundToInt()) }
+                    .size(width, height)
+                    .semantics {
+                        contentDescription = heard.words
+                        traversalIndex = order.toFloat()
+                        if (selectable) {
+                            selected = layer.shape in vm.objects.selected
+                            onClick(select) {
+                                vm.objects.select(listOf(layer.shape))
+                                true
+                            }
+                        }
+                    },
+            )
+        }
+    }
 }
 
 /** The slide's objects, each turned and mirrored where it stands. */

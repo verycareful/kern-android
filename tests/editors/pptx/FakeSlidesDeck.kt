@@ -230,7 +230,8 @@ internal class FakeSlidesDeck(
 
     private fun body(target: Target): List<String> {
         if (target.shape in textBoxes) return listOf("")
-        if (target.shape != TEXT_SHAPE) throw SlidesException("NoText", "no text")
+        // A master or layout page of the fake holds no written text.
+        if (target.shape != TEXT_SHAPE || target.slide !in ids) throw SlidesException("NoText", "no text")
         return bodies[index(target.slide)]
     }
 

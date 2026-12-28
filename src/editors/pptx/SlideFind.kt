@@ -14,6 +14,7 @@ import dev.kern.shared.find.SegmentMatch
 import dev.kern.shared.find.TextFinder
 import dev.kern.shared.find.TextMatch
 import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.ObjectEntry
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlidesDeck
@@ -32,25 +33,34 @@ data class TextSpot(val target: Target, val paragraph: Int)
 internal fun SlidesDeck.textOf(slides: List<Int>): List<Pair<TextSpot, String>> = buildList {
     for (slide in slides) {
         for (entry in objects(slide)) {
-            val targets = when (entry.kind) {
-                "shape" -> listOf(Target(slide, entry.shape))
-                "frame" -> details(slide, entry.shape).table?.let { table ->
-                    (0 until table.rows).flatMap { row -> (0 until table.columns).map { Target(slide, entry.shape, row to it) } }
-                }.orEmpty()
-                else -> emptyList()
-            }
-            for (target in targets) {
-                val paragraphs = try {
-                    paragraphs(target)
-                } catch (e: SlidesException) {
-                    // A shape without text of its own, or a cell merged into another, holds nothing to find.
-                    continue
-                }
+            for ((target, paragraphs) in bodiesOf(slide, entry)) {
                 paragraphs.forEachIndexed { index, text -> if (text.isNotEmpty()) add(TextSpot(target, index) to text) }
             }
         }
     }
 }
+
+/** The text bodies of one object, each with its paragraphs: a shape's own, or a table's cells in rows. */
+private fun SlidesDeck.bodiesOf(slide: Int, entry: ObjectEntry): List<Pair<Target, List<String>>> {
+    val targets = when (entry.kind) {
+        "shape" -> listOf(Target(slide, entry.shape))
+        "frame" -> details(slide, entry.shape).table?.let { table ->
+            (0 until table.rows).flatMap { row -> (0 until table.columns).map { Target(slide, entry.shape, row to it) } }
+        }.orEmpty()
+        else -> emptyList()
+    }
+    return targets.mapNotNull { target ->
+        try {
+            target to paragraphs(target)
+        } catch (e: SlidesException) {
+            // A shape without text of its own, or a cell merged into another, holds no body.
+            null
+        }
+    }
+}
+
+/** Every paragraph of one object. */
+internal fun SlidesDeck.paragraphsOf(slide: Int, entry: ObjectEntry): List<String> = bodiesOf(slide, entry).flatMap { it.second }
 
 /** Find and replace over the whole deck, as PowerPoint searches the slides. */
 class SlideFind internal constructor(

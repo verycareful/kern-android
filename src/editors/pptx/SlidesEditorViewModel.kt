@@ -1027,6 +1027,18 @@ class SlidesEditorViewModel(
         }
     }
 
+    /** The shown slide's objects as a screen reader hears them, read away from the screen's thread. */
+    internal suspend fun spoken(shown: SlideLayers): List<SpokenObject> {
+        val open = deck ?: return emptyList()
+        val slide = slideId ?: return emptyList()
+        return try {
+            withContext(painting) { open.spokenObjects(slide, shown) }
+        } catch (e: SlidesException) {
+            report(e)
+            emptyList()
+        }
+    }
+
     /** Reads the shown slide now, so what follows a change sees it. */
     private fun readContent() {
         val open = deck ?: return
