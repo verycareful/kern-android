@@ -192,6 +192,11 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.saved(call(KernkraftSlides::nativeSave, request))
     }
 
+    override fun setPassword(password: String?): Protection {
+        val request = request().put("password", password ?: JSONObject.NULL)
+        return SlidesWire.protection(call(KernkraftSlides::nativeSetPassword, request))
+    }
+
     override fun objects(slide: Int): List<ObjectEntry> =
         SlidesWire.objects(call(KernkraftSlides::nativeObjects, request().putId("slide", slide)))
 
@@ -304,9 +309,10 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
          * Opens the deck in the file at [path]. Chart dates that follow the system are shown in [dateFormat], the
          * system's short date pattern.
          */
-        fun open(path: String, dateFormat: String? = null): KernkraftDeck {
+        fun open(path: String, dateFormat: String? = null, password: String? = null): KernkraftDeck {
             val request = JSONObject().put("path", path)
             dateFormat?.let { request.put("dateFormat", it) }
+            password?.let { request.put("password", it) }
             val answer = call(KernkraftSlides::nativeOpen, request)
             return KernkraftDeck(answer.getLong("handle"), SlidesWire.opened(answer))
         }
@@ -347,6 +353,9 @@ internal object SlidesWire {
         replacedFonts = replacedFonts(answer),
         problems = problems(answer),
         backend = backend(answer.getJSONObject("backend")),
+        protected = answer.getBoolean("protected"),
+        converted = answer.getBoolean("converted"),
+        notCarried = found(answer.getJSONArray("notCarried")),
     )
 
     private fun slides(array: JSONArray) = array.objects().map {
@@ -357,7 +366,9 @@ internal object SlidesWire {
         ReplacedFont(it.getString("family"), it.getString("by"))
     }
 
-    private fun problems(answer: JSONObject) = answer.getJSONArray("problems").objects().map {
+    private fun problems(answer: JSONObject) = found(answer.getJSONArray("problems"))
+
+    private fun found(array: JSONArray) = array.objects().map {
         Problem(if (it.isNull("slide")) null else it.getInt("slide"), it.getString("what"))
     }
 
@@ -542,6 +553,8 @@ internal object SlidesWire {
         val size = answer.getJSONArray("size")
         return ModelShot(picture(answer), size.getDouble(0).toFloat(), size.getDouble(1).toFloat())
     }
+
+    fun protection(answer: JSONObject) = Protection(answer.getBoolean("protected"), answer.getBoolean("modified"))
 
     fun saved(answer: JSONObject): SaveOutcome {
         val asks = answer.getJSONArray("asks")

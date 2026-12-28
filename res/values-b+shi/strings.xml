@@ -1043,4 +1043,19 @@
     <string name="slides_hf_apply">Apply to this slide</string>
     <string name="slides_hf_apply_all">Apply to all slides</string>
     <string name="slides_hf_apply_notes">Apply to notes pages</string>
+    <string name="slides_password_needed">This presentation needs its password to open.</string>
+    <string name="slides_password_title">Password</string>
+    <string name="slides_password_body">This presentation is protected. Enter its password to open it.</string>
+    <string name="slides_password_wrong">That password is not right.</string>
+    <string name="slides_password_open">Open</string>
+    <string name="slides_password_repeat">Repeat password</string>
+    <string name="slides_password_mismatch">The two passwords differ.</string>
+    <string name="slides_password_set">Set Password</string>
+    <string name="slides_password_change">Change Password</string>
+    <string name="slides_password_remove">Remove Password</string>
+    <string name="slides_password_set_body">You need this password to open the presentation once it is saved. Kern cannot recover it.</string>
+    <string name="slides_password_remove_body">Once saved, the presentation opens without a password.</string>
+    <string name="slides_password_on_save">Takes effect when you save</string>
+    <string name="slides_encryption_unsupported">This presentation is protected in a way Kern cannot open.</string>
+    <string name="slides_file_altered">This file was changed or damaged after it was protected, so it was not opened.</string>
 </resources>

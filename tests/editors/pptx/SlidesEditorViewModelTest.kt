@@ -58,7 +58,7 @@ class SlidesEditorViewModelTest {
 
     private fun model(texts: List<String> = listOf("Hello world", "Second")) = SlidesEditorViewModel(
         app,
-        { file -> FakeSlidesDeck(file, texts).also { deck = it } },
+        { file, _ -> FakeSlidesDeck(file, texts).also { deck = it } },
         Dispatchers.Unconfined,
         Dispatchers.Unconfined,
     )
@@ -303,7 +303,7 @@ class SlidesEditorViewModelTest {
         val spelling = Spelling(FakeSpellEngine(), prefs, temp.newFolder("dictionaries")) { true }
         val vm = SlidesEditorViewModel(
             app,
-            { file -> FakeSlidesDeck(file, listOf("teh cat")).also { deck = it } },
+            { file, _ -> FakeSlidesDeck(file, listOf("teh cat")).also { deck = it } },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
             spelling,

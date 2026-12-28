@@ -51,7 +51,7 @@ class SlideRecoveryTest {
     /** A fake engine that reads the file it is given, as [FakeSlidesDeck] writes it. */
     private fun model() = SlidesEditorViewModel(
         app,
-        { file ->
+        { file, _ ->
             FakeSlidesDeck(file, file.readText().split('\u000C')).also {
                 it.asks = asks
                 deck = it

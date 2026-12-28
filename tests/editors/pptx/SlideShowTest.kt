@@ -227,7 +227,7 @@ class SlideShowTest {
     fun unplugging_the_screen_keeps_the_show() {
         val app = org.robolectric.RuntimeEnvironment.getApplication()
         val deck = FakeSlidesDeck(File(temp.root, "a.pptx"), listOf("One", "Two"))
-        val vm = SlidesEditorViewModel(app, { deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
+        val vm = SlidesEditorViewModel(app, { _, _ -> deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
         vm.start(android.net.Uri.fromFile(temp.newFile("talk.pptx").apply { writeText("as it was") }).toString())
         val deadline = System.currentTimeMillis() + 10_000
         while (vm.opened == null && System.currentTimeMillis() < deadline) {
@@ -291,7 +291,7 @@ class SlideShowTest {
     fun a_picked_captions_file_goes_to_the_clip_named_after_the_file() {
         val app = org.robolectric.RuntimeEnvironment.getApplication()
         val deck = FakeSlidesDeck(File(temp.root, "a.pptx"), listOf("One"))
-        val vm = SlidesEditorViewModel(app, { deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
+        val vm = SlidesEditorViewModel(app, { _, _ -> deck }, Dispatchers.Unconfined, Dispatchers.Unconfined)
         fun idle() = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
         fun waitFor(done: () -> Boolean) {
             val deadline = System.currentTimeMillis() + 10_000

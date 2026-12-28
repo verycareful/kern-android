@@ -64,7 +64,7 @@ class SlidesEditorScreenTest {
         val document = temp.newFile("talk.pptx")
         vm = SlidesEditorViewModel(
             app,
-            { file: File -> FakeSlidesDeck(file, listOf("Hello world", "Second")).also { deck = it } },
+            { file: File, _: String? -> FakeSlidesDeck(file, listOf("Hello world", "Second")).also { deck = it } },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
         )
@@ -219,7 +219,7 @@ class SlidesRightToLeftScreenTest {
         lateinit var deck: FakeSlidesDeck
         val vm = SlidesEditorViewModel(
             RuntimeEnvironment.getApplication(),
-            { file: File -> FakeSlidesDeck(file, listOf("Hello"), pictured = true).also { deck = it } },
+            { file: File, _: String? -> FakeSlidesDeck(file, listOf("Hello"), pictured = true).also { deck = it } },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
         )

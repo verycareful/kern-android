@@ -40,18 +40,19 @@ data class SlideMemory(val deck: Long, val painter: Long, val pictures: Long) {
 
 /** Opens the deck in a plain file. */
 fun interface DeckOpener {
-    fun open(file: File): SlidesDeck
+    /** Opens the deck in [file], with [password] where it is protected. */
+    fun open(file: File, password: String?): SlidesDeck
 }
 
 /** Opens decks with the engine in `libkernkraft_jni.so`, which is made once for the process. */
 class KernkraftDeckOpener(private val context: Context) : DeckOpener {
 
-    override fun open(file: File): SlidesDeck {
+    override fun open(file: File, password: String?): SlidesDeck {
         if (!KernkraftSlides.available) throw UiTextIOException(uiText(R.string.slides_engine_missing))
         startEngine(context)
         // Chart dates that follow the system are shown in its own order.
         val dates = (DateFormat.getDateFormat(context) as? SimpleDateFormat)?.toPattern()
-        return KernkraftDeck.open(file.path, dates)
+        return KernkraftDeck.open(file.path, dates, password)
     }
 }
 

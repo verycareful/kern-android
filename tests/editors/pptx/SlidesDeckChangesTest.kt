@@ -43,7 +43,7 @@ class SlidesDeckChangesTest {
     private fun opened(vararg texts: String): SlidesEditorViewModel {
         val vm = SlidesEditorViewModel(
             app,
-            { file -> FakeSlidesDeck(file, texts.toList()).also { deck = it } },
+            { file, _ -> FakeSlidesDeck(file, texts.toList()).also { deck = it } },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
         )

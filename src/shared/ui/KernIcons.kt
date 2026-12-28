@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ModeComment
+import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Backspace
 import androidx.compose.material.icons.outlined.Functions
 import androidx.compose.material.icons.outlined.BarChart
@@ -117,6 +118,7 @@ object KernIcons {
     val Plus = Icons.Outlined.Add
     val Shield = Icons.Outlined.Shield
     val Lock = Icons.Outlined.Lock
+    val LockOpen = Icons.Outlined.LockOpen
     val Sun = Icons.Outlined.LightMode
     val Moon = Icons.Outlined.DarkMode
     val Chevron = Icons.AutoMirrored.Outlined.KeyboardArrowRight

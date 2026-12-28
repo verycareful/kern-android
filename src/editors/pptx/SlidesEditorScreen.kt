@@ -106,6 +106,7 @@ import dev.kern.shared.ui.PageUnit
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.shared.ui.layout.Pager
+import dev.kern.shared.ui.layout.SheetItem
 import dev.kern.shared.ui.layout.TabAction
 import dev.kern.shared.ui.layout.Tool
 import dev.kern.slidesbridge.Align
@@ -147,6 +148,8 @@ private val FONT_SIZES = listOf(12f, 14f, 16f, 18f, 20f, 24f, 28f, 32f, 36f, 40f
 
 private enum class PickSheet { SIZE, COLOUR, ALIGN, INK }
 
+private enum class PasswordAction { SET, REMOVE }
+
 /** A presentation: the slide drawn by the engine, its text typed into in place, the slides along the bottom. */
 @Composable
 fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel()) {
@@ -161,6 +164,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var animationsOpen by rememberSaveable { mutableStateOf(false) }
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
+    var passwordAction by rememberSaveable { mutableStateOf<PasswordAction?>(null) }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
     val pickModel = rememberModelPicker(vm::insertModel)
 
@@ -196,6 +200,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         onSave = vm::save,
         find = vm.finder,
         onDiscard = vm::discardChanges,
+        sheetItems = passwordItems(vm) { passwordAction = it },
         picked = vm.spell.picked?.takeIf { vm.editor != null }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         exportMimeType = PPTX_MIME,
         exportFileName = vm.fileName.ifBlank { "export.pptx" },
@@ -280,6 +285,45 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture, onModel = pickModel)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
     vm.recoveryOffer?.let { RecoveryDialog(it) }
+    vm.passwordQuestion?.let { PasswordSheet(it) }
+    when (passwordAction) {
+        PasswordAction.SET -> NewPasswordSheet(
+            change = vm.protected,
+            onSet = {
+                vm.setPassword(it)
+                passwordAction = null
+            },
+            onDismiss = { passwordAction = null },
+        )
+        PasswordAction.REMOVE -> RemovePasswordDialog(
+            onRemove = {
+                vm.setPassword(null)
+                passwordAction = null
+            },
+            onDismiss = { passwordAction = null },
+        )
+        null -> Unit
+    }
+}
+
+/** The rows of the name sheet that set, change and remove the deck's password. */
+@Composable
+private fun passwordItems(vm: SlidesEditorViewModel, onAction: (PasswordAction) -> Unit): List<SheetItem> {
+    if (vm.opened == null || vm.readOnly) return emptyList()
+    val set = SheetItem(
+        KernIcons.Lock,
+        stringResource(if (vm.protected) R.string.slides_password_change else R.string.slides_password_set),
+        { onAction(PasswordAction.SET) },
+        sublabel = stringResource(R.string.slides_password_on_save),
+    )
+    if (!vm.protected) return listOf(set)
+    val remove = SheetItem(
+        KernIcons.LockOpen,
+        stringResource(R.string.slides_password_remove),
+        { onAction(PasswordAction.REMOVE) },
+        sublabel = stringResource(R.string.slides_password_on_save),
+    )
+    return listOf(set, remove)
 }
 
 @Composable

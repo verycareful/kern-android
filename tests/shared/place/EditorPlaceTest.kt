@@ -218,7 +218,7 @@ class EditorPlaceTest {
     fun powerPoint_opensAtTheSlideItWasLeftAt_orAtTheLastWhenShorter() {
         val file = File(dir, "deck.pptx").apply { writeText("deck") }
         fun open() = kept(
-            SlidesEditorViewModel(app, { FakeSlidesDeck(it, List(5) { n -> "Slide $n" }) }, Dispatchers.Unconfined, Dispatchers.Unconfined),
+            SlidesEditorViewModel(app, { file, _ -> FakeSlidesDeck(file, List(5) { n -> "Slide $n" }) }, Dispatchers.Unconfined, Dispatchers.Unconfined),
         ).also { vm ->
             vm.start(uri(file).toString())
             waitFor { !vm.loading }

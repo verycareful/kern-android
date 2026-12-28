@@ -18,6 +18,10 @@ object EngineNames {
     const val AFTER_CRASH = "AfterCrash"
     const val SOFTWARE_GPU = "SoftwareGpu"
     const val LOST = "Lost"
+    const val PASSWORD_NEEDED = "PasswordNeeded"
+    const val WRONG_PASSWORD = "WrongPassword"
+    const val ALTERED = "Altered"
+    const val UNSUPPORTED_ENCRYPTION = "UnsupportedEncryption"
 }
 
 /**
@@ -135,7 +139,16 @@ data class DeckOpened(
     val replacedFonts: List<ReplacedFont>,
     val problems: List<Problem>,
     val backend: Backend,
+    /** Whether the deck is saved protected with a password. */
+    val protected: Boolean = false,
+    /** Read from an old `.ppt`, `.pps` or `.pot` file, which is never written. */
+    val converted: Boolean = false,
+    /** What an old presentation held that the deck does not. */
+    val notCarried: List<Problem> = emptyList(),
 )
+
+/** How a deck stands after its password was set or removed. */
+data class Protection(val protected: Boolean, val modified: Boolean)
 
 /** A text body: a shape, or a cell of a table. */
 data class Target(val slide: Int, val shape: Int, val cell: Pair<Int, Int>? = null)
@@ -347,6 +360,9 @@ interface SlidesDeck : Closeable, ShowDeck {
     fun cancel(job: Long)
 
     fun tryGpuAgain(): Backend
+
+    /** The password the deck is saved with from the next save on, null for none. It is no step of undo. */
+    fun setPassword(password: String?): Protection
 
     fun paragraphs(target: Target): List<String>
 

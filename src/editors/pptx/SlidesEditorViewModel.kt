@@ -119,6 +119,9 @@ data class Looking(val fit: Float, val scale: Float, val visible: Box)
 /** A find match on [slide]: its boxes on [layer], before the object is turned. */
 data class FoundText(val slide: Int, val layer: Long, val quads: List<Quad>)
 
+/** A protected deck waiting for its password; [wrong] says the last one given was not it. Answering null gives up. */
+class PasswordQuestion(val wrong: Boolean, val answer: (String?) -> Unit)
+
 /** A save waiting for the user to agree to what it would remove. */
 class SaveQuestion(val asks: List<String>, val answer: (Boolean) -> Unit)
 
@@ -174,6 +177,27 @@ class SlidesEditorViewModel(
 
     var saveQuestion by mutableStateOf<SaveQuestion?>(null)
         private set
+
+    var passwordQuestion by mutableStateOf<PasswordQuestion?>(null)
+        private set
+
+    /** Whether the deck is saved protected with a password. */
+    var protected by mutableStateOf(false)
+        private set
+
+    /** Sets the password the deck is saved with from the next save on, or removes it. */
+    fun setPassword(password: String?) {
+        val open = deck ?: return
+        if (readOnly) return
+        try {
+            val now = open.setPassword(password)
+            protected = now.protected
+            dirty = now.modified || restored || session?.unwritten == true
+            if (dirty) keepSoon() else keepNow()
+        } catch (e: SlidesException) {
+            report(e)
+        }
+    }
 
     override var editor by mutableStateOf<SlideTextEditor?>(null)
         private set
@@ -383,6 +407,7 @@ class SlidesEditorViewModel(
     private var uri: Uri? = null
     private var session: WorkingCopy? = null
     private var deck: SlidesDeck? = null
+    private var waitingForPassword: WorkingCopy? = null
     private var painter: SlidePainter? = null
     private var started = false
 
@@ -516,7 +541,7 @@ class SlidesEditorViewModel(
         viewModelScope.launch {
             // Read apart from the content, so a file that fails to open still shows its name.
             var name = fileName
-            // Not cancelled part way, so a deck opened as the screen is left is still closed.
+            // Not cancelled part way, so a working copy made as the screen is left is still closed.
             val result = withContext(NonCancellable + io) {
                 runCatching {
                     DocumentIo.tryPersist(ctx, decoded)
@@ -524,44 +549,83 @@ class SlidesEditorViewModel(
                     name = DocumentIo.displayName(ctx, decoded)
                     val target = ContentDocumentTarget.forUri(ctx, decoded)
                     val folder = File(ctx.cacheDir, "slides")
-                    val copy = if (kept == null) {
+                    if (kept == null) {
                         WorkingCopy.open(folder, target, deckFileName(name), DECK_WORDS)
                     } else {
                         WorkingCopy.restore(folder, target, kept.file, deckFileName(kept.file.name), kept.stamp, DECK_WORDS)
                     }
-                    try {
-                        copy to opener.open(copy.file)
-                    } catch (e: Throwable) {
-                        copy.close()
-                        throw e
-                    }
                 }
-            }
-            if (cleared) {
-                result.onSuccess { (copy, open) -> close(open, copy) }
-                return@launch
             }
             fileName = name
-            result.onSuccess { (copy, open) ->
-                session = copy
-                deck = open
-                painter = SlidePainter(open)
-                opened = open.opened
-                backend = open.opened.backend
-                slides = open.opened.slides
-                currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
-                if (kept != null) {
-                    restored = true
-                    restoredAsks = kept.asks
-                    dirty = true
+            result.onSuccess { openCopy(it, kept, null) }.onFailure(::openFailed)
+        }
+    }
+
+    /** Opens the deck in [copy] with the engine, asking for its password where it has one. */
+    private fun openCopy(copy: WorkingCopy, kept: RecoveredDeck?, password: String?) {
+        if (cleared) {
+            copy.close()
+            return
+        }
+        viewModelScope.launch {
+            // Not cancelled part way, so a deck opened as the screen is left is still closed.
+            val result = withContext(NonCancellable + io) { runCatching { opener.open(copy.file, password) } }
+            if (cleared) {
+                result.onSuccess { close(it, copy) }.onFailure { copy.close() }
+                return@launch
+            }
+            result.onSuccess { open -> show(copy, open, kept) }.onFailure { failure ->
+                val kind = (failure as? SlidesException)?.kind
+                if (kind == EngineNames.PASSWORD_NEEDED || kind == EngineNames.WRONG_PASSWORD) {
+                    askPassword(copy, kept, wrong = kind == EngineNames.WRONG_PASSWORD)
+                } else {
+                    copy.close()
+                    openFailed(failure)
                 }
-                loading = false
-                repaint()
-            }.onFailure {
-                error = it.uiReason(uiText(R.string.open_failed_presentation))
-                loading = false
             }
         }
+    }
+
+    private fun askPassword(copy: WorkingCopy, kept: RecoveredDeck?, wrong: Boolean) {
+        waitingForPassword = copy
+        passwordQuestion = PasswordQuestion(wrong) { password ->
+            passwordQuestion = null
+            waitingForPassword = null
+            if (password == null) {
+                copy.close()
+                error = uiText(R.string.slides_password_needed)
+                loading = false
+            } else {
+                openCopy(copy, kept, password)
+            }
+        }
+    }
+
+    private fun openFailed(failure: Throwable) {
+        error = when ((failure as? SlidesException)?.kind) {
+            EngineNames.UNSUPPORTED_ENCRYPTION -> uiText(R.string.slides_encryption_unsupported)
+            EngineNames.ALTERED -> uiText(R.string.slides_file_altered)
+            else -> failure.uiReason(uiText(R.string.open_failed_presentation))
+        }
+        loading = false
+    }
+
+    private fun show(copy: WorkingCopy, open: SlidesDeck, kept: RecoveredDeck?) {
+        session = copy
+        deck = open
+        painter = SlidePainter(open)
+        opened = open.opened
+        protected = open.opened.protected
+        backend = open.opened.backend
+        slides = open.opened.slides
+        currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
+        if (kept != null) {
+            restored = true
+            restoredAsks = kept.asks
+            dirty = true
+        }
+        loading = false
+        repaint()
     }
 
     // What is shown
@@ -1596,6 +1660,7 @@ class SlidesEditorViewModel(
         }
         show.release()
         cleared = true
+        waitingForPassword?.close()
         val open = deck
         // A save still running closes the deck when it is done.
         if (saving == 0 && open != null) close(open, session)

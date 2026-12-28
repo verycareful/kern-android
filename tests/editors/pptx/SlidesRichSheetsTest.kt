@@ -42,7 +42,7 @@ class SlidesRichSheetsTest {
     fun every_sheet_shows_its_contents() {
         val vm = SlidesEditorViewModel(
             app,
-            { file: File -> FakeSlidesDeck(file, listOf("Hello world")) },
+            { file: File, _: String? -> FakeSlidesDeck(file, listOf("Hello world")) },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
         )

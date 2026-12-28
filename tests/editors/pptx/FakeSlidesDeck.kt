@@ -48,6 +48,8 @@ import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.PaintDetails
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
+import dev.kern.slidesbridge.Problem
+import dev.kern.slidesbridge.Protection
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SaveOutcome
@@ -100,6 +102,9 @@ internal class FakeSlidesDeck(
     val showing: FakeShow = FakeShow(),
     /** Puts a picture, [PICTURE_SHAPE], on every slide. */
     private val pictured: Boolean = false,
+    private val protected: Boolean = false,
+    private val converted: Boolean = false,
+    private val notCarried: List<Problem> = emptyList(),
 ) : SlidesDeck, ShowDeck by showing {
     private val bodies = texts.map { it.split('\n') }.toMutableList()
     private val ids = texts.indices.map { 256 + it }.toMutableList()
@@ -137,6 +142,10 @@ internal class FakeSlidesDeck(
     var renders = 0
         private set
 
+    /** The password the deck is saved with, as last set. */
+    var password: String? = null
+        private set
+
     fun text(slide: Int = 0): String = bodies[slide].joinToString("\n")
 
     override val opened = DeckOpened(
@@ -147,6 +156,9 @@ internal class FakeSlidesDeck(
         replacedFonts = emptyList(),
         problems = emptyList(),
         backend = Backend(gpu = true, api = "opengl", chip = "fake"),
+        protected = protected,
+        converted = converted,
+        notCarried = notCarried,
     )
 
     private fun index(slide: Int) = ids.indexOf(slide)
@@ -452,6 +464,11 @@ internal class FakeSlidesDeck(
     override fun undo() = step(history, undone)
 
     override fun redo() = step(undone, history)
+
+    override fun setPassword(password: String?): Protection {
+        this.password = password
+        return Protection(password != null, modified = true)
+    }
 
     override fun save(path: String?, copy: Boolean, replace: Boolean, accepted: List<String>): SaveOutcome {
         val missing = asks - accepted.toSet()

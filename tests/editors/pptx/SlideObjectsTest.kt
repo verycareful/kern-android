@@ -48,7 +48,7 @@ class SlideObjectsTest {
     private fun opened(): SlidesEditorViewModel {
         val vm = SlidesEditorViewModel(
             app,
-            { file -> FakeSlidesDeck(file, listOf("Hello world"), pictured = true).also { deck = it } },
+            { file, _ -> FakeSlidesDeck(file, listOf("Hello world"), pictured = true).also { deck = it } },
             Dispatchers.Unconfined,
             Dispatchers.Unconfined,
         )

@@ -5,6 +5,7 @@ package dev.kern.slidesbridge
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -61,13 +62,28 @@ class SlidesWireTest {
             JSONObject(
                 """{"ok":true,"handle":1,"slides":[{"id":256,"name":"Start","hidden":true}],"width":960.0,"height":540.0,
                 "readOnly":false,"replacedFonts":[{"family":"Aptos","by":"Carlito"}],"problems":[{"slide":null,"what":"x"}],
-                "backend":{"gpu":false,"reason":"AfterCrash","detail":"d"}}""",
+                "backend":{"gpu":false,"reason":"AfterCrash","detail":"d"},"protected":false,"converted":false,"notCarried":[]}""",
             ),
         )
         assertEquals(listOf(SlideRef(256, "Start", true)), opened.slides)
         assertEquals(listOf(ReplacedFont("Aptos", "Carlito")), opened.replacedFonts)
         assertEquals(listOf(Problem(null, "x")), opened.problems)
         assertEquals(Backend(gpu = false, reason = "AfterCrash", detail = "d"), opened.backend)
+    }
+
+    @Test
+    fun an_old_protected_presentation_says_so_and_what_it_did_not_carry() {
+        val opened = SlidesWire.opened(
+            JSONObject(
+                """{"ok":true,"handle":1,"slides":[],"width":960.0,"height":540.0,"readOnly":false,"replacedFonts":[],
+                "problems":[],"backend":{"gpu":true},"protected":true,"converted":true,
+                "notCarried":[{"slide":257,"what":"a sound"},{"slide":null,"what":"a macro"}]}""",
+            ),
+        )
+        assertTrue(opened.protected)
+        assertTrue(opened.converted)
+        assertEquals(listOf(Problem(257, "a sound"), Problem(null, "a macro")), opened.notCarried)
+        assertEquals(Protection(false, true), SlidesWire.protection(JSONObject("""{"protected":false,"modified":true}""")))
     }
 
     @Test
