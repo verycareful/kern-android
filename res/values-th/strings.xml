@@ -607,8 +607,8 @@
     <string name="slides_animation_list">ภาพเคลื่อนไหวบนสไลด์นี้</string>
     <string name="slides_animation_add">เพิ่มภาพเคลื่อนไหว</string>
     <string name="slides_animation_select">เลือกวัตถุบนสไลด์ที่จะทำภาพเคลื่อนไหว</string>
-    <string name="slides_animation_earlier">เร็วขึ้น</string>
-    <string name="slides_animation_later">ช้าลง</string>
+    <string name="slides_animation_earlier">เลื่อนมาก่อน</string>
+    <string name="slides_animation_later">เลื่อนไปหลัง</string>
     <string name="slides_animation_remove">เอาออก</string>
     <string name="slides_animation_duration">ระยะเวลา</string>
     <string name="slides_animation_delay">หน่วงเวลา</string>
@@ -988,7 +988,7 @@
     <string name="slides_comment_by">%1$s, %2$s</string>
     <string name="slides_comment_resolved_by">%1$s, %2$s, แก้ไขแล้ว</string>
     <string name="slides_comment_reply">ตอบกลับ</string>
-    <string name="slides_comment_resolve">แก้ไขแล้ว</string>
+    <string name="slides_comment_resolve">ปิดประเด็น</string>
     <string name="slides_comment_reopen">เปิดอีกครั้ง</string>
     <string name="slides_comment_edit">แก้ไข</string>
     <string name="slides_comment_delete">ลบ</string>
