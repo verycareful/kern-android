@@ -177,6 +177,10 @@ class HardcodedStringsTest {
          * Keep every entry justified; an entry that no longer matches fails the test above.
          */
         val ALLOWED: Map<String, String> = mapOf(
+            "src/editors/pptx/SlideExport.kt|(\\d+)(?:\\s*-\\s*(\\d+))?" to "the pattern of a slide range",
+            "src/editors/pptx/SlideExportSheets.kt|US" to "a country code",
+            "src/editors/pptx/SlidePrint.kt|{}.pdf" to "a file name",
+            "src/editors/pptx/SlidesEditorScreen.kt|{}.pdf" to "a file name",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0.25 0 E" to "a motion path written into the deck",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L -0.25 0 E" to "a motion path written into the deck",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0 0.25 E" to "a motion path written into the deck",

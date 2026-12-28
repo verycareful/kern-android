@@ -192,6 +192,20 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return SlidesWire.saved(call(KernkraftSlides::nativeSave, request))
     }
 
+    override fun exportPdf(path: String, options: PdfOptions, job: Long) {
+        val request = request().put("path", path).put("replace", true).put("layout", options.layout.wire)
+            .put("hidden", options.hidden).put("frames", options.frames).put("grey", options.grey)
+            .put("paper", options.paper.wire).put("job", job)
+        if (options.layout == PrintLayout.HANDOUTS) request.put("perPage", options.perPage)
+        options.slides?.let { ids -> request.put("slides", JSONArray(ids.map { it.toUInt().toLong() })) }
+        call(KernkraftSlides::nativeExportPdf, request)
+    }
+
+    override fun exportPicture(slide: Int, path: String, width: Int, job: Long) {
+        val request = request().putId("slide", slide).put("path", path).put("replace", true).put("width", width).put("job", job)
+        call(KernkraftSlides::nativeExportPicture, request)
+    }
+
     override fun setPassword(password: String?): Protection {
         val request = request().put("password", password ?: JSONObject.NULL)
         return SlidesWire.protection(call(KernkraftSlides::nativeSetPassword, request))

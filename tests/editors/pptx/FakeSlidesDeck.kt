@@ -47,6 +47,7 @@ import dev.kern.slidesbridge.ObjectEntry
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.PaintDetails
 import dev.kern.slidesbridge.Picture
+import dev.kern.slidesbridge.PdfOptions
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Problem
 import dev.kern.slidesbridge.Protection
@@ -144,6 +145,26 @@ internal class FakeSlidesDeck(
     var asks: List<String> = emptyList()
     var renders = 0
         private set
+
+    /** What was asked to be written, and whether writing fails. */
+    val pdfExports = mutableListOf<PdfOptions>()
+    val pictureExports = mutableListOf<Pair<Int, Int>>()
+    var exportFails = false
+
+    override fun exportPdf(path: String, options: PdfOptions, job: Long) {
+        pdfExports += options
+        export(path, "PDF of ${options.slides ?: "all"}")
+    }
+
+    override fun exportPicture(slide: Int, path: String, width: Int, job: Long) {
+        pictureExports += slide to width
+        export(path, "picture of $slide at $width")
+    }
+
+    private fun export(path: String, content: String) {
+        File(path).writeText(content)
+        if (exportFails) throw SlidesException("Io", "the disk is full")
+    }
 
     /** The password the deck is saved with, as last set. */
     var password: String? = null

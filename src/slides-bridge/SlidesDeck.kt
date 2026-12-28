@@ -22,6 +22,7 @@ object EngineNames {
     const val WRONG_PASSWORD = "WrongPassword"
     const val ALTERED = "Altered"
     const val UNSUPPORTED_ENCRYPTION = "UnsupportedEncryption"
+    const val NOTHING_TO_EXPORT = "NothingToExport"
 }
 
 /**
@@ -145,6 +146,25 @@ data class DeckOpened(
     val converted: Boolean = false,
     /** What an old presentation held that the deck does not. */
     val notCarried: List<Problem> = emptyList(),
+)
+
+/** What an export puts on a page. */
+enum class PrintLayout(val wire: String) { SLIDES("slides"), HANDOUTS("handouts"), NOTES("notes"), OUTLINE("outline") }
+
+/** The paper of handouts, notes pages and the outline; a slide's page is the slide's size. */
+enum class Paper(val wire: String) { A4("a4"), LETTER("letter") }
+
+/** How a deck is written as a PDF. */
+data class PdfOptions(
+    val layout: PrintLayout = PrintLayout.SLIDES,
+    /** Slides to a sheet of handouts: 1, 2, 3, 4, 6 or 9. */
+    val perPage: Int = 6,
+    /** The ids of the slides wanted, all where null. */
+    val slides: List<Int>? = null,
+    val hidden: Boolean = false,
+    val frames: Boolean = false,
+    val grey: Boolean = false,
+    val paper: Paper = Paper.A4,
 )
 
 /** How a deck stands after its password was set or removed. */
@@ -360,6 +380,12 @@ interface SlidesDeck : Closeable, ShowDeck {
     fun cancel(job: Long)
 
     fun tryGpuAgain(): Backend
+
+    /** Writes the deck as a PDF over [path], a file of Kern's own; [job] names the request for [cancel]. */
+    fun exportPdf(path: String, options: PdfOptions, job: Long)
+
+    /** Writes the slide as a picture [width] pixels across over [path], a PNG or JPEG by its ending. */
+    fun exportPicture(slide: Int, path: String, width: Int, job: Long)
 
     /** The password the deck is saved with from the next save on, null for none. It is no step of undo. */
     fun setPassword(password: String?): Protection

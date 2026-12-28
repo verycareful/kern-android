@@ -10,6 +10,8 @@ import android.os.Build
 import android.view.View
 import android.widget.Magnifier
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -74,6 +76,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalTextToolbar
 import androidx.compose.ui.platform.LocalView
@@ -132,6 +135,8 @@ import kotlin.math.roundToInt
 
 internal const val SLIDE_CANVAS_TAG = "slideCanvas"
 
+private const val PDF_MIME = "application/pdf"
+
 private val CANVAS_PADDING = 16.dp
 private val HANDLE_SIZE = 22.dp
 
@@ -150,6 +155,8 @@ private enum class PickSheet { SIZE, COLOUR, ALIGN, INK }
 
 private enum class PasswordAction { SET, REMOVE }
 
+private enum class OutSheet { EXPORT, PRINT }
+
 /** A presentation: the slide drawn by the engine, its text typed into in place, the slides along the bottom. */
 @Composable
 fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel()) {
@@ -165,6 +172,33 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var input by remember { mutableStateOf<SlideInputView?>(null) }
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     var passwordAction by rememberSaveable { mutableStateOf<PasswordAction?>(null) }
+    var outSheet by rememberSaveable { mutableStateOf<OutSheet?>(null) }
+    val context = LocalContext.current
+    val exportPdf = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME)) { uri ->
+        if (uri != null) vm.export(uri) else vm.pendingExport = null
+    }
+    val exportPng = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PictureKind.PNG.mimeType)) { uri ->
+        if (uri != null) vm.export(uri) else vm.pendingExport = null
+    }
+    val exportJpeg = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PictureKind.JPEG.mimeType)) { uri ->
+        if (uri != null) vm.export(uri) else vm.pendingExport = null
+    }
+    val exportFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+        if (tree != null) vm.exportInto(TreeExportFolder(context, tree)) else vm.pendingExport = null
+    }
+    fun pickPlace(choice: ExportChoice) {
+        vm.pendingExport = choice
+        val base = vm.fileName.substringBeforeLast('.')
+        when {
+            choice is ExportChoice.Pdf -> exportPdf.launch("$base.pdf")
+            choice is ExportChoice.Pictures && choice.slides.size == 1 -> {
+                val number = vm.slides.indexOfFirst { it.id == choice.slides.single() } + 1
+                val name = "$base-$number.${choice.kind.extension}"
+                if (choice.kind == PictureKind.PNG) exportPng.launch(name) else exportJpeg.launch(name)
+            }
+            else -> exportFolder.launch(null)
+        }
+    }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
     val pickModel = rememberModelPicker(vm::insertModel)
 
@@ -200,7 +234,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         onSave = vm::save,
         find = vm.finder,
         onDiscard = vm::discardChanges,
-        sheetItems = passwordItems(vm) { passwordAction = it },
+        sheetItems = outItems(vm) { outSheet = it } + passwordItems(vm) { passwordAction = it },
         picked = vm.spell.picked?.takeIf { vm.editor != null }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         exportMimeType = deckMimeType(vm.saveName),
         exportFileName = vm.saveName.ifBlank { "export.pptx" },
@@ -288,6 +322,26 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
     vm.recoveryOffer?.let { RecoveryDialog(it) }
     vm.passwordQuestion?.let { PasswordSheet(it) }
+    vm.replaceQuestion?.let { ReplaceDialog(it) }
+    when (outSheet) {
+        OutSheet.EXPORT -> ExportSheet(
+            vm,
+            onChosen = {
+                outSheet = null
+                pickPlace(it)
+            },
+            onDismiss = { outSheet = null },
+        )
+        OutSheet.PRINT -> PrintSheet(
+            vm,
+            onPrint = {
+                outSheet = null
+                print(context, vm, it)
+            },
+            onDismiss = { outSheet = null },
+        )
+        null -> Unit
+    }
     when (passwordAction) {
         PasswordAction.SET -> NewPasswordSheet(
             change = vm.protected,
@@ -306,6 +360,39 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         )
         null -> Unit
     }
+}
+
+/** The rows of the name sheet that export and print the deck. */
+@Composable
+private fun outItems(vm: SlidesEditorViewModel, onSheet: (OutSheet) -> Unit): List<SheetItem> {
+    if (vm.slides.isEmpty()) return emptyList()
+    return listOf(
+        SheetItem(KernIcons.Export, stringResource(R.string.slides_export), { onSheet(OutSheet.EXPORT) }),
+        SheetItem(KernIcons.Print, stringResource(R.string.slides_print), { onSheet(OutSheet.PRINT) }),
+    )
+}
+
+@Composable
+private fun ReplaceDialog(question: ReplaceQuestion) {
+    val colors = KernTheme.colors
+    AlertDialog(
+        onDismissRequest = { question.answer(false) },
+        containerColor = colors.surface,
+        title = { Text(stringResource(R.string.slides_replace_title), style = KernType.sectionTitle, color = colors.text) },
+        text = {
+            Text(stringResource(R.string.slides_replace_body, question.count), style = KernType.body, color = colors.textMid)
+        },
+        confirmButton = {
+            TextButton(onClick = { question.answer(true) }) {
+                Text(stringResource(R.string.slides_replace), color = colors.accent)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { question.answer(false) }) {
+                Text(stringResource(R.string.common_cancel), color = colors.textMid)
+            }
+        },
+    )
 }
 
 /** The rows of the name sheet that set, change and remove the deck's password. */
@@ -428,6 +515,7 @@ private fun Notices(vm: SlidesEditorViewModel, onProblems: () -> Unit) {
         line(stringResource(R.string.slides_master_view), stringResource(R.string.slides_master_close), vm::closeMaster)
     }
     vm.message?.let { line(it.asString(), stringResource(R.string.common_ok)) { vm.message = null } }
+    if (vm.exporting) line(stringResource(R.string.slides_exporting), stringResource(R.string.common_cancel), vm::cancelExport)
     if (vm.readOnly) line(stringResource(R.string.slides_read_only))
     if (vm.converted) line(stringResource(R.string.slides_old_file))
     if (vm.notCarried.isNotEmpty()) {

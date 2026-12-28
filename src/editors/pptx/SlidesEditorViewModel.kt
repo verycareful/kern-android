@@ -39,6 +39,7 @@ import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiReasonOrNull
 import dev.kern.i18n.uiText
 import dev.kern.shared.io.ContentDocumentTarget
+import dev.kern.shared.io.DocumentTarget
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.io.FileStamp
 import dev.kern.shared.io.WorkingCopy
@@ -57,6 +58,7 @@ import dev.kern.slidesbridge.Layout
 import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.Movement
 import dev.kern.slidesbridge.NewFill
+import dev.kern.slidesbridge.PdfOptions
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
@@ -208,6 +210,134 @@ class SlidesEditorViewModel(
     /** Whether the deck is saved protected with a password. */
     var protected by mutableStateOf(false)
         private set
+
+    /** What was chosen to export, waiting for the place to put it. */
+    var pendingExport: ExportChoice? = null
+
+    var replaceQuestion by mutableStateOf<ReplaceQuestion?>(null)
+        private set
+
+    /** Whether an export is being written, which [cancelExport] stops. */
+    var exporting by mutableStateOf(false)
+        private set
+    private var exportJob = 0L
+
+    /** Writes the pending PDF, or the pending single picture, to [target]. */
+    fun export(target: Uri) {
+        val choice = pendingExport ?: return
+        pendingExport = null
+        if (target == uri) {
+            message = uiText(R.string.slides_export_over_deck)
+            return
+        }
+        val app = getApplication<Application>()
+        runExport { open, copy, job ->
+            val to = ContentDocumentTarget.forUri(app, target)
+            when (choice) {
+                is ExportChoice.Pdf -> deliver(copy, "pdf", to) { open.exportPdf(it.path, choice.options, job) }
+                is ExportChoice.Pictures -> deliver(copy, choice.kind.extension, to) {
+                    open.exportPicture(choice.slides.single(), it.path, choice.width, job)
+                }
+            }
+        }
+    }
+
+    /** Writes the pending pictures into [folder], asking first where that would write over files. */
+    fun exportInto(folder: ExportFolder) {
+        val choice = pendingExport as? ExportChoice.Pictures ?: return
+        pendingExport = null
+        val digits = slides.size.toString().length
+        val base = fileName.substringBeforeLast('.')
+        val names = choice.slides.map { id ->
+            val number = (slides.indexOfFirst { it.id == id } + 1).toString().padStart(digits, '0')
+            id to "$base-$number.${choice.kind.extension}"
+        }
+        viewModelScope.launch {
+            val there = withContext(io) { runCatching { folder.existing() } }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_export_failed))
+                return@launch
+            }
+            val write = {
+                runExport { open, copy, job ->
+                    names.forEach { (slide, name) ->
+                        val to = there[name.lowercase()] ?: folder.create(name, choice.kind.mimeType)
+                        deliver(copy, choice.kind.extension, to) { open.exportPicture(slide, it.path, choice.width, job) }
+                    }
+                }
+            }
+            val over = names.count { it.second.lowercase() in there }
+            if (over == 0) {
+                write()
+            } else {
+                replaceQuestion = ReplaceQuestion(over) { replace ->
+                    replaceQuestion = null
+                    if (replace) write()
+                }
+            }
+        }
+    }
+
+    /** Has [write] make a file of the engine's in the working copy, and copies it to [to]. */
+    private fun deliver(copy: WorkingCopy, extension: String, to: DocumentTarget, write: (File) -> Unit) {
+        val file = File(copy.folder, "export.$extension")
+        try {
+            write(file)
+            copy.writeCopy(file, to)
+        } finally {
+            file.delete()
+        }
+    }
+
+    /** Runs [work] on the open deck as one export, keeping the deck open until it ends. */
+    private fun runExport(work: (SlidesDeck, WorkingCopy, job: Long) -> Unit) {
+        val open = deck ?: return
+        val copy = session ?: return
+        if (exporting) return
+        perform { finishComposing() }
+        val job = nextJob++
+        exportJob = job
+        exporting = true
+        message = null
+        saving++
+        viewModelScope.launch {
+            val result = try {
+                withContext(NonCancellable + io) { runCatching { work(open, copy, job) } }
+            } finally {
+                saving--
+                if (cleared && saving == 0) close(open, session)
+            }
+            exporting = false
+            result.onSuccess { message = uiText(R.string.slides_exported) }.onFailure {
+                message = when ((it as? SlidesException)?.kind) {
+                    EngineNames.CANCELLED -> null
+                    EngineNames.NOTHING_TO_EXPORT -> uiText(R.string.slides_export_nothing)
+                    else -> it.uiReason(uiText(R.string.slides_export_failed))
+                }
+            }
+        }
+    }
+
+    fun cancelExport() {
+        deck?.cancel(exportJob)
+    }
+
+    /** A copy of the deck for one print job laid out as [options] say, or null when no deck is open. */
+    fun printCopy(options: PdfOptions): PrintCopy? {
+        val open = deck ?: return null
+        val copy = session ?: return null
+        perform { finishComposing() }
+        val job = nextJob++
+        return PrintCopy(copy.folder, job) { open.exportPdf(it.path, options, job) }
+    }
+
+    /** The deck as the print dialog asks for it, laid out as [options] say on the paper picked there. */
+    fun printAdapter(name: String, options: PdfOptions): SlidePrintAdapter = SlidePrintAdapter(
+        name,
+        { paper -> printCopy(options.copy(paper = paper)) },
+        { job -> deck?.cancel(job) },
+        viewModelScope,
+        io,
+    )
 
     /** Sets the password the deck is saved with from the next save on, or removes it. */
     fun setPassword(password: String?) {

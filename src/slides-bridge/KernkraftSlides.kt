@@ -72,6 +72,10 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeSetPassword(request: String): String
 
+    @JvmStatic external fun nativeExportPdf(request: String): String
+
+    @JvmStatic external fun nativeExportPicture(request: String): String
+
     @JvmStatic external fun nativeObjects(request: String): String
 
     @JvmStatic external fun nativeObjectDetails(request: String): String
