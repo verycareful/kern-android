@@ -101,6 +101,17 @@ data class EffectDetails(
     val reflection: Boolean,
 )
 
+/** A shape's 3-D settings as the file says them; [own] where the shape says them itself. */
+data class ThreeDDetails(
+    val own: Boolean,
+    val bevel: BevelChange.Preset?,
+    val depth: Double,
+    val depthColour: Colour?,
+    val material: String?,
+    val camera: CameraChange?,
+    val light: String?,
+)
+
 data class TextBoxDetails(val anchor: TextAnchor, val wrap: Boolean, val direction: TextDirection, val columns: Int, val fit: TextFit)
 
 data class MergedCell(val row: Int, val column: Int, val rows: Int, val columns: Int)
@@ -120,6 +131,8 @@ data class ObjectDetails(
     val textBox: TextBoxDetails?,
     val handles: List<Pair<Float, Float>>,
     val table: TableDetails?,
+    /** Null where the shape has no 3-D settings. */
+    val threeD: ThreeDDetails? = null,
 )
 
 /** A layout a slide can have; [kind] is its type, such as `title` or `obj`. */

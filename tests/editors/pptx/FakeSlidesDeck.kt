@@ -518,8 +518,11 @@ internal class FakeSlidesDeck(
 
     override fun details(slide: Int, shape: Int) = ObjectDetails(
         shape, "shape", "", "", "", PaintDetails("none"), null, null,
-        TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), null,
+        TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), null, threeD,
     )
+
+    /** The 3-D settings every object answers with. */
+    var threeD: dev.kern.slidesbridge.ThreeDDetails? = null
 
     override fun edit(edits: List<SlideEdit>, name: String?): Changes {
         this.edits += edits

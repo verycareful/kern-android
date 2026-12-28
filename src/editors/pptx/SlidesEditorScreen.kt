@@ -1113,6 +1113,8 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
         if (details == null || details.fill != null) add(tool(KernIcons.Fill, stringResource(R.string.slides_fill), ObjectSheet.FILL))
         if (details == null || details.line != null) add(tool(KernIcons.LineStyle, stringResource(R.string.slides_line), ObjectSheet.LINE))
         if (details == null || details.effects != null) add(tool(KernIcons.Effects, stringResource(R.string.slides_effects), ObjectSheet.EFFECTS))
+        // A group has no effects of its own, but its shapes take 3-D.
+        if (details?.kind == "group") add(tool(KernIcons.Effects, stringResource(R.string.slides_3d), ObjectSheet.THREE_D))
         if (details?.textBox != null) add(tool(KernIcons.AlignMiddle, stringResource(R.string.slides_text_box), ObjectSheet.TEXT_BOX))
         add(tool(KernIcons.Arrange, stringResource(R.string.slides_arrange), ObjectSheet.ARRANGE))
         if (details != null) add(tool(KernIcons.AltText, stringResource(R.string.slides_alt_text), ObjectSheet.ALT_TEXT))

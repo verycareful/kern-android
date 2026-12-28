@@ -56,6 +56,44 @@ data class NewEffects(
     val reflection: Boolean = false,
 )
 
+/** A top bevel: none, or a preset such as `circle` of a width and height in points. */
+sealed interface BevelChange {
+    data object None : BevelChange
+
+    data class Preset(val preset: String, val width: Double, val height: Double) : BevelChange
+}
+
+/** The colour of a shape's walls: its outline's, or one of its own. */
+sealed interface DepthColour {
+    data object Automatic : DepthColour
+
+    data class Of(val colour: ColourRef) : DepthColour
+}
+
+/**
+ * How a shape is looked at: a preset such as `isometricTopUp`, a turn of [rotation] (latitude, longitude, revolution
+ * in degrees) in place of the preset's, and a [fieldOfView] in degrees for a perspective. A change replaces all three.
+ */
+data class CameraChange(val preset: String, val rotation: List<Double>? = null, val fieldOfView: Double? = null)
+
+/** A change to a shape's 3-D settings; what a [Set] leaves null stays as it is. */
+sealed interface ThreeDChange {
+    /** No 3-D at all. */
+    data object Clear : ThreeDChange
+
+    data class Set(
+        val bevel: BevelChange? = null,
+        /** Points from the front face to the back; 0 is none. */
+        val depth: Double? = null,
+        val depthColour: DepthColour? = null,
+        /** A material preset such as `metal`. */
+        val material: String? = null,
+        val camera: CameraChange? = null,
+        /** A light rig such as `balanced`. */
+        val light: String? = null,
+    ) : ThreeDChange
+}
+
 enum class Recolour { NONE, GRAYSCALE, WASHOUT }
 
 sealed interface PictureChange {
@@ -177,6 +215,8 @@ sealed interface ObjectOp {
     data class SetLine(val shapes: List<Int>, val line: NewLine) : ObjectOp
 
     data class SetEffects(val shapes: List<Int>, val effects: NewEffects) : ObjectOp
+
+    data class SetThreeD(val shapes: List<Int>, val change: ThreeDChange) : ObjectOp
 
     data class SetPicture(val shape: Int, val change: PictureChange) : ObjectOp
 

@@ -70,7 +70,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, MODEL }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, MODEL, THREE_D }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -161,7 +161,7 @@ internal fun Swatches(onPick: (String) -> Unit) {
 
 /** A row of choices a finger picks one of. */
 @Composable
-private fun Choices(labels: List<String>, selected: Int, onPick: (Int) -> Unit) {
+internal fun Choices(labels: List<String>, selected: Int, onPick: (Int) -> Unit) {
     val colors = KernTheme.colors
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
         labels.forEachIndexed { index, label ->
@@ -192,7 +192,8 @@ internal fun ObjectSheets(
         ObjectSheet.TABLE_SIZE -> TableSizeSheet(vm, close)
         ObjectSheet.FILL -> FillSheet(vm, close)
         ObjectSheet.LINE -> LineSheet(vm, close)
-        ObjectSheet.EFFECTS -> EffectsSheet(vm, close)
+        ObjectSheet.EFFECTS -> EffectsSheet(vm, close) { onSheet(ObjectSheet.THREE_D) }
+        ObjectSheet.THREE_D -> ThreeDSheet(vm, close)
         ObjectSheet.ARRANGE -> ArrangeSheet(vm, close, onSheet)
         ObjectSheet.PICTURE -> PictureSheet(vm, close)
         ObjectSheet.TABLE -> TableSheet(vm, close)
@@ -364,7 +365,7 @@ private const val GLOW_RADIUS = 8.0
 private const val SOFT_EDGE = 5.0
 
 @Composable
-private fun EffectsSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
+private fun EffectsSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onThreeD: () -> Unit) {
     val now = vm.objects.details?.effects
     ScrollingSheet(stringResource(R.string.slides_effects), onDismiss) {
         OptionRow(stringResource(R.string.slides_shadow), selected = now?.shadow != null) {
@@ -381,6 +382,7 @@ private fun EffectsSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         if (now?.glow != null) {
             OptionRow(stringResource(R.string.slides_no_glow), selected = false) { vm.objects.effects { it.copy(glow = null) } }
         }
+        Action(KernIcons.Effects, R.string.slides_3d, onClick = onThreeD)
     }
 }
 

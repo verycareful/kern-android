@@ -618,6 +618,7 @@ internal object SlidesWire {
             )
         },
         effects = answer.optJSONObject("effects")?.let(::effects),
+        threeD = answer.optJSONObject("threeD")?.let(::threeD),
         textBox = answer.optJSONObject("textBox")?.let { box ->
             TextBoxDetails(
                 named(TextAnchor.entries, box.getString("anchor")) { it.wire },
@@ -889,6 +890,56 @@ internal object SlidesWire {
         is ColourRef.Theme -> JSONObject().put("theme", colour.name)
     }
 
+    private fun threeDChange(change: ThreeDChange): JSONObject {
+        if (change !is ThreeDChange.Set) return JSONObject().put("type", "clear")
+        val out = JSONObject().put("type", "set")
+        when (val bevel = change.bevel) {
+            null -> Unit
+            BevelChange.None -> out.put("bevel", JSONObject().put("type", "none"))
+            is BevelChange.Preset -> out.put(
+                "bevel",
+                JSONObject().put("type", "preset").put("preset", bevel.preset).put("width", bevel.width).put("height", bevel.height),
+            )
+        }
+        change.depth?.let { out.put("depth", it) }
+        when (val walls = change.depthColour) {
+            null -> Unit
+            DepthColour.Automatic -> out.put("depthColour", JSONObject().put("type", "automatic"))
+            is DepthColour.Of -> out.put("depthColour", JSONObject().put("type", "colour").put("colour", colourRef(walls.colour)))
+        }
+        change.material?.let { out.put("material", it) }
+        change.camera?.let { camera ->
+            val seen = JSONObject().put("preset", camera.preset)
+            camera.rotation?.let { seen.put("rotation", JSONArray(it)) }
+            camera.fieldOfView?.let { seen.put("fieldOfView", it) }
+            out.put("camera", seen)
+        }
+        change.light?.let { out.put("light", it) }
+        return out
+    }
+
+    private fun threeD(value: JSONObject): ThreeDDetails {
+        val camera = value.optJSONObject("camera")
+        return ThreeDDetails(
+            own = value.getBoolean("own"),
+            bevel = value.optJSONObject("bevel")?.let {
+                BevelChange.Preset(it.getString("preset"), it.getDouble("width"), it.getDouble("height"))
+            },
+            depth = value.getDouble("depth"),
+            depthColour = value.optJSONObject("depthColour")?.let(::colour),
+            material = if (value.isNull("material")) null else value.getString("material"),
+            camera = camera?.let {
+                val turn = it.optJSONArray("rotation")
+                CameraChange(
+                    it.getString("preset"),
+                    turn?.let { angles -> List(angles.length()) { i -> angles.getDouble(i) } },
+                    if (it.isNull("fieldOfView")) null else it.getDouble("fieldOfView"),
+                )
+            },
+            light = if (value.isNull("light")) null else value.getString("light"),
+        )
+    }
+
     private fun fill(fill: NewFill): Any = when (fill) {
         NewFill.Inherited -> "inherited"
         NewFill.None -> "none"
@@ -1045,6 +1096,7 @@ internal object SlidesWire {
             is ObjectOp.SetFill -> shapes("setFill", op.shapes).put("fill", fill(op.fill))
             is ObjectOp.SetLine -> shapes("setLine", op.shapes).put("line", line(op.line))
             is ObjectOp.SetEffects -> shapes("setEffects", op.shapes).put("effects", effects(op.effects))
+            is ObjectOp.SetThreeD -> shapes("setThreeD", op.shapes).put("change", threeDChange(op.change))
             is ObjectOp.SetPicture -> one("setPicture", op.shape).put("change", pictureChange(op.change))
             is ObjectOp.CompressPictures -> shapes("compressPictures", op.shapes).put("dpi", op.dpi)
             is ObjectOp.SetTextBox -> shapes("setTextBox", op.shapes).put("change", textBoxChange(op.change))

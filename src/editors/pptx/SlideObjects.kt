@@ -20,6 +20,7 @@ import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ObjectDetails
 import dev.kern.slidesbridge.ObjectEntry
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.ThreeDChange
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
@@ -269,6 +270,12 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
     }
 
     /** Changes one part of the object's effects, keeping the others. */
+    /** Changes the 3-D settings of the selected shapes. */
+    fun threeD(change: ThreeDChange) {
+        if (selected.isEmpty()) return
+        apply(ObjectOp.SetThreeD(selected, change))
+    }
+
     fun effects(change: (NewEffects) -> NewEffects) {
         if (selected.isEmpty()) return
         apply(ObjectOp.SetEffects(selected, change(details?.effects.asNew())))
