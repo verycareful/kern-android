@@ -13,6 +13,7 @@ import dev.kern.slidesbridge.CustomShow
 import dev.kern.slidesbridge.FiredAt
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
+import dev.kern.slidesbridge.MacroShape
 import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
@@ -81,6 +82,12 @@ class SlideShow(
 
     /** Set when a press asked for something Kern does not run. */
     var refused by mutableStateOf(false)
+
+    /** Asks the user to run the macro a press names, with the shape pressed where it is on the slide. */
+    var macroAsked: ((String, MacroShape?) -> Unit)? = null
+
+    /** Whether something else holds the show where it stands, such as a macro: it then does not move on. */
+    var held: () -> Boolean = { false }
 
     /** Whether the shown moment is still moving, so the screen keeps asking for frames. */
     var animating by mutableStateOf(false)
@@ -195,7 +202,43 @@ class SlideShow(
         )
     }
 
+    /** Takes the show to where a running macro has moved it. */
+    fun follow(next: ShowStanding) {
+        scope.launch {
+            lock.withLock {
+                val open = deck() ?: return@withLock
+                if (standing == null) return@withLock
+                try {
+                    apply(open, ShowOp.ClickThrough, next)
+                } catch (e: SlidesException) {
+                    report(e)
+                }
+            }
+        }
+    }
+
+    /** Reads and paints the shown slide again where it is among [changed], after a change made while the show runs. */
+    fun redraw(changed: Set<Int>) {
+        scope.launch {
+            lock.withLock {
+                val open = deck() ?: return@withLock
+                val at = standing ?: return@withLock
+                val shown = scene ?: return@withLock
+                if (shown.slide !in changed || at.slide != shown.slide) return@withLock
+                try {
+                    val content = withContext(painting) { open.slide(shown.slide) }
+                    val frame = read(open, at, stepAt, now())
+                    paint(open, shown.slide, content, frame)
+                    scene = ShowScene(shown.slide, content, frame)
+                } catch (e: SlidesException) {
+                    report(e)
+                }
+            }
+        }
+    }
+
     private fun send(op: ShowOp) {
+        if (op !is ShowOp.Stop && op !is ShowOp.Start && held()) return
         scope.launch {
             lock.withLock {
                 val open = deck() ?: return@withLock
@@ -214,7 +257,7 @@ class SlideShow(
             ShowMove.Exit -> return close()
             ShowMove.Stay -> if (standing != null) return
             is ShowMove.Url -> askUrl = move.url
-            is ShowMove.Refused -> refused = true
+            is ShowMove.Refused -> refuse(move, op, next.slide)
             is ShowMove.Media -> media.press(open, move.shape)
             else -> Unit
         }
@@ -275,6 +318,17 @@ class SlideShow(
             maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
         }
         pictures.keys.filter { it.slide != slide }.forEach(pictures::remove)
+    }
+
+    /** A macro is offered to the user; anything else Kern does not run is said. */
+    private fun refuse(move: ShowMove.Refused, op: ShowOp, slide: Int?) {
+        val ask = macroAsked
+        if (move.macro == null || ask == null) {
+            refused = true
+            return
+        }
+        val click = (op as? ShowOp.Click)?.takeIf { it.origin == LayerOrigin.SLIDE }
+        ask(move.macro, if (click != null && slide != null) MacroShape(slide, click.shape) else null)
     }
 
     /** The transition into the slide the show has just stepped forward to, with its pictures; null when none plays. */

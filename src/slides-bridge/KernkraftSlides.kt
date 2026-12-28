@@ -70,6 +70,13 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeSave(request: String): String
 
+    @JvmStatic external fun nativeMacros(request: String): String
+
+    /** [screen] is given each of the macro's events through its `String? exchange(String)` while it runs. */
+    @JvmStatic external fun nativeRunMacro(request: String, screen: Any): String
+
+    @JvmStatic external fun nativeStopMacro(request: String): String
+
     @JvmStatic external fun nativeSetPassword(request: String): String
 
     @JvmStatic external fun nativeExportPdf(request: String): String

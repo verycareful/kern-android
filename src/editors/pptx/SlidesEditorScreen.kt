@@ -174,6 +174,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     var objectSheet by rememberSaveable { mutableStateOf<ObjectSheet?>(null) }
     var passwordAction by rememberSaveable { mutableStateOf<PasswordAction?>(null) }
     var outSheet by rememberSaveable { mutableStateOf<OutSheet?>(null) }
+    var macrosOpen by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val exportPdf = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME)) { uri ->
         if (uri != null) vm.export(uri) else vm.pendingExport = null
@@ -240,7 +241,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         onSave = vm::save,
         find = vm.finder,
         onDiscard = vm::discardChanges,
-        sheetItems = outItems(vm) { outSheet = it } + passwordItems(vm) { passwordAction = it },
+        sheetItems = outItems(vm) { outSheet = it } + passwordItems(vm) { passwordAction = it } + macroItems(vm) { macrosOpen = true },
         picked = vm.spell.picked?.takeIf { vm.editor != null }?.let { word -> { SpellBar(vm.spell, word, vm::replaceWord) } },
         exportMimeType = deckMimeType(vm.saveName),
         exportFileName = vm.saveName.ifBlank { "export.pptx" },
@@ -282,6 +283,11 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     val size = vm.opened
     if (vm.show.running && size != null) {
         ShowOverlay(vm, size.width, size.height)
+    }
+
+    val macros = vm.macros.found
+    if (macrosOpen && macros != null) {
+        MacroListSheet(macros, onPick = { vm.macros.ask(it.name) }, onDismiss = { macrosOpen = false })
     }
 
     // Registered after the screen's own guard against unsaved changes: leaving drawing or master view loses nothing,
@@ -366,6 +372,15 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         )
         null -> Unit
     }
+    // Last, so it stands over the editor and the show and its Back comes first.
+    MacroOverlay(vm.macros)
+}
+
+/** The row of the name sheet that lists the deck's macros. */
+@Composable
+private fun macroItems(vm: SlidesEditorViewModel, onOpen: () -> Unit): List<SheetItem> {
+    if (vm.macros.found?.present != true) return emptyList()
+    return listOf(SheetItem(KernIcons.Code, stringResource(R.string.slides_macros), onOpen))
 }
 
 /** The rows of the name sheet that export and print the deck. */

@@ -48,8 +48,9 @@ sealed interface ShowMove {
 
     data object Blank : ShowMove
 
-    /** An action Kern will not take: `program`, `macro`, `file` or `unknown`. */
-    data class Refused(val why: String) : ShowMove
+    /** An action Kern will not take: `program`, `macro`, `file` or `unknown`. A `macro` one names the [macro], which
+     *  runs only if the user chooses to. */
+    data class Refused(val why: String, val macro: String? = null) : ShowMove
 }
 
 /** An animation started by pressing its trigger; [duration] is null while it repeats for ever. */
@@ -216,7 +217,7 @@ internal object ShowWire {
         "url" -> ShowMove.Url(move.getString("url"))
         "media" -> ShowMove.Media(move.getInt("shape"))
         "blank" -> ShowMove.Blank
-        "refused" -> ShowMove.Refused(move.getString("why"))
+        "refused" -> ShowMove.Refused(move.getString("why"), if (move.isNull("macro")) null else move.getString("macro"))
         else -> throw SlidesException(EngineNames.UNREADABLE, type)
     }
 

@@ -35,6 +35,11 @@
 
 # OpenCSV uses reflection for bean binding.
 -keep class com.opencsv.** { *; }
+
+# The slides engine calls this by its name while a macro runs.
+-keepclassmembers class dev.kern.slidesbridge.MacroExchange {
+    java.lang.String exchange(java.lang.String);
+}
 -dontwarn com.opencsv.**
 
 # Kotlin metadata.

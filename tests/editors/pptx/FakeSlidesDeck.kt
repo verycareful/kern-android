@@ -40,6 +40,10 @@ import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.LayerRevision
+import dev.kern.slidesbridge.DeckMacros
+import dev.kern.slidesbridge.MacroRun
+import dev.kern.slidesbridge.MacroScreen
+import dev.kern.slidesbridge.MacroShape
 import dev.kern.slidesbridge.Layout
 import dev.kern.slidesbridge.Movement
 import dev.kern.slidesbridge.ObjectDetails
@@ -69,6 +73,7 @@ import dev.kern.slidesbridge.TextFit
 import dev.kern.slidesbridge.TextStyle
 import java.io.File
 import java.nio.ByteBuffer
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.math.ceil
 
 /** The box of the one text shape on every slide of a [FakeSlidesDeck], in slide points. */
@@ -633,6 +638,33 @@ internal class FakeSlidesDeck(
         edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape("picture", at))))
 
     override fun layouts() = listOf(Layout("title", "Title Slide", "title"), Layout("obj", "Title and Content", "obj"))
+
+    var deckMacros = DeckMacros(emptyList(), emptyList(), emptyList(), null)
+
+    /** Every run asked for: the name, the shape given to it and the slide on screen. */
+    val macroRuns = CopyOnWriteArrayList<Triple<String, MacroShape?, Int?>>()
+
+    /** What a run does, on the thread that runs it. */
+    var macroBody: (MacroScreen) -> MacroRun = { macroDone() }
+
+    @Volatile
+    var macroStopped = false
+
+    /** The answer of a run that changed nothing. */
+    fun macroDone(error: dev.kern.slidesbridge.MacroFailure? = null, modified: Boolean = false) =
+        MacroRun(error, true, Changes(emptyList(), emptyList(), null, null, null, modified, modified, false))
+
+    override fun macros(): DeckMacros = deckMacros
+
+    override fun runMacro(name: String, shape: MacroShape?, slide: Int?, screen: MacroScreen): MacroRun {
+        macroRuns += Triple(name, shape, slide)
+        macroStopped = false
+        return macroBody(screen)
+    }
+
+    override fun stopMacro() {
+        macroStopped = true
+    }
 
     override fun close() {
         closed = true

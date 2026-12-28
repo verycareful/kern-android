@@ -206,6 +206,20 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         call(KernkraftSlides::nativeExportPicture, request)
     }
 
+    override fun macros(): DeckMacros = MacroWire.macros(call(KernkraftSlides::nativeMacros, request()))
+
+    override fun runMacro(name: String, shape: MacroShape?, slide: Int?, screen: MacroScreen): MacroRun {
+        val request = request().put("name", name)
+        shape?.let { request.put("shape", JSONObject().putId("slide", it.slide).put("shape", it.shape)) }
+        slide?.let { request.putId("slide", it) }
+        val answer = KernkraftSlides.nativeRunMacro(request.toString(), MacroExchange(screen))
+        return MacroWire.run(SlidesWire.answer(answer))
+    }
+
+    override fun stopMacro() {
+        call(KernkraftSlides::nativeStopMacro, request())
+    }
+
     override fun setPassword(password: String?): Protection {
         val request = request().put("password", password ?: JSONObject.NULL)
         return SlidesWire.protection(call(KernkraftSlides::nativeSetPassword, request))

@@ -480,6 +480,19 @@ interface SlidesDeck : Closeable, ShowDeck {
 
     fun layouts(): List<Layout>
 
+    /** The deck's macros, their code and what to look at in it. Nothing is run. */
+    fun macros(): DeckMacros
+
+    /**
+     * Runs the macro [name] (`Name` or `Module.Name`), giving it [shape] where it takes one; [slide] is the one the
+     * editor shows. Returns when the macro ends; its questions and changes go to [screen] meanwhile, on this thread.
+     * While it runs, the deck takes no other change.
+     */
+    fun runMacro(name: String, shape: MacroShape?, slide: Int?, screen: MacroScreen): MacroRun
+
+    /** Stops the running macro at its next statement; a box it waits on still has to be answered. */
+    fun stopMacro()
+
     /**
      * Writes the deck to its own file, to [path], or, with [copy], to a copy at [path] while staying with its own file.
      * A file already at [path] is kept unless [replace].

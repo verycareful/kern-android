@@ -12,6 +12,7 @@ import dev.kern.shared.spell.Spelling
 import dev.kern.shared.settings.KernSettings
 import dev.kern.slidesbridge.InkPoint
 import dev.kern.slidesbridge.ShowClip
+import dev.kern.slidesbridge.ShowStanding
 import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.SlideTransition
 import dev.kern.slidesbridge.TimingOp
@@ -49,7 +50,10 @@ import dev.kern.slidesbridge.Backend
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.DeckMacros
 import dev.kern.slidesbridge.DeckOpened
+import dev.kern.slidesbridge.FailureKind
+import dev.kern.slidesbridge.MacroFailure
 import dev.kern.slidesbridge.EngineNames
 import dev.kern.slidesbridge.Hit
 import dev.kern.slidesbridge.LayerInfo
@@ -301,7 +305,7 @@ class SlidesEditorViewModel(
     private fun runExport(work: (SlidesDeck, WorkingCopy, job: Long) -> Unit) {
         val open = deck ?: return
         val copy = session ?: return
-        if (exporting) return
+        if (exporting || macros.running != null) return
         if (!perform { finishComposing() } && editor != null) return
         val job = nextJob++
         exportJob = job
@@ -336,6 +340,7 @@ class SlidesEditorViewModel(
     fun printCopy(options: PdfOptions): PrintCopy? {
         val open = deck ?: return null
         val copy = session ?: return null
+        if (macros.running != null) return null
         perform { finishComposing() }
         val job = nextJob++
         return PrintCopy(copy.folder, job) { open.exportPdf(it.path, options, job) }
@@ -353,7 +358,7 @@ class SlidesEditorViewModel(
     /** Sets the password the deck is saved with from the next save on, or removes it. */
     fun setPassword(password: String?) {
         val open = deck ?: return
-        if (readOnly) return
+        if (readOnly || macros.running != null) return
         try {
             val now = open.setPassword(password)
             protected = now.protected
@@ -528,6 +533,39 @@ class SlidesEditorViewModel(
 
     /** The slide show of this deck. */
     val show = SlideShow(viewModelScope, { deck }, painting, SystemClock::uptimeMillis, report = ::report)
+
+    /** The deck's macros, and the one running. */
+    val macros = SlideMacros(viewModelScope, Dispatchers.IO, object : MacroHost {
+        override val openDeck: SlidesDeck? get() = deck
+        override val shownSlide: Int? get() = slideId
+        override fun runStarting() {
+            endEditing()
+            ink.stop()
+            keeping?.cancel()
+            saving++
+        }
+
+        override fun keepBeforeRun() = keep()
+
+        override fun changed(changes: Changes) {
+            models.forget()
+            onChanges(changes)
+            readContent()
+            objects.refresh()
+            updateOverlay()
+            show.redraw((changes.redrawn + changes.layers.map { it.slide }).toSet())
+        }
+
+        override fun showMoved(standing: ShowStanding) = show.follow(standing)
+
+        override fun runEnded() {
+            saving--
+            if (!cleared) keepSoon() else if (saving == 0) deck?.let { close(it, session) }
+        }
+    }).also { macros ->
+        show.macroAsked = macros::ask
+        show.held = { macros.busy }
+    }
 
     /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
     fun startShow(from: Int?, custom: Int? = null, presenter: Boolean = false) {
@@ -739,15 +777,16 @@ class SlidesEditorViewModel(
                 runCatching {
                     val open = opener.open(copy.file, password)
                     val extension = runCatching { if (open.opened.converted) extensionFor(open, copy) else PPTX_EXTENSION }
-                    open to extension
+                    Triple(open, extension, runCatching { open.macros() })
                 }
             }
             if (cleared) {
                 result.onSuccess { close(it.first, copy) }.onFailure { copy.close() }
                 return@launch
             }
-            result.onSuccess { (open, extension) ->
+            result.onSuccess { (open, extension, deckMacros) ->
                 show(copy, open, kept)
+                macros.found(deckMacros.getOrElse { unreadMacros(it) })
                 extension.onSuccess { newExtension = it }.onFailure { message = it.uiReason(uiText(R.string.slides_failed)) }
             }.onFailure { failure ->
                 val kind = (failure as? SlidesException)?.kind
@@ -760,6 +799,14 @@ class SlidesEditorViewModel(
             }
         }
     }
+
+    /** Macros the engine could not read: said when one is asked for, and none runs. */
+    private fun unreadMacros(failure: Throwable) = DeckMacros(
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        MacroFailure(FailureKind.PROJECT, null, null, null, failure.message.orEmpty()),
+    )
 
     /** Asks the engine, by writing a `pptx` it then removes, whether the deck read from an old file holds macros. */
     private fun extensionFor(open: SlidesDeck, copy: WorkingCopy): String {
@@ -1036,6 +1083,8 @@ class SlidesEditorViewModel(
 
     private fun keepSoon() {
         keeping?.cancel()
+        // A running macro's half made changes are not what to restore; the deck before it is kept already.
+        if (macros.running != null) return
         keeping = viewModelScope.launch {
             delay(KEEP_AFTER_MS)
             keepNow()
@@ -1045,6 +1094,7 @@ class SlidesEditorViewModel(
     /** Writes the unsaved changes to their recovery copy, or removes it when there are none, without waiting. */
     fun keepNow() {
         keeping?.cancel()
+        if (macros.running != null) return
         viewModelScope.launch(NonCancellable) {
             try {
                 keepLock.withLock { withContext(io) { keep() } }
@@ -1597,6 +1647,7 @@ class SlidesEditorViewModel(
 
     override fun key(event: KeyEvent): Boolean {
         if (event.action != KeyEvent.ACTION_DOWN) return false
+        if (macros.running != null) return true
         if (editor == null) {
             if (event.isCtrlPressed && event.keyCode in setOf(KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_Y)) return shortcut(event)
             if (objectKey(event)) return true
@@ -1755,6 +1806,10 @@ class SlidesEditorViewModel(
             onResult(false, uiText(R.string.save_nothing))
             return
         }
+        if (macros.running != null) {
+            onResult(false, uiText(R.string.slides_macro_busy))
+            return
+        }
         if (converted) {
             // The old file is never written: the screen offers Save As for it.
             onResult(false, uiText(R.string.slides_old_kept))
@@ -1792,6 +1847,10 @@ class SlidesEditorViewModel(
         val copy = session
         if (open == null || copy == null) {
             onResult(false, uiText(R.string.save_nothing))
+            return
+        }
+        if (macros.running != null) {
+            onResult(false, uiText(R.string.slides_macro_busy))
             return
         }
         perform { finishComposing() }
@@ -1896,8 +1955,11 @@ class SlidesEditorViewModel(
         getApplication<Application>().unregisterComponentCallbacks(memoryCallbacks)
         cancelPainting()
         keeping?.cancel()
-        // The screen can also go because the system destroyed it, so what is unsaved is kept unless given up.
-        if (dirty && !discarded) {
+        val running = macros.running != null
+        macros.release()
+        // The screen can also go because the system destroyed it, so what is unsaved is kept unless given up. While a
+        // macro ran, what was unsaved before it is kept already.
+        if (dirty && !discarded && !running) {
             try {
                 keep()
             } catch (e: IOException) {

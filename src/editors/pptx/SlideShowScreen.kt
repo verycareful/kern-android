@@ -84,7 +84,9 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
             show.tick()
         }
     }
-    LaunchedEffect(show.advanceAt, show.standing) {
+    val held = show.held()
+    LaunchedEffect(show.advanceAt, show.standing, held) {
+        if (held) return@LaunchedEffect
         val at = show.advanceAt ?: return@LaunchedEffect
         if (show.standing?.blank != null) return@LaunchedEffect
         delay(at - SystemClock.uptimeMillis())
