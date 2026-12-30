@@ -54,7 +54,7 @@ internal fun LayerInfo.dragged(drag: ObjectDrag?): LayerInfo = when (drag) {
     is ObjectDrag.Move -> copy(rect = rect.copy(x = rect.x + drag.dx, y = rect.y + drag.dy))
     is ObjectDrag.Resize -> copy(rect = drag.to)
     is ObjectDrag.Rotate -> copy(rotation = rotation + drag.by)
-    is ObjectDrag.Adjust, null -> this
+    is ObjectDrag.Adjust, is ObjectDrag.Point, null -> this
 }
 
 /**
@@ -134,6 +134,16 @@ internal fun DrawScope.drawSelection(vm: SlidesEditorViewModel, placing: Placing
     if (vm.readOnly) return
     val layer = objects.single?.dragged(drag) ?: return
     val radius = KNOB_RADIUS.toPx()
+    if (objects.editingPoints) {
+        objects.details?.takeIf { it.shape == layer.shape }?.points.orEmpty().forEachIndexed { index, point ->
+            val moved = (drag as? ObjectDrag.Point)?.takeIf { it.index == index }
+            val at = placing.toScreen(layer, layer.rect.x + (moved?.x ?: point.x), layer.rect.y + (moved?.y ?: point.y))
+            val corner = Offset(at.x - radius, at.y - radius)
+            drawRect(Color.White, corner, Size(radius * 2, radius * 2))
+            drawRect(Color.Black, corner, Size(radius * 2, radius * 2), style = Stroke(OUTLINE.toPx()))
+        }
+        return
+    }
     val top = placing.toScreen(layer.handlePoint(BoxHandle(0, -1)))
     val knob = rotateKnob(placing, layer)
     drawLine(accent, top, knob, OUTLINE.toPx())
@@ -164,6 +174,8 @@ internal fun DrawScope.drawSelection(vm: SlidesEditorViewModel, placing: Placing
 private sealed interface Grip {
     data class Adjust(val index: Int) : Grip
 
+    data class Point(val index: Int) : Grip
+
     data object Rotate : Grip
 
     data class Size(val handle: BoxHandle) : Grip
@@ -177,6 +189,13 @@ private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing
     val objects = vm.objects
     val reach = REACH.toPx()
     val layer = objects.single
+    if (layer != null && objects.editingPoints && !vm.readOnly) {
+        val points = objects.details?.points.orEmpty().mapIndexed { index, point ->
+            Grip.Point(index) to placing.toScreen(layer, layer.rect.x + point.x, layer.rect.y + point.y)
+        }
+        val nearest = points.minByOrNull { (it.second - at).getDistance() }
+        if (nearest != null && (nearest.second - at).getDistance() <= reach) return nearest.first
+    }
     if (layer != null) {
         if (layer.kind == MODEL_KIND && !vm.readOnly) {
             val side = minOf(layer.rect.width, layer.rect.height) * placing.scale
@@ -252,6 +271,7 @@ internal suspend fun PointerInputScope.dragObjects(vm: SlidesEditorViewModel, pl
                 Grip.Rotate -> objects.rotate(start.x to start.y, point.x to point.y)
                 is Grip.Size -> objects.resize(grip.handle, point.x, point.y)
                 is Grip.Adjust -> objects.adjust(grip.index, point.x, point.y)
+                is Grip.Point -> objects.movePoint(grip.index, point.x, point.y)
             }
         }
         when {

@@ -669,6 +669,10 @@ internal object SlidesWire {
             val at = it.getJSONArray("at")
             at.getDouble(0).toFloat() to at.getDouble(1).toFloat()
         },
+        points = answer.optJSONArray("points")?.objects().orEmpty().map {
+            val at = it.getJSONArray("at")
+            OutlinePoint(it.getInt("path"), it.getInt("command"), it.getInt("point"), at.getDouble(0).toFloat(), at.getDouble(1).toFloat())
+        },
         table = answer.optJSONObject("table")?.let { table ->
             TableDetails(
                 table.getInt("rows"),
@@ -1181,6 +1185,12 @@ internal object SlidesWire {
             is ObjectOp.Delete -> shapes("delete", op.shapes)
             is ObjectOp.SetAlt -> one("setAlt", op.shape).put("title", op.title).put("description", op.description)
             is ObjectOp.DragHandle -> one("dragHandle", op.shape).put("handle", op.handle).put("to", point(op.x, op.y))
+            is ObjectOp.MovePoint -> one("movePoint", op.shape)
+                .put("path", op.at.path)
+                .put("command", op.at.command)
+                .put("point", op.at.point)
+                .put("to", point(op.at.x, op.at.y))
+            is ObjectOp.SetShape -> one("setGeometry", op.shape).put("geometry", JSONObject().put("preset", op.preset))
         }
     }
 

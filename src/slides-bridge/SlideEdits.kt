@@ -218,6 +218,12 @@ sealed interface ObjectOp {
 
     data class SetMedia(val shape: Int, val change: MediaChange) : ObjectOp
 
+    /** Moves a point of a custom outline to where [at] says. */
+    data class MovePoint(val shape: Int, val at: OutlinePoint) : ObjectOp
+
+    /** Gives a shape another preset outline; a picture is cropped to it. */
+    data class SetShape(val shape: Int, val preset: String) : ObjectOp
+
     /** Takes every caption track off the clip of [shape]. */
     data class RemoveCaptions(val shape: Int) : ObjectOp
 

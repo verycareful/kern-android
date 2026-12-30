@@ -1895,4 +1895,7 @@
     <string name="slides_fade_out">Fade out, in seconds</string>
     <string name="slides_poster">Picture while not playing</string>
     <string name="slides_media_failed">The clip could not be added</string>
+    <string name="slides_edit_points">Edit points</string>
+    <string name="slides_crop_shape">Crop to shape</string>
+    <string name="slides_change_shape">Change shape</string>
 </resources>

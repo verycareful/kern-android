@@ -289,6 +289,21 @@ class SlidesEditorScreenTest {
         )
     }
 
+    @Test
+    fun a_shape_is_changed_into_another_from_its_arrange_sheet() {
+        compose.runOnIdle { vm.objects.insertShape("rect") }
+        compose.waitForIdle()
+        fun tap(text: Int) {
+            compose.onNodeWithText(label(text)).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        compose.onNodeWithContentDescription(label(R.string.slides_arrange)).performSemanticsAction(SemanticsActions.OnClick)
+        tap(R.string.slides_change_shape)
+        tap(R.string.slides_shape_heart)
+        val op = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().last().op
+        assertEquals(ObjectOp.SetShape(vm.objects.selected.single(), "heart"), op)
+    }
+
     /** Where the slide point is in the canvas. */
     private fun slidePoint(x: Float, y: Float): Offset {
         val canvas = compose.onNodeWithTag(SLIDE_CANVAS_TAG).fetchSemanticsNode()

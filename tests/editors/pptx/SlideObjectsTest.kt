@@ -10,6 +10,7 @@ import android.view.KeyEvent
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.OutlinePoint
 import dev.kern.slidesbridge.SlideEdit
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -153,6 +154,20 @@ class SlideObjectsTest {
         vm.tapPicture()
         vm.objects.effects { it.copy(reflection = true) }
         assertEquals(ObjectOp.SetEffects(listOf(PICTURE_SHAPE), NewEffects(reflection = true)), ops().single())
+    }
+
+    @Test
+    fun a_point_of_a_custom_outline_is_dragged_while_editing_points() {
+        val vm = opened()
+        val corner = OutlinePoint(0, 1, 0, 0f, 0f)
+        deck.points = listOf(corner)
+        vm.tapPicture()
+        vm.objects.editingPoints = true
+        vm.objects.movePoint(0, PICTURE_BOX.x + 20f, PICTURE_BOX.y + 30f)
+        vm.objects.drop()
+        assertEquals(listOf(ObjectOp.MovePoint(PICTURE_SHAPE, corner.copy(x = 20f, y = 30f))), ops())
+        vm.objects.clear()
+        assertFalse(vm.objects.editingPoints)
     }
 
     @Test

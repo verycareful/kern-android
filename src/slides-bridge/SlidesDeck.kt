@@ -133,7 +133,12 @@ data class ObjectDetails(
     val table: TableDetails?,
     /** Null where the shape has no 3-D settings. */
     val threeD: ThreeDDetails? = null,
+    /** The points of a custom outline that can be moved. */
+    val points: List<OutlinePoint> = emptyList(),
 )
+
+/** A point of a custom outline: where it stands in the file's paths, and in points from the box's top left corner. */
+data class OutlinePoint(val path: Int, val command: Int, val point: Int, val x: Float, val y: Float)
 
 /** A layout a slide can have; [kind] is its type, such as `title` or `obj`. */
 data class Layout(val id: String, val name: String, val kind: String)

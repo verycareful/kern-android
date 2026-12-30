@@ -290,6 +290,15 @@ private fun InsertSheet(
     }
 }
 
+/** The preset shapes under [title], picked for the selected object. */
+@Composable
+private fun ShapeChoices(title: Int, onPick: (String) -> Unit) {
+    SheetLabel(stringResource(title))
+    SHAPE_PRESETS.forEach { (preset, name) ->
+        OptionRow(stringResource(name), selected = false) { onPick(preset) }
+    }
+}
+
 @Composable
 internal fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
     val colors = KernTheme.colors
@@ -420,6 +429,22 @@ private fun ArrangeSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onShe
         onDismiss()
     }
     ScrollingSheet(stringResource(R.string.slides_arrange), onDismiss) {
+        val kind = objects.details?.kind
+        val shape = objects.selected.singleOrNull()
+        var changingShape by remember { mutableStateOf(false) }
+        if (kind == "shape" && shape != null) {
+            if (changingShape) {
+                ShapeChoices(R.string.slides_change_shape) { apply(ObjectOp.SetShape(shape, it)) }
+                return@ScrollingSheet
+            }
+            OptionRow(stringResource(R.string.slides_change_shape), selected = false) { changingShape = true }
+        }
+        if (objects.details?.points?.isNotEmpty() == true) {
+            OptionRow(stringResource(R.string.slides_edit_points), selected = objects.editingPoints) {
+                objects.editingPoints = !objects.editingPoints
+                onDismiss()
+            }
+        }
         OptionRow(stringResource(R.string.slides_select_more), selected = objects.picking) {
             objects.picking = !objects.picking
             onDismiss()
@@ -549,6 +574,10 @@ private fun PictureSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         SheetLabel(stringResource(R.string.slides_compress))
         Choices(PICTURE_DPI.map { stringResource(R.string.slides_dpi, it) }, -1) {
             vm.objects.apply(ObjectOp.CompressPictures(listOf(shape), PICTURE_DPI[it]))
+            onDismiss()
+        }
+        ShapeChoices(R.string.slides_crop_shape) { preset ->
+            vm.objects.apply(ObjectOp.SetShape(shape, preset))
             onDismiss()
         }
     }

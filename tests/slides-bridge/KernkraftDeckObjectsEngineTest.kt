@@ -285,6 +285,21 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun a_shape_is_changed_into_another_preset() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val shape = deck.make(slide, ObjectOp.InsertShape("rect", box))
+            deck.objectsOn(slide, ObjectOp.SetShape(shape, "heart"))
+            val photo = temp.newFile("dot.png")
+            val bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+            photo.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            assertTrue(deck.details(slide, shape).points.isEmpty())
+            val picture = deck.insertPicture(slide, photo.path, box).shapes.single()
+            deck.objectsOn(slide, ObjectOp.SetShape(picture, "ellipse"))
+        }
+    }
+
+    @Test
     fun a_clip_is_embedded_and_told_how_to_play() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

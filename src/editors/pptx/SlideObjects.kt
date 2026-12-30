@@ -48,6 +48,9 @@ sealed interface ObjectDrag {
 
     /** A yellow handle dragged to [x], [y] in its box's points. */
     data class Adjust(val handle: Int, val x: Float, val y: Float) : ObjectDrag
+
+    /** A point of a custom outline, numbered as the details list them, dragged to [x], [y] in its box's points. */
+    data class Point(val index: Int, val x: Float, val y: Float) : ObjectDrag
 }
 
 /** What [SlideObjects] needs of the editor it belongs to. */
@@ -95,6 +98,7 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         if (shapes != selected) {
             selected = shapes
             drag = null
+            editingPoints = false
         }
         refresh()
     }
@@ -182,6 +186,15 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         drag = ObjectDrag.Adjust(handle, lx - layer.rect.x, ly - layer.rect.y)
     }
 
+    /** Whether the points of the selected custom outline are dragged instead of its box. */
+    var editingPoints by mutableStateOf(false)
+
+    fun movePoint(index: Int, x: Float, y: Float) {
+        val layer = single ?: return
+        val (lx, ly) = layer.unturned(x, y)
+        drag = ObjectDrag.Point(index, lx - layer.rect.x, ly - layer.rect.y)
+    }
+
     fun cancelDrag() {
         drag = null
     }
@@ -197,6 +210,9 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
             is ObjectDrag.Resize -> one?.let { ObjectOp.Resize(it, done.to) }
             is ObjectDrag.Rotate -> if (done.by == 0f) null else ObjectOp.Rotate(shapes, done.by)
             is ObjectDrag.Adjust -> one?.let { ObjectOp.DragHandle(it, done.handle, done.x, done.y) }
+            is ObjectDrag.Point -> one?.let { shape ->
+                details?.points?.getOrNull(done.index)?.let { ObjectOp.MovePoint(shape, it.copy(x = done.x, y = done.y)) }
+            }
         }
         op?.let(::apply)
     }
