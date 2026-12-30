@@ -3,6 +3,10 @@
 
 package dev.kern.editors.epub
 
+import org.junit.Assert.assertNull
+import dev.kern.epubbridge.Run
+import androidx.compose.ui.test.performFirstLinkClick
+import android.app.Application
 import android.net.Uri
 import android.os.Environment
 import android.os.Looper
@@ -125,6 +129,16 @@ class EpubEditorLayoutTest {
         node(R.string.epub_toc).assertIsDisplayed()
         node(R.string.epub_next_chapter).assertIsDisplayed()
         compose.onNodeWithTag(SIDE_STRIP_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun a_web_link_in_a_book_asks_before_it_opens() {
+        show("One" to listOf(Block(BlockKind.PARAGRAPH, "the site", listOf(Run("the site", link = "https://example.org/page")))))
+        compose.onNodeWithText("the site").performFirstLinkClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(app.getString(R.string.open_link_title)).assertIsDisplayed()
+        compose.onNodeWithText("https://example.org/page").assertIsDisplayed()
+        assertNull(shadowOf(app as Application).nextStartedActivity)
     }
 
     @Test
