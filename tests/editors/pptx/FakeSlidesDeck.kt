@@ -111,6 +111,7 @@ internal class FakeSlidesDeck(
     private val protected: Boolean = false,
     private val converted: Boolean = false,
     private val notCarried: List<Problem> = emptyList(),
+    private val lockedFile: Boolean = false,
 ) : SlidesDeck, ShowDeck by showing {
     /** The deck's own file, which a save as moves. */
     private var file = opened
@@ -184,7 +185,7 @@ internal class FakeSlidesDeck(
         slides = texts.indices.map { SlideRef(256 + it, "Slide ${it + 1}", false) },
         width = 960f,
         height = 540f,
-        readOnly = false,
+        readOnly = lockedFile,
         replacedFonts = emptyList(),
         problems = emptyList(),
         backend = Backend(gpu = true, api = "opengl", chip = "fake"),

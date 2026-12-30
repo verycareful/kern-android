@@ -124,6 +124,30 @@ class SlidesEditorViewModelTest {
     }
 
     @Test
+    fun a_read_only_presentation_takes_no_change() {
+        val vm = SlidesEditorViewModel(
+            app,
+            { file, _ -> FakeSlidesDeck(file, listOf("Hello world"), lockedFile = true).also { deck = it } },
+            Dispatchers.Unconfined,
+            Dispatchers.Unconfined,
+        )
+        vm.start(Uri.fromFile(document).toString())
+        idle()
+        vm.look(Looking(1f, 1f, Box(0f, 0f, 960f, 540f)))
+        idle()
+        assertTrue(vm.readOnly)
+        vm.tapAt(5)
+        vm.perform { commitText(",", 1) }
+        press(vm, KeyEvent.KEYCODE_DEL)
+        vm.toggleBold()
+        vm.setPassword("secret")
+        idle()
+        assertEquals("Hello world", deck.text())
+        assertNull(deck.password)
+        assertFalse(vm.dirty)
+    }
+
+    @Test
     fun a_tap_off_the_text_ends_typing() {
         val vm = opened()
         vm.tapAt(5)
