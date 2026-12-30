@@ -563,6 +563,12 @@ interface SlidesDeck : Closeable, ShowDeck {
     /** Gives each paragraph of the range a bullet drawn from the picture file at [path]. */
     fun pictureBullet(target: Target, from: Position, to: Position, path: String): Changes
 
+    /** The name to offer for the file [shape] embeds. */
+    fun embeddedName(slide: Int, shape: Int): String
+
+    /** Writes the file [shape] embeds to [path]; nothing of it is opened or run. */
+    fun saveEmbedded(slide: Int, shape: Int, path: String)
+
     fun insertModel(slide: Int, path: String, at: Box): Changes
 
     fun modelInfo(slide: Int, shape: Int): ModelInfo

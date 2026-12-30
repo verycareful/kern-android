@@ -80,6 +80,7 @@ import dev.kern.slidesbridge.TimingOp
 import dev.kern.slidesbridge.Toggle
 import java.io.File
 import java.io.IOException
+import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -1276,6 +1277,36 @@ class SlidesEditorViewModel(
             } finally {
                 clip.delete()
                 poster?.delete()
+            }
+        }
+    }
+
+    /** The name to offer for the file [shape] embeds, or null where it cannot be read. */
+    fun embeddedName(shape: Int): String? {
+        val slide = slideId ?: return null
+        return asked(null) { it.embeddedName(slide, shape) }
+    }
+
+    /** Copies the file [shape] embeds into the picked [target]. */
+    fun saveEmbedded(shape: Int, target: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        viewModelScope.launch {
+            val copy = File(folder, "embedded-${UUID.randomUUID()}")
+            try {
+                open.saveEmbedded(slide, shape, copy.path)
+                withContext(io) {
+                    val out = getApplication<Application>().contentResolver.openOutputStream(target, "wt")
+                        ?: throw IOException(DocumentIo.displayName(getApplication(), target))
+                    out.use { copy.inputStream().use { input -> input.copyTo(it) } }
+                }
+            } catch (e: SlidesException) {
+                report(e)
+            } catch (e: IOException) {
+                message = e.uiReason(uiText(R.string.slides_export_failed))
+            } finally {
+                copy.delete()
             }
         }
     }

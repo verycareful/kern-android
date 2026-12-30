@@ -393,6 +393,10 @@ internal class FakeSlidesDeck(
         return edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape("media", at))))
     }
 
+    override fun embeddedName(slide: Int, shape: Int) = "budget.xlsx"
+
+    override fun saveEmbedded(slide: Int, shape: Int, path: String) = File(path).writeText("cells of $shape")
+
     val pictureFills = mutableListOf<Pair<List<Int>, Boolean>>()
 
     override fun pictureFill(slide: Int, shapes: List<Int>, path: String, tile: Boolean): Changes {

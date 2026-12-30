@@ -242,6 +242,14 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         call(KernkraftSlides::nativeSetPoster, request().putId("slide", slide).put("shape", shape).put("path", path)),
     )
 
+    override fun embeddedName(slide: Int, shape: Int): String =
+        call(KernkraftSlides::nativeEmbeddedFile, request().putId("slide", slide).put("shape", shape)).getString("name")
+
+    override fun saveEmbedded(slide: Int, shape: Int, path: String) {
+        val request = request().putId("slide", slide).put("shape", shape).put("path", path).put("replace", true)
+        call(KernkraftSlides::nativeSaveEmbedded, request)
+    }
+
     override fun pictureFill(slide: Int, shapes: List<Int>, path: String, tile: Boolean): Changes {
         val request = request().putId("slide", slide).put("shapes", JSONArray(shapes)).put("path", path).put("tile", tile)
         return SlidesWire.changes(call(KernkraftSlides::nativePictureFill, request))

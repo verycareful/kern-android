@@ -1168,6 +1168,9 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
         if (objects.single?.kind == "chart") add(tool(KernIcons.Chart, stringResource(R.string.slides_chart), ObjectSheet.CHART))
         if (objects.single?.kind == "diagram") add(tool(KernIcons.SmartArt, stringResource(R.string.slides_smartart), ObjectSheet.SMARTART))
         if (details?.table != null) add(tool(KernIcons.Table, stringResource(R.string.slides_table), ObjectSheet.TABLE))
+        if (objects.single?.kind == "object") {
+            add(Tool(KernIcons.Save, stringResource(R.string.slides_save_embedded), { onSheet(ObjectSheet.EMBEDDED) }))
+        }
         if (objects.single?.kind == "picture") add(tool(KernIcons.Crop, stringResource(R.string.slides_picture), ObjectSheet.PICTURE))
         if (details == null || details.fill != null) add(tool(KernIcons.Fill, stringResource(R.string.slides_fill), ObjectSheet.FILL))
         if (details == null || details.line != null) add(tool(KernIcons.LineStyle, stringResource(R.string.slides_line), ObjectSheet.LINE))

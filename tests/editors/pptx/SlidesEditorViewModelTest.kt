@@ -353,4 +353,13 @@ class SlidesEditorViewModelTest {
         assertTrue(vm.misspelt.isEmpty())
         prefs.edit().clear().commit()
     }
+    @Test
+    fun the_file_an_object_embeds_is_copied_where_it_is_picked() {
+        val vm = opened()
+        assertEquals("budget.xlsx", vm.embeddedName(2))
+        val picked = temp.newFile("saved.xlsx")
+        vm.saveEmbedded(2, Uri.fromFile(picked))
+        idle()
+        assertEquals("cells of 2", picked.readText())
+    }
 }

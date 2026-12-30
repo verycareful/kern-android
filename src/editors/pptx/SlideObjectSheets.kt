@@ -74,7 +74,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, PLAYBACK, MODEL, THREE_D }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, PLAYBACK, MODEL, THREE_D, EMBEDDED }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -141,6 +141,9 @@ private const val MOST_COLUMNS = 12
 private val PICTURE_DPI = listOf(96, 150, 220)
 
 private const val NO_WARP = "textNoShape"
+
+/** An embedded file is handed over as bytes: nothing but its name says what it is. */
+private const val EMBEDDED_MIME = "application/octet-stream"
 
 /** The WordArt shapes offered, by their names in the file. */
 private val TEXT_SHAPES = listOf(
@@ -224,6 +227,7 @@ internal fun ObjectSheets(
     when (sheet) {
         ObjectSheet.INSERT -> InsertSheet(vm, close, onPicture, onModel, onMedia, onSheet)
         ObjectSheet.PLAYBACK -> PlaybackSheet(vm, close)
+        ObjectSheet.EMBEDDED -> EmbeddedSheet(vm, close)
         ObjectSheet.TABLE_SIZE -> TableSizeSheet(vm, close)
         ObjectSheet.FILL -> FillSheet(vm, close)
         ObjectSheet.LINE -> LineSheet(vm, close)
@@ -378,6 +382,19 @@ private fun FillSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
 }
 
 /** A picture stretched or tiled over [shapes], or with none behind the slide. */
+@Composable
+internal fun EmbeddedSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
+    val shape = vm.objects.selected.singleOrNull() ?: return
+    val name = remember(shape, vm.content) { vm.embeddedName(shape) } ?: return
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(EMBEDDED_MIME)) { uri ->
+        uri?.let { vm.saveEmbedded(shape, it) }
+        onDismiss()
+    }
+    ScrollingSheet(name, onDismiss) {
+        SheetActionRow(KernIcons.Save, stringResource(R.string.slides_save_embedded), { save.launch(name) })
+    }
+}
+
 @Composable
 internal fun PictureFills(vm: SlidesEditorViewModel, shapes: List<Int>, onDismiss: () -> Unit) {
     var tile by remember { mutableStateOf(false) }
