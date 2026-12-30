@@ -239,6 +239,7 @@ internal suspend fun PointerInputScope.dragObjects(vm: SlidesEditorViewModel, pl
         // A knob is taken at once; a body only once the finger moves, so a tap still reaches what is under it.
         var dragging = grip != Grip.Body
         if (dragging) down.consume()
+        if (grip is Grip.Point) objects.pickPoint(grip.index)
         val start = placing().toSlide(down.position)
         var moved = false
         while (true) {

@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Fillon me prekjen e</string>
     <string name="slides_trigger_none">Me efektet e tjera të diapozitivit</string>
     <string name="slides_by_paragraph">Një paragraf në një herë</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

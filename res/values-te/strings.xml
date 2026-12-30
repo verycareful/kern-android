@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">దీన్ని నొక్కితే మొదలవుతుంది</string>
     <string name="slides_trigger_none">స్లయిడ్ ఇతర ప్రభావాలతో</string>
     <string name="slides_by_paragraph">ఒకసారి ఒక పేరా</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

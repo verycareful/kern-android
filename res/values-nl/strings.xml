@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Start bij tikken op</string>
     <string name="slides_trigger_none">Met de andere effecten van de dia</string>
     <string name="slides_by_paragraph">Eén alinea per keer</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

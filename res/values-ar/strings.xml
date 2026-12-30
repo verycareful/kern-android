@@ -1372,4 +1372,6 @@
     <string name="slides_trigger">يبدأ عند لمس</string>
     <string name="slides_trigger_none">مع تأثيرات الشريحة الأخرى</string>
     <string name="slides_by_paragraph">فقرة واحدة في كل مرة</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

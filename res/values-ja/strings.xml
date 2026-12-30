@@ -1257,4 +1257,6 @@
     <string name="slides_trigger">次をタップで開始</string>
     <string name="slides_trigger_none">スライドのほかの効果と一緒</string>
     <string name="slides_by_paragraph">段落ごと</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

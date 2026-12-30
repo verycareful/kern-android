@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Huanza ukigusa</string>
     <string name="slides_trigger_none">Pamoja na athari nyingine za slaidi</string>
     <string name="slides_by_paragraph">Aya moja kwa wakati</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

@@ -230,6 +230,12 @@ sealed interface ObjectOp {
 
     data class SetMedia(val shape: Int, val change: MediaChange) : ObjectOp
 
+    /** Halves the segment that [command] of the path numbered [path] draws, without changing the outline. */
+    data class AddPoint(val shape: Int, val path: Int, val command: Int) : ObjectOp
+
+    /** Takes [command] and the point it ends at out of a custom outline. */
+    data class RemovePoint(val shape: Int, val path: Int, val command: Int) : ObjectOp
+
     /** Moves a point of a custom outline to where [at] says. */
     data class MovePoint(val shape: Int, val at: OutlinePoint) : ObjectOp
 

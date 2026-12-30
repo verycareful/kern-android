@@ -1326,4 +1326,6 @@
     <string name="slides_trigger">Запуск дотыкам</string>
     <string name="slides_trigger_none">Разам з іншымі эфектамі слайда</string>
     <string name="slides_by_paragraph">Па абзацах</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

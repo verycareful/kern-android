@@ -163,6 +163,8 @@ class SlideObjectsTest {
         deck.points = listOf(corner)
         vm.tapPicture()
         vm.objects.editingPoints = true
+        vm.objects.pickPoint(0)
+        assertEquals(corner, vm.objects.pickedPoint)
         vm.objects.movePoint(0, PICTURE_BOX.x + 20f, PICTURE_BOX.y + 30f)
         vm.objects.drop()
         assertEquals(listOf(ObjectOp.MovePoint(PICTURE_SHAPE, corner.copy(x = 20f, y = 30f))), ops())

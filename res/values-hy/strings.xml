@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Սկսվում է հպելիս</string>
     <string name="slides_trigger_none">Սլայդի մյուս էֆեկտների հետ</string>
     <string name="slides_by_paragraph">Մեկական պարբերություն</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

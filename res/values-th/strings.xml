@@ -1257,4 +1257,6 @@
     <string name="slides_trigger">เริ่มเมื่อแตะ</string>
     <string name="slides_trigger_none">พร้อมเอฟเฟกต์อื่นของสไลด์</string>
     <string name="slides_by_paragraph">ทีละย่อหน้า</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

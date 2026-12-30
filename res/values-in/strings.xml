@@ -1257,4 +1257,6 @@
     <string name="slides_trigger">Mulai saat mengetuk</string>
     <string name="slides_trigger_none">Bersama efek slide lainnya</string>
     <string name="slides_by_paragraph">Satu paragraf sekali</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

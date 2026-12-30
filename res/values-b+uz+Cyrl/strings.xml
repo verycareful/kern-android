@@ -1281,4 +1281,6 @@
     <string name="slides_trigger">Тегилганда бошланади:</string>
     <string name="slides_trigger_none">Слайднинг бошқа эффектлари билан</string>
     <string name="slides_by_paragraph">Ҳар сафар битта хатбоши</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

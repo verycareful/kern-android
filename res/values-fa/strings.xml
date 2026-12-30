@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">با لمس این آغاز می‌شود</string>
     <string name="slides_trigger_none">همراه جلوه‌های دیگر اسلاید</string>
     <string name="slides_by_paragraph">هر بار یک بند</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

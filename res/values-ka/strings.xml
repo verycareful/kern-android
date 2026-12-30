@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">იწყება შეხებისას:</string>
     <string name="slides_trigger_none">სლაიდის სხვა ეფექტებთან ერთად</string>
     <string name="slides_by_paragraph">თითო აბზაცი ერთ ჯერზე</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

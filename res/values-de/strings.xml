@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Startet beim Antippen von</string>
     <string name="slides_trigger_none">Mit den anderen Effekten der Folie</string>
     <string name="slides_by_paragraph">Absatzweise</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

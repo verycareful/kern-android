@@ -1257,4 +1257,6 @@
     <string name="slides_trigger">다음을 탭하면 시작</string>
     <string name="slides_trigger_none">슬라이드의 다른 효과와 함께</string>
     <string name="slides_by_paragraph">한 번에 한 단락씩</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

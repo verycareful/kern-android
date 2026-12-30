@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Begin as jy tik op</string>
     <string name="slides_trigger_none">Saam met die skyfie se ander effekte</string>
     <string name="slides_by_paragraph">Een paragraaf op \'n slag</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

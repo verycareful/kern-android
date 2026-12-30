@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">यावर टॅप केल्यावर सुरू</string>
     <string name="slides_trigger_none">स्लाइडच्या इतर प्रभावांसह</string>
     <string name="slides_by_paragraph">एका वेळी एक परिच्छेद</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

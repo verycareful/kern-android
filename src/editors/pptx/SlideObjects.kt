@@ -20,6 +20,7 @@ import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ObjectDetails
 import dev.kern.slidesbridge.ObjectEntry
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.OutlinePoint
 import dev.kern.slidesbridge.ThreeDChange
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlidesDeck
@@ -99,6 +100,7 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
             selected = shapes
             drag = null
             editingPoints = false
+            pickedPoint = null
         }
         refresh()
     }
@@ -188,6 +190,14 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
 
     /** Whether the points of the selected custom outline are dragged instead of its box. */
     var editingPoints by mutableStateOf(false)
+
+    /** The point of the custom outline last touched, for adding after it or taking it away. */
+    var pickedPoint by mutableStateOf<OutlinePoint?>(null)
+        private set
+
+    fun pickPoint(index: Int) {
+        pickedPoint = details?.points?.getOrNull(index)
+    }
 
     fun movePoint(index: Int, x: Float, y: Float) {
         val layer = single ?: return

@@ -1280,4 +1280,6 @@
     <string name="slides_trigger">Şuna dokununca başlar</string>
     <string name="slides_trigger_none">Slaydın diğer efektleriyle birlikte</string>
     <string name="slides_by_paragraph">Her seferinde bir paragraf</string>
+    <string name="slides_add_point">Add point</string>
+    <string name="slides_remove_point">Remove point</string>
 </resources>

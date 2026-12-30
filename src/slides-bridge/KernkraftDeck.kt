@@ -1242,6 +1242,8 @@ internal object SlidesWire {
             is ObjectOp.Delete -> shapes("delete", op.shapes)
             is ObjectOp.SetAlt -> one("setAlt", op.shape).put("title", op.title).put("description", op.description)
             is ObjectOp.DragHandle -> one("dragHandle", op.shape).put("handle", op.handle).put("to", point(op.x, op.y))
+            is ObjectOp.AddPoint -> one("addPoint", op.shape).put("path", op.path).put("command", op.command)
+            is ObjectOp.RemovePoint -> one("removePoint", op.shape).put("path", op.path).put("command", op.command)
             is ObjectOp.MovePoint -> one("movePoint", op.shape)
                 .put("path", op.at.path)
                 .put("command", op.at.command)

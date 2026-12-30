@@ -494,6 +494,15 @@ private fun ArrangeSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onShe
             }
             OptionRow(stringResource(R.string.slides_change_shape), selected = false) { changingShape = true }
         }
+        val picked = objects.pickedPoint?.takeIf { objects.editingPoints }
+        if (picked != null && shape != null) {
+            SheetActionRow(KernIcons.Plus, stringResource(R.string.slides_add_point), {
+                apply(ObjectOp.AddPoint(shape, picked.path, picked.command))
+            })
+            SheetActionRow(KernIcons.Trash, stringResource(R.string.slides_remove_point), {
+                apply(ObjectOp.RemovePoint(shape, picked.path, picked.command))
+            })
+        }
         if (objects.details?.points?.isNotEmpty() == true) {
             OptionRow(stringResource(R.string.slides_edit_points), selected = objects.editingPoints) {
                 objects.editingPoints = !objects.editingPoints
