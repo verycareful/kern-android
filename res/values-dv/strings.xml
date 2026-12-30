@@ -978,8 +978,8 @@
     <string name="slides_bullets">ބުލެޓްތައް</string>
     <string name="slides_numbering">ނަންބަރުލުން</string>
     <string name="slides_no_list">ލިސްޓެއް ނެތް</string>
-    <string name="slides_indent_more">Increase Indent</string>
-    <string name="slides_indent_less">Decrease Indent</string>
+    <string name="slides_indent_more">އިންޑެންޓް އިތުރުކުރުން</string>
+    <string name="slides_indent_less">އިންޑެންޓް ކުޑަކުރުން</string>
     <string name="slides_strikethrough">މެދުގައި ރޮނގު</string>
     <string name="slides_copy_format">ފޯމެޓް ކޮޕީކުރުން</string>
     <string name="slides_paste_format">ފޯމެޓް ޖެއްސުން</string>
@@ -1009,7 +1009,7 @@
     <string name="slides_theme">ތީމް</string>
     <string name="slides_comments">ކޮމެންޓްތައް</string>
     <string name="slides_no_comments">މި ސްލައިޑުގައި ކޮމެންޓެއް ނެތް</string>
-    <string name="slides_comment_by">%1$s, %2$s</string>
+    <string name="slides_comment_by">%1$s، %2$s</string>
     <string name="slides_comment_resolved_by">%1$s، %2$s، ޙައްލުކުރެވިފައި</string>
     <string name="slides_comment_reply">ޖަވާބުދިނުން</string>
     <string name="slides_comment_resolve">ޙައްލުކުރުން</string>

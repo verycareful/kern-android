@@ -955,8 +955,8 @@
     <string name="slides_bullets">Bullets</string>
     <string name="slides_numbering">Numbering</string>
     <string name="slides_no_list">Sega na lisi</string>
-    <string name="slides_indent_more">Increase Indent</string>
-    <string name="slides_indent_less">Decrease Indent</string>
+    <string name="slides_indent_more">Vakalevutaka na indent</string>
+    <string name="slides_indent_less">Vakalailaitaka na indent</string>
     <string name="slides_strikethrough">Strikethrough</string>
     <string name="slides_copy_format">Lavetaka na ibulibuli</string>
     <string name="slides_paste_format">Vakayagataka na ibulibuli</string>
