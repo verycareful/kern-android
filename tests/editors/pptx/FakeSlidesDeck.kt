@@ -520,8 +520,11 @@ internal class FakeSlidesDeck(
 
     override fun details(slide: Int, shape: Int) = ObjectDetails(
         shape, "shape", "", "", "", PaintDetails("none"), null, null,
-        TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), null, threeD,
+        TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), table, threeD,
     )
+
+    /** The table every object answers with. */
+    var table: dev.kern.slidesbridge.TableDetails? = null
 
     /** The 3-D settings every object answers with. */
     var threeD: dev.kern.slidesbridge.ThreeDDetails? = null

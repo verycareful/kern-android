@@ -177,6 +177,11 @@ class KernkraftDeckObjectsEngineTest {
             val cell = Target(slide, table, 1 to 2)
             deck.insertText(cell, Position(0, 0), Position(0, 0), "Last")
             assertEquals(listOf("Last"), deck.paragraphs(cell))
+            change(TableOp.ResizeColumn(0, 72.0))
+            change(TableOp.ResizeRow(1, 40.0))
+            change(TableOp.Paste(1, 2, "a\tb\nc\td"))
+            assertEquals(3 to 4, size().rows to size().columns)
+            assertEquals(listOf("d"), deck.paragraphs(Target(slide, table, 2 to 3)))
         }
     }
 

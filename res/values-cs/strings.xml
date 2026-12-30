@@ -1263,4 +1263,7 @@
     <string name="slides_space_after">Space after</string>
     <string name="slides_left_to_right">Left to right</string>
     <string name="slides_right_to_left">Right to left</string>
+    <string name="slides_column_width">Column width in points</string>
+    <string name="slides_row_height">Row height in points</string>
+    <string name="slides_paste_cells">Paste from a spreadsheet</string>
 </resources>

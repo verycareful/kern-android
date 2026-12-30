@@ -3,6 +3,8 @@
 
 package dev.kern.editors.pptx
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.net.Uri
 import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
@@ -13,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
@@ -32,6 +35,8 @@ import dev.kern.slidesbridge.ParagraphChange
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.Spacing
+import dev.kern.slidesbridge.TableDetails
+import dev.kern.slidesbridge.TableOp
 import dev.kern.slidesbridge.TextCaps
 import dev.kern.slidesbridge.TextHighlight
 import java.io.File
@@ -211,6 +216,39 @@ class SlidesEditorScreenTest {
         assertEquals(
             listOf(ParagraphChange(rtl = true), ParagraphChange(line = Spacing.Percent(150.0))),
             deck.edits.flatten().filterIsInstance<SlideEdit.Paragraph>().map { it.change },
+        )
+    }
+
+    @Test
+    fun a_table_takes_a_column_width_a_row_height_and_pasted_cells() {
+        deck.table = TableDetails(2, 2, emptyList())
+        compose.runOnIdle { vm.objects.insertShape("rect") }
+        compose.waitForIdle()
+        val clipboard = app.getSystemService(ClipboardManager::class.java)
+        clipboard.setPrimaryClip(ClipData.newPlainText("cells", "a\tb\n1\t2"))
+        fun open() = compose.onNodeWithContentDescription(label(R.string.slides_table)).performSemanticsAction(SemanticsActions.OnClick)
+        fun tap(text: Int) {
+            compose.onNodeWithText(label(text)).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        open()
+        compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_column_width))).performTextReplacement("72")
+        tap(R.string.common_ok)
+        open()
+        compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_row_height))).performTextReplacement("30,5")
+        tap(R.string.common_ok)
+        open()
+        tap(R.string.slides_paste_cells)
+        val tables = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().mapNotNull { it.op as? ObjectOp.Table }.map { it.op }
+        assertEquals(
+            listOf(
+                TableOp.ResizeColumn(0, 72.0),
+                TableOp.ResizeColumn(1, 72.0),
+                TableOp.ResizeRow(0, 30.5),
+                TableOp.ResizeRow(1, 30.5),
+                TableOp.Paste(0, 0, "a\tb\n1\t2"),
+            ),
+            tables,
         )
     }
 

@@ -153,6 +153,14 @@ sealed interface TableOp {
 
     data class Split(val row: Int, val column: Int, val rows: Int, val columns: Int) : TableOp
 
+    /** In points. */
+    data class ResizeRow(val row: Int, val height: Double) : TableOp
+
+    data class ResizeColumn(val column: Int, val width: Double) : TableOp
+
+    /** Fills cells from text as a spreadsheet puts it on the clipboard, from this cell on; the table grows to hold it. */
+    data class Paste(val row: Int, val column: Int, val text: String) : TableOp
+
     /** All borders of [cells] to [line]. */
     data class Borders(val cells: Cells, val line: NewLine) : TableOp
 

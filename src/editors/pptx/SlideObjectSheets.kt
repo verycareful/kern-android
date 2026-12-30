@@ -3,6 +3,7 @@
 
 package dev.kern.editors.pptx
 
+import android.content.ClipboardManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -47,11 +49,11 @@ import dev.kern.shared.ui.KernBottomSheet
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
-import dev.kern.slidesbridge.ChartOp
-import dev.kern.slidesbridge.DiagramOp
 import dev.kern.slidesbridge.Cells
+import dev.kern.slidesbridge.ChartOp
 import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.Depth
+import dev.kern.slidesbridge.DiagramOp
 import dev.kern.slidesbridge.Edge
 import dev.kern.slidesbridge.MergeKind
 import dev.kern.slidesbridge.NewFill
@@ -60,6 +62,8 @@ import dev.kern.slidesbridge.NewShadow
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.PictureChange
 import dev.kern.slidesbridge.Recolour
+import dev.kern.slidesbridge.SlideEdit
+import dev.kern.slidesbridge.TableDetails
 import dev.kern.slidesbridge.TableOp
 import dev.kern.slidesbridge.TableStyleOptions
 import dev.kern.slidesbridge.Target
@@ -585,6 +589,16 @@ private fun TableSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
             val line = if (it == 0) NewLine(NewFill.Solid(ColourRef.Rgb("000000")), width = 1.0) else NewLine(NewFill.None)
             apply(TableOp.Borders(Cells(0, 0, table.rows, table.columns), line))
         }
+        TableSizes(table, row, column) { ops ->
+            vm.endEditing()
+            vm.change(ops.map { SlideEdit.Objects(vm.slideId ?: return@TableSizes, ObjectOp.Table(vm.objects.selected.single(), it)) })
+            onDismiss()
+        }
+        val clipboard = LocalContext.current.getSystemService(ClipboardManager::class.java)
+        Action(KernIcons.Paste, R.string.slides_paste_cells) {
+            val text = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()
+            if (!text.isNullOrEmpty()) apply(TableOp.Paste(row ?: 0, column ?: 0, text))
+        }
         SheetLabel(stringResource(R.string.slides_table_style))
         fun set(options: TableStyleOptions) {
             style = options
@@ -600,6 +614,26 @@ private fun TableSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
             vm.objects.delete()
             onDismiss()
         }
+    }
+}
+
+/** The width of the typed cell's column and the height of its row, or of every column and row with no cell typed in. */
+@Composable
+private fun TableSizes(table: TableDetails, row: Int?, column: Int?, onApply: (List<TableOp>) -> Unit) {
+    @Composable
+    fun size(label: Int, ops: (Double) -> List<TableOp>) {
+        var typed by remember { mutableStateOf("") }
+        SheetField(stringResource(label), typed, singleLine = true) { typed = it }
+        val points = typed.trim().replace(',', '.').toDoubleOrNull()
+        if (points != null && points > 0) {
+            SheetActionRow(KernIcons.Check, stringResource(R.string.common_ok), { onApply(ops(points)) })
+        }
+    }
+    size(R.string.slides_column_width) { width ->
+        (column?.let { listOf(it) } ?: (0 until table.columns).toList()).map { TableOp.ResizeColumn(it, width) }
+    }
+    size(R.string.slides_row_height) { height ->
+        (row?.let { listOf(it) } ?: (0 until table.rows).toList()).map { TableOp.ResizeRow(it, height) }
     }
 }
 
