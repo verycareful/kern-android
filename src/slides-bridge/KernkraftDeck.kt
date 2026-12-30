@@ -1145,6 +1145,11 @@ internal object SlidesWire {
             is TableOp.DeleteColumns -> span("deleteColumns", op.at, op.count)
             is TableOp.ResizeRow -> tagged("resizeRow").put("row", op.row).put("height", op.height)
             is TableOp.ResizeColumn -> tagged("resizeColumn").put("column", op.column).put("width", op.width)
+            is TableOp.CellText -> tagged("setCellText").put("cells", cells(op.cells)).also { out ->
+                op.margin?.let { out.put("margins", JSONArray(List(4) { _ -> it })) }
+                op.anchor?.let { out.put("anchor", it.wire) }
+                op.direction?.let { out.put("direction", it.wire) }
+            }
             is TableOp.Paste -> tagged("paste").put("row", op.row).put("column", op.column).put("text", op.text)
             is TableOp.Merge -> cells(op.cells).put("type", "mergeCells")
             is TableOp.Split -> tagged("splitCell")

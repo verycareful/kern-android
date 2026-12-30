@@ -30,6 +30,7 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import dev.kern.R
 import dev.kern.shared.theme.KernTheme
+import dev.kern.slidesbridge.Cells
 import dev.kern.slidesbridge.ClipStart
 import dev.kern.slidesbridge.MediaChange
 import dev.kern.slidesbridge.ObjectOp
@@ -250,6 +251,9 @@ class SlidesEditorScreenTest {
         compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_row_height))).performTextReplacement("30,5")
         tap(R.string.common_ok)
         open()
+        compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_cell_margins))).performTextReplacement("4")
+        tap(R.string.common_ok)
+        open()
         tap(R.string.slides_paste_cells)
         val tables = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().mapNotNull { it.op as? ObjectOp.Table }.map { it.op }
         assertEquals(
@@ -258,6 +262,7 @@ class SlidesEditorScreenTest {
                 TableOp.ResizeColumn(1, 72.0),
                 TableOp.ResizeRow(0, 30.5),
                 TableOp.ResizeRow(1, 30.5),
+                TableOp.CellText(Cells(0, 0, 2, 2), margin = 4.0),
                 TableOp.Paste(0, 0, "a\tb\n1\t2"),
             ),
             tables,

@@ -668,6 +668,7 @@ private fun TableSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
             vm.change(ops.map { SlideEdit.Objects(vm.slideId ?: return@TableSizes, ObjectOp.Table(vm.objects.selected.single(), it)) })
             onDismiss()
         }
+        CellText(cells, ::apply)
         val clipboard = LocalContext.current.getSystemService(ClipboardManager::class.java)
         Action(KernIcons.Paste, R.string.slides_paste_cells) {
             val text = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()
@@ -709,6 +710,27 @@ private fun TableSizes(table: TableDetails, row: Int?, column: Int?, onApply: (L
     size(R.string.slides_row_height) { height ->
         (row?.let { listOf(it) } ?: (0 until table.rows).toList()).map { TableOp.ResizeRow(it, height) }
     }
+}
+
+/** The margins of the cells' text, where it stands and which way it runs. */
+@Composable
+private fun CellText(cells: Cells, apply: (TableOp) -> Unit) {
+    var typed by remember { mutableStateOf("") }
+    SheetField(stringResource(R.string.slides_cell_margins), typed, singleLine = true) { typed = it }
+    val points = typed.trim().replace(',', '.').toDoubleOrNull()
+    if (points != null && points >= 0) {
+        SheetActionRow(KernIcons.Check, stringResource(R.string.common_ok), { apply(TableOp.CellText(cells, margin = points)) })
+    }
+    SheetLabel(stringResource(R.string.ppt_align_text_in_box))
+    AnchorChoices(null) { apply(TableOp.CellText(cells, anchor = it)) }
+    SheetLabel(stringResource(R.string.slides_text_direction))
+    val directions = listOf(
+        TextDirection.HORIZONTAL to R.string.slides_direction_horizontal,
+        TextDirection.VERTICAL to R.string.slides_direction_down,
+        TextDirection.VERTICAL_270 to R.string.slides_direction_up,
+        TextDirection.STACKED to R.string.slides_direction_stacked,
+    )
+    Choices(directions.map { stringResource(it.second) }, -1) { apply(TableOp.CellText(cells, direction = directions[it].first)) }
 }
 
 /** PowerPoint's Medium Style 2, Accent 1, which the engine gives a new table. */

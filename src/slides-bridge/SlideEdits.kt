@@ -165,6 +165,14 @@ sealed interface TableOp {
     /** Fills cells from text as a spreadsheet puts it on the clipboard, from this cell on; the table grows to hold it. */
     data class Paste(val row: Int, val column: Int, val text: String) : TableOp
 
+    /** How the text of [cells] stands in them; margins in points on every side, a null leaving a setting as it is. */
+    data class CellText(
+        val cells: Cells,
+        val margin: Double? = null,
+        val anchor: TextAnchor? = null,
+        val direction: TextDirection? = null,
+    ) : TableOp
+
     /** All borders of [cells] to [line]. */
     data class Borders(val cells: Cells, val line: NewLine) : TableOp
 
