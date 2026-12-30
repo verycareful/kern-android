@@ -352,6 +352,8 @@ class KernkraftDeckObjectsEngineTest {
             deck.pictureBullet(text, start, start, dot.path)
             deck.pictureFill(slide, listOf(shape), dot.path, tile = false)
             deck.pictureFill(slide, emptyList(), dot.path, tile = true)
+            deck.objectsOn(slide, ObjectOp.SetTextBox(listOf(text.shape), TextBoxChange(warp = "textArchUp")))
+            assertEquals("textArchUp", deck.details(slide, text.shape).textBox!!.warp)
         }
     }
 

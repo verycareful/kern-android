@@ -679,6 +679,7 @@ internal object SlidesWire {
                 named(TextDirection.entries, box.getString("direction")) { it.wire },
                 box.getInt("columns"),
                 named(TextFit.entries, box.getString("fit")) { it.wire },
+                box.stringOrNull("warp"),
             )
         },
         handles = answer.getJSONArray("handles").objects().map {
@@ -1080,6 +1081,7 @@ internal object SlidesWire {
         change.direction?.let { out.put("direction", it.wire) }
         change.columns?.let { out.put("columns", it) }
         change.fit?.let { out.put("fit", it.wire) }
+        change.warp?.let { out.put("warp", it) }
         return out
     }
 

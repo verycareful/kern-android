@@ -126,6 +126,8 @@ data class TextBoxChange(
     val direction: TextDirection? = null,
     val columns: Int? = null,
     val fit: TextFit? = null,
+    /** A WordArt shape such as `textArchUp`; `textNoShape` straightens the text. */
+    val warp: String? = null,
 )
 
 /** A block of table cells. */

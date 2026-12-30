@@ -1910,4 +1910,15 @@
     <string name="slides_picture_bullet">Picture bullet</string>
     <string name="slides_picture_fill">Picture</string>
     <string name="slides_picture_tiled">Tiled picture</string>
+    <string name="slides_text_shape">Text shape</string>
+    <string name="slides_warp_arch_up">Arch up</string>
+    <string name="slides_warp_arch_down">Arch down</string>
+    <string name="slides_warp_circle">Circle</string>
+    <string name="slides_warp_wave">Wave</string>
+    <string name="slides_warp_inflate">Inflate</string>
+    <string name="slides_warp_deflate">Deflate</string>
+    <string name="slides_warp_slant_up">Slant up</string>
+    <string name="slides_warp_slant_down">Slant down</string>
+    <string name="slides_warp_chevron">Chevron</string>
+    <string name="slides_warp_triangle">Triangle</string>
 </resources>

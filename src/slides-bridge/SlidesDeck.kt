@@ -112,7 +112,15 @@ data class ThreeDDetails(
     val light: String?,
 )
 
-data class TextBoxDetails(val anchor: TextAnchor, val wrap: Boolean, val direction: TextDirection, val columns: Int, val fit: TextFit)
+data class TextBoxDetails(
+    val anchor: TextAnchor,
+    val wrap: Boolean,
+    val direction: TextDirection,
+    val columns: Int,
+    val fit: TextFit,
+    /** The WordArt shape the text follows, such as `textArchUp`; null where it is straight. */
+    val warp: String? = null,
+)
 
 data class MergedCell(val row: Int, val column: Int, val rows: Int, val columns: Int)
 

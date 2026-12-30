@@ -140,6 +140,22 @@ private const val MOST_COLUMNS = 12
 
 private val PICTURE_DPI = listOf(96, 150, 220)
 
+private const val NO_WARP = "textNoShape"
+
+/** The WordArt shapes offered, by their names in the file. */
+private val TEXT_SHAPES = listOf(
+    "textArchUp" to R.string.slides_warp_arch_up,
+    "textArchDown" to R.string.slides_warp_arch_down,
+    "textCircle" to R.string.slides_warp_circle,
+    "textWave1" to R.string.slides_warp_wave,
+    "textInflate" to R.string.slides_warp_inflate,
+    "textDeflate" to R.string.slides_warp_deflate,
+    "textSlantUp" to R.string.slides_warp_slant_up,
+    "textSlantDown" to R.string.slides_warp_slant_down,
+    "textChevron" to R.string.slides_warp_chevron,
+    "textTriangle" to R.string.slides_warp_triangle,
+)
+
 /** A sheet of rows and controls that scrolls when it is taller than the screen. */
 @Composable
 internal fun ScrollingSheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
@@ -721,6 +737,12 @@ private fun TextBoxSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         SheetLabel(stringResource(R.string.slides_columns))
         Choices(listOf("1", "2", "3"), (now?.columns ?: 1) - 1) { change(TextBoxChange(columns = it + 1)) }
         OptionRow(stringResource(R.string.slides_wrap), selected = now?.wrap != false) { change(TextBoxChange(wrap = now?.wrap == false)) }
+        SheetLabel(stringResource(R.string.slides_text_shape))
+        val straight = now?.warp == null || now.warp == NO_WARP
+        OptionRow(stringResource(R.string.slides_end_none), selected = straight) { change(TextBoxChange(warp = NO_WARP)) }
+        TEXT_SHAPES.forEach { (warp, label) ->
+            OptionRow(stringResource(label), selected = now?.warp == warp) { change(TextBoxChange(warp = warp)) }
+        }
     }
 }
 

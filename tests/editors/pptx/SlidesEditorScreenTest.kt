@@ -42,6 +42,7 @@ import dev.kern.slidesbridge.TabAlign
 import dev.kern.slidesbridge.TabStop
 import dev.kern.slidesbridge.TableDetails
 import dev.kern.slidesbridge.TableOp
+import dev.kern.slidesbridge.TextBoxChange
 import dev.kern.slidesbridge.TextCaps
 import dev.kern.slidesbridge.TextHighlight
 import java.io.File
@@ -317,6 +318,17 @@ class SlidesEditorScreenTest {
             listOf(ParagraphChange(tabs = listOf(TabStop(72.0, TabAlign.LEFT)))),
             deck.edits.flatten().filterIsInstance<SlideEdit.Paragraph>().map { it.change },
         )
+    }
+
+    @Test
+    fun text_is_given_a_word_art_shape_from_the_text_box_sheet() {
+        compose.runOnIdle { vm.objects.insertShape("rect") }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(label(R.string.slides_text_box)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(label(R.string.slides_warp_arch_up)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        val op = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().last().op as ObjectOp.SetTextBox
+        assertEquals(TextBoxChange(warp = "textArchUp"), op.change)
     }
 
     /** Where the slide point is in the canvas. */
