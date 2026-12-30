@@ -158,11 +158,11 @@
     <string name="create_text_or_code">Text or Code</string>
     <string name="create_text_or_code_hint">.txt, or any ending you type</string>
     <string name="create_new_title">New %1$s File</string>
-    <string name="create_name">Name</string>
+    <string name="create_name">Ngklel</string>
     <string name="create_folder">Folder</string>
     <string name="create_book_title">Title</string>
     <string name="create_book_author">Author</string>
-    <string name="create_book_language">Language</string>
+    <string name="create_book_language">Tekoi</string>
     <string name="settings_group_spelling">Spelling</string>
     <string name="spell_check">Check Spelling</string>
     <string name="spell_check_sub">Underlines words no dictionary has</string>
@@ -1089,7 +1089,7 @@
     <string name="slides_master_add">Add master</string>
     <string name="slides_master_rename">Rename the shown page</string>
     <string name="slides_master_delete">Delete the shown page</string>
-    <string name="slides_master_name">Name</string>
+    <string name="slides_master_name">Ngklel</string>
     <string name="slides_master_placeholder">Add placeholder</string>
     <string name="slides_master_ph_title">Title</string>
     <string name="slides_master_ph_body">Text</string>
