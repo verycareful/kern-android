@@ -428,6 +428,8 @@ sealed interface SlideEdit {
     /** A null [link] removes the link. */
     data class Link(val target: Target, val from: Position, val to: Position, val link: LinkChoice?) : SlideEdit
 
+    data class Paragraph(val target: Target, val from: Position, val to: Position, val change: ParagraphChange) : SlideEdit
+
     /** Gives the range the style last copied. */
     data class PasteStyle(val target: Target, val from: Position, val to: Position) : SlideEdit
 }

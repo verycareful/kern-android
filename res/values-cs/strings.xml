@@ -1250,4 +1250,17 @@
     <string name="slides_colour_orange">Oranžová</string>
     <string name="slides_colour_dark_orange">Tmavě oranžová</string>
     <string name="slides_colour_brown">Hnědá</string>
+    <string name="slides_font">Font</string>
+    <string name="slides_no_highlight">No highlight</string>
+    <string name="slides_superscript">Superscript</string>
+    <string name="slides_subscript">Subscript</string>
+    <string name="slides_small_caps">Small capitals</string>
+    <string name="slides_all_caps">All capitals</string>
+    <string name="slides_no_caps">As typed</string>
+    <string name="slides_letter_spacing">Letter spacing</string>
+    <string name="slides_line_spacing">Line spacing</string>
+    <string name="slides_space_before">Space before</string>
+    <string name="slides_space_after">Space after</string>
+    <string name="slides_left_to_right">Left to right</string>
+    <string name="slides_right_to_left">Right to left</string>
 </resources>

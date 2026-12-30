@@ -255,6 +255,31 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun text_takes_a_font_a_highlight_capitals_spacing_and_a_direction() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val text = Target(slide, deck.make(slide, ObjectOp.InsertTextBox(box)))
+            val start = Position(0, 0)
+            val end = Position(0, 4)
+            deck.insertText(text, start, start, "Kern")
+            val changes = RunChange(
+                typeface = "Arial",
+                highlight = TextHighlight.Of("FFFF00"),
+                baseline = 30.0,
+                caps = TextCaps.SMALL,
+                spacing = 1.0,
+            )
+            deck.setRunStyle(text, start, end, changes)
+            deck.setRunStyle(text, start, end, RunChange(highlight = TextHighlight.None, caps = TextCaps.NONE))
+            val paragraph = ParagraphChange(rtl = true, line = Spacing.Percent(150.0), before = Spacing.Points(6.0))
+            deck.edit(listOf(SlideEdit.Paragraph(text, start, end, paragraph)))
+            val style = deck.style(text, start, end)
+            assertEquals("Arial", style.typeface)
+            assertEquals(30.0, style.baseline!!, 0.0)
+        }
+    }
+
+    @Test
     fun replaced_text_keeps_its_look_and_every_body_is_found() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

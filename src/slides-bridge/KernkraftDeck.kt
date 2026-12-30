@@ -483,7 +483,31 @@ internal object SlidesWire {
         change.underline?.let { style.put("underline", it) }
         change.size?.let { style.put("size", it.toDouble()) }
         change.colour?.let { style.put("colour", JSONObject().put("rgb", it)) }
+        change.typeface?.let { style.put("typeface", it) }
+        change.highlight?.let {
+            val wire: Any = when (it) {
+                TextHighlight.None -> "none"
+                is TextHighlight.Of -> JSONObject().put("rgb", it.colour)
+            }
+            style.put("highlight", wire)
+        }
+        change.baseline?.let { style.put("baseline", it) }
+        change.caps?.let { style.put("caps", it.wire) }
+        change.spacing?.let { style.put("spacing", it) }
         return style
+    }
+
+    private fun paragraphChange(change: ParagraphChange): JSONObject {
+        fun spacing(spacing: Spacing) = when (spacing) {
+            is Spacing.Percent -> JSONObject().put("percent", spacing.value)
+            is Spacing.Points -> JSONObject().put("points", spacing.value)
+        }
+        val wire = JSONObject()
+        change.rtl?.let { wire.put("rtl", it) }
+        change.line?.let { wire.put("line", spacing(it)) }
+        change.before?.let { wire.put("before", spacing(it)) }
+        change.after?.let { wire.put("after", spacing(it)) }
+        return wire
     }
 
     fun caret(answer: JSONObject): Caret {
@@ -515,6 +539,8 @@ internal object SlidesWire {
         align = answer.stringOrNull("align")?.let { wire -> Align.entries.firstOrNull { it.wire == wire } },
         strike = toggle(answer.optString("strike", "off")),
         level = answer.optInt("level"),
+        typeface = answer.stringOrNull("typeface"),
+        baseline = if (answer.isNull("baseline")) null else answer.getDouble("baseline"),
     )
 
     private fun toggle(value: String) = when (value) {
@@ -864,6 +890,9 @@ internal object SlidesWire {
         is SlideEdit.Strike -> tagged("setRunStyle")
             .put("range", range(edit.target, edit.from, edit.to))
             .put("style", JSONObject().put("strike", edit.strike))
+        is SlideEdit.Paragraph -> tagged("setParagraphStyle")
+            .put("range", range(edit.target, edit.from, edit.to))
+            .put("change", paragraphChange(edit.change))
         is SlideEdit.Link -> tagged("setLink")
             .put("range", range(edit.target, edit.from, edit.to))
             .put("link", link(edit.link))

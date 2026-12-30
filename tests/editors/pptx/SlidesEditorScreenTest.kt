@@ -8,26 +8,32 @@ import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import dev.kern.R
 import dev.kern.shared.theme.KernTheme
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.ParagraphChange
+import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.SlideEdit
+import dev.kern.slidesbridge.Spacing
+import dev.kern.slidesbridge.TextCaps
+import dev.kern.slidesbridge.TextHighlight
 import java.io.File
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
@@ -153,6 +159,59 @@ class SlidesEditorScreenTest {
         assertNull(vm.masterPage)
         assertTrue(vm.dirty)
         assertEquals(1, deck.edits.size)
+    }
+
+    @Test
+    fun the_font_sheet_changes_the_font_its_place_on_the_line_and_its_highlight() {
+        // Inside a word, so the whole word takes each change.
+        tapText(2)
+        fun open() = compose.onNodeWithContentDescription(label(R.string.slides_font)).performSemanticsAction(SemanticsActions.OnClick)
+        fun tap(text: Int) {
+            compose.onNodeWithText(label(text)).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        open()
+        tap(R.string.slides_superscript)
+        open()
+        tap(R.string.slides_subscript)
+        open()
+        tap(R.string.slides_small_caps)
+        open()
+        tap(R.string.slides_no_highlight)
+        open()
+        tap(R.string.slides_theme_heading)
+        open()
+        compose.onNode(hasSetTextAction()).performTextReplacement("Arial")
+        tap(R.string.common_ok)
+        assertEquals(
+            listOf(
+                RunChange(baseline = 30.0),
+                RunChange(baseline = -25.0),
+                RunChange(caps = TextCaps.SMALL),
+                RunChange(highlight = TextHighlight.None),
+                RunChange(typeface = "+mj-lt"),
+                RunChange(typeface = "Arial"),
+            ),
+            deck.styles.map { it.third },
+        )
+    }
+
+    @Test
+    fun the_paragraph_sheet_sets_the_spacing_and_the_direction_of_text() {
+        tapText(5)
+        fun open() = compose.onNodeWithContentDescription(label(R.string.ppt_para_align)).performSemanticsAction(SemanticsActions.OnClick)
+        fun tap(text: String) {
+            compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        open()
+        tap(label(R.string.slides_right_to_left))
+        open()
+        tap("1.5")
+        assertEquals(
+            listOf(ParagraphChange(rtl = true), ParagraphChange(line = Spacing.Percent(150.0))),
+            deck.edits.flatten().filterIsInstance<SlideEdit.Paragraph>().map { it.change },
+        )
     }
 
     /** Where the slide point is in the canvas. */

@@ -158,7 +158,7 @@ private const val BLINK_MS = 1000
 private val FONT_SIZES = listOf(12f, 14f, 16f, 18f, 20f, 24f, 28f, 32f, 36f, 40f, 44f, 48f, 54f, 60f, 72f)
 
 
-private enum class PickSheet { SIZE, COLOUR, ALIGN, INK }
+private enum class PickSheet { FONT, SIZE, COLOUR, ALIGN, INK }
 
 private enum class PasswordAction { SET, REMOVE }
 
@@ -330,6 +330,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         ProblemSheet(vm, onDismiss = { problemsOpen = false })
     }
     when (sheet) {
+        PickSheet.FONT -> FontSheet(vm, onDismiss = { sheet = null })
         PickSheet.SIZE -> SizeSheet(vm, onDismiss = { sheet = null })
         PickSheet.COLOUR -> ColourSheet(vm, onDismiss = { sheet = null })
         PickSheet.ALIGN -> AlignSheet(vm, onDismiss = { sheet = null })
@@ -505,6 +506,7 @@ private fun slideTools(
                 vm::toggleUnderline,
                 active = style.underline == Toggle.ON,
             ),
+            tool(KernIcons.Text, stringResource(R.string.slides_font), { onSheet(PickSheet.FONT) }),
             tool(KernIcons.FontSize, stringResource(R.string.ppt_font_size_desc), { onSheet(PickSheet.SIZE) })
                 .copy(label = style.size?.let { it.roundToInt().toString() }),
             tool(KernIcons.FontColor, stringResource(R.string.ppt_font_color_desc), { onSheet(PickSheet.COLOUR) }),
@@ -690,6 +692,9 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         })
         LinkRows(vm, onDismiss)
         val target = vm.editor?.target
+        ParagraphSpacing { change ->
+            paragraphs { t, f, to -> SlideEdit.Paragraph(t, f, to, change) }
+        }
         if (target != null && target.cell == null) {
             SheetLabel(stringResource(R.string.ppt_align_text_in_box))
             AnchorChoices(vm.objects.details?.textBox?.anchor) {

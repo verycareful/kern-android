@@ -48,6 +48,40 @@ class SlidesWireTest {
     }
 
     @Test
+    fun the_look_of_text_and_paragraphs_is_written_as_the_engine_reads_it() {
+        val style = SlidesWire.runChange(
+            RunChange(
+                typeface = "Arial",
+                highlight = TextHighlight.Of("FFFF00"),
+                baseline = 30.0,
+                caps = TextCaps.ALL,
+                spacing = -1.0,
+            ),
+        )
+        assertEquals("Arial", style.getString("typeface"))
+        assertEquals("FFFF00", style.getJSONObject("highlight").getString("rgb"))
+        assertEquals(30.0, style.getDouble("baseline"), 0.0)
+        assertEquals("all", style.getString("caps"))
+        assertEquals(-1.0, style.getDouble("spacing"), 0.0)
+        assertEquals("none", SlidesWire.runChange(RunChange(highlight = TextHighlight.None)).getString("highlight"))
+        val target = Target(256, 2)
+        val edit = SlidesWire.edit(
+            SlideEdit.Paragraph(
+                target,
+                Position(0, 0),
+                Position(0, 4),
+                ParagraphChange(rtl = true, line = Spacing.Percent(150.0), before = Spacing.Points(6.0), after = Spacing.Points(12.0)),
+            ),
+        )
+        assertEquals("setParagraphStyle", edit.getString("type"))
+        val change = edit.getJSONObject("change")
+        assertEquals(true, change.getBoolean("rtl"))
+        assertEquals(150.0, change.getJSONObject("line").getDouble("percent"), 0.0)
+        assertEquals(6.0, change.getJSONObject("before").getDouble("points"), 0.0)
+        assertEquals(12.0, change.getJSONObject("after").getDouble("points"), 0.0)
+    }
+
+    @Test
     fun a_refusal_carries_its_kind_and_words() {
         val error = assertThrows(SlidesException::class.java) {
             SlidesWire.answer("""{"ok":false,"kind":"NoText","message":"shape 4 has no text"}""")

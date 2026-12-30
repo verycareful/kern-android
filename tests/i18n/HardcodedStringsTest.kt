@@ -181,6 +181,8 @@ class HardcodedStringsTest {
             "src/editors/pptx/SlideExportSheets.kt|US" to "a country code",
             "src/editors/pptx/SlidePrint.kt|{}.pdf" to "a file name",
             "src/editors/pptx/SlidesEditorScreen.kt|{}.pdf" to "a file name",
+            "src/editors/pptx/SlideTextSheets.kt|+mj-lt" to "the theme's heading font, as the deck names it",
+            "src/editors/pptx/SlideTextSheets.kt|+mn-lt" to "the theme's body font, as the deck names it",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0.25 0 E" to "a motion path written into the deck",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L -0.25 0 E" to "a motion path written into the deck",
             "src/editors/pptx/SlideAnimationSheet.kt|M 0 0 L 0 0.25 E" to "a motion path written into the deck",

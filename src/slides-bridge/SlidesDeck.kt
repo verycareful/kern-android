@@ -249,6 +249,37 @@ data class TextStyle(
     val strike: Toggle = Toggle.OFF,
     /** The indent level of the first paragraph, from 0. */
     val level: Int = 0,
+    /** The font's name, or `+mj-lt` or `+mn-lt` for the theme's; null where it differs. */
+    val typeface: String? = null,
+    /** How far above the line, as a percentage of the size; null where it differs. */
+    val baseline: Double? = null,
+)
+
+/** Which letters stand as capitals. */
+enum class TextCaps(val wire: String) { NONE("none"), SMALL("small"), ALL("all") }
+
+/** What a highlight is changed to. */
+sealed interface TextHighlight {
+    data object None : TextHighlight
+
+    /** `RRGGBB`. */
+    data class Of(val colour: String) : TextHighlight
+}
+
+/** The room a line or a gap between paragraphs takes. */
+sealed interface Spacing {
+    /** A percentage of single spacing. */
+    data class Percent(val value: Double) : Spacing
+
+    data class Points(val value: Double) : Spacing
+}
+
+/** A change to how paragraphs are set; a null leaves that part as it is. */
+data class ParagraphChange(
+    val rtl: Boolean? = null,
+    val line: Spacing? = null,
+    val before: Spacing? = null,
+    val after: Spacing? = null,
 )
 
 /** A change to the look of text; a null leaves that part as it is. */
@@ -259,6 +290,13 @@ data class RunChange(
     val size: Float? = null,
     /** `RRGGBB`. */
     val colour: String? = null,
+    val typeface: String? = null,
+    val highlight: TextHighlight? = null,
+    /** Percent of the size above the line: 30 is superscript, -25 subscript, 0 neither. */
+    val baseline: Double? = null,
+    val caps: TextCaps? = null,
+    /** Between letters, in points. */
+    val spacing: Double? = null,
 ) {
     /** This change with [later] made on top of it. */
     fun then(later: RunChange) = RunChange(
@@ -267,6 +305,11 @@ data class RunChange(
         underline = later.underline ?: underline,
         size = later.size ?: size,
         colour = later.colour ?: colour,
+        typeface = later.typeface ?: typeface,
+        highlight = later.highlight ?: highlight,
+        baseline = later.baseline ?: baseline,
+        caps = later.caps ?: caps,
+        spacing = later.spacing ?: spacing,
     )
 }
 
