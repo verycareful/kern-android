@@ -30,11 +30,17 @@ import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.TimingOp
 
+/** The effects that bring an object on or take it off, under the engine's names. */
+private val ENTRANCES = listOf(
+    "appear", "fade", "flyIn", "wipe", "split", "circle", "wheel", "randomBars", "zoom",
+    "blinds", "box", "checkerboard", "diamond", "dissolve", "plus", "strips", "wedge",
+)
+
 /** The effects Kern adds, by the kind of animation, under the engine's names. */
 private val EFFECTS = mapOf(
-    "entrance" to listOf("appear", "fade", "flyIn", "wipe", "split", "circle", "wheel", "randomBars", "zoom"),
+    "entrance" to ENTRANCES,
     "emphasis" to listOf("growShrink", "spin", "transparency"),
-    "exit" to listOf("appear", "fade", "flyIn", "wipe", "split", "circle", "wheel", "randomBars", "zoom"),
+    "exit" to ENTRANCES,
     "path" to listOf("custom"),
 )
 
@@ -109,8 +115,9 @@ internal fun AnimationSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
                 OptionRow("${number + 1}. $name · ${what.joinToString(" · ")}", selected = open == number) {
                     open = if (open == number) null else number
                 }
-                if (open == number && editable && !effect.triggered) {
-                    EffectControls(number, effect, effects.lastIndex, ::change) { open = it }
+                if (open == number && editable) {
+                    if (!effect.triggered) EffectControls(number, effect, effects.lastIndex, ::change) { open = it }
+                    TriggerChoices(number, effect, names, ::change) { open = null }
                 }
             }
 
@@ -125,11 +132,15 @@ internal fun AnimationSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
                 )
             } else {
+                var byParagraph by remember { mutableStateOf(false) }
+                OptionRow(stringResource(R.string.slides_by_paragraph), selected = byParagraph) { byParagraph = !byParagraph }
                 for ((kind, offered) in EFFECTS) {
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
                         Text(timingName(kind), style = KernType.body, color = KernTheme.colors.text, modifier = Modifier.padding(8.dp, 12.dp))
                         for (effect in offered) {
-                            TextButton(onClick = { change(TimingOp.Add(selected, kind, effect)) }) { Text(timingName(effect)) }
+                            TextButton(onClick = { change(TimingOp.Add(selected, kind, effect, byParagraph = byParagraph)) }) {
+                                Text(timingName(effect))
+                            }
                         }
                     }
                 }
@@ -167,6 +178,28 @@ private fun EffectControls(number: Int, effect: SlideEffect, last: Int, change: 
             for ((label, path) in PATHS) {
                 TextButton(onClick = { change(TimingOp.Path(number, path)) }) { Text(stringResource(label)) }
             }
+        }
+    }
+}
+
+/** Which shape's tap starts the effect, or none, to run it with the slide's other effects. */
+@Composable
+private fun TriggerChoices(
+    number: Int,
+    effect: SlideEffect,
+    names: Map<Int, String>,
+    change: (TimingOp) -> Unit,
+    done: () -> Unit,
+) {
+    Heading(stringResource(R.string.slides_trigger))
+    OptionRow(stringResource(R.string.slides_trigger_none), selected = !effect.triggered) {
+        change(TimingOp.Trigger(number, null))
+        done()
+    }
+    for ((shape, name) in names) {
+        OptionRow(name, selected = false) {
+            change(TimingOp.Trigger(number, shape))
+            done()
         }
     }
 }

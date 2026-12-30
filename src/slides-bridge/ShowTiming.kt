@@ -35,7 +35,17 @@ data class SlideEffect(
 
 /** A change to a slide's animations and transition. */
 sealed interface TimingOp {
-    data class Add(val shape: Int, val kind: String, val effect: String, val start: String = "onClick") : TimingOp
+    data class Add(
+        val shape: Int,
+        val kind: String,
+        val effect: String,
+        val start: String = "onClick",
+        /** One effect for each paragraph of the shape's text. */
+        val byParagraph: Boolean = false,
+    ) : TimingOp
+
+    /** Runs the effect on a tap of the shape [trigger], or with the slide's other effects where null. */
+    data class Trigger(val effect: Int, val trigger: Int?) : TimingOp
 
     data class Remove(val effect: Int) : TimingOp
 
@@ -61,6 +71,8 @@ internal object TimingWire {
 
     fun op(op: TimingOp): JSONObject = when (op) {
         is TimingOp.Add -> tagged("addEffect").put("shape", op.shape).put("class", op.kind).put("effect", op.effect).put("start", op.start)
+            .also { if (op.byParagraph) it.put("byParagraph", true) }
+        is TimingOp.Trigger -> tagged("setTrigger").put("effect", op.effect).put("trigger", op.trigger ?: JSONObject.NULL)
         is TimingOp.Remove -> tagged("removeEffect").put("effect", op.effect)
         is TimingOp.Reorder -> tagged("reorderEffect").put("effect", op.effect).put("to", op.to)
         is TimingOp.Start -> tagged("setStart").put("effect", op.effect).put("start", op.start)

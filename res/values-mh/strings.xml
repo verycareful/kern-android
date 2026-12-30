@@ -1259,4 +1259,7 @@
     <string name="slides_blur">Blur</string>
     <string name="slides_cell_margins">Cell margins in points</string>
     <string name="slides_save_embedded">Save embedded file</string>
+    <string name="slides_trigger">Starts on a tap of</string>
+    <string name="slides_trigger_none">With the slide\'s other effects</string>
+    <string name="slides_by_paragraph">One paragraph at a time</string>
 </resources>

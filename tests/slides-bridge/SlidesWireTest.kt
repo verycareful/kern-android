@@ -99,6 +99,14 @@ class SlidesWireTest {
     }
 
     @Test
+    fun triggers_and_paragraph_effects_are_written_as_the_engine_reads_them() {
+        val add = TimingWire.op(TimingOp.Add(4, "entrance", "fade", byParagraph = true))
+        assertEquals(true, add.getBoolean("byParagraph"))
+        assertEquals(9, TimingWire.op(TimingOp.Trigger(1, 9)).getInt("trigger"))
+        assertTrue(TimingWire.op(TimingOp.Trigger(1, null)).isNull("trigger"))
+    }
+
+    @Test
     fun a_refusal_carries_its_kind_and_words() {
         val error = assertThrows(SlidesException::class.java) {
             SlidesWire.answer("""{"ok":false,"kind":"NoText","message":"shape 4 has no text"}""")
