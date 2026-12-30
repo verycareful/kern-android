@@ -3,6 +3,9 @@
 
 package dev.kern.editors.pptx
 
+import kotlin.math.roundToInt
+import java.nio.ByteOrder
+import java.nio.ByteBuffer
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -17,6 +20,14 @@ import java.io.File
 import java.util.UUID
 
 /** The picture types a deck keeps as they are. */
+private const val VECTOR_HEAD = 64 * 1024
+private const val EMF_SIGNATURE = 0x464D4520
+private val WMF_KEY = 0x9AC6CDD7.toInt()
+private val SVG_TAG = Regex("<svg[\\s>][^>]*>?")
+private val VIEW_BOX = Regex("\\sviewBox\\s*=\\s*[\"']([^\"']*)[\"']")
+private val SVG_WIDTH = Regex("\\swidth\\s*=\\s*[\"']\\s*([0-9.]+)")
+private val SVG_HEIGHT = Regex("\\sheight\\s*=\\s*[\"']\\s*([0-9.]+)")
+private val BETWEEN = Regex("[\\s,]+")
 private val KEPT_TYPES = setOf("image/png", "image/jpeg", "image/gif", "image/bmp", "image/tiff")
 
 /** The share of the slide a new picture is fitted into, each way. */
@@ -46,11 +57,15 @@ data class PickedPicture(val file: File, val width: Int, val height: Int) {
  */
 object PicturePick {
 
-    fun prepare(context: Context, source: Uri, folder: File): PickedPicture {
+    /** [vectors] keeps an SVG, EMF or WMF as it is, for the one place the engine takes them: putting a picture in. */
+    fun prepare(context: Context, source: Uri, folder: File, vectors: Boolean = false): PickedPicture {
         val file = File(folder, "picture-${UUID.randomUUID()}")
         val input = context.contentResolver.openInputStream(source)
             ?: throw UiTextIOException(uiText(R.string.slides_picture_failed))
         input.use { from -> file.outputStream().use { from.copyTo(it) } }
+        if (vectors) {
+            vectorSize(head(file))?.let { (width, height) -> return PickedPicture(file, width, height) }
+        }
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
         val turn = uprightTurn(orientationOf(file))
@@ -60,6 +75,36 @@ object PicturePick {
             return PickedPicture(file, bounds.outWidth.coerceAtLeast(1), bounds.outHeight.coerceAtLeast(1))
         }
         return rewrite(file, bounds, turn)
+    }
+
+    private fun head(file: File): ByteArray = file.inputStream().use { from ->
+        val into = ByteArray(minOf(file.length(), VECTOR_HEAD.toLong()).toInt())
+        var read = 0
+        while (read < into.size) {
+            val n = from.read(into, read, into.size - read)
+            if (n < 0) break
+            read += n
+        }
+        into.copyOf(read)
+    }
+
+    /** The shape of a vector picture that starts with [head], as a width and a height in its own units, or null for any other file. */
+    fun vectorSize(head: ByteArray): Pair<Int, Int>? {
+        val bytes = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN)
+        fun size(width: Int, height: Int) = if (width > 0 && height > 0) width to height else 1 to 1
+        // An EMF's header: record type 1, and ' EMF' at byte 40. Its frame is at byte 24.
+        if (head.size >= 44 && bytes.getInt(0) == 1 && bytes.getInt(40) == EMF_SIGNATURE) {
+            return size(bytes.getInt(32) - bytes.getInt(24), bytes.getInt(36) - bytes.getInt(28))
+        }
+        // A placeable WMF, with its box at byte 6.
+        if (head.size >= 14 && bytes.getInt(0) == WMF_KEY) {
+            return size(bytes.getShort(10) - bytes.getShort(6), bytes.getShort(12) - bytes.getShort(8))
+        }
+        val tag = SVG_TAG.find(String(head, Charsets.UTF_8))?.value ?: return null
+        val box = VIEW_BOX.find(tag)?.groupValues?.get(1)?.trim()?.split(BETWEEN)?.mapNotNull(String::toFloatOrNull)
+        if (box?.size == 4) return size(box[2].roundToInt(), box[3].roundToInt())
+        fun side(pattern: Regex) = pattern.find(tag)?.groupValues?.get(1)?.toFloatOrNull()?.roundToInt() ?: 0
+        return size(side(SVG_WIDTH), side(SVG_HEIGHT))
     }
 
     private fun orientationOf(file: File): Int =

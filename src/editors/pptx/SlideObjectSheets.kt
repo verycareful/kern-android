@@ -255,10 +255,15 @@ internal fun ObjectSheets(
 }
 
 /** Opens the picker for a picture file, and puts what is picked on the slide. */
+/** Every picture, and the types a phone may give an EMF or WMF, which are not under `image/`. */
+internal val INSERT_PICTURES = arrayOf(
+    "image/*", "application/emf", "application/x-emf", "application/x-msmetafile", "application/wmf", "application/x-wmf",
+)
+
 @Composable
-internal fun rememberPicturePicker(onPicked: (Uri) -> Unit): () -> Unit {
+internal fun rememberPicturePicker(types: Array<String> = arrayOf("image/*"), onPicked: (Uri) -> Unit): () -> Unit {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(onPicked) }
-    return { launcher.launch(arrayOf("image/*")) }
+    return { launcher.launch(types) }
 }
 
 @Composable

@@ -213,7 +213,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
             else -> exportFolder.launch(null)
         }
     }
-    val pickPicture = rememberPicturePicker(vm::insertPicture)
+    val pickPicture = rememberPicturePicker(INSERT_PICTURES, vm::insertPicture)
     val pickModel = rememberModelPicker(vm::insertModel)
     val pickClip = rememberClipPicker(vm::insertMedia)
 

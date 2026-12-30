@@ -1228,7 +1228,7 @@ class SlidesEditorViewModel(
         endEditing()
         viewModelScope.launch {
             val picture = withContext(io) {
-                runCatching { PicturePick.prepare(getApplication(), source, folder) }
+                runCatching { PicturePick.prepare(getApplication(), source, folder, vectors = true) }
             }.getOrElse {
                 message = it.uiReason(uiText(R.string.slides_picture_failed))
                 return@launch

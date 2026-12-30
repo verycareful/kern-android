@@ -90,6 +90,18 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun an_svg_is_put_in_as_a_picture() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val svg = File.createTempFile("drawing", ".svg").apply {
+                writeText("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>""")
+            }
+            val made = deck.insertPicture(slide, svg.path, box).shapes.single()
+            assertEquals("picture", deck.layer(slide, made).kind)
+        }
+    }
+
+    @Test
     fun objects_are_inserted_arranged_and_styled() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id
