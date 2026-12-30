@@ -96,26 +96,6 @@ internal val PALETTE = listOf(
     "6D4C41" to R.string.slides_colour_brown,
 )
 
-private val SHAPE_PRESETS = listOf(
-    "rect" to R.string.slides_shape_rectangle,
-    "roundRect" to R.string.slides_shape_rounded,
-    "ellipse" to R.string.slides_shape_ellipse,
-    "triangle" to R.string.slides_shape_triangle,
-    "rtTriangle" to R.string.slides_shape_right_triangle,
-    "diamond" to R.string.slides_shape_diamond,
-    "parallelogram" to R.string.slides_shape_parallelogram,
-    "pentagon" to R.string.slides_shape_pentagon,
-    "hexagon" to R.string.slides_shape_hexagon,
-    "star5" to R.string.slides_shape_star,
-    "heart" to R.string.slides_shape_heart,
-    "cloud" to R.string.slides_shape_cloud,
-    "wedgeRectCallout" to R.string.slides_shape_callout,
-    "rightArrow" to R.string.slides_shape_arrow_right,
-    "leftArrow" to R.string.slides_shape_arrow_left,
-    "upArrow" to R.string.slides_shape_arrow_up,
-    "downArrow" to R.string.slides_shape_arrow_down,
-)
-
 private val LINE_WIDTHS = listOf(0.75, 1.0, 1.5, 2.25, 3.0, 4.5, 6.0)
 
 private val DASHES = listOf(
@@ -305,12 +285,10 @@ private fun InsertSheet(
         }
         Action(KernIcons.Arrange, R.string.slides_objects) { onSheet(ObjectSheet.OBJECTS) }
         SheetLabel(stringResource(R.string.slides_insert_shape))
-        SHAPE_PRESETS.forEach { (preset, name) ->
-            OptionRow(stringResource(name), selected = false) {
-                vm.endEditing()
-                vm.objects.insertShape(preset)
-                onDismiss()
-            }
+        ShapeList { preset ->
+            vm.endEditing()
+            vm.objects.insertShape(preset)
+            onDismiss()
         }
     }
 }
@@ -319,9 +297,7 @@ private fun InsertSheet(
 @Composable
 private fun ShapeChoices(title: Int, onPick: (String) -> Unit) {
     SheetLabel(stringResource(title))
-    SHAPE_PRESETS.forEach { (preset, name) ->
-        OptionRow(stringResource(name), selected = false) { onPick(preset) }
-    }
+    ShapeList(onPick)
 }
 
 @Composable

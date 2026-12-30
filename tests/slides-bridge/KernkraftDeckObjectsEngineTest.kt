@@ -102,6 +102,16 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun every_shape_the_app_offers_can_be_put_in() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val presets = dev.kern.editors.pptx.SHAPE_GROUPS.flatMap { group -> group.shapes.map { it.first } }
+            val refused = presets.filter { runCatching { deck.make(slide, ObjectOp.InsertShape(it, box)) }.isFailure }
+            assertEquals(emptyList<String>(), refused)
+        }
+    }
+
+    @Test
     fun objects_are_inserted_arranged_and_styled() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id
