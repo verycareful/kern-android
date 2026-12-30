@@ -278,6 +278,17 @@ class KernkraftDeckObjectsEngineTest {
             )
             deck.setRunStyle(text, start, end, changes)
             deck.setRunStyle(text, start, end, RunChange(highlight = TextHighlight.None, caps = TextCaps.NONE))
+            val dressed = RunChange(
+                underlineStyle = "wavy",
+                underlineColour = TextHighlight.Of("FF0000"),
+                doubleStrike = true,
+                outline = TextHighlight.Of("000000"),
+                effects = NewEffects(glow = ColourRef.Rgb("43A047") to 8.0, reflection = true),
+            )
+            deck.setRunStyle(text, start, end, dressed)
+            assertEquals("wavy", deck.style(text, start, end).underlineStyle)
+            assertEquals("double", deck.style(text, start, end).strikeStyle)
+            deck.setRunStyle(text, start, end, RunChange(underlineColour = TextHighlight.None, outline = TextHighlight.None))
             val paragraph = ParagraphChange(rtl = true, line = Spacing.Percent(150.0), before = Spacing.Points(6.0))
             deck.edit(listOf(SlideEdit.Paragraph(text, start, end, paragraph)))
             val style = deck.style(text, start, end)

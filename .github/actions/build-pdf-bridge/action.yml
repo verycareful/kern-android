@@ -15,7 +15,7 @@ inputs:
     description: >
       kernkraft to build from: a release tag, or the full 40-character hash
       of a commit (a development commit before the release it belongs to).
-    default: f4240f0fc1318341d6a03eefdb28df24852e0060
+    default: ceba7c0cddbc13b029317fc1066960d3b35d2623
   abis:
     description: Space-separated cargo-ndk ABIs to build.
     default: arm64-v8a armeabi-v7a x86_64

@@ -13,6 +13,8 @@ import dev.kern.R
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.slidesbridge.ColourRef
+import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ParagraphChange
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.Spacing
@@ -75,6 +77,36 @@ internal fun FontSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         ).forEach { (label, caps) ->
             OptionRow(stringResource(label), selected = false) { apply(RunChange(caps = caps)) }
         }
+        listOf(
+            R.string.slides_underline_double to "dbl",
+            R.string.slides_underline_heavy to "heavy",
+            R.string.slides_underline_dotted to "dotted",
+            R.string.slides_underline_dashed to "dash",
+            R.string.slides_underline_wavy to "wavy",
+        ).forEach { (label, kind) ->
+            val selected = style.underlineStyle == kind
+            OptionRow(stringResource(label), selected = selected) {
+                apply(RunChange(underlineStyle = if (selected) "none" else kind))
+            }
+        }
+        SheetLabel(stringResource(R.string.slides_underline_colour))
+        Swatches { apply(RunChange(underlineColour = TextHighlight.Of(it))) }
+        val struckTwice = style.strikeStyle == "double"
+        OptionRow(stringResource(R.string.slides_strike_double), selected = struckTwice) {
+            apply(RunChange(doubleStrike = !struckTwice))
+        }
+        SheetLabel(stringResource(R.string.slides_text_outline))
+        Swatches { apply(RunChange(outline = TextHighlight.Of(it))) }
+        OptionRow(stringResource(R.string.slides_end_none), selected = false) { apply(RunChange(outline = TextHighlight.None)) }
+        OptionRow(stringResource(R.string.slides_text_shadow), selected = false) {
+            apply(RunChange(effects = NewEffects(shadow = SHADOW)))
+        }
+        SheetLabel(stringResource(R.string.slides_text_glow))
+        Swatches { apply(RunChange(effects = NewEffects(glow = ColourRef.Rgb(it) to GLOW_RADIUS))) }
+        OptionRow(stringResource(R.string.slides_text_reflection), selected = false) {
+            apply(RunChange(effects = NewEffects(reflection = true)))
+        }
+        OptionRow(stringResource(R.string.slides_text_no_effect), selected = false) { apply(RunChange(effects = NewEffects())) }
         SheetLabel(stringResource(R.string.slides_letter_spacing))
         Choices(LETTER_SPACINGS.map { stringResource(R.string.fmt_font_size_pt, it) }, selected = -1) {
             apply(RunChange(spacing = LETTER_SPACINGS[it].toDouble()))

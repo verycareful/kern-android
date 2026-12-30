@@ -1285,4 +1285,16 @@
     <string name="slides_warp_slant_down">Inclinato in basso</string>
     <string name="slides_warp_chevron">Gallone</string>
     <string name="slides_warp_triangle">Triangolo</string>
+    <string name="slides_underline_double">Double underline</string>
+    <string name="slides_underline_heavy">Heavy underline</string>
+    <string name="slides_underline_dotted">Dotted underline</string>
+    <string name="slides_underline_dashed">Dashed underline</string>
+    <string name="slides_underline_wavy">Wavy underline</string>
+    <string name="slides_underline_colour">Underline colour</string>
+    <string name="slides_strike_double">Double strikethrough</string>
+    <string name="slides_text_outline">Text outline</string>
+    <string name="slides_text_shadow">Text shadow</string>
+    <string name="slides_text_glow">Text glow</string>
+    <string name="slides_text_reflection">Text reflection</string>
+    <string name="slides_text_no_effect">No text effect</string>
 </resources>

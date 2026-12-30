@@ -192,6 +192,10 @@ class SlidesEditorScreenTest {
         open()
         tap(R.string.slides_theme_heading)
         open()
+        tap(R.string.slides_underline_wavy)
+        open()
+        tap(R.string.slides_strike_double)
+        open()
         compose.onNode(hasSetTextAction()).performTextReplacement("Arial")
         tap(R.string.common_ok)
         assertEquals(
@@ -201,6 +205,8 @@ class SlidesEditorScreenTest {
                 RunChange(caps = TextCaps.SMALL),
                 RunChange(highlight = TextHighlight.None),
                 RunChange(typeface = "+mj-lt"),
+                RunChange(underlineStyle = "wavy"),
+                RunChange(doubleStrike = true),
                 RunChange(typeface = "Arial"),
             ),
             deck.styles.map { it.third },

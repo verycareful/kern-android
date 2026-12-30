@@ -428,8 +428,8 @@ private fun LineSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
 
 private fun trimmed(value: Double) = if (value == value.toInt().toDouble()) value.toInt().toString() else value.toString()
 
-private val SHADOW = NewShadow(ColourRef.Rgb("000000"), transparency = 0.6, blur = 4.0, distance = 3.0, direction = 45.0)
-private const val GLOW_RADIUS = 8.0
+internal val SHADOW = NewShadow(ColourRef.Rgb("000000"), transparency = 0.6, blur = 4.0, distance = 3.0, direction = 45.0)
+internal const val GLOW_RADIUS = 8.0
 private const val SOFT_EDGE = 5.0
 
 @Composable

@@ -515,6 +515,15 @@ internal object SlidesWire {
         change.baseline?.let { style.put("baseline", it) }
         change.caps?.let { style.put("caps", it.wire) }
         change.spacing?.let { style.put("spacing", it) }
+        fun colourOrNone(it: TextHighlight): Any = when (it) {
+            TextHighlight.None -> "none"
+            is TextHighlight.Of -> JSONObject().put("rgb", it.colour)
+        }
+        change.underlineStyle?.let { style.put("underlineStyle", it) }
+        change.underlineColour?.let { style.put("underlineColour", colourOrNone(it)) }
+        change.doubleStrike?.let { style.put("strikeStyle", if (it) "double" else "none") }
+        change.outline?.let { style.put("outline", JSONObject().put("colour", colourOrNone(it)).put("width", 1.0)) }
+        change.effects?.let { style.put("effects", effects(it)) }
         return style
     }
 
@@ -565,6 +574,8 @@ internal object SlidesWire {
         level = answer.optInt("level"),
         typeface = answer.stringOrNull("typeface"),
         baseline = if (answer.isNull("baseline")) null else answer.getDouble("baseline"),
+        underlineStyle = answer.stringOrNull("underlineStyle"),
+        strikeStyle = answer.stringOrNull("strikeStyle"),
         tabs = answer.optJSONArray("tabs")?.objects().orEmpty().map { stop ->
             TabStop(stop.getDouble("position"), TabAlign.entries.first { it.wire == stop.getString("align") })
         },

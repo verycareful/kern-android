@@ -266,6 +266,10 @@ data class TextStyle(
     val typeface: String? = null,
     /** How far above the line, as a percentage of the size; null where it differs. */
     val baseline: Double? = null,
+    /** How the underline is drawn, such as `dbl` or `wavy`; null where it differs. */
+    val underlineStyle: String? = null,
+    /** `single`, `double` or `none`; null where it differs. */
+    val strikeStyle: String? = null,
     /** The tab stops of the first paragraph. */
     val tabs: List<TabStop> = emptyList(),
 )
@@ -320,6 +324,16 @@ data class RunChange(
     val caps: TextCaps? = null,
     /** Between letters, in points. */
     val spacing: Double? = null,
+    /** An underline such as `dbl` or `dotted`; `none` takes it away. */
+    val underlineStyle: String? = null,
+    /** [TextHighlight.None] gives the underline the text's colour. */
+    val underlineColour: TextHighlight? = null,
+    /** Struck twice, or not at all. */
+    val doubleStrike: Boolean? = null,
+    /** A line around each letter; [TextHighlight.None] takes it away. */
+    val outline: TextHighlight? = null,
+    /** The letters' own shadow, glow and reflection, in place of those they have. */
+    val effects: NewEffects? = null,
 ) {
     /** This change with [later] made on top of it. */
     fun then(later: RunChange) = RunChange(
@@ -333,6 +347,11 @@ data class RunChange(
         baseline = later.baseline ?: baseline,
         caps = later.caps ?: caps,
         spacing = later.spacing ?: spacing,
+        underlineStyle = later.underlineStyle ?: underlineStyle,
+        underlineColour = later.underlineColour ?: underlineColour,
+        doubleStrike = later.doubleStrike ?: doubleStrike,
+        outline = later.outline ?: outline,
+        effects = later.effects ?: effects,
     )
 }
 
