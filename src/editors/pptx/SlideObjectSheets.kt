@@ -439,6 +439,9 @@ private fun EffectsSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onThr
         OptionRow(stringResource(R.string.slides_shadow), selected = now?.shadow != null) {
             vm.objects.effects { it.copy(shadow = if (it.shadow == null) SHADOW else null) }
         }
+        OptionRow(stringResource(R.string.slides_blur), selected = now?.blur != null) {
+            vm.objects.effects { it.copy(blur = if (it.blur == null) SOFT_EDGE else null) }
+        }
         OptionRow(stringResource(R.string.slides_soft_edges), selected = now?.softEdge != null) {
             vm.objects.effects { it.copy(softEdge = if (it.softEdge == null) SOFT_EDGE else null) }
         }

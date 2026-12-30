@@ -54,6 +54,8 @@ data class NewEffects(
     val glow: Pair<ColourRef, Double>? = null,
     val softEdge: Double? = null,
     val reflection: Boolean = false,
+    /** The radius of a blur over the whole object, in points. */
+    val blur: Double? = null,
 )
 
 /** A top bevel: none, or a preset such as `circle` of a width and height in points. */

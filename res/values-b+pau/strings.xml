@@ -1256,4 +1256,5 @@
     <string name="slides_text_glow">Text glow</string>
     <string name="slides_text_reflection">Text reflection</string>
     <string name="slides_text_no_effect">No text effect</string>
+    <string name="slides_blur">Blur</string>
 </resources>

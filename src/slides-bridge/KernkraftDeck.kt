@@ -740,6 +740,7 @@ internal object SlidesWire {
         },
         glow = value.optJSONObject("glow")?.let { colour(it.getJSONObject("colour")) to it.getDouble("radius").toFloat() },
         softEdge = if (value.isNull("softEdge")) null else value.getDouble("softEdge").toFloat(),
+        blur = if (value.isNull("blur")) null else value.getDouble("blur").toFloat(),
         reflection = value.getBoolean("reflection"),
     )
 
@@ -1062,6 +1063,7 @@ internal object SlidesWire {
         }
         effects.glow?.let { out.put("glow", JSONArray().put(colourRef(it.first)).put(it.second)) }
         effects.softEdge?.let { out.put("softEdge", it) }
+        effects.blur?.let { out.put("blur", it) }
         return out
     }
 

@@ -306,5 +306,6 @@ internal fun EffectDetails?.asNew(): NewEffects = NewEffects(
     shadow = this?.shadow?.let { NewShadow(it.colour.asRef(), it.colour.transparency.toDouble(), it.blur.toDouble(), it.distance.toDouble(), it.direction.toDouble()) },
     glow = this?.glow?.let { it.first.asRef() to it.second.toDouble() },
     softEdge = this?.softEdge?.toDouble(),
+    blur = this?.blur?.toDouble(),
     reflection = this?.reflection == true,
 )

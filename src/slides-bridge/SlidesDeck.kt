@@ -99,6 +99,8 @@ data class EffectDetails(
     val glow: Pair<Colour, Float>?,
     val softEdge: Float?,
     val reflection: Boolean,
+    /** The radius of a blur over the whole object, in points. */
+    val blur: Float? = null,
 )
 
 /** A shape's 3-D settings as the file says them; [own] where the shape says them itself. */
