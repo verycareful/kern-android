@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">撳下面嗰個開始</string>
     <string name="slides_trigger_none">同投影片其他效果一齊</string>
     <string name="slides_by_paragraph">逐段播</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">加一點</string>
+    <string name="slides_remove_point">移除點</string>
+    <string name="slides_connect">用線連埋</string>
 </resources>

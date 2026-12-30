@@ -509,6 +509,15 @@ private fun ArrangeSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onShe
                 onDismiss()
             }
         }
+        if (objects.details?.points?.isEmpty() == true && kind == "shape" && shape != null) {
+            OptionRow(stringResource(R.string.slides_edit_points), selected = false) {
+                objects.apply(ObjectOp.MakeFreeform(shape))
+                objects.editingPoints = true
+                onDismiss()
+            }
+        }
+        val join = remember(shapes) { objects.joining() }
+        if (join != null) Action(KernIcons.LineStyle, R.string.slides_connect) { apply(join) }
         OptionRow(stringResource(R.string.slides_select_more), selected = objects.picking) {
             objects.picking = !objects.picking
             onDismiss()

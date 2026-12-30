@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Looper
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
+import dev.kern.slidesbridge.Joint
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ObjectOp
@@ -170,6 +171,16 @@ class SlideObjectsTest {
         assertEquals(listOf(ObjectOp.MovePoint(PICTURE_SHAPE, corner.copy(x = 20f, y = 30f))), ops())
         vm.objects.clear()
         assertFalse(vm.objects.editingPoints)
+    }
+
+    @Test
+    fun two_objects_are_joined_at_their_nearest_sites() {
+        val vm = opened()
+        deck.connections = mapOf(TEXT_SHAPE to listOf(0f to 0f, 100f to 0f), PICTURE_SHAPE to listOf(400f to 0f, 120f to 0f))
+        vm.objects.select(listOf(TEXT_SHAPE, PICTURE_SHAPE))
+        assertEquals(ObjectOp.InsertJoined("straightConnector1", Joint(TEXT_SHAPE, 1), Joint(PICTURE_SHAPE, 1)), vm.objects.joining())
+        deck.connections = mapOf(TEXT_SHAPE to listOf(0f to 0f))
+        assertEquals(null, vm.objects.joining())
     }
 
     @Test

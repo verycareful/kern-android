@@ -705,6 +705,9 @@ internal object SlidesWire {
             val at = it.getJSONArray("at")
             at.getDouble(0).toFloat() to at.getDouble(1).toFloat()
         },
+        connections = answer.optJSONArray("connections")?.let { list ->
+            (0 until list.length()).map { list.getJSONArray(it).let { at -> at.getDouble(0).toFloat() to at.getDouble(1).toFloat() } }
+        }.orEmpty(),
         points = answer.optJSONArray("points")?.objects().orEmpty().map {
             val at = it.getJSONArray("at")
             OutlinePoint(it.getInt("path"), it.getInt("command"), it.getInt("point"), at.getDouble(0).toFloat(), at.getDouble(1).toFloat())
@@ -974,6 +977,9 @@ internal object SlidesWire {
         is ColourRef.Theme -> JSONObject().put("theme", colour.name)
     }
 
+    private fun site(joint: Joint): JSONObject =
+        JSONObject().put("site", JSONObject().put("shape", joint.shape).put("site", joint.site))
+
     private fun threeDChange(change: ThreeDChange): JSONObject {
         if (change !is ThreeDChange.Set) return JSONObject().put("type", "clear")
         val out = JSONObject().put("type", "set")
@@ -1219,6 +1225,11 @@ internal object SlidesWire {
                 .put("preset", op.preset)
                 .put("from", JSONObject().put("at", point(op.from.first, op.from.second)))
                 .put("to", JSONObject().put("at", point(op.to.first, op.to.second)))
+            is ObjectOp.InsertJoined -> tagged("insertConnector")
+                .put("preset", op.preset)
+                .put("from", site(op.from))
+                .put("to", site(op.to))
+            is ObjectOp.MakeFreeform -> one("makeFreeform", op.shape)
             is ObjectOp.SetFill -> shapes("setFill", op.shapes).put("fill", fill(op.fill))
             is ObjectOp.SetLine -> shapes("setLine", op.shapes).put("line", line(op.line))
             is ObjectOp.SetEffects -> shapes("setEffects", op.shapes).put("effects", effects(op.effects))

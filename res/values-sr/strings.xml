@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Почиње на додир</string>
     <string name="slides_trigger_none">Са осталим ефектима слајда</string>
     <string name="slides_by_paragraph">Пасус по пасус</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Додај тачку</string>
+    <string name="slides_remove_point">Уклони тачку</string>
+    <string name="slides_connect">Повежи линијом</string>
 </resources>

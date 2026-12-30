@@ -1326,6 +1326,7 @@
     <string name="slides_trigger">Začne se ob dotiku</string>
     <string name="slides_trigger_none">Z drugimi učinki diapozitiva</string>
     <string name="slides_by_paragraph">Po en odstavek</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Dodaj točko</string>
+    <string name="slides_remove_point">Odstrani točko</string>
+    <string name="slides_connect">Poveži s črto</string>
 </resources>

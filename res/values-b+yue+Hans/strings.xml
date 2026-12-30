@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">撳下面嗰个开始</string>
     <string name="slides_trigger_none">同幻灯片其他效果一齐</string>
     <string name="slides_by_paragraph">逐段播</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">加一点</string>
+    <string name="slides_remove_point">移除点</string>
+    <string name="slides_connect">用线连埋</string>
 </resources>

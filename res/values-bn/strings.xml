@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">এটিতে ট্যাপ করলে শুরু</string>
     <string name="slides_trigger_none">স্লাইডের অন্যান্য প্রভাবের সাথে</string>
     <string name="slides_by_paragraph">একবারে একটি অনুচ্ছেদ</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">বিন্দু যোগ করুন</string>
+    <string name="slides_remove_point">বিন্দু সরান</string>
+    <string name="slides_connect">রেখা দিয়ে যুক্ত করুন</string>
 </resources>

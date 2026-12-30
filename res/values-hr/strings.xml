@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Počinje na dodir</string>
     <string name="slides_trigger_none">S ostalim efektima slajda</string>
     <string name="slides_by_paragraph">Odlomak po odlomak</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Dodaj točku</string>
+    <string name="slides_remove_point">Ukloni točku</string>
+    <string name="slides_connect">Poveži crtom</string>
 </resources>

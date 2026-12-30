@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Sākas, pieskaroties</string>
     <string name="slides_trigger_none">Kopā ar citiem slaida efektiem</string>
     <string name="slides_by_paragraph">Pa vienai rindkopai</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Pievienot punktu</string>
+    <string name="slides_remove_point">Noņemt punktu</string>
+    <string name="slides_connect">Savienot ar līniju</string>
 </resources>

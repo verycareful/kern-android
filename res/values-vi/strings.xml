@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">Bắt đầu khi chạm vào</string>
     <string name="slides_trigger_none">Cùng các hiệu ứng khác của trang chiếu</string>
     <string name="slides_by_paragraph">Từng đoạn một</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Thêm điểm</string>
+    <string name="slides_remove_point">Xóa điểm</string>
+    <string name="slides_connect">Nối bằng đường kẻ</string>
 </resources>

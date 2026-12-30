@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">اس پر ٹیپ کرنے سے شروع</string>
     <string name="slides_trigger_none">سلائیڈ کے دیگر اثرات کے ساتھ</string>
     <string name="slides_by_paragraph">ایک وقت میں ایک پیراگراف</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">نقطہ شامل کریں</string>
+    <string name="slides_remove_point">نقطہ ہٹائیں</string>
+    <string name="slides_connect">لکیر سے جوڑیں</string>
 </resources>

@@ -3,6 +3,7 @@
 
 package dev.kern.editors.pptx
 
+import kotlin.math.hypot
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -20,6 +21,7 @@ import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ObjectDetails
 import dev.kern.slidesbridge.ObjectEntry
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.Joint
 import dev.kern.slidesbridge.OutlinePoint
 import dev.kern.slidesbridge.ThreeDChange
 import dev.kern.slidesbridge.SlideEdit
@@ -239,7 +241,7 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
 
     private val ObjectOp.makes: Boolean
         get() = this is ObjectOp.InsertShape || this is ObjectOp.InsertDiagram || this is ObjectOp.InsertChart || this is ObjectOp.InsertTextBox || this is ObjectOp.InsertTable ||
-            this is ObjectOp.InsertConnector || this is ObjectOp.Group || this is ObjectOp.Ungroup || this is ObjectOp.Merge
+            this is ObjectOp.InsertConnector || this is ObjectOp.InsertJoined || this is ObjectOp.Group || this is ObjectOp.Ungroup || this is ObjectOp.Merge
 
     /** A box for something new, in the middle of the slide. */
     fun newBox(width: Float = host.slideWidth * NEW_WIDTH, height: Float = host.slideHeight * NEW_HEIGHT): Box =
@@ -256,6 +258,22 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
     fun insertLine() {
         val box = newBox(height = 0f)
         apply(ObjectOp.InsertConnector("straightConnector1", box.x to box.y, box.x + box.width to box.y))
+    }
+
+    /** The line that would join the two selected objects at their nearest sites, or null when either takes none. */
+    fun joining(): ObjectOp.InsertJoined? {
+        if (selected.size != 2) return null
+        val open = host.openDeck ?: return null
+        val slide = host.shownSlide ?: return null
+        val (first, second) = try {
+            selected.map { open.details(slide, it).connections }
+        } catch (e: SlidesException) {
+            host.report(e)
+            return null
+        }
+        val (from, to) = first.indices.flatMap { a -> second.indices.map { b -> a to b } }
+            .minByOrNull { (a, b) -> hypot(first[a].first - second[b].first, first[a].second - second[b].second) } ?: return null
+        return ObjectOp.InsertJoined("straightConnector1", Joint(selected[0], from), Joint(selected[1], to))
     }
 
     fun insertTable(rows: Int, columns: Int) =

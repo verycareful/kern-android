@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Inizia toccando</string>
     <string name="slides_trigger_none">Con gli altri effetti della diapositiva</string>
     <string name="slides_by_paragraph">Un paragrafo alla volta</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Aggiungi punto</string>
+    <string name="slides_remove_point">Rimuovi punto</string>
+    <string name="slides_connect">Collega con una linea</string>
 </resources>

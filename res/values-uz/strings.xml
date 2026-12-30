@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Tegilganda boshlanadi:</string>
     <string name="slides_trigger_none">Slaydning boshqa effektlari bilan</string>
     <string name="slides_by_paragraph">Har safar bitta xatboshi</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Nuqta qo‘shish</string>
+    <string name="slides_remove_point">Nuqtani olib tashlash</string>
+    <string name="slides_connect">Chiziq bilan ulash</string>
 </resources>

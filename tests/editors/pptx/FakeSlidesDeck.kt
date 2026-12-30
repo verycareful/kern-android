@@ -553,7 +553,11 @@ internal class FakeSlidesDeck(
     override fun details(slide: Int, shape: Int) = ObjectDetails(
         shape, "shape", "", "", "", PaintDetails("none"), null, null,
         TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), table, threeD, points,
+        connections[shape].orEmpty(),
     )
+
+    /** The connection sites each object answers with. */
+    var connections = emptyMap<Int, List<Pair<Float, Float>>>()
 
     var points = emptyList<dev.kern.slidesbridge.OutlinePoint>()
 

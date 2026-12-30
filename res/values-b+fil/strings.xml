@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Magsisimula kapag tinap ang</string>
     <string name="slides_trigger_none">Kasabay ng ibang effect ng slide</string>
     <string name="slides_by_paragraph">Isang talata sa bawat pagkakataon</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Magdagdag ng punto</string>
+    <string name="slides_remove_point">Alisin ang punto</string>
+    <string name="slides_connect">Pagdugtungin ng linya</string>
 </resources>

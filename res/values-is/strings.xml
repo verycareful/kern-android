@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Byrjar við snertingu á</string>
     <string name="slides_trigger_none">Með öðrum áhrifum skyggnunnar</string>
     <string name="slides_by_paragraph">Eina málsgrein í einu</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Bæta við punkti</string>
+    <string name="slides_remove_point">Fjarlægja punkt</string>
+    <string name="slides_connect">Tengja með línu</string>
 </resources>

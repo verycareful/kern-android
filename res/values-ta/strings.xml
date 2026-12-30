@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">இதைத் தட்டினால் தொடங்கும்</string>
     <string name="slides_trigger_none">படவில்லையின் பிற விளைவுகளுடன்</string>
     <string name="slides_by_paragraph">ஒரு நேரத்தில் ஒரு பத்தி</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">புள்ளியைச் சேர்</string>
+    <string name="slides_remove_point">புள்ளியை அகற்று</string>
+    <string name="slides_connect">கோட்டால் இணை</string>
 </resources>

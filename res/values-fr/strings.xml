@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Démarre au toucher de</string>
     <string name="slides_trigger_none">Avec les autres effets de la diapo</string>
     <string name="slides_by_paragraph">Un paragraphe à la fois</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Ajouter un point</string>
+    <string name="slides_remove_point">Supprimer le point</string>
+    <string name="slides_connect">Relier par une ligne</string>
 </resources>

@@ -1326,6 +1326,7 @@
     <string name="slides_trigger">Spustí se klepnutím na</string>
     <string name="slides_trigger_none">Spolu s ostatními efekty snímku</string>
     <string name="slides_by_paragraph">Po odstavcích</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Přidat bod</string>
+    <string name="slides_remove_point">Odebrat bod</string>
+    <string name="slides_connect">Spojit čárou</string>
 </resources>

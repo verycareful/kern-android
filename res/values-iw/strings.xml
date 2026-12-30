@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">מתחיל בנגיעה על</string>
     <string name="slides_trigger_none">עם שאר האפקטים בשקופית</string>
     <string name="slides_by_paragraph">פסקה אחת בכל פעם</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">הוספת נקודה</string>
+    <string name="slides_remove_point">הסרת נקודה</string>
+    <string name="slides_connect">חיבור בקו</string>
 </resources>

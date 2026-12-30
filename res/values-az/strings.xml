@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Toxunanda başlayır:</string>
     <string name="slides_trigger_none">Slaydın digər effektləri ilə</string>
     <string name="slides_by_paragraph">Hər dəfə bir abzas</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Nöqtə əlavə et</string>
+    <string name="slides_remove_point">Nöqtəni sil</string>
+    <string name="slides_connect">Xətlə birləşdir</string>
 </resources>

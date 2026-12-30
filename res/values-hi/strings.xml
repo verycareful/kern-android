@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">इस पर टैप करने से शुरू</string>
     <string name="slides_trigger_none">स्लाइड के बाकी प्रभावों के साथ</string>
     <string name="slides_by_paragraph">एक बार में एक अनुच्छेद</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">बिंदु जोड़ें</string>
+    <string name="slides_remove_point">बिंदु हटाएँ</string>
+    <string name="slides_connect">रेखा से जोड़ें</string>
 </resources>

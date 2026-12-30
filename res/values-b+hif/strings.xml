@@ -1259,4 +1259,5 @@
     <string name="slides_by_paragraph">One paragraph at a time</string>
     <string name="slides_add_point">Add point</string>
     <string name="slides_remove_point">Remove point</string>
+    <string name="slides_connect">Connect with a line</string>
 </resources>

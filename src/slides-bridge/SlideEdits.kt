@@ -216,6 +216,9 @@ data class MediaChange(
     val fullScreen: Boolean? = null,
 )
 
+/** A connection site of an object: the object and the number of the site. */
+data class Joint(val shape: Int, val site: Int)
+
 /** A change to the objects of one slide; boxes and distances in slide points. */
 sealed interface ObjectOp {
     data class InsertShape(val preset: String, val at: Box) : ObjectOp
@@ -258,6 +261,12 @@ sealed interface ObjectOp {
     data class InsertTable(val rows: Int, val columns: Int, val at: Box) : ObjectOp
 
     data class InsertConnector(val preset: String, val from: Pair<Float, Float>, val to: Pair<Float, Float>) : ObjectOp
+
+    /** A connector whose ends stay on the sites named, so it follows the two objects when they move. */
+    data class InsertJoined(val preset: String, val from: Joint, val to: Joint) : ObjectOp
+
+    /** Writes a preset shape's outline as a custom one, whose points can then be edited. */
+    data class MakeFreeform(val shape: Int) : ObjectOp
 
     data class SetFill(val shapes: List<Int>, val fill: NewFill) : ObjectOp
 

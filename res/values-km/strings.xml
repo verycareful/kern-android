@@ -1258,6 +1258,7 @@
     <string name="slides_trigger">Starts on a tap of</string>
     <string name="slides_trigger_none">With the slide\'s other effects</string>
     <string name="slides_by_paragraph">One paragraph at a time</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">បន្ថែមចំណុច</string>
+    <string name="slides_remove_point">ដកចំណុចចេញ</string>
+    <string name="slides_connect">ភ្ជាប់ដោយបន្ទាត់</string>
 </resources>

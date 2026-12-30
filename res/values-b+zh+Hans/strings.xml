@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">点击以下对象时开始</string>
     <string name="slides_trigger_none">与幻灯片的其他效果一起</string>
     <string name="slides_by_paragraph">逐段播放</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">添加顶点</string>
+    <string name="slides_remove_point">删除顶点</string>
+    <string name="slides_connect">用线连接</string>
 </resources>

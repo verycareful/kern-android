@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Түрткенде басталады:</string>
     <string name="slides_trigger_none">Слайдтың басқа әсерлерімен бірге</string>
     <string name="slides_by_paragraph">Бір азат жолдан</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Нүкте қосу</string>
+    <string name="slides_remove_point">Нүктені жою</string>
+    <string name="slides_connect">Сызықпен қосу</string>
 </resources>

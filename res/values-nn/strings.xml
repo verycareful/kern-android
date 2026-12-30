@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Startar ved trykk på</string>
     <string name="slides_trigger_none">Saman med dei andre effektane på lysbiletet</string>
     <string name="slides_by_paragraph">Eitt avsnitt om gongen</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Legg til punkt</string>
+    <string name="slides_remove_point">Fjern punkt</string>
+    <string name="slides_connect">Kople med ei linje</string>
 </resources>

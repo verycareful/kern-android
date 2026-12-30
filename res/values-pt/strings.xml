@@ -1303,6 +1303,7 @@
     <string name="slides_trigger">Começa ao tocar em</string>
     <string name="slides_trigger_none">Com os outros efeitos do slide</string>
     <string name="slides_by_paragraph">Um parágrafo por vez</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Adicionar ponto</string>
+    <string name="slides_remove_point">Remover ponto</string>
+    <string name="slides_connect">Ligar com uma linha</string>
 </resources>

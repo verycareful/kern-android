@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Startar vid tryck på</string>
     <string name="slides_trigger_none">Med bildens övriga effekter</string>
     <string name="slides_by_paragraph">Ett stycke i taget</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Lägg till punkt</string>
+    <string name="slides_remove_point">Ta bort punkt</string>
+    <string name="slides_connect">Förbind med en linje</string>
 </resources>

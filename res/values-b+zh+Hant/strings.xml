@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">點選下列物件時開始</string>
     <string name="slides_trigger_none">與投影片的其他效果一起</string>
     <string name="slides_by_paragraph">逐段播放</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">新增端點</string>
+    <string name="slides_remove_point">移除端點</string>
+    <string name="slides_connect">以線條連接</string>
 </resources>

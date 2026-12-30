@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Algab puudutamisel:</string>
     <string name="slides_trigger_none">Koos slaidi teiste efektidega</string>
     <string name="slides_by_paragraph">Üks lõik korraga</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Lisa punkt</string>
+    <string name="slides_remove_point">Eemalda punkt</string>
+    <string name="slides_connect">Ühenda joonega</string>
 </resources>

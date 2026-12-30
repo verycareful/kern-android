@@ -1257,6 +1257,7 @@
     <string name="slides_trigger">Mula apabila mengetik</string>
     <string name="slides_trigger_none">Bersama kesan slaid yang lain</string>
     <string name="slides_by_paragraph">Satu perenggan sekali gus</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Tambah titik</string>
+    <string name="slides_remove_point">Buang titik</string>
+    <string name="slides_connect">Sambung dengan garis</string>
 </resources>

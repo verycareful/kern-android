@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Ξεκινά με άγγιγμα σε</string>
     <string name="slides_trigger_none">Μαζί με τα άλλα εφέ της διαφάνειας</string>
     <string name="slides_by_paragraph">Μία παράγραφος κάθε φορά</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Προσθήκη σημείου</string>
+    <string name="slides_remove_point">Αφαίρεση σημείου</string>
+    <string name="slides_connect">Σύνδεση με γραμμή</string>
 </resources>

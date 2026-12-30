@@ -71,6 +71,25 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun a_joined_line_follows_its_objects_and_a_preset_becomes_points() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val from = deck.make(slide, ObjectOp.InsertShape("rect", box))
+            val to = deck.make(slide, ObjectOp.InsertShape("rect", box.copy(x = 500f)))
+            assertEquals(4, deck.details(slide, from).connections.size)
+            val line = deck.make(slide, ObjectOp.InsertJoined("straightConnector1", Joint(from, 3), Joint(to, 1)))
+            val before = deck.layer(slide, line).rect
+            deck.objectsOn(slide, ObjectOp.Move(listOf(to), 0f, 100f))
+            assertNotEquals(before, deck.layer(slide, line).rect)
+            // One that nothing is joined to: the engine drops the sites of a shape it turns into points.
+            val alone = deck.make(slide, ObjectOp.InsertShape("rect", box.copy(y = 300f)))
+            assertTrue(deck.details(slide, alone).points.isEmpty())
+            deck.objectsOn(slide, ObjectOp.MakeFreeform(alone))
+            assertTrue(deck.details(slide, alone).points.isNotEmpty())
+        }
+    }
+
+    @Test
     fun objects_are_inserted_arranged_and_styled() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

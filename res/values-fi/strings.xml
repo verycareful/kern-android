@@ -1280,6 +1280,7 @@
     <string name="slides_trigger">Alkaa napauttamalla</string>
     <string name="slides_trigger_none">Dian muiden tehosteiden kanssa</string>
     <string name="slides_by_paragraph">Kappale kerrallaan</string>
-    <string name="slides_add_point">Add point</string>
-    <string name="slides_remove_point">Remove point</string>
+    <string name="slides_add_point">Lisää piste</string>
+    <string name="slides_remove_point">Poista piste</string>
+    <string name="slides_connect">Yhdistä viivalla</string>
 </resources>
