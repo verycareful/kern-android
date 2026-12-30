@@ -350,6 +350,7 @@ private fun FillSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         Swatches { fill(NewFill.Gradient(listOf(0.0 to ColourRef.Rgb(it), 1.0 to ColourRef.Rgb("FFFFFF")), 90.0)) }
         SheetLabel(stringResource(R.string.slides_pattern))
         Swatches { fill(NewFill.Pattern("wdUpDiag", ColourRef.Rgb(it), ColourRef.Rgb("FFFFFF"))) }
+        PictureFills(vm, vm.objects.selected, onDismiss)
         if (current != null) {
             OptionRow(stringResource(R.string.slides_keep_colour), selected = false) {
                 fill(NewFill.Solid(current.asRef(), transparency.toDouble()))
@@ -358,6 +359,24 @@ private fun FillSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         OptionRow(stringResource(R.string.slides_no_fill), selected = vm.objects.details?.fill?.kind == "none") { fill(NewFill.None) }
         OptionRow(stringResource(R.string.slides_automatic), selected = false) { fill(NewFill.Inherited) }
     }
+}
+
+/** A picture stretched or tiled over [shapes], or with none behind the slide. */
+@Composable
+internal fun PictureFills(vm: SlidesEditorViewModel, shapes: List<Int>, onDismiss: () -> Unit) {
+    var tile by remember { mutableStateOf(false) }
+    val pick = rememberPicturePicker {
+        vm.pictureFill(shapes, it, tile)
+        onDismiss()
+    }
+    SheetActionRow(KernIcons.Image, stringResource(R.string.slides_picture_fill), {
+        tile = false
+        pick()
+    })
+    SheetActionRow(KernIcons.Image, stringResource(R.string.slides_picture_tiled), {
+        tile = true
+        pick()
+    })
 }
 
 @Composable

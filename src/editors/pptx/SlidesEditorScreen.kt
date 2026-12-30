@@ -130,6 +130,7 @@ import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.LinkChoice
 import dev.kern.slidesbridge.ListChoice
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.ParagraphChange
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Problem
 import dev.kern.slidesbridge.RunChange
@@ -653,6 +654,10 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         Align.RIGHT to stringResource(R.string.ppt_align_right),
         Align.JUSTIFY to stringResource(R.string.ppt_align_justify),
     )
+    val pickBullet = rememberPicturePicker {
+        vm.pictureBullet(it)
+        onDismiss()
+    }
     fun paragraphs(edit: (Target, Position, Position) -> SlideEdit) {
         val (target, from, to) = vm.typedRange() ?: return
         vm.change(listOf(edit(target, from, to)))
@@ -669,6 +674,7 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         SheetActionRow(KernIcons.Bullet, stringResource(R.string.slides_bullets), {
             paragraphs { t, f, to -> SlideEdit.Bullets(t, f, to, ListChoice.Bullet('\u2022')) }
         })
+        SheetActionRow(KernIcons.Image, stringResource(R.string.slides_picture_bullet), pickBullet)
         SheetActionRow(KernIcons.NumberedList, stringResource(R.string.slides_numbering), {
             paragraphs { t, f, to -> SlideEdit.Bullets(t, f, to, ListChoice.Numbered("arabicPeriod")) }
         })
@@ -695,6 +701,9 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         val target = vm.editor?.target
         ParagraphSpacing { change ->
             paragraphs { t, f, to -> SlideEdit.Paragraph(t, f, to, change) }
+        }
+        TabStops(vm.overlay.style.tabs) { stops ->
+            paragraphs { t, f, to -> SlideEdit.Paragraph(t, f, to, ParagraphChange(tabs = stops)) }
         }
         if (target != null && target.cell == null) {
             SheetLabel(stringResource(R.string.ppt_align_text_in_box))

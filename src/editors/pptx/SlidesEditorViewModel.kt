@@ -1280,6 +1280,44 @@ class SlidesEditorViewModel(
         }
     }
 
+    /** Fills [shapes], or with none the shown slide's background, with the picture picked at [source]. */
+    fun pictureFill(shapes: List<Int>, source: Uri, tile: Boolean) {
+        withPicture(source) { open, slide, path -> open.pictureFill(slide, shapes, path, tile) }
+    }
+
+    /** Gives the typed paragraphs a bullet drawn from the picture picked at [source]. */
+    fun pictureBullet(source: Uri) {
+        val (target, from, to) = typedRange() ?: return
+        withPicture(source) { open, _, path -> open.pictureBullet(target, from, to, path) }
+    }
+
+    /** Copies the picture at [source] and hands its path to [use] on the shown slide. */
+    private fun withPicture(source: Uri, use: (SlidesDeck, Int, String) -> Changes) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        viewModelScope.launch {
+            val picture = withContext(io) {
+                runCatching { PicturePick.prepare(getApplication(), source, folder).file }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_picture_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                editor?.finishComposing()
+                val changes = use(open, slide, picture.path)
+                onChanges(changes)
+                reloadTyping(changes)
+                readContent()
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                picture.delete()
+            }
+        }
+    }
+
     /** Shows the picture at [source] for the clip of [shape] while it does not play. */
     fun setPoster(shape: Int, source: Uri) {
         val open = deck ?: return

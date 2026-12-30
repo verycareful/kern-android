@@ -185,6 +185,7 @@ private fun BackgroundSheet(vm: SlidesEditorViewModel, index: Int, onDismiss: ()
         Swatches { set(NewFill.Solid(ColourRef.Rgb(it))) }
         SheetLabel(stringResource(R.string.slides_gradient))
         Swatches { set(NewFill.Gradient(listOf(0.0 to ColourRef.Rgb("FFFFFF"), 1.0 to ColourRef.Rgb(it)), 90.0)) }
+        PictureFills(vm, emptyList(), onDismiss)
         OptionRow(stringResource(R.string.slides_follow_layout), selected = false) { set(null) }
     }
 }

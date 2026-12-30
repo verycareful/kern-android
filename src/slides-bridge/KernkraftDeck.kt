@@ -242,6 +242,16 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         call(KernkraftSlides::nativeSetPoster, request().putId("slide", slide).put("shape", shape).put("path", path)),
     )
 
+    override fun pictureFill(slide: Int, shapes: List<Int>, path: String, tile: Boolean): Changes {
+        val request = request().putId("slide", slide).put("shapes", JSONArray(shapes)).put("path", path).put("tile", tile)
+        return SlidesWire.changes(call(KernkraftSlides::nativePictureFill, request))
+    }
+
+    override fun pictureBullet(target: Target, from: Position, to: Position, path: String): Changes {
+        val request = request().put("range", SlidesWire.range(target, from, to)).put("path", path)
+        return SlidesWire.changes(call(KernkraftSlides::nativePictureBullet, request))
+    }
+
     override fun edit(edits: List<SlideEdit>, name: String?): Changes {
         val request = request().put("edits", JSONArray(edits.map(SlidesWire::edit)))
         name?.let { request.put("name", it) }
@@ -518,6 +528,9 @@ internal object SlidesWire {
         change.line?.let { wire.put("line", spacing(it)) }
         change.before?.let { wire.put("before", spacing(it)) }
         change.after?.let { wire.put("after", spacing(it)) }
+        change.tabs?.let { stops ->
+            wire.put("tabs", JSONArray(stops.map { JSONObject().put("position", it.position).put("align", it.align.wire) }))
+        }
         return wire
     }
 
@@ -552,6 +565,9 @@ internal object SlidesWire {
         level = answer.optInt("level"),
         typeface = answer.stringOrNull("typeface"),
         baseline = if (answer.isNull("baseline")) null else answer.getDouble("baseline"),
+        tabs = answer.optJSONArray("tabs")?.objects().orEmpty().map { stop ->
+            TabStop(stop.getDouble("position"), TabAlign.entries.first { it.wire == stop.getString("align") })
+        },
     )
 
     private fun toggle(value: String) = when (value) {

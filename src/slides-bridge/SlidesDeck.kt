@@ -258,7 +258,15 @@ data class TextStyle(
     val typeface: String? = null,
     /** How far above the line, as a percentage of the size; null where it differs. */
     val baseline: Double? = null,
+    /** The tab stops of the first paragraph. */
+    val tabs: List<TabStop> = emptyList(),
 )
+
+/** How text stands against a tab stop. */
+enum class TabAlign(val wire: String) { LEFT("left"), CENTRE("center"), RIGHT("right"), DECIMAL("decimal") }
+
+/** A tab stop, [position] in points from the box's inner left edge. */
+data class TabStop(val position: Double, val align: TabAlign)
 
 /** Which letters stand as capitals. */
 enum class TextCaps(val wire: String) { NONE("none"), SMALL("small"), ALL("all") }
@@ -285,6 +293,8 @@ data class ParagraphChange(
     val line: Spacing? = null,
     val before: Spacing? = null,
     val after: Spacing? = null,
+    /** Tab stops in place of the paragraph's. */
+    val tabs: List<TabStop>? = null,
 )
 
 /** A change to the look of text; a null leaves that part as it is. */
@@ -517,6 +527,12 @@ interface SlidesDeck : Closeable, ShowDeck {
     fun insertMedia(slide: Int, path: String, poster: String?, at: Box): Changes
 
     fun setPoster(slide: Int, shape: Int, path: String): Changes
+
+    /** Fills [shapes], or with none the slide's background, with the picture file at [path]. */
+    fun pictureFill(slide: Int, shapes: List<Int>, path: String, tile: Boolean): Changes
+
+    /** Gives each paragraph of the range a bullet drawn from the picture file at [path]. */
+    fun pictureBullet(target: Target, from: Position, to: Position, path: String): Changes
 
     fun insertModel(slide: Int, path: String, at: Box): Changes
 

@@ -1245,4 +1245,11 @@
     <string name="slides_custom_shows">Ziwonetsero zapadera</string>
     <string name="slides_custom_show_new">Chiwonetsero chapadera chatsopano</string>
     <string name="slides_custom_show_name">Dzina la chiwonetsero chapadera</string>
+    <string name="slides_tabs">Tab stops</string>
+    <string name="slides_tab_position">Position in points</string>
+    <string name="slides_tab_decimal">Decimal</string>
+    <string name="slides_tab_add">Add tab stop</string>
+    <string name="slides_picture_bullet">Picture bullet</string>
+    <string name="slides_picture_fill">Picture</string>
+    <string name="slides_picture_tiled">Tiled picture</string>
 </resources>

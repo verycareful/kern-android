@@ -38,6 +38,8 @@ import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.Spacing
+import dev.kern.slidesbridge.TabAlign
+import dev.kern.slidesbridge.TabStop
 import dev.kern.slidesbridge.TableDetails
 import dev.kern.slidesbridge.TableOp
 import dev.kern.slidesbridge.TextCaps
@@ -302,6 +304,19 @@ class SlidesEditorScreenTest {
         tap(R.string.slides_shape_heart)
         val op = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().last().op
         assertEquals(ObjectOp.SetShape(vm.objects.selected.single(), "heart"), op)
+    }
+
+    @Test
+    fun a_tab_stop_is_added_from_the_paragraph_sheet() {
+        tapText(2)
+        compose.onNodeWithContentDescription(label(R.string.ppt_para_align)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_tab_position))).performTextReplacement("72")
+        compose.onNodeWithText(label(R.string.slides_tab_add)).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(
+            listOf(ParagraphChange(tabs = listOf(TabStop(72.0, TabAlign.LEFT)))),
+            deck.edits.flatten().filterIsInstance<SlideEdit.Paragraph>().map { it.change },
+        )
     }
 
     /** Where the slide point is in the canvas. */

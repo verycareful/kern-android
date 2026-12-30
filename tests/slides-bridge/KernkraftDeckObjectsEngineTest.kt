@@ -336,6 +336,26 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun tab_stops_picture_bullets_and_picture_fills_are_made() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val shape = deck.make(slide, ObjectOp.InsertShape("rect", box))
+            val text = Target(slide, deck.make(slide, ObjectOp.InsertTextBox(box)))
+            val start = Position(0, 0)
+            deck.insertText(text, start, start, "a\tb")
+            val stops = listOf(TabStop(72.0, TabAlign.LEFT), TabStop(144.0, TabAlign.DECIMAL))
+            deck.edit(listOf(SlideEdit.Paragraph(text, start, start, ParagraphChange(tabs = stops))))
+            assertEquals(stops, deck.style(text, start, start).tabs)
+            val dot = temp.newFile("dot.png")
+            val bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+            dot.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            deck.pictureBullet(text, start, start, dot.path)
+            deck.pictureFill(slide, listOf(shape), dot.path, tile = false)
+            deck.pictureFill(slide, emptyList(), dot.path, tile = true)
+        }
+    }
+
+    @Test
     fun a_clip_is_embedded_and_told_how_to_play() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

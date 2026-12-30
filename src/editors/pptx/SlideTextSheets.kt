@@ -16,9 +16,12 @@ import dev.kern.shared.ui.layout.OptionRow
 import dev.kern.slidesbridge.ParagraphChange
 import dev.kern.slidesbridge.RunChange
 import dev.kern.slidesbridge.Spacing
+import dev.kern.slidesbridge.TabAlign
+import dev.kern.slidesbridge.TabStop
 import dev.kern.slidesbridge.TextCaps
 import dev.kern.slidesbridge.TextHighlight
 import java.text.NumberFormat
+import kotlin.math.roundToInt
 
 /** Where PowerPoint puts superscript and subscript, as a percentage of the size. */
 private const val SUPERSCRIPT = 30.0
@@ -94,4 +97,30 @@ internal fun ParagraphSpacing(onChange: (ParagraphChange) -> Unit) {
     Choices(gaps, selected = -1) { onChange(ParagraphChange(after = Spacing.Points(PARAGRAPH_GAPS[it].toDouble()))) }
     OptionRow(stringResource(R.string.slides_left_to_right), selected = false) { onChange(ParagraphChange(rtl = false)) }
     OptionRow(stringResource(R.string.slides_right_to_left), selected = false) { onChange(ParagraphChange(rtl = true)) }
+}
+
+/** The paragraph's tab stops: each one taken away with a tap, and a new one added at a place in points. */
+@Composable
+internal fun TabStops(stops: List<TabStop>, onChange: (List<TabStop>) -> Unit) {
+    SheetLabel(stringResource(R.string.slides_tabs))
+    val labels = listOf(
+        TabAlign.LEFT to stringResource(R.string.ppt_align_left),
+        TabAlign.CENTRE to stringResource(R.string.ppt_align_center),
+        TabAlign.RIGHT to stringResource(R.string.ppt_align_right),
+        TabAlign.DECIMAL to stringResource(R.string.slides_tab_decimal),
+    )
+    stops.forEach { stop ->
+        val name = stringResource(R.string.fmt_font_size_pt, stop.position.roundToInt()) + " " + labels.first { it.first == stop.align }.second
+        SheetActionRow(KernIcons.Trash, name, { onChange(stops - stop) })
+    }
+    var typed by remember { mutableStateOf("") }
+    var align by remember { mutableStateOf(TabAlign.LEFT) }
+    SheetField(stringResource(R.string.slides_tab_position), typed, singleLine = true) { typed = it }
+    Choices(labels.map { it.second }, labels.indexOfFirst { it.first == align }) { align = labels[it].first }
+    val position = typed.trim().replace(',', '.').toDoubleOrNull()
+    if (position != null && position >= 0) {
+        SheetActionRow(KernIcons.Plus, stringResource(R.string.slides_tab_add), {
+            onChange((stops.filterNot { it.position == position } + TabStop(position, align)).sortedBy { it.position })
+        })
+    }
 }

@@ -31,6 +31,10 @@ object KernkraftSlides {
 
     @JvmStatic external fun nativeSetPoster(request: String): String
 
+    @JvmStatic external fun nativePictureFill(request: String): String
+
+    @JvmStatic external fun nativePictureBullet(request: String): String
+
     @JvmStatic external fun nativeModelInfo(request: String): String
 
     @JvmStatic external fun nativeModelPicture(request: String, buffer: ByteBuffer): String

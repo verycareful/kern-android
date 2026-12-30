@@ -393,6 +393,20 @@ internal class FakeSlidesDeck(
         return edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape("media", at))))
     }
 
+    val pictureFills = mutableListOf<Pair<List<Int>, Boolean>>()
+
+    override fun pictureFill(slide: Int, shapes: List<Int>, path: String, tile: Boolean): Changes {
+        pictureFills += shapes to tile
+        return edit(emptyList(), null)
+    }
+
+    val pictureBullets = mutableListOf<Pair<Position, Position>>()
+
+    override fun pictureBullet(target: Target, from: Position, to: Position, path: String): Changes {
+        pictureBullets += from to to
+        return edit(emptyList(), null)
+    }
+
     val postersSet = mutableListOf<Int>()
 
     override fun setPoster(slide: Int, shape: Int, path: String): Changes {
