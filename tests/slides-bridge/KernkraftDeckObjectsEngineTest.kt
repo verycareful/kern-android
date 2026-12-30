@@ -33,10 +33,12 @@ class KernkraftDeckObjectsEngineTest {
     @get:Rule
     val temp = TemporaryFolder()
 
+    private var made = 0
+
     private fun fresh(theme: (List<DeckTheme>) -> DeckTheme = { it.first() }): Pair<KernkraftDeck, File> {
         assumeTrue("libkernkraft_jni is not on java.library.path", KernkraftSlides.available)
-        KernkraftDeck.init(temp.newFolder("painter").path, 64L shl 20, 32L shl 20)
-        val file = File(temp.root, "new.pptx")
+        KernkraftDeck.init(File(temp.root, "painter").path, 64L shl 20, 32L shl 20)
+        val file = File(temp.root, "new-${made++}.pptx")
         KernkraftDeck.newDeck(theme(KernkraftDeck.themes()).name, 960f, 540f, file.path)
         return KernkraftDeck.open(file.path, "dd/MM/yyyy") to file
     }
@@ -313,6 +315,23 @@ class KernkraftDeckObjectsEngineTest {
             change(SlideEdit.CustomShows(CustomShowOp.Remove(made.id)))
             assertTrue(deck.customShows(slide).isEmpty())
             change(SlideEdit.Rehearsed(listOf(slide to 2500.0)))
+        }
+    }
+
+    @Test
+    fun a_slide_copied_in_one_deck_is_pasted_into_another() {
+        fresh().first.use { from ->
+            val slide = from.opened.slides.first().id
+            val box = from.make(slide, ObjectOp.InsertTextBox(box))
+            from.insertText(Target(slide, box), Position(0, 0), Position(0, 0), "Carried")
+            from.copySlides(listOf(slide))
+        }
+        fresh().first.use { to ->
+            val slides = to.edit(listOf(SlideEdit.PasteSlides(1, keepLook = false))).slides!!
+            assertEquals(2, slides.size)
+            val pasted = slides[1].id
+            val texts = to.objects(pasted).flatMap { to.paragraphs(Target(pasted, it.shape)) }
+            assertTrue("Carried" in texts)
         }
     }
 
