@@ -3,21 +3,6 @@
 
 package dev.kern.editors.pptx
 
-import android.util.Log
-import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.collectLatest
-import dev.kern.shared.spell.Misspelt
-import dev.kern.shared.spell.SpellSession
-import dev.kern.shared.spell.Spelling
-import dev.kern.shared.settings.KernSettings
-import dev.kern.slidesbridge.InkPoint
-import dev.kern.slidesbridge.ShowClip
-import dev.kern.slidesbridge.ShowStanding
-import dev.kern.slidesbridge.SlideEffect
-import dev.kern.slidesbridge.SlideTransition
-import dev.kern.slidesbridge.TimingOp
-import dev.kern.slidesbridge.DesignOp
-import dev.kern.slidesbridge.SlideWord
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -25,12 +10,14 @@ import android.content.ComponentCallbacks2
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.SystemClock
+import android.util.Log
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kern.R
@@ -40,43 +27,56 @@ import dev.kern.i18n.uiReason
 import dev.kern.i18n.uiReasonOrNull
 import dev.kern.i18n.uiText
 import dev.kern.shared.io.ContentDocumentTarget
-import dev.kern.shared.io.DocumentTarget
 import dev.kern.shared.io.DocumentIo
+import dev.kern.shared.io.DocumentTarget
 import dev.kern.shared.io.FileStamp
 import dev.kern.shared.io.WorkingCopy
 import dev.kern.shared.place.PlaceKeeper
+import dev.kern.shared.settings.KernSettings
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
 import dev.kern.slidesbridge.Align
 import dev.kern.slidesbridge.Backend
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.CustomShowOp
 import dev.kern.slidesbridge.DeckMacros
 import dev.kern.slidesbridge.DeckOpened
-import dev.kern.slidesbridge.FailureKind
-import dev.kern.slidesbridge.MacroFailure
+import dev.kern.slidesbridge.DesignOp
 import dev.kern.slidesbridge.EngineNames
+import dev.kern.slidesbridge.FailureKind
 import dev.kern.slidesbridge.Hit
+import dev.kern.slidesbridge.InkPoint
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.Layout
+import dev.kern.slidesbridge.MacroFailure
 import dev.kern.slidesbridge.ModelLook
 import dev.kern.slidesbridge.Movement
 import dev.kern.slidesbridge.NewFill
-import dev.kern.slidesbridge.PdfOptions
 import dev.kern.slidesbridge.ObjectOp
+import dev.kern.slidesbridge.PdfOptions
 import dev.kern.slidesbridge.Picture
 import dev.kern.slidesbridge.Position
 import dev.kern.slidesbridge.Problem
 import dev.kern.slidesbridge.Quad
 import dev.kern.slidesbridge.RunChange
+import dev.kern.slidesbridge.ShowClip
+import dev.kern.slidesbridge.ShowStanding
 import dev.kern.slidesbridge.SlideEdit
+import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlideOp
 import dev.kern.slidesbridge.SlideRef
+import dev.kern.slidesbridge.SlideTransition
+import dev.kern.slidesbridge.SlideWord
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
 import dev.kern.slidesbridge.Target
 import dev.kern.slidesbridge.TextStyle
+import dev.kern.slidesbridge.TimingOp
 import dev.kern.slidesbridge.Toggle
 import java.io.File
 import java.io.IOException
@@ -85,6 +85,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -568,12 +569,21 @@ class SlidesEditorViewModel(
     }
 
     /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
-    fun startShow(from: Int?, custom: Int? = null, presenter: Boolean = false) {
+    fun startShow(from: Int?, custom: Int? = null, presenter: Boolean = false, rehearse: Boolean = false) {
         if (masterPage != null) closeMaster()
         ink.stop()
         endEditing()
         objects.clear()
-        show.start(from, custom, presenter)
+        show.start(from, custom, presenter, rehearse)
+    }
+
+    /** Puts a rehearsal's times on its slides, so each moves on after its own. */
+    fun keepTimings(timings: List<Pair<Int, Double>>) {
+        if (timings.isNotEmpty()) change(listOf(SlideEdit.Rehearsed(timings)))
+    }
+
+    fun customShow(op: CustomShowOp) {
+        change(listOf(SlideEdit.CustomShows(op)))
     }
 
     fun effects(slide: Int): List<SlideEffect> = asked(emptyList()) { it.effects(slide) }

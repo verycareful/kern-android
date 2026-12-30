@@ -300,6 +300,23 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun custom_shows_are_made_changed_and_removed_and_rehearsed_times_kept() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            fun change(edit: SlideEdit) = deck.edit(listOf(edit))
+            change(SlideEdit.CustomShows(CustomShowOp.Add("Short", listOf(slide))))
+            val made = deck.customShows(slide).single()
+            assertEquals("Short", made.name)
+            change(SlideEdit.CustomShows(CustomShowOp.Rename(made.id, "Long")))
+            change(SlideEdit.CustomShows(CustomShowOp.SetSlides(made.id, listOf(slide, slide))))
+            assertEquals("Long", deck.customShows(slide).single().name)
+            change(SlideEdit.CustomShows(CustomShowOp.Remove(made.id)))
+            assertTrue(deck.customShows(slide).isEmpty())
+            change(SlideEdit.Rehearsed(listOf(slide to 2500.0)))
+        }
+    }
+
+    @Test
     fun a_clip_is_embedded_and_told_how_to_play() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

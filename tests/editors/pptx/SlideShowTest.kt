@@ -155,6 +155,23 @@ class SlideShowTest {
     }
 
     @Test
+    fun a_rehearsal_keeps_the_time_spent_on_each_slide() {
+        val (show, deck) = open()
+        deck.answer(arriving(1), slide = 1)
+        deck.answer(arriving(2), slide = 2)
+        show.start(1, rehearse = true)
+        time += 3000
+        show.next()
+        time += 1500
+        show.stop()
+        assertTrue(show.askKeepTimings)
+        var kept = emptyList<Pair<Int, Double>>()
+        show.answerKeepTimings { kept = it }
+        assertEquals(listOf(1 to 3000.0, 2 to 1500.0), kept)
+        assertEquals(ShowOp.Stop, deck.showing.asked.last())
+    }
+
+    @Test
     fun the_end_stands_until_one_more_press_leaves() {
         val (show, deck) = open()
         val slide = deck.opened.slides.first().id

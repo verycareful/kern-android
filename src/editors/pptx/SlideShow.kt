@@ -147,8 +147,34 @@ class SlideShow(
         emptyList()
     }
 
-    fun start(from: Int?, custom: Int? = null, presenter: Boolean = false) {
+    /** Whether the time spent on each slide is being kept. */
+    var rehearsing = false
+        private set
+
+    /** Milliseconds spent on each slide of a rehearsal, in the order first shown. */
+    private val rehearsed = LinkedHashMap<Int, Double>()
+
+    var askKeepTimings by mutableStateOf(false)
+        private set
+
+    private fun clock(slide: Int?) {
+        if (rehearsing && slide != null) rehearsed[slide] = (rehearsed[slide] ?: 0.0) + (now() - arrivedAt).coerceAtLeast(0L)
+        arrivedAt = now()
+    }
+
+    /** Ends a rehearsal, handing its times to [keep] when the user wants them on the slides, then leaves the show. */
+    fun answerKeepTimings(keep: ((List<Pair<Int, Double>>) -> Unit)?) {
+        keep?.invoke(rehearsed.map { it.key to it.value })
+        rehearsed.clear()
+        rehearsing = false
+        askKeepTimings = false
+        stop()
+    }
+
+    fun start(from: Int?, custom: Int? = null, presenter: Boolean = false, rehearse: Boolean = false) {
         this.presenter = presenter
+        rehearsing = rehearse
+        rehearsed.clear()
         tool = ShowTool.NONE
         strokes.clear()
         send(ShowOp.Start(from, custom, presenter))
@@ -187,7 +213,7 @@ class SlideShow(
     }
 
     fun next() {
-        if (ended && strokes.isNotEmpty()) stop() else send(ShowOp.Next)
+        if (ended && (strokes.isNotEmpty() || rehearsing)) stop() else send(ShowOp.Next)
     }
 
     fun previous() = send(ShowOp.Previous)
@@ -197,13 +223,18 @@ class SlideShow(
     fun blank(white: Boolean) = send(ShowOp.Blank(white))
 
     fun stop() {
+        if (rehearsing) {
+            clock(standing?.slide)
+            askKeepTimings = true
+            return
+        }
         if (strokes.isEmpty()) send(ShowOp.Stop) else askKeepInk = true
     }
 
     /** A press at [x], [y] in slide points: the engine follows a link or starts a trigger there, else moves on. */
     fun press(x: Float, y: Float) {
         val layer = scene?.content?.layers?.lastOrNull { it.origin != LayerOrigin.BACKGROUND && it.holds(x, y) }
-        if (ended && strokes.isNotEmpty()) return stop()
+        if (ended && (strokes.isNotEmpty() || rehearsing)) return stop()
         send(
             when {
                 ended -> ShowOp.Next
@@ -274,6 +305,7 @@ class SlideShow(
         }
         val slide = next.slide
         if (slide == null) {
+            clock(standing?.slide)
             media.stop()
             standing = next
             animating = false
@@ -282,6 +314,7 @@ class SlideShow(
         }
         val before = standing
         val arrived = next.move is ShowMove.Slide || scene?.slide != slide
+        if (arrived) clock(before?.slide)
         val content = if (arrived) withContext(painting) { open.slide(slide) } else scene?.content ?: return
         val animated = if (arrived) {
             try {
@@ -325,7 +358,7 @@ class SlideShow(
         scene = ShowScene(slide, content, first)
         media.stand(open, slide, next.step)
         animating = passing != null || moving(next, shown) || models.isNotEmpty()
-        advanceAt = next.advanceAfter?.let { after ->
+        advanceAt = next.advanceAfter?.takeUnless { rehearsing }?.let { after ->
             maxOf(arrivedAt + after.toLong(), if (settled) 0L else stepAt + (next.duration?.toLong() ?: 0L))
         }
         pictures.keys.filter { it.slide != slide }.forEach(pictures::remove)
@@ -553,6 +586,9 @@ class SlideShow(
         askUrl = null
         refused = false
         askKeepInk = false
+        askKeepTimings = false
+        rehearsing = false
+        rehearsed.clear()
         laser = null
         strokes.clear()
         animating = false

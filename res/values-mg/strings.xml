@@ -1244,4 +1244,9 @@
     <string name="slides_edit_points">Edit points</string>
     <string name="slides_crop_shape">Crop to shape</string>
     <string name="slides_change_shape">Change shape</string>
+    <string name="slides_rehearse">Rehearse timings</string>
+    <string name="slides_keep_timings">Keep these slide timings?</string>
+    <string name="slides_custom_shows">Custom shows</string>
+    <string name="slides_custom_show_new">New custom show</string>
+    <string name="slides_custom_show_name">Name of the custom show</string>
 </resources>

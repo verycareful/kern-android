@@ -905,6 +905,9 @@ internal object SlidesWire {
         is SlideEdit.Strike -> tagged("setRunStyle")
             .put("range", range(edit.target, edit.from, edit.to))
             .put("style", JSONObject().put("strike", edit.strike))
+        is SlideEdit.CustomShows -> tagged("customShow").put("op", customShow(edit.op))
+        is SlideEdit.Rehearsed -> tagged("rehearsed")
+            .put("timings", JSONArray(edit.timings.map { JSONArray().put(it.first.toUInt().toLong()).put(it.second) }))
         is SlideEdit.Paragraph -> tagged("setParagraphStyle")
             .put("range", range(edit.target, edit.from, edit.to))
             .put("change", paragraphChange(edit.change))
@@ -1090,6 +1093,16 @@ internal object SlidesWire {
         change.hideWhenStopped?.let { wire.put("hideWhenStopped", it) }
         change.fullScreen?.let { wire.put("fullScreen", it) }
         return wire
+    }
+
+    private fun customShow(op: CustomShowOp): JSONObject {
+        fun ids(slides: List<Int>) = JSONArray(slides.map { it.toUInt().toLong() })
+        return when (op) {
+            is CustomShowOp.Add -> tagged("add").put("name", op.name).put("slides", ids(op.slides))
+            is CustomShowOp.Remove -> tagged("remove").put("id", op.id)
+            is CustomShowOp.Rename -> tagged("rename").put("id", op.id).put("name", op.name)
+            is CustomShowOp.SetSlides -> tagged("setSlides").put("id", op.id).put("slides", ids(op.slides))
+        }
     }
 
     private fun tableOp(op: TableOp): JSONObject {

@@ -423,7 +423,23 @@ sealed interface DesignOp {
     data class AddPlaceholder(val page: Int, val kind: String, val at: Box) : DesignOp
 }
 
+/** A change to the deck's custom shows; slides are named by id. */
+sealed interface CustomShowOp {
+    data class Add(val name: String, val slides: List<Int>) : CustomShowOp
+
+    data class Remove(val id: Int) : CustomShowOp
+
+    data class Rename(val id: Int, val name: String) : CustomShowOp
+
+    data class SetSlides(val id: Int, val slides: List<Int>) : CustomShowOp
+}
+
 sealed interface SlideEdit {
+    data class CustomShows(val op: CustomShowOp) : SlideEdit
+
+    /** Keeps the times of a rehearsal: each slide, in milliseconds, moves on after its own. */
+    data class Rehearsed(val timings: List<Pair<Int, Double>>) : SlideEdit
+
     data class Design(val op: DesignOp) : SlideEdit
 
     /** Writes an equation at [at]: a new one, or in place of the one that starts there. */
