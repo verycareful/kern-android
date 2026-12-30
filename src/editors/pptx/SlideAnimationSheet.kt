@@ -32,7 +32,7 @@ import dev.kern.slidesbridge.TimingOp
 
 /** The effects that bring an object on or take it off, under the engine's names. */
 private val ENTRANCES = listOf(
-    "appear", "fade", "flyIn", "wipe", "split", "circle", "wheel", "randomBars", "zoom",
+    "appear", "fade", "flyIn", "floatUp", "floatDown", "wipe", "split", "circle", "wheel", "randomBars", "zoom",
     "blinds", "box", "checkerboard", "diamond", "dissolve", "plus", "strips", "wedge",
 )
 
