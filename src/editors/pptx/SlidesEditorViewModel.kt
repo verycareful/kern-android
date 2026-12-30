@@ -1237,6 +1237,63 @@ class SlidesEditorViewModel(
     }
 
     /** Puts the binary glTF model picked at [source] on the slide, over its middle. */
+    /** Embeds the audio or video picked at [source] on the shown slide, a video with its first frame as its picture. */
+    fun insertMedia(source: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        val size = opened ?: return
+        endEditing()
+        viewModelScope.launch {
+            val (clip, poster) = withContext(io) {
+                runCatching {
+                    val clip = copyClip(getApplication(), source, folder)
+                    clip to firstFrame(clip, folder)
+                }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_media_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                val box = objects.newBox(size.width * MODEL_SHARE, size.height * MODEL_SHARE)
+                val changes = open.insertMedia(slide, clip.path, poster?.path, box)
+                onChanges(changes)
+                readContent()
+                objects.select(changes.shapes)
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                clip.delete()
+                poster?.delete()
+            }
+        }
+    }
+
+    /** Shows the picture at [source] for the clip of [shape] while it does not play. */
+    fun setPoster(shape: Int, source: Uri) {
+        val open = deck ?: return
+        val slide = slideId ?: return
+        val folder = session?.folder ?: return
+        viewModelScope.launch {
+            val picture = withContext(io) {
+                runCatching { PicturePick.prepare(getApplication(), source, folder).file }
+            }.getOrElse {
+                message = it.uiReason(uiText(R.string.slides_media_failed))
+                return@launch
+            }
+            try {
+                if (slideId != slide || cleared) return@launch
+                onChanges(open.setPoster(slide, shape, picture.path))
+                readContent()
+            } catch (e: SlidesException) {
+                report(e)
+            } finally {
+                picture.delete()
+            }
+        }
+    }
+
     fun insertModel(source: Uri) {
         val open = deck ?: return
         val slide = slideId ?: return

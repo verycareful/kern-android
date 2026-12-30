@@ -508,6 +508,11 @@ interface SlidesDeck : Closeable, ShowDeck {
     fun insertPicture(slide: Int, path: String, at: Box): Changes
 
     /** Puts the model in the binary glTF file at [path] on the slide, fitted into [at]. */
+    /** Embeds the audio or video file at [path], with [poster] shown while it does not play. */
+    fun insertMedia(slide: Int, path: String, poster: String?, at: Box): Changes
+
+    fun setPoster(slide: Int, shape: Int, path: String): Changes
+
     fun insertModel(slide: Int, path: String, at: Box): Changes
 
     fun modelInfo(slide: Int, shape: Int): ModelInfo

@@ -386,6 +386,20 @@ internal class FakeSlidesDeck(
     /** What each model file put on a slide held. */
     val modelsInserted = mutableListOf<String>()
 
+    val mediaInserted = mutableListOf<Pair<String, String?>>()
+
+    override fun insertMedia(slide: Int, path: String, poster: String?, at: Box): Changes {
+        mediaInserted += File(path).extension to File(path).readText()
+        return edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape("media", at))))
+    }
+
+    val postersSet = mutableListOf<Int>()
+
+    override fun setPoster(slide: Int, shape: Int, path: String): Changes {
+        postersSet += shape
+        return edit(emptyList(), null)
+    }
+
     override fun insertModel(slide: Int, path: String, at: Box): Changes {
         modelsInserted += File(path).readText()
         val changes = edit(listOf(SlideEdit.Objects(slide, ObjectOp.InsertShape(MODEL, at))))

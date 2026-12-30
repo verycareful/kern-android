@@ -1220,4 +1220,20 @@
     <string name="slides_column_width">Column width in points</string>
     <string name="slides_row_height">Row height in points</string>
     <string name="slides_paste_cells">Paste from a spreadsheet</string>
+    <string name="slides_insert_media">Audio or video</string>
+    <string name="slides_playback">Playback</string>
+    <string name="slides_starts_clicked">Starts when clicked</string>
+    <string name="slides_starts_sequence">Starts in click order</string>
+    <string name="slides_starts_auto">Starts automatically</string>
+    <string name="slides_loop">Loop</string>
+    <string name="slides_mute">Mute</string>
+    <string name="slides_hide_stopped">Hide while not playing</string>
+    <string name="slides_full_screen">Play full screen</string>
+    <string name="slides_volume">Volume</string>
+    <string name="slides_trim_start">Trim from the start, in seconds</string>
+    <string name="slides_trim_end">Trim from the end, in seconds</string>
+    <string name="slides_fade_in">Fade in, in seconds</string>
+    <string name="slides_fade_out">Fade out, in seconds</string>
+    <string name="slides_poster">Picture while not playing</string>
+    <string name="slides_media_failed">The clip could not be added</string>
 </resources>

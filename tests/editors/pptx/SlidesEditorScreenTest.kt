@@ -30,9 +30,12 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import dev.kern.R
 import dev.kern.shared.theme.KernTheme
+import dev.kern.slidesbridge.ClipStart
+import dev.kern.slidesbridge.MediaChange
 import dev.kern.slidesbridge.ObjectOp
 import dev.kern.slidesbridge.ParagraphChange
 import dev.kern.slidesbridge.RunChange
+import dev.kern.slidesbridge.ShowClip
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.Spacing
 import dev.kern.slidesbridge.TableDetails
@@ -249,6 +252,40 @@ class SlidesEditorScreenTest {
                 TableOp.Paste(0, 0, "a\tb\n1\t2"),
             ),
             tables,
+        )
+    }
+
+    @Test
+    fun a_picked_video_is_put_on_the_slide_and_its_playing_is_set() {
+        val file = temp.newFile("walk.mp4").apply { writeText("frames") }
+        compose.runOnIdle { vm.insertMedia(Uri.fromFile(file)) }
+        compose.waitForIdle()
+        assertEquals(listOf("mp4" to "frames"), deck.mediaInserted)
+        val shape = vm.objects.selected.single()
+        deck.showing.slideClips = listOf(ShowClip(shape, "walk", video = true, embedded = true, contentType = "video/mp4", size = 6))
+        compose.runOnIdle { vm.objects.clear() }
+        compose.runOnIdle { vm.objects.select(listOf(shape)) }
+        compose.waitForIdle()
+        fun open() = compose.onNodeWithContentDescription(label(R.string.slides_playback)).performSemanticsAction(SemanticsActions.OnClick)
+        fun tap(text: Int) {
+            compose.onNodeWithText(label(text)).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        open()
+        tap(R.string.slides_loop)
+        open()
+        tap(R.string.slides_starts_auto)
+        open()
+        compose.onNode(hasSetTextAction() and hasContentDescription(label(R.string.slides_trim_start))).performTextReplacement("1.5")
+        tap(R.string.common_ok)
+        val changes = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().mapNotNull { it.op as? ObjectOp.SetMedia }
+        assertEquals(
+            listOf(
+                MediaChange(loop = true),
+                MediaChange(start = ClipStart.AUTOMATICALLY),
+                MediaChange(trim = 1500.0 to 0.0),
+            ),
+            changes.map { it.change },
         )
     }
 

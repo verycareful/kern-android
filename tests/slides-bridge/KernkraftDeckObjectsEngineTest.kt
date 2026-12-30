@@ -285,6 +285,22 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun a_clip_is_embedded_and_told_how_to_play() {
+        fresh().first.use { deck ->
+            val slide = deck.opened.slides.first().id
+            val sound = temp.newFile("tone.mp3").apply { writeBytes(byteArrayOf(0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 0)) }
+            val clip = deck.insertMedia(slide, sound.path, null, box).shapes.single()
+            val change = MediaChange(trim = 100.0 to 200.0, volume = 0.5, start = ClipStart.AUTOMATICALLY, loop = true)
+            deck.objectsOn(slide, ObjectOp.SetMedia(clip, change))
+            val made = deck.clips(slide).single { it.shape == clip }
+            assertEquals(100.0 to 200.0, made.trimStart to made.trimEnd)
+            assertEquals(0.5, made.volume, 0.001)
+            assertEquals(ClipStart.AUTOMATICALLY, made.start)
+            assertTrue(made.loop)
+        }
+    }
+
+    @Test
     fun replaced_text_keeps_its_look_and_every_body_is_found() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

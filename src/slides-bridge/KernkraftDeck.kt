@@ -231,6 +231,17 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
     override fun details(slide: Int, shape: Int): ObjectDetails =
         SlidesWire.details(call(KernkraftSlides::nativeObjectDetails, request().putId("slide", slide).put("shape", shape)))
 
+    override fun insertMedia(slide: Int, path: String, poster: String?, at: Box): Changes {
+        val request = request().putId("slide", slide).put("path", path)
+            .put("at", JSONArray(listOf(at.x, at.y, at.width, at.height).map { it.toDouble() }))
+        poster?.let { request.put("poster", it) }
+        return SlidesWire.changes(call(KernkraftSlides::nativeInsertMedia, request))
+    }
+
+    override fun setPoster(slide: Int, shape: Int, path: String): Changes = SlidesWire.changes(
+        call(KernkraftSlides::nativeSetPoster, request().putId("slide", slide).put("shape", shape).put("path", path)),
+    )
+
     override fun edit(edits: List<SlideEdit>, name: String?): Changes {
         val request = request().put("edits", JSONArray(edits.map(SlidesWire::edit)))
         name?.let { request.put("name", it) }
@@ -1055,6 +1066,28 @@ internal object SlidesWire {
         .put("rows", cells.rows)
         .put("columns", cells.columns)
 
+    private fun mediaChange(change: MediaChange): JSONObject {
+        val wire = JSONObject()
+        change.trim?.let { wire.put("trim", JSONArray().put(it.first).put(it.second)) }
+        change.fade?.let { wire.put("fade", JSONArray().put(it.first).put(it.second)) }
+        change.volume?.let { wire.put("volume", it) }
+        change.mute?.let { wire.put("mute", it) }
+        change.start?.let {
+            wire.put(
+                "start",
+                when (it) {
+                    ClipStart.WHEN_CLICKED -> "whenClicked"
+                    ClipStart.IN_CLICK_SEQUENCE -> "inClickSequence"
+                    ClipStart.AUTOMATICALLY -> "automatically"
+                },
+            )
+        }
+        change.loop?.let { wire.put("loop", it) }
+        change.hideWhenStopped?.let { wire.put("hideWhenStopped", it) }
+        change.fullScreen?.let { wire.put("fullScreen", it) }
+        return wire
+    }
+
     private fun tableOp(op: TableOp): JSONObject {
         fun span(type: String, at: Int, count: Int) = tagged(type).put("at", at).put("count", count)
         return when (op) {
@@ -1133,6 +1166,7 @@ internal object SlidesWire {
             is ObjectOp.CompressPictures -> shapes("compressPictures", op.shapes).put("dpi", op.dpi)
             is ObjectOp.SetTextBox -> shapes("setTextBox", op.shapes).put("change", textBoxChange(op.change))
             is ObjectOp.SetHidden -> shapes("setHidden", op.shapes).put("hidden", op.hidden)
+            is ObjectOp.SetMedia -> one("setMedia", op.shape).put("change", mediaChange(op.change))
             is ObjectOp.Table -> one("table", op.shape).put("op", tableOp(op.op))
             is ObjectOp.Merge -> shapes("merge", op.shapes).put("how", op.how.wire)
             is ObjectOp.Move -> shapes("move", op.shapes).put("by", point(op.dx, op.dy))

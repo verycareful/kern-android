@@ -54,7 +54,7 @@ class SlidesRichSheetsTest {
         compose.setContent {
             KernTheme {
                 SlideSheets(vm, slide, 0) { _, _ -> }
-                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {}, onModel = {})
+                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {}, onModel = {}, onMedia = {})
                 if (ink) InkSheet(vm.ink) {}
             }
         }
@@ -101,7 +101,7 @@ class SlidesRichSheetsTest {
         var sheet by mutableStateOf<ObjectSheet?>(null)
         compose.setContent {
             KernTheme {
-                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {}, onModel = {})
+                ObjectSheets(vm, sheet, onSheet = {}, onPicture = {}, onModel = {}, onMedia = {})
                 Swatches {}
             }
         }

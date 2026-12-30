@@ -82,6 +82,23 @@ class SlidesWireTest {
     }
 
     @Test
+    fun a_change_to_a_clip_is_written_as_the_engine_reads_it() {
+        val op = SlidesWire.edit(
+            SlideEdit.Objects(
+                256,
+                ObjectOp.SetMedia(4, MediaChange(trim = 1000.0 to 0.0, volume = 0.5, start = ClipStart.WHEN_CLICKED, loop = true)),
+            ),
+        ).getJSONObject("op")
+        assertEquals("setMedia", op.getString("type"))
+        val change = op.getJSONObject("change")
+        assertEquals(1000.0, change.getJSONArray("trim").getDouble(0), 0.0)
+        assertEquals(0.5, change.getDouble("volume"), 0.0)
+        assertEquals("whenClicked", change.getString("start"))
+        assertEquals(true, change.getBoolean("loop"))
+        assertEquals(false, change.has("mute"))
+    }
+
+    @Test
     fun a_refusal_carries_its_kind_and_words() {
         val error = assertThrows(SlidesException::class.java) {
             SlidesWire.answer("""{"ok":false,"kind":"NoText","message":"shape 4 has no text"}""")

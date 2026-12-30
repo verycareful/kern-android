@@ -74,7 +74,7 @@ import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
 
 /** The sheets of the slide's objects. */
-enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, MODEL, THREE_D }
+enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, PLAYBACK, MODEL, THREE_D }
 
 /** The colours offered for fills, lines, text and backgrounds. */
 internal val PALETTE = listOf(
@@ -202,10 +202,12 @@ internal fun ObjectSheets(
     onSheet: (ObjectSheet?) -> Unit,
     onPicture: () -> Unit,
     onModel: () -> Unit,
+    onMedia: () -> Unit,
 ) {
     val close = { onSheet(null) }
     when (sheet) {
-        ObjectSheet.INSERT -> InsertSheet(vm, close, onPicture, onModel, onSheet)
+        ObjectSheet.INSERT -> InsertSheet(vm, close, onPicture, onModel, onMedia, onSheet)
+        ObjectSheet.PLAYBACK -> PlaybackSheet(vm, close)
         ObjectSheet.TABLE_SIZE -> TableSizeSheet(vm, close)
         ObjectSheet.FILL -> FillSheet(vm, close)
         ObjectSheet.LINE -> LineSheet(vm, close)
@@ -245,9 +247,14 @@ private fun InsertSheet(
     onDismiss: () -> Unit,
     onPicture: () -> Unit,
     onModel: () -> Unit,
+    onMedia: () -> Unit,
     onSheet: (ObjectSheet) -> Unit,
 ) {
     ScrollingSheet(stringResource(R.string.slides_insert), onDismiss) {
+        Action(KernIcons.Play, R.string.slides_insert_media) {
+            onMedia()
+            onDismiss()
+        }
         Action(KernIcons.Image, R.string.slides_insert_picture) {
             onPicture()
             onDismiss()

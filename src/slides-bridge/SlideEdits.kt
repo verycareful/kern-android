@@ -189,6 +189,21 @@ enum class MergeKind(val wire: String) {
     SUBTRACT("subtract"),
 }
 
+/** A change to how a clip plays; a null leaves that part as it is. Times are milliseconds. */
+data class MediaChange(
+    /** What is cut from the start and from the end. */
+    val trim: Pair<Double, Double>? = null,
+    /** How long the sound fades in and out. */
+    val fade: Pair<Double, Double>? = null,
+    /** From 0 to 1. */
+    val volume: Double? = null,
+    val mute: Boolean? = null,
+    val start: ClipStart? = null,
+    val loop: Boolean? = null,
+    val hideWhenStopped: Boolean? = null,
+    val fullScreen: Boolean? = null,
+)
+
 /** A change to the objects of one slide; boxes and distances in slide points. */
 sealed interface ObjectOp {
     data class InsertShape(val preset: String, val at: Box) : ObjectOp
@@ -200,6 +215,8 @@ sealed interface ObjectOp {
 
     /** Sets a 3-D model's turns about x, y and z, in degrees. */
     data class SetView(val shape: Int, val turns: List<Double>) : ObjectOp
+
+    data class SetMedia(val shape: Int, val change: MediaChange) : ObjectOp
 
     /** Takes every caption track off the clip of [shape]. */
     data class RemoveCaptions(val shape: Int) : ObjectOp

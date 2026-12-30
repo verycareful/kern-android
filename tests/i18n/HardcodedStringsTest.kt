@@ -178,6 +178,8 @@ class HardcodedStringsTest {
          */
         val ALLOWED: Map<String, String> = mapOf(
             "src/editors/pptx/SlideExport.kt|(\\d+)(?:\\s*-\\s*(\\d+))?" to "the pattern of a slide range",
+            "src/editors/pptx/SlideMedia.kt|audio/*" to "a file type the picker takes",
+            "src/editors/pptx/SlideMedia.kt|video/*" to "a file type the picker takes",
             "src/editors/pptx/SlideExportSheets.kt|US" to "a country code",
             "src/editors/pptx/SlidePrint.kt|{}.pdf" to "a file name",
             "src/editors/pptx/SlidesEditorScreen.kt|{}.pdf" to "a file name",

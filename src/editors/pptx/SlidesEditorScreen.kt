@@ -214,6 +214,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     }
     val pickPicture = rememberPicturePicker(vm::insertPicture)
     val pickModel = rememberModelPicker(vm::insertModel)
+    val pickClip = rememberClipPicker(vm::insertMedia)
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, vm) {
@@ -337,7 +338,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
         PickSheet.INK -> InkSheet(vm.ink, onDismiss = { sheet = null })
         null -> Unit
     }
-    ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture, onModel = pickModel)
+    ObjectSheets(vm, objectSheet, onSheet = { objectSheet = it }, onPicture = pickPicture, onModel = pickModel, onMedia = pickClip)
     vm.saveQuestion?.let { SaveQuestionDialog(it) }
     vm.recoveryOffer?.let { RecoveryDialog(it) }
     vm.passwordQuestion?.let { PasswordSheet(it) }
@@ -1152,6 +1153,7 @@ private fun objectTools(vm: SlidesEditorViewModel, editable: Boolean, onSheet: (
     val clip = remember(vm.slideId, objects.selected, vm.content) { vm.selectedClip() }
     fun tool(icon: ImageVector, label: String, sheet: ObjectSheet) = Tool(icon, label, { onSheet(sheet) }.takeIf { editable })
     return buildList {
+        if (clip != null) add(tool(KernIcons.Play, stringResource(R.string.slides_playback), ObjectSheet.PLAYBACK))
         if (clip != null) add(tool(KernIcons.Comment, stringResource(R.string.slides_captions), ObjectSheet.CAPTIONS))
         if (objects.single?.kind == MODEL_KIND) add(tool(KernIcons.RotateRight, stringResource(R.string.slides_model), ObjectSheet.MODEL))
         if (objects.single?.kind == "chart") add(tool(KernIcons.Chart, stringResource(R.string.slides_chart), ObjectSheet.CHART))
