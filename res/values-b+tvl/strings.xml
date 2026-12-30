@@ -596,7 +596,7 @@
     <string name="slides_show_pen">Pen</string>
     <string name="slides_show_laser">Laser</string>
     <string name="slides_show_black">Uli</string>
-    <string name="slides_show_white">White</string>
+    <string name="slides_show_white">Kena</string>
     <string name="slides_show_next_slide">Sileiti e mulimuli mai</string>
     <string name="slides_show_keep_ink">Keep your ink annotations?</string>
     <string name="slides_show_keep">Keep</string>
@@ -669,8 +669,8 @@
     <string name="slides_macro_abort">Abort</string>
     <string name="slides_macro_retry">Retry</string>
     <string name="slides_macro_ignore">Ignore</string>
-    <string name="slides_macro_yes">Yes</string>
-    <string name="slides_macro_no">No</string>
+    <string name="slides_macro_yes">Ioe</string>
+    <string name="slides_macro_no">Ikai</string>
     <string name="slides_3d">3-D</string>
     <string name="slides_bevel">Bevel</string>
     <string name="slides_bevel_none">No Bevel</string>
@@ -1171,11 +1171,11 @@
     <string name="slides_a11y_select">Filifili</string>
     <string name="slides_a11y_previous_slide">Sileiti muamua</string>
     <string name="slides_colour_black">Uli</string>
-    <string name="slides_colour_white">White</string>
+    <string name="slides_colour_white">Kena</string>
     <string name="slides_colour_red">Mumu</string>
     <string name="slides_colour_pink">Pingi</string>
     <string name="slides_colour_purple">Purple</string>
-    <string name="slides_colour_violet">Violet</string>
+    <string name="slides_colour_violet">Violeti</string>
     <string name="slides_colour_indigo">Indigo</string>
     <string name="slides_colour_blue">Pulu</string>
     <string name="slides_colour_cyan">Cyan</string>
@@ -1183,7 +1183,7 @@
     <string name="slides_colour_green">Kilini</string>
     <string name="slides_colour_light_green">Light Green</string>
     <string name="slides_colour_yellow">Felo</string>
-    <string name="slides_colour_orange">Orange</string>
+    <string name="slides_colour_orange">Olenisi</string>
     <string name="slides_colour_dark_orange">Dark Orange</string>
     <string name="slides_colour_brown">Brown</string>
 </resources>

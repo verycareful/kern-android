@@ -669,8 +669,8 @@
     <string name="slides_macro_abort">Abort</string>
     <string name="slides_macro_retry">Retry</string>
     <string name="slides_macro_ignore">Ignore</string>
-    <string name="slides_macro_yes">Yes</string>
-    <string name="slides_macro_no">No</string>
+    <string name="slides_macro_yes">Eng</string>
+    <string name="slides_macro_no">Tiaki</string>
     <string name="slides_3d">3-D</string>
     <string name="slides_bevel">Bevel</string>
     <string name="slides_bevel_none">No Bevel</string>
