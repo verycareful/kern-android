@@ -7,6 +7,8 @@ import android.net.Uri
 import android.os.Looper
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
+import dev.kern.slidesbridge.ConnectorEnd
+import dev.kern.slidesbridge.ConnectorDetails
 import dev.kern.slidesbridge.Joint
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.NewEffects
@@ -176,11 +178,30 @@ class SlideObjectsTest {
     @Test
     fun two_objects_are_joined_at_their_nearest_sites() {
         val vm = opened()
-        deck.connections = mapOf(TEXT_SHAPE to listOf(0f to 0f, 100f to 0f), PICTURE_SHAPE to listOf(400f to 0f, 120f to 0f))
+        // Each box's own points: the text's right and top middles, the picture's left and right middles. On the slide the
+        // text's right and the picture's left are nearest, though their numbers within each box are not.
+        deck.connections = mapOf(TEXT_SHAPE to listOf(400f to 100f, 200f to 0f), PICTURE_SHAPE to listOf(0f to 50f, 200f to 50f))
         vm.objects.select(listOf(TEXT_SHAPE, PICTURE_SHAPE))
-        assertEquals(ObjectOp.InsertJoined("straightConnector1", Joint(TEXT_SHAPE, 1), Joint(PICTURE_SHAPE, 1)), vm.objects.joining())
+        assertEquals(ObjectOp.InsertJoined("straightConnector1", Joint(TEXT_SHAPE, 0), Joint(PICTURE_SHAPE, 0)), vm.objects.joining())
         deck.connections = mapOf(TEXT_SHAPE to listOf(0f to 0f))
         assertEquals(null, vm.objects.joining())
+    }
+
+    @Test
+    fun a_lines_end_dragged_near_a_point_of_an_object_joins_it_there() {
+        val vm = opened()
+        deck.connections = mapOf(PICTURE_SHAPE to listOf(0f to 50f, 200f to 50f))
+        vm.objects.insertLine()
+        val line = vm.objects.single!!.shape
+        deck.connector = ConnectorDetails(listOf(100f to 500f, 300f to 500f), null, null)
+        vm.objects.refresh()
+        vm.objects.dragEnd(1, PICTURE_BOX.x + 4f, PICTURE_BOX.y + 47f, 8f)
+        assertEquals(Joint(PICTURE_SHAPE, 0), (vm.objects.drag as ObjectDrag.End).joined)
+        vm.objects.drop()
+        assertEquals(ObjectOp.SetConnectorEnds(line, null, ConnectorEnd.Site(Joint(PICTURE_SHAPE, 0))), ops().last())
+        vm.objects.dragEnd(0, 40f, 30f, 8f)
+        vm.objects.drop()
+        assertEquals(ObjectOp.SetConnectorEnds(line, ConnectorEnd.At(40f, 30f), null), ops().last())
     }
 
     @Test

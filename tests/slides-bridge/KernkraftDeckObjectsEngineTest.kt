@@ -81,6 +81,15 @@ class KernkraftDeckObjectsEngineTest {
             val before = deck.layer(slide, line).rect
             deck.objectsOn(slide, ObjectOp.Move(listOf(to), 0f, 100f))
             assertNotEquals(before, deck.layer(slide, line).rect)
+            fun ends() = deck.details(slide, line).connector!!
+            assertEquals(Joint(from, 3), ends().from)
+            assertEquals(Joint(to, 1), ends().to)
+            deck.objectsOn(slide, ObjectOp.SetConnectorEnds(line, null, ConnectorEnd.At(700f, 500f)))
+            assertNull(ends().to)
+            assertEquals(700f, ends().ends[1].first, 0.5f)
+            assertEquals(500f, ends().ends[1].second, 0.5f)
+            deck.objectsOn(slide, ObjectOp.SetConnectorEnds(line, ConnectorEnd.Site(Joint(to, 0)), null))
+            assertEquals(Joint(to, 0), ends().from)
             // One that nothing is joined to: the engine drops the sites of a shape it turns into points.
             val alone = deck.make(slide, ObjectOp.InsertShape("rect", box.copy(y = 300f)))
             assertTrue(deck.details(slide, alone).points.isEmpty())

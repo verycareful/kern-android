@@ -219,6 +219,13 @@ data class MediaChange(
 /** A connection site of an object: the object and the number of the site. */
 data class Joint(val shape: Int, val site: Int)
 
+/** Where a connector's end is put: a place on the slide, or on an object's site, which it then follows. */
+sealed interface ConnectorEnd {
+    data class At(val x: Float, val y: Float) : ConnectorEnd
+
+    data class Site(val joint: Joint) : ConnectorEnd
+}
+
 /** A change to the objects of one slide; boxes and distances in slide points. */
 sealed interface ObjectOp {
     data class InsertShape(val preset: String, val at: Box) : ObjectOp
@@ -264,6 +271,9 @@ sealed interface ObjectOp {
 
     /** A connector whose ends stay on the sites named, so it follows the two objects when they move. */
     data class InsertJoined(val preset: String, val from: Joint, val to: Joint) : ObjectOp
+
+    /** Moves the ends of the connector [shape]; a null end stays as it is. */
+    data class SetConnectorEnds(val shape: Int, val from: ConnectorEnd?, val to: ConnectorEnd?) : ObjectOp
 
     /** Writes a preset shape's outline as a custom one, whose points can then be edited. */
     data class MakeFreeform(val shape: Int) : ObjectOp

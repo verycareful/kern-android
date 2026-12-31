@@ -155,9 +155,14 @@ data class ObjectDetails(
     val threeD: ThreeDDetails? = null,
     /** The points of a custom outline that can be moved. */
     val points: List<OutlinePoint> = emptyList(),
-    /** Where a connector can attach, in slide points, in the order the sites are numbered. */
+    /** Where a connector can attach, in points from the box's top left corner before turning, in the order the sites are numbered. */
     val connections: List<Pair<Float, Float>> = emptyList(),
+    /** Null where the object is not a connector. */
+    val connector: ConnectorDetails? = null,
 )
+
+/** A connector's two ends on the slide, the first then the last, and the sites each is joined to. */
+data class ConnectorDetails(val ends: List<Pair<Float, Float>>, val from: Joint?, val to: Joint?)
 
 /** A point of a custom outline: where it stands in the file's paths, and in points from the box's top left corner. */
 data class OutlinePoint(val path: Int, val command: Int, val point: Int, val x: Float, val y: Float)

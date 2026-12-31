@@ -54,7 +54,7 @@ internal fun LayerInfo.dragged(drag: ObjectDrag?): LayerInfo = when (drag) {
     is ObjectDrag.Move -> copy(rect = rect.copy(x = rect.x + drag.dx, y = rect.y + drag.dy))
     is ObjectDrag.Resize -> copy(rect = drag.to)
     is ObjectDrag.Rotate -> copy(rotation = rotation + drag.by)
-    is ObjectDrag.Adjust, is ObjectDrag.Point, null -> this
+    is ObjectDrag.Adjust, is ObjectDrag.Point, is ObjectDrag.End, null -> this
 }
 
 /**
@@ -144,12 +144,31 @@ internal fun DrawScope.drawSelection(vm: SlidesEditorViewModel, placing: Placing
         }
         return
     }
+    // A connector's ends stand in place of the handles that size a box.
+    val ends = objects.details?.takeIf { it.shape == layer.shape }?.connector?.ends
     val top = placing.toScreen(layer.handlePoint(BoxHandle(0, -1)))
     val knob = rotateKnob(placing, layer)
     drawLine(accent, top, knob, OUTLINE.toPx())
     drawCircle(Color.White, radius, knob)
     drawCircle(accent, radius, knob, style = Stroke(OUTLINE.toPx() * 2))
-    for (handle in BoxHandle.ALL) {
+    if (ends != null) {
+        val ending = drag as? ObjectDrag.End
+        val shown = ends.mapIndexed { index, at -> placing.toScreen(if (ending?.end == index) ending.at else at) }
+        if (ending != null) {
+            drawLine(accent, shown[0], shown[1], OUTLINE.toPx())
+            ending.sites.forEach { site ->
+                val at = placing.toScreen(site)
+                val taken = at == placing.toScreen(ending.at) && ending.joined != null
+                drawCircle(if (taken) accent else Color.White, radius * 0.7f, at)
+                drawCircle(accent, radius * 0.7f, at, style = Stroke(OUTLINE.toPx()))
+            }
+        }
+        shown.forEach { at ->
+            drawCircle(Color.White, radius, at)
+            drawCircle(accent, radius, at, style = Stroke(OUTLINE.toPx() * 2))
+        }
+    }
+    for (handle in if (ends == null) BoxHandle.ALL else emptyList()) {
         val at = placing.toScreen(layer.handlePoint(handle))
         drawCircle(Color.White, radius, at)
         drawCircle(accent, radius, at, style = Stroke(OUTLINE.toPx()))
@@ -183,6 +202,8 @@ private sealed interface Grip {
     data object Body : Grip
 
     data object Turn : Grip
+
+    data class End(val index: Int) : Grip
 }
 
 private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing, at: Offset): Grip? {
@@ -208,7 +229,9 @@ private fun PointerInputScope.gripAt(vm: SlidesEditorViewModel, placing: Placing
         }
         val (dx, dy) = turn(0f, -layer.rect.height / 2 - ROTATE_GAP.toPx() / placing.scale, layer.rotation)
         knobs += Grip.Rotate to placing.toScreen(layer.rect.centreX + dx, layer.rect.centreY + dy)
-        BoxHandle.ALL.forEach { knobs += Grip.Size(it) to placing.toScreen(layer.handlePoint(it)) }
+        val ends = objects.details?.takeIf { it.shape == layer.shape }?.connector?.ends
+        ends?.forEachIndexed { index, at -> knobs += Grip.End(index) to placing.toScreen(at) }
+        if (ends == null) BoxHandle.ALL.forEach { knobs += Grip.Size(it) to placing.toScreen(layer.handlePoint(it)) }
         val nearest = knobs.minByOrNull { (it.second - at).getDistance() }
         if (nearest != null) {
             val away = (nearest.second - at).getDistance()
@@ -273,6 +296,7 @@ internal suspend fun PointerInputScope.dragObjects(vm: SlidesEditorViewModel, pl
                 is Grip.Size -> objects.resize(grip.handle, point.x, point.y)
                 is Grip.Adjust -> objects.adjust(grip.index, point.x, point.y)
                 is Grip.Point -> objects.movePoint(grip.index, point.x, point.y)
+                is Grip.End -> objects.dragEnd(grip.index, point.x, point.y, REACH.toPx() / 2 / here.scale)
             }
         }
         when {

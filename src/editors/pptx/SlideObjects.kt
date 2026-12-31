@@ -11,6 +11,7 @@ import dev.kern.slidesbridge.ChartStacking
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Colour
 import dev.kern.slidesbridge.ColourRef
+import dev.kern.slidesbridge.ConnectorEnd
 import dev.kern.slidesbridge.EffectDetails
 import dev.kern.slidesbridge.NewShadow
 import dev.kern.slidesbridge.Changes
@@ -54,6 +55,12 @@ sealed interface ObjectDrag {
 
     /** A point of a custom outline, numbered as the details list them, dragged to [x], [y] in its box's points. */
     data class Point(val index: Int, val x: Float, val y: Float) : ObjectDrag
+
+    /**
+     * A connector's end, 0 the first and 1 the last, dragged to [at] on the slide. [sites] are those of the object it is
+     * over, and [joined] the one of them that would take it.
+     */
+    data class End(val end: Int, val at: Pair<Float, Float>, val sites: List<Pair<Float, Float>>, val joined: Joint?) : ObjectDrag
 }
 
 /** What [SlideObjects] needs of the editor it belongs to. */
@@ -207,6 +214,29 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         drag = ObjectDrag.Point(index, lx - layer.rect.x, ly - layer.rect.y)
     }
 
+    /** The sites of [layer] where they stand on the slide. */
+    private fun sites(open: SlidesDeck, slide: Int, layer: LayerInfo): List<Pair<Float, Float>> =
+        open.details(slide, layer.shape).connections.map { (x, y) -> layer.turned(layer.rect.x + x, layer.rect.y + y) }
+
+    /** The end [end] of the selected connector dragged to [x], [y]; a site within [reach] of it takes it. */
+    fun dragEnd(end: Int, x: Float, y: Float, reach: Float) {
+        val line = single ?: return
+        val open = host.openDeck ?: return
+        val slide = host.shownSlide ?: return
+        val over = host.shownLayers.lastOrNull {
+            it.origin == LayerOrigin.SLIDE && it.shape != line.shape && it.kind != "connector" && it.kind != "group" && it.near(x, y, reach)
+        }
+        val sites = try {
+            over?.let { sites(open, slide, it) }.orEmpty()
+        } catch (e: SlidesException) {
+            host.report(e)
+            emptyList()
+        }
+        fun away(site: Pair<Float, Float>) = hypot(site.first - x, site.second - y)
+        val near = sites.indices.filter { away(sites[it]) <= reach }.minByOrNull { away(sites[it]) }
+        drag = ObjectDrag.End(end, near?.let { sites[it] } ?: (x to y), sites, near?.let { Joint(over!!.shape, it) })
+    }
+
     fun cancelDrag() {
         drag = null
     }
@@ -222,6 +252,10 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
             is ObjectDrag.Resize -> one?.let { ObjectOp.Resize(it, done.to) }
             is ObjectDrag.Rotate -> if (done.by == 0f) null else ObjectOp.Rotate(shapes, done.by)
             is ObjectDrag.Adjust -> one?.let { ObjectOp.DragHandle(it, done.handle, done.x, done.y) }
+            is ObjectDrag.End -> one?.let { shape ->
+                val to = done.joined?.let { ConnectorEnd.Site(it) } ?: ConnectorEnd.At(done.at.first, done.at.second)
+                ObjectOp.SetConnectorEnds(shape, to.takeIf { done.end == 0 }, to.takeIf { done.end == 1 })
+            }
             is ObjectDrag.Point -> one?.let { shape ->
                 details?.points?.getOrNull(done.index)?.let { ObjectOp.MovePoint(shape, it.copy(x = done.x, y = done.y)) }
             }
@@ -265,8 +299,10 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         if (selected.size != 2) return null
         val open = host.openDeck ?: return null
         val slide = host.shownSlide ?: return null
+        val layers = selected.mapNotNull(::layer)
+        if (layers.size != 2) return null
         val (first, second) = try {
-            selected.map { open.details(slide, it).connections }
+            layers.map { sites(open, slide, it) }
         } catch (e: SlidesException) {
             host.report(e)
             return null

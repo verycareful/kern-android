@@ -557,7 +557,11 @@ internal class FakeSlidesDeck(
         shape, "shape", "", "", "", PaintDetails("none"), null, null,
         TextBoxDetails(TextAnchor.TOP, true, TextDirection.HORIZONTAL, 1, TextFit.NONE), emptyList(), table, threeD, points,
         connections[shape].orEmpty(),
+        connector,
     )
+
+    /** What every object answers as a connector. */
+    var connector: dev.kern.slidesbridge.ConnectorDetails? = null
 
     /** The connection sites each object answers with. */
     var connections = emptyMap<Int, List<Pair<Float, Float>>>()
@@ -622,6 +626,7 @@ internal class FakeSlidesDeck(
         }
         return when (op) {
             is ObjectOp.InsertShape -> add(if (op.preset == MODEL) MODEL else "shape", op.at)
+            is ObjectOp.InsertConnector -> add("connector", Box(op.from.first, op.from.second, op.to.first - op.from.first, op.to.second - op.from.second))
             is ObjectOp.SetView -> emptyList<Int>().also { modelTurns[op.shape] = op.turns }
             is ObjectOp.RotateModel -> emptyList<Int>().also {
                 val (x, y, z) = modelTurns.getValue(op.shape)

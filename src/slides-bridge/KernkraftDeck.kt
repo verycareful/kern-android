@@ -746,6 +746,14 @@ internal object SlidesWire {
             val at = it.getJSONArray("at")
             OutlinePoint(it.getInt("path"), it.getInt("command"), it.getInt("point"), at.getDouble(0).toFloat(), at.getDouble(1).toFloat())
         },
+        connector = answer.optJSONObject("connector")?.let { connector ->
+            val ends = connector.getJSONArray("ends")
+            ConnectorDetails(
+                List(ends.length()) { i -> ends.getJSONArray(i).let { it.getDouble(0).toFloat() to it.getDouble(1).toFloat() } },
+                joint(connector.optJSONObject("from")),
+                joint(connector.optJSONObject("to")),
+            )
+        },
         table = answer.optJSONObject("table")?.let { table ->
             TableDetails(
                 table.getInt("rows"),
@@ -758,6 +766,8 @@ internal object SlidesWire {
             )
         },
     )
+
+    private fun joint(value: JSONObject?) = value?.let { Joint(it.getInt("shape"), it.getInt("site")) }
 
     private fun points(array: JSONArray?) = List(array?.length() ?: 0) { array!!.getDouble(it).toFloat() }
 
@@ -1018,6 +1028,11 @@ internal object SlidesWire {
     private fun site(joint: Joint): JSONObject =
         JSONObject().put("site", JSONObject().put("shape", joint.shape).put("site", joint.site))
 
+    private fun end(end: ConnectorEnd): JSONObject = when (end) {
+        is ConnectorEnd.At -> JSONObject().put("at", point(end.x, end.y))
+        is ConnectorEnd.Site -> site(end.joint)
+    }
+
     private fun threeDChange(change: ThreeDChange): JSONObject {
         if (change !is ThreeDChange.Set) return JSONObject().put("type", "clear")
         val out = JSONObject().put("type", "set")
@@ -1267,6 +1282,9 @@ internal object SlidesWire {
                 .put("preset", op.preset)
                 .put("from", site(op.from))
                 .put("to", site(op.to))
+            is ObjectOp.SetConnectorEnds -> one("setConnectorEnds", op.shape)
+                .putOpt("from", op.from?.let(::end))
+                .putOpt("to", op.to?.let(::end))
             is ObjectOp.MakeFreeform -> one("makeFreeform", op.shape)
             is ObjectOp.SetFill -> shapes("setFill", op.shapes).put("fill", fill(op.fill))
             is ObjectOp.SetLine -> shapes("setLine", op.shapes).put("line", line(op.line))
