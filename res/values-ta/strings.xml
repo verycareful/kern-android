@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">ஆவணப் பொத்தான்</string>
     <string name="slides_shape_action_button_sound">ஒலிப் பொத்தான்</string>
     <string name="slides_shape_action_button_help">உதவிப் பொத்தான்</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">பிரிவைச் சேர்</string>
+    <string name="slides_section_rename">பிரிவின் பெயரை மாற்று</string>
+    <string name="slides_section_remove">பிரிவை அகற்று</string>
+    <string name="slides_section_name">பிரிவின் பெயர்</string>
+    <string name="epub_link_nowhere">அந்த இணைப்பு இந்தப் புத்தகத்தில் எங்கும் செல்லவில்லை.</string>
 </resources>

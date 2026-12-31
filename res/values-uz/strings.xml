@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Hujjat tugmasi</string>
     <string name="slides_shape_action_button_sound">Tovush tugmasi</string>
     <string name="slides_shape_action_button_help">Yordam tugmasi</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Bo‘lim qo‘shish</string>
+    <string name="slides_section_rename">Bo‘lim nomini o‘zgartirish</string>
+    <string name="slides_section_remove">Bo‘limni olib tashlash</string>
+    <string name="slides_section_name">Bo‘lim nomi</string>
+    <string name="epub_link_nowhere">Bu havola bu kitobda hech qayerga olib bormaydi.</string>
 </resources>

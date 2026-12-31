@@ -1473,9 +1473,9 @@
     <string name="slides_shape_action_button_document">לחצן מסמך</string>
     <string name="slides_shape_action_button_sound">לחצן צליל</string>
     <string name="slides_shape_action_button_help">לחצן עזרה</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">הוספת מקטע</string>
+    <string name="slides_section_rename">שינוי שם המקטע</string>
+    <string name="slides_section_remove">הסרת המקטע</string>
+    <string name="slides_section_name">שם המקטע</string>
+    <string name="epub_link_nowhere">הקישור הזה לא מוביל לשום מקום בספר הזה.</string>
 </resources>

@@ -1473,9 +1473,9 @@
     <string name="slides_shape_action_button_document">Botón Documento</string>
     <string name="slides_shape_action_button_sound">Botón Sonido</string>
     <string name="slides_shape_action_button_help">Botón Ayuda</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Agregar sección</string>
+    <string name="slides_section_rename">Cambiar nombre de la sección</string>
+    <string name="slides_section_remove">Quitar sección</string>
+    <string name="slides_section_name">Nombre de la sección</string>
+    <string name="epub_link_nowhere">Ese enlace no lleva a ninguna parte de este libro.</string>
 </resources>

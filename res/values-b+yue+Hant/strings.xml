@@ -1427,9 +1427,9 @@
     <string name="slides_shape_action_button_document">文件按鈕</string>
     <string name="slides_shape_action_button_sound">聲音按鈕</string>
     <string name="slides_shape_action_button_help">說明按鈕</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">加節</string>
+    <string name="slides_section_rename">節改名</string>
+    <string name="slides_section_remove">移除節</string>
+    <string name="slides_section_name">節名稱</string>
+    <string name="epub_link_nowhere">呢個連結喺呢本書入面去唔到任何地方。</string>
 </resources>

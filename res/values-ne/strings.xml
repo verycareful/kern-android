@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">कागजात बटन</string>
     <string name="slides_shape_action_button_sound">ध्वनि बटन</string>
     <string name="slides_shape_action_button_help">मद्दत बटन</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">खण्ड थप्नुहोस्</string>
+    <string name="slides_section_rename">खण्डको नाम बदल्नुहोस्</string>
+    <string name="slides_section_remove">खण्ड हटाउनुहोस्</string>
+    <string name="slides_section_name">खण्डको नाम</string>
+    <string name="epub_link_nowhere">त्यो लिङ्कले यो पुस्तकमा कतै लैजाँदैन।</string>
 </resources>

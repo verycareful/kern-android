@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Κουμπί Έγγραφο</string>
     <string name="slides_shape_action_button_sound">Κουμπί Ήχος</string>
     <string name="slides_shape_action_button_help">Κουμπί Βοήθεια</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Προσθήκη ενότητας</string>
+    <string name="slides_section_rename">Μετονομασία ενότητας</string>
+    <string name="slides_section_remove">Κατάργηση ενότητας</string>
+    <string name="slides_section_name">Όνομα ενότητας</string>
+    <string name="epub_link_nowhere">Αυτός ο σύνδεσμος δεν οδηγεί πουθενά σε αυτό το βιβλίο.</string>
 </resources>

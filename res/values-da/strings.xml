@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Knappen Dokument</string>
     <string name="slides_shape_action_button_sound">Knappen Lyd</string>
     <string name="slides_shape_action_button_help">Knappen Hjælp</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Tilføj sektion</string>
+    <string name="slides_section_rename">Omdøb sektion</string>
+    <string name="slides_section_remove">Fjern sektion</string>
+    <string name="slides_section_name">Sektionsnavn</string>
+    <string name="epub_link_nowhere">Linket fører ingen steder hen i denne bog.</string>
 </resources>

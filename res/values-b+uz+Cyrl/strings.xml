@@ -1451,9 +1451,9 @@
     <string name="slides_shape_action_button_document">Ҳужжат тугмаси</string>
     <string name="slides_shape_action_button_sound">Товуш тугмаси</string>
     <string name="slides_shape_action_button_help">Ёрдам тугмаси</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Бўлим қўшиш</string>
+    <string name="slides_section_rename">Бўлим номини ўзгартириш</string>
+    <string name="slides_section_remove">Бўлимни олиб ташлаш</string>
+    <string name="slides_section_name">Бўлим номи</string>
+    <string name="epub_link_nowhere">Бу ҳавола бу китобда ҳеч қаерга олиб бормайди.</string>
 </resources>

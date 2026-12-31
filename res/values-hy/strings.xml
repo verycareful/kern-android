@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">«Փաստաթուղթ» կոճակ</string>
     <string name="slides_shape_action_button_sound">«Ձայն» կոճակ</string>
     <string name="slides_shape_action_button_help">«Օգնություն» կոճակ</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Ավելացնել բաժին</string>
+    <string name="slides_section_rename">Վերանվանել բաժինը</string>
+    <string name="slides_section_remove">Հեռացնել բաժինը</string>
+    <string name="slides_section_name">Բաժնի անունը</string>
+    <string name="epub_link_nowhere">Այս հղումը այս գրքում ոչ մի տեղ չի տանում։</string>
 </resources>

@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Құжат түймесі</string>
     <string name="slides_shape_action_button_sound">Дыбыс түймесі</string>
     <string name="slides_shape_action_button_help">Анықтама түймесі</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Бөлім қосу</string>
+    <string name="slides_section_rename">Бөлім атауын өзгерту</string>
+    <string name="slides_section_remove">Бөлімді алып тастау</string>
+    <string name="slides_section_name">Бөлім атауы</string>
+    <string name="epub_link_nowhere">Бұл сілтеме осы кітапта ешқайда апармайды.</string>
 </resources>

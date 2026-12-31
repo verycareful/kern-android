@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Бутон „Документ“</string>
     <string name="slides_shape_action_button_sound">Бутон „Звук“</string>
     <string name="slides_shape_action_button_help">Бутон „Помощ“</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Добавяне на секция</string>
+    <string name="slides_section_rename">Преименуване на секция</string>
+    <string name="slides_section_remove">Премахване на секция</string>
+    <string name="slides_section_name">Име на секцията</string>
+    <string name="epub_link_nowhere">Тази връзка не води никъде в тази книга.</string>
 </resources>

@@ -1427,9 +1427,9 @@
     <string name="slides_shape_action_button_document">Nút Tài liệu</string>
     <string name="slides_shape_action_button_sound">Nút Âm thanh</string>
     <string name="slides_shape_action_button_help">Nút Trợ giúp</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Thêm phần</string>
+    <string name="slides_section_rename">Đổi tên phần</string>
+    <string name="slides_section_remove">Gỡ phần</string>
+    <string name="slides_section_name">Tên phần</string>
+    <string name="epub_link_nowhere">Liên kết đó không dẫn đến đâu trong cuốn sách này.</string>
 </resources>

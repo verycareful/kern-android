@@ -1519,9 +1519,9 @@
     <string name="slides_shape_action_button_document">Buttuna tad-Dokument</string>
     <string name="slides_shape_action_button_sound">Buttuna tal-Ħoss</string>
     <string name="slides_shape_action_button_help">Buttuna tal-Għajnuna</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Żid taqsima</string>
+    <string name="slides_section_rename">Biddel isem it-taqsima</string>
+    <string name="slides_section_remove">Neħħi t-taqsima</string>
+    <string name="slides_section_name">Isem it-taqsima</string>
+    <string name="epub_link_nowhere">Dik il-link ma twassal imkien f\'dan il-ktieb.</string>
 </resources>

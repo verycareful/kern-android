@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">दस्तऐवज बटण</string>
     <string name="slides_shape_action_button_sound">ध्वनी बटण</string>
     <string name="slides_shape_action_button_help">मदत बटण</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">विभाग जोडा</string>
+    <string name="slides_section_rename">विभागाचे नाव बदला</string>
+    <string name="slides_section_remove">विभाग काढा</string>
+    <string name="slides_section_name">विभागाचे नाव</string>
+    <string name="epub_link_nowhere">ही लिंक या पुस्तकात कुठेही नेत नाही.</string>
 </resources>

@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Баримт товч</string>
     <string name="slides_shape_action_button_sound">Дуу товч</string>
     <string name="slides_shape_action_button_help">Тусламж товч</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Хэсэг нэмэх</string>
+    <string name="slides_section_rename">Хэсгийн нэр солих</string>
+    <string name="slides_section_remove">Хэсгийг устгах</string>
+    <string name="slides_section_name">Хэсгийн нэр</string>
+    <string name="epub_link_nowhere">Энэ холбоос энэ номд хаашаа ч хөтлөхгүй байна.</string>
 </resources>

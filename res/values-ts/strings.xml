@@ -1451,9 +1451,9 @@
     <string name="slides_shape_action_button_document">Document Button</string>
     <string name="slides_shape_action_button_sound">Sound Button</string>
     <string name="slides_shape_action_button_help">Help Button</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Engetela xiyenge</string>
+    <string name="slides_section_rename">Thya xiyenge vito lerintshwa</string>
+    <string name="slides_section_remove">Susa xiyenge</string>
+    <string name="slides_section_name">Vito ra xiyenge</string>
+    <string name="epub_link_nowhere">Linki yoleyo a yi yi kun\'wana eka buku leyi.</string>
 </resources>

@@ -1473,9 +1473,9 @@
     <string name="slides_shape_action_button_document">Poga Dokuments</string>
     <string name="slides_shape_action_button_sound">Poga Skaņa</string>
     <string name="slides_shape_action_button_help">Poga Palīdzība</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Pievienot sadaļu</string>
+    <string name="slides_section_rename">Pārdēvēt sadaļu</string>
+    <string name="slides_section_remove">Noņemt sadaļu</string>
+    <string name="slides_section_name">Sadaļas nosaukums</string>
+    <string name="epub_link_nowhere">Šī saite šajā grāmatā nekur neved.</string>
 </resources>

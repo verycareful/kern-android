@@ -1427,9 +1427,9 @@
     <string name="slides_shape_action_button_document">Butang Dokumen</string>
     <string name="slides_shape_action_button_sound">Butang Bunyi</string>
     <string name="slides_shape_action_button_help">Butang Bantuan</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Tambah Bahagian</string>
+    <string name="slides_section_rename">Namakan Semula Bahagian</string>
+    <string name="slides_section_remove">Alih Keluar Bahagian</string>
+    <string name="slides_section_name">Nama Bahagian</string>
+    <string name="epub_link_nowhere">Pautan itu tidak menuju ke mana-mana dalam buku ini.</string>
 </resources>

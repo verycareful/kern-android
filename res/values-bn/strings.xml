@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">নথি বোতাম</string>
     <string name="slides_shape_action_button_sound">শব্দ বোতাম</string>
     <string name="slides_shape_action_button_help">সহায়তা বোতাম</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">বিভাগ যোগ করুন</string>
+    <string name="slides_section_rename">বিভাগের নাম বদলান</string>
+    <string name="slides_section_remove">বিভাগ সরান</string>
+    <string name="slides_section_name">বিভাগের নাম</string>
+    <string name="epub_link_nowhere">এই বইয়ে লিঙ্কটি কোথাও নিয়ে যায় না।</string>
 </resources>

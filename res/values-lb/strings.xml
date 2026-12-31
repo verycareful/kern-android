@@ -1451,9 +1451,9 @@
     <string name="slides_shape_action_button_document">Knapp Dokument</string>
     <string name="slides_shape_action_button_sound">Knapp Toun</string>
     <string name="slides_shape_action_button_help">Knapp Hëllef</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Sektioun derbäisetzen</string>
+    <string name="slides_section_rename">Sektioun ëmbenennen</string>
+    <string name="slides_section_remove">Sektioun ewechhuelen</string>
+    <string name="slides_section_name">Numm vun der Sektioun</string>
+    <string name="epub_link_nowhere">Dëse Link féiert néierens an dësem Buch.</string>
 </resources>

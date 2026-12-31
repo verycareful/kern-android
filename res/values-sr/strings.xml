@@ -1473,9 +1473,9 @@
     <string name="slides_shape_action_button_document">Дугме Документ</string>
     <string name="slides_shape_action_button_sound">Дугме Звук</string>
     <string name="slides_shape_action_button_help">Дугме Помоћ</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Додај одељак</string>
+    <string name="slides_section_rename">Преименуј одељак</string>
+    <string name="slides_section_remove">Уклони одељак</string>
+    <string name="slides_section_name">Назив одељка</string>
+    <string name="epub_link_nowhere">Тај линк не води никуда у овој књизи.</string>
 </resources>

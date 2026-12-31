@@ -1473,9 +1473,9 @@
     <string name="slides_shape_action_button_document">Botó Document</string>
     <string name="slides_shape_action_button_sound">Botó So</string>
     <string name="slides_shape_action_button_help">Botó Ajuda</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Afegeix una secció</string>
+    <string name="slides_section_rename">Canvia el nom de la secció</string>
+    <string name="slides_section_remove">Suprimeix la secció</string>
+    <string name="slides_section_name">Nom de la secció</string>
+    <string name="epub_link_nowhere">Aquest enllaç no porta enlloc dins d\'aquest llibre.</string>
 </resources>

@@ -1519,9 +1519,9 @@
     <string name="slides_shape_action_button_document">Cnaipe Cáipéise</string>
     <string name="slides_shape_action_button_sound">Cnaipe Fuaime</string>
     <string name="slides_shape_action_button_help">Cnaipe Cabhrach</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Cuir rannán leis</string>
+    <string name="slides_section_rename">Athainmnigh an rannán</string>
+    <string name="slides_section_remove">Bain an rannán</string>
+    <string name="slides_section_name">Ainm an rannáin</string>
+    <string name="epub_link_nowhere">Ní théann an nasc sin áit ar bith sa leabhar seo.</string>
 </resources>

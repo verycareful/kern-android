@@ -1496,9 +1496,9 @@
     <string name="slides_shape_action_button_document">Кнопка «Документ»</string>
     <string name="slides_shape_action_button_sound">Кнопка «Звук»</string>
     <string name="slides_shape_action_button_help">Кнопка «Справка»</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">Добавить раздел</string>
+    <string name="slides_section_rename">Переименовать раздел</string>
+    <string name="slides_section_remove">Удалить раздел</string>
+    <string name="slides_section_name">Название раздела</string>
+    <string name="epub_link_nowhere">Эта ссылка никуда не ведёт в этой книге.</string>
 </resources>

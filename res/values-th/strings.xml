@@ -1427,9 +1427,9 @@
     <string name="slides_shape_action_button_document">ปุ่มเอกสาร</string>
     <string name="slides_shape_action_button_sound">ปุ่มเสียง</string>
     <string name="slides_shape_action_button_help">ปุ่มวิธีใช้</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">เพิ่มส่วน</string>
+    <string name="slides_section_rename">เปลี่ยนชื่อส่วน</string>
+    <string name="slides_section_remove">เอาส่วนออก</string>
+    <string name="slides_section_name">ชื่อส่วน</string>
+    <string name="epub_link_nowhere">ลิงก์นั้นไม่ได้พาไปที่ใดในหนังสือเล่มนี้</string>
 </resources>

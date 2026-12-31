@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">Document Button</string>
     <string name="slides_shape_action_button_sound">Sound Button</string>
     <string name="slides_shape_action_button_help">Help Button</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">زیادکردنی بەش</string>
+    <string name="slides_section_rename">گۆڕینی ناوی بەش</string>
+    <string name="slides_section_remove">لابردنی بەش</string>
+    <string name="slides_section_name">ناوی بەش</string>
+    <string name="epub_link_nowhere">ئەو بەستەرە لەم کتێبەدا بۆ هیچ شوێنێک ناچێت.</string>
 </resources>

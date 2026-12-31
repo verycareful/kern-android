@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">ਦਸਤਾਵੇਜ਼ ਬਟਨ</string>
     <string name="slides_shape_action_button_sound">ਆਵਾਜ਼ ਬਟਨ</string>
     <string name="slides_shape_action_button_help">ਮਦਦ ਬਟਨ</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">ਸੈਕਸ਼ਨ ਜੋੜੋ</string>
+    <string name="slides_section_rename">ਸੈਕਸ਼ਨ ਦਾ ਨਾਂ ਬਦਲੋ</string>
+    <string name="slides_section_remove">ਸੈਕਸ਼ਨ ਹਟਾਓ</string>
+    <string name="slides_section_name">ਸੈਕਸ਼ਨ ਦਾ ਨਾਂ</string>
+    <string name="epub_link_nowhere">ਉਹ ਲਿੰਕ ਇਸ ਕਿਤਾਬ ਵਿੱਚ ਕਿਤੇ ਨਹੀਂ ਲਿਜਾਂਦਾ।</string>
 </resources>

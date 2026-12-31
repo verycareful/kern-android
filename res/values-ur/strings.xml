@@ -1450,9 +1450,9 @@
     <string name="slides_shape_action_button_document">دستاویز بٹن</string>
     <string name="slides_shape_action_button_sound">آواز بٹن</string>
     <string name="slides_shape_action_button_help">مدد بٹن</string>
-    <string name="slides_section_add">Add Section</string>
-    <string name="slides_section_rename">Rename Section</string>
-    <string name="slides_section_remove">Remove Section</string>
-    <string name="slides_section_name">Section Name</string>
-    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
+    <string name="slides_section_add">سیکشن شامل کریں</string>
+    <string name="slides_section_rename">سیکشن کا نام بدلیں</string>
+    <string name="slides_section_remove">سیکشن ہٹائیں</string>
+    <string name="slides_section_name">سیکشن کا نام</string>
+    <string name="epub_link_nowhere">یہ لنک اس کتاب میں کہیں نہیں لے جاتا۔</string>
 </resources>
