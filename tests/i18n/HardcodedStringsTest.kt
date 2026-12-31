@@ -177,6 +177,7 @@ class HardcodedStringsTest {
          * Keep every entry justified; an entry that no longer matches fails the test above.
          */
         val ALLOWED: Map<String, String> = mapOf(
+            "src/editors/epub/BookLinks.kt|^[a-zA-Z][a-zA-Z0-9+.-]*:" to "the pattern of a link with a scheme",
             "src/editors/pptx/SlideExport.kt|(\\d+)(?:\\s*-\\s*(\\d+))?" to "the pattern of a slide range",
             "src/editors/pptx/SlideMedia.kt|audio/*" to "a file type the picker takes",
             "src/editors/pptx/SlideMedia.kt|video/*" to "a file type the picker takes",
