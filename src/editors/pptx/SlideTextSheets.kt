@@ -13,6 +13,8 @@ import dev.kern.R
 import dev.kern.shared.ui.KernIcons
 import dev.kern.shared.ui.SheetActionRow
 import dev.kern.shared.ui.layout.OptionRow
+import dev.kern.slidesbridge.Toggle
+import dev.kern.slidesbridge.TextStyle
 import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.NewEffects
 import dev.kern.slidesbridge.ParagraphChange
@@ -59,7 +61,7 @@ internal fun FontSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         }
         SheetLabel(stringResource(R.string.pdf_kind_highlight))
         Swatches { apply(RunChange(highlight = TextHighlight.Of(it))) }
-        OptionRow(stringResource(R.string.slides_no_highlight), selected = false) {
+        OptionRow(stringResource(R.string.slides_no_highlight), selected = style.highlight == TextHighlight.None) {
             apply(RunChange(highlight = TextHighlight.None))
         }
         val raised = (style.baseline ?: 0.0) > 0
@@ -75,7 +77,7 @@ internal fun FontSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
             R.string.slides_all_caps to TextCaps.ALL,
             R.string.slides_no_caps to TextCaps.NONE,
         ).forEach { (label, caps) ->
-            OptionRow(stringResource(label), selected = false) { apply(RunChange(caps = caps)) }
+            OptionRow(stringResource(label), selected = style.caps == caps) { apply(RunChange(caps = caps)) }
         }
         listOf(
             R.string.slides_underline_double to "dbl",
@@ -108,7 +110,8 @@ internal fun FontSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         }
         OptionRow(stringResource(R.string.slides_text_no_effect), selected = false) { apply(RunChange(effects = NewEffects())) }
         SheetLabel(stringResource(R.string.slides_letter_spacing))
-        Choices(LETTER_SPACINGS.map { stringResource(R.string.fmt_font_size_pt, it) }, selected = -1) {
+        val spaced = LETTER_SPACINGS.indexOfFirst { it.toDouble() == style.spacing }
+        Choices(LETTER_SPACINGS.map { stringResource(R.string.fmt_font_size_pt, it) }, selected = spaced) {
             apply(RunChange(spacing = LETTER_SPACINGS[it].toDouble()))
         }
     }
@@ -116,19 +119,21 @@ internal fun FontSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
 
 /** Line spacing, the gaps before and after, and the direction of the typed paragraphs. */
 @Composable
-internal fun ParagraphSpacing(onChange: (ParagraphChange) -> Unit) {
+internal fun ParagraphSpacing(style: TextStyle, onChange: (ParagraphChange) -> Unit) {
     val number = NumberFormat.getNumberInstance().apply { minimumFractionDigits = 1 }
     SheetLabel(stringResource(R.string.slides_line_spacing))
-    Choices(LINE_SPACINGS.map { number.format(it / 100.0) }, selected = -1) {
+    val line = LINE_SPACINGS.indexOfFirst { Spacing.Percent(it.toDouble()) == style.line }
+    Choices(LINE_SPACINGS.map { number.format(it / 100.0) }, selected = line) {
         onChange(ParagraphChange(line = Spacing.Percent(LINE_SPACINGS[it].toDouble())))
     }
     val gaps = PARAGRAPH_GAPS.map { stringResource(R.string.fmt_font_size_pt, it) }
     SheetLabel(stringResource(R.string.slides_space_before))
-    Choices(gaps, selected = -1) { onChange(ParagraphChange(before = Spacing.Points(PARAGRAPH_GAPS[it].toDouble()))) }
+    fun gap(spacing: Spacing?) = PARAGRAPH_GAPS.indexOfFirst { Spacing.Points(it.toDouble()) == spacing }
+    Choices(gaps, selected = gap(style.before)) { onChange(ParagraphChange(before = Spacing.Points(PARAGRAPH_GAPS[it].toDouble()))) }
     SheetLabel(stringResource(R.string.slides_space_after))
-    Choices(gaps, selected = -1) { onChange(ParagraphChange(after = Spacing.Points(PARAGRAPH_GAPS[it].toDouble()))) }
-    OptionRow(stringResource(R.string.slides_left_to_right), selected = false) { onChange(ParagraphChange(rtl = false)) }
-    OptionRow(stringResource(R.string.slides_right_to_left), selected = false) { onChange(ParagraphChange(rtl = true)) }
+    Choices(gaps, selected = gap(style.after)) { onChange(ParagraphChange(after = Spacing.Points(PARAGRAPH_GAPS[it].toDouble()))) }
+    OptionRow(stringResource(R.string.slides_left_to_right), selected = style.rtl == Toggle.OFF) { onChange(ParagraphChange(rtl = false)) }
+    OptionRow(stringResource(R.string.slides_right_to_left), selected = style.rtl == Toggle.ON) { onChange(ParagraphChange(rtl = true)) }
 }
 
 /** The paragraph's tab stops: each one taken away with a tap, and a new one added at a place in points. */

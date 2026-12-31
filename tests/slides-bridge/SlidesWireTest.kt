@@ -191,4 +191,23 @@ class SlidesWireTest {
         )
         assertEquals(TextStyle(Toggle.MIXED, Toggle.ON, Toggle.OFF, null, Align.CENTER), style)
     }
+
+    @Test
+    fun a_look_over_a_selection_reads_its_letter_and_paragraph_settings() {
+        val style = SlidesWire.style(
+            JSONObject(
+                """{"bold":"off","italic":"off","underline":"off","size":18,"align":null,"highlight":{"rgb":"FFFF00"},
+                   "caps":"small","spacing":1,"rtl":"on","line":{"percent":150},"before":{"points":6},"after":null}""",
+            ),
+        )
+        assertEquals(TextHighlight.Of("FFFF00"), style.highlight)
+        assertEquals(TextCaps.SMALL, style.caps)
+        assertEquals(1.0, style.spacing!!, 0.0)
+        assertEquals(Toggle.ON, style.rtl)
+        assertEquals(Spacing.Percent(150.0), style.line)
+        assertEquals(Spacing.Points(6.0), style.before)
+        assertEquals(null, style.after)
+        val none = SlidesWire.style(JSONObject("""{"bold":"off","italic":"off","underline":"off","size":null,"highlight":"none"}"""))
+        assertEquals(TextHighlight.None, none.highlight)
+    }
 }

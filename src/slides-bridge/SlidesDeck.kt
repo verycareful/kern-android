@@ -129,7 +129,14 @@ data class TextBoxDetails(
 
 data class MergedCell(val row: Int, val column: Int, val rows: Int, val columns: Int)
 
-data class TableDetails(val rows: Int, val columns: Int, val merged: List<MergedCell>)
+data class TableDetails(
+    val rows: Int,
+    val columns: Int,
+    val merged: List<MergedCell>,
+    /** In points; a row's height is the least it stands. */
+    val columnWidths: List<Float> = emptyList(),
+    val rowHeights: List<Float> = emptyList(),
+)
 
 /** What one object shows. [handles] are its yellow handles, in points from its box's top left corner before turning. */
 data class ObjectDetails(
@@ -282,6 +289,15 @@ data class TextStyle(
     val strikeStyle: String? = null,
     /** The tab stops of the first paragraph. */
     val tabs: List<TabStop> = emptyList(),
+    /** Null where it differs, or is a theme colour. */
+    val highlight: TextHighlight? = null,
+    val caps: TextCaps? = null,
+    /** Between letters, in points; null where it differs. */
+    val spacing: Double? = null,
+    val rtl: Toggle = Toggle.OFF,
+    val line: Spacing? = null,
+    val before: Spacing? = null,
+    val after: Spacing? = null,
 )
 
 /** How text stands against a tab stop. */

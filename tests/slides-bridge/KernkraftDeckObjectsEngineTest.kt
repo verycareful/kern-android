@@ -237,6 +237,8 @@ class KernkraftDeckObjectsEngineTest {
             change(TableOp.CellText(all, margin = 4.0, anchor = TextAnchor.MIDDLE, direction = TextDirection.VERTICAL))
             change(TableOp.ResizeColumn(0, 72.0))
             change(TableOp.ResizeRow(1, 40.0))
+            assertEquals(72f, size().columnWidths[0], 0.5f)
+            assertEquals(40f, size().rowHeights[1], 0.5f)
             change(TableOp.Paste(1, 2, "a\tb\nc\td"))
             assertEquals(3 to 4, size().rows to size().columns)
             assertEquals(listOf("d"), deck.paragraphs(Target(slide, table, 2 to 3)))

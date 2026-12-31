@@ -72,6 +72,7 @@ import dev.kern.slidesbridge.TextBoxChange
 import dev.kern.slidesbridge.TextDirection
 import dev.kern.slidesbridge.TextFit
 import kotlin.math.roundToInt
+import java.math.RoundingMode
 
 /** The sheets of the slide's objects. */
 enum class ObjectSheet { INSERT, TABLE_SIZE, FILL, LINE, EFFECTS, ARRANGE, PICTURE, TABLE, TEXT_BOX, ALT_TEXT, OBJECTS, SMARTART, SMARTART_INSERT, SMARTART_CHANGE, SMARTART_FROM_TEXT, CHART, CHART_INSERT, CHART_KIND, CHART_DATA, EQUATION, CAPTIONS, PLAYBACK, MODEL, THREE_D, EMBEDDED }
@@ -712,18 +713,20 @@ private fun TableSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
 @Composable
 private fun TableSizes(table: TableDetails, row: Int?, column: Int?, onApply: (List<TableOp>) -> Unit) {
     @Composable
-    fun size(label: Int, ops: (Double) -> List<TableOp>) {
-        var typed by remember { mutableStateOf("") }
+    fun size(label: Int, sizes: List<Float>, at: Int?, ops: (Double) -> List<TableOp>) {
+        // Starts at the typed cell's size, or the one every column or row shares.
+        val now = if (at != null) sizes.getOrNull(at) else sizes.distinct().singleOrNull()
+        var typed by remember { mutableStateOf(now?.toBigDecimal()?.setScale(2, RoundingMode.HALF_UP)?.stripTrailingZeros()?.toPlainString().orEmpty()) }
         SheetField(stringResource(label), typed, singleLine = true) { typed = it }
         val points = typed.trim().replace(',', '.').toDoubleOrNull()
         if (points != null && points > 0) {
             SheetActionRow(KernIcons.Check, stringResource(R.string.common_ok), { onApply(ops(points)) })
         }
     }
-    size(R.string.slides_column_width) { width ->
+    size(R.string.slides_column_width, table.columnWidths, column) { width ->
         (column?.let { listOf(it) } ?: (0 until table.columns).toList()).map { TableOp.ResizeColumn(it, width) }
     }
-    size(R.string.slides_row_height) { height ->
+    size(R.string.slides_row_height, table.rowHeights, row) { height ->
         (row?.let { listOf(it) } ?: (0 until table.rows).toList()).map { TableOp.ResizeRow(it, height) }
     }
 }

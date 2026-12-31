@@ -699,7 +699,7 @@ private fun AlignSheet(vm: SlidesEditorViewModel, onDismiss: () -> Unit) {
         })
         LinkRows(vm, onDismiss)
         val target = vm.editor?.target
-        ParagraphSpacing { change ->
+        ParagraphSpacing(vm.overlay.style) { change ->
             paragraphs { t, f, to -> SlideEdit.Paragraph(t, f, to, change) }
         }
         TabStops(vm.overlay.style.tabs) { stops ->

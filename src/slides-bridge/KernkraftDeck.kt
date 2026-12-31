@@ -588,6 +588,12 @@ internal object SlidesWire {
         }
     }
 
+    private fun spacing(value: JSONObject?): Spacing? = when {
+        value == null -> null
+        value.has("percent") -> Spacing.Percent(value.getDouble("percent"))
+        else -> Spacing.Points(value.getDouble("points"))
+    }
+
     fun style(answer: JSONObject) = TextStyle(
         bold = toggle(answer.getString("bold")),
         italic = toggle(answer.getString("italic")),
@@ -603,6 +609,17 @@ internal object SlidesWire {
         tabs = answer.optJSONArray("tabs")?.objects().orEmpty().map { stop ->
             TabStop(stop.getDouble("position"), TabAlign.entries.first { it.wire == stop.getString("align") })
         },
+        highlight = when (val value = answer.opt("highlight")) {
+            "none" -> TextHighlight.None
+            is JSONObject -> value.stringOrNull("rgb")?.let { TextHighlight.Of(it) }
+            else -> null
+        },
+        caps = answer.stringOrNull("caps")?.let { wire -> TextCaps.entries.firstOrNull { it.wire == wire } },
+        spacing = if (answer.isNull("spacing")) null else answer.getDouble("spacing"),
+        rtl = toggle(answer.optString("rtl", "off")),
+        line = spacing(answer.optJSONObject("line")),
+        before = spacing(answer.optJSONObject("before")),
+        after = spacing(answer.optJSONObject("after")),
     )
 
     private fun toggle(value: String) = when (value) {
@@ -736,9 +753,13 @@ internal object SlidesWire {
                 table.getJSONArray("merged").objects().map {
                     MergedCell(it.getInt("row"), it.getInt("column"), it.getInt("rows"), it.getInt("columns"))
                 },
+                points(table.optJSONArray("columnWidths")),
+                points(table.optJSONArray("rowHeights")),
             )
         },
     )
+
+    private fun points(array: JSONArray?) = List(array?.length() ?: 0) { array!!.getDouble(it).toFloat() }
 
     private fun <T> named(all: List<T>, wire: String, of: (T) -> String): T =
         all.firstOrNull { of(it) == wire } ?: throw SlidesException(EngineNames.UNREADABLE, wire)
