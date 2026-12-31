@@ -537,20 +537,21 @@ class SlideShow(
         }
     }
 
-    private class Wanted(val key: ShowPictureKey, val layer: LayerInfo, val box: Box, val scale: Double)
+    private class Wanted(val key: ShowPictureKey, val layer: LayerInfo, val box: Box, val scale: Double, val emphasis: String?)
 
     private fun wanted(slide: Int, content: SlideLayers, frame: ShowFrame): List<Wanted> {
         if (scale <= 0f) return emptyList()
         val wanted = LinkedHashMap<ShowPictureKey, Wanted>()
         for (layer in listOfNotNull(content.background) + content.layers) {
-            val parts = frame.layers[layer.id]?.map { piece -> piece.part to piece.bounds } ?: listOf(null to layer.bounds)
-            for ((part, bounds) in parts) {
+            val parts = frame.layers[layer.id]?.map { Triple(it.part, it.bounds, it.emphasis) }
+                ?: listOf(Triple(null, layer.bounds, null))
+            for ((part, bounds, emphasis) in parts) {
                 val box = if (part == null) layer.bounds else bounds
                 val key = ShowPictureKey(slide, layer.id, part)
                 val at = paintingScale(scale.toDouble(), box)
                 val have = pictures[key]
-                if (have == null || have.revision != layer.revision || have.scale != at) {
-                    wanted[key] = Wanted(key, layer, box, at)
+                if (have == null || have.revision != layer.revision || have.scale != at || have.emphasis != emphasis) {
+                    wanted[key] = Wanted(key, layer, box, at, emphasis)
                 }
             }
         }
@@ -564,10 +565,10 @@ class SlideShow(
             try {
                 pictures[want.key] = withContext(painting) {
                     val part = want.key.part
-                    if (part == null) {
+                    if (part == null && want.emphasis == null) {
                         paint.layer(slide, want.layer, want.scale, null, job).first
                     } else {
-                        paint.piece(slide, want.layer, part, want.scale, want.box, job)
+                        paint.piece(slide, want.layer, part, want.scale, want.box, job, want.emphasis)
                     }
                 }
             } catch (e: SlidesException) {

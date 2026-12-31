@@ -39,6 +39,7 @@ internal class FakeShow : ShowDeck {
     val framedAt = mutableListOf<Double?>()
     var pieces = ShowFrame(emptyMap())
     val paintedParts = mutableListOf<String>()
+    val paintedEmphasis = mutableListOf<String>()
     var shows = emptyList<CustomShow>()
 
     override fun show(op: ShowOp): ShowStanding {
@@ -55,13 +56,15 @@ internal class FakeShow : ShowDeck {
     override fun renderPiece(
         slide: Int,
         layer: LayerInfo,
-        part: String,
+        part: String?,
         scale: Double,
         area: Box,
         job: Long,
         buffer: ByteBuffer,
+        emphasis: String?,
     ): Picture {
-        paintedParts += part
+        part?.let { paintedParts += it }
+        emphasis?.let { paintedEmphasis += it }
         return Picture(1, 1, 0, 0, Backend(gpu = false))
     }
 

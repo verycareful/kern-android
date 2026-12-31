@@ -35,15 +35,25 @@ class KernkraftDeck private constructor(private val handle: Long, override val o
         return ShowWire.frame(call(KernkraftSlides::nativeFrame, request))
     }
 
-    override fun renderPiece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long, buffer: ByteBuffer): Picture {
+    override fun renderPiece(
+        slide: Int,
+        layer: LayerInfo,
+        part: String?,
+        scale: Double,
+        area: Box,
+        job: Long,
+        buffer: ByteBuffer,
+        emphasis: String?,
+    ): Picture {
         val request = request()
             .putId("slide", slide)
             .put("layer", layer.id)
             .put("revision", layer.revision)
             .put("scale", scale)
             .put("job", job)
-            .put("part", JSONObject(part))
             .put("area", JSONArray(listOf(area.x, area.y, area.width, area.height).map(Float::toDouble)))
+        part?.let { request.put("part", JSONObject(it)) }
+        emphasis?.let { request.put("emphasis", JSONObject(it)) }
         return SlidesWire.picture(SlidesWire.answer(KernkraftSlides.nativeRender(request.toString(), buffer)))
     }
 

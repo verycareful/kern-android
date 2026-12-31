@@ -38,6 +38,8 @@ class LayerPicture(
     val top: Int,
     /** The part of the slide asked for, or null for the whole object. */
     val area: Box?,
+    /** The emphasis a slide show painted it with, or null for none. */
+    val emphasis: String? = null,
 ) {
     val bytes: Long get() = bitmap?.allocationByteCount?.toLong() ?: 0L
 }
@@ -133,10 +135,10 @@ class SlidePainter(private val deck: SlidesDeck) {
     }
 
     /** Paints one part of [layer] that an animation moves on its own; [area] is where it rests. */
-    fun piece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long): LayerPicture {
+    fun piece(slide: Int, layer: LayerInfo, part: String?, scale: Double, area: Box, job: Long, emphasis: String? = null): LayerPicture {
         val into = room(area.width * scale, area.height * scale)
-        val picture = deck.renderPiece(slide, layer, part, scale, area, job, into)
-        return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area)
+        val picture = deck.renderPiece(slide, layer, part, scale, area, job, into, emphasis)
+        return LayerPicture(bitmap(picture, into), layer.revision, scale, picture.left, picture.top, area, emphasis)
     }
 
     /**

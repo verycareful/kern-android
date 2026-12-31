@@ -95,6 +95,9 @@ class SlideShowEngineTest {
             val into = ByteBuffer.allocateDirect(320 * 200 * 4)
             assertEquals(320, deck.still(two, 0, 320, 1, into).width)
             assertEquals(320, deck.morphPicture(one, two, 100.0, 320, 2, into).width)
+            val drawn = deck.slide(two).layers.first { it.shape == shape }
+            val red = """{"tints":[{"attribute":"fillcolor","from":null,"to":[255,0,0,255],"shift":[0,0,0],"progress":1.0}],"styles":{"style.fontWeight":"bold"}}"""
+            assertTrue(deck.renderPiece(two, drawn, null, 1.0, drawn.bounds, 3, into, red).width > 0)
 
             val standing = deck.show(ShowOp.Start(two))
             val moving = deck.frame(two, 1, 400.0, emptyList()).layers.values.flatten()

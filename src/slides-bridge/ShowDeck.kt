@@ -88,6 +88,8 @@ data class ShowPiece(
     val transform: FloatArray,
     /** The areas of the picture that show, as x, y pairs in slide points; null for all of it. */
     val clip: List<FloatArray>?,
+    /** The colours and letter styles an emphasis effect gives the piece now, as the engine writes them; null for none. */
+    val emphasis: String? = null,
 )
 
 /** The animated layers of one moment; a layer not listed is drawn as the slide draws it. */
@@ -128,8 +130,17 @@ interface ShowDeck {
     /** The slide at [step] (null: all its clicks done), [ms] into it (null: settled). */
     fun frame(slide: Int, step: Int?, ms: Double?, fired: List<FiredAt>): ShowFrame
 
-    /** As [SlidesDeck.render], for one [ShowPiece.part] of a layer. */
-    fun renderPiece(slide: Int, layer: LayerInfo, part: String, scale: Double, area: Box, job: Long, buffer: ByteBuffer): Picture
+    /** As [SlidesDeck.render], for one [ShowPiece.part] of a layer, or with what [ShowPiece.emphasis] gives it. */
+    fun renderPiece(
+        slide: Int,
+        layer: LayerInfo,
+        part: String?,
+        scale: Double,
+        area: Box,
+        job: Long,
+        buffer: ByteBuffer,
+        emphasis: String? = null,
+    ): Picture
 
     fun customShows(slide: Int): List<CustomShow>
 
@@ -231,6 +242,9 @@ internal object ShowWire {
         val bounds = value.getJSONArray("bounds")
         val transform = value.getJSONArray("transform")
         val clip = value.optJSONArray("clip")
+        val tints = value.optJSONArray("tints")
+        val styles = value.optJSONObject("styles")
+        val emphasised = (tints?.length() ?: 0) > 0 || (styles?.length() ?: 0) > 0
         return ShowPiece(
             part = value.optJSONObject("part")?.toString(),
             bounds = Box(
@@ -247,6 +261,11 @@ internal object ShowWire {
                     val points = areas.getJSONArray(a)
                     FloatArray(points.length() * 2) { points.getJSONArray(it / 2).getDouble(it % 2).toFloat() }
                 }
+            },
+            emphasis = if (!emphasised) {
+                null
+            } else {
+                JSONObject().put("tints", tints ?: JSONArray()).put("styles", styles ?: JSONObject()).toString()
             },
         )
     }

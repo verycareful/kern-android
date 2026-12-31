@@ -203,6 +203,25 @@ class SlideShowTest {
     }
 
     @Test
+    fun a_colour_change_under_way_is_painted_again_as_it_moves() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        val layer = deck.slide(slide).layers.last()
+        val identity = floatArrayOf(1f, 0f, 0f, 1f, 0f, 0f)
+        fun at(progress: String) = ShowFrame(
+            mapOf(layer.id to listOf(ShowPiece(null, layer.bounds, true, 1f, identity, null, emphasis = progress))),
+        )
+        deck.showing.pieces = at("""{"progress":0.2}""")
+        deck.answer(arriving(slide), duration = 500.0)
+        time = 0
+        show.start(slide)
+        deck.showing.pieces = at("""{"progress":0.6}""")
+        time = 200
+        show.tick()
+        assertEquals(listOf("""{"progress":0.2}""", """{"progress":0.6}"""), deck.showing.paintedEmphasis)
+    }
+
+    @Test
     fun a_link_is_asked_about_and_only_web_and_mail_links_open() {
         val (show, deck) = open()
         val slide = deck.opened.slides.first().id
