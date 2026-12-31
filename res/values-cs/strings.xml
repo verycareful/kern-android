@@ -1496,4 +1496,8 @@
     <string name="slides_shape_action_button_document">Tlačítko Dokument</string>
     <string name="slides_shape_action_button_sound">Tlačítko Zvuk</string>
     <string name="slides_shape_action_button_help">Tlačítko Nápověda</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

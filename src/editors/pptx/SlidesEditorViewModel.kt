@@ -69,6 +69,7 @@ import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideEffect
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlideOp
+import dev.kern.slidesbridge.SectionRef
 import dev.kern.slidesbridge.SlideRef
 import dev.kern.slidesbridge.SlideTransition
 import dev.kern.slidesbridge.SlideWord
@@ -167,6 +168,10 @@ class SlidesEditorViewModel(
     var opened by mutableStateOf<DeckOpened?>(null)
         private set
     var slides by mutableStateOf<List<SlideRef>>(emptyList())
+        private set
+
+    /** The deck's sections; a slide before the first belongs to none. */
+    var sections by mutableStateOf<List<SectionRef>>(emptyList())
         private set
     private var shownSlide by mutableIntStateOf(0)
     var currentSlide: Int
@@ -865,6 +870,7 @@ class SlidesEditorViewModel(
         if (kept?.converted == true) newExtension = kept.file.extension
         backend = open.opened.backend
         slides = open.opened.slides
+        sections = open.opened.sections
         currentSlide = places.index(PlaceKeeper.SLIDE, slides.size)
         if (kept != null) {
             restored = true
@@ -1531,6 +1537,7 @@ class SlidesEditorViewModel(
         keepSoon()
         canUndo = changes.canUndo
         canRedo = changes.canRedo
+        changes.sections?.let { sections = it }
         changes.slides?.let {
             val shown = slideId
             slides = it
@@ -1631,6 +1638,14 @@ class SlidesEditorViewModel(
 
     fun hideSlide(index: Int, hidden: Boolean) {
         idAt(index)?.let { slidesChange(SlideOp.Hide(listOf(it), hidden)) }
+    }
+
+    /** The section that starts at the slide at [index], or null. */
+    fun sectionStarting(index: Int): SectionRef? = idAt(index)?.let { id -> sections.firstOrNull { it.slides.firstOrNull() == id } }
+
+    /** Starts or renames a section at the slide at [index]; a null [name] takes the one there away. */
+    fun setSection(index: Int, name: String?) {
+        idAt(index)?.let { slidesChange(SlideOp.SetSection(it, name)) }
     }
 
     fun changeLayout(index: Int, layout: String) {

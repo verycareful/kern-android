@@ -108,6 +108,20 @@ class SlidesDeckChangesTest {
     }
 
     @Test
+    fun a_section_is_added_renamed_and_removed_at_its_first_slide() {
+        val vm = opened("One", "Two", "Three")
+        val second = vm.ids()[1]
+        assertEquals(null, vm.sectionStarting(1))
+        vm.setSection(1, "Method")
+        assertEquals("Method", vm.sectionStarting(1)?.name)
+        assertEquals(second, vm.sectionStarting(1)?.slides?.first())
+        vm.setSection(1, "Results")
+        assertEquals("Results", vm.sectionStarting(1)?.name)
+        vm.setSection(1, null)
+        assertEquals(null, vm.sectionStarting(1))
+    }
+
+    @Test
     fun notes_are_kept_when_changed() {
         val vm = opened("One")
         val slide = vm.slideId!!

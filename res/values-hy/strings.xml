@@ -1450,4 +1450,8 @@
     <string name="slides_shape_action_button_document">«Փաստաթուղթ» կոճակ</string>
     <string name="slides_shape_action_button_sound">«Ձայն» կոճակ</string>
     <string name="slides_shape_action_button_help">«Օգնություն» կոճակ</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

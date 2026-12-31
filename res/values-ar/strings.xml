@@ -1542,4 +1542,8 @@
     <string name="slides_shape_action_button_document">زر المستند</string>
     <string name="slides_shape_action_button_sound">زر الصوت</string>
     <string name="slides_shape_action_button_help">زر التعليمات</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

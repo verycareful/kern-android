@@ -112,6 +112,20 @@ class KernkraftDeckObjectsEngineTest {
     }
 
     @Test
+    fun a_section_is_added_renamed_and_removed() {
+        fresh().first.use { deck ->
+            val first = deck.opened.slides.first().id
+            val second = deck.edit(listOf(SlideEdit.Slides(SlideOp.Add(1, deck.layouts().first().id)))).slides!!.last().id
+            fun set(name: String?) = deck.edit(listOf(SlideEdit.Slides(SlideOp.SetSection(second, name)))).sections!!
+            assertEquals("Method", set("Method").single { it.slides.first() == second }.name)
+            assertEquals("Results", set("Results").single { it.slides.first() == second }.name)
+            val left = set(null)
+            assertTrue(left.none { it.slides.firstOrNull() == second })
+            assertTrue(left.all { first in it.slides && second in it.slides })
+        }
+    }
+
+    @Test
     fun objects_are_inserted_arranged_and_styled() {
         fresh().first.use { deck ->
             val slide = deck.opened.slides.first().id

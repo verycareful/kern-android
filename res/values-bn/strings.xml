@@ -1450,4 +1450,8 @@
     <string name="slides_shape_action_button_document">নথি বোতাম</string>
     <string name="slides_shape_action_button_sound">শব্দ বোতাম</string>
     <string name="slides_shape_action_button_help">সহায়তা বোতাম</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

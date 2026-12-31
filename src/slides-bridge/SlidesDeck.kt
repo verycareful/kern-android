@@ -43,6 +43,9 @@ data class Backend(
 
 data class SlideRef(val id: Int, val name: String, val hidden: Boolean)
 
+/** A named run of slides, as the deck's sections have them. */
+data class SectionRef(val name: String, val slides: List<Int>)
+
 /** Something in the file Kern does not draw as PowerPoint would, on [slide] or in the whole deck. */
 data class Problem(val slide: Int?, val what: String)
 
@@ -176,6 +179,7 @@ data class DeckOpened(
     val converted: Boolean = false,
     /** What an old presentation held that the deck does not. */
     val notCarried: List<Problem> = emptyList(),
+    val sections: List<SectionRef> = emptyList(),
 )
 
 /** What an export puts on a page. */
@@ -247,6 +251,8 @@ data class Changes(
     val design: Boolean = false,
     /** The slides whose comments are to be read again. */
     val comments: List<Int> = emptyList(),
+    /** The deck's sections after the change, or null where it did not say. */
+    val sections: List<SectionRef>? = null,
 )
 
 data class Composed(val from: Position, val to: Position, val changes: Changes)

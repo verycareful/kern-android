@@ -1450,4 +1450,8 @@
     <string name="slides_shape_action_button_document">ஆவணப் பொத்தான்</string>
     <string name="slides_shape_action_button_sound">ஒலிப் பொத்தான்</string>
     <string name="slides_shape_action_button_help">உதவிப் பொத்தான்</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

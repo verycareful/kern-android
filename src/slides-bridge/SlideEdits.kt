@@ -333,6 +333,9 @@ sealed interface SlideOp {
 
     data class Reset(val slides: List<Int>) : SlideOp
 
+    /** Names the section starting at slide [at], starting one where none does; null puts its slides in the one before. */
+    data class SetSection(val at: Int, val name: String?) : SlideOp
+
     data class SetSize(val width: Float, val height: Float, val scale: Boolean) : SlideOp
 
     /** A null [fill] follows the layout again. */

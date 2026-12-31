@@ -423,7 +423,13 @@ internal object SlidesWire {
         protected = answer.getBoolean("protected"),
         converted = answer.getBoolean("converted"),
         notCarried = found(answer.getJSONArray("notCarried")),
+        sections = sections(answer),
     )
+
+    private fun sections(answer: JSONObject) = answer.optJSONArray("sections")?.objects().orEmpty().map { section ->
+        val ids = section.getJSONArray("slides")
+        SectionRef(section.getString("name"), List(ids.length()) { ids.getInt(it) })
+    }
 
     private fun slides(array: JSONArray) = array.objects().map {
         SlideRef(it.getInt("id"), it.getString("name"), it.getBoolean("hidden"))
@@ -623,6 +629,7 @@ internal object SlidesWire {
             shapes = answer.optJSONArray("shapes")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
             design = answer.optBoolean("design"),
             comments = answer.optJSONArray("comments")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
+            sections = if (answer.has("sections")) sections(answer) else null,
             size = if (answer.isNull("width")) null else answer.getDouble("width").toFloat() to answer.getDouble("height").toFloat(),
         )
     }
@@ -1284,6 +1291,7 @@ internal object SlidesWire {
             is SlideOp.Hide -> slides("hide", op.slides).put("hidden", op.hidden)
             is SlideOp.ChangeLayout -> slides("changeLayout", op.slides).put("layout", op.layout)
             is SlideOp.Reset -> slides("reset", op.slides)
+            is SlideOp.SetSection -> tagged("setSection").putId("at", op.at).put("name", op.name ?: JSONObject.NULL)
             is SlideOp.SetSize -> tagged("setSize")
                 .put("width", op.width.toDouble())
                 .put("height", op.height.toDouble())

@@ -1427,4 +1427,8 @@
     <string name="slides_shape_action_button_document">Butang Dokumen</string>
     <string name="slides_shape_action_button_sound">Butang Bunyi</string>
     <string name="slides_shape_action_button_help">Butang Bantuan</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

@@ -62,6 +62,7 @@ import dev.kern.slidesbridge.ShowDeck
 import dev.kern.slidesbridge.SlideEdit
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlideOp
+import dev.kern.slidesbridge.SectionRef
 import dev.kern.slidesbridge.SlideRef
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
@@ -178,6 +179,8 @@ internal class FakeSlidesDeck(
     /** The password the deck is saved with, as last set. */
     var password: String? = null
         private set
+
+    private val sectionNames = mutableMapOf<Int, String>()
 
     fun text(slide: Int = 0): String = bodies[slide].joinToString("\n")
 
@@ -596,6 +599,7 @@ internal class FakeSlidesDeck(
             caretTarget = null,
             caret = null,
             slides = if (structure) slideRefs() else null,
+            sections = ids.filter { it in sectionNames }.map { SectionRef(sectionNames.getValue(it), listOf(it)) },
             modified = true,
             canUndo = true,
             canRedo = false,
@@ -659,6 +663,10 @@ internal class FakeSlidesDeck(
                 bodies.add(op.to, body)
             }
             is SlideOp.Hide -> op.slides.forEach { if (op.hidden) hidden += it else hidden -= it }
+            is SlideOp.SetSection -> {
+                val name = op.name
+                if (name == null) sectionNames.remove(op.at) else sectionNames[op.at] = name
+            }
             is SlideOp.SetNotes -> {
                 notes[op.slide] = op.text
                 return false

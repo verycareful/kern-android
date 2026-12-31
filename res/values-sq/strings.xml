@@ -1450,4 +1450,8 @@
     <string name="slides_shape_action_button_document">Butoni Dokument</string>
     <string name="slides_shape_action_button_sound">Butoni Tingull</string>
     <string name="slides_shape_action_button_help">Butoni Ndihmë</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

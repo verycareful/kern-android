@@ -46,7 +46,7 @@ import dev.kern.slidesbridge.ColourRef
 import dev.kern.slidesbridge.NewFill
 
 /** The sheets about slides. */
-enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES, COMMENTS, MASTERS, THEMES, HEADER_FOOTER }
+enum class SlideSheet { LIST, ACTIONS, ADD, LAYOUT, BACKGROUND, SIZE, NOTES, COMMENTS, MASTERS, THEMES, HEADER_FOOTER, SECTION }
 
 /** The slide sizes PowerPoint offers: widescreen and standard, in points. */
 internal val SLIDE_SIZES = listOf(R.string.slides_widescreen to (960f to 540f), R.string.slides_standard to (720f to 540f))
@@ -66,6 +66,7 @@ internal fun SlideSheets(vm: SlidesEditorViewModel, sheet: SlideSheet?, about: I
         SlideSheet.COMMENTS -> CommentsSheet(vm, close)
         SlideSheet.MASTERS -> MastersSheet(vm, close) { onSheet(SlideSheet.THEMES, about) }
         SlideSheet.THEMES -> ThemesSheet(vm, close)
+        SlideSheet.SECTION -> SectionSheet(vm, about, close)
         SlideSheet.HEADER_FOOTER -> HeaderFooterSheet(vm, close)
         null -> Unit
     }
@@ -82,6 +83,7 @@ private fun SlideList(vm: SlidesEditorViewModel, onDismiss: () -> Unit, onAction
                 val selected = index == vm.currentSlide
                 val number = stringResource(R.string.slides_slide_number, index + 1)
                 val label = if (slide.hidden) stringResource(R.string.slides_hidden_slide, number) else number
+                vm.sectionStarting(index)?.let { SheetLabel(it.name) }
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -146,6 +148,12 @@ private fun ActionsSheet(vm: SlidesEditorViewModel, index: Int, onDismiss: () ->
             SheetActionRow(KernIcons.Layout, stringResource(R.string.slides_change_layout), { onSheet(SlideSheet.LAYOUT, index) })
             SheetActionRow(KernIcons.Undo, stringResource(R.string.slides_reset_slide), { act { vm.resetSlide(index) } })
             SheetActionRow(KernIcons.Fill, stringResource(R.string.slides_background), { onSheet(SlideSheet.BACKGROUND, index) })
+            if (vm.sectionStarting(index) == null) {
+                SheetActionRow(KernIcons.Plus, stringResource(R.string.slides_section_add), { onSheet(SlideSheet.SECTION, index) })
+            } else {
+                SheetActionRow(KernIcons.Note, stringResource(R.string.slides_section_rename), { onSheet(SlideSheet.SECTION, index) })
+                SheetActionRow(KernIcons.Trash, stringResource(R.string.slides_section_remove), { act { vm.setSection(index, null) } })
+            }
         }
         SheetActionRow(KernIcons.Layout, stringResource(R.string.slides_master_view), { onSheet(SlideSheet.MASTERS, index) })
         if (!vm.readOnly) {
@@ -160,6 +168,21 @@ private fun ActionsSheet(vm: SlidesEditorViewModel, index: Int, onDismiss: () ->
                 SheetActionRow(KernIcons.Trash, stringResource(R.string.ppt_action_delete), { act { vm.deleteSlide(index) } }, danger = true)
             }
         }
+    }
+}
+
+/** The name of the section at slide [index], typed; OK starts or renames it. */
+@Composable
+private fun SectionSheet(vm: SlidesEditorViewModel, index: Int, onDismiss: () -> Unit) {
+    var name by rememberSaveable { mutableStateOf(vm.sectionStarting(index)?.name.orEmpty()) }
+    ScrollingSheet(stringResource(R.string.slides_section_name), onDismiss) {
+        SheetField(stringResource(R.string.slides_section_name), name, singleLine = true) { name = it }
+        SheetActionRow(KernIcons.Check, stringResource(R.string.common_ok), {
+            if (name.isNotBlank()) {
+                vm.setSection(index, name.trim())
+                onDismiss()
+            }
+        })
     }
 }
 

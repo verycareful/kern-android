@@ -1450,4 +1450,8 @@
     <string name="slides_shape_action_button_document">Dokumentknapp</string>
     <string name="slides_shape_action_button_sound">Lydknapp</string>
     <string name="slides_shape_action_button_help">Hjelpeknapp</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>

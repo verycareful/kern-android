@@ -1427,4 +1427,8 @@
     <string name="slides_shape_action_button_document">文档按钮</string>
     <string name="slides_shape_action_button_sound">声音按钮</string>
     <string name="slides_shape_action_button_help">帮助按钮</string>
+    <string name="slides_section_add">Add Section</string>
+    <string name="slides_section_rename">Rename Section</string>
+    <string name="slides_section_remove">Remove Section</string>
+    <string name="slides_section_name">Section Name</string>
 </resources>
