@@ -78,6 +78,25 @@ class EpubEditorViewModelTest {
     }
 
     @Test
+    fun a_link_into_the_book_goes_to_the_block_that_holds_its_id() {
+        val second = chapterOf("Two", "first", "target")
+        val vm = open(chapterOf("One", "see two"), second.first to listOf(second.second[0], second.second[1].copy(anchors = listOf("s1"))))
+        vm.follow("chapter1.xhtml#s1")
+        assertEquals(1, vm.currentChapter)
+        assertEquals(EpubEditorViewModel.BlockSpot(1, 1), vm.wanted)
+        assertNull(vm.problem)
+    }
+
+    @Test
+    fun a_link_that_names_no_chapter_says_so() {
+        val vm = open()
+        vm.follow("missing.xhtml")
+        assertEquals(0, vm.currentChapter)
+        assertNull(vm.wanted)
+        assertTrue(vm.problem != null)
+    }
+
+    @Test
     fun find_searchesEveryChapterInOrder() {
         val vm = open()
         find(vm, "cat", 2)

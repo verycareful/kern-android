@@ -24,6 +24,7 @@ import dev.kern.epubbridge.BookEdit
 import dev.kern.epubbridge.BookException
 import dev.kern.epubbridge.BookSpan
 import dev.kern.epubbridge.Chapter
+import dev.kern.epubbridge.ContentsEntry
 import dev.kern.epubbridge.RunStyle
 import dev.kern.epubbridge.SaveOutcome
 import dev.kern.i18n.UiText
@@ -74,6 +75,13 @@ class EpubEditorViewModel @JvmOverloads constructor(
     var chapters by mutableStateOf<List<Chapter>>(emptyList())
         private set
     private val blocks = mutableStateMapOf<String, List<Block>>()
+
+    /** The book's own contents, nested. */
+    var contents by mutableStateOf<List<ContentsEntry>>(emptyList())
+        private set
+
+    /** A block a link or a line of the contents asked for, until the page has brought it into view. */
+    var wanted by mutableStateOf<BlockSpot?>(null)
 
     /** Whether the next chapter is to the left, or null when the book does not say. */
     var pagesRightToLeft by mutableStateOf<Boolean?>(null)
@@ -144,6 +152,7 @@ class EpubEditorViewModel @JvmOverloads constructor(
         for (id in stale) {
             if (chapters.any { it.id == id }) attempt { open.blocks(id) }?.let { blocks[id] = it }
         }
+        made.contents?.let { contents = it }
         canUndo = made.canUndo
         canRedo = made.canRedo
         dirty = made.modified || copy?.unwritten == true
@@ -346,6 +355,25 @@ class EpubEditorViewModel @JvmOverloads constructor(
         places.note(PlaceKeeper.CHAPTER to index, PlaceKeeper.ITEM to 0, PlaceKeeper.PART to 0)
     }
 
+    /** Shows the chapter [id], at the block that holds [anchor] where one is named. */
+    fun goToPlace(id: String, anchor: String?) {
+        val at = chapters.indexOfFirst { it.id == id }
+        if (at < 0) return
+        val block = if (anchor == null) 0 else blocksOf(at).indexOfFirst { anchor in it.anchors }
+        val moved = at != currentChapter
+        goToChapter(at)
+        // A chapter just opened is at its top already.
+        if (block > 0 || (block == 0 && !moved)) wanted = BlockSpot(at, block)
+    }
+
+    /** Follows a link that leads into the book, and says so where it leads nowhere. */
+    fun follow(link: String) {
+        val from = chapters.getOrNull(currentChapter)?.path
+        val place = from?.let { BookLinks.place(it, link) }
+        val chapter = place?.let { found -> chapters.firstOrNull { it.path == found.path } }
+        if (chapter == null) problem = uiText(R.string.epub_link_nowhere) else goToPlace(chapter.id, place.anchor)
+    }
+
     /** Where the reader is in the document. */
     val places = PlaceKeeper(app, viewModelScope)
 
@@ -389,6 +417,7 @@ class EpubEditorViewModel @JvmOverloads constructor(
                 book = opened
                 bookTitle = opened.opened.title
                 chapters = opened.opened.chapters
+                contents = opened.opened.contents
                 blocks.putAll(read)
                 pagesRightToLeft = opened.opened.rightToLeft
                 language = opened.opened.language

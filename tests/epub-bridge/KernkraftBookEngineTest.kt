@@ -71,6 +71,20 @@ class KernkraftBookEngineTest {
     }
 
     @Test
+    fun the_books_contents_name_its_chapters_and_each_has_a_path() {
+        val book = KernkraftBook.open(sample().path)
+        try {
+            val chapters = book.opened.chapters
+            // The navigation page is a chapter of this book too, and lists only the others.
+            assertEquals(chapters.map { it.id } - "nav", book.opened.contents.map { it.chapter })
+            assertEquals(listOf(0, 0, 0), book.opened.contents.map { it.level })
+            assertTrue(chapters.all { it.path.endsWith(".xhtml") })
+        } finally {
+            book.close()
+        }
+    }
+
+    @Test
     fun a_save_changes_only_what_was_typed() {
         assumeTrue(KernkraftEpub.available)
         fun chapter(end: String) = "<?xml version='1.0' encoding='utf-8'?>\n<html><head><title/></head><body>" +

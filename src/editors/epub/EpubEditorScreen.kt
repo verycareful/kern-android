@@ -1,5 +1,7 @@
 package dev.kern.editors.epub
 
+import dev.kern.shared.ui.ExternalLinks
+import dev.kern.epubbridge.Chapter
 import dev.kern.shared.spell.SpellBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -151,7 +153,9 @@ fun EpubEditorScreen(
         tabs = pager,
         bars = bars,
     ) { padding ->
-        ChapterPage(vm, hue, zoom, list, padding, pageTapped, onTextHeld = { textSelected = true }, onLink = { link = it })
+        ChapterPage(vm, hue, zoom, list, padding, pageTapped, onTextHeld = { textSelected = true }, onLink = {
+            if (ExternalLinks.isOpenable(it)) link = it else vm.follow(it)
+        })
     }
 
     link?.let { OpenLinkDialog(it) { link = null } }
@@ -233,6 +237,15 @@ private fun ChapterPage(
         val item = laid() ?: return@LaunchedEffect
         val info = list.layoutInfo
         list.animateScrollBy(item.offset - info.viewportStartOffset - info.viewportSize.height * MATCH_VIEWPORT_FRACTION)
+    }
+
+    // Brings the block a link or the contents asked for to the top, once its chapter is drawn.
+    LaunchedEffect(vm.wanted) {
+        val spot = vm.wanted ?: return@LaunchedEffect
+        repeat(LAYOUT_FRAMES) { withFrameNanos { } }
+        val row = unitsOf(vm.currentBlocks).indexOfFirst { spot.position in it.positions }
+        if (row >= 0) list.scrollToItem(row + ROWS_START)
+        vm.wanted = null
     }
 
     Box(
@@ -409,6 +422,26 @@ private fun StyleSheet(vm: EpubEditorViewModel, onDismiss: () -> Unit) {
     }
 }
 
+/** The lines of the book's own contents under [chapter], but for the one that is the chapter. */
+@Composable
+private fun ContentsUnder(vm: EpubEditorViewModel, chapter: Chapter, onDismiss: () -> Unit) {
+    val colors = KernTheme.colors
+    vm.contents.filter { it.chapter == chapter.id && (it.anchor != null || it.title != chapter.title) }.forEach { entry ->
+        Text(
+            entry.title,
+            style = KernType.body.copy(textDirection = TextDirection.Content),
+            color = colors.textMid,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { vm.goToPlace(chapter.id, entry.anchor); onDismiss() }
+                .padding(start = CONTENTS_START + CONTENTS_STEP * entry.level.coerceIn(0, 5), end = 22.dp, top = 8.dp, bottom = 8.dp),
+        )
+    }
+}
+
+private val CONTENTS_START = 58.dp
+private val CONTENTS_STEP = 14.dp
+
 /** The book's chapters by name; a tap goes to one. */
 @Composable
 private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> Unit, onAsk: (ChapterQuestion) -> Unit) {
@@ -436,6 +469,7 @@ private fun ContentsSheet(vm: EpubEditorViewModel, hue: Color, onDismiss: () -> 
                     color = if (selected) colors.text else colors.textMid,
                 )
             }
+            ContentsUnder(vm, vm.chapters[i], onDismiss)
         }
         if (vm.editing) ChapterActions(vm, onDismiss, onAsk)
         Box(Modifier.padding(bottom = 12.dp))

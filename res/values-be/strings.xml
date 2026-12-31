@@ -1500,4 +1500,5 @@
     <string name="slides_section_rename">Rename Section</string>
     <string name="slides_section_remove">Remove Section</string>
     <string name="slides_section_name">Section Name</string>
+    <string name="epub_link_nowhere">That link leads nowhere in this book.</string>
 </resources>

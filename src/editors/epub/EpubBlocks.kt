@@ -164,7 +164,7 @@ internal fun styled(
     onLink: ((String) -> Unit)? = null,
 ): AnnotatedString = buildAnnotatedString {
     for (run in block.runs) {
-        val link = run.link?.takeIf { onLink != null && ExternalLinks.isOpenable(it) }
+        val link = run.link?.takeIf { onLink != null && (ExternalLinks.isOpenable(it) || BookLinks.place("", it) != null) }
         if (link != null) {
             val looks = TextLinkStyles(run.looks().merge(SpanStyle(color = colors.accent, textDecoration = TextDecoration.Underline)))
             pushLink(LinkAnnotation.Clickable(link, looks) { onLink?.invoke(link) })

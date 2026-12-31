@@ -4,7 +4,10 @@
 package dev.kern.epubbridge
 
 /** A chapter of a book. [id] names it through every change. */
-data class Chapter(val id: String, val title: String)
+data class Chapter(val id: String, val title: String, val path: String = "")
+
+/** A line of the book's own contents. [level] is how deep it is nested, from 0; [chapter] is null where it names none. */
+data class ContentsEntry(val title: String, val chapter: String?, val anchor: String?, val level: Int)
 
 enum class BlockKind { HEADING, PARAGRAPH, LIST_ITEM, QUOTE, PREFORMATTED, TABLE_CELL, PICTURE, RULE }
 
@@ -56,6 +59,8 @@ data class Block(
     val quote: Boolean = false,
     val cell: CellPlace? = null,
     val picture: BookPicture? = null,
+    /** The ids in the block that a link can name. */
+    val anchors: List<String> = emptyList(),
 ) {
     /** Whether the block holds text that can be typed in. */
     val typed: Boolean get() = kind != BlockKind.PICTURE && kind != BlockKind.RULE
@@ -99,6 +104,8 @@ data class BookChange(
     val canUndo: Boolean,
     val canRedo: Boolean,
     val modified: Boolean,
+    /** The contents, when the change gave them anew. */
+    val contents: List<ContentsEntry>? = null,
 )
 
 /** What a book is when opened. */
@@ -112,6 +119,7 @@ data class BookDetails(
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
     val modified: Boolean = false,
+    val contents: List<ContentsEntry> = emptyList(),
 )
 
 /** One open book. A failed call throws [BookException] and changes nothing. */

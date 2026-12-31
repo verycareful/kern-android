@@ -24,7 +24,7 @@ class FakeBook(
     content: List<Pair<String, List<Block>>> = listOf("One" to listOf(Block(BlockKind.PARAGRAPH, "text"))),
     var signed: Boolean = false,
 ) : Book {
-    private var chapters = content.mapIndexed { i, (title, _) -> Chapter("c$i", title) }
+    private var chapters = content.mapIndexed { i, (title, _) -> Chapter("c$i", title, "chapter$i.xhtml") }
     private var added = content.size
     private var texts: Map<String, List<Block>> = content.mapIndexed { i, (_, blocks) -> "c$i" to blocks }.toMap()
     private val done = ArrayList<Map<String, List<Block>>>()

@@ -59,6 +59,7 @@ class KernkraftBook private constructor(private val handle: Long, override val o
             canUndo = answer.getBoolean("canUndo"),
             canRedo = answer.getBoolean("canRedo"),
             modified = answer.getBoolean("modified"),
+            contents = answer.optJSONArray("contents")?.objects(::entry),
         )
     }
 
@@ -88,10 +89,18 @@ class KernkraftBook private constructor(private val handle: Long, override val o
                 canUndo = answer.getBoolean("canUndo"),
                 canRedo = answer.getBoolean("canRedo"),
                 modified = answer.getBoolean("modified"),
+                contents = answer.optJSONArray("contents")?.objects(::entry).orEmpty(),
             ),
         )
 
-        private fun chapter(json: JSONObject) = Chapter(json.getString("id"), json.getString("title"))
+        private fun chapter(json: JSONObject) = Chapter(json.getString("id"), json.getString("title"), json.optString("path"))
+
+        private fun entry(json: JSONObject) = ContentsEntry(
+            title = json.getString("title"),
+            chapter = if (json.isNull("chapter")) null else json.getString("chapter"),
+            anchor = if (json.isNull("anchor")) null else json.getString("anchor"),
+            level = json.getInt("level"),
+        )
 
         internal fun block(json: JSONObject): Block {
             val kind = when (val name = json.getString("kind")) {
@@ -117,6 +126,7 @@ class KernkraftBook private constructor(private val handle: Long, override val o
                     CellPlace(it.getInt("table"), it.getInt("row"), it.getInt("column"), it.getBoolean("header"))
                 },
                 picture = json.optJSONObject("picture")?.let { BookPicture(it.getString("entry"), it.optString("alt")) },
+                anchors = json.optJSONArray("anchors")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
             )
         }
 
