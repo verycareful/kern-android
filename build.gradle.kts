@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 54
-        versionName = "0.3.0.0.232"
+        versionName = "0.3.0.0.233"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -98,6 +98,9 @@ android {
         unitTests {
             // The resource tests resolve every string and plural of the app.
             isIncludeAndroidResources = true
+            // Robolectric holds an Android image and every test's screens in one JVM: Gradle's
+            // default of 512 MB runs out partway through the suite.
+            all { it.maxHeapSize = "3g" }
         }
     }
     packaging {
