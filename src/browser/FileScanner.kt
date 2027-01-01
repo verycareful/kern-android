@@ -63,6 +63,26 @@ object FileScanner {
         return out
     }
 
+    /**
+     * The folders the enabled toggles cover, for a new file to go in: each root and then the
+     * folders under it by name, Documents first. A root is listed before it exists, so that a
+     * phone without a Documents folder can still be given a file there.
+     */
+    fun folders(scanDocuments: Boolean, scanDownloads: Boolean): List<CreateFolder> {
+        val roots = buildList {
+            if (scanDocuments) add(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS))
+            if (scanDownloads) add(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS))
+        }
+        return roots.flatMap { root -> under(root, root.name, 0) }
+    }
+
+    private fun under(dir: File, label: String, depth: Int): List<CreateFolder> {
+        val here = listOf(CreateFolder(dir, label))
+        if (depth >= MAX_DEPTH) return here
+        val children = dir.listFiles { child -> child.isDirectory && !child.name.startsWith(".") } ?: return here
+        return here + children.sortedBy { it.name.lowercase() }.flatMap { under(it, "$label/${it.name}", depth + 1) }
+    }
+
     /** Whether [file] is a video: `.ts` names both TypeScript and MPEG transport streams. */
     private fun isVideoStream(file: File): Boolean {
         if (!file.extension.equals("ts", ignoreCase = true) || file.length() < PACKET_BYTES * PACKETS_READ) return false

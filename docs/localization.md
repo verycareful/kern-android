@@ -90,6 +90,6 @@ Section labels are shown in capitals by the rules of the app's language (`Capita
 
 - licence texts and the content of the Notices screen
 - messages from the PDF engine (kernkraft) or a library, shown as written, inside a translated sentence where Kern has one
-- text written into the user's documents or matched against them: placeholder text in new documents (`Sheet1`, a new slide's title), style ids, font family names, the text the Markdown buttons insert
+- text written into the user's documents or matched against them: placeholder text in new documents (`Sheet1`), style ids, font family names, the text the Markdown buttons insert
 - file name suffixes Kern adds, such as `(original).pdf`
 - format names, file type badges and licence ids

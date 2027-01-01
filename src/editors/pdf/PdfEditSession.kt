@@ -1,5 +1,8 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.io.DocumentTarget
+import dev.kern.shared.io.FileStamp
+import dev.kern.shared.io.toHex
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import dev.kern.R

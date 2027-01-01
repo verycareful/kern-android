@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -205,12 +206,15 @@ fun rememberFastScrollTarget(state: LazyListState): FastScrollTarget = remember(
  * the bar never jumps the position. The bar fades out [FAST_SCROLL_HIDE_DELAY_MS]
  * after the finger lifts. Taps, long presses and horizontal swipes in the strip are
  * left to the content, as is any gesture with a second finger (pinch zoom).
+ *
+ * [barPadding] keeps the bar clear of bars lying over the content at its top and bottom.
  */
 @Composable
 fun FastScrollBox(
     target: FastScrollTarget,
     hue: Color,
     modifier: Modifier = Modifier,
+    barPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable BoxScope.() -> Unit,
 ) {
     val bar = rememberAutoHide(FAST_SCROLL_HIDE_DELAY_MS, initiallyVisible = false)
@@ -219,7 +223,8 @@ fun FastScrollBox(
     val density = LocalDensity.current
     val insetPx = with(density) { TrackInset.toPx() }
     val minThumbPx = with(density) { ThumbMinLength.toPx() }
-    val trackPx = (heightPx - 2 * insetPx).coerceAtLeast(0f)
+    val roomPx = with(density) { (barPadding.calculateTopPadding() + barPadding.calculateBottomPadding()).toPx() }
+    val trackPx = (heightPx - roomPx - 2 * insetPx).coerceAtLeast(0f)
     val onLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Box(
@@ -243,7 +248,10 @@ fun FastScrollBox(
             visible = bar.visible && target.canScroll,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier.align(Alignment.TopEnd).fillMaxHeight(),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .fillMaxHeight()
+                .padding(top = barPadding.calculateTopPadding(), bottom = barPadding.calculateBottomPadding()),
         ) {
             Box(Modifier.fillMaxHeight().padding(vertical = TrackInset, horizontal = ThumbEndPadding)) {
                 Box(

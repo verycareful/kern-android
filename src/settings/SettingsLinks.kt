@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -53,10 +54,11 @@ internal fun openUrl(context: Context, url: String) {
 internal fun LicenseDialog(onDismiss: () -> Unit) {
     val colors = KernTheme.colors
     val context = LocalContext.current
+    val resources = LocalResources.current
     val licenseText = remember {
         runCatching {
             context.resources.openRawResource(R.raw.license).bufferedReader().use { it.readText() }
-        }.getOrDefault(context.getString(R.string.license_unavailable))
+        }.getOrDefault(resources.getString(R.string.license_unavailable))
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(

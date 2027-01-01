@@ -19,7 +19,8 @@ holds the request types, and requests with unknown fields are refused.
 
 `libkernkraft_jni.so` is the only native code in the app. Markdown, code colours and syntax
 checks use the same library through [../markdown-bridge/](../markdown-bridge/README.md); Word,
-Excel, PowerPoint, CSV and EPUB are pure Kotlin/JVM.
+PowerPoint through [../slides-bridge/](../slides-bridge/README.md). Word, Excel, CSV and EPUB
+are pure Kotlin/JVM.
 
 kernkraft draws every PDF page Kern shows, and reads its text, links and annotations.
 Android's own PDF renderer is used only for the page count at open, for page widths, and
@@ -40,9 +41,15 @@ cargo install cargo-ndk
 export ANDROID_NDK_HOME=/path/to/Android/Sdk/ndk/<version>
 
 # from a kernkraft checkout at the tag or commit the action pins
+export "$(scripts/fetch-skia.sh aarch64-linux-android armv7-linux-androideabi x86_64-linux-android)"
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o /path/to/kern-android/jniLibs \
     build --release -p kernkraft-jni --locked
 ```
+
+`scripts/fetch-skia.sh` downloads the compiled Skia the slides engine links and checks it
+against kernkraft's pins. The 32-bit ARM archive is published by kernkraft itself, with its
+release; until then build it with kernkraft's `scripts/build-skia-armv7.sh` or leave
+`armeabi-v7a` out.
 
 The same action copies kernkraft's Markdown preview bundle
 (`crates/kernkraft-markdown/preview/`) into `assets/preview/`, and the licence texts of

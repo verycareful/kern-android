@@ -2,12 +2,9 @@ package dev.kern.shared.ui
 
 import android.net.Uri
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,22 +12,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.ui.zIndex
@@ -39,13 +25,17 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import dev.kern.shared.CellMerge
 import dev.kern.shared.find.FindMark
 import dev.kern.shared.find.GridFindTarget
 import dev.kern.shared.theme.KernRadius
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernTheme
+import dev.kern.shared.ui.layout.FileScaffold
+import dev.kern.shared.ui.layout.FileTopBar
+import dev.kern.shared.ui.layout.TabSet
+import dev.kern.shared.ui.layout.Tool
+import dev.kern.shared.ui.layout.rememberFileActions
 import dev.kern.shared.theme.KernType
 import dev.kern.shared.theme.OutfitFamily
 import dev.kern.shared.theme.PlexMonoFamily
@@ -68,25 +58,13 @@ import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -96,7 +74,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -110,7 +87,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import dev.kern.R
 import androidx.compose.ui.res.stringResource
-import dev.kern.i18n.uiText
 import dev.kern.i18n.UiText
 import dev.kern.i18n.asString
 
@@ -139,6 +115,7 @@ fun spreadsheetColumnLabel(index: Int): String {
  * row and row gutter, and add row/column actions. The host wires its ViewModel via
  * the callbacks; this composable owns no format-specific logic.
  *
+ * @param file the open file, for sharing and details; null when there is none.
  * @param onSave invoked with a result callback (success via snackbar, error via dialog).
  * @param onExportToUri invoked with the chosen Save-as URI and a result callback.
  * @param rightToLeft the first column is the rightmost one.
@@ -149,6 +126,7 @@ fun spreadsheetColumnLabel(index: Int): String {
 @Composable
 fun GridEditorScreen(
     title: String,
+    file: Uri?,
     dirty: Boolean,
     loading: Boolean,
     error: UiText?,
@@ -184,60 +162,60 @@ fun GridEditorScreen(
     val directionOf: (Int, Int) -> TextDirection = { r, c -> cellDirection(cellRightToLeft(r, c), rightToLeft) }
     UnsavedChangesGuard(dirty)
     val snackbar = remember { SnackbarHostState() }
-    var errorDialog by remember { mutableStateOf<Pair<UiText, UiText>?>(null) }
-    val scope = rememberCoroutineScope()
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val zoom = rememberZoomState()
-    val exportedText = stringResource(R.string.editor_exported)
-    val savedText = stringResource(R.string.editor_saved)
+    val actions = rememberFileActions(snackbar, title, file, dirty, exportMimeType, exportFileName, onSave, onExportToUri)
 
-    val exportLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument(exportMimeType),
-    ) { uri ->
-        if (uri != null) {
-            onExportToUri(uri) { ok, msg ->
-                if (ok) scope.launch { snackbar.showSnackbar(exportedText) }
-                else errorDialog = uiText(R.string.editor_export_failed) to (msg ?: uiText(R.string.editor_unknown_error))
-            }
-        }
-    }
+    val ready = !loading && error == null
+    val undo = stringResource(R.string.common_undo)
+    val redo = stringResource(R.string.common_redo)
+    // Undo, redo, sort and filter cannot work on a grid, so they are not drawn.
+    val tools = listOf(
+        listOf(Tool(KernIcons.Undo, undo, action = null), Tool(KernIcons.Redo, redo, action = null)),
+        listOf(
+            Tool(KernIcons.Plus, stringResource(R.string.grid_insert_row), onAddRow, label = stringResource(R.string.grid_row_label)),
+            Tool(KernIcons.Plus, stringResource(R.string.grid_insert_column), onAddColumn, label = stringResource(R.string.grid_col_label)),
+        ),
+        listOf(
+            Tool(KernIcons.Sort, stringResource(R.string.grid_sort), action = null),
+            Tool(KernIcons.Filter, stringResource(R.string.grid_filter), action = null),
+        ),
+    )
+    val sheets = TabSet(sheetNames, currentSheet, onSelectSheet, listLabel = stringResource(R.string.grid_sheets))
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
-        containerColor = KernTheme.colors.bg,
+    FileScaffold(
         // Not the camera cutout: the grid uses the full width.
-        contentWindowInsets = WindowInsets.systemBars,
         topBar = {
-            Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
-            KernTopBar(
-                title = title,
-                monoTitle = true,
-                formatColor = hue,
-                subtitle = stringResource(if (dirty) R.string.editor_unsaved_changes else R.string.editor_saved_on_device),
-                subtitleColor = if (dirty) KernTheme.colors.accent else null,
-                onBack = { backDispatcher?.onBackPressed() },
-                actions = {
+            Column {
+                FileTopBar(
+                    name = title,
+                    dirty = dirty,
+                    hue = hue,
+                    onBack = { backDispatcher?.onBackPressed() },
+                    onName = actions.openSheet,
+                    onSave = actions.save,
+                ) {
                     find?.let { FindButton(it) }
-                    KernIconButton(
-                        KernIcons.Save,
-                        stringResource(R.string.editor_save),
-                        onClick = {
-                            onSave { ok, msg ->
-                                if (ok) scope.launch { snackbar.showSnackbar(savedText) }
-                                else errorDialog = uiText(R.string.editor_save_failed) to (msg ?: uiText(R.string.editor_read_only))
-                            }
-                        },
-                        enabled = dirty,
-                        tint = if (dirty) KernTheme.colors.accent else null,
-                    )
-                    KernIconButton(KernIcons.Download, stringResource(R.string.editor_export_copy), onClick = { exportLauncher.launch(exportFileName) })
-                },
-            )
-            find?.let { FindBar(it) }
+                }
+                find?.let { FindBar(it) }
             }
         },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        picked = if (ready) {
+            {
+                Column {
+                    KernDivider()
+                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol), selectedIsFormula)
+                }
+            }
+        } else {
+            null
+        },
+        tools = if (ready) tools else emptyList(),
+        tabs = sheets.takeIf { ready && sheetNames.size > 1 },
+        finding = find?.find?.typing == true,
+        snackbar = { SnackbarHost(snackbar) },
+    ) {
+        Box(Modifier.fillMaxSize()) {
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = KernTheme.colors.accent)
                 error != null -> Text(
@@ -245,7 +223,7 @@ fun GridEditorScreen(
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = maxOf(24.dp, cutoutSide()), vertical = 24.dp),
                     color = KernTheme.colors.danger,
                 )
-                else -> Column(Modifier.fillMaxSize()) {
+                else -> {
                     val revealKey = find?.find?.revision ?: 0
                     LaunchedEffect(revealKey) {
                         val cell = find?.currentCell ?: return@LaunchedEffect
@@ -254,9 +232,7 @@ fun GridEditorScreen(
                     }
                     val revealCell = find?.currentCell?.takeIf { it.sheet == currentSheet }?.let { it.row to it.col }
                     val markOf: (Int, Int) -> FindMark = { r, c -> find?.cellMark(currentSheet, r, c) ?: FindMark.NONE }
-                    if (sheetNames.size > 1) SheetBar(sheetNames, currentSheet, onSelectSheet, hue)
-                    CellReferenceBar(rows.isNotEmpty(), selectedRow, selectedCol, selectedValue, hue, onEditSelected, directionOf(selectedRow, selectedCol), selectedIsFormula)
-                    Box(Modifier.weight(1f).pinchZoom(zoom)) {
+                    Box(Modifier.fillMaxSize().pinchZoom(zoom)) {
                         Grid(rows, selectedRow, selectedCol, hue, onSelect, zoom.scale, currentSheet, mergedRegions, colWidths, rowHeights, onResizeColumn, onResizeRow, onAutoResizeColumn, onAutoResizeRow, Modifier.fillMaxSize(), markOf, revealKey, revealCell, rightToLeft, directionOf, places)
                         if (zoom.scale != 1f) {
                             Box(
@@ -270,28 +246,9 @@ fun GridEditorScreen(
                             }
                         }
                     }
-                    EditorToolbar {
-                        ToolbarButton(KernIcons.Undo, stringResource(R.string.common_undo), onClick = {}, enabled = false)
-                        ToolbarButton(KernIcons.Redo, stringResource(R.string.common_redo), onClick = {}, enabled = false)
-                        ToolbarSeparator()
-                        ToolbarButton(KernIcons.Plus, stringResource(R.string.grid_insert_row), onClick = onAddRow, label = stringResource(R.string.grid_row_label))
-                        ToolbarButton(KernIcons.Plus, stringResource(R.string.grid_insert_column), onClick = onAddColumn, label = stringResource(R.string.grid_col_label))
-                        ToolbarSeparator()
-                        ToolbarButton(KernIcons.Sort, stringResource(R.string.grid_sort), onClick = {}, enabled = false)
-                        ToolbarButton(KernIcons.Filter, stringResource(R.string.grid_filter), onClick = {}, enabled = false)
-                    }
                 }
             }
         }
-    }
-
-    errorDialog?.let { (title, body) ->
-        AlertDialog(
-            onDismissRequest = { errorDialog = null },
-            title = { Text(title.asString()) },
-            text = { Text(body.asString()) },
-            confirmButton = { TextButton(onClick = { errorDialog = null }) { Text(stringResource(R.string.common_ok)) } },
-        )
     }
 }
 
@@ -300,36 +257,6 @@ private fun cellDirection(stated: Boolean?, sheetRightToLeft: Boolean): TextDire
     true -> TextDirection.Rtl
     false -> TextDirection.Ltr
     null -> if (sheetRightToLeft) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr
-}
-
-@Composable
-private fun SheetBar(names: List<String>, current: Int, onSelect: (Int) -> Unit, hue: Color) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        names.forEachIndexed { i, name ->
-            val selected = i == current
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(KernRadius.innerSmall))
-                    .background(if (selected) hue.copy(alpha = if (KernTheme.colors.dark) 0.2f else 0.13f) else KernTheme.colors.sunken)
-                    .clickable { onSelect(i) }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(
-                    text = name,
-                    color = if (selected) hue else KernTheme.colors.textMid,
-                    style = KernType.chip.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
-                    maxLines = 1,
-                )
-            }
-        }
-    }
 }
 
 @Composable

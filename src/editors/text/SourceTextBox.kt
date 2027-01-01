@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -50,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.fillMaxSize
+import dev.kern.shared.spell.Misspelt
 import dev.kern.R
 import kotlin.math.abs
 import dev.kern.shared.theme.CodeHue
@@ -72,9 +72,8 @@ import androidx.compose.ui.platform.LocalDensity
  * screen and a screen either side, and moved as it scrolls.
  */
 @Composable
-internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> Unit) {
+internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color) {
     val colors = KernTheme.colors
-    val currentOnScroll by rememberUpdatedState(onScroll)
     val styles = remember(colors) { SourceStyles(colors) }
     var box by remember { mutableStateOf<SourceEditText?>(null) }
     val target = remember { EditTextScrollTarget() }
@@ -90,10 +89,7 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
                     box = it
                     target.view = it
                     it.onPlace = { top -> vm.places.note(PlaceKeeper.TOP to top, PlaceKeeper.CARET to vm.state.selection.end) }
-                    it.onScrolled = { y ->
-                        target.scrollY = y
-                        currentOnScroll()
-                    }
+                    it.onScrolled = { y -> target.scrollY = y }
                 }
             },
             update = {
@@ -125,6 +121,12 @@ internal fun SourceTextBox(vm: TextEditorViewModel, hue: Color, onScroll: () -> 
     LaunchedEffect(view) {
         snapshotFlow { Triple(vm.sourceSpans, vm.syntaxErrors, vm.sourceMatches to vm.find.currentIn(vm.sourceMatches.size)) }
             .collect { view.restyle(force = true) }
+    }
+    // The marked words are drawn over the text, and the phone's own checker stays off while Kern checks.
+    LaunchedEffect(view) {
+        snapshotFlow { vm.spell.marks to vm.spell.spelling.working }.collect { (marks, working) ->
+            view.showMisspelt(marks, ownSpelling = working, colour = colors.danger.toArgb())
+        }
     }
     LaunchedEffect(view, vm.find.revision) {
         val matches = vm.sourceMatches
@@ -193,6 +195,9 @@ internal class SourceColours(colors: KernColorScheme) {
 
     fun of(kind: String): SpanStyle? = byKind[kind]
 }
+
+/** The thickness of the line under a marked word. */
+private const val MARK_WIDTH_DP = 1.5f
 
 /** How strongly a syntax error is tinted in the editor. */
 private const val ERROR_MARK_ALPHA = 0.25f
@@ -479,6 +484,42 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
         if (applying || selStart < 0) return
         keepsScroll = false
         model.select(selStart, selEnd)
+        model.spell.caret(minOf(selStart, selEnd), maxOf(selStart, selEnd))
+    }
+
+    private var misspelt: List<Misspelt> = emptyList()
+    private var ownSpelling = false
+    private val wordPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+
+    /** The words to underline in [colour]; [ownSpelling] says Kern checks, so the phone does not. */
+    fun showMisspelt(words: List<Misspelt>, ownSpelling: Boolean, colour: Int) {
+        misspelt = words
+        this.ownSpelling = ownSpelling
+        wordPaint.color = colour
+        wordPaint.strokeWidth = resources.displayMetrics.density * MARK_WIDTH_DP
+        invalidate()
+    }
+
+    /** Off while Kern checks: the keyboard still suggests, and Android's own marks are not drawn. */
+    override fun isSuggestionsEnabled(): Boolean = !ownSpelling && super.isSuggestionsEnabled()
+
+    private fun drawMisspelt(canvas: Canvas, layout: Layout) {
+        if (misspelt.isEmpty()) return
+        val first = layout.getLineStart(layout.getLineForVertical((scrollY - totalPaddingTop).coerceAtLeast(0)))
+        val last = layout.getLineEnd(layout.getLineForVertical(scrollY + height - totalPaddingTop))
+        for (word in misspelt) {
+            if (word.to < first || word.from > last || !word.standsIn(text)) continue
+            // A word broken over two lines is underlined on each.
+            for (line in layout.getLineForOffset(word.from)..layout.getLineForOffset(word.to)) {
+                val from = maxOf(word.from, layout.getLineStart(line))
+                val to = minOf(word.to, layout.getLineEnd(line))
+                if (from >= to) continue
+                val start = layout.getPrimaryHorizontal(from)
+                val end = if (to == layout.getLineEnd(line)) layout.getSecondaryHorizontal(to) else layout.getPrimaryHorizontal(to)
+                val y = totalPaddingTop + layout.getLineBaseline(line) + wordPaint.strokeWidth * 2
+                canvas.drawLine(totalPaddingLeft + start, y, totalPaddingLeft + end, y, wordPaint)
+            }
+        }
     }
 
     /**
@@ -611,6 +652,7 @@ internal class SourceEditText(context: Context, private val vm: TextEditorViewMo
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val layout = layout ?: return
+        drawMisspelt(canvas, layout)
         val numbers = lineNumbers(layout)
         if (gutterDigits == 0 || numbers.isEmpty()) return
         val right = gutterWidth().toFloat()

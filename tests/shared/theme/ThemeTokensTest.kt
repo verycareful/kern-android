@@ -1,5 +1,7 @@
 package dev.kern.shared.theme
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import dev.kern.shared.DocumentFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -51,5 +53,26 @@ class ThemeTokensTest {
         assertEquals("EPB", DocumentFormat.EPUB.monogram)
         assertEquals("MD", DocumentFormat.MARKDOWN.monogram)
         assertEquals("TXT", DocumentFormat.TEXT.monogram)
+    }
+
+    @Test
+    fun dim_text_is_readable_on_every_surface() {
+        for (colors in listOf(lightKernColors(AccentColor.Default), darkKernColors(AccentColor.Default))) {
+            for (surface in listOf(colors.bg, colors.surface, colors.raised, colors.sunken)) {
+                val ratio = contrast(colors.textDim, surface)
+                assertTrue("dim text is $ratio:1 on $surface, dark=${colors.dark}", ratio >= SMALL_TEXT_CONTRAST)
+            }
+        }
+    }
+
+    /** The WCAG 2.1 contrast ratio of two opaque colours. */
+    private fun contrast(a: Color, b: Color): Float {
+        val (lighter, darker) = listOf(a.luminance(), b.luminance()).sortedDescending()
+        return (lighter + FLARE) / (darker + FLARE)
+    }
+
+    private companion object {
+        const val SMALL_TEXT_CONTRAST = 4.5f
+        const val FLARE = 0.05f
     }
 }

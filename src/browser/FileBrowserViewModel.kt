@@ -2,19 +2,29 @@ package dev.kern.browser
 
 import android.app.Application
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kern.R
+import dev.kern.editors.epub.BookChoice
+import dev.kern.editors.epub.BookMaker
+import dev.kern.editors.epub.KernkraftBookMaker
+import dev.kern.editors.pdf.KernkraftPdfMaker
+import dev.kern.editors.pdf.PageSizeChoice
+import dev.kern.editors.pdf.PdfMaker
+import dev.kern.editors.pptx.DeckChoice
+import dev.kern.editors.pptx.DeckMaker
+import dev.kern.editors.pptx.KernkraftDeckMaker
 import dev.kern.shared.DocumentFormat
 import dev.kern.shared.place.PlaceStore
+import dev.kern.slidesbridge.DeckTheme
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import androidx.annotation.StringRes
-import dev.kern.R
 
 enum class BrowserView { RECENT, ALL }
 enum class BrowserLayout { LIST, GRID }
@@ -162,9 +172,52 @@ class FileBrowserViewModel(app: Application) : AndroidViewModel(app) {
         pins = store.pins()
     }
 
-    fun recordOpen(d: ScannedDoc) {
-        store.recordOpen(d.path)
+    fun recordOpen(d: ScannedDoc) = recordOpen(d.path)
+
+    private fun recordOpen(path: String) {
+        store.recordOpen(path)
         recents = store.recents()
+    }
+
+    /** The folders Create offers, read off the main thread. */
+    suspend fun createFolders(scanDocuments: Boolean, scanDownloads: Boolean): List<CreateFolder> =
+        withContext(Dispatchers.IO) { FileScanner.folders(scanDocuments, scanDownloads) }
+
+    /** Makes the file Create was asked for and, once made, counts it as opened. */
+    private val decks: DeckMaker = KernkraftDeckMaker(app)
+    private val pdfs: PdfMaker = KernkraftPdfMaker(app)
+    private val books: BookMaker = KernkraftBookMaker(app)
+
+    /** The themes a new presentation can have; none where none can be made. */
+    suspend fun deckThemes(): List<DeckTheme> = withContext(Dispatchers.IO) { decks.themes() }
+
+    /** Whether a new PDF can be made. */
+    val canMakePdf: Boolean get() = pdfs.available
+
+    /** Whether a new book can be made. */
+    val canMakeBook: Boolean get() = books.available
+
+    suspend fun create(kind: NewFileKind, folder: File, typed: String, choice: NewFileChoice? = null): NewFileResult {
+        val assets = getApplication<Application>().assets
+        val result = withContext(Dispatchers.IO) {
+            NewFile.create(
+                kind,
+                folder,
+                typed,
+                { asset -> assets.open(asset).use { it.readBytes() } },
+                maker(choice),
+            )
+        }
+        if (result is NewFileResult.Created) recordOpen(result.file.absolutePath)
+        return result
+    }
+
+    /** What writes a new file of a kind the app makes itself, as [choice] says; none for the other kinds. */
+    private fun maker(choice: NewFileChoice?): (() -> ByteArray)? = when (choice) {
+        is DeckChoice -> ({ decks.make(choice) })
+        is PageSizeChoice -> ({ pdfs.make(choice) })
+        is BookChoice -> ({ books.make(choice) })
+        else -> null
     }
 
     /** Deletes the file from disk and prunes it from pins/recents. Returns success. */

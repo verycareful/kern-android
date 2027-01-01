@@ -39,7 +39,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         // If launched via "Open with", jump straight to the right editor.
-        val deepLink = IntentHandler.resolve(intent)
+        val opened = IntentHandler.resolve(this, intent)
+        val deepLink = opened as? IntentHandler.Opened.Editor
         val settings = KernSettings.create(applicationContext)
         val toAsk = LowConfidenceNotice.languageToAsk(
             chosen = AppLocale.current(this),
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         KernNavHost(
                             startDestination = deepLink?.route ?: Destinations.BROWSER,
+                            oldOfficeRefused = opened == IntentHandler.Opened.OldOffice,
                         )
                         var asking by remember { mutableStateOf(toAsk) }
                         asking?.let { language ->

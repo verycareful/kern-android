@@ -98,7 +98,7 @@ Maintainers set labels when triaging. Suggesting them in a report is welcome.
    starts.
 3. Make the change, with tests where it touches format handling (see below).
 4. Run the unit tests and lint, and make sure both pass:
-   `gradle testDebugUnitTest lintDebug` with Gradle 8.10, or the same tasks from
+   `gradle testDebugUnitTest lintDebug` with Gradle 8.11, or the same tasks from
    Android Studio. CI runs these on every pull request.
 5. Open the pull request against `main`. Describe what changed and why, and link the
    issue.
@@ -132,11 +132,11 @@ These hold everywhere in Kern Android. A change that breaks one is not merged.
   Everything works offline. A web link in a document opens in another app, and only
   after the user confirms.
 - **Files are edited in place.** Kern Android reads and writes a document where it lives and
-  keeps no app folder of copies.
+  keeps no app folder of documents. The copies it makes are working copies in the cache and
+  recovery copies of unsaved presentation changes, removed once saved or given up.
 - **No `java.awt` on Android.** Android has no `java.awt.geom`. An Apache POI call
-  that returns or builds a `Rectangle2D`, `Dimension` or `Point2D` (for example
-  `XSLFShape.getAnchor()`) compiles and then crashes on the device. Read geometry
-  from the XML beans instead, as the PowerPoint editor does.
+  that returns or builds a `Rectangle2D`, `Dimension` or `Point2D` compiles and then
+  crashes on the device. Read geometry from the XML beans instead.
 - **PDF bridge changes are discussed first.** `src/pdf-bridge/` calls into a native
   library shared with another project. Open an issue before changing it.
 - **Tests come with format handling.** New or changed code that reads, writes or

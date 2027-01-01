@@ -32,7 +32,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11.1'
 
       # Cross-compiles the native PDF bridge so the debug artifact has working PDF tools.
       - name: Build PDF native bridge
@@ -83,7 +83,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11.1'
 
       # The tests read the preview bundle, which comes from kernkraft. The
       # native library is deliberately not built here: the JVM tests do not
@@ -124,7 +124,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11.1'
 
       # The build reads the preview bundle and its licence texts.
       - name: Copy the Markdown preview bundle

@@ -30,9 +30,8 @@ class ScrollingTextTest {
 
         /** File -> (number of ellipsis sites, why the text there may be cut short). */
         val ALLOWED = mapOf(
+            "src/editors/pptx/SlideChartSheets.kt" to (1 to "a cell of a chart's data shows what fits its column"),
             "src/shared/ui/GridEditorScreen.kt" to (1 to "a spreadsheet or CSV cell shows what fits its column"),
-            "src/editors/pptx/PptSlideDecorations.kt" to
-                (2 to "a slide table cell, and the label drawn inside a slide shape, are bounded by the slide's layout"),
         )
     }
 }

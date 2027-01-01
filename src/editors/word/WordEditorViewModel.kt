@@ -1,5 +1,8 @@
 package dev.kern.editors.word
 
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
 import android.app.Application
 import android.net.Uri
 import android.os.SystemClock
@@ -353,6 +356,9 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
 
     /** The grid columns the table being edited has, merged cells counted by their width. */
     val activeColumnCount: Int get() = activeTable?.let { activeBlock?.columnCount(it) } ?: 0
+
+    /** The widths of the grid columns of the table being edited, as the file gives them. */
+    val activeColumnWeights: List<Int> get() = activeTable?.let { activeBlock?.columnWeights(it) }.orEmpty()
 
     fun activeCellSpan(row: Int, col: Int): Int = activeTable?.let { activeBlock?.spanOf(it, row, col) } ?: 1
 
@@ -823,4 +829,16 @@ class WordEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget 
         val PROTECTED_CELL = FindMessage(uiText(R.string.word_cell_protected), isError = true)
         val READ_ONLY_PARAGRAPH = FindMessage(uiText(R.string.word_find_read_only_paragraph), isError = true)
     }
+    /** Each paragraph is checked by itself; this keeps what was ignored and which word is picked. */
+    val spell = SpellSession(Spelling.of(app), viewModelScope) { null }
+
+    /** Puts [with] where the marked word stands in the paragraph being typed in, keeping its styles. */
+    fun replaceWord(word: Misspelt, with: String) {
+        val index = focusedIndex ?: return
+        val value = fields[index] ?: return
+        if (!word.standsIn(value.text)) return
+        val text = value.text.replaceRange(word.from, word.to, with)
+        onValueChange(index, TextFieldValue(text, TextRange(word.from + with.length)))
+    }
+
 }

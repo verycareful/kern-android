@@ -6,9 +6,11 @@ package dev.kern.shared.ui
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInWindow
@@ -49,6 +51,7 @@ class CutoutInsetsTest {
             KernTheme {
                 EditorChrome(
                     title = "a.txt",
+                    file = null,
                     dirty = false,
                     loading = false,
                     error = null,
@@ -57,9 +60,9 @@ class CutoutInsetsTest {
                     exportMimeType = "text/plain",
                     exportFileName = "a.txt",
                     onExportToUri = { _, _ -> },
-                ) { modifier ->
+                ) {
                     side = cutoutSide()
-                    Box(modifier.onGloballyPositioned { content = it.boundsInWindow() })
+                    Box(Modifier.fillMaxSize().onGloballyPositioned { content = it.boundsInWindow() })
                 }
             }
         }

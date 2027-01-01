@@ -74,10 +74,9 @@ class TextEditLayersTest {
     }
 
     @Test
-    fun the_bar_asks_for_a_tap_on_text_and_offers_done() {
+    fun the_bar_asks_for_a_tap_on_text() {
         show { AnnotateBar(vm) }
         compose.onNodeWithText(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getString(TextEditModel.TAP_HINT)).assertIsDisplayed()
-        compose.onNodeWithText("Done").assertIsDisplayed()
     }
 
     @Test

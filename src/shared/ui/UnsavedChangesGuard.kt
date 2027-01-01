@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
  * the behavior is identical across CSV, Excel, Word, PowerPoint, and EPUB.
  */
 @Composable
-fun UnsavedChangesGuard(dirty: Boolean) {
+fun UnsavedChangesGuard(dirty: Boolean, onDiscard: () -> Unit = {}) {
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     var showDiscard by remember { mutableStateOf(false) }
     var pendingBack by remember { mutableStateOf(false) }
@@ -48,6 +48,7 @@ fun UnsavedChangesGuard(dirty: Boolean) {
             confirmButton = {
                 TextButton(onClick = {
                     showDiscard = false
+                    onDiscard()
                     pendingBack = true
                 }) { Text(stringResource(R.string.unsaved_discard)) }
             },

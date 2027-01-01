@@ -25,6 +25,9 @@ class FindState {
         private set
     var isReplaceOpen by mutableStateOf(false)
 
+    /** True while a field of the bar holds the keyboard; the file's bottom rows step aside then. */
+    var typing by mutableStateOf(false)
+
     private var queryValue by mutableStateOf("")
     private var matchCaseValue by mutableStateOf(true)
     private var regexValue by mutableStateOf(false)
@@ -83,6 +86,7 @@ class FindState {
     /** Hides the bar. The fields keep their text for the next time it opens. */
     fun close() {
         isOpen = false
+        typing = false
         message = null
     }
 

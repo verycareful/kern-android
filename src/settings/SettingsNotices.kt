@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 internal fun NoticesDialog(onDismiss: () -> Unit) {
     val colors = KernTheme.colors
     val context = LocalContext.current
+    val resources = LocalResources.current
     val notices = remember {
         runCatching { context.assets.open(Notices.INDEX_PATH).bufferedReader().use { Notices.parse(it.readText()) } }
             .getOrDefault(emptyList())
@@ -51,7 +53,7 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
     val texts = remember { mutableMapOf<String, List<String>>() }
     fun paragraphsFor(id: String): List<String> = texts.getOrPut(id) {
         runCatching { context.assets.open(Notices.textPath(id)).bufferedReader().use { Notices.paragraphs(it.readText()) } }
-            .getOrDefault(listOf(context.getString(R.string.notices_licence_unavailable)))
+            .getOrDefault(listOf(resources.getString(R.string.notices_licence_unavailable)))
     }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {

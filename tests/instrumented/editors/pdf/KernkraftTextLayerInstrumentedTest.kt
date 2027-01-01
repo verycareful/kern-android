@@ -3,6 +3,7 @@ package dev.kern.editors.pdf
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kern.pdfbridge.PdfOp
+import dev.kern.shared.io.FileDocumentTarget
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlinx.coroutines.Dispatchers

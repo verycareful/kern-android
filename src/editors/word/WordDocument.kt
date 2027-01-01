@@ -117,7 +117,25 @@ object WordDocument {
         val controls: List<TableControl> = emptyList(),
         /** A repeating section is filled from a data part of the file, so the rows cannot change. */
         val rowsBound: Boolean = false,
+        /** The widths the file gives its grid columns, 0 for one it gives none. */
+        val gridWidths: List<Int> = emptyList(),
     ) : Block {
+        /**
+         * The width of each grid column of [edit], this table as edited, in the file's own units,
+         * or 0 where the file gives none. An added column is as wide as its neighbour.
+         */
+        fun columnWeights(edit: TableEdit): List<Int> {
+            val count = columnCount(edit)
+            val row = edit.rowSources.indexOfFirst { it != null }
+            // Where the columns cannot change they are the grid's own. Otherwise every cell is one column.
+            if (columnsLocked || row < 0) return List(count) { gridWidths.getOrElse(it) { 0 } }
+            val cells = edit.cellSources[row]
+            return List(count) { column ->
+                val source = cells.getOrNull(column) ?: WordTables.neighbourOf(cells, column)
+                source?.let(gridWidths::getOrNull) ?: 0
+            }
+        }
+
         /** Whether a content control protects the text of a cell of [edit]; an added cell has none. */
         fun isReadOnly(edit: TableEdit, row: Int, col: Int): Boolean {
             val source = edit.rowSources.getOrNull(row) ?: return false

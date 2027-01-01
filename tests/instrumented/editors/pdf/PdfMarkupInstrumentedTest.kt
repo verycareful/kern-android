@@ -9,6 +9,7 @@ import dev.kern.pdfbridge.PdfBox
 import dev.kern.pdfbridge.PdfColour
 import dev.kern.pdfbridge.PdfOp
 import dev.kern.pdfbridge.PdfPoint
+import dev.kern.shared.io.FileDocumentTarget
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlinx.coroutines.Dispatchers

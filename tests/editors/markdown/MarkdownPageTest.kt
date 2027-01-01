@@ -167,4 +167,19 @@ class MarkdownPageTest {
         val content = MarkdownPage.Content("<p>a</p>", hasMath = true, hasCode = false, hasMermaid = false)
         assertEquals(MarkdownPage.show(content), MarkdownPage.prepare(content).script)
     }
+
+    @Test
+    fun a_tap_and_a_selection_of_the_page_are_read() {
+        assertEquals(MarkdownPage.Event.Tap, MarkdownPage.parseEvent("""{"type":"tap"}"""))
+        assertEquals(MarkdownPage.Event.Selection(true), MarkdownPage.parseEvent("""{"type":"selection","selected":true}"""))
+        assertEquals(MarkdownPage.Event.Selection(false), MarkdownPage.parseEvent("""{"type":"selection","selected":false}"""))
+        assertNull(MarkdownPage.parseEvent("""{"type":"selection"}"""))
+    }
+
+    @Test
+    fun the_room_for_the_bars_is_given_to_the_page_as_padding() {
+        val script = MarkdownPage.setInsets(56, 112)
+        assertTrue(script, script.contains("paddingTop='56px'") && script.contains("paddingBottom='112px'"))
+        assertTrue(script, script.contains("scrollPaddingTop='56px'"))
+    }
 }

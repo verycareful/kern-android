@@ -5,7 +5,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class OrganisePagesModelTest {
 
     @Test
@@ -77,6 +82,17 @@ class OrganisePagesModelTest {
     fun rotating_left_is_three_quarter_turns_clockwise() {
         assertEquals(270, PageOrder.ROTATE_LEFT)
         assertEquals(90, PageOrder.ROTATE_RIGHT)
+    }
+
+    @Test
+    fun a_blank_page_goes_after_the_last_selected_page_or_at_the_end() {
+        assertEquals(PdfOp.InsertBlankPages(3, 1), PageOrder.addAfter(setOf(2, 0), 5))
+        assertEquals(PdfOp.InsertBlankPages(5, 1), PageOrder.addAfter(emptySet(), 5))
+        // The engine counts pages from 1.
+        val request = PageOrder.addAfter(emptySet(), 5).toJson()
+        assertEquals("insertBlankPages", request.getString("op"))
+        assertEquals(6, request.getInt("at"))
+        assertEquals(1, request.getInt("count"))
     }
 
     @Test

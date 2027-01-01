@@ -12,15 +12,15 @@ plugins {
 
 android {
     namespace = "dev.kern"
-    compileSdk = 35
+    compileSdk = 36
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "dev.kern"
+        applicationId = "io.github.verycareful.kern"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 53
-        versionName = "0.3.0.0"
+        targetSdk = 36
+        versionCode = 54
+        versionName = "0.3.0.0.233"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         ndk {
@@ -76,7 +76,7 @@ android {
     }
     // List unit dirs explicitly so tests/instrumented (androidTest) is not also
     // compiled as a unit test, which lacks the instrumented + compose-test deps.
-    sourceSets["test"].java.srcDirs("tests/browser", "tests/editors", "tests/i18n", "tests/markdown-bridge", "tests/pdf-bridge", "tests/settings", "tests/shared")
+    sourceSets["test"].java.srcDirs("tests/browser", "tests/editors", "tests/epub-bridge", "tests/i18n", "tests/markdown-bridge", "tests/pdf-bridge", "tests/settings", "tests/slides-bridge", "tests/shared")
     sourceSets["androidTest"].java.srcDirs("tests/instrumented")
     sourceSets["androidTest"].assets.srcDirs("tests/instrumented/assets", "sample-files")
     sourceSets["androidTest"].res.srcDirs("tests/instrumented/res")
@@ -98,6 +98,9 @@ android {
         unitTests {
             // The resource tests resolve every string and plural of the app.
             isIncludeAndroidResources = true
+            // Robolectric holds an Android image and every test's screens in one JVM: Gradle's
+            // default of 512 MB runs out partway through the suite.
+            all { it.maxHeapSize = "3g" }
         }
     }
     packaging {
@@ -130,7 +133,6 @@ dependencies {
     implementation(libs.poi)
     implementation(libs.poi.ooxml)
     implementation(libs.opencsv)
-    implementation(libs.jsoup)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     testImplementation(libs.junit)

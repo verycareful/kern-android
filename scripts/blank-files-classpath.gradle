@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Sricharan Suresh (github.com/verycareful)
+
+// Prints the jars of the Apache POI version the app is built with, for make-blank-files.sh.
+rootProject {
+    tasks.register('printPoiClasspath') {
+        doLast {
+            def catalog = rootProject.extensions.getByType(org.gradle.api.artifacts.VersionCatalogsExtension).named('libs')
+            def poi = catalog.findLibrary('poi-ooxml').get().get()
+            println rootProject.configurations.detachedConfiguration(rootProject.dependencies.create(poi)).files.join(File.pathSeparator)
+        }
+    }
+}

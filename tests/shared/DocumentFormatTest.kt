@@ -1,19 +1,24 @@
 package dev.kern.shared
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Routing logic that the browser and "Open with" handler depend on. */
 class DocumentFormatTest {
 
+    private companion object {
+        /** The type of an .xls file, which some apps also give a .csv file. */
+        const val EXCEL_97 = "application/vnd.ms-excel"
+    }
+
     @Test
     fun fromExtension_maps_known_extensions() {
         assertEquals(DocumentFormat.CSV, DocumentFormat.fromExtension("csv"))
         assertEquals(DocumentFormat.EXCEL, DocumentFormat.fromExtension("xlsx"))
-        assertEquals(DocumentFormat.EXCEL, DocumentFormat.fromExtension("xls"))
         assertEquals(DocumentFormat.WORD, DocumentFormat.fromExtension("docx"))
-        assertEquals(DocumentFormat.WORD, DocumentFormat.fromExtension("doc"))
         assertEquals(DocumentFormat.POWERPOINT, DocumentFormat.fromExtension("pptx"))
         assertEquals(DocumentFormat.PDF, DocumentFormat.fromExtension("pdf"))
         assertEquals(DocumentFormat.EPUB, DocumentFormat.fromExtension("epub"))
@@ -93,6 +98,51 @@ class DocumentFormatTest {
         assertEquals(DocumentFormat.MARKDOWN, DocumentFormat.resolve("application/octet-stream", "notes.markdown"))
         assertNull(DocumentFormat.resolve("application/octet-stream", "archive.zip"))
         assertNull(DocumentFormat.resolve(null, null))
+    }
+
+    @Test
+    fun every_kind_of_presentation_the_engine_opens_is_claimed() {
+        val kinds = mapOf(
+            "pptm" to "application/vnd.ms-powerpoint.presentation.macroEnabled.12",
+            "ppsx" to "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+            "ppsm" to "application/vnd.ms-powerpoint.slideshow.macroEnabled.12",
+            "potx" to "application/vnd.openxmlformats-officedocument.presentationml.template",
+            "potm" to "application/vnd.ms-powerpoint.template.macroEnabled.12",
+            "ppt" to "application/vnd.ms-powerpoint",
+        )
+        for ((extension, mime) in kinds) {
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.resolve(mime, "1234"))
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.resolve(null, "talk.$extension"))
+        }
+        for (extension in listOf("pps", "pot")) {
+            assertEquals(extension, DocumentFormat.POWERPOINT, DocumentFormat.fromExtension(extension))
+        }
+        assertFalse(DocumentFormat.isOldOffice("application/vnd.ms-powerpoint", "talk.ppt"))
+    }
+
+    @Test
+    fun a_csv_labelled_as_excel_opens_as_csv() {
+        assertEquals(DocumentFormat.CSV, DocumentFormat.resolve(EXCEL_97, "table.csv"))
+        assertFalse(DocumentFormat.isOldOffice(EXCEL_97, "table.csv"))
+    }
+
+    @Test
+    fun the_older_office_formats_belong_to_no_editor() {
+        val old = listOf("report.doc" to "application/msword", "sheet.XLS" to EXCEL_97)
+        for ((name, mime) in old) {
+            assertNull(name, DocumentFormat.resolve(mime, name))
+            assertNull(name, DocumentFormat.resolve(null, name))
+            assertNull(mime, DocumentFormat.fromMimeType(mime))
+            assertTrue(name, DocumentFormat.isOldOffice(mime, name))
+            assertTrue(name, DocumentFormat.isOldOffice(null, name))
+            // A content address that carries no name still says the type.
+            assertTrue(mime, DocumentFormat.isOldOffice(mime, "1234"))
+        }
+        assertFalse(DocumentFormat.isOldOffice("application/zip", "archive.zip"))
+        assertFalse(DocumentFormat.isOldOffice(null, null))
+        // Named as old but typed as new: the type is believed, as for any other name.
+        val docx = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        assertFalse(DocumentFormat.isOldOffice(docx, "report.doc"))
     }
 
     @Test

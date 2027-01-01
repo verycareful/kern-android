@@ -12,8 +12,10 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.theme.KernColorScheme
@@ -34,6 +37,7 @@ import dev.kern.shared.ui.FastScrollMath
 import dev.kern.shared.ui.FastScrollTarget
 import dev.kern.shared.ui.OpenLinkDialog
 import java.io.ByteArrayInputStream
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import dev.kern.R
@@ -62,8 +66,9 @@ import androidx.compose.ui.res.stringResource
  * short message, when it is on screen, and when it is next shown if it is hidden. A
  * document that ends the process twice before it is drawn gets a note in its place.
  *
- * [onScroll] is called as the page scrolls, and the end edge carries a fast scroll
- * bar in [hue].
+ * The end edge carries a fast scroll bar in [hue]. [padding] is the room bars lying over
+ * the page take at its top and bottom, which the page leaves clear. [onTap] hears a tap
+ * nothing on the page took, and [onSelection] whether text is selected.
  *
  * Find uses the WebView's own search, which is literal and ignores case: [findQuery]
  * is searched (empty clears it), [findCurrent] is the match to show, and
@@ -77,7 +82,9 @@ fun MarkdownPreview(
     modifier: Modifier = Modifier,
     textScale: Float = 1f,
     hidden: Boolean = false,
-    onScroll: () -> Unit = {},
+    padding: PaddingValues = PaddingValues(0.dp),
+    onTap: () -> Unit = {},
+    onSelection: (Boolean) -> Unit = {},
     findQuery: String = "",
     findCurrent: Int = 0,
     onFindResult: (current: Int, total: Int) -> Unit = { _, _ -> },
@@ -91,7 +98,16 @@ fun MarkdownPreview(
     val currentOnPageProblems by rememberUpdatedState(onPageProblems)
     var pendingLink by remember { mutableStateOf<String?>(null) }
     pendingLink?.let { OpenLinkDialog(it, onDismiss = { pendingLink = null }) }
-    val currentOnScroll by rememberUpdatedState(onScroll)
+    val currentOnTap by rememberUpdatedState(onTap)
+    val currentOnSelection by rememberUpdatedState(onSelection)
+    // CSS pixels of the page are dp, since the page is laid out at the width of the view.
+    val roomTop = padding.calculateTopPadding().value.roundToInt()
+    val roomBottom = padding.calculateBottomPadding().value.roundToInt()
+    // A page that goes away, or is kept behind the editor, has nothing selected.
+    DisposableEffect(hidden) {
+        if (hidden) currentOnSelection(false)
+        onDispose { currentOnSelection(false) }
+    }
     val theme = remember(colors, textScale) { colors.toPreviewTheme(textScale) }
     val imageMissingLabel = stringResource(R.string.md_image_offline)
     val engineMissing = stringResource(R.string.md_preview_engine_missing)
@@ -120,7 +136,7 @@ fun MarkdownPreview(
     if (lost) return
     val background = colors.bg.toArgb()
     val scrollTarget = remember { WebViewScrollTarget() }
-    FastScrollBox(scrollTarget, hue, modifier) {
+    FastScrollBox(scrollTarget, hue, modifier, barPadding = padding) {
         // The WebView draws its scroll indicator from its Context's theme, which is
         // the window theme and follows the system's night mode, not Kern's. It is
         // built on a theme matching Kern's, and rebuilt when that flips.
@@ -130,10 +146,7 @@ fun MarkdownPreview(
                 factory = { context ->
                     PreviewWebView(ContextThemeWrapper(context, indicatorTheme(colors.dark))).apply {
                         scrollTarget.view = this
-                        setOnScrollChangeListener { _, _, scrollY, _, _ ->
-                            scrollTarget.scrollY = scrollY
-                            currentOnScroll()
-                        }
+                        setOnScrollChangeListener { _, _, scrollY, _, _ -> scrollTarget.scrollY = scrollY }
                         this.onFindResult = { current, total -> currentOnFindResult(current, total) }
                         onEvent = { event ->
                             when (event) {
@@ -146,6 +159,9 @@ fun MarkdownPreview(
                                     refind()
                                     currentOnPageProblems(event.problems)
                                 }
+                                // Behind the editor the page is touched by nobody.
+                                is MarkdownPage.Event.Tap -> if (!currentHidden) currentOnTap()
+                                is MarkdownPage.Event.Selection -> if (!currentHidden) currentOnSelection(event.selected)
                             }
                         }
                         onProcessGone = { drawing ->
@@ -161,7 +177,7 @@ fun MarkdownPreview(
                 },
                 update = { view ->
                     view.setBackgroundColor(background)
-                    view.present(prepared, theme, imageMissingLabel)
+                    view.present(prepared, theme, imageMissingLabel, roomTop to roomBottom)
                     view.find(if (hidden) "" else findQuery, findCurrent)
                     view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
                 },
@@ -209,7 +225,16 @@ private class PreviewWebView(context: Context) : WebView(context) {
     private var shown: MarkdownPage.Prepared? = null
     private var shownTheme: MarkdownPage.Theme? = null
     private var shownLabel: String? = null
-    private var wanted: Triple<MarkdownPage.Prepared?, MarkdownPage.Theme, String>? = null
+    private var shownRoom: Pair<Int, Int>? = null
+    private var wanted: Wanted? = null
+
+    /** What the page was last asked to show. */
+    private class Wanted(
+        val prepared: MarkdownPage.Prepared?,
+        val theme: MarkdownPage.Theme,
+        val imageMissingLabel: String,
+        val room: Pair<Int, Int>,
+    )
 
     init {
         // The page's own script posts its events here; no script the Markdown
@@ -237,7 +262,8 @@ private class PreviewWebView(context: Context) : WebView(context) {
     fun onPageReady() {
         ready = true
         evaluateJavascript(MarkdownPage.LISTEN, null)
-        wanted?.let { (prepared, theme, label) -> present(prepared, theme, label) }
+        evaluateJavascript(MarkdownPage.WATCH_TOUCHES, null)
+        wanted?.let { present(it.prepared, it.theme, it.imageMissingLabel, it.room) }
     }
 
     /** Called when the page's process has ended: this view shows nothing more and is to be replaced. */
@@ -248,11 +274,16 @@ private class PreviewWebView(context: Context) : WebView(context) {
 
     /**
      * Shows [prepared] (none yet: the page keeps its body) in [theme], sending the page
-     * only what changed since the last call.
+     * only what changed since the last call. [room] is the room left clear at the top and
+     * bottom of the page.
      */
-    fun present(prepared: MarkdownPage.Prepared?, theme: MarkdownPage.Theme, imageMissingLabel: String) {
-        wanted = Triple(prepared, theme, imageMissingLabel)
+    fun present(prepared: MarkdownPage.Prepared?, theme: MarkdownPage.Theme, imageMissingLabel: String, room: Pair<Int, Int>) {
+        wanted = Wanted(prepared, theme, imageMissingLabel, room)
         if (!ready) return
+        if (room != shownRoom) {
+            shownRoom = room
+            evaluateJavascript(MarkdownPage.setInsets(room.first, room.second), null)
+        }
         if (imageMissingLabel != shownLabel) {
             shownLabel = imageMissingLabel
             evaluateJavascript(MarkdownPage.setStrings(imageMissingLabel), null)

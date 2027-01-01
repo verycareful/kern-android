@@ -12,10 +12,21 @@ import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.ModeComment
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.Backspace
+import androidx.compose.material.icons.outlined.Functions
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.AccountTree
+import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AddPhotoAlternate
 import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.Article
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BorderColor
 import androidx.compose.material.icons.outlined.CallMerge
 import androidx.compose.material.icons.outlined.CallSplit
@@ -24,12 +35,17 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.Crop
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.DataObject
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FindReplace
@@ -39,6 +55,7 @@ import androidx.compose.material.icons.outlined.FormatAlignJustify
 import androidx.compose.material.icons.outlined.FormatAlignLeft
 import androidx.compose.material.icons.outlined.FormatAlignRight
 import androidx.compose.material.icons.outlined.FormatBold
+import androidx.compose.material.icons.outlined.FormatColorFill
 import androidx.compose.material.icons.outlined.FormatColorText
 import androidx.compose.material.icons.outlined.FormatItalic
 import androidx.compose.material.icons.outlined.FormatListNumbered
@@ -50,7 +67,10 @@ import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.HorizontalRule
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.LineWeight
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MoreVert
@@ -73,7 +93,6 @@ import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.VerticalAlignBottom
 import androidx.compose.material.icons.outlined.VerticalAlignCenter
 import androidx.compose.material.icons.outlined.VerticalAlignTop
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.outlined.ZoomIn
@@ -101,6 +120,9 @@ object KernIcons {
     val Plus = Icons.Outlined.Add
     val Shield = Icons.Outlined.Shield
     val Lock = Icons.Outlined.Lock
+    val LockOpen = Icons.Outlined.LockOpen
+    val Export = Icons.Outlined.PictureAsPdf
+    val Print = Icons.Outlined.Print
     val Sun = Icons.Outlined.LightMode
     val Moon = Icons.Outlined.DarkMode
     val Chevron = Icons.AutoMirrored.Outlined.KeyboardArrowRight
@@ -136,9 +158,27 @@ object KernIcons {
     val Image = Icons.Outlined.Image
     val Table = Icons.Outlined.TableChart
     val Slides = Icons.Outlined.Slideshow
+    val Fill = Icons.Outlined.FormatColorFill
+    val LineStyle = Icons.Outlined.LineWeight
+    val Effects = Icons.Outlined.AutoAwesome
+    val Arrange = Icons.Outlined.Layers
+    val AltText = Icons.Outlined.AccessibilityNew
+    val Crop = Icons.Outlined.Crop
+    val Insert = Icons.Outlined.AddPhotoAlternate
+    val Layout = Icons.Outlined.Dashboard
+    val Copy = Icons.Outlined.ContentCopy
+    val Paste = Icons.Outlined.ContentPaste
+    val TextBox = Icons.Outlined.TextFields
+    val Play = Icons.Outlined.PlayArrow
     val Pen = Icons.Outlined.Edit
     val Highlight = Icons.Outlined.BorderColor
     val Note = Icons.Outlined.StickyNote2
+    val Comment = Icons.Outlined.ModeComment
+    val Eraser = Icons.Outlined.Backspace
+    val Equation = Icons.Outlined.Functions
+    val Chart = Icons.Outlined.BarChart
+    val SmartArt = Icons.Outlined.AccountTree
+    val Rename = Icons.Outlined.Edit
     val Merge = Icons.Outlined.CallMerge
     val Split = Icons.Outlined.CallSplit
     val Close = Icons.Outlined.Close

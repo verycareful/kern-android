@@ -24,7 +24,7 @@ val KernLightBorder = Color(0xFFE3E5E9)     // standard borders
 val KernLightBorderSoft = Color(0xFFEDEEF1) // hairline dividers, card borders
 val KernLightText = Color(0xFF17181C)       // primary text
 val KernLightTextMid = Color(0xFF5F636B)    // secondary text / metadata
-val KernLightTextDim = Color(0xFF9CA0A8)    // tertiary / disabled / section labels
+val KernLightTextDim = Color(0xFF6A6E76)    // tertiary / disabled / section labels
 val KernLightScrim = Color(0x6B14161C)      // rgba(20,22,28,0.42) sheet backdrop
 
 // ---- Neutrals: Dark theme ---------------------------------------------------
@@ -36,7 +36,7 @@ val KernDarkBorder = Color(0xFF2A2A2D)      // standard borders
 val KernDarkBorderSoft = Color(0xFF1D1D1F)  // hairline dividers, card borders
 val KernDarkText = Color(0xFFEDEDF0)        // primary text
 val KernDarkTextMid = Color(0xFFA1A1A8)     // secondary text / metadata
-val KernDarkTextDim = Color(0xFF67676E)     // tertiary / disabled / section labels
+val KernDarkTextDim = Color(0xFF86868E)     // tertiary / disabled / section labels
 val KernDarkScrim = Color(0xB3000000)       // rgba(0,0,0,0.7) sheet backdrop
 
 // ---- Shared accents on solid fills + destructive ----------------------------

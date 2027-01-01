@@ -1,5 +1,9 @@
 package dev.kern.editors.pdf
 
+import dev.kern.shared.spell.Misspelt
+import dev.kern.shared.spell.SpellSession
+import dev.kern.shared.spell.Spelling
+import dev.kern.shared.spell.replaced
 import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
@@ -31,6 +35,7 @@ import dev.kern.pdfbridge.PdfTextBlock
 import dev.kern.shared.find.FindMessage
 import dev.kern.shared.find.FindState
 import dev.kern.shared.find.FindTarget
+import dev.kern.shared.io.ContentDocumentTarget
 import dev.kern.shared.io.DocumentIo
 import dev.kern.shared.place.PlaceKeeper
 import dev.kern.shared.ui.ExternalLinks
@@ -408,6 +413,12 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
 
     fun changeTextDraft(text: String) { textDraft = text }
 
+    /** Spelling of the text being typed on a page and of notes; each field checks its own. */
+    val spell = SpellSession(Spelling.of(app), viewModelScope) { null }
+
+    /** Puts [with] where the marked word stands in the page text being typed. */
+    fun replaceWord(word: Misspelt, with: String) = changeTextDraft(replaced(textDraft, word, with))
+
     /**
      * New text being typed on [page] in a box whose top left corner is [at] and which is [width] wide, as
      * fractions of the page. [fonts] are the page's fonts as the engine read them; [font] is the one the text
@@ -582,10 +593,14 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
      * annotation there, if there is one; otherwise drops the selection and follows a link there, if
      * there is one. [slop] is how far, in page widths, a touch may miss a thin annotation.
      * A link out of the document is only offered, never opened, until the user confirms.
+     * [onNothing] runs for a tap that found nothing and had nothing chosen to put down.
      */
-    fun tapPage(page: Int, point: PagePoint, pageAspect: Float, slop: Float) {
+    fun tapPage(page: Int, point: PagePoint, pageAspect: Float, slop: Float, onNothing: () -> Unit = {}) {
         val layer = textLayer
-        if (layer == null) return
+        if (layer == null) {
+            onNothing()
+            return
+        }
         val revision = textRevision
         viewModelScope.launch {
             val touched = AnnotationSelectionModel.hit(annotationsOf(page), point, pageAspect, slop)
@@ -593,6 +608,7 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
                 select(SelectedAnnotation(page, touched))
                 return@launch
             }
+            val wasChosen = selectedAnnotation != null
             deselect()
             val links = linkCache[page] ?: try {
                 layer.links(page)
@@ -604,7 +620,8 @@ class PdfEditorViewModel(app: Application) : AndroidViewModel(app), FindTarget {
             when (val link = links.at(point)) {
                 is PdfLink.External -> if (ExternalLinks.isOpenable(link.uri)) pendingLink = link.uri
                 is PdfLink.GoTo -> if (link.page in 0 until pageCount) linkTargetPage = link.page
-                null -> Unit
+                // A tap that put a chosen mark down was for the mark.
+                null -> if (!wasChosen) onNothing()
             }
         }
     }

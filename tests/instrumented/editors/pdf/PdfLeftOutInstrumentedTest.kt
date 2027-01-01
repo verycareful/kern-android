@@ -8,6 +8,7 @@ import dev.kern.i18n.UiText
 import dev.kern.i18n.uiText
 import dev.kern.pdfbridge.PdfLeftOut
 import dev.kern.pdfbridge.PdfLeftOutKind
+import dev.kern.shared.io.FileDocumentTarget
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.After
