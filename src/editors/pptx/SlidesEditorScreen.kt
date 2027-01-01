@@ -49,6 +49,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -220,7 +221,13 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, vm) {
         // A stopped app can be ended without a word, so unsaved changes are written as it goes.
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) vm.keepNow() }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                vm.show.endTyping()
+                vm.endControlTyping()
+                vm.keepNow()
+            }
+        }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
@@ -229,8 +236,8 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     LaunchedEffect(finder.find.isOpen) { finder.read() }
     LaunchedEffect(finder.find.isOpen, finder.find.revision, finder.currentMatch) { vm.revealMatch() }
 
-    BackHandler(enabled = vm.editor != null || vm.objects.selected.isNotEmpty()) {
-        if (vm.editor != null) {
+    BackHandler(enabled = vm.editor != null || vm.controlTyping != null || vm.objects.selected.isNotEmpty()) {
+        if (vm.editor != null || vm.controlTyping != null) {
             vm.endEditing()
             input?.hideKeyboard()
         } else {
@@ -242,7 +249,7 @@ fun SlidesEditorScreen(filePath: String?, vm: SlidesEditorViewModel = viewModel(
     EditorChrome(
         title = vm.fileName.ifBlank { stringResource(R.string.ppt_default_title) },
         file = vm.fileUri,
-        dirty = vm.dirty,
+        dirty = vm.dirty || vm.controlTyping?.changed == true,
         loading = vm.loading,
         error = vm.error,
         hue = hue,
@@ -878,6 +885,11 @@ private fun SlideSurface(
 
             SpokenSlide(vm, placing, spoken)
 
+            vm.controlTyping?.takeIf { it.slide == vm.slideId }?.let { typing ->
+                // One field for each typing, so a field that goes never ends the typing that follows it.
+                key(typing) { ControlField(typing, placing) { if (vm.controlTyping === typing) vm.endEditing() } }
+            }
+
             BlinkingCaret(vm, placing)
             SelectionMenu(vm, placing, canvasInRoot)
         }
@@ -901,6 +913,7 @@ private fun SpokenSlide(vm: SlidesEditorViewModel, placing: Placing, spoken: Lis
             val from = placing.toScreen(layer.rect.x, layer.rect.y)
             val width = with(density) { (layer.rect.width * placing.scale).toDp() }
             val height = with(density) { (layer.rect.height * placing.scale).toDp() }
+            val control = layer.kind == CONTROL_KIND
             val selectable = layer.origin == LayerOrigin.SLIDE && !vm.readOnly
             Box(
                 Modifier
@@ -909,7 +922,12 @@ private fun SpokenSlide(vm: SlidesEditorViewModel, placing: Placing, spoken: Lis
                     .semantics {
                         contentDescription = heard.words
                         traversalIndex = order.toFloat()
-                        if (selectable) {
+                        if (selectable && control) {
+                            onClick(select) {
+                                vm.typeInControl(layer.shape)
+                                true
+                            }
+                        } else if (selectable) {
                             selected = layer.shape in vm.objects.selected
                             onClick(select) {
                                 vm.objects.select(listOf(layer.shape))

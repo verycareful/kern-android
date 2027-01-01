@@ -425,4 +425,14 @@ class SlidesMacroTest {
         assertTrue(deck.macroStopped)
         assertEquals(listOf<MacroAnswer?>(null), answers.toList())
     }
+
+    @Test
+    fun a_controls_private_handler_is_asked_for_though_the_list_leaves_it_out() {
+        val vm = opened()
+        vm.macros.ask("Module1.CommandButton1_Click")
+        assertEquals("Module1.CommandButton1_Click", vm.macros.pending?.name)
+        vm.macros.cancel()
+        vm.macros.ask("Slide9.CommandButton1_Click")
+        assertNull(vm.macros.pending)
+    }
 }

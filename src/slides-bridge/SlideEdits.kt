@@ -272,6 +272,9 @@ sealed interface ObjectOp {
     /** A connector whose ends stay on the sites named, so it follows the two objects when they move. */
     data class InsertJoined(val preset: String, val from: Joint, val to: Joint) : ObjectOp
 
+    /** Puts [text] into the text box control [shape]. */
+    data class SetControl(val shape: Int, val text: String) : ObjectOp
+
     /** Moves the ends of the connector [shape]; a null end stays as it is. */
     data class SetConnectorEnds(val shape: Int, val from: ConnectorEnd?, val to: ConnectorEnd?) : ObjectOp
 

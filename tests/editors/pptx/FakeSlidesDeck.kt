@@ -33,6 +33,10 @@ import dev.kern.slidesbridge.Backend
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.SlideControl
+import dev.kern.slidesbridge.ControlKind
+import dev.kern.slidesbridge.ControlFont
+import dev.kern.slidesbridge.ControlAlign
 import dev.kern.slidesbridge.Composed
 import dev.kern.slidesbridge.DeckOpened
 import dev.kern.slidesbridge.Guide
@@ -213,7 +217,10 @@ internal class FakeSlidesDeck(
         val others = extrasOn(slide).map { (shape, what) ->
             LayerInfo(100L + shape, LayerOrigin.SLIDE, shape, revision, what.second, what.second, 0f, false, false, what.first, what.first, "")
         }
-        return SlideLayers(background, listOf(text) + others, emptyList(), emptyList(), notes[slide].orEmpty())
+        val held = controls.map {
+            LayerInfo(200L + it.shape, LayerOrigin.SLIDE, it.shape, revision, it.box, it.box, 0f, false, false, "control", it.name, "")
+        }
+        return SlideLayers(background, listOf(text) + others + held, emptyList(), emptyList(), notes[slide].orEmpty(), controls)
     }
 
     override fun render(slide: Int, layer: Long, revision: Long, scale: Double, area: Box?, job: Long, buffer: ByteBuffer): Picture {
@@ -640,6 +647,9 @@ internal class FakeSlidesDeck(
             is ObjectOp.Move -> emptyList<Int>().also { op.shapes.forEach { s -> move(s) { it.copy(x = it.x + op.dx, y = it.y + op.dy) } } }
             is ObjectOp.Resize -> emptyList<Int>().also { move(op.shape) { op.to } }
             is ObjectOp.Delete -> emptyList<Int>().also { op.shapes.forEach(others::remove) }
+            is ObjectOp.SetControl -> emptyList<Int>().also {
+                controls = controls.map { if (it.shape == op.shape) it.copy(text = op.text) else it }
+            }
             else -> emptyList()
         }
     }
@@ -698,6 +708,9 @@ internal class FakeSlidesDeck(
 
     override fun layouts() = listOf(Layout("title", "Title Slide", "title"), Layout("obj", "Title and Content", "obj"))
 
+    /** The slide's controls, each drawn as a layer of its own on every slide. */
+    var controls = emptyList<SlideControl>()
+
     var deckMacros = DeckMacros(emptyList(), emptyList(), emptyList(), null)
 
     /** Every run asked for: the name, the shape given to it and the slide on screen. */
@@ -729,3 +742,19 @@ internal class FakeSlidesDeck(
         closed = true
     }
 }
+
+/** A control named [name], [text] in it where it is a text box and on it otherwise. */
+internal fun control(
+    shape: Int,
+    kind: ControlKind,
+    name: String,
+    box: Box,
+    text: String = "",
+    multiLine: Boolean = false,
+) = SlideControl(
+    shape, name, kind,
+    caption = if (kind == ControlKind.TEXT_BOX) "" else text,
+    text = if (kind == ControlKind.TEXT_BOX) text else "",
+    foreColour = 0xFF000000.toInt(), backColour = 0xFFFFFFFF.toInt(), opaque = true, wraps = true, multiLine = multiLine,
+    box = box, rotation = 0f, align = ControlAlign.LEFT, font = ControlFont("Arial", 14f, false, false, false),
+)

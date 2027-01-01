@@ -52,11 +52,18 @@ data class DeckMacros(
 ) {
     val present: Boolean get() = modules.isNotEmpty() || problem != null
 
+    /** Whether [name] is `Module.Control_Click` of a module here: a control's handler, which [macros] leaves out. */
+    fun isClickHandler(name: String): Boolean =
+        name.endsWith(CLICK_HANDLER, ignoreCase = true) &&
+            modules.any { it.name.equals(name.substringBefore('.', ""), ignoreCase = true) }
+
     /** The macro [name] means: `Module.Name` or `Name`, matched without regard to case. */
     fun named(name: String): Macro? =
         macros.firstOrNull { it.name.equals(name, ignoreCase = true) }
             ?: macros.firstOrNull { it.name.substringAfter('.').equals(name, ignoreCase = true) }
 }
+
+private const val CLICK_HANDLER = "_Click"
 
 /** The shape whose press starts a macro. */
 data class MacroShape(val slide: Int, val shape: Int)

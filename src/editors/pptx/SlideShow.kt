@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.kern.slidesbridge.Box
+import dev.kern.slidesbridge.ControlKind
 import dev.kern.slidesbridge.CustomShow
 import dev.kern.slidesbridge.FiredAt
 import dev.kern.slidesbridge.LayerInfo
@@ -19,6 +20,7 @@ import dev.kern.slidesbridge.ShowFrame
 import dev.kern.slidesbridge.ShowMove
 import dev.kern.slidesbridge.ShowOp
 import dev.kern.slidesbridge.ShowStanding
+import dev.kern.slidesbridge.SlideControl
 import dev.kern.slidesbridge.SlideLayers
 import dev.kern.slidesbridge.SlidesDeck
 import dev.kern.slidesbridge.SlidesException
@@ -88,6 +90,16 @@ class SlideShow(
 
     /** Whether something else holds the show where it stands, such as a macro: it then does not move on. */
     var held: () -> Boolean = { false }
+
+    /** The text box control being typed into, over the slide. */
+    var typing by mutableStateOf<ControlTyping?>(null)
+        private set
+
+    /** Keeps what was typed into a control of the deck. */
+    var typed: ((ControlTyping) -> Unit)? = null
+
+    /** Whether the deck can be changed, so a text box of it can be typed into. */
+    var typable: () -> Boolean = { false }
 
     /** Whether the shown moment is still moving, so the screen keeps asking for frames. */
     var animating by mutableStateOf(false)
@@ -182,6 +194,7 @@ class SlideShow(
 
     /** Picks up [next], or puts it down when it is the one in hand. */
     fun choose(next: ShowTool) {
+        endTyping()
         tool = if (tool == next) ShowTool.NONE else next
         laser = null
     }
@@ -223,6 +236,7 @@ class SlideShow(
     fun blank(white: Boolean) = send(ShowOp.Blank(white))
 
     fun stop() {
+        endTyping()
         if (rehearsing) {
             clock(standing?.slide)
             askKeepTimings = true
@@ -231,9 +245,39 @@ class SlideShow(
         if (strokes.isEmpty()) send(ShowOp.Stop) else askKeepInk = true
     }
 
-    /** A press at [x], [y] in slide points: the engine follows a link or starts a trigger there, else moves on. */
+    /** Ends typing into a control, keeping what was typed. */
+    fun endTyping() {
+        val ended = typing ?: return
+        typing = null
+        typed?.invoke(ended)
+    }
+
+    /** The control a press on [layer] reaches, where it shows at this moment. */
+    private fun controlOn(layer: LayerInfo): SlideControl? {
+        val shown = scene ?: return null
+        if (layer.origin != LayerOrigin.SLIDE || layer.kind != CONTROL_KIND) return null
+        if (ended || standing?.blank != null) return null
+        val pieces = shown.frame.layers[layer.id]
+        if (pieces != null && pieces.none { it.visible && it.opacity > 0f }) return null
+        return shown.content.controls.firstOrNull { it.shape == layer.shape }
+    }
+
+    /**
+     * A press at [x], [y] in slide points: a text box control is typed into; else the engine follows a link or starts
+     * a trigger there, or moves on.
+     */
     fun press(x: Float, y: Float) {
         val layer = scene?.content?.layers?.lastOrNull { it.origin != LayerOrigin.BACKGROUND && it.holds(x, y) }
+        val wasTyping = typing != null
+        endTyping()
+        val control = layer?.let(::controlOn)
+        val slide = scene?.slide
+        if (control?.kind == ControlKind.TEXT_BOX && slide != null && typable()) {
+            if (!held()) typing = ControlTyping(slide, control)
+            return
+        }
+        // A press beside the box being typed into only closes it, unless it is on a button or a label.
+        if (wasTyping && control == null) return
         if (ended && (strokes.isNotEmpty() || rehearsing)) return stop()
         send(
             when {
@@ -280,6 +324,7 @@ class SlideShow(
     }
 
     private fun send(op: ShowOp) {
+        endTyping()
         if (op !is ShowOp.Stop && op !is ShowOp.Start && held()) return
         scope.launch {
             lock.withLock {
@@ -581,6 +626,7 @@ class SlideShow(
     fun release() = media.stop()
 
     private fun close() {
+        typing = null
         media.stop()
         standing = null
         scene = null

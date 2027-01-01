@@ -99,7 +99,7 @@ class SlideMacros(
         if (busy) return
         val deck = found ?: return
         val macro = deck.named(name)
-        if (macro == null && deck.problem == null) {
+        if (macro == null && deck.problem == null && !deck.isClickHandler(name)) {
             failure = uiText(R.string.slides_macro_missing, name)
             return
         }

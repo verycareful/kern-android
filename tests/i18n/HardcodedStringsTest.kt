@@ -236,6 +236,7 @@ class HardcodedStringsTest {
             "src/editors/text/TextEditorScreen.kt|DEPRECATION" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|SetJavaScriptEnabled" to "lint suppression name",
             "src/editors/markdown/MarkdownPreview.kt|ViewConstructor" to "lint suppression name",
+            "src/slides-bridge/SlideMacros.kt|_Click" to "the end of a VBA click handler's name",
             "src/editors/markdown/MarkdownPreview.kt|RenderProcessGone" to "name of a failure, as the engine's own reasons are names",
             "src/editors/text/SourceTextBox.kt|ViewConstructor" to "lint suppression name",
             "src/editors/text/SourceTextBox.kt|ClickableViewAccessibility" to "lint suppression name",

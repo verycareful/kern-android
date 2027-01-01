@@ -41,6 +41,7 @@ import dev.kern.slidesbridge.Backend
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.Caret
 import dev.kern.slidesbridge.Changes
+import dev.kern.slidesbridge.ControlKind
 import dev.kern.slidesbridge.CustomShowOp
 import dev.kern.slidesbridge.DeckMacros
 import dev.kern.slidesbridge.DeckOpened
@@ -313,6 +314,7 @@ class SlidesEditorViewModel(
         val open = deck ?: return
         val copy = session ?: return
         if (exporting || macros.running != null) return
+        endControlTyping()
         if (!perform { finishComposing() } && editor != null) return
         val job = nextJob++
         exportJob = job
@@ -348,6 +350,7 @@ class SlidesEditorViewModel(
         val open = deck ?: return null
         val copy = session ?: return null
         if (macros.running != null) return null
+        endControlTyping()
         perform { finishComposing() }
         val job = nextJob++
         return PrintCopy(copy.folder, job) { open.exportPdf(it.path, options, job) }
@@ -377,6 +380,10 @@ class SlidesEditorViewModel(
     }
 
     override var editor by mutableStateOf<SlideTextEditor?>(null)
+        private set
+
+    /** The text box control being typed into, over the slide. */
+    var controlTyping by mutableStateOf<ControlTyping?>(null)
         private set
     var overlay by mutableStateOf(TextOverlay())
         private set
@@ -572,6 +579,10 @@ class SlidesEditorViewModel(
     }).also { macros ->
         show.macroAsked = macros::ask
         show.held = { macros.busy }
+        show.typable = { !readOnly }
+        show.typed = { typing ->
+            putControlText(typing)?.let { show.redraw((it.redrawn + it.layers.map { layer -> layer.slide }).toSet()) }
+        }
     }
 
     /** Starts the show at the slide [from], or at the first, or plays the custom show [custom]. */
@@ -1084,6 +1095,8 @@ class SlidesEditorViewModel(
     private fun change(edits: List<SlideEdit>, name: String?, refused: (SlidesException) -> Unit): Changes? {
         val open = deck ?: return null
         if (readOnly) return null
+        // What is typed into a control goes in first, as its own step.
+        endControlTyping()
         val changes = try {
             editor?.finishComposing()
             open.edit(edits, name)
@@ -1167,6 +1180,7 @@ class SlidesEditorViewModel(
     /** The user left and gave the changes up. */
     fun discardChanges() {
         discarded = true
+        controlTyping = null
         keeping?.cancel()
         uri?.let(recovery::drop)
     }
@@ -1182,10 +1196,17 @@ class SlidesEditorViewModel(
         val open = deck ?: return false
         val slide = slideId ?: return false
         if (readOnly) return false
+        endControlTyping()
         val layer = content?.layers?.lastOrNull { it.origin == LayerOrigin.SLIDE && it.near(x, y, TOUCH_SLACK) }
         if (layer == null) {
             endEditing()
             if (!objects.picking) objects.clear()
+            return false
+        }
+        if (layer.kind == CONTROL_KIND) {
+            // A control is not an object to select: only a text box answers a tap, by being typed into.
+            endEditing()
+            if (!objects.picking) typeInControl(layer.shape)
             return false
         }
         if (objects.picking || layer.kind !in TYPING_KINDS) {
@@ -1215,6 +1236,28 @@ class SlidesEditorViewModel(
     private fun typeInto(target: Target) {
         val open = deck ?: return
         type(open, Hit(target, Position(0, 0), false))
+    }
+
+    /** Types into the text box control [shape] of the shown slide; nothing for any other control. */
+    fun typeInControl(shape: Int) {
+        if (readOnly) return
+        endEditing()
+        val control = content?.controls?.firstOrNull { it.shape == shape && it.kind == ControlKind.TEXT_BOX } ?: return
+        val slide = slideId ?: return
+        objects.clear()
+        controlTyping = ControlTyping(slide, control)
+    }
+
+    /** Ends typing into a control, putting what was typed into the deck as one step of undo. */
+    fun endControlTyping() {
+        val typing = controlTyping ?: return
+        controlTyping = null
+        putControlText(typing)
+    }
+
+    private fun putControlText(typing: ControlTyping): Changes? {
+        if (!typing.changed) return null
+        return change(listOf(SlideEdit.Objects(typing.slide, ObjectOp.SetControl(typing.control.shape, typing.stored))))
     }
 
     /** A new text box in the middle of the slide, ready to type into. */
@@ -1499,6 +1542,7 @@ class SlidesEditorViewModel(
     }
 
     fun endEditing() {
+        endControlTyping()
         val typing = editor ?: return
         try {
             typing.finishComposing()
@@ -1760,6 +1804,7 @@ class SlidesEditorViewModel(
     fun redo() = history { redo() }
 
     private fun history(step: SlidesDeck.() -> Changes) {
+        endControlTyping()
         models.forget()
         val open = deck ?: return
         try {
@@ -1978,6 +2023,7 @@ class SlidesEditorViewModel(
             onResult(false, uiText(R.string.slides_old_kept))
             return
         }
+        endControlTyping()
         if (!perform { finishComposing() } && editor != null) {
             onResult(false, message)
             return

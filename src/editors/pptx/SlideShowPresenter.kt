@@ -18,6 +18,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -168,18 +169,20 @@ internal fun PresenterView(vm: SlidesEditorViewModel, display: Display?, width: 
             TextButton(onClick = { show.stop() }) { Text(stringResource(R.string.slides_show_end)) }
         }
 
-        ShowSurface(
-            show,
-            width,
-            height,
-            Modifier
-                .fillMaxWidth()
-                .aspectRatio(width / height)
-                // With no second screen, this picture is the one the slide is painted for.
-                .showSize(display == null, show, width, height)
-                .showPointer(show, width, height)
-                .spokenShow(show, vm.slides.map { it.id }),
-        )
+        Box(Modifier.fillMaxWidth().aspectRatio(width / height)) {
+            ShowSurface(
+                show,
+                width,
+                height,
+                Modifier
+                    .fillMaxSize()
+                    // With no second screen, this picture is the one the slide is painted for.
+                    .showSize(display == null, show, width, height)
+                    .showPointer(show, width, height)
+                    .spokenShow(show, vm.slides.map { it.id }),
+            )
+            ShowTyping(show, width, height)
+        }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = show::previous) { Text(stringResource(R.string.ppt_prev_slide)) }

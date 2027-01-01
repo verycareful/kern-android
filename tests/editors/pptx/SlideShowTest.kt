@@ -3,6 +3,8 @@
 
 package dev.kern.editors.pptx
 
+import org.junit.Assert.assertNotNull
+import dev.kern.slidesbridge.ControlKind
 import dev.kern.slidesbridge.Box
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.ModelAnimation
@@ -344,5 +346,47 @@ class SlideShowTest {
         vm.addCaption(7, android.net.Uri.fromFile(file))
         waitFor { deck.captionsAdded.isNotEmpty() }
         assertEquals(listOf(Triple(7, track, "talk.en")), deck.captionsAdded.toList())
+    }
+
+    @Test
+    fun a_press_on_a_text_box_types_into_it_and_only_a_button_takes_a_press_while_typing() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        val name = Box(100f, 300f, 200f, 40f)
+        val greet = Box(100f, 400f, 120f, 60f)
+        deck.controls = listOf(
+            control(21, ControlKind.TEXT_BOX, "TextBox1", name),
+            control(22, ControlKind.COMMAND_BUTTON, "CommandButton1", greet, "Greet me"),
+        )
+        val kept = mutableListOf<String>()
+        show.typable = { true }
+        show.typed = { kept += it.stored }
+        show.start(slide)
+        val asked = { deck.showing.asked.drop(1) }
+
+        show.press(150f, 320f)
+        assertNotNull(show.typing)
+        show.typing!!.text = "Sam"
+        show.press(800f, 100f)
+        assertNull(show.typing)
+        assertEquals(listOf("Sam"), kept)
+        assertEquals(emptyList<ShowOp>(), asked())
+
+        show.press(150f, 320f)
+        show.typing!!.text = "Ann"
+        show.press(150f, 420f)
+        assertEquals(listOf("Sam", "Ann"), kept)
+        assertEquals(listOf<ShowOp>(ShowOp.Click(LayerOrigin.SLIDE, 22, 150f, 420f)), asked())
+    }
+
+    @Test
+    fun a_text_box_of_a_deck_that_cannot_be_changed_takes_a_press_as_any_shape_does() {
+        val (show, deck) = open()
+        val slide = deck.opened.slides.first().id
+        deck.controls = listOf(control(21, ControlKind.TEXT_BOX, "TextBox1", Box(100f, 300f, 200f, 40f)))
+        show.start(slide)
+        show.press(150f, 320f)
+        assertNull(show.typing)
+        assertEquals(ShowOp.Click(LayerOrigin.SLIDE, 21, 150f, 320f), deck.showing.asked.last())
     }
 }

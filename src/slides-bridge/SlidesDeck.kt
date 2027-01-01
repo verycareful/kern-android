@@ -83,6 +83,37 @@ data class SlideLayers(
     val problems: List<Problem>,
     /** The slide's notes, a line for each paragraph. */
     val notes: String = "",
+    /** The slide's labels, command buttons and text boxes, as they are stored. */
+    val controls: List<SlideControl> = emptyList(),
+)
+
+enum class ControlKind(val wire: String) { LABEL("label"), COMMAND_BUTTON("commandButton"), TEXT_BOX("textBox") }
+
+enum class ControlAlign(val wire: String) { LEFT("left"), RIGHT("right"), CENTRE("centre") }
+
+/** A control's font; [size] in points. */
+data class ControlFont(val name: String, val size: Float, val bold: Boolean, val italic: Boolean, val underline: Boolean)
+
+/**
+ * A label, command button or text box of a slide. The engine draws it; [text] is what a text box holds and [caption]
+ * what the others say. The colours are ARGB, and [backColour] is painted only where [opaque].
+ */
+data class SlideControl(
+    val shape: Int,
+    val name: String,
+    val kind: ControlKind,
+    val caption: String,
+    val text: String,
+    val foreColour: Int,
+    val backColour: Int,
+    val opaque: Boolean,
+    val wraps: Boolean,
+    val multiLine: Boolean,
+    /** In slide points, turned by [rotation] degrees about its middle. */
+    val box: Box,
+    val rotation: Float,
+    val align: ControlAlign,
+    val font: ControlFont,
 )
 
 /** An object of a slide, hidden ones and those inside groups included. */

@@ -224,7 +224,8 @@ class SlideObjects internal constructor(private val host: ObjectHost) {
         val open = host.openDeck ?: return
         val slide = host.shownSlide ?: return
         val over = host.shownLayers.lastOrNull {
-            it.origin == LayerOrigin.SLIDE && it.shape != line.shape && it.kind != "connector" && it.kind != "group" && it.near(x, y, reach)
+            it.origin == LayerOrigin.SLIDE && it.shape != line.shape && it.kind != "connector" && it.kind != "group" &&
+                it.kind != CONTROL_KIND && it.near(x, y, reach)
         }
         val sites = try {
             over?.let { sites(open, slide, it) }.orEmpty()

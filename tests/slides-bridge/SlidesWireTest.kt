@@ -210,4 +210,26 @@ class SlidesWireTest {
         val none = SlidesWire.style(JSONObject("""{"bold":"off","italic":"off","underline":"off","size":null,"highlight":"none"}"""))
         assertEquals(TextHighlight.None, none.highlight)
     }
+
+    @Test
+    fun a_slides_controls_are_read_with_windows_colours() {
+        val slide = SlidesWire.layers(
+            JSONObject(
+                """{"background":null,"layers":[],"replacedFonts":[],"problems":[],"controls":[{"shape":5,"name":"TextBox1",
+                   "kind":"textBox","caption":"","text":"a\r\nb","foreColour":2147483656,"backColour":255,"opaque":true,
+                   "wraps":true,"multiLine":true,"bounds":{"x":40,"y":120,"width":200,"height":40,"rotation":0,
+                   "flipHorizontal":false,"flipVertical":false},"align":"centre",
+                   "font":{"name":"Arial","size":14,"bold":true,"italic":false,"underline":false}}]}""",
+            ),
+        )
+        val box = slide.controls.single()
+        assertEquals(ControlKind.TEXT_BOX, box.kind)
+        assertEquals("a\r\nb", box.text)
+        // The window text colour is black, and 0x0000FF is stored blue, green, red: red.
+        assertEquals(0xFF000000.toInt(), box.foreColour)
+        assertEquals(0xFFFF0000.toInt(), box.backColour)
+        assertEquals(Box(40f, 120f, 200f, 40f), box.box)
+        assertEquals(ControlAlign.CENTRE, box.align)
+        assertEquals(ControlFont("Arial", 14f, bold = true, italic = false, underline = false), box.font)
+    }
 }

@@ -4,6 +4,7 @@
 package dev.kern.editors.pptx
 
 import dev.kern.slidesbridge.Box
+import dev.kern.slidesbridge.ControlKind
 import dev.kern.slidesbridge.LayerInfo
 import dev.kern.slidesbridge.LayerOrigin
 import dev.kern.slidesbridge.ObjectEntry
@@ -66,4 +67,15 @@ class SlidesReadingTest {
         )
         assertEquals(listOf("Company logo", "Body text"), heard)
     }
+
+    @Test
+    fun a_control_is_read_by_what_it_holds_or_says() {
+        val layers = listOf(layer(21, "TextBox1").copy(kind = "control"), layer(22, "CommandButton1").copy(kind = "control"))
+        val controls = listOf(
+            control(21, ControlKind.TEXT_BOX, "TextBox1", Box(0f, 0f, 10f, 10f), "Sam"),
+            control(22, ControlKind.COMMAND_BUTTON, "CommandButton1", Box(0f, 0f, 10f, 10f), "Greet me"),
+        )
+        assertEquals(listOf("Sam", "Greet me"), spokenObjects(layers, emptyList(), controls) { emptyList() }.map { it.words })
+    }
 }
+

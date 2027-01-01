@@ -17,6 +17,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -75,7 +76,9 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
     HideSystemBars()
     BackHandler { show.stop() }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    // The keys come back to the show when a text box of it is closed.
+    val typing = show.typing != null
+    LaunchedEffect(typing) { if (!typing) focus.requestFocus() }
     var typed by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(show.animating) {
@@ -84,7 +87,7 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
             show.tick()
         }
     }
-    val held = show.held()
+    val held = show.held() || typing
     LaunchedEffect(show.advanceAt, show.standing, held) {
         if (held) return@LaunchedEffect
         val at = show.advanceAt ?: return@LaunchedEffect
@@ -101,6 +104,12 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
             .semantics { contentDescription = label }
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                // While a text box is typed into, the keys are its own.
+                if (show.typing != null) {
+                    if (event.key != Key.Escape) return@onPreviewKeyEvent false
+                    show.endTyping()
+                    return@onPreviewKeyEvent true
+                }
                 val digit = DIGIT_KEYS.indexOf(event.key)
                 when {
                     digit >= 0 -> typed = (typed * 10 + digit).coerceAtMost(slides.size * 10)
@@ -119,6 +128,8 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
             }
             .focusRequester(focus)
             .focusable()
+            // The slide moves up out of the keyboard's way while a box is typed into.
+            .then(if (typing) Modifier.imePadding() else Modifier)
             .onSizeChanged { show.resize(showPlacing(Size(it.width.toFloat(), it.height.toFloat()), width, height).scale) }
             .pointerInput(show, width, height) {
                 detectTapGestures { at ->
@@ -138,6 +149,7 @@ fun SlideShowScreen(show: SlideShow, slides: List<Int>, width: Float, height: Fl
             },
     ) {
         ShowSurface(show, width, height, Modifier.fillMaxSize().spokenShow(show, slides))
+        ShowTyping(show, width, height)
     }
 }
 

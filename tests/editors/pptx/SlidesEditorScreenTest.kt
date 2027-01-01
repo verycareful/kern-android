@@ -3,6 +3,9 @@
 
 package dev.kern.editors.pptx
 
+import androidx.compose.ui.test.performTextInput
+import dev.kern.slidesbridge.ControlKind
+import dev.kern.slidesbridge.Box
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.net.Uri
@@ -413,6 +416,24 @@ class SlidesEditorScreenTest {
         compose.waitForIdle()
         assertEquals(1, vm.currentSlide)
         compose.onNodeWithText("2 / 2").assertIsDisplayed()
+    }
+
+    @Test
+    fun a_text_box_control_is_typed_into_where_it_stands() {
+        compose.runOnIdle {
+            deck.controls = listOf(control(21, ControlKind.TEXT_BOX, "TextBox1", Box(200f, 200f, 300f, 60f), "Sam"))
+            vm.goToSlide(1)
+            vm.goToSlide(0)
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag(SLIDE_CANVAS_TAG).performTouchInput { click(slidePoint(220f, 220f)) }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("TextBox1").performTextInput(" and Ann")
+        compose.onNodeWithContentDescription(label(R.string.common_ok)).performClick()
+        compose.waitForIdle()
+        assertNull(vm.controlTyping)
+        val put = deck.edits.flatten().filterIsInstance<SlideEdit.Objects>().single().op
+        assertEquals(ObjectOp.SetControl(21, "Sam and Ann"), put)
     }
 }
 

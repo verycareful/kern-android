@@ -397,6 +397,11 @@ private fun JSONObject.putId(key: String, id: Int): JSONObject = put(key, id.toU
 
 /** The requests and answers of the slides engine as JSON. */
 internal object SlidesWire {
+    private const val SYSTEM_COLOUR = 0x80000000L
+    private val SYSTEM_COLOURS = mapOf(
+        5 to 0xFFFFFF, 6 to 0x646464, 8 to 0x000000, 13 to 0x0078D7, 14 to 0xFFFFFF,
+        15 to 0xF0F0F0, 16 to 0xA0A0A0, 17 to 0x6D6D6D, 18 to 0x000000, 20 to 0xFFFFFF,
+    )
 
     /** The answer's fields, or a [SlidesException] when it says `ok:false` or is not JSON. */
     fun answer(json: String): JSONObject {
@@ -459,7 +464,55 @@ internal object SlidesWire {
         replacedFonts = replacedFonts(answer),
         problems = problems(answer),
         notes = answer.optString("notes"),
+        controls = answer.optJSONArray("controls")?.objects().orEmpty().mapNotNull(::control),
     )
+
+    /** Null for a control with no place on the slide, which nothing can be done with. */
+    private fun control(value: JSONObject): SlideControl? {
+        val bounds = value.optJSONObject("bounds") ?: return null
+        val font = value.getJSONObject("font")
+        return SlideControl(
+            shape = value.getInt("shape"),
+            name = value.getString("name"),
+            kind = named(ControlKind.entries, value.getString("kind")) { it.wire },
+            caption = value.getString("caption"),
+            text = value.getString("text"),
+            foreColour = oleColour(value.getLong("foreColour")),
+            backColour = oleColour(value.getLong("backColour")),
+            opaque = value.getBoolean("opaque"),
+            wraps = value.getBoolean("wraps"),
+            multiLine = value.getBoolean("multiLine"),
+            box = Box(
+                bounds.getDouble("x").toFloat(),
+                bounds.getDouble("y").toFloat(),
+                bounds.getDouble("width").toFloat(),
+                bounds.getDouble("height").toFloat(),
+            ),
+            rotation = bounds.getDouble("rotation").toFloat(),
+            align = named(ControlAlign.entries, value.getString("align")) { it.wire },
+            font = ControlFont(
+                font.getString("name"),
+                font.getDouble("size").toFloat(),
+                font.getBoolean("bold"),
+                font.getBoolean("italic"),
+                font.getBoolean("underline"),
+            ),
+        )
+    }
+
+    /**
+     * The ARGB of a stored `OLE_COLOR`: blue, green and red bytes, or, with the top bit set, a colour Windows names,
+     * as the engine draws them.
+     */
+    private fun oleColour(stored: Long): Int {
+        val rgb = if (stored and SYSTEM_COLOUR != 0L) {
+            SYSTEM_COLOURS[(stored and SYSTEM_COLOUR.inv()).toInt()] ?: 0
+        } else {
+            val value = stored.toInt()
+            (value and 0xFF shl 16) or (value and 0xFF00) or (value shr 16 and 0xFF)
+        }
+        return rgb or (0xFF shl 24)
+    }
 
     private fun layer(value: JSONObject): LayerInfo {
         val flip = value.getJSONArray("flip")
@@ -1282,6 +1335,7 @@ internal object SlidesWire {
                 .put("preset", op.preset)
                 .put("from", site(op.from))
                 .put("to", site(op.to))
+            is ObjectOp.SetControl -> one("setControl", op.shape).put("change", JSONObject().put("text", op.text))
             is ObjectOp.SetConnectorEnds -> one("setConnectorEnds", op.shape)
                 .putOpt("from", op.from?.let(::end))
                 .putOpt("to", op.to?.let(::end))
