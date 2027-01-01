@@ -60,9 +60,8 @@ EPUB books can be read and edited, with their pictures, tables, styles and chapt
 Where Kern differs from PowerPoint, or does less:
 
 - Kern does not have Microsoft's fonts. Calibri, Cambria, Arial, Times New Roman and Courier New are drawn with typefaces of the same widths, and a presentation that uses another font the phone lacks may break its lines differently. Kern says which fonts it replaced.
-- Rehearsed timings cannot be recorded, and sound or video cannot be inserted or have their playback settings changed.
-- In the show, colour and style changes of emphasis animations are not drawn.
-- ActiveX buttons, labels and text boxes show as pictures and do not respond.
+- Animation and transition directions cannot be chosen, and the motion paths that can be added are four straight lines.
+- Of ActiveX controls, only command buttons, labels and text boxes work: a text box can be typed into, and a click on a button or label runs its macro. Their other events do not run, they cannot be moved or deleted, and other controls show as pictures.
 - Macros cannot run programs, open files or reach outside the presentation.
 
 ## Accessibility
